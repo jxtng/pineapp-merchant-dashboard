@@ -1,10 +1,10 @@
-"use client";
-import downloadIcon from "../../public/dashboardIcons/download-circle.svg";
-import { PrimaryButton } from "../components/button/button";
-import { PrimaryInput } from "../components/inputs/input";
-import Modal, { useModal } from "../components/modals/modal";
+'use client';
+import downloadIcon from '../../public/dashboardIcons/download-circle.svg';
+import { PrimaryButton } from '../components/button/button';
+import { PrimaryInput } from '../components/inputs/input';
+import Modal, { useModal } from '../components/modals/modal';
 
-import { ChairmanStatCard } from "../components/statCards/card";
+import { ChairmanStatCard } from '../components/statCards/card';
 
 export default function Home() {
   const { isOpen, openModal, closeModal } = useModal();
