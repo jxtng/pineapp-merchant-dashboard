@@ -16,7 +16,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
   children,
 }) => {
   const buttonClasses = `
-  w-[382px]  h-[56px] rounded-[8px] font-manrope items-center px-[159px] py-[12px] justify-center flex-col text-center
+  w-[382px]  h-[56px] rounded-[8px] whitespace-nowrap text-center font-manrope  items-center px-[159px] py-[12px] justify-center flex-col text-center
     ${
       variant === "green"
         ? "bg-green text-white hover:bg-light-green border-none"
@@ -48,7 +48,7 @@ export const AddButton: React.FC<ButtonProps> = ({
   return (
     <button
       type="button"
-      className=" rounded-md  text-green border-b-green border-b  shadow-sm  p-3 "
+      className=" rounded-md  mb-2 flex-col flex items-end justify-end text-green border-b-green border-b  shadow-sm  p-3 "
       onClick={onClick}
       disabled={disabled}
     >
@@ -64,6 +64,7 @@ export const OperatorButton: React.FC<ButtonProps> = ({
   children,
 }) => {
   const operatorClases = `
+
 ${
   variant === "transparent"
     ? "  rounded-md  w-[43px] h-[48px] text-green bg-[#155127]/[27%] border-none p-3"

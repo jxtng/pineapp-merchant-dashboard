@@ -1,9 +1,15 @@
 import Image from "next/image";
 import React from "react";
 import plus from "../../../public/onboardingIcons/plus.svg";
-import { AddButton, OperatorButton } from "../../components/button/button";
+import successTick from "../../../public/onboardingIcons/successTick.svg";
+import {
+  AddButton,
+  OperatorButton,
+  PrimaryButton,
+} from "../../components/button/button";
 import { PrimaryInput } from "../../components/inputs/input";
 import { PrimarySelection } from "../../components/inputs/select";
+import { OnboardingCard } from "../../components/statCards/onBoardingCard";
 import {
   bankOptions,
   CategoryOfProduct,
@@ -97,20 +103,19 @@ export const OnboardingForm2 = (props: Props) => {
             placeholder="Enter Account Number"
           />
         </div>
-        <div className="flex flex-row  gap-3  h-auto w-full">
+        <div className="flex flex-row justify-end  items-end  gap-3 ">
           <PrimarySelection
             variant="plain"
             label="Select Bank"
             placeholder="Select Bank"
             options={bankOptions}
           />
-          <div className="flex  flex-col mt-3  items-start w-full h-full">
-            <AddButton>
-              <div className="flex flex-row w-full gap-3">
-                <Image src={plus} alt="plus" /> Add Another Bank
-              </div>
-            </AddButton>
-          </div>
+
+          <AddButton>
+            <div className="flex flex-row w-full gap-3">
+              <Image src={plus} alt="plus" /> Add Another Bank
+            </div>
+          </AddButton>
         </div>
       </div>
       <div className="flex p-3 flex-col items-start justify-start  ">
@@ -171,18 +176,18 @@ export const OnboardingForm2 = (props: Props) => {
             placeholder="Friday"
           />
         </div>
-        <div className="flex flex-row items-start gap-3  h-auto w-full">
+        <div className="flex flex-row items-end justify-end  gap-3 ">
           <PrimarySelection
             variant="plain"
             label="Category of Product/ Service"
             placeholder="Select Category"
             options={CategoryOfProduct}
           />
-          <div>
-            <p className="font-400 text-[15px] leading-[22.4px]  text-text-black">
+          <div className="flex flex-col items-start">
+            <p className="font-400 text-[15px] leading-[22.4px] mb-3  text-text-black">
               Quantity (Number of Product/Services available)
             </p>
-            <div className="flex flex-row w-full mt-3">
+            <div className="flex flex-row mb-2">
               <OperatorButton variant="transparent">-</OperatorButton>
               <input className=" w-[20px] h-[48px] border-y border-y-gray shadow-sm bg-white text-gray " />
               <OperatorButton variant="green">+</OperatorButton>
@@ -209,6 +214,35 @@ export const OnboardingForm2 = (props: Props) => {
             </div>
           </AddButton>
         </div>
+      </div>
+    </div>
+  );
+};
+
+export const OnBoardingSuccess = (props: Props) => {
+  return (
+    <div className="flex flex-col h-full font-manrope  items-center w-full">
+      <Image src={successTick} alt="" />
+      <div>
+        <p>
+          Congratulations <p>AYZ MALL</p>
+        </p>
+      </div>
+      <div className="flex flex-col my-6">
+        <PrimaryButton variant="transparent">Choose Package</PrimaryButton>
+      </div>
+
+      <div className="flex flex-row items-center gap-3 ">
+        <OnboardingCard
+          featureText="This includes a simpler versions of:"
+          title="Basic/Simple ERP Package"
+          text="A Simpler versions of the ERP for a small scale business,with a maximun of 30 staff"
+        />
+        <OnboardingCard
+          featureText="This includes a Larger versions of:"
+          title="Premium/Large ERP Package"
+          text="A Large versions of the ERP for a Large scale business, with 30 staff and above"
+        />
       </div>
     </div>
   );
