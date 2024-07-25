@@ -9,7 +9,6 @@ import { merchantCategories } from '@/src/utils/mockdata';
 import { useFormik } from 'formik';
 import { useAtom } from 'jotai';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useState } from 'react';
 import * as Yup from 'yup';
 
 const validationSchema = Yup.object().shape({
