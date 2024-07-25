@@ -1,0 +1,41 @@
+import React from "react";
+
+interface ButtonProps {
+  variant?: "green" | "transparent";
+  size?: "sm" | "md" | "lg";
+  disabled?: boolean;
+  onClick?: () => void;
+  children: React.ReactNode;
+}
+
+export const PrimaryButton: React.FC<ButtonProps> = ({
+  variant,
+  size,
+  disabled,
+  onClick,
+  children,
+}) => {
+  const buttonClasses = `
+  w-[382px]  h-[56px] rounded-[8px] font-manrope items-center px-[159px] py-[12px] justify-center flex-col text-center
+    ${
+      variant === "green"
+        ? "bg-green text-white hover:bg-light-green border-none"
+        : variant === "transparent"
+        ? "bg-transparent text-green border-[1px] border-light-green hover:bg-transparent/30"
+        : "bg-light-green text-white hover:bg-green border-none"
+    }
+    ${size === "sm" ? "text-sm" : size === "md" ? "text-base" : "text-lg"}
+    ${disabled ? "opacity-50 cursor-not-allowed" : ""}
+  `;
+
+  return (
+    <button
+      type="button"
+      className={buttonClasses}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {children}
+    </button>
+  );
+};
