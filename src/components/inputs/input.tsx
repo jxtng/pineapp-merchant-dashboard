@@ -12,6 +12,7 @@ interface InputProps {
   name: string;
   value?: string;
   flag?: boolean;
+  error?: string;
   [x: string]: any;
 }
 
@@ -25,6 +26,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
   labelVariant,
   name,
   flag,
+  error,
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -88,6 +90,7 @@ ${
           </div>
         )}
       </div>
+      {error && <small className="text-red-400">{error}</small>}
     </div>
   );
 };

@@ -82,6 +82,7 @@ const Select = ({
         )}
         <FaAngleDown className="absolute right-2 top-1/2 -translate-y-1/2 text-[#10375C]" />
       </button>
+      {props?.error && <small className="text-red-400">{props?.error}</small>}
       {showOptions && (
         <div
           className="absolute top-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50"
