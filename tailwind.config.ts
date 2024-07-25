@@ -8,10 +8,32 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        green: "#155127",
+        "light-green": "#289C4A ",
+         "input-green":"#DEE0E8",
+        red: "",
+        gray: "#ADAFB5",
+        "dark-gray": "#5F7992",
+        yellow:"#FFD235",
+        blue: "#10375C",
+        black: "#000",
+        "text-black":"#050404",
+        orange:" #F47A36"
+
+
+      },
+       fontFamily: {
+        manrope: ["Manrope", "sans-serif"],
+      },
+      screens: {
+        xxl: "1440px",
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+
       },
     },
   },
