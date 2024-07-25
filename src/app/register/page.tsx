@@ -4,19 +4,30 @@ import { PrimaryButton } from '@/src/components/button/button';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import AuthLayout from '@/src/components/layouts/authLayout';
 import Select from '@/src/components/select/select';
+import { registerNumber } from '@/src/store/uiAtoms';
 import { merchantCategories } from '@/src/utils/mockdata';
-import { useState } from 'react';
+import { useAtom } from 'jotai';
+import { useRouter } from 'next/navigation';
+import { FormEvent, useState } from 'react';
 
-export default function Test() {
+export default function Register() {
+  const [, setPhoneNumber] = useAtom(registerNumber);
+  const router = useRouter();
   const [formData, setFormData] = useState({
     merchant_category: '',
     phone_number: '',
     password: '',
     confirm_password: '',
   });
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    // TODO: Validate and submit form data
+    e.preventDefault();
+    setPhoneNumber(formData.phone_number);
+    router.push('/verify');
+  };
   return (
     <AuthLayout>
-      <main className="flex-col flex gap-3 mb-6">
+      <form onSubmit={handleSubmit} className="flex-col flex gap-3 mb-6">
         <PrimaryInput
           name="phone_number"
           labelVariant="coloured"
@@ -29,6 +40,7 @@ export default function Test() {
             setFormData({ ...formData, phone_number: val.target.value })
           }
           flag
+          required={true}
         />
         <Select
           name="merchant_category"
@@ -69,10 +81,10 @@ export default function Test() {
             setFormData({ ...formData, confirm_password: val.target.value })
           }
         />
-        <PrimaryButton variant="green" size="sm">
+        <PrimaryButton type="submit" variant="green" size="sm">
           Register
         </PrimaryButton>
-      </main>
+      </form>
     </AuthLayout>
   );
 }

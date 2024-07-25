@@ -13,9 +13,9 @@ const AuthLayout = ({
   return (
     <article className="flex h-screen">
       <section className="relative hidden md:grid place-items-center text-center bg-gradient-to-tr from-green from-[68.32%] to-[#299B4A] to-[113.48%] px-6 flex-1 min-w-[18.75rem]">
-        <div className="absolute top-0 right-0 h-[25vh] overflow-hidden">
+        <div className="absolute top-0 right-0 w-[50%] overflow-hidden">
           <Image
-            className="flex h-auto object-contain w-auto"
+            className="flex h-auto object-contain w-full"
             src={bgPattern2}
             alt="Enugu SIRS"
           />
