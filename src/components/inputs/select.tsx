@@ -23,7 +23,7 @@ export const PrimarySelection: React.FC<SelectProps> = ({
     border-[1px] rounded-[4px] my-[6px] font-manrope p-2 outline-none
     ${
       variant === "plain"
-        ? "w-full bg-[#2E9E4E]/10 lg:w-[382px] h-[56px] text-gray border-gray"
+        ? "w-full bg-[#2E9E4E]/[4%] lg:w-[382px] h-[56px] text-gray border-gray"
         : ""
     }
     ${

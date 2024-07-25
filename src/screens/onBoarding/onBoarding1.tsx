@@ -1,7 +1,16 @@
+import Image from "next/image";
 import React from "react";
+import plus from "../../../public/onboardingIcons/plus.svg";
+import { AddButton, OperatorButton } from "../../components/button/button";
 import { PrimaryInput } from "../../components/inputs/input";
 import { PrimarySelection } from "../../components/inputs/select";
-import { bankOptions } from "./data";
+import {
+  bankOptions,
+  CategoryOfProduct,
+  closingTime,
+  NumberOfEmployee,
+  openingTime,
+} from "./data";
 
 type Props = {};
 
@@ -88,18 +97,20 @@ export const OnboardingForm2 = (props: Props) => {
             placeholder="Enter Account Number"
           />
         </div>
-        <div className="flex flex-row items-start gap-3  h-auto w-full">
+        <div className="flex flex-row  gap-3  h-auto w-full">
           <PrimarySelection
             variant="plain"
             label="Select Bank"
             placeholder="Select Bank"
             options={bankOptions}
           />
-          <PrimaryInput
-            variant="plain"
-            label="Name Of Business"
-            placeholder="Enter Business Name"
-          />
+          <div className="flex  flex-col mt-3  items-start w-full h-full">
+            <AddButton>
+              <div className="flex flex-row w-full gap-3">
+                <Image src={plus} alt="plus" /> Add Another Bank
+              </div>
+            </AddButton>
+          </div>
         </div>
       </div>
       <div className="flex p-3 flex-col items-start justify-start  ">
@@ -124,13 +135,13 @@ export const OnboardingForm2 = (props: Props) => {
             variant="plain"
             label="Opening Time"
             placeholder="Select Category"
-            options={bankOptions}
+            options={openingTime}
           />
           <PrimarySelection
             variant="plain"
             label="Closing Time"
             placeholder="Select Category"
-            options={bankOptions}
+            options={closingTime}
           />
         </div>
         <div className="w-full items-start flex flex-col">
@@ -138,7 +149,7 @@ export const OnboardingForm2 = (props: Props) => {
             variant="plain"
             label="Number of employee (Staff)"
             placeholder="88 Staff"
-            options={bankOptions}
+            options={NumberOfEmployee}
           />
         </div>
       </div>
@@ -165,14 +176,18 @@ export const OnboardingForm2 = (props: Props) => {
             variant="plain"
             label="Category of Product/ Service"
             placeholder="Select Category"
-            options={bankOptions}
+            options={CategoryOfProduct}
           />
-          <PrimarySelection
-            variant="plain"
-            label="Closing Time"
-            placeholder="Select Category"
-            options={bankOptions}
-          />
+          <div>
+            <p className="font-400 text-[15px] leading-[22.4px]  text-text-black">
+              Quantity (Number of Product/Services available)
+            </p>
+            <div className="flex flex-row w-full mt-3">
+              <OperatorButton variant="transparent">-</OperatorButton>
+              <input className=" w-[20px] h-[48px] border-y border-y-gray shadow-sm bg-white text-gray " />
+              <OperatorButton variant="green">+</OperatorButton>
+            </div>
+          </div>
         </div>
         <div className="flex flex-row items-start gap-3 h-auto w-full">
           <PrimaryInput
@@ -186,6 +201,13 @@ export const OnboardingForm2 = (props: Props) => {
             label="DIscounted Price/Rate (per item in NAira)"
             placeholder="Enter Price/ Rate"
           />
+        </div>
+        <div className="w-full items-center mt-3 flex flex-col">
+          <AddButton>
+            <div className="flex flex-row w-full gap-3">
+              <Image src={plus} alt="plus" /> Add Another Product/ Service
+            </div>
+          </AddButton>
         </div>
       </div>
     </div>

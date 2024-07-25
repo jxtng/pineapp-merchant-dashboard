@@ -24,7 +24,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
 border-[1px] rounded-[4px] my-[6px]  font-manrope p-2 outline-none
 ${
   variant === "plain"
-    ? "w-full bg-[#2E9E4E]/10 lg:w-[382px] h-[56px] text-gray border-gray"
+    ? "w-full bg-[#2E9E4E]/[4%] lg:w-[382px] h-[56px] text-gray border-gray"
     : variant === "coloured"
     ? " bg-input-green w-full lg:w-[610px] h-[48px] text-gray h-auto"
     : variant === "otpCode"
