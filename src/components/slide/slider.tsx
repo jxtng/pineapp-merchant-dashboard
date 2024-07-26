@@ -1,11 +1,9 @@
 import { useEffect } from "react";
-
 type SlideShowProps = {
   slides: any[];
   currentSlide: number;
   setCurrentSlide: React.Dispatch<React.SetStateAction<number>>;
 };
-
 const SlideShow = ({
   slides,
   currentSlide,
@@ -18,7 +16,6 @@ const SlideShow = ({
 
     return () => clearInterval(interval);
   }, [slides.length, setCurrentSlide]);
-
   return (
     <div className="relative w-full flex flex-col items-center">
       <div className="w-[60%] my-5 overflow-hidden text-center">

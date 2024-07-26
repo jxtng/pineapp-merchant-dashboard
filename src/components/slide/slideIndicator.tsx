@@ -1,10 +1,8 @@
 import { FC } from "react";
-
 type SlideIndicatorProps = {
   currentSlide: number;
   totalSlides: number;
 };
-
 const SlideIndicator: FC<SlideIndicatorProps> = ({
   currentSlide,
   totalSlides,
