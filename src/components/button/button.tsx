@@ -6,6 +6,7 @@ interface ButtonProps {
   disabled?: boolean;
   onClick?: () => void;
   children: React.ReactNode;
+  [x: string]: any;
 }
 
 export const PrimaryButton: React.FC<ButtonProps> = ({
@@ -14,9 +15,10 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
   disabled,
   onClick,
   children,
+  ...props
 }) => {
   const buttonClasses = `
-  w-full font-medium h-[56px] rounded-[8px] flex font-manrope items-center px-[159px] justify-center flex-col text-center
+  w-full font-medium h-[56px] rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center
     ${
       variant === 'green'
         ? 'bg-green text-white hover:bg-light-green border-none'
@@ -30,7 +32,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
 
   return (
     <button
-      type="button"
+      type={props.type ?? 'button'}
       className={buttonClasses}
       onClick={onClick}
       disabled={disabled}
