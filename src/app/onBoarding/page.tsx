@@ -1,4 +1,3 @@
-// OnboardingPage.tsx
 "use client";
 import { PrimaryButton } from "@/src/components/button/button";
 import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
@@ -24,16 +23,27 @@ export default function OnboardingPage() {
   const handleSubmit = (values: OnboardingFormData) => {
     console.log(values);
     setFormData(values);
+    nextStep();
   };
 
   const nextStep = () => setCurrentStep((prev) => prev + 1);
 
-  const handleNextClick = () => {
-    if (currentStep === 0) {
-      openModal();
-    } else {
-      nextStep();
-    }
+  const handleNextClick = (
+    validateForm: any,
+    setTouched: any,
+    values: OnboardingFormData
+  ) => {
+    validateForm(values).then((errors: any) => {
+      if (Object.keys(errors).length === 0) {
+        if (currentStep === 0) {
+          openModal();
+        } else {
+          nextStep();
+        }
+      } else {
+        setTouched(errors);
+      }
+    });
   };
 
   const handleModalConfirm = () => {
@@ -48,7 +58,7 @@ export default function OnboardingPage() {
         validationSchema={formValidationSchema}
         onSubmit={handleSubmit}
       >
-        {({ values, handleChange, handleBlur, errors, touched }) => (
+        {({ validateForm, setTouched, values }) => (
           <Form className="w-full items-center">
             <StepIndicator currentStep={currentStep} totalSteps={3} />
             {currentStep === 0 && <OnBoardingForm1 />}
@@ -60,7 +70,9 @@ export default function OnboardingPage() {
                 <PrimaryButton
                   type="button"
                   variant="green"
-                  onClick={handleNextClick}
+                  onClick={() =>
+                    handleNextClick(validateForm, setTouched, values)
+                  }
                   className="btn btn-primary z-30"
                 >
                   {currentStep < 1 ? "Click to Proceed" : "Proceed"}
