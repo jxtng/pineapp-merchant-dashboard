@@ -14,7 +14,7 @@ import { formValidationSchema } from "@/src/utils/validations";
 import { Form, Formik } from "formik";
 import { useAtom } from "jotai";
 import { useState } from "react";
-
+import logo from "@/src/assets/logo.png";
 export default function OnboardingPage() {
   const [formData, setFormData] = useAtom(formDataAtom);
   const [currentStep, setCurrentStep] = useState(0);
@@ -52,7 +52,7 @@ export default function OnboardingPage() {
   };
 
   return (
-    <OnBoardingLayout>
+    <OnBoardingLayout logo={logo}>
       <Formik
         initialValues={formData}
         validationSchema={formValidationSchema}
