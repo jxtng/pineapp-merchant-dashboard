@@ -5,9 +5,10 @@ interface SelectProps {
   variant?: "plain" | "coloured";
   size?: "sm" | "md" | "lg";
   placeholder?: string;
-  value?: string;
+   value?: string|number;
   onChange?: (event: React.ChangeEvent<HTMLSelectElement>) => void;
-  options: { value: string; label: string }[];
+   options: { value: string; label: string }[];
+  [anyOtherProp: string]: any;
 }
 
 export const PrimarySelection: React.FC<SelectProps> = ({

@@ -15,11 +15,11 @@ export const OnboardingCard: React.FC<CardProps> = ({
   featureText,
 }) => {
   return (
-    <div className="w-full  bg-[#155127]/[27%] md:w-[558px] h-[860px] relative  flex flex-col items-center font-manrope justify-start  p-4 rounded-[7.4px] border-[0.74px] border-green">
-      <p className="text-green mt-5 text-center font-[700] leading-[48px] text-[32px]">
+    <div className="w-full  bg-[#155127]/[27%] md:w-[458px] h-[860px] relative  flex flex-col items-center font-manrope justify-start  p-4 rounded-[7.4px] border-[0.74px] border-green">
+      <p className="text-green mt-5 text-center font-[700] whitespace-nowrap leading-[48px] text-[32px]">
         {title}
       </p>
-      <p className="w-[499px] relative top-[50px]  font-[400] text-[24px] text-center leading-[32px] text-[#333333]">
+      <p className="w-fit relative top-[50px]  font-[400] text-[24px] text-center leading-[32px] text-[#333333]">
         {text}
       </p>
       <div className="relative top-[120px]">
