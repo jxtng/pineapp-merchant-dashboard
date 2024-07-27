@@ -29,7 +29,6 @@ const Select = ({
   const [showOptions, setShowOptions] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const divRef = useRef<HTMLDivElement | null>(null);
-  const [dropDownWidth, setDropDownWidth] = useState<number | undefined>(0);
 
   useOnClickOutside(dropdownRef, () => {
     setShowOptions(false);
@@ -41,9 +40,6 @@ const Select = ({
     setShowOptions(false);
     onSelect(option);
   };
-  useEffect(() => {
-    setDropDownWidth(divRef.current?.offsetWidth);
-  }, []);
 
   return (
     <div
@@ -69,12 +65,13 @@ const Select = ({
           variant === 'coloured'
             ? ' bg-input-green h-[3rem]'
             : 'border-gray h-[3.5rem]',
-          'relative border-[1px] rounded-[4px] w-full text-gray p-2 outline-none text-left'
+          'relative border-[1px] rounded-[4px] w-full text-gray p-2 outline-none text-left flex gap-1 items-center pr-7'
         )}
         onClick={handleClick}
         type="button"
         name={name}
       >
+        {props?.icon && props?.icon}
         {value?.label ? (
           <span className="text-[#333333]">{value?.label}</span>
         ) : (
@@ -85,9 +82,8 @@ const Select = ({
       {props?.error && <small className="text-red-400">{props?.error}</small>}
       {showOptions && (
         <div
-          className="absolute top-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50"
+          className="absolute top-full w-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50"
           ref={dropdownRef}
-          style={{ minWidth: `${dropDownWidth}px` }}
         >
           {options?.map((option, index) =>
             option.label === value?.label ? (
