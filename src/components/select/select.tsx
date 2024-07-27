@@ -53,12 +53,13 @@ const Select = ({
       {label && (
         <small
           className={classNames(
-            size === 'sm'
-              ? 'text-[12px] leading-[18px]'
-              : size === 'md'
-              ? 'text-sm'
-              : 'text-[15px] leading-[22.4px]',
-            labelVariant === 'coloured' ? 'text-green ' : 'text-text-black'
+            "text-[12px] leading-[18px] lg:text-[15px] lg:leading-[22.4px]",
+            // size === "sm"
+            //   ? "text-[12px] leading-[18px]"
+            //   : size === "md"
+            //   ? "text-sm"
+            //   : "text-[15px] leading-[22.4px]",
+            labelVariant === "coloured" ? "text-green " : "text-text-black"
           )}
         >
           {label} {props.required && <sup className="text-[#DD2E44]">*</sup>}
@@ -66,10 +67,10 @@ const Select = ({
       )}
       <button
         className={classNames(
-          variant === 'coloured'
-            ? ' bg-input-green h-[3rem]'
-            : 'border-gray h-[3.5rem]',
-          'relative border-[1px] rounded-[4px] w-full text-gray p-2 outline-none text-left'
+          variant === "coloured"
+            ? " bg-input-green "
+            : "border-gray ",
+          "relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left"
         )}
         onClick={handleClick}
         type="button"

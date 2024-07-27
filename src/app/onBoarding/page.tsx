@@ -1,4 +1,5 @@
 "use client";
+import logo from "@/src/assets/logo.png";
 import { PrimaryButton } from "@/src/components/button/button";
 import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
 import Modal, { useModal } from "@/src/components/modals/modal";
@@ -14,7 +15,6 @@ import { formValidationSchema } from "@/src/utils/validations";
 import { Form, Formik } from "formik";
 import { useAtom } from "jotai";
 import { useState } from "react";
-import logo from "@/src/assets/logo.png";
 export default function OnboardingPage() {
   const [formData, setFormData] = useAtom(formDataAtom);
   const [currentStep, setCurrentStep] = useState(0);
@@ -66,7 +66,7 @@ export default function OnboardingPage() {
             {currentStep === 2 && <OnBoardingSuccess />}
 
             {currentStep <= 1 && (
-              <div className="flex justify-end mt-4 w-full items-center ">
+              <div className="flex justify-end px-[4%] mt-4 w-full items-center ">
                 <PrimaryButton
                   type="button"
                   variant="green"

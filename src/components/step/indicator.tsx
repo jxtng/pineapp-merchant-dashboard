@@ -12,7 +12,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
   totalSteps,
 }) => {
   return (
-    <div className="flex justify-center px-[1%]  items-center mb-4 relative">
+    <div className="flex justify-center px-[4%] lg:px-[1%]  items-center mb-4 relative">
       {Array.from({ length: totalSteps }, (_, index) => (
         <React.Fragment key={index}>
           <div
@@ -24,7 +24,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
               index !== currentStep
                 ? "border-[2px] border-green"
                 : "border-none"
-            } h-[40px] w-[40px] rounded-[50%] flex items-center justify-center text-center  relative`}
+            } lg:h-[40px] w-[20px] h-[20px] lg:w-[40px] lg:text-base text-xs rounded-[50%] flex items-center justify-center text-center  relative`}
           >
             {index === currentStep ? (
               index + 1

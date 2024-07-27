@@ -1,8 +1,8 @@
-import React from 'react';
+import React from "react";
 
 interface ButtonProps {
-  variant?: 'green' | 'transparent';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "green" | "transparent";
+  size?: "sm" | "md" | "lg";
   disabled?: boolean;
   onClick?: () => void;
   children: React.ReactNode;
@@ -18,21 +18,21 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const buttonClasses = `
-  w-full font-medium h-[56px] rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center
+  w-full font-medium lg:h-[3.5rem] h-[3rem] text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center
     ${
-      variant === 'green'
-        ? 'bg-green text-white hover:bg-light-green border-none'
-        : variant === 'transparent'
-        ? 'bg-transparent text-green border-[1px] border-light-green hover:bg-transparent/30'
-        : 'bg-light-green text-white hover:bg-green border-none'
+      variant === "green"
+        ? "bg-green text-white hover:bg-light-green border-none"
+        : variant === "transparent"
+        ? "bg-transparent text-green border-[1px] border-light-green hover:bg-transparent/30"
+        : "bg-light-green text-white hover:bg-green border-none"
     }
-    ${size === 'sm' ? 'text-sm' : size === 'md' ? 'text-base' : 'text-lg'}
-    ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
+
+    ${disabled ? "opacity-50 cursor-not-allowed" : ""}
   `;
 
   return (
     <button
-      type={props.type ?? 'button'}
+      type={props.type ?? "button"}
       className={buttonClasses}
       onClick={onClick}
       disabled={disabled}
@@ -65,14 +65,14 @@ export const OperatorButton: React.FC<ButtonProps> = ({
   onClick,
   children,
 }) => {
-  const operatorClases = `
+  const operatorClases = ` lg:w-[43px] h-[35px] w-[35px] rounded-md p3 lg:h-[48px]
 
 ${
   variant === "transparent"
-    ? "  rounded-md  w-[43px] h-[48px] text-green bg-[#155127]/[27%] border-none p-3"
+    ? "   text-green bg-[#155127]/[27%] border-none "
     : variant === "green"
-    ? " rounded-md  w-[48px] h-[48px] text-white bg-green border-none  p-3 "
-    : "rounded-md  w-[48px] h-[48px] text-black bg-transparent border-none  p-3 "
+    ? "    text-white bg-green border-none"
+    : "  text-black bg-transparent border-none "
 }
   `;
   return (
