@@ -1,17 +1,17 @@
-import { OnboardingFormData } from "@/src/utils/formData";
-import { useFormikContext } from "formik";
-import Image from "next/image";
-import plus from "../../../public/onboardingIcons/plus.svg";
-import successTick from "../../../public/onboardingIcons/successTick.svg";
+import { OnboardingFormData } from '@/src/utils/formData';
+import { useFormikContext } from 'formik';
+import Image from 'next/image';
+import plus from '../../../public/onboardingIcons/plus.svg';
+import successTick from '../../../public/onboardingIcons/successTick.svg';
 import {
   AddButton,
   OperatorButton,
   PrimaryButton,
-} from "../../components/button/button";
-import { PrimaryInput } from "../../components/inputs/input";
+} from '@/src/components/button/button';
+import { PrimaryInput } from '@/src/components/inputs/input';
 
-import Select from "@/src/components/select/select";
-import { OnboardingCard } from "../../components/statCards/onBoardingCard";
+import Select from '@/src/components/select/select';
+import { OnboardingCard } from '@/src/components/statCards/onBoardingCard';
 import {
   bankOptions,
   CategoryOfProduct,
@@ -19,7 +19,7 @@ import {
   NumberOfEmployee,
   openingTime,
   options,
-} from "../../utils/mockdata";
+} from '@/src/utils/mockdata';
 
 type Props = {};
 
@@ -33,7 +33,7 @@ export const OnBoardingForm1 = (props: Props) => {
         Please note that once you start the onboarding process you will need to
         finish to be fully onboarded and avoid penalties
       </p>
-      <div className=" grid">
+      <div className="grid grid-cols-2 gap-3">
         <div className="w-full flex-col flex">
           <PrimaryInput
             size="lg"
@@ -41,7 +41,7 @@ export const OnBoardingForm1 = (props: Props) => {
             variant="coloured"
             label="Business Owners Name"
             placeholder="Enter Business Owners Name"
-            name={"businessOwnersName"}
+            name={'businessOwnersName'}
             onChange={handleChange}
             onBlur={handleBlur}
           />
@@ -60,7 +60,7 @@ export const OnBoardingForm1 = (props: Props) => {
             value={values.homeAddress}
             label="Home Address"
             placeholder="Enter Home Address"
-            name={"homeAddress"}
+            name={'homeAddress'}
             onChange={handleChange}
             onBlur={handleBlur}
           />
@@ -79,7 +79,7 @@ export const OnBoardingForm1 = (props: Props) => {
             type="number"
             label="Phone Number"
             placeholder="Enter Phone Number"
-            name={"phoneNumber"}
+            name={'phoneNumber'}
             onChange={handleChange}
             onBlur={handleBlur}
           />
@@ -98,7 +98,7 @@ export const OnBoardingForm1 = (props: Props) => {
             variant="coloured"
             label="Business Phone Number"
             placeholder="Enter Business Phone Number"
-            name={"businessPhoneNumber"}
+            name={'businessPhoneNumber'}
             onChange={handleChange}
             onBlur={handleBlur}
           />
@@ -132,7 +132,7 @@ export const OnBoardingForm1 = (props: Props) => {
           <Select
             onSelect={(option) => {
               handleChange({
-                target: { name: "merchantCategory", value: option },
+                target: { name: 'merchantCategory', value: option },
               });
             }}
             variant="coloured"
@@ -178,7 +178,7 @@ export const OnBoardingForm1 = (props: Props) => {
             label="CAC Number"
             value={values.CAC}
             placeholder="Enter CAC Number"
-            name={"CAC"}
+            name={'CAC'}
             onChange={handleChange}
             onBlur={handleBlur}
           />
@@ -197,7 +197,7 @@ export const OnBoardingForm1 = (props: Props) => {
             variant="coloured"
             label="Tax Identification Number (TIN)"
             placeholder="Enter Tax Identification Number"
-            name={"TIN"}
+            name={'TIN'}
             onChange={handleChange}
             onBlur={handleBlur}
           />
@@ -231,7 +231,7 @@ export const OnboardingForm2 = (props: Props) => {
               variant="coloured"
               label="Account Name"
               placeholder="Enter Account Name"
-              name={"accountName"}
+              name={'accountName'}
               onChange={handleChange}
               onBlur={handleBlur}
             />
@@ -250,7 +250,7 @@ export const OnboardingForm2 = (props: Props) => {
               variant="coloured"
               label="Account Number"
               placeholder="Enter Account Number"
-              name={"accountNumber"}
+              name={'accountNumber'}
               onChange={handleChange}
               onBlur={handleBlur}
             />
@@ -266,7 +266,7 @@ export const OnboardingForm2 = (props: Props) => {
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: "merchantCategory", value: option },
+                  target: { name: 'merchantCategory', value: option },
                 });
               }}
               value={values.selectBank}
@@ -340,7 +340,7 @@ export const OnboardingForm2 = (props: Props) => {
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: "merchantCategory", value: option },
+                  target: { name: 'merchantCategory', value: option },
                 });
               }}
               variant="coloured"
@@ -364,7 +364,7 @@ export const OnboardingForm2 = (props: Props) => {
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: "merchantCategory", value: option },
+                  target: { name: 'merchantCategory', value: option },
                 });
               }}
               variant="coloured"
@@ -389,7 +389,7 @@ export const OnboardingForm2 = (props: Props) => {
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: "merchantCategory", value: option },
+                  target: { name: 'merchantCategory', value: option },
                 });
               }}
               variant="coloured"
@@ -460,7 +460,7 @@ export const OnboardingForm2 = (props: Props) => {
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: "merchantCategory", value: option },
+                  target: { name: 'merchantCategory', value: option },
                 });
               }}
               variant="coloured"
@@ -564,7 +564,7 @@ export const OnBoardingSuccess = (props: Props) => {
     <div className="flex flex-col h-full  font-manrope justify-center items-center w-full">
       <div
         className="flex flex-col h-full w-full items-center lg:my-6"
-        style={{ margin: "5rem 0rem 2rem 0rem" }}
+        style={{ margin: '5rem 0rem 2rem 0rem' }}
       >
         <Image
           src={successTick}
@@ -575,7 +575,7 @@ export const OnBoardingSuccess = (props: Props) => {
 
       <span
         className="h-auto lg:h-[56px] text-[24px] lg:text-[32px] mb-5 text-center gap-2 text-green font-bold leading-[35px] lg:leading-[44px]"
-        style={{ margin: "2rem 0rem 3rem 0rem" }}
+        style={{ margin: '2rem 0rem 3rem 0rem' }}
       >
         Congratulations
         <span className="h-auto lg:h-[56px] text-[30px] lg:text-[40px] font-bold leading-[35px] lg:leading-[56px]">
@@ -595,14 +595,14 @@ export const OnBoardingSuccess = (props: Props) => {
 
       <div
         className="flex flex-col lg:my-5 w-fit "
-        style={{ margin: "5rem 0rem 3rem 0rem" }}
+        style={{ margin: '5rem 0rem 3rem 0rem' }}
       >
         <PrimaryButton variant="transparent">Choose Package</PrimaryButton>
       </div>
 
       <div
         className="flex flex-col  lg:flex-row w-full justify-center items-center "
-        style={{ gap: "4rem" }}
+        style={{ gap: '4rem' }}
       >
         <OnboardingCard
           featureText="This includes a simpler versions of:"

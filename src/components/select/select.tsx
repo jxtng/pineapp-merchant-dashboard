@@ -29,7 +29,6 @@ const Select = ({
   const [showOptions, setShowOptions] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const divRef = useRef<HTMLDivElement | null>(null);
-  const [dropDownWidth, setDropDownWidth] = useState<number | undefined>(0);
 
   useOnClickOutside(dropdownRef, () => {
     setShowOptions(false);
@@ -41,25 +40,14 @@ const Select = ({
     setShowOptions(false);
     onSelect(option);
   };
-  useEffect(() => {
-    setDropDownWidth(divRef.current?.offsetWidth);
-  }, []);
 
   return (
-    <div
-      ref={divRef}
-      className="relative flex-1 w-full space-y-2 text-Neutral-Ink"
-    >
+    <div ref={divRef} className="relative flex-1 space-y-2 text-Neutral-Ink">
       {label && (
         <small
           className={classNames(
-            "text-[12px] leading-[18px] lg:text-[15px] lg:leading-[22.4px]",
-            // size === "sm"
-            //   ? "text-[12px] leading-[18px]"
-            //   : size === "md"
-            //   ? "text-sm"
-            //   : "text-[15px] leading-[22.4px]",
-            labelVariant === "coloured" ? "text-green " : "text-text-black"
+            'text-[12px] leading-[18px] lg:text-[15px] lg:leading-[22.4px]',
+            labelVariant === 'coloured' ? 'text-green ' : 'text-text-black'
           )}
         >
           {label} {props.required && <sup className="text-[#DD2E44]">*</sup>}
@@ -67,10 +55,8 @@ const Select = ({
       )}
       <button
         className={classNames(
-          variant === "coloured"
-            ? " bg-input-green "
-            : "border-gray ",
-          "relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left"
+          variant === 'coloured' ? ' bg-input-green ' : 'border-gray ',
+          'relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left'
         )}
         onClick={handleClick}
         type="button"
@@ -86,9 +72,8 @@ const Select = ({
       {props?.error && <small className="text-red-400">{props?.error}</small>}
       {showOptions && (
         <div
-          className="absolute top-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50"
+          className="absolute top-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50 w-full"
           ref={dropdownRef}
-          style={{ minWidth: `${dropDownWidth}px` }}
         >
           {options?.map((option, index) =>
             option.label === value?.label ? (
