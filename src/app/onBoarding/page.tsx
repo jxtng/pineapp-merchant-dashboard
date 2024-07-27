@@ -65,7 +65,7 @@ export default function OnboardingPage() {
             {currentStep === 1 && <OnboardingForm2 />}
             {currentStep === 2 && <OnBoardingSuccess />}
 
-            {/* {currentStep <= 1 && (
+            {currentStep <= 1 && (
               <div className="flex justify-end px-[4%] mt-4 w-full items-center ">
                 <PrimaryButton
                   type="button"
@@ -78,7 +78,7 @@ export default function OnboardingPage() {
                   {currentStep < 1 ? "Click to Proceed" : "Proceed"}
                 </PrimaryButton>
               </div>
-            )} */}
+            )}
           </Form>
         )}
       </Formik>

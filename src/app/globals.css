@@ -11,20 +11,6 @@
   font-family: "Manrope", sans-serif;
 }
 
-
-
-.onBoardingFormQuery {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Flex horizontally on desktops */
-@media (min-width: 1024px) {
-  .onBoardingFormQuery {
-    flex-direction: row;
-  }
-}
-
 /* @media (prefers-color-scheme: dark) {
   :root {
     --foreground-rgb: 255, 255, 255;
