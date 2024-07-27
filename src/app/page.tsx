@@ -1,51 +1,51 @@
 'use client';
-import downloadIcon from '@/src/assets/dashboardIcons/download-circle.svg';
+import Link from 'next/link';
+import { useState } from 'react';
 import { PrimaryButton } from '../components/button/button';
-import { PrimaryInput } from '../components/inputs/input';
-import Modal, { useModal } from '../components/modals/modal';
-import { ChairmanStatCard } from '../components/statCards/card';
+import { OnBoardingLayout } from '../components/layouts/onBoardingLayout';
+import { useModal } from '../components/modals/modal';
+import SlideIndicator from '../components/slide/slideIndicator';
+import SlideShow from '../components/slide/slider';
 
 export default function Home() {
   const { isOpen, openModal, closeModal } = useModal();
+  const slideData = [
+    "Follow the steps to complete the process. Don't worry, it's totally free.",
+    'Simplify Your Business & Support Enugu with the Purchase Tax Software.',
+    'Effortless Purchase Tax Compliance. Automate Tax Collection & Reporting with the Purchase Tax Software.',
+  ];
+
+  const [currentSlide, setCurrentSlide] = useState<number>(0);
+
   return (
-    <>
-      <section className="flex-col flex gap-3">
-        <ChairmanStatCard
-          size="md"
-          tag="hello"
-          currency="N"
-          icon={downloadIcon}
-          amount={200}
-          date={12}
+    <OnBoardingLayout>
+      <div className="flex flex-col  p-4 items-center w-full font-manrope">
+        <p className="text-[24px]   mt-4font-[400] text-center text-text-black leading-[34px]">
+          Welcome to
+        </p>
+        <p className="font-bold leading-[60px] text-center text-[40px] text-text-black">
+          EIRS PORTAL
+        </p>
+        <p className="text-[24px] w-[65%] px-4 leading-[36px] font-[400] text-[#66676B] text-center">
+          It is mandatory for all business owners to get their services enrolled
+          and onboarded.
+        </p>
+
+        <div className="h-[2px] bg-gray border-gray  w-[20%] my-[4rem]"></div>
+        <SlideShow
+          slides={slideData}
+          currentSlide={currentSlide}
+          setCurrentSlide={setCurrentSlide}
         />
 
-        <button
-          className="mt-4  px-4 py-2 bg-blue  rounded hover:bg-blue-700"
-          onClick={openModal}
-        >
-          Open Modal
-        </button>
-
-        <Modal>
-          <button
-            className="mt-4 px-4 w-[70%] h-[70%] py-2 bg-red-500 text-black rounded hover:bg-red-700"
-            onClick={closeModal}
-          >
-            Close Modal
-          </button>
-        </Modal>
-
-        <PrimaryButton variant="green" size="sm">
-          Button
-        </PrimaryButton>
-        <PrimaryButton variant="transparent" size="sm">
-          Button
-        </PrimaryButton>
-
-        <PrimaryInput name="some" variant="plain" />
-        <PrimaryInput name="thing" variant="coloured" />
-        <PrimaryInput name="cool" variant="otpCode" />
-      </section>
-    </>
+        <Link href="/sign-in" className="flex flex-col mb-[3rem] mt-[2rem]">
+          <PrimaryButton>Go To Login</PrimaryButton>
+        </Link>
+        <SlideIndicator
+          currentSlide={currentSlide}
+          totalSlides={slideData.length}
+        />
+      </div>
+    </OnBoardingLayout>
   );
 }

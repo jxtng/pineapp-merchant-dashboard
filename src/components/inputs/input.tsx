@@ -4,16 +4,17 @@ import Image from 'next/image';
 import { BsEye, BsEyeSlash } from 'react-icons/bs';
 interface InputProps {
   label?: string;
-  variant?: 'plain' | 'coloured' | 'otpCode';
-  labelVariant?: 'plain' | 'coloured';
+  variant?: "plain" | "coloured" | "otpCode";
+  labelVariant?: "plain" | "coloured";
   type?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   placeholder?: string;
   name: string;
-  value?: string;
+  value?: string|number;
   flag?: boolean;
   error?: string;
   [x: string]: any;
+
 }
 
 export const PrimaryInput: React.FC<InputProps> = ({
@@ -55,7 +56,7 @@ ${
     }
     `;
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-[2px]">
       {label && (
         <label className={labelClasses} htmlFor={name}>
           {label}
