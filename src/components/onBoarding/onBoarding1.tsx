@@ -1,13 +1,17 @@
-import { OnboardingFormData } from '@/src/utils/formData';
-import { useFormikContext } from 'formik';
-import Image from 'next/image';
-import plus from '../../../public/onboardingIcons/plus.svg';
-import successTick from '../../../public/onboardingIcons/successTick.svg';
-import { AddButton, OperatorButton, PrimaryButton } from '../button/button';
-import { PrimaryInput } from '../inputs/input';
+import {
+  AddButton,
+  OperatorButton,
+  PrimaryButton,
+} from "@/src/components/button/button";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import { OnboardingFormData } from "@/src/utils/formData";
+import { useFormikContext } from "formik";
+import Image from "next/image";
+import plus from "../../../public/onboardingIcons/plus.svg";
+import successTick from "../../../public/onboardingIcons/successTick.svg";
 
-import Select from '@/src/components/select/select';
-import { OnboardingCard } from '../statCards/onBoardingCard';
+import Select from "@/src/components/select/select";
+import { OnboardingCard } from "@/src/components/statCards/onBoardingCard";
 import {
   bankOptions,
   CategoryOfProduct,
@@ -15,7 +19,7 @@ import {
   NumberOfEmployee,
   openingTime,
   options,
-} from '../../utils/mockdata';
+} from "@/src/utils/mockdata";
 
 type Props = {};
 
@@ -24,188 +28,179 @@ export const OnBoardingForm1 = (props: Props) => {
     useFormikContext<OnboardingFormData>();
 
   return (
-    <div className="flex flex-col p-3 items-center  relative font-manrope ">
-      <p className="text-[#D0342C] text-center my-4 text-[20px] leading-[27px] font-bold">
+    <div className=" ">
+      <p className="text-[#D0342C] text-center my-2 lg:my-4 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-bold">
         Please note that once you start the onboarding process you will need to
         finish to be fully onboarded and avoid penalties
       </p>
-      <div className="h-full flex-row items-start w-full justify-start gap-3  flex">
-        <div className="flex flex-col items-start  h-full w-full">
-          <div className="w-full h-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              variant="coloured"
-              type="text"
-              value={values.businessName}
-              label="Name Of Business"
-              placeholder="Enter Business Name"
-              name="businessName"
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.businessName && errors.businessName && (
-              <div className="text-[#D0342C] font-[400] text-[14px] ">
-                {errors.businessName}
-              </div>
-            )}
-          </div>
-
-          <div className="w-full h-full flex-col flex">
-            <Select
-              onSelect={(option) => {
-                handleChange({
-                  target: { name: 'merchantCategory', value: option },
-                });
-              }}
-              variant="coloured"
-              value={values.merchantCategory}
-              label="Merchant Category"
-              placeholder="Select Mechant category"
-              options={options}
-              name="merchantCategory"
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.merchantCategory && errors.merchantCategory && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.merchantCategory}
-              </div>
-            )}
-          </div>
-
-          <div className="w-full h-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              type="text/number"
-              variant="coloured"
-              label="Mechant Location"
-              value={values.merchantLocation}
-              placeholder="Enter Merchant Location"
-              name="merchantLocation"
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.merchantLocation && errors.merchantLocation && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.merchantLocation}
-              </div>
-            )}
-          </div>
-
-          <div className="w-full h-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              type="number"
-              variant="coloured"
-              label="CAC Number"
-              value={values.CAC}
-              placeholder="Enter CAC Number"
-              name={'CAC'}
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.CAC && errors.CAC && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.CAC}
-              </div>
-            )}
-          </div>
-
-          <div className="w-full flex-col h-full flex">
-            <PrimaryInput
-              size="lg"
-              type="text/number"
-              value={values.TIN}
-              variant="coloured"
-              label="Tax Identification Number (TIN)"
-              placeholder="Enter Tax Identification Number"
-              name={'TIN'}
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.TIN && errors.TIN && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.TIN}
-              </div>
-            )}
-          </div>
+      <div className="grid lg:grid-cols-2 gap-3">
+        <div className="w-full h-full flex-col  flex">
+          <PrimaryInput
+            size="lg"
+            variant="coloured"
+            type="text"
+            value={values.businessName}
+            label="Name Of Business"
+            placeholder="Enter Business Name"
+            name="businessName"
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.businessName && errors.businessName && (
+            <div className="text-[#D0342C] font-[400] text-[14px] ">
+              {errors.businessName}
+            </div>
+          )}
         </div>
-        <div className="flex flex-col h-full items-start  w-full">
-          <div className="w-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              value={values.businessOwnersName}
-              variant="coloured"
-              label="Business Owners Name"
-              placeholder="Enter Business Owners Name"
-              name={'businessOwnersName'}
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.businessOwnersName && errors.businessOwnersName && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.businessOwnersName}
-              </div>
-            )}
-          </div>
+        <div className="w-full flex-col flex">
+          <PrimaryInput
+            size="lg"
+            value={values.businessOwnersName}
+            variant="coloured"
+            label="Business Owners Name"
+            placeholder="Enter Business Owners Name"
+            name={"businessOwnersName"}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.businessOwnersName && errors.businessOwnersName && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.businessOwnersName}
+            </div>
+          )}
+        </div>
+        <div className="w-full h-full flex-col flex">
+          <Select
+            onSelect={(option) => {
+              handleChange({
+                target: { name: "merchantCategory", value: option },
+              });
+            }}
+            variant="coloured"
+            value={values.merchantCategory}
+            label="Merchant Category"
+            placeholder="Select Mechant category"
+            options={options}
+            name="merchantCategory"
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.merchantCategory && errors.merchantCategory && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.merchantCategory}
+            </div>
+          )}
+        </div>
 
-          <div className="w-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              variant="coloured"
-              type="text/number"
-              value={values.homeAddress}
-              label="Home Address"
-              placeholder="Enter Home Address"
-              name={'homeAddress'}
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.homeAddress && errors.homeAddress && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.homeAddress}
-              </div>
-            )}
-          </div>
+        <div className="w-full flex-col flex">
+          <PrimaryInput
+            size="lg"
+            variant="coloured"
+            type="text/number"
+            value={values.homeAddress}
+            label="Home Address"
+            placeholder="Enter Home Address"
+            name={"homeAddress"}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.homeAddress && errors.homeAddress && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.homeAddress}
+            </div>
+          )}
+        </div>
+        <div className="w-full h-full flex-col flex">
+          <PrimaryInput
+            size="lg"
+            type="text/number"
+            variant="coloured"
+            label="Mechant Location"
+            value={values.merchantLocation}
+            placeholder="Enter Merchant Location"
+            name="merchantLocation"
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.merchantLocation && errors.merchantLocation && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.merchantLocation}
+            </div>
+          )}
+        </div>
+        <div className="w-full flex-col flex">
+          <PrimaryInput
+            size="lg"
+            value={values.phoneNumber}
+            variant="coloured"
+            type="number"
+            label="Phone Number"
+            placeholder="Enter Phone Number"
+            name={"phoneNumber"}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.phoneNumber && errors.phoneNumber && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.phoneNumber}
+            </div>
+          )}
+        </div>
+        <div className="w-full h-full flex-col flex">
+          <PrimaryInput
+            size="lg"
+            type="number"
+            variant="coloured"
+            label="CAC Number"
+            value={values.CAC}
+            placeholder="Enter CAC Number"
+            name={"CAC"}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.CAC && errors.CAC && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.CAC}
+            </div>
+          )}
+        </div>
+        <div className="w-full flex-col flex">
+          <PrimaryInput
+            size="lg"
+            type="phone"
+            value={values.businessPhoneNumber}
+            variant="coloured"
+            label="Business Phone Number"
+            placeholder="Enter Business Phone Number"
+            name={"businessPhoneNumber"}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
 
-          <div className="w-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              value={values.phoneNumber}
-              variant="coloured"
-              type="number"
-              label="Phone Number"
-              placeholder="Enter Phone Number"
-              name={'phoneNumber'}
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.phoneNumber && errors.phoneNumber && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.phoneNumber}
-              </div>
-            )}
-          </div>
+          {touched.businessPhoneNumber && errors.businessPhoneNumber && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.businessPhoneNumber}
+            </div>
+          )}
+        </div>
 
-          <div className="w-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              type="phone"
-              value={values.businessPhoneNumber}
-              variant="coloured"
-              label="Business Phone Number"
-              placeholder="Enter Business Phone Number"
-              name={'businessPhoneNumber'}
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-
-            {touched.businessPhoneNumber && errors.businessPhoneNumber && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.businessPhoneNumber}
-              </div>
-            )}
-          </div>
+        <div className="w-full flex-col h-full flex">
+          <PrimaryInput
+            size="lg"
+            type="text/number"
+            value={values.TIN}
+            variant="coloured"
+            label="Tax Identification Number (TIN)"
+            placeholder="Enter Tax Identification Number"
+            name={"TIN"}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.TIN && errors.TIN && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.TIN}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -222,7 +217,7 @@ export const OnboardingForm2 = (props: Props) => {
         <p className="w-full text-start items-start my-3 font-manrope font-bold text-[#050404] text-[20px] leading-[27.31px]">
           Business Account Details
         </p>
-        <div className="flex flex-row items-start gap-3 h-full w-full">
+        <div className="grid w-full lg:grid-cols-2 gap-3">
           <div className="w-full flex-col flex">
             <PrimaryInput
               size="lg"
@@ -231,7 +226,7 @@ export const OnboardingForm2 = (props: Props) => {
               variant="coloured"
               label="Account Name"
               placeholder="Enter Account Name"
-              name={'accountName'}
+              name={"accountName"}
               onChange={handleChange}
               onBlur={handleBlur}
             />
@@ -250,7 +245,7 @@ export const OnboardingForm2 = (props: Props) => {
               variant="coloured"
               label="Account Number"
               placeholder="Enter Account Number"
-              name={'accountNumber'}
+              name={"accountNumber"}
               onChange={handleChange}
               onBlur={handleBlur}
             />
@@ -260,13 +255,12 @@ export const OnboardingForm2 = (props: Props) => {
               </div>
             )}
           </div>
-        </div>
-        <div className="flex flex-row justify-end  w-full items-end  gap-3 ">
+
           <div className="w-full flex-col flex">
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: 'merchantCategory', value: option },
+                  target: { name: "merchantCategory", value: option },
                 });
               }}
               value={values.selectBank}
@@ -297,7 +291,7 @@ export const OnboardingForm2 = (props: Props) => {
         <p className="w-full text-start items-start my-3 font-manrope font-[700] text-[#050404] text-[20px] leading-[27.31px]">
           Business Working Days
         </p>
-        <div className="flex flex-row items-start gap-3 h-auto w-full">
+        <div className="grid w-full lg:grid-cols-2 gap-3">
           <div className="w-full flex-col flex">
             <PrimaryInput
               size="lg"
@@ -334,13 +328,12 @@ export const OnboardingForm2 = (props: Props) => {
               </div>
             )}
           </div>
-        </div>
-        <div className="flex flex-row items-start gap-3  h-auto w-full">
+
           <div className="w-full flex-col flex">
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: 'merchantCategory', value: option },
+                  target: { name: "merchantCategory", value: option },
                 });
               }}
               variant="coloured"
@@ -364,7 +357,7 @@ export const OnboardingForm2 = (props: Props) => {
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: 'merchantCategory', value: option },
+                  target: { name: "merchantCategory", value: option },
                 });
               }}
               variant="coloured"
@@ -389,7 +382,7 @@ export const OnboardingForm2 = (props: Props) => {
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: 'merchantCategory', value: option },
+                  target: { name: "merchantCategory", value: option },
                 });
               }}
               variant="coloured"
@@ -415,7 +408,7 @@ export const OnboardingForm2 = (props: Props) => {
         <p className="w-full text-start items-start my-3 font-manrope font-[700] text-[#050404] text-[20px] leading-[27.31px]">
           Product /Service Details
         </p>
-        <div className="flex flex-row items-start gap-3 h-auto w-full">
+        <div className="grid w-full lg:grid-cols-2 gap-3">
           <div className="w-full flex-col flex">
             <PrimaryInput
               size="lg"
@@ -454,13 +447,12 @@ export const OnboardingForm2 = (props: Props) => {
               </div>
             )}
           </div>
-        </div>
-        <div className="flex flex-row items-end justify-end w-full gap-3 ">
+
           <div className="w-full flex-col flex-[50%] flex">
             <Select
               onSelect={(option) => {
                 handleChange({
-                  target: { name: 'merchantCategory', value: option },
+                  target: { name: "merchantCategory", value: option },
                 });
               }}
               variant="coloured"
@@ -494,7 +486,7 @@ export const OnboardingForm2 = (props: Props) => {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   value={values.quantityOfProduct}
-                  className=" w-[20px] h-[48px] border-y border-y-gray shadow-sm bg-white text-gray "
+                  className=" w-[20px] h-[35px] lg:h-[48px] border-y border-y-gray shadow-sm bg-white text-gray "
                 />
                 <OperatorButton variant="green">+</OperatorButton>
               </div>
@@ -506,8 +498,7 @@ export const OnboardingForm2 = (props: Props) => {
               )}
             </div>
           </div>
-        </div>
-        <div className="flex flex-row items-start gap-3 h-auto w-full">
+
           <div className="w-full flex-col flex">
             <PrimaryInput
               size="lg"
@@ -563,43 +554,38 @@ export const OnBoardingSuccess = (props: Props) => {
   return (
     <div className="flex flex-col h-full  font-manrope justify-center items-center w-full">
       <div
-        className="flex flex-col h-full w-full items-center my-6"
-        style={{ margin: '5rem 0rem 2rem 0rem' }}
+        className="flex flex-col my-[2rem]  h-full w-full items-center lg:my-6"
+        // style={{ margin: "5rem 0rem 2rem 0rem" }}
       >
-        <Image src={successTick} alt="" className="w-[105px] h-[105px]" />
+        <Image
+          src={successTick}
+          alt=""
+          className="lg:w-[105px] h-[80px] w-[80px] lg:h-[105px]"
+        />
       </div>
 
-      <span
-        className="h-[56px] text-[32px] mb-5 gap-2 text-green font-bold leading-[44px]"
-        style={{ margin: '2rem 0rem 3rem 0rem' }}
-      >
+      <span className="h-auto lg:h-[56px] my-[2rem]  text-[24px] lg:text-[32px]  text-center gap-2 text-green font-bold leading-[35px] lg:leading-[44px]">
         Congratulations
-        <span className="h-[56px] text-[40px] font-bold leading-[56px]">
+        <span className="h-auto lg:h-[56px] text-[30px] lg:text-[40px] font-bold leading-[35px] lg:leading-[56px]">
           AYZ MALL
         </span>
       </span>
 
-      <div className="w-[994px] flex flex-col items-center ">
-        <p className="text-text-black leading-[36px] text-[24px] font-[500]">
+      <div className="lg:w-[994px] w-full  flex flex-col items-center ">
+        <p className="text-text-black text-center text-[16px] leading-[18px] lg:leading-[36px] lg:text-[24px] font-[500]">
           You have been successfully onboarded, your TIN ID with your green
           certificate has been sent to your email
         </p>
-        <p className="text-green font-bold text-[32px] leading-[44.8]">
+        <p className="text-green font-bold text-[24px] leading-[30px] lg:text-[32px] lg:leading-[44.8px]">
           TIN ID - 1965387024
         </p>
       </div>
 
-      <div
-        className="flex flex-col my-5 w-fit "
-        style={{ margin: '5rem 0rem 3rem 0rem' }}
-      >
+      <div className="flex flex-col mt-[5rem] mb-[3rem] w-fit ">
         <PrimaryButton variant="transparent">Choose Package</PrimaryButton>
       </div>
 
-      <div
-        className="flex flex-row w-full justify-center items-center "
-        style={{ gap: '4rem' }}
-      >
+      <div className="flex flex-col gap-[2rem] lg:gap-[4rem] lg:flex-row w-full justify-center items-center ">
         <OnboardingCard
           featureText="This includes a simpler versions of:"
           title="Basic/Simple ERP Package"

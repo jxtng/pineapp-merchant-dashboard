@@ -18,7 +18,7 @@ const SlideShow = ({
   }, [slides.length, setCurrentSlide]);
   return (
     <div className="relative w-full flex flex-col items-center">
-      <div className="w-[60%] my-5 overflow-hidden text-center">
+      <div className="lg:w-[60%] w-full my-2 lg:my-5 overflow-hidden text-center">
         <div
           className="flex transition-transform duration-1000 "
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -29,7 +29,7 @@ const SlideShow = ({
               className="w-full flex-shrink-0 inline-block"
               style={{ minWidth: "100%" }}
             >
-              <p className="text-[32px] leading-[48px] break-words font-[400] text-text-black">
+              <p className="lg:text-[32px] text-[20px] leading-[24px] lg:leading-[48px] break-words font-[400] text-text-black">
                 {slide}
               </p>
             </div>

@@ -42,18 +42,11 @@ const Select = ({
   };
 
   return (
-    <div
-      ref={divRef}
-      className="relative flex-1 w-full space-y-2 text-Neutral-Ink"
-    >
+    <div ref={divRef} className="relative flex-1 space-y-2 text-Neutral-Ink">
       {label && (
         <small
           className={classNames(
-            size === 'sm'
-              ? 'text-[12px] leading-[18px]'
-              : size === 'md'
-              ? 'text-sm'
-              : 'text-[15px] leading-[22.4px]',
+            'text-[12px] leading-[18px] lg:text-[15px] lg:leading-[22.4px]',
             labelVariant === 'coloured' ? 'text-green ' : 'text-text-black'
           )}
         >
@@ -62,10 +55,8 @@ const Select = ({
       )}
       <button
         className={classNames(
-          variant === 'coloured'
-            ? ' bg-input-green h-[3rem]'
-            : 'border-gray h-[3.5rem]',
-          'relative border-[1px] rounded-[4px] w-full text-gray p-2 outline-none text-left flex gap-1 items-center pr-7'
+          variant === 'coloured' ? ' bg-input-green ' : 'border-gray ',
+          'relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left'
         )}
         onClick={handleClick}
         type="button"

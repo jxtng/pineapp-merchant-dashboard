@@ -17,27 +17,33 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
     <div className="flex flex-col min-h-screen h-full font-manrope items-center justify-center  overflow-hidden w-full relative bg-[#F3FCFC]">
       <Image
         alt=""
-        className="absolute overflow-hidden left-0 bottom-0"
+        className="absolute overflow-hidden -left-8 bottom-0 lg:left-0 lg:bottom-0 h-[150px] w-[150px] lg:h-auto lg:w-auto "
         src={bgPattern}
       />
       <Image
         alt=""
-        className="absolute overflow-hidden right-0 bottom-0"
+        className="absolute overflow-hidden -right-8 bottom-0 h-[150px] w-[150px] lg:h-auto lg:w-auto  lg:right-0 lg:bottom-0"
         src={bgPattern2}
       />
 
       <Image
         alt=""
-        className="absolute overflow-hidden left-[25%] top-0"
+        className="absolute overflow-hidden w-[100px] h-[100px] lg:w-auto lg:h-auto left-[22%] lg:left-[25%] -top-8 lg:top-0"
         src={bgPattern3}
       />
       <Image
         alt=""
-        className="absolute overflow-hidden right-[25%] top-0"
+        className="absolute overflow-hidden right-[22%] lg:right-[25%] lg:top-0 -top-8 w-[100px] h-[100px] lg:w-auto lg:h-auto"
         src={bgPattern3}
       />
-      {logo && <Image alt="" className="   my-[2.3rem]" src={logo} />}
-      <div className="flex mb-[5rem]  px-[5%] flex-col w-full items-center h-full overflow-hidden">
+      {logo && (
+        <Image
+          alt=""
+          className="my-[1rem] lg:my-[2.3rem] lg:w-auto h-[80px] w-[80px] lg:h-auto"
+          src={logo}
+        />
+      )}
+      <div className="flex mb-[5rem]  lg:px-[5%] flex-col w-full items-center h-full overflow-hidden">
         {children}
       </div>
     </div>

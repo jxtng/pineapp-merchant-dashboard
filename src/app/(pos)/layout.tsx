@@ -1,14 +1,17 @@
-export default function PosLayout({
-  children, // will be a page or nested layout
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <section>
-      {/* Include shared UI here e.g. a header or sidebar */}
-      <nav></nav>
+"use client";
+import DashBoardLayout from "@/src/components/layouts/DashBoardLayout";
+import React from "react";
 
-      {children}
-    </section>
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body>
+        <DashBoardLayout>{children}</DashBoardLayout>
+      </body>
+    </html>
   );
 }
