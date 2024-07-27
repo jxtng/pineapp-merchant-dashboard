@@ -3,8 +3,8 @@ import './globals.css';
 import { Provider } from 'jotai';
 
 export const metadata: Metadata = {
-  title: "pineapp",
-  description: "Customer sales support",
+  title: 'pineapp',
+  description: 'Customer sales support',
 };
 
 export default function RootLayout({

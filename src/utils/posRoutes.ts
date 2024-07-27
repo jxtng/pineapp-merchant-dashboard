@@ -1,0 +1,138 @@
+
+import booking from "@/src/assets/dashboardIcons/booking.svg"
+import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg"
+import fileFill from "@/src/assets/dashboardIcons/file.svg"
+import foodIcon from "@/src/assets/dashboardIcons/food-menu.svg"
+import invoice from "@/src/assets/dashboardIcons/invoice.svg"
+import logout from "@/src/assets/dashboardIcons/logout.svg"
+import peopleFill from "@/src/assets/dashboardIcons/people-fill.svg"
+import readyStock from "@/src/assets/dashboardIcons/ready-stock.svg"
+import settingsFill from "@/src/assets/dashboardIcons/settings.svg"
+import teaTime from "@/src/assets/dashboardIcons/tea-time.svg"
+
+
+
+
+export const adminSidebarLinksList = [
+    {
+
+    title: "Dashboard",
+    href: "/home",
+    page: "Dashboard",
+        icon: HomeIcon,
+    divider:true,
+  },
+  {
+    title: "Menu",
+    href: "#",
+    page: "Menu",
+      icon: foodIcon,
+    divider:true
+  },
+  {
+    title: "Order/Table",
+    href: "#",
+    page: "Onboarded Merchants",
+      icon: teaTime,
+    divider:true
+  },
+  {
+    title: "Inventory",
+    href: "#",
+    page: "Inventory",
+      icon: readyStock,
+    divider:true
+  },
+  {
+    title: "Reservation",
+    href: "#",
+    page: "Reservation",
+      icon: booking,
+    divider:true
+  },
+  {
+    title: "Staff",
+      href: "#",
+    page: "Staff",
+      icon: peopleFill,
+    divider:true
+    },
+    {
+    title: "Report",
+    href: "#",
+        icon: fileFill,
+        page: "Report",
+    divider:true
+    }, {
+    title: "Settings",
+    href: "#",
+        icon: settingsFill,
+        page: "Settings",
+    divider:false
+    },
+ {
+    title: "Logout",
+    href: "#",
+     icon: logout,
+    divider:false
+  },
+];
+
+
+export const merchantSidebarLinksList  = [
+  {
+    title: "Dashboard",
+    href: "/home",
+    page: "Dashboard",
+        icon: HomeIcon,
+     divider:true
+    },
+   {
+    title: "Stock Manager",
+    href: "#",
+    page: "SStock Manager",
+      icon: foodIcon,
+     divider:true
+  },
+  {
+    title: "e-Invoice",
+    href: "#",
+    page: "e-Invoice",
+      icon: invoice,
+     divider:true
+  },
+  {
+    title: "Purchase Tax",
+    href: "#",
+    page: "Purchase Tax",
+      icon: readyStock,
+     divider:true
+  },
+  {
+    title: "Staff",
+    href: "#",
+    page: "Staff",
+      icon: peopleFill,
+     divider:true
+  },
+  {
+    title: "Report",
+    href: "#",
+    page: "Report",
+      icon: fileFill,
+     divider:true
+    },
+   {
+    title: "Settings",
+    href: "#",
+    page: "Settings",
+      icon: settingsFill,
+     divider:false
+  },
+  {
+    title: "Logout",
+    href: "#",
+      icon: logout,
+    divider:false
+  },
+];

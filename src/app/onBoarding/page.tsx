@@ -75,7 +75,7 @@ export default function OnboardingPage() {
                   }
                   className="btn btn-primary z-30"
                 >
-                  {currentStep < 1 ? "Click to Proceed" : "Proceed"}
+                  {currentStep < 1 ? 'Click to Proceed' : 'Proceed'}
                 </PrimaryButton>
               </div>
             )}

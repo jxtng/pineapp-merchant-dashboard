@@ -62,6 +62,7 @@ const Select = ({
         type="button"
         name={name}
       >
+        {props?.icon && props?.icon}
         {value?.label ? (
           <span className="text-[#333333]">{value?.label}</span>
         ) : (
@@ -72,7 +73,7 @@ const Select = ({
       {props?.error && <small className="text-red-400">{props?.error}</small>}
       {showOptions && (
         <div
-          className="absolute top-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50 w-full"
+          className="absolute top-full w-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50"
           ref={dropdownRef}
         >
           {options?.map((option, index) =>

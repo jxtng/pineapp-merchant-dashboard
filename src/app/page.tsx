@@ -1,18 +1,18 @@
-"use client";
-import Link from "next/link";
-import { useState } from "react";
-import { PrimaryButton } from "../components/button/button";
-import { OnBoardingLayout } from "../components/layouts/onBoardingLayout";
-import { useModal } from "../components/modals/modal";
-import SlideIndicator from "../components/slide/slideIndicator";
-import SlideShow from "../components/slide/slider";
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import { useModal } from '../components/modals/modal';
+import { OnBoardingLayout } from '../components/layouts/onBoardingLayout';
+import SlideShow from '../components/slide/slider';
+import { PrimaryButton } from '../components/button/button';
+import SlideIndicator from '../components/slide/slideIndicator';
 
 export default function Home() {
   const { isOpen, openModal, closeModal } = useModal();
   const slideData = [
     "Follow the steps to complete the process. Don't worry, it's totally free.",
-    "Simplify Your Business & Support Enugu with the Purchase Tax Software.",
-    "Effortless Purchase Tax Compliance. Automate Tax Collection & Reporting with the Purchase Tax Software.",
+    'Simplify Your Business & Support Enugu with the Purchase Tax Software.',
+    'Effortless Purchase Tax Compliance. Automate Tax Collection & Reporting with the Purchase Tax Software.',
   ];
 
   const [currentSlide, setCurrentSlide] = useState<number>(0);
