@@ -1,41 +1,71 @@
-import { addCommasToNumber, classNames } from '@/src/utils/function';
-import Image from 'next/image';
-import React from 'react';
+import { addCommasToNumber, classNames } from "@/src/utils/function";
+import Image from "next/image";
+import React from "react";
+import TinyBarChart from "../charts/bars/charts";
 interface CardProps {
-  variant?: 'chairman' | 'admin' | 'merchant';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "chairman" | "admin" | "merchant";
+  styles?: string;
   tag?: string | number;
   amount?: number;
   date?: string | number;
   currency?: string;
   icon?: string;
+  tagColor?: string;
+  amountColor?: string;
+  dateColor?: string;
+  color?: string | number;
+  uData?: number[];
+  xLabels?: string[];
 }
 
 export const ChairmanStatCard: React.FC<CardProps> = ({
   variant,
-  size,
+  styles,
   date,
   amount = 0,
   currency,
   tag,
   icon,
+  amountColor,
+  dateColor,
+  color,
+  xLabels,
+  uData,
+  tagColor,
 }) => {
   return (
-    <div className="w-full relative bg-transparent flex flex-col items-start font-manrope justify-between  p-4 lg:max-w-[287.93px] h-[140.03px]  rounded-[7.4px] border-[0.74px] border-green">
-      <div className="text-green font-medium text-[14.8px] leading-[20.22px]">
+    <div
+      className={`w-full relative ${
+        color ? color : "bg-transparent"
+      }  flex flex-col items-start font-manrope justify-between  p-4 ${
+        styles ? styles : "lg:max-w-[287.93px] h-[140.03px] "
+      }   rounded-[7.4px] border-[0.74px] border-green`}
+    >
+      <div
+        className={` ${
+          tagColor ? tagColor : "text-green"
+        } font-medium text-[14.8px] leading-[20.22px]`}
+      >
         {tag}
       </div>
-      <div className="font-manrope font-bold text-[23.68px] leading-[32.5px]">
+      <div
+        className={`font-manrope font-bold text-[23.68px] leading-[32.5px] ${
+          amountColor ? amountColor : "text-text-black"
+        }`}
+      >
         {currency} {addCommasToNumber(amount)}
       </div>
-      <div className="font-manrope font-medium text-[11.84px] leading-[16.18px] ">
-        {date}
+      <div className="font-manrope font-medium flex flex-row w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
+        <p className={`${dateColor ? dateColor : "text-text-black"} py-4`}>
+          {date}
+        </p>
+        {uData && xLabels && <TinyBarChart uData={uData} xLabels={xLabels} />}
       </div>
       {icon && ( // Only render the Image if icon is defined
         <Image
           className={classNames(
-            amount <= 0 ? 'saturate-0' : '',
-            'flex h-auto w-auto flex-col absolute right-[10px] top-[30px] mt-4'
+            amount <= 0 ? "saturate-0" : "",
+            "flex h-auto w-auto flex-col absolute right-[10px] top-[30px] mt-4"
           )}
           alt="icon"
           src={icon}
