@@ -42,12 +42,11 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
       const route = pathname.startsWith("/") ? pathname.substring(1) : pathname;
       setRouteName(route);
 
-      const links =
-        route === "admin"
-          ? adminSidebarLinksList
-          : route === "merchant"
-          ? merchantSidebarLinksList
-          : sidebarLinksList;
+      const links = route.includes("admin")
+        ? adminSidebarLinksList
+        : route.includes("merchant")
+        ? merchantSidebarLinksList
+        : sidebarLinksList;
 
       setSidebarLinks(links);
     }
