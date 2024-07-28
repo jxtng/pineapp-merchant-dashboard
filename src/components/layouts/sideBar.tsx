@@ -40,7 +40,12 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
   useEffect(() => {
     if (pathname) {
       const route = pathname.startsWith("/") ? pathname.substring(1) : pathname;
-      setRouteName(route);
+
+      const routeFixedName = route.includes("admin")
+        ? setRouteName("admin")
+        : route.includes("merchant")
+        ? setRouteName("merchant")
+        : setRouteName("super");
 
       const links = route.includes("admin")
         ? adminSidebarLinksList
@@ -59,11 +64,11 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
       setCurrentPage(pageName);
     }
   }, [pathname, sidebarLinks, setCurrentPage]);
-
+  console.log(routeName);
   return (
     <aside
       className={`fixed z-20 top-0 h-screen w-min xxl:w-[10.6875rem] px-2 xxl:px-[1.6875rem] bg-green ${
-        routeName === "admin" || "merchant"
+        routeName === "admin" || routeName === "merchant"
           ? "rounded-br-[0rem] rounded-tr-[0rem] "
           : "rounded-br-[1.875rem] rounded-tr-[1.875rem] "
       } text-white overflow-y-auto py-[20%] lg:py-10 xxl:py-20 flex flex-col justify-between gap-4`}
@@ -71,7 +76,11 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
       <div className="flex-1 max-h-[90vh] overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
         <Image
           className="flex h-auto w-auto max-w-[87px] mx-auto"
-          src={routeName === "admin" || "merchant" ? logoImg2 : logoImg}
+          src={
+            routeName === "admin" || routeName === "merchant"
+              ? logoImg2
+              : logoImg
+          }
           alt="Enugu SIRS"
         />
         <div className="space-y-0.5">
@@ -88,9 +97,9 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
               <Link href={link.href}>
                 <div className="flex items-center flex-col text-xs xxl:text-base">
                   <div
-                    className={`rounded-full relative ${
+                    className={`rounded-full w-[1.8575rem] h-[1.8575rem] relative ${
                       index !== sidebarLinks?.length - 1 && "bg-[#fff]"
-                    } w-auto h-auto p-3`}
+                    } w-auto h-auto p-2`}
                   >
                     {rangeNumber && (
                       <div className="absolute top-0 left-[80%] rounded-full w-6 h-6 bg-red-500 items-center text-center text-[#fff]">
@@ -100,7 +109,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
                     <Image
                       src={link.icon}
                       alt={link.title}
-                      className="w-[1.8575rem] h-[1.8575rem]"
+                      className="w-auto h-auto"
                     />
                   </div>
                   <span className="hidden lg:block mt-0.5">{link.title}</span>
