@@ -7,7 +7,7 @@ type Props = {
 
 function LineChartlayout({ children }: Props) {
   return (
-    <div className="p-5 w-full  border-[1px] font-manrope border-[#FD7634] bg-[#fff] rounded-md">
+    <div className="p-5 w-full gap-5 border-[1px] font-manrope border-[#FD7634] bg-[#fff] rounded-md">
       <div className="flex flex-row items-start justify-between">
         <div className="flex flex-col gap-3 w-full">
           <p className="text-[25px] font-[500] leading-[37.5px]">OverView</p>
@@ -32,6 +32,9 @@ function LineChartlayout({ children }: Props) {
           <PlainButton active={false}>Weekly</PlainButton>
           <PrimaryButton variant="transparent">Download</PrimaryButton>
         </div>
+      </div>
+      <div>
+        {children}
       </div>
     </div>
   );

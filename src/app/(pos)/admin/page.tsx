@@ -2,6 +2,7 @@
 
 import blackdollar from "@/src/assets/dashboardIcons/black-dollar.svg";
 import LineChartlayout from "@/src/components/charts/lines/layout";
+import { GridLinesChart } from "@/src/components/charts/lines/lines";
 import DishLayout from "@/src/components/layouts/dishLayout";
 import { ChairmanStatCard } from "@/src/components/statCards/card";
 import { DishCard } from "@/src/components/statCards/dishCard";
@@ -57,8 +58,8 @@ export default function AdminHome() {
           </DishLayout>
         </section>
         <section>
-          <LineChartlayout >
-
+          <LineChartlayout>
+            <GridLinesChart />
           </LineChartlayout>
         </section>
       </article>

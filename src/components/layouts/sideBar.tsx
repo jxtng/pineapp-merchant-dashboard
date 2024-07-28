@@ -64,7 +64,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
       setCurrentPage(pageName);
     }
   }, [pathname, sidebarLinks, setCurrentPage]);
-  console.log(routeName);
+
   return (
     <aside
       className={`fixed z-20 top-0 h-screen w-min xxl:w-[10.6875rem] px-2 xxl:px-[1.6875rem] bg-green ${
