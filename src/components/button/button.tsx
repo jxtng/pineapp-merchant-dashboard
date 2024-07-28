@@ -86,3 +86,29 @@ ${
     </button>
   );
 };
+
+export const PlainButton = ({
+  disabled,
+  onClick,
+  active,
+  children,
+}: {
+  active?: boolean;
+  disabled?: boolean;
+  onClick?: () => void;
+  children?: React.ReactNode;
+}) => {
+  return (
+    <button
+      className={` ${
+        active
+          ? "bg-light-green hover:bg-green text-white px-[40px] "
+          : " bg-transparent text-text-black px-[10px]"
+      }  border-none font-medium lg:h-[3.5rem] h-[3rem] text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center  justify-center flex-col text-center`}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {children}
+    </button>
+  );
+};

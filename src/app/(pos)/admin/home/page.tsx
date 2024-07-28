@@ -1,6 +1,7 @@
 "use client";
 
 import blackdollar from "@/src/assets/dashboardIcons/black-dollar.svg";
+import LineChartlayout from "@/src/components/charts/lines/layout";
 import DishLayout from "@/src/components/layouts/dishLayout";
 import { ChairmanStatCard } from "@/src/components/statCards/card";
 import { DishCard } from "@/src/components/statCards/dishCard";
@@ -31,7 +32,7 @@ export default function AdminHome() {
 
           {/* stat card view */}
         </section>
-        <section className="grid grid-cols-1 md:grid-cols-2  gap-4">
+        <section className="grid grid-cols-1 my-3 md:grid-cols-2  gap-4">
           <DishLayout text="See All" title="Popular Dishes">
             {dishMenuItems.map((values, i) => (
               <DishCard
@@ -54,6 +55,11 @@ export default function AdminHome() {
               />
             ))}
           </DishLayout>
+        </section>
+        <section>
+          <LineChartlayout >
+
+          </LineChartlayout>
         </section>
       </article>
     </>
