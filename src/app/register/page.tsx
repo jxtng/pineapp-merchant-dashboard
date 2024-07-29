@@ -13,12 +13,12 @@ import { FormEvent, useState } from 'react';
 import * as Yup from 'yup';
 
 const validationSchema = Yup.object().shape({
-  merchant_category: Yup.object().required('Please Select a category'),
+  merchant_category: Yup.string().required('Please Select a category'),
   phone_number: Yup.string()
     .required()
     .matches(/^[0-9]+$/, 'Must be only digits')
-    .min(9, 'Must be exactly 9 digits')
-    .max(9, 'Must be exactly 9 digits')
+    .min(10, 'Must be exactly 10 digits')
+    .max(10, 'Must be exactly 10 digits')
     .required('Phone Number is required'),
   password: Yup.string().required('Password is required'),
   confirm_password: Yup.string()
@@ -38,6 +38,7 @@ export default function Register() {
     validationSchema: validationSchema,
     onSubmit: (values) => {
       // TODO: Implement form submission logic
+      console.log({ values });
       setPhoneNumber(values.phone_number);
       router.push('/verify');
     },
@@ -71,7 +72,7 @@ export default function Register() {
           size="lg"
           value={formik.values.merchant_category}
           onSelect={(val: any) =>
-            formik.setFieldValue('merchant_category', val)
+            formik.setFieldValue('merchant_category', val.value)
           }
           options={merchantCategories}
           placeholder="Choose Business Category"

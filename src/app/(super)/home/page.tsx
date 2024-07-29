@@ -1,62 +1,64 @@
-"use client";
+'use client';
 
-import downloadIcon from "@/src/assets/dashboardIcons/download-circle.svg";
-import filterIcon from "@/src/assets/dashboardIcons/filter.svg";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import { useModal } from "@/src/components/modals/modal";
-import Select from "@/src/components/select/select";
-import { ChairmanStatCard } from "@/src/components/statCards/card";
-import Table from "@/src/components/table/Table";
-import TCell from "@/src/components/table/TCell";
-import Thead from "@/src/components/table/Thead";
-import { merchantCategories, stores } from "@/src/utils/mockdata";
-import Image from "next/image";
-import { useState } from "react";
-import ReactPaginate from "react-paginate";
+import downloadIcon from '@/src/assets/dashboardIcons/download-circle.svg';
+import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
+import { PrimaryInput } from '@/src/components/inputs/input';
+import { useModal } from '@/src/components/modals/modal';
+import Select from '@/src/components/select/select';
+import { ChairmanStatCard } from '@/src/components/statCards/card';
+import Table from '@/src/components/table/Table';
+import TCell from '@/src/components/table/TCell';
+import Thead from '@/src/components/table/Thead';
+import { merchantCategories, stores } from '@/src/utils/mockdata';
+import Image from 'next/image';
+import { useState } from 'react';
+import ReactPaginate from 'react-paginate';
 const people = [
   {
-    name: "Lindsay Walton",
-    title: "Front-end Developer",
-    email: "lindsay.walton@example.com",
-    role: "Member",
+    name: 'Lindsay Walton',
+    title: 'Front-end Developer',
+    email: 'lindsay.walton@example.com',
+    role: 'Member',
   },
   {
-    name: "ada Walton",
-    title: "Front-end Developer",
-    email: "lindsay.walton@example.com",
-    role: "Member",
+    name: 'ada Walton',
+    title: 'Front-end Developer',
+    email: 'lindsay.walton@example.com',
+    role: 'Member',
   },
   {
-    name: "obi Walton",
-    title: "Front-end Developer",
-    email: "lindsay.walton@example.com",
-    role: "Member",
+    name: 'obi Walton',
+    title: 'Front-end Developer',
+    email: 'lindsay.walton@example.com',
+    role: 'Member',
   },
   // More people...
 ];
+
+const pageSize = 10;
 export default function Home() {
   const [page, setPage] = useState(0);
   const { isOpen, openModal, closeModal } = useModal();
   const stats = [
     {
       amount: 109935.9,
-      date: "20 June 2024",
-      tag: "Daily Commissions Remittance",
+      date: '20 June 2024',
+      tag: 'Daily Commissions Remittance',
     },
     {
       amount: 7209935.9,
-      date: "June 17th - June 23rd",
-      tag: "Weekly Commissions Remittance",
+      date: 'June 17th - June 23rd',
+      tag: 'Weekly Commissions Remittance',
     },
     {
       amount: 24209935.9,
-      date: "June 2024",
-      tag: "Monthly Commissions Remittance",
+      date: 'June 2024',
+      tag: 'Monthly Commissions Remittance',
     },
     {
       amount: 24209935.9,
-      date: "June 2024",
-      tag: "Yearly Commissions Remittance",
+      date: 'June 2024',
+      tag: 'Yearly Commissions Remittance',
     },
   ];
   return (
@@ -117,9 +119,9 @@ export default function Home() {
           headColumns={theader.map((item) => (
             <Thead key={item} text={item} />
           ))}
-          rows={stores.map((store) => (
+          rows={stores.map((store, i) => (
             <tr key={store.id}>
-              <TCell>{store.id}</TCell>
+              <TCell>{page * pageSize + (i + 1)}</TCell>
               <TCell>
                 <button className="underline text-text-black underline-offset-8 font-bold">
                   {store.name}
@@ -137,38 +139,49 @@ export default function Home() {
                 <span className="text-light-green font-bold">{store.eow}</span>
               </TCell>
               <TCell>
-                <span className="font-bold">{store.tin}</span>
+                <span className="font-bold                            ">
+                  {store.tin}
+                </span>
               </TCell>
             </tr>
           ))}
         />
         <ReactPaginate
           breakLabel="..."
-          previousLabel={"← Previous"}
-          nextLabel={"Next →"}
+          previousLabel={'Prev'}
+          nextLabel={'Next'}
           forcePage={page}
           onPageChange={(e) => {
-            setPage(e.selected + 1);
+            console.log({ e });
+            setPage(e.selected);
           }}
-          pageRangeDisplayed={3}
+          pageRangeDisplayed={2}
           pageCount={10}
           renderOnZeroPageCount={null}
-          containerClassName={"pagination"}
-          previousLinkClassName={"pagination__link"}
-          pageLinkClassName={"buttons"}
-          nextLinkClassName={"pagination__link"}
-          disabledClassName={"pagination__link--disabled"}
-          activeClassName={"pagination__link--active"}
+          containerClassName={
+            'flex items-center justify-center pt-8 gap-1.5 font-semibold'
+          }
+          previousLinkClassName={
+            'h-8 min-w-8 bg-white rounded-lg px-2 flex items-center justify-center shadow'
+          }
+          pageLinkClassName={
+            'h-8 min-w-8 bg-white active:bg-green rounded-lg px-2 flex items-center justify-center shadow text-[#333333] transition-all duration-300 ease-in-out'
+          }
+          nextLinkClassName={
+            'h-8 min-w-8 bg-white rounded-lg px-2 flex items-center justify-center shadow'
+          }
+          disabledClassName={'text-[#CCCCCC]'}
+          activeLinkClassName={'!bg-green !text-white'}
         />
       </section>
     </article>
   );
 }
 const theader = [
-  "SN",
-  "Merchant Name",
-  "Merchant Category",
-  "EoD Swipe(₦)",
-  "EoW Swipe(₦)",
-  "C-TTIN ID",
+  'SN',
+  'Merchant Name',
+  'Merchant Category',
+  'EoD Swipe(₦)',
+  'EoW Swipe(₦)',
+  'C-TTIN ID',
 ];
