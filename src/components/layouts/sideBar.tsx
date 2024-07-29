@@ -1,5 +1,7 @@
 import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
 import eInvoice from "@/src/assets/dashboardIcons/food-menu.svg";
+import hamburgerClose from "@/src/assets/dashboardIcons/hamburgerClose.svg";
+import hamburgerOpen from "@/src/assets/dashboardIcons/hamburgerOpen.svg";
 import logoImg2 from "@/src/assets/dashboardIcons/logo2.svg";
 import logout from "@/src/assets/dashboardIcons/logout.svg";
 import onBoarded from "@/src/assets/dashboardIcons/material-symbols.svg";
@@ -20,6 +22,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { sidebarAtom } from "@/src/store/uiAtoms";
 interface SidebarLink {
   title: string;
   href: string;
@@ -40,7 +43,12 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
   useEffect(() => {
     if (pathname) {
       const route = pathname.startsWith("/") ? pathname.substring(1) : pathname;
-      setRouteName(route);
+
+      const routeFixedName = route.includes("admin")
+        ? setRouteName("admin")
+        : route.includes("merchant")
+        ? setRouteName("merchant")
+        : setRouteName("super");
 
       const links = route.includes("admin")
         ? adminSidebarLinksList
@@ -60,18 +68,37 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
     }
   }, [pathname, sidebarLinks, setCurrentPage]);
 
+  // state for sidebar open and close
+  const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
   return (
     <aside
-      className={`fixed z-20 top-0 h-screen w-min xxl:w-[10.6875rem] px-2 xxl:px-[1.6875rem] bg-green ${
-        routeName === "admin" || "merchant"
+      className={`fixed z-20 
+      transition-transform duration-700  lg:translate-x-0
+      ${opensideBar ? "transform -translate-x-full" : "transform translate-x-0"}
+      top-0 h-screen w-min xxl:w-[10.6875rem] px-2 xxl:px-[1.6875rem] bg-green  ${
+        routeName === "admin" || routeName === "merchant"
           ? "rounded-br-[0rem] rounded-tr-[0rem] "
           : "rounded-br-[1.875rem] rounded-tr-[1.875rem] "
       } text-white overflow-y-auto py-[20%] lg:py-10 xxl:py-20 flex flex-col justify-between gap-4`}
     >
+      <button
+        onClick={() => setOpenSideBar(!opensideBar)}
+        className="absolute lg:hidden top-5 left-2"
+      >
+        <Image
+          alt="toggle"
+          className="h-[1.8575rem] w-[1.8575rem]"
+          src={opensideBar ? hamburgerOpen : hamburgerClose}
+        />
+      </button>
       <div className="flex-1 max-h-[90vh] overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
         <Image
           className="flex h-auto w-auto max-w-[87px] mx-auto"
-          src={routeName === "admin" || "merchant" ? logoImg2 : logoImg}
+          src={
+            routeName === "admin" || routeName === "merchant"
+              ? logoImg2
+              : logoImg
+          }
           alt="Enugu SIRS"
         />
         <div className="space-y-0.5">
@@ -88,9 +115,9 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
               <Link href={link.href}>
                 <div className="flex items-center flex-col text-xs xxl:text-base">
                   <div
-                    className={`rounded-full relative ${
+                    className={`rounded-full w-[1.8575rem] h-[1.8575rem] relative ${
                       index !== sidebarLinks?.length - 1 && "bg-[#fff]"
-                    } w-auto h-auto p-3`}
+                    } w-auto h-auto p-2`}
                   >
                     {rangeNumber && (
                       <div className="absolute top-0 left-[80%] rounded-full w-6 h-6 bg-red-500 items-center text-center text-[#fff]">
@@ -100,7 +127,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
                     <Image
                       src={link.icon}
                       alt={link.title}
-                      className="w-[1.8575rem] h-[1.8575rem]"
+                      className="w-auto h-auto"
                     />
                   </div>
                   <span className="hidden lg:block mt-0.5">{link.title}</span>
