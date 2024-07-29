@@ -17,13 +17,17 @@ export const formValidationSchema1 = Yup.object().shape({
     .required("Business phone number is required")
     .matches(/^[0-9]+$/, "Business phone number is not valid"),
 });
-export const formValidationSchema2 = Yup.object().shape({
+
+const bankSchema = Yup.object().shape({
   accountName: Yup.string().required("Account name is required"),
   accountNumber: Yup.string()
     .required("Account number is required")
     .matches(/^[0-9]+$/, "Account number is not valid"),
-
   selectBank: Yup.string().required("Select bank is required"),
+});
+
+export const formValidationSchema2 = Yup.object().shape({
+  banks: Yup.array().of(bankSchema).min(1, "At least one bank is required"),
   workingDaysFrom: Yup.string().required("Working days from is required"),
   workingDaysTo: Yup.string().required("Working days to is required"),
   openingTimeFrom: Yup.string().required("Opening time from is required"),

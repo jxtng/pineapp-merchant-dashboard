@@ -358,6 +358,8 @@ export const OnboardingForm2 = (props: Props) => {
               label="Days (To)"
               placeholder="Friday"
               name="workingDaysTo"
+              onChange={handleChange}
+              onBlur={handleBlur}
             />
             {touched.workingDaysTo && errors.workingDaysTo && (
               <div className="text-[#D0342C] font-[400] text-[14px]">
@@ -445,16 +447,16 @@ export const OnboardingForm2 = (props: Props) => {
               size="lg"
               variant="coloured"
               label="Product/Service Name"
-              placeholder="Monday"
+              placeholder="product Name"
               type="text"
-              value={values.workingDaysFrom}
-              name="workingDaysFrom"
+              value={values.productName}
+              name="productName"
               onChange={handleChange}
               onBlur={handleBlur}
             />
-            {touched.workingDaysFrom && errors.workingDaysFrom && (
+            {touched.productName && errors.productName && (
               <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.workingDaysFrom}
+                {errors.productName}
               </div>
             )}
           </div>
@@ -464,7 +466,7 @@ export const OnboardingForm2 = (props: Props) => {
               size="lg"
               variant="coloured"
               label="Item Description"
-              placeholder="Friday"
+              placeholder="Description"
               type="text"
               value={values.itemsDescription}
               name="itemsDescription"
