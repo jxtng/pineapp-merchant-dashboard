@@ -1,0 +1,189 @@
+import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
+import eInvoice from "@/src/assets/dashboardIcons/food-menu.svg";
+import hamburgerClose from "@/src/assets/dashboardIcons/hamburgerClose.svg";
+import hamburgerOpen from "@/src/assets/dashboardIcons/hamburgerOpen.svg";
+import logoImg2 from "@/src/assets/dashboardIcons/logo2.svg";
+import logout from "@/src/assets/dashboardIcons/logout.svg";
+import onBoarded from "@/src/assets/dashboardIcons/material-symbols.svg";
+import {
+  default as consumption,
+  default as paye,
+} from "@/src/assets/dashboardIcons/wallet-fill.svg";
+import logoImg from "@/src/assets/logo.png";
+import { currentPageAtom } from "@/src/store/uiAtoms";
+import { classNames } from "@/src/utils/function";
+import {
+  adminSidebarLinksList,
+  merchantSidebarLinksList,
+} from "@/src/utils/posRoutes";
+import { useAtom } from "jotai";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+import { sidebarAtom } from "@/src/store/uiAtoms";
+interface SidebarLink {
+  title: string;
+  href: string;
+  page?: string;
+  icon: any;
+  divider: boolean;
+}
+interface SidebaProps {
+  rangeNumber?: number | string;
+}
+
+const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
+  const pathname = usePathname();
+  const [, setCurrentPage] = useAtom(currentPageAtom);
+  const [routeName, setRouteName] = useState<string>("");
+  const [sidebarLinks, setSidebarLinks] = useState<SidebarLink[]>([]);
+
+  useEffect(() => {
+    if (pathname) {
+      const route = pathname.startsWith("/") ? pathname.substring(1) : pathname;
+
+      const routeFixedName = route.includes("admin")
+        ? setRouteName("admin")
+        : route.includes("merchant")
+        ? setRouteName("merchant")
+        : setRouteName("super");
+
+      const links = route.includes("admin")
+        ? adminSidebarLinksList
+        : route.includes("merchant")
+        ? merchantSidebarLinksList
+        : sidebarLinksList;
+
+      setSidebarLinks(links);
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname) {
+      const pageName =
+        sidebarLinks.find((item) => pathname.includes(item.href))?.page || "";
+      setCurrentPage(pageName);
+    }
+  }, [pathname, sidebarLinks, setCurrentPage]);
+
+  // state for sidebar open and close
+  const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
+  return (
+    <aside
+      className={`fixed z-20 
+      transition-transform duration-700  lg:translate-x-0
+      ${opensideBar ? "transform -translate-x-full" : "transform translate-x-0"}
+      top-0 h-screen w-min xxl:w-[10.6875rem] px-2 xxl:px-[1.6875rem] bg-green  ${
+        routeName === "admin" || routeName === "merchant"
+          ? "rounded-br-[0rem] rounded-tr-[0rem] "
+          : "rounded-br-[1.875rem] rounded-tr-[1.875rem] "
+      } text-white overflow-y-auto py-[20%] lg:py-10 xxl:py-20 flex flex-col justify-between gap-4`}
+    >
+      <button
+        onClick={() => setOpenSideBar(!opensideBar)}
+        className="absolute lg:hidden top-5 left-2"
+      >
+        <Image
+          alt="toggle"
+          className="h-[1.8575rem] w-[1.8575rem]"
+          src={opensideBar ? hamburgerOpen : hamburgerClose}
+        />
+      </button>
+      <div className="flex-1 max-h-[90vh] overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
+        <Image
+          className="flex h-auto w-auto max-w-[87px] mx-auto"
+          src={
+            routeName === "admin" || routeName === "merchant"
+              ? logoImg2
+              : logoImg
+          }
+          alt="Enugu SIRS"
+        />
+        <div className="space-y-0.5">
+          {sidebarLinks.map((link, index) => (
+            <div
+              key={link.title}
+              title={link.title}
+              className={classNames(
+                pathname === link.href ? "bg-light-green" : "",
+                "md:w-full py-3 xxl:py-4 text-center px-2 rounded-lg hover:bg-light-green/80"
+              )}
+              onClick={() => {}}
+            >
+              <Link href={link.href}>
+                <div className="flex items-center flex-col text-xs xxl:text-base">
+                  <div
+                    className={`rounded-full w-[1.8575rem] h-[1.8575rem] relative ${
+                      index !== sidebarLinks?.length - 1 && "bg-[#fff]"
+                    } w-auto h-auto p-2`}
+                  >
+                    {rangeNumber && (
+                      <div className="absolute top-0 left-[80%] rounded-full w-6 h-6 bg-red-500 items-center text-center text-[#fff]">
+                        {rangeNumber}
+                      </div>
+                    )}
+                    <Image
+                      src={link.icon}
+                      alt={link.title}
+                      className="w-auto h-auto"
+                    />
+                  </div>
+                  <span className="hidden lg:block mt-0.5">{link.title}</span>
+                </div>
+              </Link>
+              {link.divider && index !== sidebarLinks.length - 1 && (
+                <div className="h-[1px] mt-3 w-full bg-[#FFFFFF]" />
+              )}
+            </div>
+          ))}
+        </div>
+        <p className="italic text-center text-xs md:text-sm max-w-[7.8125rem]">
+          Powered By PineAppTech All Right Reserved
+        </p>
+      </div>
+    </aside>
+  );
+};
+
+export default SideBar;
+
+const sidebarLinksList: SidebarLink[] = [
+  {
+    title: "Dashboard",
+    href: "/home",
+    page: "Dashboard",
+    icon: HomeIcon,
+    divider: false,
+  },
+  {
+    title: "e-Invoice",
+    href: "#",
+    page: "e-Invoice",
+    icon: eInvoice,
+    divider: false,
+  },
+  {
+    title: "Onboarded Merchants",
+    href: "#",
+    page: "Onboarded Merchants",
+    icon: onBoarded,
+    divider: false,
+  },
+  {
+    title: "Consumption Tax Wallet",
+    href: "#",
+    page: "Wallet",
+    icon: consumption,
+    divider: false,
+  },
+  {
+    title: "PAYE Wallet",
+    href: "#",
+    page: "Wallet",
+    icon: paye,
+    divider: false,
+  },
+  { title: "Logout", href: "#", icon: logout, divider: false },
+];
