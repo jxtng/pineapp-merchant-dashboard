@@ -1,49 +1,67 @@
-'use client';
-import logo from '@/src/assets/logo.png';
-import { PrimaryButton } from '@/src/components/button/button';
-import { OnBoardingLayout } from '@/src/components/layouts/onBoardingLayout';
-import Modal, { useModal } from '@/src/components/modals/modal';
-import { ModalCard } from '@/src/components/modals/modalCard';
-import { StepIndicator } from '@/src/components/step/indicator';
+"use client";
+import logo from "@/src/assets/logo.png";
+import { PrimaryButton } from "@/src/components/button/button";
+import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
+import Modal, { useModal } from "@/src/components/modals/modal";
+import { ModalCard } from "@/src/components/modals/modalCard";
 import {
   OnBoardingForm1,
   OnboardingForm2,
   OnBoardingSuccess,
-} from '@/src/components/onBoarding/onBoarding1';
-import { formDataAtom, OnboardingFormData } from '@/src/utils/formData';
-import { formValidationSchema } from '@/src/utils/validations';
-import { Form, Formik } from 'formik';
-import { useAtom } from 'jotai';
-import { useState } from 'react';
+} from "@/src/components/onBoarding/onBoarding1";
+import { formDataAtom, OnboardingFormData } from "@/src/utils/formData";
+import {
+  formValidationSchema1,
+  formValidationSchema2,
+} from "@/src/utils/validations";
+import { Form, Formik, FormikHelpers } from "formik";
+import { useAtom } from "jotai";
+import { useState } from "react";
+
 export default function OnboardingPage() {
   const [formData, setFormData] = useAtom(formDataAtom);
   const [currentStep, setCurrentStep] = useState(0);
   const { isOpen, openModal, closeModal } = useModal();
 
-  const handleSubmit = (values: OnboardingFormData) => {
-    console.log(values);
+  const handleSubmit = (
+    values: OnboardingFormData,
+    actions: FormikHelpers<OnboardingFormData>
+  ) => {
+    console.log("Form submitted with values:", values);
     setFormData(values);
+    actions.setSubmitting(false);
     nextStep();
   };
 
   const nextStep = () => setCurrentStep((prev) => prev + 1);
 
-  const handleNextClick = (
+  const getValidationSchema = () => {
+    switch (currentStep) {
+      case 0:
+        return formValidationSchema1;
+      case 1:
+        return formValidationSchema2;
+      default:
+        return formValidationSchema1;
+    }
+  };
+
+  const handleNextClick = async (
     validateForm: any,
     setTouched: any,
     values: OnboardingFormData
   ) => {
-    validateForm(values).then((errors: any) => {
-      if (Object.keys(errors).length === 0) {
-        if (currentStep === 0) {
-          openModal();
-        } else {
-          nextStep();
-        }
+    const errors = await validateForm(values);
+    console.log("Validation errors:", errors);
+    if (Object.keys(errors).length === 0) {
+      if (currentStep === 0) {
+        openModal();
       } else {
-        setTouched(errors);
+        nextStep();
       }
-    });
+    } else {
+      setTouched(errors);
+    }
   };
 
   const handleModalConfirm = () => {
@@ -55,12 +73,11 @@ export default function OnboardingPage() {
     <OnBoardingLayout logo={logo}>
       <Formik
         initialValues={formData}
-        validationSchema={formValidationSchema}
+        validationSchema={getValidationSchema()}
         onSubmit={handleSubmit}
       >
         {({ validateForm, setTouched, values }) => (
           <Form className="w-full items-center">
-            {/* <StepIndicator currentStep={currentStep} totalSteps={3} /> */}
             {currentStep === 0 && <OnBoardingForm1 />}
             {currentStep === 1 && <OnboardingForm2 />}
             {currentStep === 2 && <OnBoardingSuccess />}
@@ -75,7 +92,7 @@ export default function OnboardingPage() {
                   }
                   className="btn btn-primary z-30"
                 >
-                  {currentStep < 1 ? 'Click to Proceed' : 'Proceed'}
+                  {currentStep < 1 ? "Click to Proceed" : "Proceed"}
                 </PrimaryButton>
               </div>
             )}

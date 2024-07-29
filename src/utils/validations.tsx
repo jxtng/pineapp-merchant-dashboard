@@ -1,6 +1,6 @@
 import * as Yup from "yup";
 
-export const formValidationSchema = Yup.object().shape({
+export const formValidationSchema1 = Yup.object().shape({
   businessName: Yup.string().required("Business name is required"),
   businessOwnersName: Yup.string().required(
     "Business owner’s name is required"
@@ -16,10 +16,13 @@ export const formValidationSchema = Yup.object().shape({
   businessPhoneNumber: Yup.string()
     .required("Business phone number is required")
     .matches(/^[0-9]+$/, "Business phone number is not valid"),
+});
+export const formValidationSchema2 = Yup.object().shape({
   accountName: Yup.string().required("Account name is required"),
   accountNumber: Yup.string()
     .required("Account number is required")
     .matches(/^[0-9]+$/, "Account number is not valid"),
+
   selectBank: Yup.string().required("Select bank is required"),
   workingDaysFrom: Yup.string().required("Working days from is required"),
   workingDaysTo: Yup.string().required("Working days to is required"),
