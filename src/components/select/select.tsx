@@ -26,6 +26,7 @@ const Select = ({
   onSelect,
   ...props
 }: selectProp) => {
+  const [selected, setSelected] = useState(() => value ?? '');
   const [showOptions, setShowOptions] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const divRef = useRef<HTMLDivElement | null>(null);
@@ -38,11 +39,22 @@ const Select = ({
   };
   const handleOptionClick = (option: Record<string, any>) => {
     setShowOptions(false);
-    onSelect(option);
+    setSelected(option.label);
+    if (onSelect) {
+      onSelect(option);
+    }
   };
 
+  useEffect(() => {
+    if (value) {
+      const selectedOption =
+        options.find((option) => option.value === value) ?? {};
+      setSelected(selectedOption.label);
+    }
+  }, [value]);
+
   return (
-    <div ref={divRef} className="relative flex-1 space-y-2 text-Neutral-Ink">
+    <div ref={divRef} className="relative flex-1 text-Neutral-Ink">
       {label && (
         <small
           className={classNames(
@@ -56,15 +68,15 @@ const Select = ({
       <button
         className={classNames(
           variant === 'coloured' ? ' bg-input-green ' : 'border-gray ',
-          'relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left'
+          'relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left flex items-center gap-2 pr-7'
         )}
         onClick={handleClick}
         type="button"
         name={name}
       >
         {props?.icon && props?.icon}
-        {value?.label ? (
-          <span className="text-[#333333]">{value?.label}</span>
+        {selected ? (
+          <span className="text-[#333333]">{selected}</span>
         ) : (
           <span>{placeholder ?? `Select ${name}`}</span>
         )}
@@ -73,7 +85,7 @@ const Select = ({
       {props?.error && <small className="text-red-400">{props?.error}</small>}
       {showOptions && (
         <div
-          className="absolute top-full w-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50"
+          className="absolute top-full min-w-max w-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50"
           ref={dropdownRef}
         >
           {options?.map((option, index) =>
