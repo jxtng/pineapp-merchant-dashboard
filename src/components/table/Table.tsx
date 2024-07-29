@@ -11,7 +11,7 @@ const Table = ({
 }) => {
   return (
     <div className="mt-8 w-full flow-root">
-      <div className="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-t-lg">
+      <div className="md:overflow-hidden overflow-scroll shadow ring-1 ring-black ring-opacity-5 sm:rounded-t-lg">
         <table className="min-w-full divide-y divide-gray-300">
           <thead className={headerClasses}>
             <tr>{headColumns}</tr>
