@@ -181,3 +181,8 @@ export const dishMenuItems = [
   { title: "Vegan Rice", quantity: 1, amount: 30.00 },
   {title:  "Vegan Rice", quantity: 1, amount: 30.00 },
 ]
+
+
+export const orderCard = [
+  { status:"Ready"}, { status:"Cancelled"},{status: "Completed"}, { status:"In process"}, { status:"Cancelled"},{status:"Completed"}, { status:"Ready"}, {status: "Cancelled"}, {status:"COmpleted"},{status: "Ready"}, { status:"In process"}, {status: "In process"}, {status: "Ready"}, { status:"Cancelled"}, {status: "In process"}, {status:  "Ready"}, { status:"Ready"}, {status: "Cancelled"}
+]

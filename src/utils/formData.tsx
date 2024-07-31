@@ -1,7 +1,15 @@
 import { atom } from "jotai";
 
-
-
+export interface BankErrors {
+  accountName?: string;
+  accountNumber?: string;
+  selectBank?: string;
+}
+interface BankData {
+  accountName: string;
+  accountNumber: string;
+  selectBank: string;
+}
 export interface OnboardingFormData {
   businessName: string | number;
   businessOwnersName: string | number;
@@ -12,9 +20,7 @@ export interface OnboardingFormData {
   homeAddress: string | number;
   phoneNumber: string | number;
   businessPhoneNumber: string | number;
-  accountName: string | number;
-  accountNumber: string | number;
-  selectBank: string | number;
+  banks: BankData[];
   workingDaysFrom: string | number;
   workingDaysTo: string | number;
   openingTimeFrom: string | number;
@@ -28,6 +34,30 @@ export interface OnboardingFormData {
   discountedPrice: string | number;
 }
 
+export interface FormErrors {
+  banks?: BankErrors[];
+  businessName?: string;
+  businessOwnersName?: string;
+  merchantCategory?: string;
+  merchantLocation?: string;
+  CAC?: string;
+  TIN?: string;
+  homeAddress?: string;
+  phoneNumber?: string;
+  businessPhoneNumber?: string;
+  workingDaysFrom?: string;
+  workingDaysTo?: string;
+  openingTimeFrom?: string;
+  openingTimeTo?: string;
+  NumberOfEmployee?: string;
+  productName?: string;
+  itemsDescription?: string;
+  productCategory?: string;
+  quantityOfProduct?: string;
+  pricePerRate?: string;
+  discountedPrice?: string;
+}
+
 const initialFormData: OnboardingFormData = {
   businessName: "",
   merchantCategory: "",
@@ -38,9 +68,7 @@ const initialFormData: OnboardingFormData = {
   homeAddress: "",
   phoneNumber: "",
   businessPhoneNumber: "",
-  accountName: "",
-  accountNumber: "",
-  selectBank: "",
+  banks: [{ accountName: "", accountNumber: "", selectBank: "" }],
   workingDaysFrom: "",
   workingDaysTo: "",
   openingTimeFrom: "",
