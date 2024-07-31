@@ -26,7 +26,7 @@ export const DishCard: React.FC<CardProps> = ({
         color ? color : " text-[#333333]"
       } bg-[#FFFFF0]/[40%] border-[0.5px] border-[#FD7634] flex-row items-start w-full `}
     >
-      <div className="flex w-full flex-1 gap-x-3 flex-row  items-start ">
+      <div className="flex flex-wrap md:flex-nowrap w-full flex-1 gap-x-3 flex-row  items-start ">
         <Image alt="food" src={icon ? icon : foodImage} />
         <div className="flex flex-col justify-center w-full items-start">
           <p className="text-[16px] leading-[24px]  font-[500]">{foodName}</p>
