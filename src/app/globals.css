@@ -21,7 +21,7 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: #F3FCFC;
+  /* background: #F3FCFC; */
 }
 
 input:-internal-autofill-selected {

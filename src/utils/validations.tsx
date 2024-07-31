@@ -26,13 +26,7 @@ const bankSchema = Yup.object().shape({
   selectBank: Yup.string().required("Select bank is required"),
 });
 
-export const formValidationSchema2 = Yup.object().shape({
-  banks: Yup.array().of(bankSchema).min(1, "At least one bank is required"),
-  workingDaysFrom: Yup.string().required("Working days from is required"),
-  workingDaysTo: Yup.string().required("Working days to is required"),
-  openingTimeFrom: Yup.string().required("Opening time from is required"),
-  openingTimeTo: Yup.string().required("Opening time to is required"),
-  NumberOfEmployee: Yup.string().required("Number of employees is required"),
+const servicesSchema = Yup.object().shape({
   productName: Yup.string().required("Product name is required"),
   itemsDescription: Yup.string().required("Items description is required"),
   productCategory: Yup.string().required("Product category is required"),
@@ -42,4 +36,16 @@ export const formValidationSchema2 = Yup.object().shape({
     .integer("Quantity must be an integer"),
   pricePerRate: Yup.string().required("Price per rate is required"),
   discountedPrice: Yup.string().required("Discounted price is required"),
+});
+
+export const formValidationSchema2 = Yup.object().shape({
+  banks: Yup.array().of(bankSchema).min(1, "At least one bank is required"),
+  workingDaysFrom: Yup.string().required("Working days from is required"),
+  workingDaysTo: Yup.string().required("Working days to is required"),
+  openingTimeFrom: Yup.string().required("Opening time from is required"),
+  openingTimeTo: Yup.string().required("Opening time to is required"),
+  NumberOfEmployee: Yup.string().required("Number of employees is required"),
+  services: Yup.array()
+    .of(servicesSchema)
+    .min(1, "At least one bank is required"),
 });

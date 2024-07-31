@@ -21,12 +21,21 @@ export default OrderPage;
 
 const Header = () => {
   return (
-    <div className="flex flex-x row items-start justify-center">
-      <div className="flex flex-row items-start">
-        <button>All</button>
-        <button>In Process</button>
-        <button>Completed</button>
-        <button>Cancelled</button>
+    <div>
+      <div>
+        <p>Categories</p>
+        <input
+          type="search"
+          className="h-[20px] w-[60px]  border-none bg-[#FFFFF0]"
+        />
+      </div>
+      <div className="flex flex-x row items-start justify-center">
+        <div className="flex flex-row gap-3 items-start">
+          <button>All</button>
+          <button>In Process</button>
+          <button>Completed</button>
+          <button>Cancelled</button>
+        </div>
       </div>
     </div>
   );

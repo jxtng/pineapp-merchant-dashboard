@@ -6,7 +6,11 @@ import {
 import { PrimaryInput } from "@/src/components/inputs/input";
 import Select from "@/src/components/select/select";
 import { OnboardingCard } from "@/src/components/statCards/onBoardingCard";
-import { BankErrors, OnboardingFormData } from "@/src/utils/formData";
+import {
+  BankErrors,
+  OnboardingFormData,
+  ServiceDataErrors,
+} from "@/src/utils/formData";
 import {
   bankOptions,
   CategoryOfProduct,
@@ -267,59 +271,73 @@ export const OnboardingForm2 = (props: Props) => {
                         </div>
                       )}
                   </div>
-                  <div className="w-full flex-col flex">
-                    <Select
-                      onSelect={(option: { label: string; value: string }) => {
-                        setFieldValue(
-                          `banks.${index}.selectBank`,
-                          option.value
-                        );
-                      }}
-                      value={bank.selectBank}
-                      variant="coloured"
-                      type="text"
-                      name={`banks.${index}.selectBank`}
-                      label="Select Bank"
-                      placeholder="Select Bank"
-                      options={bankOptions}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                    />
-                    {touched.banks &&
-                      touched.banks[index] &&
-                      errors.banks &&
-                      typeof errors.banks === "object" &&
-                      (errors.banks as FormikErrors<BankErrors[]>)[index]
-                        ?.selectBank && (
-                        <div className="text-[#D0342C] font-[400] text-[14px]">
-                          {
-                            (errors.banks as FormikErrors<BankErrors[]>)[index]
-                              ?.selectBank
-                          }
-                        </div>
-                      )}
-                  </div>
+                  <div className="col-span-2 grid w-full lg:grid-cols-2 gap-3">
+                    <div className="w-full flex-col flex">
+                      <Select
+                        onSelect={(option: {
+                          label: string;
+                          value: string;
+                        }) => {
+                          setFieldValue(
+                            `banks.${index}.selectBank`,
+                            option.value
+                          );
+                        }}
+                        value={bank.selectBank}
+                        variant="coloured"
+                        type="text"
+                        name={`banks.${index}.selectBank`}
+                        label="Select Bank"
+                        placeholder="Select Bank"
+                        options={bankOptions}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                      />
+                      {touched.banks &&
+                        touched.banks[index] &&
+                        errors.banks &&
+                        typeof errors.banks === "object" &&
+                        (errors.banks as FormikErrors<BankErrors[]>)[index]
+                          ?.selectBank && (
+                          <div className="text-[#D0342C] font-[400] text-[14px]">
+                            {
+                              (errors.banks as FormikErrors<BankErrors[]>)[
+                                index
+                              ]?.selectBank
+                            }
+                          </div>
+                        )}
+                    </div>
 
-                  {index !== 0 && (
-                    <button
-                      type="button"
-                      onClick={() => remove(index)}
-                      className="flex gap-2 items-center mt-5 text-green border-[1px] border-green lg:h-[3.5rem] h-[3rem]  px-[40px] w-fit rounded-md"
-                    >
-                      <FaTrash className="text-red-500" /> Remove
-                    </button>
-                  )}
+                    <div className="flex gap-2">
+                      {values.banks.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => remove(index)}
+                          className="flex gap-2 items-center mt-5 text-green border-[1px] border-green lg:h-[3.5rem] h-[3rem]  px-[40px] w-fit rounded-md"
+                        >
+                          <FaTrash className="text-red-500" /> Remove
+                        </button>
+                      )}
+                      {index === values.banks.length - 1 && (
+                        <AddButton
+                          onClick={() =>
+                            push({
+                              accountName: "",
+                              accountNumber: "",
+                              selectBank: "",
+                            })
+                          }
+                        >
+                          <div className="flex flex-row w-full gap-3">
+                            <Image src={plus} alt="plus" /> Add Another Bank
+                          </div>
+                        </AddButton>
+                      )}
+                    </div>
+                  </div>
                 </div>
               ))}
-              <AddButton
-                onClick={() =>
-                  push({ accountName: "", accountNumber: "", selectBank: "" })
-                }
-              >
-                <div className="flex flex-row w-full gap-3">
-                  <Image src={plus} alt="plus" /> Add Another Bank
-                </div>
-              </AddButton>
             </>
           )}
         </FieldArray>
@@ -441,141 +459,254 @@ export const OnboardingForm2 = (props: Props) => {
         <p className="w-full text-start items-start my-3 font-manrope font-[700] text-[#050404] text-[20px] leading-[27.31px]">
           Product /Service Details
         </p>
-        <div className="grid w-full lg:grid-cols-2 gap-3">
-          <div className="w-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              variant="coloured"
-              label="Product/Service Name"
-              placeholder="product Name"
-              type="text"
-              value={values.productName}
-              name="productName"
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.productName && errors.productName && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.productName}
-              </div>
-            )}
-          </div>
 
-          <div className="w-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              variant="coloured"
-              label="Item Description"
-              placeholder="Description"
-              type="text"
-              value={values.itemsDescription}
-              name="itemsDescription"
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
+        <FieldArray name="services">
+          {({ remove, push }) => (
+            <>
+              {values.services.map((service, index) => (
+                <div key={index} className="flex flex-col w-full gap-2">
+                  <div className="grid w-full lg:grid-cols-2 gap-3">
+                    <div className="w-full flex-col flex">
+                      <PrimaryInput
+                        size="lg"
+                        variant="coloured"
+                        label="Product/Service Name"
+                        placeholder="product Name"
+                        type="text"
+                        value={service.productName}
+                        name={`services.${index}.productName`}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                      />
 
-            {touched.itemsDescription && errors.itemsDescription && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.itemsDescription}
-              </div>
-            )}
-          </div>
+                      {touched.services &&
+                        touched.services[index] &&
+                        errors.services &&
+                        typeof errors.services === "object" &&
+                        (errors.services as FormikErrors<ServiceDataErrors[]>)[
+                          index
+                        ]?.productName && (
+                          <div className="text-[#D0342C] font-[400] text-[14px]">
+                            {
+                              (
+                                errors.services as FormikErrors<
+                                  ServiceDataErrors[]
+                                >
+                              )[index]?.productName
+                            }
+                          </div>
+                        )}
+                    </div>
 
-          <div className="w-full flex-col flex-[50%] flex">
-            <Select
-              onSelect={(option: { label: string; value: string }) => {
-                setFieldValue("productCategory", option.value);
-              }}
-              variant="coloured"
-              label="Category of Product/ Service"
-              placeholder="Select Category"
-              type="text"
-              name="productCategory"
-              value={values.productCategory}
-              options={CategoryOfProduct}
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.productCategory && errors.productCategory && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.productCategory}
-              </div>
-            )}
-          </div>
+                    <div className="w-full flex-col flex">
+                      <PrimaryInput
+                        size="lg"
+                        variant="coloured"
+                        label="Item Description"
+                        placeholder="Description"
+                        type="text"
+                        value={service.itemsDescription}
+                        name={`services.${index}.itemsDescription`}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                      />
 
-          <div className="flex  flex-col items-start">
-            <p className="font-400 text-[15px] leading-[22.4px] mb-3  text-text-black">
-              Quantity (Number of Product/Services available)
-            </p>
+                      {touched.services &&
+                        touched.services[index] &&
+                        errors.services &&
+                        typeof errors.services === "object" &&
+                        (errors.services as FormikErrors<ServiceDataErrors[]>)[
+                          index
+                        ]?.itemsDescription && (
+                          <div className="text-[#D0342C] font-[400] text-[14px]">
+                            {
+                              (
+                                errors.services as FormikErrors<
+                                  ServiceDataErrors[]
+                                >
+                              )[index]?.itemsDescription
+                            }
+                          </div>
+                        )}
+                    </div>
 
-            <div className="w-full flex-col flex">
-              <div className="flex flex-row mb-2">
-                <OperatorButton variant="transparent">-</OperatorButton>
-                <input
-                  type="number"
-                  name="quantityOfProduct"
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  value={values.quantityOfProduct}
-                  className=" w-[20px] h-[35px] lg:h-[48px] border-y border-y-gray shadow-sm bg-white text-gray "
-                />
-                <OperatorButton variant="green">+</OperatorButton>
-              </div>
+                    <div className="w-full flex-col flex-[50%] flex">
+                      <Select
+                        onSelect={(option: {
+                          label: string;
+                          value: string;
+                        }) => {
+                          setFieldValue("productCategory", option.value);
+                        }}
+                        variant="coloured"
+                        label="Category of Product/ Service"
+                        placeholder="Select Category"
+                        type="text"
+                        name={`services.${index}.productCategory`}
+                        value={service.productCategory}
+                        options={CategoryOfProduct}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                      />
+                      {touched.services &&
+                        touched.services[index] &&
+                        errors.services &&
+                        typeof errors.services === "object" &&
+                        (errors.services as FormikErrors<ServiceDataErrors[]>)[
+                          index
+                        ]?.productCategory && (
+                          <div className="text-[#D0342C] font-[400] text-[14px]">
+                            {
+                              (
+                                errors.services as FormikErrors<
+                                  ServiceDataErrors[]
+                                >
+                              )[index]?.productCategory
+                            }
+                          </div>
+                        )}
+                    </div>
 
-              {touched.quantityOfProduct && errors.quantityOfProduct && (
-                <div className="text-[#D0342C] font-[400] text-[14px]">
-                  {errors.quantityOfProduct}
+                    <div className="flex  flex-col items-start">
+                      <p className="font-400 text-[15px] leading-[22.4px] mb-3  text-text-black">
+                        Quantity (Number of Product/Services available)
+                      </p>
+
+                      <div className="w-full flex-col flex">
+                        <div className="flex flex-row mb-2">
+                          <OperatorButton variant="transparent">
+                            -
+                          </OperatorButton>
+                          <input
+                            type="number"
+                            name={`services.${index}.quantityOfProduct`}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            value={service.quantityOfProduct}
+                            className=" w-[20px] h-[35px] lg:h-[48px] border-y border-y-gray shadow-sm bg-white text-gray "
+                          />
+                          <OperatorButton variant="green">+</OperatorButton>
+                        </div>
+
+                        {touched.services &&
+                          touched.services[index] &&
+                          errors.services &&
+                          typeof errors.services === "object" &&
+                          (
+                            errors.services as FormikErrors<ServiceDataErrors[]>
+                          )[index]?.quantityOfProduct && (
+                            <div className="text-[#D0342C] font-[400] text-[14px]">
+                              {
+                                (
+                                  errors.services as FormikErrors<
+                                    ServiceDataErrors[]
+                                  >
+                                )[index]?.quantityOfProduct
+                              }
+                            </div>
+                          )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex-col flex gap-2 w-full">
+                    <div className="col-span-2 grid w-full lg:grid-cols-2 gap-3">
+                      <div className="w-full flex-col flex">
+                        <PrimaryInput
+                          size="lg"
+                          variant="coloured"
+                          type="text/number"
+                          value={service.pricePerRate}
+                          label="Price/Rate (per item in naira)"
+                          placeholder="Enter Price/ Rate"
+                          name={`services.${index}.pricePerRate`}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                        />
+                        {touched.services &&
+                          touched.services[index] &&
+                          errors.services &&
+                          typeof errors.services === "object" &&
+                          (
+                            errors.services as FormikErrors<ServiceDataErrors[]>
+                          )[index]?.pricePerRate && (
+                            <div className="text-[#D0342C] font-[400] text-[14px]">
+                              {
+                                (
+                                  errors.services as FormikErrors<
+                                    ServiceDataErrors[]
+                                  >
+                                )[index]?.pricePerRate
+                              }
+                            </div>
+                          )}
+                      </div>
+
+                      <div className="w-full flex-col flex">
+                        <PrimaryInput
+                          size="lg"
+                          variant="coloured"
+                          type="text/number"
+                          value={service.discountedPrice}
+                          label="DIscounted Price/Rate (per item in NAira)"
+                          placeholder="Enter Price/ Rate"
+                          name={`services.${index}.discountedPrice`}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                        />
+
+                        {touched.services &&
+                          touched.services[index] &&
+                          errors.services &&
+                          typeof errors.services === "object" &&
+                          (
+                            errors.services as FormikErrors<ServiceDataErrors[]>
+                          )[index]?.discountedPrice && (
+                            <div className="text-[#D0342C] font-[400] text-[14px]">
+                              {
+                                (
+                                  errors.services as FormikErrors<
+                                    ServiceDataErrors[]
+                                  >
+                                )[index]?.discountedPrice
+                              }
+                            </div>
+                          )}
+                      </div>
+                    </div>
+                    <div className="flex gap-2 w-full justify-center items-end mt-3">
+                      {values.services.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => remove(index)}
+                          className="flex gap-2 items-center mt-5 text-green border-[1px] border-green lg:h-[3.5rem] h-[3rem]  px-[40px] w-fit rounded-md"
+                        >
+                          <FaTrash className="text-red-500" /> Remove
+                        </button>
+                      )}
+                      {index === values.services.length - 1 && (
+                        <AddButton
+                          onClick={() =>
+                            push({
+                              accountName: "",
+                              accountNumber: "",
+                              selectBank: "",
+                            })
+                          }
+                        >
+                          <div className="flex flex-row w-full gap-3">
+                            <Image src={plus} alt="plus" /> Add Another Product/
+                            Service
+                          </div>
+                        </AddButton>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              )}
-            </div>
-          </div>
-
-          <div className="w-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              variant="coloured"
-              type="text/number"
-              value={values.pricePerRate}
-              label="Price/Rate (per item in naira)"
-              placeholder="Enter Price/ Rate"
-              name="pricePerRate"
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-            {touched.pricePerRate && errors.pricePerRate && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.pricePerRate}
-              </div>
-            )}
-          </div>
-
-          <div className="w-full flex-col flex">
-            <PrimaryInput
-              size="lg"
-              variant="coloured"
-              type="text/number"
-              value={values.discountedPrice}
-              label="DIscounted Price/Rate (per item in NAira)"
-              placeholder="Enter Price/ Rate"
-              name="discountedPrice"
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-
-            {touched.discountedPrice && errors.discountedPrice && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
-                {errors.discountedPrice}
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="w-full items-center mt-3 flex flex-col">
-          <AddButton>
-            <div className="flex flex-row w-full gap-3">
-              <Image src={plus} alt="plus" /> Add Another Product/ Service
-            </div>
-          </AddButton>
-        </div>
+              ))}
+            </>
+          )}
+        </FieldArray>
       </div>
     </div>
   );

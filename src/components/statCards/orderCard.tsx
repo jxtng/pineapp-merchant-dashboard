@@ -5,7 +5,7 @@ type Props = { status?: string };
 const OrderCard = (props: Props) => {
   return (
     <div className="h-[539px] p-[15px]  w-[300px] md:items-start items-center lg:w-[381px] font-manrope bg-[#008B4D]/[4%] border-[1px] border-[#008B4D] rounded-[10px]">
-      
+
       <CardHeader status={props.status} />
       <CardTable />
       <div className="flex-grow gap-2 h-[180px] w-full flex flex-row items-center justify-between">
@@ -85,7 +85,7 @@ const CardHeader: React.FC<{ status?: string }> = ({ status }) => {
           </div>
         </div>
       </div>
-      <div className="flex flex-row my-2 items-start flex-1 w-full">
+      <div className="flex flex-row my-2 justify-between items-start flex-1 w-full">
         <p className=" text-[14px] leading-[18px] lg:text-[16px] w-full items-start  font-[300] lg:leading-[24px] text-[#333333]">
           Wednesday, 28, 2024
         </p>
