@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Datepicker from 'react-tailwindcss-datepicker';
 import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
 import { FaAngleDown } from 'react-icons/fa6';

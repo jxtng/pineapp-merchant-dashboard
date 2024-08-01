@@ -5,8 +5,8 @@ const Thead = ({ text, className }: { text: string; className?: string }) => {
     <th
       scope="col"
       className={classNames(
-        className ?? 'py-4 px-3 text-sm',
-        'text-left first-of-type:pl-6 font-semibold text-gray-900 capitalize'
+        'text-left font-semibold text-gray-900 capitalize',
+        className ?? 'py-4 px-3 text-sm first-of-type:pl-6'
       )}
     >
       {text}

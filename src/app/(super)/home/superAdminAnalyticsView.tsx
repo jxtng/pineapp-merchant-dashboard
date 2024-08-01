@@ -1,8 +1,6 @@
 import { merchantCategories } from '@/src/utils/mockdata';
-import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
-import Image from 'next/image';
 import Select from '@/src/components/select/select';
-import { axisClasses, BarChart, ResponsiveChartContainer } from '@mui/x-charts';
+import { BarChart } from '@mui/x-charts';
 import { useMediaQuery } from '@mui/material';
 import React from 'react';
 const uData = [4000, 3000, 2000, 2780, 1890];
@@ -29,7 +27,7 @@ const SuperAdminAnalyticsView = ({
               name="merchant"
               placeholder="Today"
               options={merchantCategories}
-              icon={<Image src={filterIcon} alt="filter" />}
+              icon={true}
             />
           </div>
           <button

@@ -156,14 +156,14 @@ const sidebarLinksList: SidebarLink[] = [
   },
   {
     title: 'e-Invoice',
-    href: 'e-invoice',
+    href: '/e-invoice',
     page: 'e-Invoice',
     icon: eInvoice,
     divider: false,
   },
   {
     title: 'Onboarded Merchants',
-    href: '#',
+    href: '/onboarded-merchants',
     page: 'Onboarded Merchants',
     icon: onBoarded,
     divider: false,

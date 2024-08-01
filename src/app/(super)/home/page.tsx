@@ -1,7 +1,6 @@
 'use client';
 
 import downloadIcon from '@/src/assets/dashboardIcons/download-circle.svg';
-import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import Modal, { useModal } from '@/src/components/modals/modal';
 import Select from '@/src/components/select/select';
@@ -10,13 +9,13 @@ import Table from '@/src/components/table/Table';
 import TCell from '@/src/components/table/TCell';
 import Thead from '@/src/components/table/Thead';
 import { merchantCategories, stores } from '@/src/utils/mockdata';
-import Image from 'next/image';
 import { useState } from 'react';
 import ReactPaginate from 'react-paginate';
-import SelectedItemModal from './SelectedItemModal';
+import SelectedItemModal from '@/src/components/modals/SelectedItemModal';
 import SuperAdminAnalyticsView from './superAdminAnalyticsView';
 import DashBoardDetails from './DashBoardDetails';
 import DateRangePicker from '@/src/components/filters/DateRangePicker';
+import Pagination from '@/src/components/table/Pagination';
 
 const pageSize = 10;
 
@@ -108,7 +107,7 @@ export default function Home() {
                   name="merchant"
                   placeholder="Merchant Category"
                   options={merchantCategories}
-                  icon={<Image src={filterIcon} alt="filter" />}
+                  icon={true}
                 />
               </div>
               <div>
@@ -156,33 +155,7 @@ export default function Home() {
                 </tr>
               ))}
             />
-            <ReactPaginate
-              breakLabel="..."
-              previousLabel={'Prev'}
-              nextLabel={'Next'}
-              forcePage={page}
-              onPageChange={(e) => {
-                console.log({ e });
-                setPage(e.selected);
-              }}
-              pageRangeDisplayed={2}
-              pageCount={10}
-              renderOnZeroPageCount={null}
-              containerClassName={
-                'flex items-center justify-center pt-8 gap-1.5 font-semibold'
-              }
-              previousLinkClassName={
-                'h-8 min-w-8 bg-white rounded-lg px-2 flex items-center justify-center shadow'
-              }
-              pageLinkClassName={
-                'h-8 min-w-8 bg-white active:bg-green rounded-lg px-2 flex items-center justify-center shadow text-[#333333] transition-all duration-300 ease-in-out'
-              }
-              nextLinkClassName={
-                'h-8 min-w-8 bg-white rounded-lg px-2 flex items-center justify-center shadow'
-              }
-              disabledClassName={'text-[#CCCCCC]'}
-              activeLinkClassName={'!bg-green !text-white'}
-            />
+            <Pagination page={page} setPage={setPage} totalPages={10} />
           </section>
         </>
       )}

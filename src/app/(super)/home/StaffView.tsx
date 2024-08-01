@@ -5,10 +5,8 @@ import Thead from '@/src/components/table/Thead';
 import TCell from '@/src/components/table/TCell';
 import { staffList } from '@/src/utils/mockdata';
 import { classNames } from '@/src/utils/function';
-import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
 import { useState } from 'react';
 import Select from '@/src/components/select/select';
-import Image from 'next/image';
 
 const StaffView = ({ selected }: { selected: Record<string, any> }) => {
   const [value, setValue] = useState({
@@ -72,7 +70,7 @@ const StaffView = ({ selected }: { selected: Record<string, any> }) => {
                 { label: 'Active', value: 'active' },
                 { label: 'Deactivated', value: 'deactivated' },
               ]}
-              icon={<Image src={filterIcon} alt="filter" />}
+              icon={true}
             />
           </div>
         </div>

@@ -44,7 +44,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
       className={`w-full relative ${
         color ? color : 'bg-transparent'
       }  flex flex-col items-start font-manrope justify-between  p-4 ${
-        styles ? styles : 'lg:max-w-[287.93px] h-[140.03px] '
+        styles ? styles : 'h-[140.03px] '
       }   rounded-[7.4px] border-[0.74px] border-green`}
     >
       <div

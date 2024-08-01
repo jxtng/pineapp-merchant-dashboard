@@ -1,3 +1,4 @@
+'use client';
 import EInvoice from '@/src/components/EInvoice/eInvoice';
 
 const EInvoiceSuper = () => {

@@ -4,13 +4,21 @@ import { addCommasToNumber } from '@/src/utils/function';
 import { mockItems } from '@/src/utils/mockdata';
 import { FaCheck } from 'react-icons/fa6';
 
-const SelectedItemModal = ({ selected }: { selected: Record<string, any> }) => {
+const SelectedItemModal = ({
+  selected,
+  hideTitle,
+}: {
+  selected: Record<string, any>;
+  hideTitle?: boolean;
+}) => {
   return (
     <div>
       <div className="max-w-[90%] mx-auto max-h-[85vh] overflow-auto no-scrollbar">
-        <h2 className="text-center text-lg font-bold">
-          END OF DAY (EOD) PURCHASE INVOICE
-        </h2>
+        {!hideTitle && (
+          <h2 className="text-center text-lg font-bold">
+            END OF DAY (EOD) PURCHASE INVOICE
+          </h2>
+        )}
         <section className="divide-y">
           <div className="">
             <p className="flex justify-between items-center gap-4 mb-2">

@@ -5,9 +5,7 @@ import Table from '@/src/components/table/Table';
 import TCell from '@/src/components/table/TCell';
 import Thead from '@/src/components/table/Thead';
 import { merchantCategories, products, stores } from '@/src/utils/mockdata';
-import Image from 'next/image';
 import { FaAngleLeft } from 'react-icons/fa6';
-import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
 import { useState } from 'react';
 import StaffView from './StaffView';
 import GenerativeAi from './GenerativeAi';
@@ -171,7 +169,7 @@ const DashBoardDetails = ({
                     name="merchant"
                     placeholder="Merchant Category"
                     options={merchantCategories}
-                    icon={<Image src={filterIcon} alt="filter" />}
+                    icon={true}
                   />
                 </div>
               </section>

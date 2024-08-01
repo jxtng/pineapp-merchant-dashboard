@@ -1,7 +1,9 @@
 import { useOnClickOutside } from '@/src/hooks/useClickoutside';
 import { classNames } from '@/src/utils/function';
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { FaAngleDown } from 'react-icons/fa6';
+import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
 
 type selectProp = {
   label?: string;
@@ -74,7 +76,7 @@ const Select = ({
         type="button"
         name={name}
       >
-        {props?.icon && props?.icon}
+        {props?.icon && <Image src={filterIcon} alt="filter" />}
         {selected ? (
           <span className="text-[#333333]">{selected}</span>
         ) : (
