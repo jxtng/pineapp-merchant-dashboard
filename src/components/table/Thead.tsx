@@ -1,8 +1,13 @@
-const Thead = ({ text }: { text: string }) => {
+import { classNames } from '@/src/utils/function';
+
+const Thead = ({ text, className }: { text: string; className?: string }) => {
   return (
     <th
       scope="col"
-      className="py-3.5 px-3 text-left first-of-type:pl-6 text-sm font-semibold text-gray-900 capitalize"
+      className={classNames(
+        'text-left font-semibold text-gray-900 capitalize',
+        className ?? 'py-4 px-3 text-sm first-of-type:pl-6'
+      )}
     >
       {text}
     </th>
