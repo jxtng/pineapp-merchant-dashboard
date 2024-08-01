@@ -43,17 +43,20 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
 
   useEffect(() => {
     if (pathname) {
-      const route = pathname.startsWith('/') ? pathname.substring(1) : pathname;
-
-      const routeFixedName = route.includes('admin')
-        ? setRouteName('admin')
-        : route.includes('merchant')
-        ? setRouteName('merchant')
-        : setRouteName('super');
-
-      const links = route.includes('admin')
+      const allPaths = pathname.split('/');
+      const route = allPaths.length > 1 ? allPaths[1] : allPaths[0];
+      console.log({ route, paths: pathname.split('/') });
+      const routeFixedName =
+        route === 'admin'
+          ? 'admin'
+          : route === 'merchant'
+          ? 'merchant'
+          : 'super';
+      setRouteName(routeFixedName);
+      console.log({ routeFixedName });
+      const links = routeFixedName.includes('admin')
         ? adminSidebarLinksList
-        : route.includes('merchant')
+        : routeFixedName.includes('merchant')
         ? merchantSidebarLinksList
         : sidebarLinksList;
 

@@ -1,3 +1,5 @@
+'use client';
+
 import { useOnClickOutside } from '@/src/hooks/useClickoutside';
 import { classNames } from '@/src/utils/function';
 import Image from 'next/image';

@@ -148,9 +148,7 @@ export default function Home() {
                     </span>
                   </TCell>
                   <TCell>
-                    <span className="font-bold                            ">
-                      {store.tin}
-                    </span>
+                    <span className="font-bold">{store.tin}</span>
                   </TCell>
                 </tr>
               ))}
