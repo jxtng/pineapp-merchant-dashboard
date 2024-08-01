@@ -416,3 +416,24 @@ export const products = [
     stockAvailability: 'Low Stock',
   },
 ];
+
+export const orderCard = [
+  { status: 'Ready' },
+  { status: 'Cancelled' },
+  { status: 'Completed' },
+  { status: 'In process' },
+  { status: 'Cancelled' },
+  { status: 'Completed' },
+  { status: 'Ready' },
+  { status: 'Cancelled' },
+  { status: 'COmpleted' },
+  { status: 'Ready' },
+  { status: 'In process' },
+  { status: 'In process' },
+  { status: 'Ready' },
+  { status: 'Cancelled' },
+  { status: 'In process' },
+  { status: 'Ready' },
+  { status: 'Ready' },
+  { status: 'Cancelled' },
+];
