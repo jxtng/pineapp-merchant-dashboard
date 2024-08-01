@@ -156,7 +156,7 @@ const sidebarLinksList: SidebarLink[] = [
   },
   {
     title: 'e-Invoice',
-    href: '#',
+    href: 'e-invoice',
     page: 'e-Invoice',
     icon: eInvoice,
     divider: false,

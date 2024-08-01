@@ -24,9 +24,7 @@ const Header = () => {
       </button>
       <h2 className="font-bold">{currentPage}</h2>
       <div className="flex items-center gap-2 font-medium">
-        <span className={`${opensideBar ? 'block' : 'hidden'}`}>
-          Edwin Amah
-        </span>
+        <span>Edwin Amah</span>
         <div>
           <div className="h-[2.5rem] w-[2.8906rem] rounded-full bg-[#F3FCFC] grid place-items-center">
             <Image src={userAvatar} alt="user avatar" />

@@ -1,30 +1,25 @@
 import { ReactNode } from 'react';
 import { PlainButton, PrimaryButton } from '../../button/button';
+import { classNames } from '@/src/utils/function';
+import LegendItem from './LegendItem';
 
 type Props = {
   children?: ReactNode;
+  containerClass?: string;
+  legends?: ReactNode;
 };
 
-function LineChartlayout({ children }: Props) {
+function LineChartlayout({ children, containerClass, legends }: Props) {
   return (
-    <div className="p-5 w-full gap-5 border-[1px] font-manrope border-[#FD7634] bg-[#fff] rounded-md">
-      <div className="flex flex-row items-start justify-between">
+    <div
+      className={classNames(
+        containerClass ?? 'border-[#FD7634] bg-white',
+        'p-5 w-full gap-5 border-[1px] font-manrope  rounded-md'
+      )}
+    >
+      <div className="flex max-md:flex-col items-start justify-between">
         <div className="flex flex-col gap-3 w-full">
           <p className="text-[25px] font-[500] leading-[37.5px]">OverView</p>
-          <div className="flex gap-4 flex-row">
-            <div className="flex gap-2.5 items-center">
-              <div className="w-[28.18px] h-[10.7px] rounded-[100.66px] bg-[#137C43]" />
-              <p className="text-[16.11px] leading-[24.3px] font-[300] text-[#333333]">
-                Sales
-              </p>
-            </div>
-            <div className="flex gap-2.5 items-center">
-              <div className="w-[28.18px] h-[10.7px] rounded-[100.66px] bg-[#756DCB]" />
-              <p className="text-[16.11px] leading-[24.3px] font-[300] text-[#333333]">
-                Revenue
-              </p>
-            </div>
-          </div>
         </div>
         <div className="flex flex-row gap-3">
           <PlainButton active={true}>Monthly</PlainButton>
@@ -33,6 +28,12 @@ function LineChartlayout({ children }: Props) {
           <PrimaryButton variant="transparent">Download</PrimaryButton>
         </div>
       </div>
+      {legends ?? (
+        <div className="flex gap-4 flex-row">
+          <LegendItem legendColor="bg-[#137C43]" text="Sales" />
+          <LegendItem legendColor="bg-[#756DCB]" text="Revenue" />
+        </div>
+      )}
       <div>{children}</div>
     </div>
   );
