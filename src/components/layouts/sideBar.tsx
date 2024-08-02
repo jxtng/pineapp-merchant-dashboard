@@ -173,14 +173,14 @@ const sidebarLinksList: SidebarLink[] = [
   },
   {
     title: 'Consumption Tax Wallet',
-    href: '#',
+    href: '/consumption-wallet',
     page: 'Wallet',
     icon: consumption,
     divider: false,
   },
   {
     title: 'PAYE Wallet',
-    href: '#',
+    href: '/paye-wallet',
     page: 'Wallet',
     icon: paye,
     divider: false,
