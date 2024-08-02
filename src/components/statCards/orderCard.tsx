@@ -1,13 +1,23 @@
+import Image from "next/image";
 import { FaPen, FaTrash } from "react-icons/fa";
 
-type Props = { status?: string };
+type OrderItems = {
+  item: string;
+  qty: number;
+  price: string;
+};
 
-const OrderCard = (props: Props) => {
+type OrderCardProps = {
+  status: string;
+  name: string;
+  order: OrderItems[];
+};
+
+const OrderCard = (props: OrderCardProps) => {
   return (
     <div className="h-[539px] p-[15px]  w-[300px] md:items-start items-center lg:w-[381px] font-manrope bg-[#008B4D]/[4%] border-[1px] border-[#008B4D] rounded-[10px]">
-
-      <CardHeader status={props.status} />
-      <CardTable />
+      <CardHeader name={props.name} status={props.status} />
+      <CardTable order={props.order} />
       <div className="flex-grow gap-2 h-[180px] w-full flex flex-row items-center justify-between">
         <button
           type="button"
@@ -34,7 +44,10 @@ const OrderCard = (props: Props) => {
 
 export default OrderCard;
 
-const CardHeader: React.FC<{ status?: string }> = ({ status }) => {
+const CardHeader: React.FC<{ status?: string; name?: string }> = ({
+  status,
+  name,
+}) => {
   return (
     <div className="flex flex-col w-full">
       <div className="flex flex-row items start justify-between w-full">
@@ -46,7 +59,7 @@ const CardHeader: React.FC<{ status?: string }> = ({ status }) => {
           </div>
           <div className="flex flex-col">
             <p className="font-[500] text-[16px] leading-[24px] text-[#333333]">
-              Joy Watson
+              {name}
             </p>
             <p className="font-[300] text-[12px] text-[#333333] leading-[18px]">
               Order # 990
@@ -63,7 +76,7 @@ const CardHeader: React.FC<{ status?: string }> = ({ status }) => {
                 : status === "Cancelled"
                 ? "bg-[#FFEDBE]"
                 : "bg-[#B2E8FF]"
-            } text-[12px] font-[300] leading-[18px] text-[#333333]`}
+            } text-[12px] font-[300] leading-[18px] p-2 whitespace-nowrap text-[#333333]`}
           >
             {status}
           </p>
@@ -99,7 +112,7 @@ const CardHeader: React.FC<{ status?: string }> = ({ status }) => {
   );
 };
 
-const CardTable = () => {
+const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
   const tableData = [
     {
       column2: "Scrambled eggs with toast",
@@ -111,7 +124,7 @@ const CardTable = () => {
   ];
 
   const Thead = ["Qty", "Items", "Price"];
-
+  console.log(order);
   return (
     <div className="flex flex-col w-full">
       <div className="overflow-x-scroll h-[200px] overflow-y-scroll ">
@@ -129,16 +142,16 @@ const CardTable = () => {
             </tr>
           </thead>
           <tbody className="">
-            {tableData.map((row, index) => (
+            {order?.map((orders, index) => (
               <tr key={index}>
                 <td className="px-2 py-2 whitespace-nowrap text-sm text-gray-900">
                   {index}
                 </td>
                 <td className="px-2 py-2 whitespace-nowrap text-sm text-gray-900">
-                  {row.column2}
+                  {orders.item}
                 </td>
                 <td className="px-2 py-2 whitespace-nowrap text-sm text-gray-900">
-                  {row.column3}
+                  {orders.price}
                 </td>
               </tr>
             ))}
@@ -153,6 +166,152 @@ const CardTable = () => {
       <div className="flex w-full">
         <p className="text-start w-full flex items-start">Total</p>
         <p className=" text-end flex w-full items-end justify-end">#657</p>
+      </div>
+    </div>
+  );
+};
+
+// New order Card
+
+export const NewOrderItems: React.FC<{
+  icon?: string;
+  name?: string;
+  desc?: string;
+  status?: boolean;
+}> = ({ icon, name, desc, status }) => {
+  return (
+    <div className="w-[152px] h-[146px] border-[1px] relative p-2 rounded-[10px] border-[#008B4D] ">
+      {icon && (
+        <Image src={icon} alt="icon" className="absolute top-2 right-2" />
+      )}
+
+      <div className="w-full h-full justify-end flex flex-col items-start">
+        <p className="text-[16px] font-[500] leading-[24px] text-[#333333]">
+          {name}
+        </p>
+        <p className="text-[16px] font-[300]  leading-[24px] text-[#333333]">
+          {desc}
+          {status && (
+            <span className="ml-4 text-[#E70000] font-[400] text-[8px] leading-[12px]">
+              {status}
+            </span>
+          )}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export const CustomerOrder: React.FC<{
+  name?: string;
+  desc?: string;
+  value?: number;
+}> = ({ name, desc, value }) => {
+  return (
+    <div className="w-[152px] justify-between flex flex-col h-[146px] bg-[#008B4D]/[4%] border-[1px]  p-2 rounded-[10px] border-[#F17B3A] ">
+      <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
+        Order - Kitchen
+      </p>
+
+      <div className="w-full  flex flex-col items-start">
+        <p className="text-[14px] font-[500] leading-[21px] text-[#333333]">
+          {name}
+        </p>
+        <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
+          {desc}
+        </p>
+      </div>
+      <div className="flex w-full gap-3 justify-end items-center">
+        <button className="text-white flex justify-center rounded-full items-center text-center  h-[19px]  bg-black w-[19px]">
+          -
+        </button>
+        {value}
+        <button className="text-white flex rounded-full justify-center items-center h-[19px] text-center  bg-[#008B4D] w-[19px]">
+          +
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export const OrderTicket: React.FC<{}> = ({}) => {
+  const theader = ["S/N", "Items", "QTY(pcs)", "Price"];
+  const stores: List[] = [
+    { item: "Chicken Parmesan", qty: 2, price: 55 },
+    { item: "Chicken Parmesan", qty: 2, price: 55 },
+    { item: "Chicken Parmesan", qty: 2, price: 55 },
+  ];
+  return (
+    <div className="w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
+      <div className="text-white gap-2">
+        <p className="font-[500] text-[25px] leading-[37px]">
+          Table 01 Invoice
+        </p>
+        <p className="font-[400] text-[16px] leading-[24px]">Watson Joyce</p>
+        <p>Invoice ID: EF13425698790</p>
+        <p className="font-[400] text-[18px] leading-[24px]">
+          Wednesday, 28, 2024, 4:48pm
+        </p>
+      </div>
+      <div>
+        <div className="w-full">
+          <div className="items-start mt-[30px] p-2 flex justify-between">
+            <div className="flex flex-row gap-3">
+              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                S/N
+              </p>
+              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                Items
+              </p>
+              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                QTY(pcs)
+              </p>
+            </div>
+            <div className="flex items-end">
+              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                Price
+              </p>
+            </div>
+          </div>
+
+          <div className="w-full">
+            {stores.map((list, i) => {
+              console.log(list);
+              return <ListCard key={i} i={i} list={list} />;
+            })}
+          </div>
+        </div>
+        <div className="h-[697px] px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
+          <div className="flex justify-between w-full items-start">
+            <p>item</p>
+            <p className="w-full flex items-end">{"value"}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+type List = { item: string; qty: number; price: number };
+
+export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
+  return (
+    <div className="items-start mt-[10px] bg-[white] p-2 rounded-[10px] flex justify-between">
+      <div className="flex flex-row gap-3">
+        <p className="text-white rounded-full w-8 h-8 justify-center bg-[#008B4D] p-2 text-center flex items-center text-[14px] font-[400] leading-[21px]">
+          {i !== undefined ? i + 1 : ""}
+        </p>
+        <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
+          {list.item}
+        </p>
+        <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
+          {list.qty}
+        </p>
+      </div>
+      <div className="flex items-end">
+        <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
+          {list.price}
+        </p>
       </div>
     </div>
   );

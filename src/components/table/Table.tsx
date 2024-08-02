@@ -1,7 +1,7 @@
-import { ReactNode } from 'react';
+import { ReactNode } from "react";
 
 const Table = ({
-  headerClasses = 'bg-green text-white',
+  headerClasses = "bg-green text-white",
   headColumns,
   rows,
 }: {

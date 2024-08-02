@@ -3,6 +3,7 @@ import React from "react";
 interface ButtonProps {
   variant?: "green" | "transparent";
   size?: "sm" | "md" | "lg";
+  width?: string;
   disabled?: boolean;
   onClick?: () => void;
   children: React.ReactNode;
@@ -12,13 +13,16 @@ interface ButtonProps {
 export const PrimaryButton: React.FC<ButtonProps> = ({
   variant,
   size,
+  width,
   disabled,
   onClick,
   children,
   ...props
 }) => {
   const buttonClasses = `
-  w-full font-medium lg:h-[3.5rem] h-[3rem] text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center
+   ${
+     width ? width : "w-full"
+   } font-medium lg:h-[3.5rem] h-[3rem] text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center
     ${
       variant === "green"
         ? "bg-green text-white hover:bg-light-green border-none"
