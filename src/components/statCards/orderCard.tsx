@@ -173,7 +173,7 @@ const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
 
 // New order Card
 
-export const NewOrderItems: React.FC<{
+export const NewCartegoryCard: React.FC<{
   icon?: string;
   name?: string;
   desc?: string;
@@ -202,7 +202,7 @@ export const NewOrderItems: React.FC<{
   );
 };
 
-export const CustomerOrder: React.FC<{
+export const CustomerCartegoryCard: React.FC<{
   name?: string;
   desc?: string;
   value?: number;

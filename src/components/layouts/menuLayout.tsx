@@ -7,7 +7,7 @@ type HeaderProps = {
   children: ReactNode;
   filterOption: string;
   headerLink?: string[];
-  newOrder?: boolean;
+  newMenu?: boolean;
 };
 
 export const MenuLayout: React.FC<HeaderProps> = ({
@@ -16,7 +16,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   children,
   filterOption,
   headerLink,
-  newOrder,
+  newMenu,
 }) => {
   return (
     <div className="w-full font-manrope">
@@ -48,7 +48,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
           </div>
         </div>
         <div className="flex flex-row gap-3">
-          {newOrder && (
+          {newMenu && (
             <PrimaryButton size="sm" width="w-fit">
               New Order
             </PrimaryButton>

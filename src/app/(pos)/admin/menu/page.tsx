@@ -45,7 +45,7 @@ function Menu({}: Props) {
   return (
     <div>
       <MenuLayout
-        newOrder={true}
+        newMenu={true}
         headerLink={menuTabs}
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}

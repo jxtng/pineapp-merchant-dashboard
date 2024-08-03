@@ -218,19 +218,19 @@ export const orderCard = [
 
 
 export const categories = [
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true },
-           { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true }
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 }
 
 
 ]

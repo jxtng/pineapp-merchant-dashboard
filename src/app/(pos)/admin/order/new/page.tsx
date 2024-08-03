@@ -4,8 +4,8 @@ import chicken from "@/src/assets/dashboardIcons/chicken.svg";
 import pizza from "@/src/assets/dashboardIcons/pizza.svg";
 import { OrderLayout } from "@/src/components/layouts/orderLatout";
 import {
-  CustomerOrder,
-  NewOrderItems,
+  NewCartegoryCard,
+  CustomerCartegoryCard,
   OrderTicket,
 } from "@/src/components/statCards/orderCard";
 import { useState } from "react";
@@ -37,7 +37,7 @@ function NewOrderPage({}: Props) {
           <div>
             <div className="w-full gap-3 flex flex-wrap items-start ">
               {newOrder.map((items, i) => (
-                <NewOrderItems
+                <NewCartegoryCard
                   key={i}
                   icon={items.icon}
                   desc={items.desc}
@@ -52,7 +52,11 @@ function NewOrderPage({}: Props) {
               </p>
               <div className="flex flex-wrap gap-3 items-start">
                 {newOrder.map((items, i) => (
-                  <CustomerOrder key={i} desc={items.desc} name={items.name} />
+                  <CustomerCartegoryCard
+                    key={i}
+                    desc={items.desc}
+                    name={items.name}
+                  />
                 ))}
               </div>
             </div>
