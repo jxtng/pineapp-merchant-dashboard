@@ -27,7 +27,7 @@ export default function Home() {
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<any>(null);
   const [activeView, setActiveView] = useState('main');
-  const { openModal, closeModal } = useModal();
+  const { closeModal } = useModal();
   const stats = [
     {
       amount: 109935.9,

@@ -445,9 +445,8 @@ export const merchants = [
     merchantCategory: 'Groceries',
     price: 2000,
     invoiceId: 'EF13425698790',
-    cTtInId: 100,
+    cTtInId: 1965387024,
     onboardingDate: '19/06/2024',
-    commission: 100,
   },
   {
     sn: 2,
@@ -455,9 +454,8 @@ export const merchants = [
     merchantCategory: 'Hotel',
     price: 2000,
     invoiceId: 'EF13425698790',
-    cTtInId: 100,
+    cTtInId: 1965387024,
     onboardingDate: '17/06/2024',
-    commission: 100,
   },
   {
     sn: 3,
@@ -465,9 +463,8 @@ export const merchants = [
     merchantCategory: 'Drinks',
     price: 2000,
     invoiceId: 'EF13425698790',
-    cTtInId: 100,
+    cTtInId: 1965387024,
     onboardingDate: '17/06/2024',
-    commission: 100,
   },
   {
     sn: 4,
@@ -475,9 +472,8 @@ export const merchants = [
     merchantCategory: 'Restaurant',
     price: 2000,
     invoiceId: 'EF13425698790',
-    cTtInId: 100,
+    cTtInId: 1965387024,
     onboardingDate: '17/06/2024',
-    commission: 100,
   },
   {
     sn: 5,
@@ -485,7 +481,7 @@ export const merchants = [
     merchantCategory: 'Electronics',
     price: 3000,
     invoiceId: 'EF13425698791',
-    cTtInId: 101,
+    cTtInId: 1965387024,
     onboardingDate: '20/06/2024',
     commission: 150,
   },
@@ -495,7 +491,7 @@ export const merchants = [
     merchantCategory: 'Fashion',
     price: 2500,
     invoiceId: 'EF13425698792',
-    cTtInId: 102,
+    cTtInId: 1965387024,
     onboardingDate: '18/06/2024',
     commission: 125,
   },
@@ -505,7 +501,7 @@ export const merchants = [
     merchantCategory: 'Home Appliances',
     price: 4000,
     invoiceId: 'EF13425698793',
-    cTtInId: 103,
+    cTtInId: 1965387024,
     onboardingDate: '16/06/2024',
     commission: 200,
   },
@@ -515,9 +511,8 @@ export const merchants = [
     merchantCategory: 'Beauty',
     price: 1500,
     invoiceId: 'EF13425698794',
-    cTtInId: 104,
+    cTtInId: 1965387024,
     onboardingDate: '21/06/2024',
-    commission: 75,
   },
   {
     sn: 9,
@@ -525,9 +520,8 @@ export const merchants = [
     merchantCategory: 'Automotive',
     price: 3500,
     invoiceId: 'EF13425698795',
-    cTtInId: 105,
+    cTtInId: 1965387024,
     onboardingDate: '15/06/2024',
-    commission: 175,
   },
   {
     sn: 10,
@@ -535,8 +529,88 @@ export const merchants = [
     merchantCategory: 'Toys',
     price: 2200,
     invoiceId: 'EF13425698796',
-    cTtInId: 106,
+    cTtInId: 1965387024,
     onboardingDate: '14/06/2024',
-    commission: 110,
+  },
+];
+
+export const recentTransactions = [
+  {
+    merchant: 'AYZ Mall',
+    amount: '14020455.35',
+    date: 'June 18th 2024',
+  },
+  {
+    merchant: 'HAVEN HOMES',
+    amount: '8020455.50',
+    date: 'June 18th 2024',
+  },
+  {
+    merchant: 'FILBON HOTELS',
+    amount: '7110205.24',
+    date: 'June 18th 2024',
+  },
+  {
+    merchant: 'OKPARA PHARMACY STORES',
+    amount: '11210290.15',
+    date: 'June 18th 2024',
+  },
+  {
+    merchant: 'SHOPRITE',
+    amount: '9210290.00',
+    date: 'June 18th 2024',
+  },
+  {
+    merchant: 'ABUJA NATIVE GARDEN',
+    amount: '4210290.00',
+    date: 'June 18th 2024',
+  },
+  {
+    merchant: 'NEXTGEN SHOPS',
+    amount: '6,210,430.20',
+    date: 'June 18th 2024',
+  },
+];
+
+export const bankList = [
+  {
+    value: 'access-bank',
+    label: 'Access Bank',
+  },
+  {
+    value: 'fidelity-bank',
+    label: 'Fidelity Bank',
+  },
+  {
+    value: 'first-bank',
+    label: 'First Bank of Nigeria',
+  },
+  {
+    value: 'gtbank',
+    label: 'Guaranty Trust Bank',
+  },
+  {
+    value: 'union-bank',
+    label: 'Union Bank of Nigeria',
+  },
+  {
+    value: 'uba',
+    label: 'United Bank for Africa',
+  },
+  {
+    value: 'zenith-bank',
+    label: 'Zenith Bank',
+  },
+  {
+    value: 'stanbic-ibtc',
+    label: 'Stanbic IBTC Bank',
+  },
+  {
+    value: 'sterling-bank',
+    label: 'Sterling Bank',
+  },
+  {
+    value: 'ecobank',
+    label: 'Ecobank Nigeria',
   },
 ];

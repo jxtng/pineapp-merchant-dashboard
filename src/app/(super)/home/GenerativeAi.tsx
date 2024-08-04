@@ -3,17 +3,16 @@ import React from 'react';
 import dataLine from '@/src/assets/dashboardIcons/data-line.svg';
 import aiAvatar from '@/src/assets/dashboardIcons/ai-avatar.svg';
 import Image from 'next/image';
-import { classNames } from '@/src/utils/function';
 import LineChartlayout from '@/src/components/charts/lines/layout';
-import { GridLinesChart } from '@/src/components/charts/lines/lines';
 import LegendItem from '@/src/components/charts/lines/LegendItem';
+import ProgressBar from '@/src/components/progressBar';
 import { AiLinesChart } from '@/src/components/charts/lines/AiLineChart';
 
 function CardItem({ title, value, description, icon, percentage }: any) {
   return (
     <div className="bg-white shadow-[0_3px_8px_rgba(0,0,0,0.24)] rounded-[1.7375rem] p-4">
       <div className="flex justify-between items-center gap-4">
-        <div className="bg-green rounded-full h-16 w-16 xxl:h-[5.9437rem] xxl:w-[5.9437rem] grid place-items-center p-3">
+        <div className="bg-[#269447] rounded-full h-16 w-16 xxl:h-[5.9437rem] xxl:w-[5.9437rem] grid place-items-center p-3">
           <Image src={icon} alt="icon" />
         </div>
         <div>
@@ -23,17 +22,9 @@ function CardItem({ title, value, description, icon, percentage }: any) {
         </div>
       </div>
 
-      <h3 className="text-lg font-bold mt-4">{title}</h3>
+      <h3 className="text-lg font-bold my-4">{title}</h3>
 
-      <div className="bg-[#E8E8E8] w-full h-4 rounded-full mt-4">
-        <div
-          className={classNames(
-            percentage < 30 ? 'bg-[#D0342C]' : 'bg-green',
-            ' h-4 rounded-full '
-          )}
-          style={{ width: `${percentage}%` }}
-        />
-      </div>
+      <ProgressBar percentage={percentage} />
       <h2 className="font-bold xl:text-xl xxl:text-[35.66px] xxl:leading-[39.62px]">
         {value}
       </h2>

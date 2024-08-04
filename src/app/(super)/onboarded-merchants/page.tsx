@@ -13,7 +13,7 @@ const OnboardedMerchants = () => {
   const [page, setPage] = useState(0);
   return (
     <article>
-      <section className="flex max-md:flex-col items-center gap-4">
+      <section className="flex items-center gap-4">
         <div className="flex-1 w-full">
           <PrimaryInput
             variant="plain"
@@ -22,7 +22,7 @@ const OnboardedMerchants = () => {
             name="search"
           />
         </div>
-        <div className="flex max-md:w-full gap-4">
+        <div>
           <div>
             <Select
               name="filter"
