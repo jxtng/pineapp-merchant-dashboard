@@ -42,7 +42,10 @@ const PayeWallet = () => {
                     className="max-w-max h-12 lg:h-[3.3125rem] shadow-[0_1px_8px_rgba(0,0,0,0.24)]"
                   >
                     <span className="flex items-center gap-2">
-                      <span>Swipe to Credit Account </span>
+                      <span>
+                        <span className="max-md:hidden">Swipe to</span> Credit
+                        Account
+                      </span>
                       <FaArrowRightLong className="text-white" />
                     </span>
                   </PrimaryButton>

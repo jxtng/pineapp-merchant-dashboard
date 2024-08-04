@@ -14,6 +14,7 @@ import { FaAngleDown, FaAngleRight, FaCheck } from 'react-icons/fa6';
 import Image from 'next/image';
 import noResult from '@/src/assets/no-results.svg';
 import Modal, { useModal } from '../modals/modal';
+import SuccessBox from './SuccessBox';
 
 const PaymentForm = ({
   setActiveView,
@@ -47,6 +48,7 @@ const PaymentForm = ({
           </span>
         </p>
       </div>
+
       <form className="space-y-6" onSubmit={formik.handleSubmit}>
         <FormControl sx={{ minWidth: '100%' }}>
           <InputLabel sx={{ backgroundColor: 'white' }}>Choose Bank</InputLabel>
@@ -132,11 +134,7 @@ const PaymentForm = ({
           setActiveView('wallet');
         }}
       >
-        <div>
-          <div className="h-[6.5625rem] w-[6.5625rem] rounded-full grid place-items-center bg-[#2B9A23] text-white mx-auto mt-14">
-            <FaCheck className="text-[2.1875rem]" />
-          </div>
-        </div>
+        <SuccessBox closeModal={closeModal} />
       </Modal>
     </article>
   );

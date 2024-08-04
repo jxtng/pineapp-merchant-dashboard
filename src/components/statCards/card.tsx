@@ -44,7 +44,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
       className={`w-full relative ${
         color ? color : 'bg-transparent'
       }  flex flex-col items-start font-manrope justify-between  p-4 ${
-        styles ? styles : 'h-[140.03px] '
+        styles ? styles : 'min-h-[140.03px] '
       }   rounded-[7.4px] border-[0.74px] border-green`}
     >
       <div
@@ -55,7 +55,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         {tag}
       </div>
       <div
-        className={`font-manrope font-bold text-[23.68px] leading-[32.5px] ${
+        className={`font-manrope font-bold text-[23.68px] leading-[32.5px] mt-4 ${
           amountColor ? amountColor : 'text-text-black'
         }`}
       >
@@ -81,8 +81,14 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           )}
         </>
       )}
-      <div className="font-manrope font-medium flex w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
-        <p className={`${dateColor ? dateColor : 'text-text-black'} py-4`}>
+      <div className="mt-auto font-manrope font-medium flex w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
+        <p
+          className={classNames(
+            dateColor,
+            uData && xLabels ? 'py-4' : 'pt-4',
+            'text-text-black'
+          )}
+        >
           {date}
         </p>
         {uData && xLabels && <TinyBarChart uData={uData} xLabels={xLabels} />}
