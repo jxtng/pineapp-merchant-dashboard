@@ -3,7 +3,9 @@ import { orderCard } from "@/src/utils/mockdata";
 
 type Props = { status?: string };
 
-function OrderPage({ status }: Props) {
+//@Matthew: This is a page not a component. how do you expect to import status?
+// function OrderPage({ status }: Props) {
+function OrderPage() {
   return (
     <div className="flex flex-col items-start">
       <Header />
