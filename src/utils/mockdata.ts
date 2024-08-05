@@ -418,199 +418,53 @@ export const products = [
 ];
 
 export const orderCard = [
-  { status: 'Ready' },
-  { status: 'Cancelled' },
-  { status: 'Completed' },
-  { status: 'In process' },
-  { status: 'Cancelled' },
-  { status: 'Completed' },
-  { status: 'Ready' },
-  { status: 'Cancelled' },
-  { status: 'COmpleted' },
-  { status: 'Ready' },
-  { status: 'In process' },
-  { status: 'In process' },
-  { status: 'Ready' },
-  { status: 'Cancelled' },
-  { status: 'In process' },
-  { status: 'Ready' },
-  { status: 'Ready' },
-  { status: 'Cancelled' },
-];
+  {
+    status: "Ready", name: "Waston Joyce", order: [    { item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  },
+  {
+    status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  }, {
+    status: "Completed", name: "Waston Joyce", order: [{ item: "Belgian Wlfles",qty:0, price: "#667" }]
+  }, {
+    status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  }, {
+    status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  }, {
+    status: "Completed", name: "Waston Joyce", order: [{ item: "Belgian Wlfles",qty:0, price: "#667" }]
+  }, {
+    status: "Ready", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  }, {
+    status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  },
+  {
+    status: "Completed", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  },
+  { status: "Ready", name: "Waston Joyce", order: [{ item: "Belgian Wlfles",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Scrambled eggs with toast",qty:0, price: "#667" }] },
+  { status: "Ready", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "Cancelled", name: "Waston Joyce", order: [{ item: "Scrambled eggs with toast",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "Ready", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "Ready", name: "Waston Joyce", order: [{ item: "Scrambled eggs with toast",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] }
+]
 
-export const merchants = [
-  {
-    sn: 1,
-    merchantName: 'AYZ Mall',
-    merchantCategory: 'Groceries',
-    price: 2000,
-    invoiceId: 'EF13425698790',
-    cTtInId: 1965387024,
-    onboardingDate: '19/06/2024',
-  },
-  {
-    sn: 2,
-    merchantName: 'Haven Homes',
-    merchantCategory: 'Hotel',
-    price: 2000,
-    invoiceId: 'EF13425698790',
-    cTtInId: 1965387024,
-    onboardingDate: '17/06/2024',
-  },
-  {
-    sn: 3,
-    merchantName: 'Sylva Wines',
-    merchantCategory: 'Drinks',
-    price: 2000,
-    invoiceId: 'EF13425698790',
-    cTtInId: 1965387024,
-    onboardingDate: '17/06/2024',
-  },
-  {
-    sn: 4,
-    merchantName: 'Abuja Native Garden',
-    merchantCategory: 'Restaurant',
-    price: 2000,
-    invoiceId: 'EF13425698790',
-    cTtInId: 1965387024,
-    onboardingDate: '17/06/2024',
-  },
-  {
-    sn: 5,
-    merchantName: 'Mega Plaza',
-    merchantCategory: 'Electronics',
-    price: 3000,
-    invoiceId: 'EF13425698791',
-    cTtInId: 1965387024,
-    onboardingDate: '20/06/2024',
-    commission: 150,
-  },
-  {
-    sn: 6,
-    merchantName: 'Fashion Hub',
-    merchantCategory: 'Fashion',
-    price: 2500,
-    invoiceId: 'EF13425698792',
-    cTtInId: 1965387024,
-    onboardingDate: '18/06/2024',
-    commission: 125,
-  },
-  {
-    sn: 7,
-    merchantName: 'Home Essentials',
-    merchantCategory: 'Home Appliances',
-    price: 4000,
-    invoiceId: 'EF13425698793',
-    cTtInId: 1965387024,
-    onboardingDate: '16/06/2024',
-    commission: 200,
-  },
-  {
-    sn: 8,
-    merchantName: 'Beauty World',
-    merchantCategory: 'Beauty',
-    price: 1500,
-    invoiceId: 'EF13425698794',
-    cTtInId: 1965387024,
-    onboardingDate: '21/06/2024',
-  },
-  {
-    sn: 9,
-    merchantName: 'Auto Zone',
-    merchantCategory: 'Automotive',
-    price: 3500,
-    invoiceId: 'EF13425698795',
-    cTtInId: 1965387024,
-    onboardingDate: '15/06/2024',
-  },
-  {
-    sn: 10,
-    merchantName: 'Kiddies Corner',
-    merchantCategory: 'Toys',
-    price: 2200,
-    invoiceId: 'EF13425698796',
-    cTtInId: 1965387024,
-    onboardingDate: '14/06/2024',
-  },
-];
 
-export const recentTransactions = [
-  {
-    merchant: 'AYZ Mall',
-    amount: '14020455.35',
-    date: 'June 18th 2024',
-  },
-  {
-    merchant: 'HAVEN HOMES',
-    amount: '8020455.50',
-    date: 'June 18th 2024',
-  },
-  {
-    merchant: 'FILBON HOTELS',
-    amount: '7110205.24',
-    date: 'June 18th 2024',
-  },
-  {
-    merchant: 'OKPARA PHARMACY STORES',
-    amount: '11210290.15',
-    date: 'June 18th 2024',
-  },
-  {
-    merchant: 'SHOPRITE',
-    amount: '9210290.00',
-    date: 'June 18th 2024',
-  },
-  {
-    merchant: 'ABUJA NATIVE GARDEN',
-    amount: '4210290.00',
-    date: 'June 18th 2024',
-  },
-  {
-    merchant: 'NEXTGEN SHOPS',
-    amount: '6,210,430.20',
-    date: 'June 18th 2024',
-  },
-];
+export const categories = [
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 }
 
-export const bankList = [
-  {
-    value: 'access-bank',
-    label: 'Access Bank',
-  },
-  {
-    value: 'fidelity-bank',
-    label: 'Fidelity Bank',
-  },
-  {
-    value: 'first-bank',
-    label: 'First Bank of Nigeria',
-  },
-  {
-    value: 'gtbank',
-    label: 'Guaranty Trust Bank',
-  },
-  {
-    value: 'union-bank',
-    label: 'Union Bank of Nigeria',
-  },
-  {
-    value: 'uba',
-    label: 'United Bank for Africa',
-  },
-  {
-    value: 'zenith-bank',
-    label: 'Zenith Bank',
-  },
-  {
-    value: 'stanbic-ibtc',
-    label: 'Stanbic IBTC Bank',
-  },
-  {
-    value: 'sterling-bank',
-    label: 'Sterling Bank',
-  },
-  {
-    value: 'ecobank',
-    label: 'Ecobank Nigeria',
-  },
-];
+
+]

@@ -10,6 +10,24 @@ interface BankData {
   accountNumber: string;
   selectBank: string;
 }
+
+interface ServiceData {
+  productCategory: string | number;
+  productName: string | number;
+  itemsDescription: string | number;
+  quantityOfProduct: number;
+  pricePerRate: string | number;
+  discountedPrice: string | number;
+}
+
+export interface ServiceDataErrors {
+  productCategory: string | number;
+  productName: string | number;
+  itemsDescription: string | number;
+  quantityOfProduct: number;
+  pricePerRate: string | number;
+  discountedPrice: string | number;
+}
 export interface OnboardingFormData {
   businessName: string | number;
   businessOwnersName: string | number;
@@ -26,12 +44,7 @@ export interface OnboardingFormData {
   openingTimeFrom: string | number;
   openingTimeTo: string | number;
   NumberOfEmployee: string | number;
-  productName: string | number;
-  itemsDescription: string | number;
-  productCategory: string | number;
-  quantityOfProduct: number;
-  pricePerRate: string | number;
-  discountedPrice: string | number;
+  services: ServiceData[];
 }
 
 export interface FormErrors {
@@ -50,12 +63,7 @@ export interface FormErrors {
   openingTimeFrom?: string;
   openingTimeTo?: string;
   NumberOfEmployee?: string;
-  productName?: string;
-  itemsDescription?: string;
-  productCategory?: string;
-  quantityOfProduct?: string;
-  pricePerRate?: string;
-  discountedPrice?: string;
+  services: ServiceDataErrors[];
 }
 
 const initialFormData: OnboardingFormData = {
@@ -74,12 +82,16 @@ const initialFormData: OnboardingFormData = {
   openingTimeFrom: "",
   openingTimeTo: "",
   NumberOfEmployee: "",
-  productCategory: "",
-  productName: "",
-  itemsDescription: "",
-  quantityOfProduct: 0,
-  pricePerRate: "",
-  discountedPrice: "",
+  services: [
+    {
+      productCategory: "",
+      productName: "",
+      itemsDescription: "",
+      quantityOfProduct: 0,
+      pricePerRate: "",
+      discountedPrice: "",
+    },
+  ],
 };
 
 export const formDataAtom = atom<OnboardingFormData>(initialFormData);

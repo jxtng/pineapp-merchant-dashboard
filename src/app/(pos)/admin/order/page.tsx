@@ -1,35 +1,49 @@
+"use client";
+import { OrderLayout } from "@/src/components/layouts/orderLatout";
 import OrderCard from "@/src/components/statCards/orderCard";
 import { orderCard } from "@/src/utils/mockdata";
+import { useState } from "react";
 
-type Props = { status?: string };
-
-//@Matthew: This is a page not a component. how do you expect to import status?
-// function OrderPage({ status }: Props) {
 function OrderPage() {
+  const [filterOption, setFilterOption] = useState("All");
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const filteredOrderCards = orderCard.filter((list) => {
+    const matchesStatus =
+      filterOption === "All" ||
+      filterOption === "" ||
+      list.status === filterOption;
+
+    const matchesSearch =
+      list.name.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+      list.order.some((item) =>
+        item.item.toLowerCase().includes(searchKeyword.toLowerCase())
+      );
+
+    return matchesStatus && matchesSearch;
+  });
+  const orderChoices = ["All", "In Process", "Completed", "Cancelled"];
   return (
     <div className="flex flex-col items-start">
-      <Header />
-
-      <div className=" flex flex-wrap  items-center lg:items-start justify-between gap-3">
-        {orderCard.map((list, index) => (
-          <OrderCard status={list.status} key={index} />
-        ))}
-      </div>
+      <OrderLayout
+        newOrder={true}
+        headerLink={orderChoices}
+        setFilterOption={setFilterOption}
+        setSearchKeyword={setSearchKeyword}
+        filterOption={filterOption}
+      >
+        <div className="flex flex-wrap items-center lg:items-start justify-start gap-3">
+          {filteredOrderCards.map((list, index) => (
+            <OrderCard
+              order={list.order}
+              name={list.name}
+              status={list.status}
+              key={index}
+            />
+          ))}
+        </div>
+      </OrderLayout>
     </div>
   );
 }
 
 export default OrderPage;
-
-const Header = () => {
-  return (
-    <div className="flex flex-x row items-start justify-center">
-      <div className="flex flex-row items-start">
-        <button>All</button>
-        <button>In Process</button>
-        <button>Completed</button>
-        <button>Cancelled</button>
-      </div>
-    </div>
-  );
-};

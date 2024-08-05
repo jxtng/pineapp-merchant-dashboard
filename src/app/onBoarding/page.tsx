@@ -78,8 +78,8 @@ export default function OnboardingPage() {
       >
         {({ validateForm, setTouched, values }) => (
           <Form className="w-full items-center">
-            {currentStep === 0 && <OnBoardingForm1 />}
-            {currentStep === 1 && <OnboardingForm2 />}
+            {currentStep === 1 && <OnBoardingForm1 />}
+            {currentStep === 0 && <OnboardingForm2 />}
             {currentStep === 2 && <OnBoardingSuccess />}
 
             {currentStep <= 1 && (

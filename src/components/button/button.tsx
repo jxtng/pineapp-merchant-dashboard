@@ -2,8 +2,9 @@ import { classNames } from '@/src/utils/function';
 import React from 'react';
 
 interface ButtonProps {
-  variant?: 'green' | 'transparent' | 'violet';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "green" | "transparent";
+  size?: "sm" | "md" | "lg";
+  width?: string;
   disabled?: boolean;
   onClick?: () => void;
   children: React.ReactNode;
@@ -14,12 +15,28 @@ interface ButtonProps {
 export const PrimaryButton: React.FC<ButtonProps> = ({
   variant,
   size,
+  width,
   disabled,
   onClick,
   children,
   className,
   ...props
 }) => {
+  const buttonClasses = `
+   ${
+     width ? width : "w-full"
+   } font-medium lg:h-[3.5rem] h-[3rem] text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center
+    ${
+      variant === "green"
+        ? "bg-green text-white hover:bg-light-green border-none"
+        : variant === "transparent"
+        ? "bg-transparent text-green border-[1px] border-light-green hover:bg-transparent/30"
+        : "bg-light-green text-white hover:bg-green border-none"
+    }
+
+    ${disabled ? "opacity-50 cursor-not-allowed" : ""}
+  `;
+
   return (
     <button
       type={props.type ?? 'button'}
