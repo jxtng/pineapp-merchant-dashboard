@@ -10,10 +10,10 @@ import { useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 type Props = {};
 
-function Menu({}: Props) {
+function Inventory({}: Props) {
   const [filterOption, setFilterOption] = useState("All");
   const [searchKeyword, setSearchKeyword] = useState("");
-  const filteredOrderCards = orderCard?.filter((list) => {
+  const filteredInventory = orderCard?.filter((list) => {
     const matchesStatus =
       filterOption === "All" ||
       filterOption === "" ||
@@ -138,4 +138,4 @@ function Menu({}: Props) {
   );
 }
 
-export default Menu;
+export default Inventory;
