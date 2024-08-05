@@ -1,12 +1,14 @@
-import { addCommasToNumber, classNames } from "@/src/utils/function";
-import Image from "next/image";
-import React from "react";
-import TinyBarChart from "../charts/bars/charts";
+import { addCommasToNumber, classNames } from '@/src/utils/function';
+import Image from 'next/image';
+import React from 'react';
+import TinyBarChart from '../charts/bars/charts';
 interface CardProps {
-  variant?: "chairman" | "admin" | "merchant";
+  variant?: 'chairman' | 'admin' | 'merchant';
   styles?: string;
   tag?: string | number;
+  tagSecondary?: string;
   amount?: number;
+  amountSecondary?: number;
   date?: string | number;
   currency?: string;
   icon?: string;
@@ -15,6 +17,7 @@ interface CardProps {
   dateColor?: string;
   color?: string | number;
   uData?: number[];
+  isMoney?: boolean;
   xLabels?: string[];
 }
 
@@ -32,31 +35,60 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
   xLabels,
   uData,
   tagColor,
+  isMoney = true,
+  tagSecondary,
+  amountSecondary,
 }) => {
   return (
     <div
       className={`w-full relative ${
-        color ? color : "bg-transparent"
+        color ? color : 'bg-transparent'
       }  flex flex-col items-start font-manrope justify-between  p-4 ${
-        styles ? styles : "lg:max-w-[287.93px] h-[140.03px] "
+        styles ? styles : 'min-h-[140.03px] '
       }   rounded-[7.4px] border-[0.74px] border-green`}
     >
       <div
         className={` ${
-          tagColor ? tagColor : "text-green"
+          tagColor ? tagColor : 'text-green'
         } font-medium text-[14.8px] leading-[20.22px]`}
       >
         {tag}
       </div>
       <div
-        className={`font-manrope font-bold text-[23.68px] leading-[32.5px] ${
-          amountColor ? amountColor : "text-text-black"
+        className={`font-manrope font-bold text-[23.68px] leading-[32.5px] mt-4 ${
+          amountColor ? amountColor : 'text-text-black'
         }`}
       >
-        {currency} {addCommasToNumber(amount)}
+        {isMoney && currency} {addCommasToNumber(amount)}
       </div>
-      <div className="font-manrope font-medium flex flex-row w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
-        <p className={`${dateColor ? dateColor : "text-text-black"} py-4`}>
+      {tagSecondary && (
+        <>
+          <div
+            className={` ${
+              tagColor ? tagColor : 'text-green'
+            } font-medium text-[14.8px] leading-[20.22px]`}
+          >
+            {tagSecondary}
+          </div>
+          {amountSecondary && (
+            <div
+              className={`font-manrope font-bold text-[23.68px] leading-[32.5px] ${
+                amountColor ? amountColor : 'text-text-black'
+              }`}
+            >
+              {isMoney && currency} {addCommasToNumber(amountSecondary)}
+            </div>
+          )}
+        </>
+      )}
+      <div className="mt-auto font-manrope font-medium flex w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
+        <p
+          className={classNames(
+            dateColor,
+            uData && xLabels ? 'py-4' : 'pt-4',
+            'text-text-black'
+          )}
+        >
           {date}
         </p>
         {uData && xLabels && <TinyBarChart uData={uData} xLabels={xLabels} />}
@@ -64,8 +96,8 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
       {icon && ( // Only render the Image if icon is defined
         <Image
           className={classNames(
-            amount <= 0 ? "saturate-0" : "",
-            "flex h-auto w-auto flex-col absolute right-[10px] top-[30px] mt-4"
+            amount <= 0 ? 'saturate-0' : '',
+            'flex h-auto w-auto flex-col absolute right-[10px] top-[30px] mt-4'
           )}
           alt="icon"
           src={icon}

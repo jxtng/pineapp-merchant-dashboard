@@ -1,3 +1,5 @@
+'use client';
+
 import nigerianFlag from '@/src/assets/flag.png';
 import Image from 'next/image';
 import React, { useState } from 'react';
