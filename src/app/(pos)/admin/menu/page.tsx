@@ -4,6 +4,7 @@ import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import Table from "@/src/components/table/Table";
 import TCell from "@/src/components/table/TCell";
+import Thead from "@/src/components/table/Thead";
 import { categories, orderCard } from "@/src/utils/mockdata";
 import Image from "next/image";
 import { useState } from "react";
@@ -60,7 +61,7 @@ function Menu({}: Props) {
                   <input type="checkbox" />
                 </th>
                 {theader.map((item) => (
-                  <th key={item}>{item}</th>
+                  <Thead key={item} text={item} />
                 ))}
               </>
             }
