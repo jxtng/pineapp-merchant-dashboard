@@ -31,7 +31,7 @@ function OrderPage() {
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
       >
-        <div className="flex flex-wrap items-center lg:items-start justify-start gap-3">
+        <div className="flex flex-wrap items-start xxl:items-start w-full justify-center  gap-3">
           {filteredOrderCards.map((list, index) => (
             <OrderCard
               order={list.order}

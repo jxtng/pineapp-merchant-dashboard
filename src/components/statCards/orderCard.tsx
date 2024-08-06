@@ -127,7 +127,7 @@ const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
   console.log(order);
   return (
     <div className="flex flex-col w-full">
-      <div className="overflow-x-scroll h-[200px] overflow-y-scroll ">
+      <div className="overflow-auto no-scrollbar h-[200px] ">
         <table className="min-w-full ">
           <thead className="bg-gray-50">
             <tr>
@@ -180,7 +180,7 @@ export const NewCartegoryCard: React.FC<{
   status?: boolean;
 }> = ({ icon, name, desc, status }) => {
   return (
-    <div className="w-[152px] h-[146px] border-[1px] relative p-2 rounded-[10px] border-[#008B4D] ">
+    <div className="min-w-[48%] md:min-w-[152px] h-[146px] border-[1px] relative p-2 rounded-[10px] border-[#008B4D] ">
       {icon && (
         <Image src={icon} alt="icon" className="absolute top-2 right-2" />
       )}
@@ -208,7 +208,7 @@ export const CustomerCartegoryCard: React.FC<{
   value?: number;
 }> = ({ name, desc, value }) => {
   return (
-    <div className="w-[152px] justify-between flex flex-col h-[146px] bg-[#008B4D]/[4%] border-[1px]  p-2 rounded-[10px] border-[#F17B3A] ">
+    <div className="min-w-[48%] md:min-w-[152px] justify-between flex flex-col h-[146px] bg-[#008B4D]/[4%] border-[1px]  p-2 rounded-[10px] border-[#F17B3A] ">
       <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
         Order - Kitchen
       </p>
@@ -242,7 +242,7 @@ export const OrderTicket: React.FC<{}> = ({}) => {
     { item: "Chicken Parmesan", qty: 2, price: 55 },
   ];
   return (
-    <div className="w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
+    <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
       <div className="text-white gap-2">
         <p className="font-[500] text-[25px] leading-[37px]">
           Table 01 Invoice
