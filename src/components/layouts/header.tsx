@@ -1,12 +1,18 @@
-import hamburgerClose from '@/src/assets/dashboardIcons/hamburgerClose.svg';
-import hamburgerOpen from '@/src/assets/dashboardIcons/hamburgerOpen.svg';
 import userAvatar from '@/src/assets/dashboardIcons/user.svg';
-import { currentPageAtom, sidebarAtom } from '@/src/store/uiAtoms';
+import Avatar from '@/src/assets/avatar.png';
+import bell from '@/src/assets/bell.svg';
+import {
+  currentPageAtom,
+  routeNameAtom,
+  sidebarAtom,
+} from '@/src/store/uiAtoms';
 import { useAtom } from 'jotai';
 import Image from 'next/image';
+import { FaAngleLeft } from 'react-icons/fa6';
 import { IoIosMenu } from 'react-icons/io';
 const Header = () => {
   const [currentPage] = useAtom(currentPageAtom);
+  const [routeName] = useAtom(routeNameAtom);
   const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
   return (
     <header
@@ -22,14 +28,40 @@ const Header = () => {
       >
         <IoIosMenu className="h-[1.8575rem] w-[1.8575rem]" />
       </button>
-      <h2 className="font-bold">{currentPage}</h2>
-      <div className="flex items-center gap-2 font-medium">
-        <span>Edwin Amah</span>
-        <div>
-          <div className="h-[2.5rem] w-[2.8906rem] rounded-full bg-[#F3FCFC] grid place-items-center">
-            <Image src={userAvatar} alt="user avatar" />
+      <h2 className="font-bold flex items-center gap-2">
+        {routeName !== 'super' && (
+          <div className="h-[2.2287rem] w-[2.2287rem] rounded-full bg-[#292C2D] text-white grid place-items-center">
+            <FaAngleLeft />
           </div>
-        </div>
+        )}
+        {currentPage}
+      </h2>
+      <div className="flex items-center gap-2 font-medium">
+        {routeName !== 'super' ? (
+          <>
+            <div className="relative">
+              <div className="absolute -top-0.5 -right-0.5 w-[0.65rem] h-[0.65rem] bg-[#008B4D] rounded-full text-[0.3713rem]  text-white grid place-items-center">
+                04
+              </div>
+              <Image src={bell} alt="notifications" />
+            </div>
+            <span className="text-4xl font-extralight">|</span>
+            <div>
+              <div className="h-[2.3219rem] w-[2.3219rem] rounded-full bg-[#F3FCFC] grid place-items-center">
+                <Image src={Avatar} alt="user avatar" />
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <span>Edwin Amah</span>
+            <div>
+              <div className="h-[2.5rem] w-[2.8906rem] rounded-full bg-[#F3FCFC] grid place-items-center">
+                <Image src={userAvatar} alt="user avatar" />
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </header>
   );
