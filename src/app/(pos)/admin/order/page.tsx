@@ -14,8 +14,8 @@ function OrderPage() {
       list.status === filterOption;
 
     const matchesSearch =
-      list.name.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list.order.some((item) =>
+      list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+      list?.order?.some((item) =>
         item.item.toLowerCase().includes(searchKeyword.toLowerCase())
       );
 
