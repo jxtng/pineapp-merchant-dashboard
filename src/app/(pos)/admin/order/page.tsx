@@ -14,8 +14,8 @@ function OrderPage() {
       list.status === filterOption;
 
     const matchesSearch =
-      list.name.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list.order.some((item) =>
+      list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+      list?.order?.some((item) =>
         item.item.toLowerCase().includes(searchKeyword.toLowerCase())
       );
 
@@ -31,7 +31,7 @@ function OrderPage() {
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
       >
-        <div className="flex flex-wrap items-center lg:items-start justify-start gap-3">
+        <div className="flex flex-wrap items-start xxl:items-start w-full justify-center  gap-3">
           {filteredOrderCards.map((list, index) => (
             <OrderCard
               order={list.order}

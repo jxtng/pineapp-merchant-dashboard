@@ -4,8 +4,8 @@ import chicken from "@/src/assets/dashboardIcons/chicken.svg";
 import pizza from "@/src/assets/dashboardIcons/pizza.svg";
 import { OrderLayout } from "@/src/components/layouts/orderLatout";
 import {
-  NewCartegoryCard,
   CustomerCartegoryCard,
+  NewCartegoryCard,
   OrderTicket,
 } from "@/src/components/statCards/orderCard";
 import { useState } from "react";
@@ -33,8 +33,8 @@ function NewOrderPage({}: Props) {
         setSearchKeyword={setSearchKeyword}
         headerLink={orderChoices}
       >
-        <div className="flex w-full">
-          <div>
+        <div className="flex w-full lg:flex-row gap-y-4 flex-col">
+          <div className="w-full  ">
             <div className="w-full gap-3 flex flex-wrap items-start ">
               {newOrder.map((items, i) => (
                 <NewCartegoryCard

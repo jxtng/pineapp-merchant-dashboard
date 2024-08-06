@@ -418,25 +418,55 @@ export const products = [
 ];
 
 export const orderCard = [
-  { status: 'Ready' },
-  { status: 'Cancelled' },
-  { status: 'Completed' },
-  { status: 'In process' },
-  { status: 'Cancelled' },
-  { status: 'Completed' },
-  { status: 'Ready' },
-  { status: 'Cancelled' },
-  { status: 'COmpleted' },
-  { status: 'Ready' },
-  { status: 'In process' },
-  { status: 'In process' },
-  { status: 'Ready' },
-  { status: 'Cancelled' },
-  { status: 'In process' },
-  { status: 'Ready' },
-  { status: 'Ready' },
-  { status: 'Cancelled' },
-];
+  {
+    status: "Ready", name: "Waston Joyce", order: [    { item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  },
+  {
+    status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  }, {
+    status: "Completed", name: "Waston Joyce", order: [{ item: "Belgian Wlfles",qty:0, price: "#667" }]
+  }, {
+    status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  }, {
+    status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  }, {
+    status: "Completed", name: "Waston Joyce", order: [{ item: "Belgian Wlfles",qty:0, price: "#667" }]
+  }, {
+    status: "Ready", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  }, {
+    status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  },
+  {
+    status: "Completed", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+  },
+  { status: "Ready", name: "Waston Joyce", order: [{ item: "Belgian Wlfles",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Scrambled eggs with toast",qty:0, price: "#667" }] },
+  { status: "Ready", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "Cancelled", name: "Waston Joyce", order: [{ item: "Scrambled eggs with toast",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "Ready", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "Ready", name: "Waston Joyce", order: [{ item: "Scrambled eggs with toast",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
+  { status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] }
+]
+
+export const categories = [
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
+  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 }
+
+
+]
 
 export const merchants = [
   {

@@ -20,12 +20,12 @@ export const OrderLayout: React.FC<HeaderProps> = ({
 }) => {
   return (
     <div className="w-full font-manrope">
-      <div className="flex mb-[40px] w-full flex-row items-start justify-between ">
-        <div className="flex flex-x row items-start justify-center">
-          <div className="flex flex-row gap-3 items-start">
+      <div className="flex mb-[40px] w-full flex-col lg:flex-row items-start justify-between ">
+        <div className="flex flex-row w-full items-start justify-start">
+          <div className="flex flex-wrap whitespace-nowrap mb-3  gap-3 items-start">
             {headerLink?.map((orders: string, index) => (
               <button
-                className={`font-[500] text-[16px] leading-[24px] ${
+                className={`font-[500]  text-[16px] leading-[24px] ${
                   filterOption === orders
                     ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]  shadow-sm border-[#008B4D] text-[#008B4D]"
                     : ""
@@ -38,11 +38,11 @@ export const OrderLayout: React.FC<HeaderProps> = ({
             ))}
           </div>
         </div>
-        <div className="flex flex-row gap-3">
+        <div className="flex w-full flex-col lg:flex-row gap-3">
           <input
             placeholder="Search a name or Order"
             type="search"
-            className="h-[52px] w-[409px] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
+            className="h-[40px] lg:h-[52px] w-full lg:w-[409px] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
           {newOrder && (

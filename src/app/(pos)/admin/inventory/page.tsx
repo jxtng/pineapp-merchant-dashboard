@@ -4,6 +4,7 @@ import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { InventoryLayout } from "@/src/components/layouts/inventoryLayout";
 import Table from "@/src/components/table/Table";
 import TCell from "@/src/components/table/TCell";
+import Thead from "@/src/components/table/Thead";
 import { categories, orderCard } from "@/src/utils/mockdata";
 import Image from "next/image";
 import { useState } from "react";
@@ -20,8 +21,8 @@ function Inventory({}: Props) {
       list.status === filterOption;
 
     const matchesSearch =
-      list.name.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list.order.some((item) =>
+      list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+      list?.order?.some((item) =>
         item.item.toLowerCase().includes(searchKeyword.toLowerCase())
       );
 
@@ -56,7 +57,7 @@ function Inventory({}: Props) {
                   <input type="checkbox" />
                 </th>
                 {theader.map((item) => (
-                  <th key={item}>{item}</th>
+                  <Thead key={item} text={item} />
                 ))}
               </>
             }
