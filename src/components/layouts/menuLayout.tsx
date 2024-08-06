@@ -19,19 +19,21 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   newMenu,
 }) => {
   return (
-    <div className="w-full font-manrope">
-      <div className="flex items-center space-x-5 flex-row my-5">
-        <p className="text-[25px] mr-3 leading-[37px] font-[500]">Categories</p>
+    <div className="font-manrope">
+      <div className="flex w-full items-start lg:items-center gap-x-5 flex-col lg:flex-row my-5">
+        <p className="text-[18px] lg:text-[25px] lg:mr-3 leading-[37px] font-[500]">
+          Categories
+        </p>
         <input
           placeholder="Search a name or Order"
           type="search"
-          className="h-[52px] w-[409px] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
+          className="h-[40px] lg:h-[52px] w-full  lg:w-[409px] px-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
           onChange={(e) => setSearchKeyword(e.target.value)}
         />
       </div>
-      <div className="flex mb-[40px] w-full flex-row items-start justify-between ">
-        <div className="flex flex-x row items-start justify-center">
-          <div className="flex flex-row gap-3 items-start">
+      <div className="flex mb-[40px] gap-y-5 w-full flex-col lg:flex-row items-center justify-between ">
+        <div className="flex flex-row w-full items-start justify-center">
+          <div className="flex flex-wrap w-full gap-3 items-start">
             {headerLink?.map((menu: string, index) => (
               <button
                 className={`font-[500] text-[16px] leading-[24px] ${
@@ -47,7 +49,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
             ))}
           </div>
         </div>
-        <div className="flex flex-row gap-3">
+        <div className="flex w-full lg:w-fit whitespace-nowrap  flex-row gap-3">
           {newMenu && (
             <PrimaryButton size="sm" width="w-fit">
               New Order
