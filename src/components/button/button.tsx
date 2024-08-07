@@ -24,8 +24,8 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
 }) => {
   const buttonClasses = `
    ${
-     width ? width : "w-full"
-   } font-medium lg:h-[3.5rem] h-[3rem] text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center
+     width ?? "w-full"
+   } font-medium lg:h-[3.5rem] h-[3rem]  text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center
     ${
       variant === "green"
         ? "bg-green text-white hover:bg-light-green border-none"
@@ -39,18 +39,19 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
 
   return (
     <button
-      type={props.type ?? 'button'}
+      type={props.type ?? "button"}
       className={classNames(
-        className ?? 'lg:h-[3.5rem] h-[3rem]',
-        variant === 'green'
-          ? 'bg-green text-white hover:bg-light-green border-none'
-          : variant === 'transparent'
-          ? 'bg-transparent text-green border border-light-green hover:bg-green hover:text-white'
-          : variant === 'violet'
-          ? 'border border-[#1C6B33] bg-white text-[#712258]'
-          : 'bg-light-green text-white hover:bg-green border-none',
-        disabled ? 'opacity-50 cursor-not-allowed' : '',
-        'w-full font-medium text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center '
+        className ?? "lg:h-[3.5rem] h-[3rem] w-full ",
+
+        variant === "green"
+          ? "bg-green text-white hover:bg-light-green border-none"
+          : variant === "transparent"
+          ? "bg-transparent text-green border border-light-green hover:bg-green hover:text-white"
+          : variant === "violet"
+          ? "border border-[#1C6B33] bg-white text-[#712258]"
+          : "bg-light-green text-white hover:bg-green border-none",
+        disabled ? "opacity-50 cursor-not-allowed" : "",
+        " font-medium text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center "
       )}
       onClick={onClick}
       disabled={disabled}
