@@ -1,26 +1,27 @@
-'use client';
+"use client";
 
-import nigerianFlag from '@/src/assets/flag.png';
-import Image from 'next/image';
-import React, { useState } from 'react';
-import { BsEye, BsEyeSlash } from 'react-icons/bs';
+import nigerianFlag from "@/src/assets/flag.png";
+import Image from "next/image";
+import React, { useState } from "react";
+import { BsEye, BsEyeSlash } from "react-icons/bs";
 interface InputProps {
   label?: string;
-  variant?: 'plain' | 'coloured' | 'otpCode';
-  labelVariant?: 'plain' | 'coloured';
+  variant?: "plain" | "coloured" | "otpCode";
+  labelVariant?: "plain" | "coloured";
   type?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   placeholder?: string;
   name: string;
   value?: string | number;
   flag?: boolean;
   error?: string;
+  bg?: string;
   [x: string]: any;
 }
 
 export const PrimaryInput: React.FC<InputProps> = ({
   label,
-  type = 'text',
+  type = "text",
   placeholder,
   value,
   size,
@@ -28,23 +29,26 @@ export const PrimaryInput: React.FC<InputProps> = ({
   labelVariant,
   name,
   flag,
+  bg,
   error,
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const inputClasses = `
-border-[1px] rounded-[4px] w-full p-2 outline-none flex-1 min-h-12 lg:min-h-14 relative flex gap-1 ${
-    variant === 'plain'
-      ? ' border-[#ADAFB5] text-gray border-gray bg-transparent'
-      : variant === 'coloured'
-      ? ' bg-green/[4%] border-[#DEE0E8] text-gray'
-      : variant === 'otpCode'
-      ? 'border-dark-gray text-gray '
-      : ''
+border-[1px] rounded-[4px] ${
+    bg ?? "transparent"
+  } w-full p-2 outline-none flex-1 min-h-12 lg:min-h-14 relative flex gap-1 ${
+    variant === "plain"
+      ? " border-[#ADAFB5] text-gray border-gray bg-transparent"
+      : variant === "coloured"
+      ? " bg-green/[4%] border-[#DEE0E8] text-gray"
+      : variant === "otpCode"
+      ? "border-dark-gray text-gray "
+      : ""
   }
  `;
   const labelClasses = `
-    ${labelVariant === 'coloured' ? 'text-green' : 'text-text-black'}
+    ${labelVariant === "coloured" ? "text-green" : "text-text-black"}
     lg:text-[15px] font-400 text-[12px] leading-[15px] lg:leading-[22.4px]
     `;
   return (
@@ -66,7 +70,7 @@ border-[1px] rounded-[4px] w-full p-2 outline-none flex-1 min-h-12 lg:min-h-14 r
           </span>
         )}
         <input
-          type={showPassword ? 'text' : type}
+          type={showPassword ? "text" : type}
           name={name}
           id={name}
           placeholder={placeholder}
@@ -74,7 +78,7 @@ border-[1px] rounded-[4px] w-full p-2 outline-none flex-1 min-h-12 lg:min-h-14 r
           className="bg-transparent w-full h-auto outline-none text-[#333333]"
           {...props}
         />
-        {type === 'password' && (
+        {type === "password" && (
           <div
             onClick={() => setShowPassword(!showPassword)}
             className="inline-flex items-center px-1.5 py-1 cursor-pointer"
