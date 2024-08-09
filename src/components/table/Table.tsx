@@ -6,15 +6,17 @@ const Table = ({
   rows,
   tbodyClasses,
   tableClasses,
+  table_topMargin,
 }: {
   tableClasses?: string;
   headerClasses?: string;
   tbodyClasses?: string;
   headColumns: ReactNode;
   rows: ReactNode;
+  table_topMargin?: string;
 }) => {
   return (
-    <div className="mt-8 w-full flow-root">
+    <div className={`${table_topMargin ?? "mt-8 "} w-full flow-root`}>
       <div className="md:overflow-hidden overflow-scroll shadow ring-1 ring-black ring-opacity-5 sm:rounded-t-lg">
         <table
           className={`min-w-full  ${
