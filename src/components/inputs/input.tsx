@@ -44,7 +44,7 @@ border-[1px] rounded-[4px] ${
       ? " bg-green/[4%] border-[#DEE0E8] text-gray"
       : variant === "otpCode"
       ? "border-dark-gray text-gray "
-      : ""
+      : " "
   }
  `;
   const labelClasses = `

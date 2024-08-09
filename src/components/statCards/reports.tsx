@@ -11,16 +11,34 @@ import Thead from "../table/Thead";
 type Props = {};
 
 export const ReservationReports = (props: Props) => {
+   const [linkName, setLinkName] = useState("Confirmed");
+   const chartType = ["Confirmed", "Awaited", "Cancelled", "Failed"];
   return (
-    <div>
-      <div className="w-full flex justify-between gap-6">
+    <div className="w-full">
+      <div className="w-full flex flex-col lg:flex-row justify-between gap-6">
         <div className="flex flex-col p-4  flex-1 h-[381px] rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
-          <p className="text-[25px] font-[500] leading-[25.6px] whitespace-nowrap text-[#6E4C31] font-manrope">
+          <p className="text-[18px] lg:text-[25px] font-[500] leading-[25.6px] whitespace-nowrap text-[#6E4C31] font-manrope">
             Total Reservation
           </p>
           <CustomPieChart />
         </div>
-        <div className="flex p-4 h-[381px] flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
+        <div className="flex flex-col p-4 w-full h-[381px]  flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
+          <div className="flex flex-wrap gap-3  w-auto whitespace-nowrap">
+            {chartType?.map((chart: string, index) => (
+              <button
+                className={`font-[500]  text-[16px] leading-[24px] ${
+                  linkName === chart
+                    ? "border-b-[1px] px-4 pb-[4px]  rounded-[10px]  shadow-sm border-[#008B4D] text-[#008B4D]"
+                    : ""
+                }`}
+                key={index}
+                onClick={() => setLinkName(chart)}
+              >
+                {chart}
+              </button>
+            ))}
+          </div>
+
           <GridLinesChart height={320} />
         </div>
       </div>
@@ -48,6 +66,8 @@ export const ReservationReports = (props: Props) => {
 };
 
 export const RevenueReports = (props: Props) => {
+  const [linkName, setLinkName] = useState("Confirmed");
+  const chartType = ["Confirmed", "Awaited", "Cancelled", "Failed"];
   return (
     <div>
       <div className="w-full flex justify-between gap-6">
@@ -57,7 +77,23 @@ export const RevenueReports = (props: Props) => {
           </p>
           <CustomPieChart />
         </div>
-        <div className="flex p-4 h-[381px] flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
+        <div className="flex flex-col p-4 w-full h-[381px]  flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
+          <div className="flex flex-wrap gap-3  w-auto whitespace-nowrap">
+            {chartType?.map((chart: string, index) => (
+              <button
+                className={`font-[500]  text-[16px] leading-[24px] ${
+                  linkName === chart
+                    ? "border-b-[1px] px-4 pb-[4px]  rounded-[10px]  shadow-sm border-[#008B4D] text-[#008B4D]"
+                    : ""
+                }`}
+                key={index}
+                onClick={() => setLinkName(chart)}
+              >
+                {chart}
+              </button>
+            ))}
+          </div>
+
           <GridLinesChart height={320} />
         </div>
       </div>
@@ -96,13 +132,13 @@ export const StaffReports = (props: Props) => {
           </p>
           <CustomPieChart />
         </div>
-        <div className="flex flex-row p-4 w-full h-[381px]  flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
-          <div className="flex flex-wrap w-auto whitespace-nowrap">
+        <div className="flex flex-col p-4 w-full h-[381px]  flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
+          <div className="flex flex-wrap gap-3  w-auto whitespace-nowrap">
             {chartType?.map((chart: string, index) => (
               <button
                 className={`font-[500]  text-[16px] leading-[24px] ${
                   linkName === chart
-                    ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]  shadow-sm border-[#008B4D] text-[#008B4D]"
+                    ? "border-b-[1px] px-4 pb-[4px]  rounded-[10px]  shadow-sm border-[#008B4D] text-[#008B4D]"
                     : ""
                 }`}
                 key={index}

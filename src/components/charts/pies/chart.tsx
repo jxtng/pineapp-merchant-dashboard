@@ -22,13 +22,7 @@ const StyledText = styled("text")(({ theme }) => ({
   fontSize: 20,
 }));
 
-function PieCenterLabel({
-  children,
-
-}: {
-  children: React.ReactNode;
-
-}) {
+function PieCenterLabel({ children }: { children: React.ReactNode }) {
   const { width, height, left, top } = useDrawingArea();
   return (
     <StyledText x={left + width / 2} y={top + height / 2}>
@@ -41,15 +35,15 @@ const customColors = ["#292C2D", "#CD7F32", "#A17D20", "#6E4C31"];
 
 export default function PieChartWithCenterLabel() {
   return (
-    <div className="flex flex-row items-center relative justify-center">
+    <div className="flex flex-col w-full lg:flex-row items-start lg:items-center relative justify-start lg:justify-center">
       <PieChart
-        series={[{ data, innerRadius: 70, outerRadius: 120,  }]}
+        series={[{ data, innerRadius: 70, outerRadius: 120 }]}
         {...size}
         colors={customColors}
         slotProps={{
           legend: { hidden: true },
         }}
-        sx={{m:-2}}
+        // sx={{m:-2}}
       >
         <PieCenterLabel>Total 192</PieCenterLabel>
       </PieChart>
