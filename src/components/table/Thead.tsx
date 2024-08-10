@@ -1,6 +1,15 @@
 import { classNames } from '@/src/utils/function';
+import { ReactNode } from 'react';
 
-const Thead = ({ text, className }: { text: string; className?: string }) => {
+const Thead = ({
+  text,
+  className,
+  children,
+}: {
+  text?: string;
+  className?: string;
+  children?: ReactNode;
+}) => {
   return (
     <th
       scope="col"
@@ -9,7 +18,7 @@ const Thead = ({ text, className }: { text: string; className?: string }) => {
         className ?? 'py-4 px-3 text-sm first-of-type:pl-6'
       )}
     >
-      {text}
+      {text ?? children}
     </th>
   );
 };

@@ -47,7 +47,7 @@ export const adminSidebarLinksList = [
   },
   {
     title: 'Staff',
-    href: '/staff',
+    href: '/admin/staff',
     page: 'Staff Management',
     icon: peopleFill,
     divider: true,

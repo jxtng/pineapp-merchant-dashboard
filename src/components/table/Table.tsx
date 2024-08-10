@@ -1,36 +1,118 @@
-import { ReactNode } from "react";
+import React, { useState } from 'react';
+import TCell from './TCell';
+import Thead from './Thead';
 
-const Table = ({
-  headerClasses = "bg-green text-white",
-  headColumns,
-  rows,
-  tbodyClasses,
-  tableClasses,
-}: {
+interface Column {
+  Header: string;
+  accessor: string;
+  Cell?: (row: any) => React.ReactNode;
+}
+
+interface TableProps {
+  columns: Column[];
+  data: any[];
+  selectableRows?: boolean;
+  handleRowSelect?: (selectedRows: any[]) => void;
   tableClasses?: string;
   headerClasses?: string;
   tbodyClasses?: string;
-  headColumns: ReactNode;
-  rows: ReactNode;
+}
+
+const Table: React.FC<TableProps> = ({
+  columns,
+  data,
+  selectableRows = false,
+  handleRowSelect,
+  tbodyClasses,
+  headerClasses = 'bg-green text-white',
+  tableClasses,
 }) => {
+  const [selectedRows, setSelectedRows] = useState<number[]>([]);
+
+  const handleSelectRow = (index: number) => {
+    const isSelected = selectedRows.includes(index);
+    const updatedRows = isSelected
+      ? selectedRows.filter((rowIndex) => rowIndex !== index)
+      : [...selectedRows, index];
+
+    setSelectedRows(updatedRows);
+
+    if (handleRowSelect) {
+      handleRowSelect(updatedRows.map((i) => data[i]));
+    }
+  };
+
   return (
     <div className="mt-8 w-full flow-root">
-      <div className="md:overflow-hidden overflow-scroll shadow ring-1 ring-black ring-opacity-5 sm:rounded-t-lg">
+      <div className="overflow-auto no-scrollbar shadow sm:rounded-t-lg">
         <table
           className={`min-w-full  ${
-            tableClasses ?? "divide-y divide-gray-300"
+            tableClasses ?? 'divide-y divide-gray-300'
           } `}
         >
           <thead className={headerClasses}>
-            <tr>{headColumns}</tr>
+            <tr>
+              {selectableRows && (
+                <Thead>
+                  <input
+                    type="checkbox"
+                    onChange={(e) => {
+                      const allRowsSelected = e.target.checked;
+                      const allIndexes = allRowsSelected
+                        ? data.map((_, index) => index)
+                        : [];
+                      setSelectedRows(allIndexes);
+                      if (handleRowSelect) {
+                        handleRowSelect(allIndexes.map((i) => data[i]));
+                      }
+                    }}
+                  />
+                </Thead>
+              )}
+              {columns.map((column) => (
+                <Thead
+                  key={column.accessor}
+                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                >
+                  {column.Header}
+                </Thead>
+              ))}
+            </tr>
           </thead>
           <tbody
             className={`${
               tbodyClasses ??
-              "divide-y divide-green/[44%] bg-white border border-green/[44%]"
+              'divide-y divide-green/[44%] bg-white border border-green/[44%]'
             }`}
           >
-            {rows}
+            {data.map((row, rowIndex) => (
+              <tr
+                key={rowIndex}
+                className={
+                  rowIndex % 2 === 0
+                    ? 'bg-[#008B4D]/[4%]'
+                    : 'border-[1px] mt-[40px] border-[#F77937]/[50%] bg-[#F77937]/[4%]'
+                }
+              >
+                {selectableRows && (
+                  <TCell>
+                    <input
+                      type="checkbox"
+                      checked={selectedRows.includes(rowIndex)}
+                      onChange={() => handleSelectRow(rowIndex)}
+                    />
+                  </TCell>
+                )}
+                {columns.map((column) => (
+                  <TCell
+                    key={column.accessor}
+                    className="px-6 py-4 text-sm whitespace-nowrap"
+                  >
+                    {column.Cell ? column.Cell(row) : row[column.accessor]}
+                  </TCell>
+                ))}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
