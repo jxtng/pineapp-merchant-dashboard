@@ -645,7 +645,3 @@ export const bankList = [
   },
 ];
 
-
-const reservation_report = [
-  
-]
