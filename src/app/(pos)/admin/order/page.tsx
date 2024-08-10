@@ -1,16 +1,16 @@
-"use client";
-import { OrderLayout } from "@/src/components/layouts/orderLatout";
-import OrderCard from "@/src/components/statCards/orderCard";
-import { orderCard } from "@/src/utils/mockdata";
-import { useState } from "react";
+'use client';
+import { OrderLayout } from '@/src/components/layouts/orderLatout';
+import OrderCard from '@/src/components/statCards/orderCard';
+import { orderCard } from '@/src/utils/mockdata';
+import { useState } from 'react';
 
 function OrderPage() {
-  const [filterOption, setFilterOption] = useState("All");
-  const [searchKeyword, setSearchKeyword] = useState("");
+  const [filterOption, setFilterOption] = useState('All');
+  const [searchKeyword, setSearchKeyword] = useState('');
   const filteredOrderCards = orderCard.filter((list) => {
     const matchesStatus =
-      filterOption === "All" ||
-      filterOption === "" ||
+      filterOption === 'All' ||
+      filterOption === '' ||
       list.status === filterOption;
 
     const matchesSearch =
@@ -21,7 +21,7 @@ function OrderPage() {
 
     return matchesStatus && matchesSearch;
   });
-  const orderChoices = ["All", "In Process", "Completed", "Cancelled"];
+  const orderChoices = ['All', 'In Process', 'Completed', 'Cancelled'];
   return (
     <div className="flex flex-col items-start">
       <OrderLayout
@@ -31,7 +31,7 @@ function OrderPage() {
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
       >
-        <div className="flex flex-wrap items-start xxl:items-start w-full justify-center  gap-3">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 place-items-center w-full justify-center gap-3">
           {filteredOrderCards.map((list, index) => (
             <OrderCard
               order={list.order}

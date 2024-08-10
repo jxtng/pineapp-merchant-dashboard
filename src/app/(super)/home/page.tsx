@@ -55,6 +55,53 @@ export default function Home() {
     setActiveView('details');
     // openModal();
   };
+
+  const columns = [
+    {
+      Header: 'SN',
+      accessor: 'sn',
+      Cell: (row: any) => <span>{page * pageSize + row.id}</span>,
+    },
+    {
+      Header: 'Merchant Name',
+      accessor: 'merchantName',
+      Cell: (row: any) => (
+        <button
+          className="underline text-text-black underline-offset-8 font-bold"
+          onClick={() => handleOpenDetails(row)}
+        >
+          {row.name}
+        </button>
+      ),
+    },
+    {
+      Header: 'Merchant Category',
+      accessor: 'category',
+      Cell: (row: any) => (
+        <span className="text-light-green font-bold">{row.category}</span>
+      ),
+    },
+    {
+      Header: 'EoD Swipe(₦)',
+      accessor: 'eod',
+      Cell: (row: any) => (
+        <span className="text-[#344BFD] font-bold">{row.eod}</span>
+      ),
+    },
+    {
+      Header: 'EoW Swipe(₦)',
+      accessor: 'eow',
+      Cell: (row: any) => (
+        <span className="text-light-green font-bold">{row.eow}</span>
+      ),
+    },
+    {
+      Header: 'C-TTIN ID',
+      accessor: 'tin',
+      Cell: (row: any) => <span className="font-bold">{row.tin}</span>,
+    },
+  ];
+
   return activeView === 'details' ? (
     <DashBoardDetails selected={selected} setActiveView={setActiveView} />
   ) : (
@@ -117,42 +164,7 @@ export default function Home() {
           </section>
           {/* Table */}
           <section>
-            <Table
-              headColumns={theader.map((item) => (
-                <Thead key={item} text={item} />
-              ))}
-              rows={stores.map((store, i) => (
-                <tr key={store.id}>
-                  <TCell>{page * pageSize + (i + 1)}</TCell>
-                  <TCell>
-                    <button
-                      className="underline text-text-black underline-offset-8 font-bold"
-                      onClick={() => handleOpenDetails(store)}
-                    >
-                      {store.name}
-                    </button>
-                  </TCell>
-                  <TCell>
-                    <span className="text-light-green font-bold">
-                      {store.category}
-                    </span>
-                  </TCell>
-                  <TCell>
-                    <span className="text-[#344BFD] font-bold">
-                      {store.eod}
-                    </span>
-                  </TCell>
-                  <TCell>
-                    <span className="text-light-green font-bold">
-                      {store.eow}
-                    </span>
-                  </TCell>
-                  <TCell>
-                    <span className="font-bold">{store.tin}</span>
-                  </TCell>
-                </tr>
-              ))}
-            />
+            <Table columns={columns} data={stores} />
             <Pagination page={page} setPage={setPage} totalPages={10} />
           </section>
         </>
@@ -163,11 +175,3 @@ export default function Home() {
     </article>
   );
 }
-const theader = [
-  'SN',
-  'Merchant Name',
-  'Merchant Category',
-  'EoD Swipe(₦)',
-  'EoW Swipe(₦)',
-  'C-TTIN ID',
-];

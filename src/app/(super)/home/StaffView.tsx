@@ -1,8 +1,6 @@
 import { ChairmanStatCard } from '@/src/components/statCards/card';
 import downloadIcon from '@/src/assets/dashboardIcons/download-circle.svg';
 import Table from '@/src/components/table/Table';
-import Thead from '@/src/components/table/Thead';
-import TCell from '@/src/components/table/TCell';
 import { staffList } from '@/src/utils/mockdata';
 import { classNames } from '@/src/utils/function';
 import { useState } from 'react';
@@ -37,6 +35,48 @@ const StaffView = ({ selected }: { selected: Record<string, any> }) => {
       date: 'June 2024',
       tag: 'Monthly PAYE Generated ',
       icon: downloadIcon,
+    },
+  ];
+  const columns = [
+    {
+      Header: 'SN',
+      accessor: 'id',
+    },
+    {
+      Header: 'Employee Name',
+      accessor: 'employeeName',
+    },
+    {
+      Header: 'Staff ID',
+      accessor: 'staffId',
+    },
+    {
+      Header: 'Salary(₦)',
+      accessor: 'salary',
+    },
+    {
+      Header: 'Onboarding Date',
+      accessor: 'onboardingDate',
+    },
+    {
+      Header: 'Badge/Position',
+      accessor: 'badgePosition',
+    },
+    {
+      Header: 'Current Status',
+      accessor: 'currentStatus',
+      Cell: (row: any) => (
+        <span
+          className={classNames(
+            row.currentStatus === 'Active'
+              ? 'text-light-green'
+              : 'text-[#D0342C]',
+            'font-bold'
+          )}
+        >
+          {row.currentStatus}
+        </span>
+      ),
     },
   ];
   return (
@@ -76,31 +116,8 @@ const StaffView = ({ selected }: { selected: Record<string, any> }) => {
         </div>
         <Table
           headerClasses="bg-[#D0342C] text-white"
-          headColumns={theader.map((item) => (
-            <Thead key={item} text={item} />
-          ))}
-          rows={staffList.map((staff, i) => (
-            <tr key={staff.id} className="font-bold">
-              <TCell>{i + 1}</TCell>
-              <TCell>{staff.employeeName}</TCell>
-              <TCell>{staff.staffId}</TCell>
-              <TCell>{staff.salary}</TCell>
-              <TCell>{staff.onboardingDate}</TCell>
-              <TCell>{staff.badgePosition}</TCell>
-              <TCell>
-                <span
-                  className={classNames(
-                    staff.currentStatus === 'Active'
-                      ? 'text-light-green'
-                      : 'text-[#D0342C]',
-                    'font-bold'
-                  )}
-                >
-                  {staff.currentStatus}
-                </span>
-              </TCell>
-            </tr>
-          ))}
+          columns={columns}
+          data={staffList}
         />
       </>
     </section>
@@ -108,12 +125,3 @@ const StaffView = ({ selected }: { selected: Record<string, any> }) => {
 };
 
 export default StaffView;
-const theader = [
-  'SN',
-  'Employee Name',
-  'Staff ID',
-  'Salary(₦)',
-  'Onboarding Date',
-  'Badge/Position',
-  'Current Status',
-];

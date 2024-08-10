@@ -10,7 +10,7 @@ import {
   default as paye,
 } from '@/src/assets/dashboardIcons/wallet-fill.svg';
 import logoImg from '@/src/assets/logo.png';
-import { currentPageAtom } from '@/src/store/uiAtoms';
+import { currentPageAtom, routeNameAtom } from '@/src/store/uiAtoms';
 import { classNames } from '@/src/utils/function';
 import {
   adminSidebarLinksList,
@@ -38,7 +38,7 @@ interface SidebaProps {
 const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
   const pathname = usePathname();
   const [, setCurrentPage] = useAtom(currentPageAtom);
-  const [routeName, setRouteName] = useState<string>('');
+  const [routeName, setRouteName] = useAtom<string>(routeNameAtom);
   const [sidebarLinks, setSidebarLinks] = useState<SidebarLink[]>([]);
 
   useEffect(() => {
@@ -53,7 +53,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
           ? 'merchant'
           : 'super';
       setRouteName(routeFixedName);
-      console.log({ routeFixedName });
+
       const links = routeFixedName.includes('admin')
         ? adminSidebarLinksList
         : routeFixedName.includes('merchant')
@@ -133,9 +133,11 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
                   <span className="hidden lg:block mt-0.5">{link.title}</span>
                 </div>
               </Link>
-              {link.divider && index !== sidebarLinks.length - 1 && (
-                <div className="h-[1px] mt-3 w-full bg-[#FFFFFF]" />
-              )}
+              {link.divider &&
+                index !== sidebarLinks.length - 1 &&
+                pathname !== link.href && (
+                  <div className="h-[1px] mt-3 w-full bg-[#FFFFFF]" />
+                )}
             </div>
           ))}
         </div>

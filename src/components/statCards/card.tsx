@@ -86,7 +86,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           className={classNames(
             dateColor,
             uData && xLabels ? 'py-4' : 'pt-4',
-            'text-text-black'
+            amountColor ?? 'text-text-black'
           )}
         >
           {date}
