@@ -5,9 +5,17 @@ import { useState } from 'react';
 import settingsIcon from '@/src/assets/dashboardIcons/settings2.svg';
 import { PrimaryButton } from '@/src/components/button/button';
 import ManagementView from './managementView';
+import PaySalary from './pay-salary/paySalary';
+import { useRouter } from 'next/navigation';
+import SidebarOptions from '@/src/components/layouts/sidebarOptions';
+import { useAtom } from 'jotai';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import NewStaffCard from './newStaffCard';
 
 const StaffManagement = () => {
   const [activeView, setActiveView] = useState('staffManagement');
+  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const router = useRouter();
 
   return (
     <article>
@@ -39,32 +47,49 @@ const StaffManagement = () => {
       <section>
         <div className="flex max-md:flex-col md:items-center jmd:ustify-between gap-8 mt-10">
           <div className="flex max-md:flex-col flex-1 md:items-center">
-            <p className="text-[1.5625rem] flex gap-2 items-center leading-[37px] whitespace-nowrap font-[500] mr-4">
-              Staff: <span className="font-[800] text-green">150</span>{' '}
+            <p className="text-[1.5625rem] flex gap-2 items-center leading-[37px] whitespace-nowrap font-semibold mr-4">
+              Staff: <span className="font-extrabold text-green">150</span>{' '}
               <button>
                 <Image src={settingsIcon} alt="" />{' '}
               </button>
             </p>
+
             <input
               placeholder="Search a name or Order"
               type="search"
               className="h-12 w-full md:max-w-[23.0063rem] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
             />
           </div>
-          <div className="flex items-center gap-3 flex-1 max-w-[34.125rem]">
+          <div
+            className={classNames(
+              activeView === 'staffManagement'
+                ? 'max-w-[34.125rem]'
+                : 'max-w-[16.5625rem]',
+              'flex items-center gap-3 flex-1 '
+            )}
+          >
+            {activeView === 'staffManagement' && (
+              <PrimaryButton
+                variant="transparent"
+                className="h-12 whitespace-nowrap"
+                onClick={() => router.push('staff/pay-salary')}
+              >
+                Pay Salary
+              </PrimaryButton>
+            )}
             <PrimaryButton
-              variant="transparent"
               className="h-12 whitespace-nowrap"
+              onClick={() => setOpensideBar(true)}
             >
-              Pay Salary
-            </PrimaryButton>
-            <PrimaryButton className="h-12 whitespace-nowrap">
               Add New Staff
             </PrimaryButton>
           </div>
         </div>
         {activeView === 'staffManagement' && <ManagementView />}
       </section>
+      <SidebarOptions title={'Add New Staff'}>
+        <NewStaffCard />
+      </SidebarOptions>
     </article>
   );
 };

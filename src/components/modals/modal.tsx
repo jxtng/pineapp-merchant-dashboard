@@ -33,7 +33,7 @@ const Modal = ({ children, className, onClose }: ModalProps) => {
           )}
         >
           <button
-            className="absolute top-2 right-4 border rounded-full h-10 w-10 flex items-center justify-center text-[#838384] hover:opacity-80"
+            className="absolute top-2 right-4 border rounded-full h-10 w-10 flex items-center justify-center text-[#838384] hover:opacity-80 z-50"
             onClick={onClose}
           >
             <FaX />

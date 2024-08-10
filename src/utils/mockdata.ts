@@ -862,6 +862,8 @@ export const staffData = [
     schedule: '9am to 6pm',
     status: 'Dismissed',
     position: 'Manager',
+    paymentStatus: 'paid',
+    attendanceStatus: 'absent',
   },
   {
     id: 102,
@@ -873,6 +875,8 @@ export const staffData = [
     schedule: '8am to 5pm',
     status: 'Active',
     position: 'Sales Rep',
+    paymentStatus: 'paid',
+    attendanceStatus: 'present',
   },
   {
     id: 103,
@@ -884,6 +888,8 @@ export const staffData = [
     schedule: '10am to 7pm',
     status: 'Dismissed',
     position: 'Developer',
+    paymentStatus: 'unPaid',
+    attendanceStatus: 'on leave',
   },
   {
     id: 104,
@@ -895,6 +901,8 @@ export const staffData = [
     schedule: '9am to 6pm',
     status: 'Active',
     position: 'Designer',
+    paymentStatus: 'paid',
+    attendanceStatus: 'half shift',
   },
   {
     id: 105,
@@ -906,6 +914,8 @@ export const staffData = [
     schedule: '9am to 6pm',
     status: 'Active',
     position: 'Product Manager',
+    paymentStatus: 'unPaid',
+    attendanceStatus: 'present',
   },
   {
     id: 106,
@@ -917,6 +927,8 @@ export const staffData = [
     schedule: '8am to 5pm',
     status: 'Active',
     position: 'Marketing Specialist',
+    paymentStatus: 'paid',
+    attendanceStatus: '',
   },
   {
     id: 107,
@@ -928,6 +940,8 @@ export const staffData = [
     schedule: '9am to 6pm',
     status: 'Active',
     position: 'HR Manager',
+    paymentStatus: 'paid',
+    attendanceStatus: 'present',
   },
   {
     id: 108,
@@ -939,6 +953,8 @@ export const staffData = [
     schedule: '10am to 7pm',
     status: 'Active',
     position: 'Customer Support',
+    paymentStatus: 'unPaid',
+    attendanceStatus: 'on leave',
   },
   {
     id: 109,
@@ -950,6 +966,8 @@ export const staffData = [
     schedule: '8am to 5pm',
     status: 'Active',
     position: 'CEO',
+    paymentStatus: 'paid',
+    attendanceStatus: 'present',
   },
   {
     id: 110,
@@ -961,5 +979,7 @@ export const staffData = [
     schedule: '9am to 6pm',
     status: 'Active',
     position: 'Finance Analyst',
+    paymentStatus: 'paid',
+    attendanceStatus: 'half shift',
   },
 ];
