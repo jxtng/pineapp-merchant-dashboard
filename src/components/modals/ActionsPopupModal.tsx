@@ -47,7 +47,7 @@ export default function ActionsPopupModal({
             key={option.name}
             as={'button'}
             className={
-              'flex gap-1 py-1 items-center text-sm border-b-[1.5px] border-[#008B4D17]'
+              'flex gap-1 py-1 items-center text-sm border-b-[1.5px] border-[#008B4D17] w-full'
             }
             onClick={() => onClick(option.name)}
           >
