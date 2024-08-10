@@ -1,23 +1,23 @@
-"use client";
+'use client';
 
-import foodIcon from "@/src/assets/dashboardIcons/food.svg";
-import { MenuLayout } from "@/src/components/layouts/menuLayout";
-import Table from "@/src/components/table/Table";
-import TCell from "@/src/components/table/TCell";
-import Thead from "@/src/components/table/Thead";
-import { categories, orderCard } from "@/src/utils/mockdata";
-import Image from "next/image";
-import { useState } from "react";
-import { FaPen, FaTrash } from "react-icons/fa";
+import foodIcon from '@/src/assets/dashboardIcons/food.svg';
+import { MenuLayout } from '@/src/components/layouts/menuLayout';
+import Table from '@/src/components/table/Table';
+import TCell from '@/src/components/table/TCell';
+import Thead from '@/src/components/table/Thead';
+import { categories, orderCard } from '@/src/utils/mockdata';
+import Image from 'next/image';
+import { useState } from 'react';
+import { FaPen, FaTrash } from 'react-icons/fa';
 type Props = {};
 
 function Menu({}: Props) {
-  const [filterOption, setFilterOption] = useState("Normal Menu");
-  const [searchKeyword, setSearchKeyword] = useState("");
+  const [filterOption, setFilterOption] = useState('Normal Menu');
+  const [searchKeyword, setSearchKeyword] = useState('');
   const filteredOrderCards = orderCard?.filter((list) => {
     const matchesStatus =
-      filterOption === "Normal Menu" ||
-      filterOption === "" ||
+      filterOption === 'Normal Menu' ||
+      filterOption === '' ||
       list.status === filterOption;
 
     const matchesSearch =
@@ -29,19 +29,19 @@ function Menu({}: Props) {
     return matchesStatus && matchesSearch;
   });
   const menuTabs = [
-    "Normal Menu",
-    "Special Deal",
-    "New Year Special",
-    "Dersert and Drinks",
+    'Normal Menu',
+    'Special Deal',
+    'New Year Special',
+    'Dersert and Drinks',
   ];
   const theader = [
-    "Product",
-    "Product Name",
-    "Item Id",
-    "Stock",
-    "Category",
-    "Price",
-    "Availability",
+    'Product',
+    'Product Name',
+    'Item Id',
+    'Stock',
+    'Category',
+    'Price',
+    'Availability',
   ];
   return (
     <div>
@@ -53,7 +53,7 @@ function Menu({}: Props) {
         filterOption={filterOption}
       >
         <div>
-          <Table
+          {/* <Table
             headerClasses={"bg-transparent text-black"}
             headColumns={
               <>
@@ -131,7 +131,7 @@ function Menu({}: Props) {
                 </TCell>
               </tr>
             ))}
-          />
+          /> */}
         </div>
       </MenuLayout>
     </div>

@@ -2,7 +2,7 @@ import { classNames } from '@/src/utils/function';
 import React from 'react';
 
 interface ButtonProps {
-  variant?: 'green' | 'transparent';
+  variant?: 'green' | 'transparent' | 'violet';
   size?: 'sm' | 'md' | 'lg';
   width?: string;
   disabled?: boolean;
