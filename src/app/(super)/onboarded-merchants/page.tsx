@@ -11,6 +11,43 @@ import { useState } from 'react';
 
 const OnboardedMerchants = () => {
   const [page, setPage] = useState(0);
+
+  const columns = [
+    {
+      Header: 'SN',
+      accessor: 'sn',
+    },
+    {
+      Header: 'Merchant Name',
+      accessor: 'merchantName',
+      Cell: (row: any) => (
+        <button className="underline text-text-black underline-offset-8 font-bold">
+          {row.merchantName}
+        </button>
+      ),
+    },
+    {
+      Header: 'Merchant Category',
+      accessor: 'merchantCategory',
+      Cell: (row: any) => (
+        <span className="text-light-green font-bold">
+          {row.merchantCategory}
+        </span>
+      ),
+    },
+    {
+      Header: 'C-TTIN ID',
+      accessor: 'cTtInId',
+      Cell: (row: any) => <span className="font-bold">{row.cTtInId}</span>,
+    },
+    {
+      Header: 'Onboarding Date',
+      accessor: 'onboardingDate',
+      Cell: (row: any) => (
+        <span className="font-bold">{row.onboardingDate}</span>
+      ),
+    },
+  ];
   return (
     <article>
       <section className="flex items-center gap-4">
@@ -38,31 +75,9 @@ const OnboardedMerchants = () => {
       </section>
       <section>
         <Table
-          headColumns={theader.map((item) => (
-            <Thead key={item} text={item} />
-          ))}
-          rows={merchants.map((merchant, i) => (
-            <tr key={merchant.sn}>
-              <TCell>{i + 1}</TCell>
-              <TCell>
-                <button className="underline text-text-black underline-offset-8 font-bold">
-                  {merchant.merchantName}
-                </button>
-              </TCell>
-              <TCell>
-                <span className="text-light-green font-bold">
-                  {merchant.merchantCategory}
-                </span>
-              </TCell>
-
-              <TCell>
-                <span className="font-bold">{merchant.cTtInId}</span>
-              </TCell>
-              <TCell>
-                <span className="font-bold">{merchant.onboardingDate}</span>
-              </TCell>
-            </tr>
-          ))}
+          headerClasses="bg-[#D0342C] text-white"
+          columns={columns}
+          data={merchants}
         />
         <Pagination page={page} setPage={setPage} totalPages={10} />
       </section>
@@ -71,10 +86,3 @@ const OnboardedMerchants = () => {
 };
 
 export default OnboardedMerchants;
-const theader = [
-  'SN',
-  'Merchant Name',
-  'Merchant Category',
-  'C-TTIN ID',
-  'Onboarding Date',
-];

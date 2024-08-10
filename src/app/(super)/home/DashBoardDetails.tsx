@@ -22,6 +22,93 @@ const DashBoardDetails = ({
   const detailsToDisplay =
     view === 'main' ? { account: secondaryDetails.account } : secondaryDetails;
 
+  const columns = [
+    {
+      Header: 'SN',
+      accessor: 'sn',
+      Cell: (row: any) => <span>{row.id}</span>,
+    },
+    {
+      Header: 'Merchant Name',
+      accessor: 'name',
+    },
+    {
+      Header: 'Merchant Category',
+      accessor: 'category',
+      Cell: (row: any) => (
+        <span className="text-light-green font-bold">{row.category}</span>
+      ),
+    },
+    {
+      Header: 'EoD Swipe(₦)',
+      accessor: 'eod',
+      Cell: (row: any) => (
+        <span className="text-[#344BFD] font-bold">{row.eod}</span>
+      ),
+    },
+    {
+      Header: 'EoW Swipe(₦)',
+      accessor: 'eow',
+      Cell: (row: any) => (
+        <span className="text-light-green font-bold">{row.eow}</span>
+      ),
+    },
+    {
+      Header: 'C-TTIN ID',
+      accessor: 'tin',
+      Cell: (row: any) => <span className="font-bold">{row.tin}</span>,
+    },
+  ];
+  const productColumns = [
+    {
+      Header: 'SN',
+      accessor: 'SN',
+    },
+    {
+      Header: 'Product Category',
+      accessor: 'productCategory',
+      Cell: (row: any) => (
+        <span className="text-light-green font-bold">
+          {row.productCategory}
+        </span>
+      ),
+    },
+    {
+      Header: 'Product Name',
+      accessor: 'productName',
+      Cell: (row: any) => <span className="font-bold">{row.productName}</span>,
+    },
+    {
+      Header: 'Price(₦)',
+      accessor: 'Price',
+      Cell: (row: any) => (
+        <span className="text-[#344BFD] font-bold">{row.Price}</span>
+      ),
+    },
+    {
+      Header: 'Stock Quantity(pcs)',
+      accessor: 'stockQuantity',
+      Cell: (row: any) => (
+        <span className="text-light-green font-bold">{row.stockQuantity}</span>
+      ),
+    },
+    {
+      Header: 'Stock Availability',
+      accessor: 'stockAvailability',
+      Cell: (row: any) => (
+        <span
+          className={classNames(
+            row.stockAvailability.toLowerCase() === 'in stock'
+              ? 'text-light-green'
+              : 'text-[#D0342C]',
+            'font-bold'
+          )}
+        >
+          {row.stockAvailability}
+        </span>
+      ),
+    },
+  ];
   return (
     <article className="space-y-6 xxl:space-y-[2.125rem]">
       <div className="flex justify-between gap-2 items-center">
@@ -111,44 +198,8 @@ const DashBoardDetails = ({
           )}
           <Table
             headerClasses="bg-[#D0342C] text-white"
-            headColumns={productheader.map((item) => (
-              <Thead key={item} text={item} />
-            ))}
-            rows={products.map((store, i) => (
-              <tr key={store.SN}>
-                <TCell>{i + 1}</TCell>
-                <TCell>
-                  <span className="text-light-green font-bold">
-                    {store.productCategory}
-                  </span>
-                </TCell>
-                <TCell>
-                  <span className="font-bold">{store.productName}</span>
-                </TCell>
-                <TCell>
-                  <span className="text-[#344BFD] font-bold">
-                    {store.Price}
-                  </span>
-                </TCell>
-                <TCell>
-                  <span className="text-light-green font-bold">
-                    {store.stockQuantity}
-                  </span>
-                </TCell>
-                <TCell>
-                  <span
-                    className={classNames(
-                      store.stockAvailability.toLowerCase() === 'in stock'
-                        ? 'text-light-green'
-                        : 'text-[#D0342C]',
-                      'font-bold'
-                    )}
-                  >
-                    {store.stockAvailability}
-                  </span>
-                </TCell>
-              </tr>
-            ))}
+            columns={productColumns}
+            data={products}
           />
           {view === 'main' && (
             <div>
@@ -173,35 +224,7 @@ const DashBoardDetails = ({
                   />
                 </div>
               </section>
-              <Table
-                headColumns={theader.map((item) => (
-                  <Thead key={item} text={item} />
-                ))}
-                rows={stores.map((store, i) => (
-                  <tr key={store.id}>
-                    <TCell>{i + 1}</TCell>
-                    <TCell>{store.name}</TCell>
-                    <TCell>
-                      <span className="text-light-green font-bold">
-                        {store.category}
-                      </span>
-                    </TCell>
-                    <TCell>
-                      <span className="text-[#344BFD] font-bold">
-                        {store.eod}
-                      </span>
-                    </TCell>
-                    <TCell>
-                      <span className="text-light-green font-bold">
-                        {store.eow}
-                      </span>
-                    </TCell>
-                    <TCell>
-                      <span className="font-bold">{store.tin}</span>
-                    </TCell>
-                  </tr>
-                ))}
-              />
+              <Table columns={columns} data={stores} />
             </div>
           )}
         </>
@@ -239,21 +262,3 @@ const secondaryDetails = {
     { key: 'Number of Employee/Staff', value: '88 Staff' },
   ],
 };
-
-const theader = [
-  'SN',
-  'Merchant Name',
-  'Merchant Category',
-  'EoD Swipe(₦)',
-  'EoW Swipe(₦)',
-  'C-TTIN ID',
-];
-
-const productheader = [
-  'SN',
-  'Product Category',
-  'Product Name',
-  'Price(₦)',
-  'Stock Quantity(pcs)',
-  'Stock Availability',
-];
