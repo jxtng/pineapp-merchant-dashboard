@@ -65,7 +65,7 @@ function Profile({}: Props) {
             labelVariant="coloured"
             bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
             type="password"
-            label="Password"
+            label="New Password"
           />
 
           <PrimaryInput
