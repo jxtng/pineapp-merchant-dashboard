@@ -1,8 +1,6 @@
 import { ChairmanStatCard } from '@/src/components/statCards/card';
 import downloadIcon from '@/src/assets/dashboardIcons/download-circle.svg';
 import Table from '@/src/components/table/Table';
-import Thead from '@/src/components/table/Thead';
-import TCell from '@/src/components/table/TCell';
 import { staffList } from '@/src/utils/mockdata';
 import { classNames } from '@/src/utils/function';
 import { useState } from 'react';

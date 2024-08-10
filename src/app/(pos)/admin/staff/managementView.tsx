@@ -80,7 +80,7 @@ const ManagementView = () => {
             <IoMdEye />
           </button>
           <ActionsPopupModal
-            active={row.status.toLowerCase === 'active'}
+            active={row.status.toLowerCase() === 'active'}
             onClick={handleClick}
           />
         </div>
