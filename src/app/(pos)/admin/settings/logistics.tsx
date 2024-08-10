@@ -1,13 +1,22 @@
+"use client";
 import logistics1 from "@/src/assets/dashboardIcons/logistics1.png";
 import logistics2 from "@/src/assets/dashboardIcons/logistics2.png";
 import logistics3 from "@/src/assets/dashboardIcons/logistics3.png";
 import logistics4 from "@/src/assets/dashboardIcons/logistics4.png";
 import { PrimaryInput } from "@/src/components/inputs/input";
+import SidebarOptions from "@/src/components/layouts/sidebarOptions";
 import LogisticsCard from "@/src/components/statCards/logisticsCard";
+import LogisticsSignupCard from "@/src/components/updateCards.tsx/logisticsSignupCard";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useAtom } from "jotai";
+import { ReactNode, useState } from "react";
 
 type Props = {};
 
 export default function Logistics({}: Props) {
+  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
+  const [sidebarTitle, setSidebarTitle] = useState("");
   return (
     <div className="w-full flex-col">
       <div className="items-center space-y-3 justify-center w-full">
@@ -28,17 +37,28 @@ export default function Logistics({}: Props) {
           type="search"
         />
       </div>
-      <div className="grid w-full my-5 grid-cols-3 gap-y-10 items-center justify-center">
-        {cards?.map((card, i) => (
-          <button key={i}>
-            <LogisticsCard
-              location={card.location}
-              logo={card.logo}
-              country={card.countryName}
-            />
-          </button>
-        ))}
+      <div className="flex items-center justify-center h-full w-full">
+        <div className="w-full my-5 grid grid-cols-3 gap-y-10 justify-center items-center">
+          {cards?.map((card, i) => (
+            <button
+              onClick={() => {
+                setSidebarChildren(<LogisticsSignupCard />);
+                setSidebarTitle("Logistics Signup Details");
+                setOpensideBar(!opensideBar);
+              }}
+              key={i}
+              className="flex justify-center"
+            >
+              <LogisticsCard
+                location={card.location}
+                logo={card.logo}
+                country={card.countryName}
+              />
+            </button>
+          ))}
+        </div>
       </div>
+      <SidebarOptions title={sidebarTitle}>{sidebarChildren}</SidebarOptions>
     </div>
   );
 }

@@ -45,7 +45,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
     if (pathname) {
       const allPaths = pathname.split('/');
       const route = allPaths.length > 1 ? allPaths[1] : allPaths[0];
-      console.log({ route, paths: pathname.split('/') });
+      // console.log({ route, paths: pathname.split('/') });
       const routeFixedName =
         route === 'admin'
           ? 'admin'

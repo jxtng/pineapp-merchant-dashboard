@@ -1,4 +1,3 @@
-import logistics2 from "@/src/assets/dashboardIcons/logistics2.png";
 import Image from "next/image";
 
 function LogisticsCard({
@@ -20,7 +19,7 @@ function LogisticsCard({
         />
       </div>
 
-      <div className="bg-[#D5E4E4] rounded-b-[12px] p-[10px]">
+      <div className="bg-[#D5E4E4] items-start justify-start text-start rounded-b-[12px] p-[10px]">
         <p className="font-[700] text-[8px] text-[#008B4D] leading-[11px]">
           {country}
         </p>

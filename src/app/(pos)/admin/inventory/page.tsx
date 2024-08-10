@@ -42,7 +42,6 @@ function Inventory({}: Props) {
   return (
     <div>
       <InventoryLayout
-        newOrder={true}
         headerLink={inventoryTabs}
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}

@@ -26,7 +26,7 @@ export default function Access({}: Props) {
                   clintonrsherazi@gmail.com
                 </p>
               </div>
-              <p className="bg-[#008B4D]/[69%] text-[16px] rounded-[5px] py-[7px] px-[15px] text-center  font-[300]">
+              <p className="bg-[#008B4D]/[69%] text-white text-[16px] rounded-[5px] py-[7px] px-[15px] text-center  font-[300]">
                 Admin
               </p>
             </div>
@@ -86,7 +86,7 @@ export default function Access({}: Props) {
                 </p>
                 <p>aneesansari@gmail.com</p>
               </div>
-              <p className="bg-[#008B4D]/[69%] text-[16px] rounded-[5px] py-[7px] px-[15px] text-center  font-[300]">
+              <p className="bg-[#008B4D]/[69%] text-white text-[16px] rounded-[5px] py-[7px] px-[15px] text-center  font-[300]">
                 Sub Admin
               </p>
             </div>
