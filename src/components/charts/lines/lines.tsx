@@ -1,7 +1,7 @@
-import { useDrawingArea } from '@mui/x-charts';
-import { LineChart } from '@mui/x-charts/LineChart';
+import { useDrawingArea } from "@mui/x-charts";
+import { LineChart } from "@mui/x-charts/LineChart";
 
-export function GridLinesChart() {
+export function GridLinesChart({ height }: { height?: number }) {
   const months = [
     new Date(2024, 0, 1),
     new Date(2024, 1, 1),
@@ -34,24 +34,24 @@ export function GridLinesChart() {
       slotProps={{ legend: { hidden: true } }}
       xAxis={[
         {
-          id: 'Months',
+          id: "Months",
           data: months,
-          scaleType: 'time',
+          scaleType: "time",
           valueFormatter: (date) =>
-            date.toLocaleString('default', { month: 'short' }),
+            date.toLocaleString("default", { month: "short" }),
         },
       ]}
       series={[
-        { data: series1, label: 'Sales', color: '#137C43', area: true },
-        { data: series2, label: 'Revenue', color: '#756DCB' },
+        { data: series1, label: "Sales", color: "#137C43", area: true },
+        { data: series2, label: "Revenue", color: "#756DCB" },
       ]}
-      height={500}
+      height={height ?? 500}
       //   colors="#E70000"
       margin={{ left: 30, right: 30, top: 30, bottom: 50 }}
       grid={{ vertical: false, horizontal: true }}
       sx={{
-        '.css-wpoyc1-MuiAreaElement-root': {
-          fill: 'url(#paint0_linear_45_2)',
+        ".css-wpoyc1-MuiAreaElement-root": {
+          fill: "url(#paint0_linear_45_2)",
         },
       }}
     >

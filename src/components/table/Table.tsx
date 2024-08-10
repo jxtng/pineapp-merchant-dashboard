@@ -16,6 +16,7 @@ interface TableProps {
   tableClasses?: string;
   headerClasses?: string;
   tbodyClasses?: string;
+  table_topMargin?: string;
 }
 
 const Table: React.FC<TableProps> = ({
@@ -26,6 +27,7 @@ const Table: React.FC<TableProps> = ({
   tbodyClasses,
   headerClasses = 'bg-green text-white',
   tableClasses,
+  table_topMargin,
 }) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
 
@@ -43,7 +45,7 @@ const Table: React.FC<TableProps> = ({
   };
 
   return (
-    <div className="mt-8 w-full flow-root">
+    <div className={`${table_topMargin ?? 'mt-8 '} w-full flow-root`}>
       <div className="overflow-auto no-scrollbar shadow sm:rounded-t-lg">
         <table
           className={`min-w-full  ${
