@@ -1,23 +1,23 @@
-"use client";
+'use client';
 
-import foodIcon from "@/src/assets/dashboardIcons/food.svg";
-import { InventoryLayout } from "@/src/components/layouts/inventoryLayout";
-import Table from "@/src/components/table/Table";
-import TCell from "@/src/components/table/TCell";
-import Thead from "@/src/components/table/Thead";
-import { categories, orderCard } from "@/src/utils/mockdata";
-import Image from "next/image";
-import { useState } from "react";
-import { FaPen, FaTrash } from "react-icons/fa";
+import foodIcon from '@/src/assets/dashboardIcons/food.svg';
+import { InventoryLayout } from '@/src/components/layouts/inventoryLayout';
+import Table from '@/src/components/table/Table';
+import TCell from '@/src/components/table/TCell';
+import Thead from '@/src/components/table/Thead';
+import { categories, orderCard } from '@/src/utils/mockdata';
+import Image from 'next/image';
+import { useState } from 'react';
+import { FaPen, FaTrash } from 'react-icons/fa';
 type Props = {};
 
 function Inventory({}: Props) {
-  const [filterOption, setFilterOption] = useState("All");
-  const [searchKeyword, setSearchKeyword] = useState("");
+  const [filterOption, setFilterOption] = useState('All');
+  const [searchKeyword, setSearchKeyword] = useState('');
   const filteredInventory = orderCard?.filter((list) => {
     const matchesStatus =
-      filterOption === "All" ||
-      filterOption === "" ||
+      filterOption === 'All' ||
+      filterOption === '' ||
       list.status === filterOption;
 
     const matchesSearch =
@@ -28,16 +28,16 @@ function Inventory({}: Props) {
 
     return matchesStatus && matchesSearch;
   });
-  const inventoryTabs = ["All", "Food & Breverages", "Linens"];
+  const inventoryTabs = ['All', 'Food & Breverages', 'Linens'];
   const theader = [
-    "Product",
-    "Product Name",
-    "Item Id",
-    "Stock",
-    "Category",
-    "Unit Price",
-    "Expected Revenue",
-    "Availability",
+    'Product',
+    'Product Name',
+    'Item Id',
+    'Stock',
+    'Category',
+    'Unit Price',
+    'Expected Revenue',
+    'Availability',
   ];
   return (
     <div>
@@ -49,7 +49,7 @@ function Inventory({}: Props) {
         filterOption={filterOption}
       >
         <div>
-          <Table
+          {/* <Table
             headerClasses={"bg-transparent text-black"}
             headColumns={
               <>
@@ -132,7 +132,7 @@ function Inventory({}: Props) {
                 </TCell>
               </tr>
             ))}
-          />
+          /> */}
         </div>
       </InventoryLayout>
     </div>

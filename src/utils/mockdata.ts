@@ -419,54 +419,260 @@ export const products = [
 
 export const orderCard = [
   {
-    status: "Ready", name: "Waston Joyce", order: [    { item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+    status: 'Ready',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+    ],
   },
   {
-    status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
-  }, {
-    status: "Completed", name: "Waston Joyce", order: [{ item: "Belgian Wlfles",qty:0, price: "#667" }]
-  }, {
-    status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
-  }, {
-    status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
-  }, {
-    status: "Completed", name: "Waston Joyce", order: [{ item: "Belgian Wlfles",qty:0, price: "#667" }]
-  }, {
-    status: "Ready", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
-  }, {
-    status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+    status: 'Cancelled',
+    name: 'Waston Joyce',
+    order: [{ item: 'Smoked Salmon Bagel', qty: 0, price: '#667' }],
   },
   {
-    status: "Completed", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }]
+    status: 'Completed',
+    name: 'Waston Joyce',
+    order: [{ item: 'Belgian Wlfles', qty: 0, price: '#667' }],
   },
-  { status: "Ready", name: "Waston Joyce", order: [{ item: "Belgian Wlfles",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
-  { status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
-  { status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Scrambled eggs with toast",qty:0, price: "#667" }] },
-  { status: "Ready", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
-  { status: "Cancelled", name: "Waston Joyce", order: [{ item: "Scrambled eggs with toast",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
-  { status: "In process", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
-  { status: "Ready", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
-  { status: "Ready", name: "Waston Joyce", order: [{ item: "Scrambled eggs with toast",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] },
-  { status: "Cancelled", name: "Waston Joyce", order: [{ item: "Smoked Salmon Bagel",qty:0, price: "#667" },{ item: "Smoked Salmon Bagel",qty:0, price: "#667" }] }
-]
+  {
+    status: 'In process',
+    name: 'Waston Joyce',
+    order: [{ item: 'Smoked Salmon Bagel', qty: 0, price: '#667' }],
+  },
+  {
+    status: 'Cancelled',
+    name: 'Waston Joyce',
+    order: [{ item: 'Smoked Salmon Bagel', qty: 0, price: '#667' }],
+  },
+  {
+    status: 'Completed',
+    name: 'Waston Joyce',
+    order: [{ item: 'Belgian Wlfles', qty: 0, price: '#667' }],
+  },
+  {
+    status: 'Ready',
+    name: 'Waston Joyce',
+    order: [{ item: 'Smoked Salmon Bagel', qty: 0, price: '#667' }],
+  },
+  {
+    status: 'Cancelled',
+    name: 'Waston Joyce',
+    order: [{ item: 'Smoked Salmon Bagel', qty: 0, price: '#667' }],
+  },
+  {
+    status: 'Completed',
+    name: 'Waston Joyce',
+    order: [{ item: 'Smoked Salmon Bagel', qty: 0, price: '#667' }],
+  },
+  {
+    status: 'Ready',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Belgian Wlfles', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+    ],
+  },
+  {
+    status: 'In process',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+    ],
+  },
+  {
+    status: 'In process',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+      { item: 'Scrambled eggs with toast', qty: 0, price: '#667' },
+    ],
+  },
+  {
+    status: 'Ready',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+    ],
+  },
+  {
+    status: 'Cancelled',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Scrambled eggs with toast', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+    ],
+  },
+  {
+    status: 'In process',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+    ],
+  },
+  {
+    status: 'Ready',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+    ],
+  },
+  {
+    status: 'Ready',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Scrambled eggs with toast', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+    ],
+  },
+  {
+    status: 'Cancelled',
+    name: 'Waston Joyce',
+    order: [
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+      { item: 'Smoked Salmon Bagel', qty: 0, price: '#667' },
+    ],
+  },
+];
 
 export const categories = [
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 },
-  { name: "village Rice", desc: "loremIpsium", id: "234568675", stock: 35, category: "chicken", price: 55000, availability: true, revenue: 84757 }
-
-
-]
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+  {
+    name: 'village Rice',
+    desc: 'loremIpsium',
+    id: '234568675',
+    stock: 35,
+    category: 'chicken',
+    price: 55000,
+    availability: true,
+    revenue: 84757,
+  },
+];
 
 export const merchants = [
   {
@@ -645,7 +851,115 @@ export const bankList = [
   },
 ];
 
-
-const reservation_report = [
-  
-]
+export const staffData = [
+  {
+    id: 101,
+    name: 'Watson Joyce',
+    email: 'watsonjoyce112@gmail.com',
+    phone: '08087049471',
+    age: '45 yr',
+    salary: '#32200.00',
+    schedule: '9am to 6pm',
+    status: 'Dismissed',
+    position: 'Manager',
+  },
+  {
+    id: 102,
+    name: 'Jane Doe',
+    email: 'janedoe@gmail.com',
+    phone: '08089012345',
+    age: '30 yr',
+    salary: '#45000.00',
+    schedule: '8am to 5pm',
+    status: 'Active',
+    position: 'Sales Rep',
+  },
+  {
+    id: 103,
+    name: 'John Smith',
+    email: 'johnsmith@gmail.com',
+    phone: '08084567890',
+    age: '35 yr',
+    salary: '#40000.00',
+    schedule: '10am to 7pm',
+    status: 'Dismissed',
+    position: 'Developer',
+  },
+  {
+    id: 104,
+    name: 'Mary Johnson',
+    email: 'maryjohnson@gmail.com',
+    phone: '08081234567',
+    age: '29 yr',
+    salary: '#38000.00',
+    schedule: '9am to 6pm',
+    status: 'Active',
+    position: 'Designer',
+  },
+  {
+    id: 105,
+    name: 'Tom Brown',
+    email: 'tombrown@gmail.com',
+    phone: '08086712345',
+    age: '40 yr',
+    salary: '#42000.00',
+    schedule: '9am to 6pm',
+    status: 'Active',
+    position: 'Product Manager',
+  },
+  {
+    id: 106,
+    name: 'Alice Davis',
+    email: 'alicedavis@gmail.com',
+    phone: '08085432109',
+    age: '32 yr',
+    salary: '#35000.00',
+    schedule: '8am to 5pm',
+    status: 'Active',
+    position: 'Marketing Specialist',
+  },
+  {
+    id: 107,
+    name: 'Robert Wilson',
+    email: 'robertwilson@gmail.com',
+    phone: '08087123456',
+    age: '38 yr',
+    salary: '#48000.00',
+    schedule: '9am to 6pm',
+    status: 'Active',
+    position: 'HR Manager',
+  },
+  {
+    id: 108,
+    name: 'Lucy White',
+    email: 'lucywhite@gmail.com',
+    phone: '08081234590',
+    age: '28 yr',
+    salary: '#30000.00',
+    schedule: '10am to 7pm',
+    status: 'Active',
+    position: 'Customer Support',
+  },
+  {
+    id: 109,
+    name: 'Henry King',
+    email: 'henryking@gmail.com',
+    phone: '08085678901',
+    age: '50 yr',
+    salary: '#50000.00',
+    schedule: '8am to 5pm',
+    status: 'Active',
+    position: 'CEO',
+  },
+  {
+    id: 110,
+    name: 'Emily Green',
+    email: 'emilygreen@gmail.com',
+    phone: '08084561234',
+    age: '27 yr',
+    salary: '#31000.00',
+    schedule: '9am to 6pm',
+    status: 'Active',
+    position: 'Finance Analyst',
+  },
+];

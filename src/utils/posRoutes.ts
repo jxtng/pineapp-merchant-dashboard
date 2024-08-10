@@ -12,7 +12,7 @@ import teaTime from '@/src/assets/dashboardIcons/tea-time.svg';
 export const adminSidebarLinksList = [
   {
     title: 'Dashboard',
-    href: '/home',
+    href: '/admin',
     page: 'Dashboard',
     icon: HomeIcon,
     divider: true,
@@ -47,8 +47,8 @@ export const adminSidebarLinksList = [
   },
   {
     title: 'Staff',
-    href: '#',
-    page: 'Staff',
+    href: '/admin/staff',
+    page: 'Staff Management',
     icon: peopleFill,
     divider: true,
   },
