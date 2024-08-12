@@ -1,5 +1,9 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { PrimaryButton } from "../button/button";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useAtom } from "jotai";
+import { MenuCard } from "../updateCards.tsx/menuCards";
+import SidebarOptions from "./sidebarOptions";
 
 type HeaderProps = {
   setFilterOption: (option: string) => void;
@@ -18,6 +22,9 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   headerLink,
   newMenu,
 }) => {
+  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
+  const [sidebarTitle, setSidebarTitle] = useState("");
   return (
     <div className="font-manrope">
       <div className="flex w-full items-start lg:items-center gap-x-5 flex-col lg:flex-row my-5">
@@ -51,13 +58,22 @@ export const MenuLayout: React.FC<HeaderProps> = ({
         </div>
         <div className="flex w-full lg:w-fit whitespace-nowrap  flex-row gap-3">
           {newMenu && (
-            <PrimaryButton size="sm" width="w-fit">
-              New Order
+            <PrimaryButton
+              size="sm"
+              width="w-fit"
+              onClick={() => {
+                setSidebarChildren(<MenuCard />);
+                setSidebarTitle("Add New Menu Items");
+                setOpensideBar(true);
+              }}
+            >
+              Add Menu Item
             </PrimaryButton>
           )}
         </div>
       </div>
       {children}
+      <SidebarOptions title={sidebarTitle}>{sidebarChildren}</SidebarOptions>
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { PrimaryButton } from "../button/button";
+import Link from "next/link";
 
 type HeaderProps = {
   setFilterOption: (option: string) => void;
@@ -47,7 +48,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
           />
           {newOrder && (
             <PrimaryButton size="sm" width="w-fit">
-              New Order
+              <Link href="/admin/order/new">New Order</Link>
             </PrimaryButton>
           )}
         </div>

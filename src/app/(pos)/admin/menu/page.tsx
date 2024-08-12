@@ -3,8 +3,6 @@
 import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import Table from "@/src/components/table/Table";
-import TCell from "@/src/components/table/TCell";
-import Thead from "@/src/components/table/Thead";
 import { categories, orderCard } from "@/src/utils/mockdata";
 import Image from "next/image";
 import { useState } from "react";
@@ -35,14 +33,47 @@ function Menu({}: Props) {
     "Dersert and Drinks",
   ];
   const theader = [
-    "Product",
-    "Product Name",
-    "Item Id",
-    "Stock",
-    "Category",
-    "Price",
-    "Availability",
+    {
+      Header: "Product",
+      accessor: "product",
+      Cell: () => <Image src={foodIcon} alt="" />,
+    },
+    { Header: "Product Name", accessor: "product_Name" },
+    { Header: "Item Id", accessor: "id" },
+    { Header: "Stock", accessor: "stock" },
+    { Header: "Category", accessor: "category" },
+    { Header: "Price", accessor: "price" },
+    {
+      Header: "Availability",
+      accessor: "availability",
+      Cell: (row: any) => (
+        <>
+          {row.availability ? (
+            <p className=" text-[#008B4D] font-[400] ">In Stock</p>
+          ) : (
+            <p className=" text-red-500 font-[400] ">Out of Stock</p>
+          )}{" "}
+        </>
+      ),
+    },
+    {
+      Header: "",
+      accessor: "",
+      Cell: (row: any) => (
+        <div className="flex gap-4">
+          <button>
+            <FaPen />
+          </button>
+          <button>
+            <FaTrash color="#E70000" />
+          </button>
+        </div>
+      ),
+    },
   ];
+  const handleRowSelect = (selectedRows: any[]) => {
+    console.log("Selected rows:", selectedRows);
+  };
   return (
     <div>
       <MenuLayout
@@ -55,82 +86,10 @@ function Menu({}: Props) {
         <div>
           <Table
             headerClasses={"bg-transparent text-black"}
-            headColumns={
-              <>
-                <th>
-                  <input type="checkbox" />
-                </th>
-                {theader.map((item) => (
-                  <Thead key={item} text={item} />
-                ))}
-              </>
-            }
-            rows={categories.map((items, i) => (
-              <tr
-                key={i}
-                className={
-                  i % 2 === 0
-                    ? "bg-[#008B4D]/[4%]"
-                    : "border-[1px] mt-[40px] border-[#F77937]/[50%] bg-[#F77937]/[4%]"
-                }
-              >
-                <TCell>
-                  <input type="checkbox" />
-                </TCell>
-                <TCell>
-                  <Image src={foodIcon} alt="" />
-                </TCell>
-                <TCell>
-                  <p className="text-[14px] font-[700] leading-[24px]">
-                    {items.name}
-                  </p>
-                  <p className="text-[14px] font-[300] leading-[24px]">
-                    {items.desc}
-                  </p>
-                </TCell>
-                <TCell>
-                  <p className="text-[14px] font-[400] leading-[24px]">
-                    #{items.id}
-                  </p>
-                </TCell>
-                <TCell>
-                  <p className="text-[14px] font-[400] leading-[24px]">
-                    {items.stock} In Stock
-                  </p>
-                </TCell>
-                <TCell>
-                  <p className="text-[14px] font-[400] leading-[24px]">
-                    {items.category}
-                  </p>
-                </TCell>
-                <TCell>
-                  <p className="text-[14px] font-[400] leading-[24px]">
-                    #{items.price}
-                  </p>
-                </TCell>
-                <TCell>
-                  {items.availability ? (
-                    <p className="text-[14px] text-[#008B4D] font-[400] leading-[24px]">
-                      In Stock
-                    </p>
-                  ) : (
-                    <p className="text-[14px] text-red-500 font-[400] leading-[24px]">
-                      Out of Stock
-                    </p>
-                  )}
-                </TCell>
-                <TCell>
-                  <button>
-                    <FaPen />
-                  </button>
-                </TCell>
-                <TCell>
-                  <button>
-                    <FaTrash color="#E70000" />
-                  </button>
-                </TCell>
-              </tr>
-            ))}
+            columns={theader}
+            data={categories}
+            selectableRows
+            handleRowSelect={handleRowSelect}
           />
         </div>
       </MenuLayout>
