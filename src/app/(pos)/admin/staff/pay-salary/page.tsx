@@ -1,8 +1,6 @@
 'use client';
 import { addCommasToNumber, classNames } from '@/src/utils/function';
-import Image from 'next/image';
 import { useState } from 'react';
-import settingsIcon from '@/src/assets/dashboardIcons/settings2.svg';
 import { PrimaryButton } from '@/src/components/button/button';
 import PaySalaryTable from './paySalary';
 import { staffData } from '@/src/utils/mockdata';
