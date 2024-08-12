@@ -2,7 +2,7 @@ import { classNames } from '@/src/utils/function';
 import React from 'react';
 
 interface ButtonProps {
-  variant?: 'green' | 'transparent';
+  variant?: 'green' | 'transparent' | 'violet' | 'red';
   size?: 'sm' | 'md' | 'lg';
   width?: string;
   disabled?: boolean;
@@ -34,6 +34,8 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
           ? 'bg-transparent text-green border border-light-green hover:bg-green hover:text-white'
           : variant === 'violet'
           ? 'border border-[#1C6B33] bg-white text-[#712258]'
+          : variant === 'red'
+          ? 'border border-[#CD7F32] bg-white text-[#E70000]'
           : 'bg-light-green text-white hover:bg-green border-none',
         disabled ? 'opacity-50 cursor-not-allowed' : '',
         ' font-medium text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center '

@@ -1,18 +1,40 @@
-import ActionsPopupModal from '@/src/components/modals/ActionsPopupModal';
 import Table from '@/src/components/table/Table';
-import { staffData } from '@/src/utils/mockdata';
+
 import Image from 'next/image';
 import staffImg from '@/src/assets/staff.png';
-import { IoMdEye } from 'react-icons/io';
+import { useState } from 'react';
+import Modal, { useModal } from '@/src/components/modals/modal';
+import SuccessBox from './SuccessBox';
 
-const ManagementView = () => {
+const PaySalaryTable = ({
+  data,
+  setData,
+  successText,
+  setSuccessText,
+}: {
+  data: any;
+  setData: (x: any) => void;
+  successText: string;
+  setSuccessText: (x: string) => void;
+}) => {
+  const { openModal, closeModal } = useModal();
+
   const handleRowSelect = (selectedRows: any[]) => {
     console.log('Selected rows:', selectedRows);
   };
-  const handleClick = (type: string) => {
-    console.log({ type });
+  const handlePay = (row: any) => {
+    const newData = data.filter((item: any) => item.id !== row.id);
+    setData([...newData, { ...row, paymentStatus: 'paid' }]);
+    setSuccessText(
+      `Salary Payment Have been made Staff Id: ${row.id} ${row.name}, a sum of ${row.salary}`
+    );
+    openModal();
   };
 
+  const handleClose = () => {
+    closeModal();
+    setSuccessText('');
+  };
   const columns = [
     {
       Header: 'ID',
@@ -47,42 +69,24 @@ const ManagementView = () => {
       accessor: 'phone',
     },
     {
-      Header: 'Age',
-      accessor: 'age',
-    },
-    {
       Header: 'Salary',
       accessor: 'salary',
     },
     {
-      Header: 'Schedule',
-      accessor: 'schedule',
-    },
-    {
-      Header: '',
+      Header: 'Status',
       accessor: 'status',
       Cell: (row: any) => (
-        <span
-          className={
-            row.status === 'Active' ? 'text-[#008B4D]' : 'text-[#E70000]'
-          }
-        >
-          {row.status}
-        </span>
-      ),
-    },
-    {
-      Header: '',
-      accessor: 'actions',
-      Cell: (row: any) => (
-        <div className="flex">
-          <button className="h-[1.375rem] w-[1.375rem] rounded-full bg-[#333333] text-sm text-white grid place-items-center">
-            <IoMdEye />
-          </button>
-          <ActionsPopupModal
-            active={row.status.toLowerCase() === 'active'}
-            onClick={handleClick}
-          />
+        <div className="text-center">
+          {row.paymentStatus === 'paid' ? (
+            <span className="text-[#008B4D]">{row.paymentStatus}</span>
+          ) : (
+            <button
+              onClick={() => handlePay(row)}
+              className="bg-[#008B4D] h-[1.9375rem] rounded text-white py-1 px-[1.625rem] w-full"
+            >
+              Pay
+            </button>
+          )}
         </div>
       ),
     },
@@ -92,12 +96,15 @@ const ManagementView = () => {
       <Table
         headerClasses={'bg-transparent text-black'}
         columns={columns}
-        data={staffData}
+        data={data}
         selectableRows
         handleRowSelect={handleRowSelect}
       />
+      <Modal onClose={handleClose}>
+        <SuccessBox closeModal={handleClose} text={successText} />
+      </Modal>
     </div>
   );
 };
 
-export default ManagementView;
+export default PaySalaryTable;

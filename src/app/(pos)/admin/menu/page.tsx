@@ -49,10 +49,10 @@ function Menu({}: Props) {
       Cell: (row: any) => (
         <>
           {row.availability ? (
-            <p className=" text-[#008B4D] font-[400] ">In Stock</p>
+            <p className=" text-[#008B4D]">In Stock</p>
           ) : (
-            <p className=" text-red-500 font-[400] ">Out of Stock</p>
-          )}{" "}
+            <p className=" text-red-500">Out of Stock</p>
+          )}
         </>
       ),
     },

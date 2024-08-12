@@ -37,7 +37,7 @@ interface SidebaProps {
 
 const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
   const pathname = usePathname();
-  const [, setCurrentPage] = useAtom(currentPageAtom);
+  const [currentPage, setCurrentPage] = useAtom(currentPageAtom);
   const [routeName, setRouteName] = useAtom<string>(routeNameAtom);
   const [sidebarLinks, setSidebarLinks] = useState<SidebarLink[]>([]);
 
@@ -45,7 +45,6 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
     if (pathname) {
       const allPaths = pathname.split('/');
       const route = allPaths.length > 1 ? allPaths[1] : allPaths[0];
-      // console.log({ route, paths: pathname.split('/') });
       const routeFixedName =
         route === 'admin'
           ? 'admin'
@@ -66,11 +65,20 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
 
   useEffect(() => {
     if (pathname) {
-      const pageName =
-        sidebarLinks.find((item) => pathname.includes(item.href))?.page || '';
+      let pageName = '';
+      if (routeName === 'admin' || routeName === 'merchant') {
+        const allPaths = pathname.split('/');
+        const route = allPaths.length > 2 ? allPaths[2] : allPaths[1];
+        pageName =
+          sidebarLinks.find((item) => item.href.includes(route))?.page || '';
+      } else {
+        pageName =
+          sidebarLinks.find((item) => pathname.includes(item.href))?.page || '';
+      }
+
       setCurrentPage(pageName);
     }
-  }, [pathname, sidebarLinks, setCurrentPage]);
+  }, [pathname, sidebarLinks, setCurrentPage, routeName]);
 
   // state for sidebar open and close
   const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
@@ -107,7 +115,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
               key={link.title}
               title={link.title}
               className={classNames(
-                pathname === link.href ? 'bg-light-green' : '',
+                currentPage === link.page ? 'bg-light-green' : '',
                 'md:w-full py-3 xxl:py-4 text-center px-2 rounded-lg hover:bg-light-green/80'
               )}
               onClick={() => {}}
@@ -135,7 +143,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
               </Link>
               {link.divider &&
                 index !== sidebarLinks.length - 1 &&
-                pathname !== link.href && (
+                currentPage !== link.page && (
                   <div className="h-[1px] mt-3 w-full bg-[#FFFFFF]" />
                 )}
             </div>
