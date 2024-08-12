@@ -11,6 +11,8 @@ import SidebarOptions from '@/src/components/layouts/sidebarOptions';
 import { useAtom } from 'jotai';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
 import NewStaffCard from './newStaffCard';
+import { FaAngleDown } from 'react-icons/fa6';
+import AttendanceView from './attendanceView';
 
 const StaffManagement = () => {
   const [activeView, setActiveView] = useState('staffManagement');
@@ -62,9 +64,7 @@ const StaffManagement = () => {
           </div>
           <div
             className={classNames(
-              activeView === 'staffManagement'
-                ? 'max-w-[34.125rem]'
-                : 'max-w-[16.5625rem]',
+              activeView === 'staffManagement' ? 'max-w-[34.125rem]' : '',
               'flex items-center gap-3 flex-1 '
             )}
           >
@@ -77,6 +77,16 @@ const StaffManagement = () => {
                 Pay Salary
               </PrimaryButton>
             )}
+            {activeView === 'staffAttendance' && (
+              <PrimaryButton
+                variant="transparent"
+                className="relative h-12 whitespace-nowrap font-poppins"
+                onClick={() => router.push('staff/pay-salary')}
+              >
+                <span className="pr-6">Today</span>
+                <FaAngleDown className="absolute right-2 top-1/2 -translate-y-1/2" />
+              </PrimaryButton>
+            )}
             <PrimaryButton
               className="h-12 whitespace-nowrap"
               onClick={() => setOpensideBar(true)}
@@ -86,6 +96,7 @@ const StaffManagement = () => {
           </div>
         </div>
         {activeView === 'staffManagement' && <ManagementView />}
+        {activeView === 'staffAttendance' && <AttendanceView />}
       </section>
       <SidebarOptions title={'Add New Staff'}>
         <NewStaffCard />

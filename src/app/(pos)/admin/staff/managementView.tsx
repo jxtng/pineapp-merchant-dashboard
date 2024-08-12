@@ -4,8 +4,10 @@ import { staffData } from '@/src/utils/mockdata';
 import Image from 'next/image';
 import staffImg from '@/src/assets/staff.png';
 import { IoMdEye } from 'react-icons/io';
+import { useRouter } from 'next/navigation';
 
 const ManagementView = () => {
+  const router = useRouter();
   const handleRowSelect = (selectedRows: any[]) => {
     console.log('Selected rows:', selectedRows);
   };
@@ -76,7 +78,10 @@ const ManagementView = () => {
       accessor: 'actions',
       Cell: (row: any) => (
         <div className="flex">
-          <button className="h-[1.375rem] w-[1.375rem] rounded-full bg-[#333333] text-sm text-white grid place-items-center">
+          <button
+            onClick={() => router.push(`staff/${row.id}`)}
+            className="h-[1.375rem] w-[1.375rem] rounded-full bg-[#333333] text-sm text-white grid place-items-center"
+          >
             <IoMdEye />
           </button>
           <ActionsPopupModal

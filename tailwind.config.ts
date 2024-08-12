@@ -20,6 +20,7 @@ const config: Config = {
         black: '#000',
         'text-black': '#050404',
         orange: '#F47A36',
+        yellowOrange: '#F99C32',
       },
       fontFamily: {
         manrope: ['Manrope', 'sans-serif'],
