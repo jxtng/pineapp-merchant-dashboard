@@ -5,14 +5,12 @@ import { GridLinesChart } from "../charts/lines/lines";
 import CustomPieChart from "../charts/pies/chart";
 import { PrimaryInput } from "../inputs/input";
 import Table from "../table/Table";
-import TCell from "../table/TCell";
-import Thead from "../table/Thead";
 
 type Props = {};
 
 export const ReservationReports = (props: Props) => {
-   const [linkName, setLinkName] = useState("Confirmed");
-   const chartType = ["Confirmed", "Awaited", "Cancelled", "Failed"];
+  const [linkName, setLinkName] = useState("Confirmed");
+  const chartType = ["Confirmed", "Awaited", "Cancelled", "Failed"];
   return (
     <div className="w-full">
       <div className="w-full flex flex-col lg:flex-row justify-between gap-6">
@@ -49,17 +47,8 @@ export const ReservationReports = (props: Props) => {
           type="search"
           placeholder="Search"
         />
-        {reservation_.map((items, i) => (
-          <ReportTable
-            borderColor={
-              i % 2 === 0
-                ? " border-b-[1px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]"
-                : "border-b-[1px] bg-[#008B4D]/[4%] border-[#008B4D]/[40%]  "
-            }
-            {...items}
-            key={i}
-          />
-        ))}
+
+        <ReportTable />
       </div>
     </div>
   );
@@ -104,17 +93,17 @@ export const RevenueReports = (props: Props) => {
           type="search"
           placeholder="Search"
         />
-        {reservation_.map((items, i) => (
-          <ReportTable
-            borderColor={
-              i % 2 === 0
-                ? " border-b-[1px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]"
-                : "border-b-[1px] bg-[#008B4D]/[4%] border-[#008B4D]/[40%]  "
-            }
-            {...items}
-            key={i}
-          />
-        ))}
+        {/* {reservation_.map((items, i) => ( */}
+        <ReportTable
+        // borderColor={
+        //   i % 2 === 0
+        //     ? " border-b-[1px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]"
+        //     : "border-b-[1px] bg-[#008B4D]/[4%] border-[#008B4D]/[40%]  "
+        //  }
+        // {...items}
+        // key={i}
+        />
+        {/*  ))} */}
       </div>
     </div>
   );
@@ -159,44 +148,33 @@ export const StaffReports = (props: Props) => {
           type="search"
           placeholder="Search"
         />
-        {reservation_.map((items, i) => (
-          <ReportTable
-            borderColor={
-              i % 2 === 0
-                ? " border-b-[1px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]"
-                : "border-b-[1px] bg-[#008B4D]/[4%] border-[#008B4D]/[40%]  "
-            }
-            {...items}
-            key={i}
-          />
-        ))}
+        {/* {reservation_.map((items, i) => ( */}
+        <ReportTable
+        // borderColor={
+        //   i % 2 === 0
+        //     ? " border-b-[1px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]"
+        //     : "border-b-[1px] bg-[#008B4D]/[4%] border-[#008B4D]/[40%]  "
+        // }
+        // {...items}
+        // key={i}
+        />
+        {/* ))} */}
       </div>
     </div>
   );
 };
 
 const ReportTable = ({
-  reservation__id,
-  check_in,
-  total,
-  phoneNumber,
-  reservation_date,
-  customer_name,
-  check_out,
-  borderColor,
+
 }: {
-  reservation__id?: string | number;
-  customer_name?: string | number;
-  reservation_date?: string | number;
-  phoneNumber?: string | number;
-  check_in?: string | number;
-  borderColor?: string | number;
-  check_out?: string | number;
-  total?: string | number;
+
 }) => {
+  const handleRowSelect = (selectedRows: any[]) => {
+    console.log("Selected rows:", selectedRows);
+  };
   return (
     <div className="">
-      <Table
+      {/* <Table
         table_topMargin={`mt-0 ${borderColor}`}
         tbodyClasses="divide-none"
         tableClasses="divide-none bg-[#008B4D]/[4%] p-2 overflow-auto no-scrollbar rounded-[10px]"
@@ -246,19 +224,111 @@ const ReportTable = ({
             </TCell>
           </tr>
         }
+      /> */}
+
+      <Table
+        headerClasses={"bg-transparent border-none text-black"}
+        columns={reservation_theader}
+        data={reservation_}
+        handleRowSelect={handleRowSelect}
       />
     </div>
   );
 };
 
 const reservation_theader = [
-  "Reservation Id",
-  "Customer Name",
-  "Phone Number",
-  "reservation date",
-  "check in",
-  "check out",
-  "total",
+  {
+    Header: "",
+    accessor: "",
+    Cell: (row: any) => (
+      <div className=" border-r-[1px] border-[#333]">
+        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
+          Reservation Id
+        </p>
+        <p className="text-[16px] font-[300] leading-[24px]">
+          {row.reservation__id}
+        </p>
+      </div>
+    ),
+  },
+  {
+    Header: "",
+    accessor: "",
+    Cell: (row: any) => (
+      <div className=" ">
+        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
+          Customer Name
+        </p>
+        <p className="text-[16px] font-[300] leading-[24px]">
+          {row.phoneNumber}
+        </p>
+      </div>
+    ),
+  },
+  {
+    Header: "",
+    accessor: "",
+    Cell: (row: any) => (
+      <div className=" ">
+        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
+          Phone Number
+        </p>
+        <p className="text-[16px] font-[300] leading-[24px]">
+          {row.customer_name}
+        </p>
+      </div>
+    ),
+  },
+  {
+    Header: "",
+    accessor: "",
+    Cell: (row: any) => (
+      <div className=" ">
+        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
+          Reservation date
+        </p>
+        <p className="text-[16px] font-[300] leading-[24px]">
+          {row.reservation_date}
+        </p>
+      </div>
+    ),
+  },
+  {
+    Header: "",
+    accessor: "",
+    Cell: (row: any) => (
+      <div className=" ">
+        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
+          Check In
+        </p>
+        <p className="text-[16px] font-[300] leading-[24px]">{row.check_in}</p>
+      </div>
+    ),
+  },
+  {
+    Header: "",
+    accessor: "",
+    Cell: (row: any) => (
+      <div className=" border-r-[1px] border-[#333]">
+        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
+          Check Out
+        </p>
+        <p className="text-[16px] font-[300] leading-[24px]">{row.check_out}</p>
+      </div>
+    ),
+  },
+  {
+    Header: "",
+    accessor: "",
+    Cell: (row: any) => (
+      <div className=" ">
+        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
+          Total
+        </p>
+        <p className="text-[16px] font-[300] leading-[24px]">{row.total}</p>
+      </div>
+    ),
+  },
 ];
 const reservation_ = [
   {

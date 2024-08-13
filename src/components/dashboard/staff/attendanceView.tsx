@@ -75,6 +75,7 @@ const AttendanceView = () => {
             <>
               {statuses.map((item) => (
                 <button
+                  key={item}
                   onClick={() =>
                     handleClick(row, item === 'leave' ? 'on leave' : item)
                   }

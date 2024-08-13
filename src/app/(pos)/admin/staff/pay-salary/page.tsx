@@ -1,92 +1,10 @@
-'use client';
-import { addCommasToNumber, classNames } from '@/src/utils/function';
-import { useState } from 'react';
-import { PrimaryButton } from '@/src/components/button/button';
-import PaySalaryTable from './paySalary';
-import { staffData } from '@/src/utils/mockdata';
-import { useModal } from '@/src/components/modals/modal';
-import { FaAngleDown } from 'react-icons/fa6';
+import SalaryPaymentContent from "@/src/components/dashboard/staff/salaryPaymentContent";
 
 const PaySalaryPage = () => {
-  const [data, setData] = useState(staffData);
-  const [successText, setSuccessText] = useState('');
-
-  const { openModal } = useModal();
-
-  const handlePayAll = () => {
-    let amountPaid = 0;
-    let count = 0;
-
-    const newData = data.map((item: any) => {
-      if (item.paymentStatus !== 'paid') {
-        count++;
-        amountPaid += parseInt(item.salary.split('#')[1]);
-        return { ...item, paymentStatus: 'paid' };
-      } else {
-        return item;
-      }
-    });
-    if (count > 0) {
-      setData(newData);
-      setSuccessText(
-        `Salary Payment Have been made to ${count} Staff, a total sum of #${addCommasToNumber(
-          amountPaid
-        )}`
-      );
-      openModal();
-    }
-  };
   return (
-    <article>
-      <section>
-        <div className="flex justify-between items-center">
-          <h2 className="text-[#333333] font-medium font-poppins text-[1.5625rem] leading-[2.3438rem]">
-            Pay Salary
-          </h2>
-          <div className="relative text-[0.8594rem] leading-[20.62px] w-max border border-[#008B4D] flex items-center h-[2.0625rem] px-[1.1894rem] text-[#008B4D] rounded-[0.4012rem] mt-4 font-medium font-poppins">
-            <span className="pr-6">Month</span>
-            <FaAngleDown className="absolute right-2 top-1/2 -translate-y-1/2" />
-          </div>
-        </div>
-
-        <div className="flex max-md:flex-col md:items-center jmd:ustify-between gap-8 mt-10">
-          <div className="flex max-md:flex-colmd:items-center">
-            <div className="flex gap-4 lg:gap-8 max-w-[25.4375rem]">
-              <span className="text-lg font-semibold min-w-[149px]">
-                Total No of Staff:
-                <span className="font-extrabold text-green">88 Staff</span>
-              </span>
-              <div className="w-[1px] border-r border-black"></div>
-              <span className="text-lg font-semibold mr-4">
-                Total Salary Payout:
-                <span className="font-extrabold text-green">#500,000</span>
-              </span>
-            </div>
-          </div>
-          <div className={classNames('flex items-center gap-3 flex-1 ')}>
-            <input
-              placeholder="Search a name or Order"
-              type="search"
-              className="h-12 w-full px-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
-            />
-            <PrimaryButton
-              className="h-12 whitespace-nowrap"
-              width="max-w-[16.5625rem] w-full"
-              onClick={handlePayAll}
-            >
-              Pay All
-            </PrimaryButton>
-          </div>
-        </div>
-
-        <PaySalaryTable
-          data={data}
-          setData={setData}
-          successText={successText}
-          setSuccessText={setSuccessText}
-        />
-      </section>
-    </article>
+    <>
+      <SalaryPaymentContent />
+    </>
   );
 };
 

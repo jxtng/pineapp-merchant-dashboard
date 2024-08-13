@@ -543,7 +543,7 @@ export const orderCard = [
 
 export const categories = [
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -553,7 +553,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -563,7 +563,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -573,7 +573,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -583,7 +583,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -593,7 +593,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -603,7 +603,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -613,7 +613,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -623,7 +623,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -633,7 +633,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -643,7 +643,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -653,7 +653,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,
@@ -663,7 +663,7 @@ export const categories = [
     revenue: 84757,
   },
   {
-    name: 'village Rice',
+    product_Name: 'village Rice',
     desc: 'loremIpsium',
     id: '234568675',
     stock: 35,

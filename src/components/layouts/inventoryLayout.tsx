@@ -20,7 +20,7 @@ type HeaderProps = {
   children: ReactNode;
   filterOption: string;
   headerLink?: string[];
-  newOrder?: boolean;
+ 
 };
 
 export const InventoryLayout: React.FC<HeaderProps> = ({
@@ -29,7 +29,7 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
   children,
   filterOption,
   headerLink,
-  newOrder,
+
 }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);

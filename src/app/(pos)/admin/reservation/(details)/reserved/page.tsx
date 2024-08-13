@@ -1,5 +1,6 @@
 import reserverImg from "@/src/assets/dashboardIcons/reserved.svg";
 import { PrimaryButton } from "@/src/components/button/button";
+import ReservationCards from "@/src/components/statCards/reservationCards";
 import Table from "@/src/components/table/Table";
 import TCell from "@/src/components/table/TCell";
 import Thead from "@/src/components/table/Thead";
@@ -15,97 +16,20 @@ function Reserved() {
         <p className="text-[25px] font-[500] leading-[35.7px] text-[#333333] font-manrope ">
           Reservation Details
         </p>
-        <Table
-          tbodyClasses="divide-none"
-          tableClasses="divide-none bg-[#008B4D]/[4%] p-2 overflow-auto no-scrollbar rounded-[10px]"
-          headerClasses={"bg-transparent  text-green"}
-          headColumns={reservation_theader?.map((item) => (
-            <Thead
-              className="text-[14px] leading-[21px] font-[500] text-[#008B4D]"
-              key={item}
-              text={item}
-            />
-          ))}
-          rows={reservation_?.map((items, i) => (
-            <tr key={i}>
-              <TCell>
-                <p className="text-[14px] font-[700] leading-[24px]">{i + 1}</p>
-              </TCell>
-              <TCell>
-                <p className="text-[14px] font-[400] leading-[24px]">
-                  {items.Max_number}
-                </p>
-              </TCell>
-
-              <TCell>
-                <p className="text-[14px] font-[400] leading-[24px]">
-                  {items.date}
-                </p>
-              </TCell>
-              <TCell>
-                <p className="text-[14px] font-[400] leading-[24px]">
-                  {items.time}
-                </p>
-              </TCell>
-              <TCell>
-                <p className="text-[14px] font-[400] leading-[24px]">
-                  {items.deposite_fee}
-                </p>
-              </TCell>
-              <TCell>
-                <p className="text-[14px] font-[400] leading-[24px]">
-                  {items.status}
-                </p>
-              </TCell>
-            </tr>
-          ))}
+        <ReservationCards
+          data={reservation_}
+          renderRow={renderCustomReservationRow}
+          headers={reservation_theader}
         />
       </div>
       <div className="w-full my-3">
         <p className="text-[25px] font-[500] leading-[35.7px] text-[#333333] font-manrope ">
           Customer Details
         </p>
-        <Table
-          tbodyClasses="divide-none"
-          tableClasses="divide-none border-[1px] border-[#008B4D]/[4%] bg-[#008B4D]/[4%] p-2 overflow-auto no-scrollbar rounded-[10px]"
-          headerClasses={"bg-transparent  text-green"}
-          headColumns={customer_thead?.map((item) => (
-            <Thead
-              className="text-[14px] leading-[21px] font-[500] text-[#008B4D]"
-              key={item}
-              text={item}
-            />
-          ))}
-          rows={customer_details?.map((items, i) => (
-            <tr key={i}>
-              <TCell>
-                <p className="text-[14px] font-[700] leading-[24px]">
-                  {items.title}
-                </p>
-              </TCell>
-              <TCell>
-                <p className="text-[14px] font-[400] leading-[24px]">
-                  {items.fullName}
-                </p>
-              </TCell>
-
-              <TCell>
-                <p className="text-[14px] font-[400] leading-[24px]">
-                  {items.phone_no}
-                </p>
-              </TCell>
-              <TCell>
-                <p className="text-[14px] font-[400] leading-[24px]">
-                  {items.email}
-                </p>
-              </TCell>
-              <TCell>
-                <p className="text-[14px] font-[400] leading-[24px]">
-                  {items.card_id}
-                </p>
-              </TCell>
-            </tr>
-          ))}
+        <ReservationCards
+          data={customer_details}
+          renderRow={renderCustomCustomerDetailsRow}
+          headers={customer_thead}
         />
       </div>
       <div className="w-full mt-3  ">
@@ -126,7 +50,7 @@ function Reserved() {
         </div>
       </div>
       <div className="flex items-end my-4  justify-end w-full">
-        <div className="flex gap-3  items-end w-fit h-auto">
+        <div className="flex gap-3 md:flex-nowrap flex-wrap-reverse  md:items-end w-fit h-auto">
           <button className="underline whitespace-nowrap">
             Cancel Reservation
           </button>
@@ -207,3 +131,26 @@ const additional_info = [
     text: "I would want you to suprise her with Money Bouquet, also have the trumpet guy present to add melody to our wedding proposal reservation",
   },
 ];
+
+const renderCustomReservationRow = (item: any, index: number) => (
+  <>
+    <p className="text-[14px] font-[700] leading-[24px]">{index + 1}</p>
+    <p className="text-[14px] font-[700] leading-[24px]">
+      {item.Max_number} Persons
+    </p>
+    <p className="text-[14px] font-[700] leading-[24px]">{item.date}</p>
+    <p className="text-[14px] font-[700] leading-[24px]">{item.time}</p>
+    <p className="text-[14px] font-[700] leading-[24px]">{item.deposite_fee}</p>
+    <p className="text-[14px] font-[700] leading-[24px]">{item.status}</p>
+  </>
+);
+
+const renderCustomCustomerDetailsRow = (item: any, index: number) => (
+  <>
+    <p className="text-[14px] font-[700] leading-[24px]">{item.title}</p>
+    <p className="text-[14px] font-[700] leading-[24px]">{item.fullName}</p>
+    <p className="text-[14px] font-[700] leading-[24px]">{item.phone_no}</p>
+    <p className="text-[14px] font-[700] leading-[24px]">{item.email}</p>
+    <p className="text-[14px] font-[700] leading-[24px]">{item.card_id}</p>
+  </>
+);
