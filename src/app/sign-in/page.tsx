@@ -3,27 +3,34 @@
 import { PrimaryButton } from '@/src/components/button/button';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import AuthLayout from '@/src/components/layouts/authLayout';
+import Spinner from '@/src/components/spinner';
+import useAuth from '@/src/hooks/auth/useAuth';
 import Link from 'next/link';
 import { useState } from 'react';
 
 export default function Test() {
-  const [formData, setFormData] = useState({
-    phone_number: '',
-    password: '',
-  });
+  const { loginForm, loginMutation } = useAuth();
+  console.log({ loginForm });
   return (
     <AuthLayout title="Log into your account">
-      <main className="flex-col flex gap-3 mb-6">
+      <form
+        onSubmit={loginForm.handleSubmit}
+        className="flex-col flex gap-3 mb-6"
+      >
         <PrimaryInput
           name="phone_number"
           labelVariant="coloured"
           variant="plain"
           size="lg"
-          type="number"
+          type="text"
           label="Phone Number"
-          value={formData.phone_number}
-          onChange={(val: any) =>
-            setFormData({ ...formData, phone_number: val.target.value })
+          value={loginForm.values.phone_number}
+          onChange={loginForm.handleChange}
+          onBlur={loginForm.handleBlur}
+          error={
+            loginForm.touched.phone_number && !!loginForm.errors.phone_number
+              ? loginForm.errors.phone_number
+              : ''
           }
           flag
         />
@@ -35,18 +42,27 @@ export default function Test() {
           size="lg"
           type="password"
           label="Password"
-          value={formData.password}
-          onChange={(val: any) =>
-            setFormData({ ...formData, password: val.target.value })
+          value={loginForm.values.password}
+          onChange={loginForm.handleChange}
+          onBlur={loginForm.handleBlur}
+          error={
+            loginForm.touched.password && !!loginForm.errors.password
+              ? loginForm.errors.password
+              : ''
           }
         />
         <div className="flex justify-end">
           <Link href={'#'}>Forgot Password</Link>
         </div>
-        <PrimaryButton variant="green" size="sm">
-          Login
+        <PrimaryButton
+          disabled={!loginForm.isValid || loginForm.isSubmitting}
+          variant="green"
+          size="sm"
+          type="submit"
+        >
+          {loginMutation.isPending ? <Spinner /> : 'Login'}
         </PrimaryButton>
-      </main>
+      </form>
     </AuthLayout>
   );
 }

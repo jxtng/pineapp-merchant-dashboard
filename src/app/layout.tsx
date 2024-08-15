@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
+
 import './globals.css';
-import { Provider } from 'jotai';
+import Providers from './providers';
 
 export const metadata: Metadata = {
   title: 'pineapp',
   description: 'Customer sales support',
 };
 
+// Create a client
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -15,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Provider>{children}</Provider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
