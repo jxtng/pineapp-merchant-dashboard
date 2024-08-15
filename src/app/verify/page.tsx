@@ -11,15 +11,12 @@ import Image from 'next/image';
 import logo from '@/src/assets/logo.png';
 import { FaCheck } from 'react-icons/fa6';
 import { useRouter } from 'next/navigation';
+import useAuth from '@/src/hooks/auth/useAuth';
 
 export default function Test() {
-  const [phoneNumber] = useAtom(registerNumber);
-  const router = useRouter();
-  const [OTP, setOTP] = useState('');
-  const [view, setView] = useState('main');
-  function handleChange(OTP: string) {
-    setOTP(OTP);
-  }
+  const { phoneNumber, view, OTP, router, handleOtpChange, handleVerify } =
+    useAuth();
+
   return view === 'main' ? (
     <AuthLayout title="Verify Phone Number">
       <p className="mb-6 text-[#10375C]">
@@ -28,7 +25,7 @@ export default function Test() {
       <div className="flex-col flex gap-3 mb-6">
         <div className="otp">
           <OTPInput
-            onChange={handleChange}
+            onChange={handleOtpChange}
             value={OTP}
             inputStyle="!w-[2.6875rem] h-[3rem] border border-[#5F7992] rounded-[4px]"
             numInputs={6}
@@ -38,7 +35,7 @@ export default function Test() {
         </div>
         <PrimaryButton
           disabled={OTP.length < 6}
-          onClick={() => setView('success')}
+          onClick={handleVerify}
           variant="green"
           size="sm"
         >

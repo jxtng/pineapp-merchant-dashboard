@@ -10,6 +10,7 @@ import { merchantCategories } from '@/src/utils/mockdata';
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
+
   return (
     <AuthLayout>
       <form
@@ -23,7 +24,7 @@ export default function Register() {
           size="lg"
           label="Phone Number"
           type="string"
-          maxLength="10"
+          maxLength="11"
           placeholder="9012345678"
           value={registerForm.values.phone_number}
           min={9}
@@ -92,7 +93,12 @@ export default function Register() {
               : ''
           }
         />
-        <PrimaryButton type="submit" variant="green" size="sm">
+        <PrimaryButton
+          disabled={!registerForm.isValid || registerForm.isSubmitting}
+          type="submit"
+          variant="green"
+          size="sm"
+        >
           {registerMutation.isPending ? <Spinner /> : 'Register'}
         </PrimaryButton>
       </form>

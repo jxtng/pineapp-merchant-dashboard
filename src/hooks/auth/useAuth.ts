@@ -1,15 +1,26 @@
 import { useFormik } from 'formik';
 import { useAtom } from 'jotai';
 import { useRouter } from 'next/navigation';
-import * as Yup from 'yup';
 import { registerNumber } from '../../store/uiAtoms';
 import useAuthQueries from './useAuthQueries';
+import { notify } from '@/src/utils/function';
+import { useState } from 'react';
+import { loginFormSchema, registerFormSchema } from '@/src/utils/schemas';
 
 const useAuth = () => {
-  const [, setPhoneNumber] = useAtom(registerNumber);
+  const [phoneNumber, setPhoneNumber] = useAtom(registerNumber);
+
+  const [OTP, setOTP] = useState('');
+  const [view, setView] = useState('main');
+
   const { registerMutation, loginMutation, verifyMutation, logoutMutation } =
     useAuthQueries();
+
   const router = useRouter();
+
+  /**
+   * Registeration functions
+   */
   const registerForm = useFormik({
     initialValues: {
       merchant_category: '',
@@ -18,29 +29,56 @@ const useAuth = () => {
       confirmPassword: '',
     },
     validationSchema: registerFormSchema,
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
+      const { merchant_category, ...rest } = values;
       setPhoneNumber(values.phone_number);
-      const res = registerMutation.mutateAsync(values);
-      console.log({ res });
-      // router.push('/verify');
+      await registerMutation.mutateAsync(rest);
     },
   });
 
-  return { registerForm, registerMutation };
+  /**
+   * Verification functions
+   */
+
+  function handleOtpChange(OTP: string) {
+    setOTP(OTP);
+  }
+
+  const handleVerify = async () => {
+    await verifyMutation.mutateAsync({ phone_number: phoneNumber, otp: OTP });
+  };
+
+  /**
+   * Login functions
+   */
+
+  const loginForm = useFormik({
+    initialValues: {
+      phone_number: '',
+      password: '',
+    },
+    validationSchema: loginFormSchema,
+    onSubmit: async (values) => {
+      setPhoneNumber(values.phone_number);
+      await loginMutation.mutateAsync(values);
+    },
+  });
+
+  /**
+   * Returns every useful variables and functions for auth
+   */
+  return {
+    registerForm,
+    registerMutation,
+    loginMutation,
+    loginForm,
+    phoneNumber,
+    view,
+    router,
+    OTP,
+    handleOtpChange,
+    handleVerify,
+  };
 };
 
 export default useAuth;
-
-const registerFormSchema = Yup.object().shape({
-  merchant_category: Yup.string().required('Please Select a category'),
-  phone_number: Yup.string()
-    .required()
-    .matches(/^[0-9]+$/, 'Must be only digits')
-    .min(10, 'Must be exactly 10 digits')
-    .max(10, 'Must be exactly 10 digits')
-    .required('Phone Number is required'),
-  password: Yup.string().required('Password is required'),
-  confirmPassword: Yup.string()
-    .oneOf([Yup.ref('password')], 'Passwords must match')
-    .required('Please confirm your password'),
-});

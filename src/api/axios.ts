@@ -9,7 +9,7 @@ api.interceptors.response.use(
     return response.data;
   },
   (error: AxiosError) => {
-    return Promise.reject(error);
+    throw error?.response?.data ?? error?.message;
   }
 );
 
