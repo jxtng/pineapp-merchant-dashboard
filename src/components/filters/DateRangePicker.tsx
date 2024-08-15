@@ -6,7 +6,6 @@ import Image from 'next/image';
 
 const DateRangePicker = ({ ...props }) => {
   const handleValueChange = (newValue: any) => {
-    console.log('newValue:', newValue);
     props.setValue(newValue);
   };
   return (

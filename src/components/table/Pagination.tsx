@@ -16,7 +16,6 @@ const Pagination = ({
       nextLabel={'Next'}
       forcePage={page}
       onPageChange={(e) => {
-        console.log({ e });
         setPage(e.selected);
       }}
       pageRangeDisplayed={2}
