@@ -10,7 +10,7 @@ import { useState } from 'react';
 
 export default function Test() {
   const { loginForm, loginMutation } = useAuth();
-  console.log({ loginForm });
+
   return (
     <AuthLayout title="Log into your account">
       <form
