@@ -1,0 +1,141 @@
+"use client";
+
+import downloadICon from "@/src/assets/dashboardIcons/download-circle.svg";
+import foodIcon from "@/src/assets/dashboardIcons/food.svg";
+import {
+  categories,
+  merchantCategories,
+  purchaseCardData,
+} from "@/src/utils/mockdata";
+import Image from "next/image";
+import { useState } from "react";
+import { PrimaryInput } from "../inputs/input";
+import Select from "../select/select";
+import { ChairmanStatCard } from "../statCards/card";
+import Pagination from "../table/Pagination";
+import Table from "../table/Table";
+type Props = {};
+
+function Purchase({}: Props) {
+  const [value, setValue] = useState({
+    startDate: new Date(),
+    endDate: new Date().setMonth(11),
+  });
+  const [page, setPage] = useState(0);
+  const theader = [
+    {
+      Header: "Customer",
+      accessor: "",
+      Cell: () => <Image src={foodIcon} alt="" />,
+    },
+    {
+      Header: "Product Details",
+      accessor: "",
+      Cell: (row: any) => (
+        <>
+          <p className=" font-[700] ">{row.product_Name}</p>
+          <p className=" font-[300] ">{row.desc}</p>
+        </>
+      ),
+    },
+    {
+      Header: "Invoice Id",
+      accessor: "id",
+      Cell: (row: any) => <p className=" font-[400] ">#{row.id}</p>,
+    },
+    {
+      Header: "Total Sum",
+      accessor: "",
+      Cell: (row: any) => <p className=" font-[400] ">{row.stock} In Stock</p>,
+    },
+    { Header: "Purchase tax(%)", accessor: "category" },
+
+    {
+      Header: " Mode Of payment",
+      accessor: "",
+      Cell: (row: any) => <p className=" font-[400]">{"Qrcode"}</p>,
+    },
+  ];
+  const handleRowSelect = (selectedRows: any[]) => {
+    console.log("Selected rows:", selectedRows);
+  };
+  return (
+    <article className="flex-col flex gap-3 w-full">
+      <section className="sm:grid-cols-2 w-full   lg:grid-cols-3 gap-4 flex-wrap grid">
+        {/* stat card view */}
+        {purchaseCardData.map((values, i) => (
+          <ChairmanStatCard
+            barColor="green"
+            key={i}
+            color="bg-[#1C6B33]/[5%]"
+            amount={values.amount}
+            currency=""
+            date={values.date}
+            icon={downloadICon}
+            styles="w-full h-[180px]"
+            uData={values.uData}
+            tag={values.tag}
+            xLabels={values.xLabels}
+            tagColor="text-[#008B4D]"
+            amountColor="text-[#000000]"
+            dateColor="text-[#fff]"
+          />
+        ))}
+
+        {/* stat card view */}
+      </section>
+      <div className="flex items-end w-full  justify-end">
+        <p className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]">
+          Purchase Tax History
+        </p>
+      </div>
+      <div className="mt-[3rem]">
+        <div className="flex md:flex-row flex-col items-center justify-between">
+          <div>
+            <Select
+              name="date"
+              placeholder="Today"
+              options={merchantCategories}
+              icon={true}
+            />
+          </div>
+          <div>
+            <Pagination page={page} setPage={setPage} totalPages={10} />
+          </div>
+        </div>
+        <div className="my-5 ">
+          <p className="text-[25px] text-[#333333] leading-[37.7px] font-medium font-manrope">
+            Purchase Tax
+          </p>
+        </div>
+        <section className="flex max-md:flex-col items-center gap-4">
+          <div className="flex-1 w-full">
+            <PrimaryInput
+              variant="plain"
+              type="search"
+              placeholder="Search"
+              name="search"
+            />
+          </div>
+          <div className="flex max-md:w-full gap-4">
+            <Select
+              name="purchase filter"
+              placeholder="Fiter By"
+              options={merchantCategories}
+              icon={true}
+            />
+          </div>
+        </section>
+        <Table
+          headerClasses={"bg-transparent text-black"}
+          columns={theader}
+          data={categories}
+          selectableRows
+          handleRowSelect={handleRowSelect}
+        />
+      </div>
+    </article>
+  );
+}
+
+export default Purchase;

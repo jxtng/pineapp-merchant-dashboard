@@ -983,3 +983,97 @@ export const staffData = [
     attendanceStatus: 'half shift',
   },
 ];
+
+
+
+export const purchaseCardData = [
+  {
+    amount: 109935.9,
+    date: '20 June 2024',
+    tag: 'Daily Sales',
+    uData: [2, 9, 3, 6, 3, 4, 2],
+    xLabels: [
+      'monday',
+      'tuesday',
+      'wednesday',
+      'thursday',
+      'friday',
+      'saturday',
+      'sunday',
+    ],
+  },
+  {
+    amount: 7209935.9,
+    date: 'June 17th - June 23rd',
+    tag: 'Monthly Revenue',
+    uData: [2, 3, 4, 4, 3, 5, 2],
+    xLabels: [
+      'monday',
+      'tuesday',
+      'wednesday',
+      'thursday',
+      'friday',
+      'saturday',
+      'sunday',
+    ],
+  },
+  {
+    amount: 24209935.9,
+    date: 'June 2024',
+    tag: 'Total Orders',
+    uData: [2, 3, 8, 4, 2, 5, 7],
+    xLabels: [
+      'monday',
+      'tuesday',
+      'wednesday',
+      'thursday',
+      'friday',
+      'saturday',
+      'sunday',
+    ],
+  },{
+    amount: 109935.9,
+    date: '20 June 2024',
+    tag: 'Daily Sales',
+    uData: [2, 9, 3, 6, 3, 4, 2],
+    xLabels: [
+      'monday',
+      'tuesday',
+      'wednesday',
+      'thursday',
+      'friday',
+      'saturday',
+      'sunday',
+    ],
+  },
+  {
+    amount: 7209935.9,
+    date: 'June 17th - June 23rd',
+    tag: 'Monthly Revenue',
+    uData: [2, 3, 4, 4, 3, 5, 2],
+    xLabels: [
+      'monday',
+      'tuesday',
+      'wednesday',
+      'thursday',
+      'friday',
+      'saturday',
+      'sunday',
+    ],
+  },
+  {
+    amount: 24209935.9,
+    date: 'June 2024',
+    tag: 'Total Orders',
+    uData: [2, 3, 8, 4, 2, 5, 7],
+    xLabels: [
+      'monday',
+      'tuesday',
+      'wednesday',
+      'thursday',
+      'friday',
+      'saturday',
+      'sunday',
+    ],
+  },
+]
