@@ -47,5 +47,5 @@ export const formValidationSchema2 = Yup.object().shape({
   NumberOfEmployee: Yup.string().required("Number of employees is required"),
   services: Yup.array()
     .of(servicesSchema)
-    .min(1, "At least one bank is required"),
+    .min(1, "At least one Service is required"),
 });

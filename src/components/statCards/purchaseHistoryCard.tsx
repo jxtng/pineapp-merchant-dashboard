@@ -14,7 +14,7 @@ function PurchaseHistoryCard(props: Props) {
           <p className="text-base font-normal text-[#333333]">{props.text2}</p>
         </div>
       </div>
-      <div>
+      <div >
         <p className="text-base font-normal text-[#333333]">{props.date}</p>
         <p className="text-base font-normal text-[#333333]">{props.time}</p>
       </div>

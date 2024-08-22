@@ -1,29 +1,30 @@
-'use client';
+"use client";
 
-import nigerianFlag from '@/src/assets/flag.png';
-import { classNames } from '@/src/utils/function';
-import Image from 'next/image';
-import React, { ReactNode, useState } from 'react';
-import { BsEye, BsEyeSlash } from 'react-icons/bs';
+import nigerianFlag from "@/src/assets/flag.png";
+import { classNames } from "@/src/utils/function";
+import Image from "next/image";
+import React, { ReactNode, useState } from "react";
+import { BsEye, BsEyeSlash } from "react-icons/bs";
 interface InputProps {
   label?: string;
-  variant?: 'plain' | 'coloured' | 'otpCode';
-  labelVariant?: 'plain' | 'coloured';
+  variant?: "plain" | "coloured" | "otpCode";
+  labelVariant?: "plain" | "coloured";
   type?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   placeholder?: string;
   name: string;
   value?: string | number;
   flag?: boolean;
   error?: string;
   bg?: string;
+  disabled?: boolean;
   suffix?: ReactNode;
   [x: string]: any;
 }
 
 export const PrimaryInput: React.FC<InputProps> = ({
   label,
-  type = 'text',
+  type = "text",
   placeholder,
   value,
   size,
@@ -33,24 +34,25 @@ export const PrimaryInput: React.FC<InputProps> = ({
   flag,
   bg,
   error,
+  disabled,
   suffix,
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
   const inputClasses = classNames(
-    bg ?? 'transparent',
-    variant === 'plain'
-      ? ' border-[#ADAFB5] text-gray border-gray bg-transparent'
-      : variant === 'coloured'
-      ? ' bg-green/[4%] border-[#DEE0E8] text-gray'
-      : variant === 'otpCode'
-      ? 'border-dark-gray text-gray '
-      : ' ',
-    'border rounded w-full p-2 outline-none flex-1 min-h-12 lg:min-h-14 relative flex gap-1'
+    bg ?? "transparent",
+    variant === "plain"
+      ? " border-[#ADAFB5] text-gray border-gray bg-transparent"
+      : variant === "coloured"
+      ? " bg-green/[4%] border-[#DEE0E8] text-gray"
+      : variant === "otpCode"
+      ? "border-dark-gray text-gray "
+      : " ",
+    "border rounded w-full p-2 outline-none flex-1 min-h-12 lg:min-h-14 relative flex gap-1"
   );
   const labelClasses = `
-    ${labelVariant === 'coloured' ? 'text-green' : 'text-text-black'}
+    ${labelVariant === "coloured" ? "text-green" : "text-text-black"}
     lg:text-[15px] font-400 text-[12px] leading-[15px] lg:leading-[22.4px]
     `;
   return (
@@ -76,7 +78,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
             +234
           </span>
         )}
-        {type === 'textarea' ? (
+        {type === "textarea" ? (
           <textarea
             name={name}
             id={name}
@@ -87,8 +89,9 @@ export const PrimaryInput: React.FC<InputProps> = ({
           />
         ) : (
           <input
-            type={showPassword ? 'text' : type}
+            type={showPassword ? "text" : type}
             name={name}
+            disabled={disabled}
             id={name}
             placeholder={placeholder}
             value={value}
@@ -96,7 +99,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
             {...props}
           />
         )}
-        {type === 'password' && (
+        {type === "password" && (
           <div
             onClick={() => setShowPassword(!showPassword)}
             className="inline-flex items-center px-1.5 py-1 cursor-pointer"

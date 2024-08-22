@@ -5,15 +5,16 @@ import { registerNumber } from '../../store/uiAtoms';
 import useAuthQueries from './useAuthQueries';
 import { notify } from '@/src/utils/function';
 import { useState } from 'react';
-import { loginFormSchema, registerFormSchema } from '@/src/utils/schemas';
+import { loginFormSchema, registerFormSchema,  } from '@/src/utils/schemas';
+import { formValidationSchema1, formValidationSchema2 } from '@/src/utils/validations';
 
 const useAuth = () => {
   const [phoneNumber, setPhoneNumber] = useAtom(registerNumber);
 
   const [OTP, setOTP] = useState('');
   const [view, setView] = useState('main');
-
-  const { registerMutation, loginMutation, verifyMutation, logoutMutation } =
+const [onboardingStep, setOnboardingStep] = useState(1);
+  const { registerMutation, loginMutation, verifyMutation, logoutMutation , onBoardingMutation, } =
     useAuthQueries();
 
   const router = useRouter();
@@ -64,6 +65,50 @@ const useAuth = () => {
     },
   });
 
+
+  /**
+   *onBoarding steps
+   *
+   */
+
+const onboardingForm1 = useFormik({
+  initialValues: {
+    businessName: '',
+    businessOwnersName: '',
+    merchantCategory: '',
+    merchantLocation: '',
+    CAC: '',
+    TIN: '',
+    homeAddress: '',
+    phoneNumber: '',
+    businessPhoneNumber: '',
+  },
+  validationSchema: formValidationSchema1,
+  onSubmit: (values) => {
+    // Handle first step submission
+    setOnboardingStep(2);
+  },
+});
+
+const onboardingForm2 = useFormik({
+  initialValues: {
+    banks: [{ accountName: '', accountNumber: '', selectBank: '' }],
+    workingDaysFrom: '',
+    workingDaysTo: '',
+    openingTimeFrom: '',
+    openingTimeTo: '',
+    NumberOfEmployee: '',
+    services: [{ productName: '', itemsDescription: '', productCategory: '', quantityOfProduct: 0, pricePerRate: '', discountedPrice: '' }],
+  },
+  validationSchema: formValidationSchema2,
+  onSubmit: async (values) => {
+    // Handle final submission
+    await onBoardingMutation.mutateAsync({ ...onboardingForm1.values, ...values });
+    setOnboardingStep(3);
+  },
+});
+
+
   /**
    * Returns every useful variables and functions for auth
    */
@@ -77,7 +122,11 @@ const useAuth = () => {
     router,
     OTP,
     handleOtpChange,
-    handleVerify,
+    handleVerify,  onboardingStep,
+    setOnboardingStep,
+  onBoardingMutation,
+  onboardingForm1,
+  onboardingForm2,
   };
 };
 

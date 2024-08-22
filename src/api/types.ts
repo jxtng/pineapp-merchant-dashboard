@@ -17,3 +17,11 @@ export type LoginResponse = {
     token: string;
   };
 };
+
+export type OnBoardingResponse = {
+  message: string;
+  data: {
+
+  };
+};
+
