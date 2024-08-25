@@ -1,13 +1,14 @@
 import api from '@/src/api/axios';
 import { APIEndpoints } from '@/src/api/endpoints';
-import { LoginPayload, LoginResponse, RegisterPayload } from '@/src/api/types';
+import { LoginPayload, LoginResponse, OnBoardingResponse, RegisterPayload } from '@/src/api/types';
+import { authAtom } from '@/src/store/authAtoms';
+import { OnboardingFormData } from '@/src/utils/formData';
 import { notify } from '@/src/utils/function';
 import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
-import Cookies from 'js-cookie';
-import { getDecodedJwtToken } from './useDecodedJwtToken';
 import { useAtom } from 'jotai';
-import { authAtom } from '@/src/store/authAtoms';
+import Cookies from 'js-cookie';
+import { useRouter } from 'next/navigation';
+import { getDecodedJwtToken } from './useDecodedJwtToken';
 
 const useAuthQueries = () => {
   const [, setAuth] = useAtom(authAtom);
@@ -71,7 +72,18 @@ const useAuthQueries = () => {
     },
   });
 
-  return { registerMutation, loginMutation, verifyMutation, logoutMutation };
+  const onBoardingMutation = useMutation({
+    mutationFn: async (credentials: OnboardingFormData): Promise<OnBoardingResponse> => {
+      return api.post(APIEndpoints.auth.MERCHANTS, credentials);
+    },  onError: (error) => {
+      notify(error.message, { type: 'error' });
+    },
+      onSuccess: (data) => {
+      notify(data.message, { type: 'success' });
+
+    },
+  })
+  return { registerMutation, loginMutation, verifyMutation, logoutMutation , onBoardingMutation};
 };
 
 export default useAuthQueries;

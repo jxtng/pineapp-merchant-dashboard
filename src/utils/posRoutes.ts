@@ -112,7 +112,7 @@ export const merchantSidebarLinksList = [
   },
   {
     title: 'Report',
-    href: '/merchant/report',
+    href: '/merchant/reports',
     page: 'Report',
     icon: fileFill,
     divider: true,

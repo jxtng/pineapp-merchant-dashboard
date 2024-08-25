@@ -4,17 +4,17 @@ import { PrimaryButton } from "@/src/components/button/button";
 import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
 import Modal, { useModal } from "@/src/components/modals/modal";
 import { ModalCard } from "@/src/components/modals/modalCard";
-import {
-  OnBoardingForm1,
-  OnboardingForm2,
-  OnBoardingSuccess,
-} from "@/src/components/onBoarding/onBoarding1";
+import { OnBoardingForm1 } from "@/src/components/onBoarding/onBoarding1";
+import { OnboardingForm2 } from "@/src/components/onBoarding/onBoarding2";
+import { OnBoardingSuccess } from "@/src/components/onBoarding/onBoarding3";
+import useAuth from "@/src/hooks/auth/useAuth";
+import { useDataQueries } from "@/src/hooks/useDataQueries";
 import { formDataAtom, OnboardingFormData } from "@/src/utils/formData";
 import {
   formValidationSchema1,
   formValidationSchema2,
 } from "@/src/utils/validations";
-import { Form, Formik, FormikHelpers } from "formik";
+import { Form, Formik } from "formik";
 import { useAtom } from "jotai";
 import { useState } from "react";
 
@@ -22,17 +22,24 @@ export default function OnboardingPage() {
   const [formData, setFormData] = useAtom(formDataAtom);
   const [currentStep, setCurrentStep] = useState(0);
   const { isOpen, openModal, closeModal } = useModal();
+  const { onBoardingMutation } = useAuth();
 
-  const handleSubmit = (
-    values: OnboardingFormData,
-    actions: FormikHelpers<OnboardingFormData>
+  const handleSubmit = async (
+    values: OnboardingFormData
+    // actions: FormikHelpers<OnboardingFormData>
   ) => {
     console.log("Form submitted with values:", values);
     setFormData(values);
-    actions.setSubmitting(false);
-    nextStep();
-  };
 
+    try {
+      await onBoardingMutation.mutateAsync(values);
+      // actions.setSubmitting(false);
+      nextStep();
+    } catch (error) {
+      console.error("Submission error:", error);
+      // actions.setSubmitting(false);
+    }
+  };
   const nextStep = () => setCurrentStep((prev) => prev + 1);
 
   const getValidationSchema = () => {
@@ -42,7 +49,7 @@ export default function OnboardingPage() {
       case 1:
         return formValidationSchema2;
       default:
-        return formValidationSchema1;
+        return undefined;
     }
   };
 
@@ -51,13 +58,14 @@ export default function OnboardingPage() {
     setTouched: any,
     values: OnboardingFormData
   ) => {
+    console.log("Values before validation:", values);
     const errors = await validateForm(values);
     console.log("Validation errors:", errors);
     if (Object.keys(errors).length === 0) {
       if (currentStep === 0) {
         openModal();
       } else {
-        nextStep();
+        if (currentStep === 1) await handleSubmit(values);
       }
     } else {
       setTouched(errors);
@@ -69,6 +77,20 @@ export default function OnboardingPage() {
     nextStep();
   };
 
+  const { bankList, merchantCategoryList } = useDataQueries();
+
+  const bankOptions =
+    bankList?.banks?.map((bank: any) => ({
+      label: bank.name,
+      value: bank.code,
+    })) || [];
+  console.log(merchantCategoryList);
+  const merchantCategoryOptions =
+    merchantCategoryList?.categories?.map((category: any) => ({
+      label: category.name,
+      value: category.name,
+    })) || [];
+
   return (
     <OnBoardingLayout logo={logo}>
       <Formik
@@ -78,8 +100,12 @@ export default function OnboardingPage() {
       >
         {({ validateForm, setTouched, values }) => (
           <Form className="w-full items-center">
-            {currentStep === 1 && <OnBoardingForm1 />}
-            {currentStep === 0 && <OnboardingForm2 />}
+            {currentStep === 0 && (
+              <OnBoardingForm1
+                merchantCategoryOptions={merchantCategoryOptions}
+              />
+            )}
+            {currentStep === 1 && <OnboardingForm2 bankOptions={bankOptions} />}
             {currentStep === 2 && <OnBoardingSuccess />}
 
             {currentStep <= 1 && (
