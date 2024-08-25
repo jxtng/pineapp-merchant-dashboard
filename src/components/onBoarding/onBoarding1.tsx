@@ -4,15 +4,10 @@ import { OnboardingFormData } from "@/src/utils/formData";
 import { useFormikContext } from "formik";
 
 type Props = { merchantCategoryOptions: { label: string; value: string }[] };
-const dummyData = [
-  { label: "Default Category 1", value: "default1" },
-  { label: "Default Category 2", value: "default2" },
-];
+
 export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   const { values, handleChange, handleBlur, errors, touched, setFieldValue } =
     useFormikContext<OnboardingFormData>();
-  const optionsToUse =
-    merchantCategoryOptions?.length > 0 ? merchantCategoryOptions : dummyData;
 
   return (
     <div className=" ">
@@ -26,54 +21,53 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             size="lg"
             variant="coloured"
             type="text"
-            value={values.businessName}
+            value={values.name}
             label="Name Of Business"
             placeholder="Enter Business Name"
-            name="businessName"
+            name="name"
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {touched.businessName && errors.businessName && (
+          {touched.name && errors.name && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.businessName}
+              {errors.name}
             </div>
           )}
         </div>
         <div className="w-full flex-col flex">
           <PrimaryInput
             size="lg"
-            value={values.businessOwnersName}
+            value={values.business_owners_name}
             variant="coloured"
             label="Business Owners Name"
             placeholder="Enter Business Owners Name"
-            name="businessOwnersName"
+            name="business_owners_name"
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {touched.businessOwnersName && errors.businessOwnersName && (
+          {touched.business_owners_name && errors.business_owners_name && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.businessOwnersName}
+              {errors.business_owners_name}
             </div>
           )}
         </div>
         <div className="w-full h-full flex-col flex">
           <Select
             onSelect={(option: { label: string; value: string }) => {
-              setFieldValue("merchantCategory", option.value);
+              setFieldValue("category", option.value);
             }}
             variant="coloured"
-            value={values?.merchantCategory}
+            value={values?.category}
             label="Merchant Category"
             placeholder="Select Merchant category"
-            options={optionsToUse}
-            //remeber to replace the option to use with the merchantCategoryOptions and ignore optionsToUse
-            name="merchantCategory"
+            options={merchantCategoryOptions || []}
+            name="category"
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {touched.merchantCategory && errors.merchantCategory && (
+          {touched.category && errors.category && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.merchantCategory}
+              {errors.category}
             </div>
           )}
         </div>
@@ -82,16 +76,16 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             size="lg"
             variant="coloured"
             type="text/number"
-            value={values.homeAddress}
+            value={values.home_address}
             label="Home Address"
             placeholder="Enter Home Address"
-            name="homeAddress"
+            name="home_address"
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {touched.homeAddress && errors.homeAddress && (
+          {touched.home_address && errors.home_address && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.homeAddress}
+              {errors.home_address}
             </div>
           )}
         </div>
@@ -100,16 +94,16 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             size="lg"
             variant="coloured"
             type="text/number"
-            value={values.merchantLocation}
+            value={values.location}
             label="Merchant Location"
             placeholder="Enter Merchant Location"
-            name="merchantLocation"
+            name="location"
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {touched.merchantLocation && errors.merchantLocation && (
+          {touched.location && errors.location && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.merchantLocation}
+              {errors.location}
             </div>
           )}
         </div>
@@ -118,16 +112,16 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             size="lg"
             variant="coloured"
             type="number"
-            value={values.phoneNumber}
+            value={values.phone_number}
             label="Phone Number"
             placeholder="Enter Phone Number"
-            name="phoneNumber"
+            name="phone_number"
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {touched.phoneNumber && errors.phoneNumber && (
+          {touched.phone_number && errors.phone_number && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.phoneNumber}
+              {errors.phone_number}
             </div>
           )}
         </div>
@@ -136,16 +130,16 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             size="lg"
             variant="coloured"
             type="number"
-            value={values.CAC}
+            value={values.cac}
             label="CAC Number"
             placeholder="Enter CAC Number"
-            name="CAC"
+            name="cac"
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {touched.CAC && errors.CAC && (
+          {touched.cac && errors.cac && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.CAC}
+              {errors.cac}
             </div>
           )}
         </div>
@@ -154,16 +148,16 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             size="lg"
             variant="coloured"
             type="phone"
-            value={values.businessPhoneNumber}
+            value={values.business_phone}
             label="Business Phone Number"
             placeholder="Enter Business Phone Number"
-            name="businessPhoneNumber"
+            name="business_phone"
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {touched.businessPhoneNumber && errors.businessPhoneNumber && (
+          {touched.business_phone && errors.business_phone && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.businessPhoneNumber}
+              {errors.business_phone}
             </div>
           )}
         </div>
@@ -172,16 +166,16 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             size="lg"
             variant="coloured"
             type="text/number"
-            value={values.TIN}
+            value={values.tin}
             label="Tax Identification Number (TIN)"
             placeholder="Enter Tax Identification Number"
-            name="TIN"
+            name="tin"
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {touched.TIN && errors.TIN && (
+          {touched.tin && errors.tin && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.TIN}
+              {errors.tin}
             </div>
           )}
         </div>

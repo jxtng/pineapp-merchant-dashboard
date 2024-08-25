@@ -1,28 +1,17 @@
 "use client";
 
-import { staffData } from "@/src/utils/mockdata";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import img from "@/src/assets/user.jpeg";
-import Image from "next/image";
 import { PrimaryButton } from "@/src/components/button/button";
+import { useSingleStaff } from "@/src/hooks/dashboardQueries/staffQueries";
+import Image from "next/image";
+import { useParams } from "next/navigation";
 
 const StaffDetails = () => {
-  const [loading, setLoading] = useState(true);
-  const [staff, setStaff] = useState<any>(null);
   const params = useParams();
-  useEffect(() => {
-    if (params.staffId) {
-      const data = staffData.find(
-        (item) => item.id.toString() === params.staffId
-      );
-      setStaff(data);
-      setLoading(false);
-    }
-  }, [params.staffId]);
+  const { singleStaff } = useSingleStaff(params?.staffId as string);
   return (
     <article>
-      {loading ? (
+      {singleStaff.isLoading ? (
         "Loading..."
       ) : (
         <section className="grid md:grid-cols-3 gap-5 font-poppins">
@@ -32,7 +21,7 @@ const StaffDetails = () => {
               <div className="aspect-square w-[9.375rem] md:w-[15.625rem] xxl:w-[20.8125rem] relative rounded-full overflow-hidden border border-[#008B4D]">
                 <Image
                   src={img}
-                  alt={staff?.name}
+                  alt={singleStaff?.data?.name}
                   className="w-full object-cover absolute top-1/3 -translate-y-1/2"
                 />
               </div>
@@ -51,9 +40,12 @@ const StaffDetails = () => {
                 Employee Personal Details
               </h2>
               <div className="bg-[#008B4D0A] border border-[#008B4D] rounded-[0.625rem] grid sm:grid-cols-2 gap-5 p-[1.5625rem]">
-                <TextItem title="Full Name" content={staff?.name} />
-                <TextItem title="Email" content={staff?.email} />
-                <TextItem title="Phone number" content={staff?.phone} />
+                <TextItem title="Full Name" content={singleStaff?.data?.name} />
+                <TextItem title="Email" content={singleStaff?.data?.email} />
+                <TextItem
+                  title="Phone number"
+                  content={singleStaff?.data?.phone}
+                />
                 <TextItem title="Date of birth" content="10-May-2024" />
                 <TextItem
                   title="Address"
@@ -66,8 +58,8 @@ const StaffDetails = () => {
                 Employee Job Details
               </h2>
               <div className="bg-[#008B4D0A] border border-[#008B4D] rounded-[0.625rem] grid grid-cols-2 auto-cols-max gap-5 p-[1.5625rem]">
-                <TextItem title="Role" content={staff?.position} />
-                <TextItem title="Salary" content={staff?.salary} />
+                <TextItem title="Role" content={singleStaff?.data?.position} />
+                <TextItem title="Salary" content={singleStaff?.data?.salary} />
                 <TextItem title="Shift Start Day" content="Monday" />
                 <TextItem title="Shift End Day" content="Sunday" />
                 <TextItem title="Shift Start Timing" content="6am" />

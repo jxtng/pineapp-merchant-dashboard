@@ -14,7 +14,7 @@ import {
   formValidationSchema1,
   formValidationSchema2,
 } from "@/src/utils/validations";
-import { Form, Formik, FormikHelpers } from "formik";
+import { Form, Formik } from "formik";
 import { useAtom } from "jotai";
 import { useState } from "react";
 
@@ -24,22 +24,22 @@ export default function OnboardingPage() {
   const { isOpen, openModal, closeModal } = useModal();
   const { onBoardingMutation } = useAuth();
 
-    const handleSubmit = async (
-      values: OnboardingFormData,
-      // actions: FormikHelpers<OnboardingFormData>
-    ) => {
-      console.log("Form submitted with values:", values);
-      setFormData(values);
+  const handleSubmit = async (
+    values: OnboardingFormData
+    // actions: FormikHelpers<OnboardingFormData>
+  ) => {
+    console.log("Form submitted with values:", values);
+    setFormData(values);
 
-      try {
-        await onBoardingMutation.mutateAsync(values);
-        // actions.setSubmitting(false);
-        nextStep();
-      } catch (error) {
-        console.error("Submission error:", error);
-        // actions.setSubmitting(false);
-      }
-    };
+    try {
+      await onBoardingMutation.mutateAsync(values);
+      // actions.setSubmitting(false);
+      nextStep();
+    } catch (error) {
+      console.error("Submission error:", error);
+      // actions.setSubmitting(false);
+    }
+  };
   const nextStep = () => setCurrentStep((prev) => prev + 1);
 
   const getValidationSchema = () => {
@@ -65,7 +65,7 @@ export default function OnboardingPage() {
       if (currentStep === 0) {
         openModal();
       } else {
-       if(currentStep === 1 )   await handleSubmit(values);
+        if (currentStep === 1) await handleSubmit(values);
       }
     } else {
       setTouched(errors);
@@ -88,7 +88,7 @@ export default function OnboardingPage() {
   const merchantCategoryOptions =
     merchantCategoryList?.categories?.map((category: any) => ({
       label: category.name,
-      value: category.code,
+      value: category.name,
     })) || [];
 
   return (

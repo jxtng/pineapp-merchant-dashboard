@@ -8,6 +8,7 @@ import {
   purchaseCardData,
 } from "@/src/utils/mockdata";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { PrimaryInput } from "../inputs/input";
 import Select from "../select/select";
@@ -85,9 +86,12 @@ function Purchase({}: Props) {
         {/* stat card view */}
       </section>
       <div className="flex items-end w-full  justify-end">
-        <p className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]">
+        <Link
+          href="/merchant/purchase/history"
+          className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]"
+        >
           Purchase Tax History
-        </p>
+        </Link>
       </div>
       <div className="mt-[3rem]">
         <div className="flex md:flex-row flex-col items-center justify-between">
