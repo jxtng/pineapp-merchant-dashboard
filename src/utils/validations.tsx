@@ -23,10 +23,13 @@ const bankSchema = Yup.object().shape({
   account_number: Yup.string()
     .required('Account number is required')
     .matches(/^[0-9]+$/, 'Account number is not valid'),
-  bank: Yup.object().shape({
-    name: Yup.string().required('Bank name is required'),
-    code: Yup.string().required('Bank code is required'),
-  }),
+  bank: Yup.object()
+    .shape({
+      name: Yup.string().required('Bank name is required'),
+      code: Yup.string().required('Bank code is required'),
+    })
+    .nullable()
+    .required('This field is required.'),
 });
 
 const servicesSchema = Yup.object().shape({

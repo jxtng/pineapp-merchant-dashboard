@@ -3,7 +3,10 @@ import { atom } from 'jotai';
 export interface BankErrors {
   account_name?: string;
   account_number?: string;
-  bank?: string;
+  bank?: {
+    name: string;
+    code: string;
+  };
 }
 interface BankData {
   account_name: string;
