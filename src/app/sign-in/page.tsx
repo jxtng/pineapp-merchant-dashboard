@@ -55,7 +55,7 @@ export default function Test() {
           <Link href={'#'}>Forgot Password</Link>
         </div>
         <PrimaryButton
-          disabled={!loginForm.isValid || loginForm.isSubmitting}
+          disabled={loginForm.isSubmitting}
           variant="green"
           size="sm"
           type="submit"
