@@ -10,6 +10,7 @@ import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
 type selectProp = {
   label?: string;
   name: string;
+  searchable?: boolean;
   shouldFloat?: boolean;
   placeholder?: string;
   variant?: 'plain' | 'coloured';
@@ -28,13 +29,15 @@ const Select = ({
   size,
   labelVariant,
   onSelect,
+  searchable,
   ...props
 }: selectProp) => {
   const [selected, setSelected] = useState(() => value ?? '');
   const [showOptions, setShowOptions] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const divRef = useRef<HTMLDivElement | null>(null);
-
+  const [searchTerm, setSearchTerm] = useState('');
+  const [data, setData] = useState(options);
   useOnClickOutside(dropdownRef, () => {
     setShowOptions(false);
   });
@@ -56,6 +59,18 @@ const Select = ({
       setSelected(selectedOption.label);
     }
   }, [value]);
+
+  useEffect(() => {
+    if (searchTerm) {
+      const newOptions =
+        options.filter((option) =>
+          option.label.toLowerCase().includes(searchTerm)
+        ) || [];
+      setData(newOptions);
+    } else {
+      setData(options);
+    }
+  }, [searchTerm, options]);
 
   return (
     <div ref={divRef} className="relative flex-1 text-Neutral-Ink">
@@ -89,10 +104,20 @@ const Select = ({
       {props?.error && <small className="text-red-400">{props?.error}</small>}
       {showOptions && (
         <div
-          className="absolute top-full min-w-max w-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50"
+          className="absolute top-full min-w-max w-full bg-white rounded-lg shadow-lg border border-gray mr-8 whitespace-nowrap z-50 overflow-auto max-h-[50vh]"
           ref={dropdownRef}
         >
-          {options?.map((option, index) =>
+          {searchable && (
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              name="searchterm"
+              placeholder={`Type to search list`}
+              className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray my-2"
+            />
+          )}
+          {data?.map((option, index) =>
             option.label === value?.label ? (
               []
             ) : (

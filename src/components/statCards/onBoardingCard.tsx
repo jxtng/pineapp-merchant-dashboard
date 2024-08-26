@@ -1,7 +1,9 @@
-import Image from "next/image";
-import React from "react";
-import circleTick from "../../../public/onboardingIcons/CircleTick.svg";
-import { PrimaryButton } from "../button/button";
+'use cient';
+import Image from 'next/image';
+import React from 'react';
+import circleTick from '../../../public/onboardingIcons/CircleTick.svg';
+import { PrimaryButton } from '../button/button';
+import { useRouter } from 'next/navigation';
 interface CardProps {
   text?: string | number;
   title?: string | number;
@@ -10,10 +12,10 @@ interface CardProps {
 
 export const OnboardingCard: React.FC<CardProps> = ({
   title,
-
   text,
   featureText,
 }) => {
+  const router = useRouter();
   return (
     <div className="w-[95%]  bg-[#155127]/[27%] md:w-[458px] h-[460px] lg:h-[860px]  relative  flex flex-col items-center font-manrope justify-start  p-4 rounded-[7.4px] border-[0.74px] border-green">
       <p className="text-green mt-5 text-center font-[700] whitespace-nowrap lg:leading-[48px] leading-[24px] text-[18px] lg:text-[32px]">
@@ -23,7 +25,7 @@ export const OnboardingCard: React.FC<CardProps> = ({
         {text}
       </p>
       <div className="relative top-[50px] lg:top-[120px]">
-        <PrimaryButton variant="green">
+        <PrimaryButton variant="green" onClick={() => router.push('/welcome')}>
           <p>Get Started </p>
         </PrimaryButton>
       </div>
@@ -37,7 +39,10 @@ export const OnboardingCard: React.FC<CardProps> = ({
         </p>
         {cardFeatures.map((list, i) => {
           return (
-            <div key={i} className="flex flex-row items-start my-2 gap-2 lg:gap-3 lg:my-3">
+            <div
+              key={i}
+              className="flex flex-row items-start my-2 gap-2 lg:gap-3 lg:my-3"
+            >
               <Image
                 src={circleTick}
                 alt=""
@@ -55,7 +60,7 @@ export const OnboardingCard: React.FC<CardProps> = ({
 };
 
 const cardFeatures = [
-  "The Point of Sale Machine(PoS)",
-  "An Accounting System",
-  "A Human Resource Management System",
+  'The Point of Sale Machine(PoS)',
+  'An Accounting System',
+  'A Human Resource Management System',
 ];

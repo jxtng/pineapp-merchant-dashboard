@@ -11,7 +11,7 @@ const AuthLayout = ({
   title?: string;
 }) => {
   return (
-    <article className="flex h-screen">
+    <main className="flex h-screen">
       <section className="relative hidden md:grid place-items-center text-center bg-gradient-to-tr from-green from-[68.32%] to-[#299B4A] to-[113.48%] px-6 flex-1 min-w-[18.75rem]">
         <div className="absolute top-0 right-0 w-[50%] overflow-hidden">
           <Image
@@ -49,7 +49,7 @@ const AuthLayout = ({
           <div className="w-full">{children}</div>
         </div>
       </section>
-    </article>
+    </main>
   );
 };
 

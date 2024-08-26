@@ -1,13 +1,18 @@
 import type { Metadata } from 'next';
 
 import './globals.css';
-import Providers from './providers';
+import dynamic from 'next/dynamic';
 
 export const metadata: Metadata = {
   title: 'pineapp',
   description: 'Customer sales support',
 };
-
+const Providers = dynamic(
+  () => import('./providers').then((ctx) => ctx.default),
+  {
+    ssr: false,
+  }
+);
 // Create a client
 export default function RootLayout({
   children,
