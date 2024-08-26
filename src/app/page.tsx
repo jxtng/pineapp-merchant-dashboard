@@ -14,6 +14,14 @@ export default function Home() {
   return (
     <OnBoardingLayout>
       <div className="space-y-4">
+        <div className='flex gap-4'>
+          <PrimaryButton onClick={() => router.push('/register')}>
+           Register
+          </PrimaryButton>
+          <PrimaryButton variant='transparent' onClick={() => router.push('/sign-in')}>
+            Signin
+          </PrimaryButton>
+        </div>
         <PrimaryButton onClick={() => router.push('/home')}>
           Super Admin Dashboard
         </PrimaryButton>

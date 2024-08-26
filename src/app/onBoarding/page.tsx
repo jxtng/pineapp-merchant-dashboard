@@ -1,22 +1,22 @@
-"use client";
-import logo from "@/src/assets/logo.png";
-import { PrimaryButton } from "@/src/components/button/button";
-import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
-import Modal, { useModal } from "@/src/components/modals/modal";
-import { ModalCard } from "@/src/components/modals/modalCard";
-import { OnBoardingForm1 } from "@/src/components/onBoarding/onBoarding1";
-import { OnboardingForm2 } from "@/src/components/onBoarding/onBoarding2";
-import { OnBoardingSuccess } from "@/src/components/onBoarding/onBoarding3";
-import useAuth from "@/src/hooks/auth/useAuth";
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { formDataAtom, OnboardingFormData } from "@/src/utils/formData";
+'use client';
+import logo from '@/src/assets/logo.png';
+import { PrimaryButton } from '@/src/components/button/button';
+import { OnBoardingLayout } from '@/src/components/layouts/onBoardingLayout';
+import Modal, { useModal } from '@/src/components/modals/modal';
+import { ModalCard } from '@/src/components/modals/modalCard';
+import { OnBoardingForm1 } from '@/src/components/onBoarding/onBoarding1';
+import { OnboardingForm2 } from '@/src/components/onBoarding/onBoarding2';
+import { OnBoardingSuccess } from '@/src/components/onBoarding/onBoarding3';
+import useAuth from '@/src/hooks/auth/useAuth';
+import { useDataQueries } from '@/src/hooks/useDataQueries';
+import { formDataAtom, OnboardingFormData } from '@/src/utils/formData';
 import {
   formValidationSchema1,
   formValidationSchema2,
-} from "@/src/utils/validations";
-import { Form, Formik } from "formik";
-import { useAtom } from "jotai";
-import { useState } from "react";
+} from '@/src/utils/validations';
+import { Form, Formik } from 'formik';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
 
 export default function OnboardingPage() {
   const [formData, setFormData] = useAtom(formDataAtom);
@@ -28,15 +28,18 @@ export default function OnboardingPage() {
     values: OnboardingFormData
     // actions: FormikHelpers<OnboardingFormData>
   ) => {
-    console.log("Form submitted with values:", values);
+    console.log('Form submitted with values:', values);
     setFormData(values);
 
     try {
-      await onBoardingMutation.mutateAsync(values);
+      await onBoardingMutation.mutateAsync({
+        ...values,
+        cac: values.cac.toString(),
+      });
       // actions.setSubmitting(false);
       nextStep();
     } catch (error) {
-      console.error("Submission error:", error);
+      console.error('Submission error:', error);
       // actions.setSubmitting(false);
     }
   };
@@ -58,9 +61,9 @@ export default function OnboardingPage() {
     setTouched: any,
     values: OnboardingFormData
   ) => {
-    console.log("Values before validation:", values);
+    console.log('Values before validation:', values);
     const errors = await validateForm(values);
-    console.log("Validation errors:", errors);
+    console.log('Validation errors:', errors);
     if (Object.keys(errors).length === 0) {
       if (currentStep === 0) {
         openModal();
@@ -88,7 +91,7 @@ export default function OnboardingPage() {
   const merchantCategoryOptions =
     merchantCategoryList?.categories?.map((category: any) => ({
       label: category.name,
-      value: category.name,
+      value: category._id,
     })) || [];
 
   return (
@@ -107,21 +110,34 @@ export default function OnboardingPage() {
             )}
             {currentStep === 1 && <OnboardingForm2 bankOptions={bankOptions} />}
             {currentStep === 2 && <OnBoardingSuccess />}
-
-            {currentStep <= 1 && (
-              <div className="flex justify-end px-[4%] mt-4 w-full items-center ">
-                <PrimaryButton
-                  type="button"
-                  variant="green"
-                  onClick={() =>
-                    handleNextClick(validateForm, setTouched, values)
-                  }
-                  className="btn btn-primary z-30"
-                >
-                  {currentStep < 1 ? "Click to Proceed" : "Proceed"}
-                </PrimaryButton>
-              </div>
-            )}
+            <div className="flex gap-2">
+              {currentStep === 1 && (
+                <div className="flex justify-end px-[4%] mt-4 w-full items-center ">
+                  <PrimaryButton
+                    type="button"
+                    variant="transparent"
+                    onClick={() => setCurrentStep((prev) => prev - 1)}
+                    className="btn btn-primary z-30 lg:h-14 h-12"
+                  >
+                    Back
+                  </PrimaryButton>
+                </div>
+              )}
+              {currentStep <= 1 && (
+                <div className="flex justify-end px-[4%] mt-4 w-full items-center ">
+                  <PrimaryButton
+                    type="button"
+                    variant="green"
+                    onClick={() =>
+                      handleNextClick(validateForm, setTouched, values)
+                    }
+                    className="btn btn-primary z-30 lg:h-14 h-12"
+                  >
+                    {currentStep < 1 ? 'Click to Proceed' : 'Proceed'}
+                  </PrimaryButton>
+                </div>
+              )}
+            </div>
           </Form>
         )}
       </Formik>

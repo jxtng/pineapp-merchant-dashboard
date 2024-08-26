@@ -1,4 +1,4 @@
-import { atom } from "jotai";
+import { atom } from 'jotai';
 
 export interface BankErrors {
   account_name?: string;
@@ -8,7 +8,10 @@ export interface BankErrors {
 interface BankData {
   account_name: string;
   account_number: string;
-  bank: string;
+  bank: {
+    name: string;
+    code: string;
+  };
 }
 
 interface ServiceData {
@@ -29,32 +32,31 @@ export interface ServiceDataErrors {
   discount: string | number;
 }
 interface WorkDays {
-  day_from: string|number,
-    day_to: string|number,
-    open_time: string|number,
-    close_time: string|number
+  day_from: string | number;
+  day_to: string | number;
+  open_time: string | number;
+  close_time: string | number;
 }
 interface WorkDaysErrors {
-  day_from: string|number,
-    day_to: string|number,
-    open_time: string|number,
-    close_time: string|number
+  day_from: string | number;
+  day_to: string | number;
+  open_time: string | number;
+  close_time: string | number;
 }
 
 export interface OnboardingFormData {
   name: string | number;
-  business_owners_name: string | number;
+  business_owner_name: string | number;
   category: string | number;
   location: string | number;
   cac: string | number;
   tin: string | number;
-  home_address: string | number;
+  address: string | number;
   phone_number: string | number;
   business_phone: string | number;
   account_details: BankData[];
   work_period: WorkDays;
-  employee: string | number;
-  products: ServiceData[];
+  number_of_staff: string | number;
 }
 
 // curl --request POST \
@@ -89,54 +91,49 @@ export interface OnboardingFormData {
 //   ]
 // }'
 
-
 export interface FormErrors {
   account_details?: BankErrors[];
-  businessName?: string;
-  business_owners_name?: string;
+  name?: string;
+  business_owner_name?: string;
   category?: string;
   location?: string;
   cac?: string;
   tin?: string;
-  home_address?: string;
+  address?: string;
   phone_number?: string;
   business_phone?: string;
   work_period: WorkDaysErrors;
-  employee?: string;
+  number_of_staff?: string;
   products: ServiceDataErrors[];
 }
 
 const initialFormData: OnboardingFormData = {
-  name: "",
-  category: "",
-  location: "",
-  cac: "",
-  tin: "",
-  business_owners_name: "",
-  home_address: "",
-  phone_number: "",
-  business_phone: "",
-  account_details: [{ account_name: "", account_number: "", bank: "" }],
-  work_period: {
-    day_from: "",
-    day_to: "",
-    open_time: "",
-    close_time: "",
-  },
-
-  employee: "",
-  products: [
+  name: '',
+  category: '',
+  location: '',
+  cac: '',
+  tin: '',
+  business_owner_name: '',
+  address: '',
+  phone_number: '',
+  business_phone: '',
+  account_details: [
     {
-      product_category: "",
-      name: "",
-      description: "",
-      quantity: 0,
-      price: "",
-      discount: "",
+      account_name: '',
+      account_number: '',
+      bank: {
+        name: '',
+        code: '',
+      },
     },
   ],
+  work_period: {
+    day_from: '',
+    day_to: '',
+    open_time: '',
+    close_time: '',
+  },
+  number_of_staff: '',
 };
 
 export const formDataAtom = atom<OnboardingFormData>(initialFormData);
-
-

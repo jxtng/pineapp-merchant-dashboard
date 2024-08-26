@@ -1,6 +1,11 @@
 import api from '@/src/api/axios';
 import { APIEndpoints } from '@/src/api/endpoints';
-import { LoginPayload, LoginResponse, OnBoardingResponse, RegisterPayload } from '@/src/api/types';
+import {
+  LoginPayload,
+  LoginResponse,
+  OnBoardingResponse,
+  RegisterPayload,
+} from '@/src/api/types';
 import { authAtom } from '@/src/store/authAtoms';
 import { OnboardingFormData } from '@/src/utils/formData';
 import { notify } from '@/src/utils/function';
@@ -38,8 +43,10 @@ const useAuthQueries = () => {
       notify(data.message, { type: 'success' });
       Cookies.set('token', data.data.token);
       const decodedToken: any = getDecodedJwtToken(data.data.token);
-      setAuth(decodedToken);
-      // router.push('/verify');
+      console.log({ decodedToken });
+      setAuth({ ...decodedToken, isAuthenticated: true });
+
+      router.push(getRedirectUrl(decodedToken?.type?.toLowerCase()));
     },
   });
   const verifyMutation = useMutation({
@@ -73,17 +80,42 @@ const useAuthQueries = () => {
   });
 
   const onBoardingMutation = useMutation({
-    mutationFn: async (credentials: OnboardingFormData): Promise<OnBoardingResponse> => {
-      return api.post(APIEndpoints.auth.MERCHANTS, credentials);
-    },  onError: (error) => {
+    mutationFn: async (
+      credentials: OnboardingFormData
+    ): Promise<OnBoardingResponse> => {
+      return api.post(APIEndpoints.auth.MERCHANTS, credentials, {
+        headers: {
+          Authorization: `Bearer ${Cookies.get('token')}`,
+        },
+      });
+    },
+    onError: (error) => {
       notify(error.message, { type: 'error' });
     },
-      onSuccess: (data) => {
+    onSuccess: (data) => {
       notify(data.message, { type: 'success' });
-
     },
-  })
-  return { registerMutation, loginMutation, verifyMutation, logoutMutation , onBoardingMutation};
+  });
+
+  return {
+    registerMutation,
+    loginMutation,
+    verifyMutation,
+    logoutMutation,
+    onBoardingMutation,
+  };
 };
 
 export default useAuthQueries;
+function getRedirectUrl(type: string): string {
+  switch (type) {
+    case 'user':
+      return '/onBoarding';
+    case 'merchant':
+      return '/merchant';
+    case 'superadmin':
+      return '/home';
+    default:
+      return '/';
+  }
+}

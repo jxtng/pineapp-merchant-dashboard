@@ -1,8 +1,12 @@
-import bgPattern from "@/src/assets/onboarding-patter-1.svg";
-import bgPattern2 from "@/src/assets/onboarding-pattern-2.svg";
-import bgPattern3 from "@/src/assets/onboarding-pattern-3.svg";
-import Image from "next/image";
-import React, { ReactNode } from "react";
+import bgPattern from '@/src/assets/onboarding-patter-1.svg';
+import bgPattern2 from '@/src/assets/onboarding-pattern-2.svg';
+import bgPattern3 from '@/src/assets/onboarding-pattern-3.svg';
+import { authAtom } from '@/src/store/authAtoms';
+import { notify } from '@/src/utils/function';
+import { useAtomValue } from 'jotai';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import React, { ReactNode } from 'react';
 
 interface OnBoardingLayoutProps {
   children: ReactNode;
@@ -13,6 +17,13 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
   children,
   logo,
 }) => {
+  const router = useRouter();
+  const auth: any = useAtomValue(authAtom);
+  if (!auth || !auth?.isAuthenticated) {
+    router.push('/sign-in');
+    notify('please sign in first to access this page', { type: 'error' });
+    return null; // Return null if not authenticated
+  }
   return (
     <div className="flex flex-col min-h-screen h-full font-manrope items-center justify-center  overflow-hidden w-full relative bg-[#F3FCFC]">
       <Image
