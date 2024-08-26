@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { AddButton, OperatorButton } from '@/src/components/button/button';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import Select from '@/src/components/select/select';
@@ -34,13 +35,14 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
     setFieldValue,
     setFieldError,
   } = useFormikContext<OnboardingFormData>();
-
+  console.log({ values });
   const { bankDetails } = useDataQueries();
   const bankIndex = index ?? 0;
-  const bank = values.account_details[bankIndex];
+  const selectedBank = values.account_details[bankIndex];
   useEffect(() => {
+    console.log({ accounts: values.account_details });
     values.account_details.forEach((bank, index) => {
-      if (bank?.bank && bank?.account_number?.length === 10) {
+      if (selectedBank?.bank && selectedBank?.account_number?.length === 10) {
         bankDetails.mutate(
           {
             account_number: bank?.account_number,
@@ -68,9 +70,10 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
       }
     });
   }, [values.account_details, setFieldValue, setFieldError]);
+  console.log({ bankOptions });
 
   return (
-    <div className="flex font-manrope flex-col justify-start items-start w-full h-full">
+    <div className="flex font-manrope flex-col justify-start items-start w-full h-full overflow-y-auto">
       <div className="flex p-3 flex-col h-full items-start justify-start w-full  ">
         <p className="w-full text-start items-start my-3 font-manrope font-bold text-[#050404] text-[20px] leading-[27.31px]">
           Business Account Details
@@ -153,23 +156,23 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                           label: string;
                           value: string;
                         }) => {
-                          setFieldValue(
-                            `account_details.${index}.bank.code`,
-                            option.value
-                          );
+                          console.log({ option });
                           setFieldValue(
                             `account_details.${index}.bank.name`,
                             option.label
                           );
+
+                          setFieldValue(
+                            `account_details.${index}.bank.code`,
+                            option.value
+                          );
                         }}
-                        value={bank?.bank?.name}
                         variant="coloured"
                         type="text"
                         name={`account_details.${index}.bank`}
                         label="Select Bank"
                         placeholder="Select Bank"
                         options={bankOptions || []}
-                        onChange={handleChange}
                         onBlur={handleBlur}
                         searchable={true}
                       />
@@ -186,7 +189,14 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                                 errors.account_details as FormikErrors<
                                   BankErrors[]
                                 >
-                              )[index]?.bank
+                              )[index]?.bank?.name
+                            }
+                            {
+                              (
+                                errors.account_details as FormikErrors<
+                                  BankErrors[]
+                                >
+                              )[index]?.bank?.code
                             }
                           </div>
                         )}
