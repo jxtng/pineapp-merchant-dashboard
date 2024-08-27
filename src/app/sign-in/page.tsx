@@ -52,7 +52,16 @@ export default function Test() {
         <div className="flex justify-end">
           <Link href={'#'}>Forgot Password</Link>
         </div>
-        <PrimaryButton variant="green" size="sm" type="submit">
+        <PrimaryButton
+          disabled={
+            !loginForm.values.password ||
+            !loginForm.values.phone_number ||
+            loginForm.isSubmitting
+          }
+          variant="green"
+          size="sm"
+          type="submit"
+        >
           {loginMutation.isPending ? <Spinner /> : 'Login'}
         </PrimaryButton>
       </form>

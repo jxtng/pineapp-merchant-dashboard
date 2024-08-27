@@ -37,16 +37,8 @@ const useAuth = () => {
     },
     validationSchema: registerFormSchema,
     onSubmit: async (values) => {
-      console.log({
-        values,
-        message: 'got here',
-      });
       setPhoneNumber(values.phone_number);
       await registerMutation.mutateAsync(values);
-      console.log({
-        values,
-        message: 'got here',
-      });
     },
   });
 
@@ -73,16 +65,8 @@ const useAuth = () => {
     },
     validationSchema: loginFormSchema,
     onSubmit: async (values) => {
-      console.log({
-        values,
-        message: 'got here',
-      });
       setPhoneNumber(values.phone_number);
       await loginMutation.mutateAsync(values);
-      console.log({
-        values,
-        message: 'got here too',
-      });
     },
   });
 
