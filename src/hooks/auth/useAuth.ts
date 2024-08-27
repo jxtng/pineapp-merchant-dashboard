@@ -3,7 +3,6 @@ import { useAtom } from 'jotai';
 import { useRouter } from 'next/navigation';
 import { registerNumber } from '../../store/uiAtoms';
 import useAuthQueries from './useAuthQueries';
-import { notify } from '@/src/utils/function';
 import { useState } from 'react';
 import { loginFormSchema, registerFormSchema } from '@/src/utils/schemas';
 import {
@@ -38,8 +37,16 @@ const useAuth = () => {
     },
     validationSchema: registerFormSchema,
     onSubmit: async (values) => {
+      console.log({
+        values,
+        message: 'got here',
+      });
       setPhoneNumber(values.phone_number);
       await registerMutation.mutateAsync(values);
+      console.log({
+        values,
+        message: 'got here',
+      });
     },
   });
 
@@ -66,8 +73,16 @@ const useAuth = () => {
     },
     validationSchema: loginFormSchema,
     onSubmit: async (values) => {
+      console.log({
+        values,
+        message: 'got here',
+      });
       setPhoneNumber(values.phone_number);
       await loginMutation.mutateAsync(values);
+      console.log({
+        values,
+        message: 'got here too',
+      });
     },
   });
 
