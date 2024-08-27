@@ -3,7 +3,6 @@
 import { PrimaryButton } from '@/src/components/button/button';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import AuthLayout from '@/src/components/layouts/authLayout';
-import Select from '@/src/components/select/select';
 import Spinner from '@/src/components/spinner';
 import useAuth from '@/src/hooks/auth/useAuth';
 import { merchantCategories } from '@/src/utils/mockdata';
@@ -36,25 +35,6 @@ export default function Register() {
             registerForm.touched.phone_number &&
             !!registerForm.errors.phone_number
               ? registerForm.errors.phone_number
-              : ''
-          }
-        />
-        <Select
-          name="merchant_category"
-          labelVariant="coloured"
-          variant="plain"
-          size="lg"
-          value={registerForm.values.merchant_category}
-          onSelect={(val: any) =>
-            registerForm.setFieldValue('merchant_category', val.value)
-          }
-          options={merchantCategories}
-          placeholder="Choose Business Category"
-          label="Merchant Category"
-          error={
-            registerForm.touched.merchant_category &&
-            !!registerForm.errors.merchant_category
-              ? registerForm.errors.merchant_category
               : ''
           }
         />

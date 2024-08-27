@@ -32,16 +32,14 @@ const useAuth = () => {
    */
   const registerForm = useFormik({
     initialValues: {
-      merchant_category: '',
       phone_number: '',
       password: '',
       confirmPassword: '',
     },
     validationSchema: registerFormSchema,
     onSubmit: async (values) => {
-      const { merchant_category, ...rest } = values;
       setPhoneNumber(values.phone_number);
-      await registerMutation.mutateAsync(rest);
+      await registerMutation.mutateAsync(values);
     },
   });
 

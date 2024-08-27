@@ -64,17 +64,11 @@ const useAuthQueries = () => {
     },
     onSuccess: (data) => {
       notify(data.message, { type: 'success' });
-      router.push('/verify');
+      router.push('/sign-in');
     },
   });
   const logoutMutation = useMutation({
-    mutationFn: async ({
-      phone_number,
-      ...rest
-    }: {
-      phone_number: string;
-      otp: '';
-    }) => {
+    mutationFn: () => {
       return api.get(APIEndpoints.auth.LOGOUT);
     },
   });
