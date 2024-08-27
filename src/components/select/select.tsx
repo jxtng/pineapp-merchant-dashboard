@@ -58,7 +58,7 @@ const Select = ({
         options.find((option) => option.value === value) ?? {};
       setSelected(selectedOption.label);
     }
-  }, [value]);
+  }, [value, options]);
 
   useEffect(() => {
     if (searchTerm) {

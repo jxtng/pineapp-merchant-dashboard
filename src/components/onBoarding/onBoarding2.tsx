@@ -69,7 +69,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
         );
       }
     });
-  }, [values.account_details, setFieldValue, setFieldError]);
+  }, [values.account_details, setFieldValue, setFieldError, selectedBank]);
   console.log({ bankOptions });
 
   return (

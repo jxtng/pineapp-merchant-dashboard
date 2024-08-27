@@ -56,7 +56,7 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
           src={logo}
         />
       )}
-      <div className="flex mb-[5rem]  lg:px-[5%] flex-col w-full items-center h-full overflow-hidden">
+      <div className="flex mb-[5rem] px-[5%] flex-col w-full items-center h-full overflow-hidden">
         {children}
       </div>
     </div>
