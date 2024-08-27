@@ -1,12 +1,10 @@
 'use client';
-
 import { PrimaryButton } from '@/src/components/button/button';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import AuthLayout from '@/src/components/layouts/authLayout';
 import Spinner from '@/src/components/spinner';
 import useAuth from '@/src/hooks/auth/useAuth';
 import Link from 'next/link';
-import { useState } from 'react';
 
 export default function Test() {
   const { loginForm, loginMutation } = useAuth();
@@ -54,16 +52,7 @@ export default function Test() {
         <div className="flex justify-end">
           <Link href={'#'}>Forgot Password</Link>
         </div>
-        <PrimaryButton
-          disabled={
-            !loginForm.values.password ||
-            !loginForm.values.phone_number ||
-            loginForm.isSubmitting
-          }
-          variant="green"
-          size="sm"
-          type="submit"
-        >
+        <PrimaryButton variant="green" size="sm" type="submit">
           {loginMutation.isPending ? <Spinner /> : 'Login'}
         </PrimaryButton>
       </form>
