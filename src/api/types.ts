@@ -27,7 +27,7 @@ export type StaffQuerries = {
   createStaff: {
     payload: {
       phone_number: string;
-      image:string;
+      image: string;
       address: string;
       name: string;
       email: string;
@@ -92,4 +92,107 @@ export type StaffQuerries = {
     payload: { staffId: string; status: string };
     response: { success: boolean; message: string; data: any };
   };
+};
+
+export type MerchantProductQueries = {
+  product: {
+    payload: {
+      name: string;
+      category: any[];
+      price: number;
+      availability: boolean;
+      rating: number;
+      reviews: {
+        user: string;
+        comment: string;
+        rating: number;
+      }[];
+
+      discount: string;
+      tags: any[];
+      merchant: string;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+  category: {
+    payload: {
+      name: string;
+      icon: any;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+};
+
+export type InventoryQueryTypes = {
+  inventory: {
+    payload: {
+      name: string;
+      category: any[];
+      price: number;
+      availability: boolean;
+      rating: number;
+      reviews: [
+        {
+          user: string;
+          comment: string;
+          rating: number;
+        }
+      ];
+      discount: number;
+      tags: any[];
+      merchant: string;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+
+  inventoryCategory: {
+    payload: {
+      name: string;
+      icon: any;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+};
+
+export type OrderQueryTypes = {
+  order: {
+    payload: {
+      customer_name: string;
+      items: [
+        {
+          qty: number;
+          name: string;
+          price: number;
+          id: string;
+        }
+      ];
+      sub_total: number;
+      tax: number;
+      discount: number;
+      tax_percent: number;
+      total: number;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+
 };
