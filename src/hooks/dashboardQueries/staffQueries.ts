@@ -4,16 +4,13 @@ import { StaffQuerries } from "@/src/api/types";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import React from "react";
+
 function useStaff() {
   const [staffId, setStaffId] = React.useState("");
 
   const queryClient = useQueryClient();
 
-  const {
-    data: allStaff,
-    isLoading: allStaffLoading,
-    isError: allStaffError,
-  } = useQuery({
+  const allStaff = useQuery({
     queryKey: ["allStaff"],
     queryFn: async () => {
       const response = await api.get(APIEndpoints.merchantStaff.GET_ALL_STAFF);
@@ -21,11 +18,7 @@ function useStaff() {
     },
   });
 
-  const {
-    data: staffHistory,
-    isLoading: staffHistoryLoading,
-    isError: staffHistoryError,
-  } = useQuery({
+  const staffHistory = useQuery({
     queryKey: ["staffHistory", staffId],
     queryFn: async () => {
       const response = await api.get(
@@ -35,11 +28,8 @@ function useStaff() {
     },
     enabled: !!staffId,
   });
-  const {
-    data: staffAttendance,
-    isLoading: staffAttendanceLoading,
-    isError: staffAttendanceError,
-  } = useQuery({
+
+  const staffAttendance = useQuery({
     queryKey: ["staffAttendance", staffId],
     queryFn: async () => {
       const response = await api.get(
@@ -49,11 +39,8 @@ function useStaff() {
     },
     enabled: !!staffId,
   });
-  const {
-    data: staffPaymentHistory,
-    isLoading: staffPaymentHistoryLoading,
-    isError: staffPaymentHistoryError,
-  } = useQuery({
+
+  const staffPaymentHistory = useQuery({
     queryKey: ["staffPaymentHistory", staffId],
     queryFn: async () => {
       const response = await api.get(
@@ -63,6 +50,7 @@ function useStaff() {
     },
     enabled: !!staffId,
   });
+
 
   const createStaff = useMutation({
     mutationFn: async (
@@ -79,19 +67,11 @@ function useStaff() {
     },
     onSuccess: (data: StaffQuerries["createStaff"]["response"]) => {
       notify(data.message, { type: "success" });
-      const queryKeysToInvalidate = [
-        ["allStaff"],
-        ["singleStaff", staffId],
-        ["staffHistory", staffId],
-        ["staffAttendance", staffId],
-        ["staffPaymentHistory", staffId],
-      ];
-      queryKeysToInvalidate.forEach((key) => {
-        queryClient.invalidateQueries({ queryKey: key });
-      });
+      invalidateQueries();
     },
   });
-  const recordStaffAttendace = useMutation({
+
+  const recordStaffAttendance = useMutation({
     mutationFn: async (
       credentials: StaffQuerries["recordStaffAttendance"]["payload"]
     ) => {
@@ -105,18 +85,10 @@ function useStaff() {
     },
     onSuccess: (data: StaffQuerries["recordStaffAttendance"]["response"]) => {
       notify(data.message, { type: "success" });
-      const queryKeysToInvalidate = [
-        ["allStaff"],
-        ["singleStaff", staffId],
-        ["staffHistory", staffId],
-        ["staffAttendance", staffId],
-        ["staffPaymentHistory", staffId],
-      ];
-      queryKeysToInvalidate.forEach((key) => {
-        queryClient.invalidateQueries({ queryKey: key });
-      });
+      invalidateQueries();
     },
   });
+
   const staffLeaveStatus = useMutation({
     mutationFn: async (
       credentials: StaffQuerries["staffLeaveStatus"]["payload"]
@@ -131,42 +103,25 @@ function useStaff() {
     },
     onSuccess: (data: StaffQuerries["staffLeaveStatus"]["response"]) => {
       notify(data.data, { type: "success" });
-      const queryKeysToInvalidate = [
-        ["allStaff"],
-        ["singleStaff", staffId],
-        ["staffHistory", staffId],
-        ["staffAttendance", staffId],
-        ["staffPaymentHistory", staffId],
-      ];
-      queryKeysToInvalidate.forEach((key) => {
-        queryClient.invalidateQueries({ queryKey: key });
-      });
+      invalidateQueries();
     },
   });
+
   const staffActiveStatus = useMutation({
     mutationFn: async (
       credentials: StaffQuerries["staffActiveStatus"]["payload"]
     ) => {
       const response = await api.put<
-        StaffQuerries["staffLeaveStatus"]["response"]
+        StaffQuerries["staffActiveStatus"]["response"]
       >(APIEndpoints.merchantStaff.UPDATE_ACTIVE_STATUS, credentials);
       return response.data;
     },
     onError: (error) => {
       notify(error.message, { type: "error" });
     },
-    onSuccess: (data: StaffQuerries["staffLeaveStatus"]["response"]) => {
+    onSuccess: (data: StaffQuerries["staffActiveStatus"]["response"]) => {
       notify(data.data, { type: "success" });
-      const queryKeysToInvalidate = [
-        ["allStaff"],
-        ["singleStaff", staffId],
-        ["staffHistory", staffId],
-        ["staffAttendance", staffId],
-        ["staffPaymentHistory", staffId],
-      ];
-      queryKeysToInvalidate.forEach((key) => {
-        queryClient.invalidateQueries({ queryKey: key });
-      });
+      invalidateQueries();
     },
   });
 
@@ -184,18 +139,10 @@ function useStaff() {
     },
     onSuccess: (data: StaffQuerries["updateStaffSalary"]["response"]) => {
       notify(data.data, { type: "success" });
-      const queryKeysToInvalidate = [
-        ["allStaff"],
-        ["singleStaff", staffId],
-        ["staffHistory", staffId],
-        ["staffAttendance", staffId],
-        ["staffPaymentHistory", staffId],
-      ];
-      queryKeysToInvalidate.forEach((key) => {
-        queryClient.invalidateQueries({ queryKey: key });
-      });
+      invalidateQueries();
     },
   });
+
   const payStaff = useMutation({
     mutationFn: async (credentials: StaffQuerries["payStaff"]["payload"]) => {
       const response = await api.put<StaffQuerries["payStaff"]["response"]>(
@@ -209,18 +156,10 @@ function useStaff() {
     },
     onSuccess: (data: StaffQuerries["payStaff"]["response"]) => {
       notify(data.data, { type: "success" });
-      const queryKeysToInvalidate = [
-        ["allStaff"],
-        ["singleStaff", staffId],
-        ["staffHistory", staffId],
-        ["staffAttendance", staffId],
-        ["staffPaymentHistory", staffId],
-      ];
-      queryKeysToInvalidate.forEach((key) => {
-        queryClient.invalidateQueries({ queryKey: key });
-      });
+      invalidateQueries();
     },
   });
+
   const createStaffShift = useMutation({
     mutationFn: async (credentials: StaffQuerries["staffShift"]["payload"]) => {
       const response = await api.post<StaffQuerries["staffShift"]["response"]>(
@@ -234,48 +173,44 @@ function useStaff() {
     },
     onSuccess: (data: StaffQuerries["staffShift"]["response"]) => {
       notify(data.data, { type: "success" });
-      const queryKeysToInvalidate = [
-        ["allStaff"],
-        ["singleStaff", staffId],
-        ["staffHistory", staffId],
-        ["staffAttendance", staffId],
-        ["staffPaymentHistory", staffId],
-      ];
-      queryKeysToInvalidate.forEach((key) => {
-        queryClient.invalidateQueries({ queryKey: key });
-      });
+      invalidateQueries();
     },
   });
 
+  
+
+  const invalidateQueries = () => {
+    const queryKeysToInvalidate = [
+      ["allStaff"],
+      ["singleStaff", staffId],
+      ["staffHistory", staffId],
+      ["staffAttendance", staffId],
+      ["staffPaymentHistory", staffId],
+    ];
+    queryKeysToInvalidate.forEach((key) => {
+      queryClient.invalidateQueries({ queryKey: key });
+    });
+  };
+
   return {
     allStaff,
-    allStaffError,
-    allStaffLoading,
-
     staffHistory,
-    staffHistoryLoading,
-    staffHistoryError,
     staffAttendance,
-    staffAttendanceError,
-    staffAttendanceLoading,
     staffPaymentHistory,
-    staffPaymentHistoryLoading,
-    staffPaymentHistoryError,
     createStaff,
-    recordStaffAttendace,
+    recordStaffAttendance,
     staffLeaveStatus,
     staffActiveStatus,
     updateStaffSalary,
     payStaff,
     createStaffShift,
+    setStaffId,
   };
 }
 
 export default useStaff;
 
-export const useSingleStaff = (staffId:string) => {
-
-
+export const useSingleStaff = (staffId: string) => {
   const singleStaff = useQuery({
     queryKey: ["singleStaff", staffId],
     queryFn: async () => {
@@ -285,7 +220,6 @@ export const useSingleStaff = (staffId:string) => {
       return response.data;
     },
     enabled: !!staffId,
-  })
-  return{singleStaff}
-
-}
+  });
+  return { singleStaff };
+};

@@ -1,30 +1,143 @@
 export const APIEndpoints = {
   auth: {
-    REGISTER: '/auth/register',
-    LOGIN: '/auth/login',
-    LOGOUT: '/auth/logout',
-    VERIFY: '/auth/verify',
-    MERCHANTS: '/merchants',
-    MERCHANT_CATEGORY: '/merchants/category',
+    REGISTER: "/auth/register",
+    LOGIN: "/auth/login",
+    LOGOUT: "/auth/logout",
+    VERIFY: "/auth/verify",
+    MERCHANTS: "/merchants",
+    MERCHANT_CATEGORY: "/merchants/category",
     BANK_LIST: "/payments/banks",
-    BANK_DETAILS: (bank_code: string, account_number: string) => `/payments/validate/${bank_code}/${account_number}`
+    BANK_DETAILS: (bank_code: string, account_number: string) =>
+      `/payments/validate/${bank_code}/${account_number}`,
   },
 
-  merchants: {
+  products: {
+    GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT: (merchant_id: string) =>
+      `/merchants/${merchant_id}/products/`,
+    GET_SINGLE_MERCHANT_PRODUCT: ({
+      merchant_id,
+      product_id,
+    }: {
+      merchant_id: string;
+      product_id: string;
+    }) => `/merchants/${merchant_id}/products/${product_id}`,
+    CREATE_NEW_PRODUCTS: (merchant_id: string) =>
+      `/merchants/${merchant_id}/products/`,
+    UPDATE_PRODUCT_OF_A_MERCHANT: (merchant_id: string) =>
+      `/merchants/${merchant_id}/products/`,
+    DELETE_SINGLE_MERCHANT_PRODUCT: ({
+      merchant_id,
+      product_id,
+    }: {
+      merchant_id: string;
+      product_id: string;
+    }) => `/merchants/${merchant_id}/products/${product_id}`,
+    CATEGORY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/products/category`,
+    CREATE_CATEGORY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/products/category`,
+    DELETE_CATEGORY: ({
+      merchant_id,
+      cat_id,
+    }: {
+      merchant_id: string;
+      cat_id: string;
+    }) => `/merchants/${merchant_id}/products/category/${cat_id}`,
   },
 
   merchantStaff: {
-    CREATE_STAFF: '/merchant/staff',
-    STAFF_ATTENDANCE_HISTORY: (staffId: string) => `/merchant/staff/attendance/${staffId}`,
-    GET_ALL_STAFF: '/merchant/staff',
-    UPDATE_STAFF_ATTENDANCE: '/merchant/staff/attendance',
-    UPDATE_STAFF_LEAVE_STATUS: '/merchant/staff/leave-status',
-    UPDATE_ACTIVE_STATUS: '/merchant/staff/active-status',
-    GET_SINGLE_STAFF: (staffId: string)=> `/merchant/staff/${staffId}`,
-    UPDATE_STAFF_SALARY: '/merchant/staff/salary',
-    UPDATE_STAFF_PAYMENT: '/merchant/staff/payment',
-    STAFF_PAYMENT_HISTORY: (staffId: string)=> `/merchant/staff/payment/${staffId}`,
-    ASSIGN_SHIFT: '/merchant/staff/shift',
-    STAFF_SHIFT_HISTORY:(staffId: string)=> `/merchant/staff/shift/${staffId}`
-  }
+    CREATE_STAFF: "/merchant/staff",
+    STAFF_ATTENDANCE_HISTORY: (staffId: string) =>
+      `/merchant/staff/attendance/${staffId}`,
+    GET_ALL_STAFF: "/merchant/staff",
+    UPDATE_STAFF_ATTENDANCE: "/merchant/staff/attendance",
+    UPDATE_STAFF_LEAVE_STATUS: "/merchant/staff/leave-status",
+    UPDATE_ACTIVE_STATUS: "/merchant/staff/active-status",
+    GET_SINGLE_STAFF: (staffId: string) => `/merchant/staff/${staffId}`,
+    UPDATE_STAFF_SALARY: "/merchant/staff/salary",
+    UPDATE_STAFF_PAYMENT: "/merchant/staff/payment",
+    STAFF_PAYMENT_HISTORY: (staffId: string) =>
+      `/merchant/staff/payment/${staffId}`,
+    ASSIGN_SHIFT: "/merchant/staff/shift",
+    STAFF_SHIFT_HISTORY: (staffId: string) =>
+      `/merchant/staff/shift/${staffId}`,
+  },
+
+  inventory: {
+    GET_ALL_INVENTORY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/inventory`,
+    SINGLE_INVENTORY_ITEM: ({
+      merchant_id,
+      inventory_id,
+    }: {
+      merchant_id: string;
+      inventory_id: string;
+    }) => `/merchants/${merchant_id}/inventory/${inventory_id}`,
+    CREATE_INVENTORY_ITEM: (merchant_id: string) =>
+      `/merchants/${merchant_id}/inventory`,
+    UPDATE_INVENTORY_ITEM: (merchant_id: string) =>
+      `/merchants/${merchant_id}/inventory`,
+
+    DELETE_INVENTORY_ITEM: ({
+      merchant_id,
+      inventory_id,
+    }: {
+      merchant_id: string;
+      inventory_id: string;
+    }) => `/merchants/${merchant_id}/inventory/${inventory_id}`,
+    CATEGORY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/inventory/category`,
+    CREATE_CATEGORY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/inventory/category`,
+    DELETE_CATEGORY: ({
+      merchant_id,
+      cat_id,
+    }: {
+      merchant_id: string;
+      cat_id: string;
+    }) => `/merchants/${merchant_id}/inventory/category/${cat_id}`,
+  },
+
+  order: {
+    GET_ALL_ORDERS: (merchant_id: string) =>
+      `/merchants/${merchant_id}/orders/`,
+    GET_ORDER_DETAILS: ({
+      merchant_id,
+      order_id,
+    }: {
+      merchant_id: string;
+      order_id: string;
+    }) => `/merchants/${merchant_id}/orders/${order_id}`,
+    CREATE_ORDERS: (merchant_id: string) => `/merchants/${merchant_id}/orders/`,
+    ORDER_SUMMARY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/orders/summary`,
+    DELETE_ORDER: ({
+      merchant_id,
+      order_id,
+    }: {
+      merchant_id: string;
+      order_id: string;
+    }) => `/merchants/${merchant_id}/orders/${order_id}`,
+    UPDATE_ORDER_STATUS: ({
+      merchant_id,
+      order_id,
+    }: {
+      merchant_id: string;
+      order_id: string;
+    }) => `/merchants/${merchant_id}/orders/${order_id}/status`,
+    PROCESS_PAYMENT: ({
+      merchant_id,
+      order_id,
+    }: {
+      merchant_id: string;
+      order_id: string;
+    }) => `/merchants/${merchant_id}/orders/${order_id}/payment`,
+    ORDER_INVOICE: ({
+      merchant_id,
+      order_id,
+    }: {
+      merchant_id: string;
+      order_id: string;
+    }) => `/merchants/${merchant_id}/orders/${order_id}/invoice`,
+  },
 };
