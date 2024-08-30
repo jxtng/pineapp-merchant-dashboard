@@ -103,12 +103,12 @@ export default function OnboardingPage() {
       >
         {({ validateForm, setTouched, values }) => (
           <Form className="w-full items-center">
-            {currentStep === 0 && (
+            {currentStep === 1 && (
               <OnBoardingForm1
                 merchantCategoryOptions={merchantCategoryOptions}
               />
             )}
-            {currentStep === 1 && <OnboardingForm2 bankOptions={bankOptions} />}
+            {currentStep === 0 && <OnboardingForm2 bankOptions={bankOptions} />}
             {currentStep === 2 && <OnBoardingSuccess />}
             <div className="flex gap-2">
               {currentStep === 1 && (
