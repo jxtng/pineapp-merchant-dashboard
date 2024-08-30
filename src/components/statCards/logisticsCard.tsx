@@ -10,12 +10,12 @@ function LogisticsCard({
   location?: string;
 }) {
   return (
-    <div className="flex flex-col bg-[#F5F5F5] w-[199.5px] h-auto   rounded-[12px]">
+    <div className="flex flex-col bg-[#F5F5F5] w-full md:w-[199.5px] h-auto   rounded-[12px]">
       <div className="p-[10px] w-full">
         <Image
           src={logo}
           alt="logo"
-          className="w-[179.5px] rounded-[10px] h-[165.03px]"
+          className="lg:w-[179.5px] w-full rounded-[10px] h-[165.03px]"
         />
       </div>
 

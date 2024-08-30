@@ -20,10 +20,10 @@ export default function Logistics({}: Props) {
   return (
     <div className="w-full flex-col">
       <div className="items-center space-y-3 justify-center w-full">
-        <p className="text-[25px] leading-[30px] font-[500] font-manrope text-center text-[#333333]">
+        <p className="lg:text-[25px] md:text-[20px] text-base leading-[30px] font-[500] font-manrope text-center text-[#333333]">
           Verified Logistics Companies in Enugu State
         </p>
-        <p className="text-center font-[400] text-[18px] font-manrope leadimg-[2p4x]">
+        <p className="text-center font-[400] md:text-[15px] text-sm lg:text-[18px] font-manrope leadimg-[2p4x]">
           Our platform provides a curated list of top-tier logistics providers,
           empowering businesses to seamlessly deliver orders to customers. By
           offering a variety of options, we help you select the best fit for
@@ -38,7 +38,7 @@ export default function Logistics({}: Props) {
         />
       </div>
       <div className="flex items-center justify-center h-full w-full">
-        <div className="w-full my-5 grid grid-cols-3 gap-y-10 justify-center items-center">
+        <div className="w-full my-5 grid md:grid-cols-2  lg:grid-cols-3 lg:gap-x-2 gap-y-4 lg:gap-y-10 justify-center items-center">
           {cards?.map((card, i) => (
             <button
               onClick={() => {
@@ -47,7 +47,7 @@ export default function Logistics({}: Props) {
                 setOpensideBar(!opensideBar);
               }}
               key={i}
-              className="flex justify-center"
+              className="flex  justify-center w-full "
             >
               <LogisticsCard
                 location={card.location}

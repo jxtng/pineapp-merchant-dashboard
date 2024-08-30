@@ -16,17 +16,17 @@ export default function Access({}: Props) {
       <div className="w-full border-[1px] space-y-4 rounded-[10px] p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
         <div className="w-full border-b-[1px] border-[#008B4D] pb-4">
           <div className="flex w-full items-center">
-            <div className="flex items-start justify-between flex-1 w-full ">
+            <div className="flex md:flex-row flex-col items-start md:justify-between flex-1 w-full ">
               <div className="col">
-                <p className="text-[25px] leading-[37.5px] font-[500] text-[#333333] ">
+                <p className="lg:text-[25px] text-base md:text-[20px] leading-[37.5px] font-[500] text-[#333333] ">
                   Clinton .R. Sherazi
                   {/* <Toggle onChange={handleNameToggleChange} checked={toggle} /> */}
                 </p>
-                <p className="font-[300] text-[16px] leading-[24px] text-[#333333]">
+                <p className="font-[300] lg:text-base text-sm leading-[24px] text-[#333333]">
                   clintonrsherazi@gmail.com
                 </p>
               </div>
-              <p className="bg-[#008B4D]/[69%] text-white text-[16px] rounded-[5px] py-[7px] px-[15px] text-center  font-[300]">
+              <p className="bg-[#008B4D]/[69%] text-white lg:text-base text-sm rounded-[5px] py-[7px] px-[15px] text-center  font-[300]">
                 Admin
               </p>
             </div>
@@ -40,7 +40,7 @@ export default function Access({}: Props) {
               </button>
             </div>
           </div>
-          <div className="flex w-full justify-between my-5 ">
+          <div className="flex w-full flex-wrap justify-between my-5 ">
             <Toggle
               onChange={handleNameToggleChange}
               label="Dashboard"
@@ -78,13 +78,15 @@ export default function Access({}: Props) {
         </div>
         <div className="w-full border-b-[1px] border-[#5E5E5E] pb-4">
           <div className="flex w-full items-center">
-            <div className="flex items-start justify-between flex-1 w-full ">
+            <div className="flex md:flex-row flex-col items-start md:justify-between flex-1 w-full ">
               <div className="col">
-                <p className="text-[25px] leading-[37.5px] font-[500] text-[#333333] ">
+                <p className="lg:text-[25px] text-base md:text-[20px] leading-[37.5px] font-[500] text-[#333333] ">
                   Anees Ansari
                   {/* <Toggle onChange={handleNameToggleChange} checked={toggle} /> */}
                 </p>
-                <p>aneesansari@gmail.com</p>
+                <p className="font-[300] lg:text-base text-sm leading-[24px] text-[#333333]">
+                  aneesansari@gmail.com
+                </p>
               </div>
               <p className="bg-[#008B4D]/[69%] text-white text-[16px] rounded-[5px] py-[7px] px-[15px] text-center  font-[300]">
                 Sub Admin
@@ -100,7 +102,7 @@ export default function Access({}: Props) {
               </button>
             </div>
           </div>
-          <div className="flex w-full justify-between my-5 ">
+          <div className="flex w-full flex-wrap justify-between my-5 ">
             <Toggle
               onChange={handleNameToggleChange}
               label="Dashboard"
@@ -138,8 +140,8 @@ export default function Access({}: Props) {
         </div>
       </div>
 
-      <div className="w-full border-[1px] rounded-[10px] p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
-        <p className="text-[25px] leading-[37.5px] font-[500] text-[#333333] my-5">
+      <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
+        <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-[500] text-[#333333] my-5">
           Add new user
           {/* <Toggle onChange={handleNameToggleChange} checked={toggle} /> */}
         </p>

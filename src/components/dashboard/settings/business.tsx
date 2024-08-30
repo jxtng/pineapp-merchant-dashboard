@@ -1,16 +1,14 @@
 import editIcon from "@/src/assets/dashboardIcons/editIcon.svg";
-import profileImage from "@/src/assets/dashboardIcons/profileImage.png";
-import logoImg from "@/src/assets/logo.png";
+import logoImg2 from "@/src/assets/dashboardIcons/logo2.svg";
 import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import Image from "next/image";
-import logoImg2 from "@/src/assets/dashboardIcons/logo2.svg";
 type Props = {};
 
 export default function Business({}: Props) {
   return (
-    <div className="w-full border-[1px] rounded-[10px] p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
-      <p className="font-[500] text-[25px] leading-[35.6px] text-[#333333] ">
+    <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
+      <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
         Personal Information
       </p>
       <div className="my-4 w-full flex items-center justify-start gap-4 ">
@@ -28,10 +26,10 @@ export default function Business({}: Props) {
         </div>
 
         <div>
-          <p className="font-[500] text-[25px] leading-[35.6px] text-[#333333] ">
+          <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
             Ntachi Osa
           </p>
-          <p className="font-[300] text-[16px] leading-[25.6px] text-[#333333] ">
+          <p className="font-[300] lg:text-base text-sm  leading-[25.6px] text-[#333333] ">
             Edith business name
           </p>
         </div>
@@ -112,8 +110,8 @@ export default function Business({}: Props) {
           />
         </div>
       </div>
-      <div className="flex items-end my-12  justify-end w-full">
-        <div className="flex gap-3  items-end w-fit h-auto">
+      <div className="flex gap-2 items-end my-12 justify-center  md:justify-end w-full">
+        <div className="flex gap-3 md:flex-row flex-col  items-center md:items-end w-fit h-auto">
           <button className="underline whitespace-nowrap">
             Discard Changes
           </button>
