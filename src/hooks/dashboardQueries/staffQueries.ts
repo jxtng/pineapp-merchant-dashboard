@@ -1,25 +1,31 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { StaffQuerries } from "@/src/api/types";
-import { notify } from "@/src/utils/function";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import React from "react";
+import api from '@/src/api/axios';
+import { APIEndpoints } from '@/src/api/endpoints';
+import { StaffQuerries } from '@/src/api/types';
+import { authAtom } from '@/src/store/authAtoms';
+import { notify } from '@/src/utils/function';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useAtomValue } from 'jotai';
+import { useRouter } from 'next/navigation';
+import React from 'react';
 
 function useStaff() {
-  const [staffId, setStaffId] = React.useState("");
-
+  const [staffId, setStaffId] = React.useState('');
+  const auth: any = useAtomValue(authAtom);
+  const router = useRouter();
   const queryClient = useQueryClient();
 
   const allStaff = useQuery({
-    queryKey: ["allStaff"],
+    queryKey: ['allStaff'],
     queryFn: async () => {
-      const response = await api.get(APIEndpoints.merchantStaff.GET_ALL_STAFF);
+      const response = await api.get(
+        APIEndpoints.merchantStaff.STAFF(auth?.merchant)
+      );
       return response.data;
     },
   });
 
   const staffHistory = useQuery({
-    queryKey: ["staffHistory", staffId],
+    queryKey: ['staffHistory', staffId],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.merchantStaff.STAFF_SHIFT_HISTORY(staffId)
@@ -30,7 +36,7 @@ function useStaff() {
   });
 
   const staffAttendance = useQuery({
-    queryKey: ["staffAttendance", staffId],
+    queryKey: ['staffAttendance', staffId],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.merchantStaff.STAFF_ATTENDANCE_HISTORY(staffId)
@@ -41,7 +47,7 @@ function useStaff() {
   });
 
   const staffPaymentHistory = useQuery({
-    queryKey: ["staffPaymentHistory", staffId],
+    queryKey: ['staffPaymentHistory', staffId],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.merchantStaff.STAFF_PAYMENT_HISTORY(staffId)
@@ -51,141 +57,172 @@ function useStaff() {
     enabled: !!staffId,
   });
 
-
   const createStaff = useMutation({
     mutationFn: async (
-      credentials: StaffQuerries["createStaff"]["payload"]
+      credentials: StaffQuerries['createStaff']['payload']
     ) => {
-      const response = await api.post<StaffQuerries["createStaff"]["response"]>(
-        APIEndpoints.merchantStaff.CREATE_STAFF,
+      const response = await api.post<StaffQuerries['createStaff']['response']>(
+        APIEndpoints.merchantStaff.STAFF(auth?.merchant),
         credentials
       );
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: StaffQuerries["createStaff"]["response"]) => {
-      notify(data.message, { type: "success" });
+    onSuccess: () => {
+      notify('Staff Created Successfully', { type: 'success' });
       invalidateQueries();
     },
   });
 
   const recordStaffAttendance = useMutation({
     mutationFn: async (
-      credentials: StaffQuerries["recordStaffAttendance"]["payload"]
+      credentials: StaffQuerries['recordStaffAttendance']['payload']
     ) => {
       const response = await api.put<
-        StaffQuerries["recordStaffAttendance"]["response"]
+        StaffQuerries['recordStaffAttendance']['response']
       >(APIEndpoints.merchantStaff.UPDATE_STAFF_ATTENDANCE, credentials);
       return response.data;
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: StaffQuerries["recordStaffAttendance"]["response"]) => {
-      notify(data.message, { type: "success" });
+    onSuccess: (data: StaffQuerries['recordStaffAttendance']['response']) => {
+      console.log({ data });
+      notify(data.message, { type: 'success' });
       invalidateQueries();
     },
   });
 
   const staffLeaveStatus = useMutation({
     mutationFn: async (
-      credentials: StaffQuerries["staffLeaveStatus"]["payload"]
+      credentials: StaffQuerries['staffLeaveStatus']['payload']
     ) => {
       const response = await api.post<
-        StaffQuerries["staffLeaveStatus"]["response"]
+        StaffQuerries['staffLeaveStatus']['response']
       >(APIEndpoints.merchantStaff.UPDATE_STAFF_LEAVE_STATUS, credentials);
       return response.data;
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: StaffQuerries["staffLeaveStatus"]["response"]) => {
-      notify(data.data, { type: "success" });
+    onSuccess: (data: StaffQuerries['staffLeaveStatus']['response']) => {
+      notify(data.data, { type: 'success' });
       invalidateQueries();
     },
   });
 
   const staffActiveStatus = useMutation({
-    mutationFn: async (
-      credentials: StaffQuerries["staffActiveStatus"]["payload"]
-    ) => {
+    mutationFn: async (payload: any) => {
       const response = await api.put<
-        StaffQuerries["staffActiveStatus"]["response"]
-      >(APIEndpoints.merchantStaff.UPDATE_ACTIVE_STATUS, credentials);
+        StaffQuerries['staffActiveStatus']['response']
+      >(APIEndpoints.merchantStaff.STAFF(auth?.merchant), payload);
       return response.data;
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: StaffQuerries["staffActiveStatus"]["response"]) => {
-      notify(data.data, { type: "success" });
+    onSuccess: (data: StaffQuerries['staffActiveStatus']['response']) => {
+      notify(data.data, { type: 'success' });
       invalidateQueries();
     },
   });
 
   const updateStaffSalary = useMutation({
     mutationFn: async (
-      credentials: StaffQuerries["updateStaffSalary"]["payload"]
+      credentials: StaffQuerries['updateStaffSalary']['payload']
     ) => {
       const response = await api.put<
-        StaffQuerries["updateStaffSalary"]["response"]
+        StaffQuerries['updateStaffSalary']['response']
       >(APIEndpoints.merchantStaff.UPDATE_STAFF_SALARY, credentials);
       return response.data;
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: StaffQuerries["updateStaffSalary"]["response"]) => {
-      notify(data.data, { type: "success" });
+    onSuccess: (data: StaffQuerries['updateStaffSalary']['response']) => {
+      notify(data.data, { type: 'success' });
       invalidateQueries();
     },
   });
 
   const payStaff = useMutation({
-    mutationFn: async (credentials: StaffQuerries["payStaff"]["payload"]) => {
-      const response = await api.put<StaffQuerries["payStaff"]["response"]>(
+    mutationFn: async (credentials: StaffQuerries['payStaff']['payload']) => {
+      const response = await api.put<StaffQuerries['payStaff']['response']>(
         APIEndpoints.merchantStaff.UPDATE_STAFF_PAYMENT,
         credentials
       );
       return response.data;
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: StaffQuerries["payStaff"]["response"]) => {
-      notify(data.data, { type: "success" });
+    onSuccess: (data: StaffQuerries['payStaff']['response']) => {
+      notify(data.data, { type: 'success' });
       invalidateQueries();
     },
   });
 
   const createStaffShift = useMutation({
-    mutationFn: async (credentials: StaffQuerries["staffShift"]["payload"]) => {
-      const response = await api.post<StaffQuerries["staffShift"]["response"]>(
+    mutationFn: async (credentials: StaffQuerries['staffShift']['payload']) => {
+      const response = await api.post<StaffQuerries['staffShift']['response']>(
         APIEndpoints.merchantStaff.ASSIGN_SHIFT,
         credentials
       );
       return response.data;
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: StaffQuerries["staffShift"]["response"]) => {
-      notify(data.data, { type: "success" });
+    onSuccess: (data: StaffQuerries['staffShift']['response']) => {
+      notify(data.data, { type: 'success' });
       invalidateQueries();
     },
   });
 
-  
+  const updateStaffDetails = useMutation({
+    mutationFn: async ({ staff_id, ...payload }: any): Promise<any> => {
+      const response = await api.patch<any>(
+        APIEndpoints.merchantStaff.GET_SINGLE_STAFF(staff_id, auth?.merchant),
+        payload
+      );
+      return response?.data;
+    },
+    onError: (error) => {
+      notify(error.message, { type: 'error' });
+    },
+    onSuccess: (data: StaffQuerries['createStaff']['response']) => {
+      console.log({ data });
+      notify('details updated successfully', { type: 'success' });
+      invalidateQueries();
+    },
+  });
+
+  const deleteStaff = useMutation({
+    mutationFn: async (staff_id: string) => {
+      const response = await api.delete<
+        StaffQuerries['createStaff']['response']
+      >(APIEndpoints.merchantStaff.GET_SINGLE_STAFF(staff_id, auth?.merchant));
+      return response.data;
+    },
+    onError: (error) => {
+      notify(error.message, { type: 'error' });
+    },
+    onSuccess: (data: StaffQuerries['createStaff']['response']) => {
+      notify('Record deleted successfully!', { type: 'success' });
+      console.log({ data });
+      queryClient.invalidateQueries({ queryKey: ['allStaff'] });
+    },
+  });
 
   const invalidateQueries = () => {
     const queryKeysToInvalidate = [
-      ["allStaff"],
-      ["singleStaff", staffId],
-      ["staffHistory", staffId],
-      ["staffAttendance", staffId],
-      ["staffPaymentHistory", staffId],
+      ['allStaff'],
+      ['singleStaff'],
+      ['staffHistory'],
+      ['staffAttendance'],
+      ['staffPaymentHistory'],
     ];
     queryKeysToInvalidate.forEach((key) => {
       queryClient.invalidateQueries({ queryKey: key });
@@ -205,17 +242,20 @@ function useStaff() {
     payStaff,
     createStaffShift,
     setStaffId,
+    updateStaffDetails,
+    deleteStaff,
   };
 }
 
 export default useStaff;
 
 export const useSingleStaff = (staffId: string) => {
+  const auth: any = useAtomValue(authAtom);
   const singleStaff = useQuery({
-    queryKey: ["singleStaff", staffId],
+    queryKey: ['singleStaff', staffId],
     queryFn: async () => {
       const response = await api.get(
-        APIEndpoints.merchantStaff.GET_SINGLE_STAFF(staffId)
+        APIEndpoints.merchantStaff.GET_SINGLE_STAFF(staffId, auth?.merchant)
       );
       return response.data;
     },

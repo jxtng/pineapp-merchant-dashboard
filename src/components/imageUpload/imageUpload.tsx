@@ -1,6 +1,6 @@
-import { convertImageToBase64 } from "@/src/utils/function";
-import Image from "next/image";
-import { useState } from "react";
+import { convertImageToBase64 } from '@/src/utils/function';
+import Image from 'next/image';
+import { useState } from 'react';
 
 interface ImageUploaderProps {
   apiImage: string;
@@ -31,15 +31,8 @@ const ImageUploader = ({
           onBase64Change(base64String);
         }
       } catch (error) {
-        console.error("Error converting image to base64:", error);
+        console.error('Error converting image to base64:', error);
       }
-    }
-  };
-
-  const triggerFileInput = (id: string) => {
-    const inputElement = document.getElementById(id) as HTMLInputElement;
-    if (inputElement) {
-      inputElement.click();
     }
   };
 
@@ -54,10 +47,7 @@ const ImageUploader = ({
         className="hidden"
         onChange={handleChatProfileImageChange}
       />
-      <div
-        onClick={() => triggerFileInput("file-input-profile")}
-        className="cursor-pointer"
-      >
+      <label htmlFor="file-input-profile" className="cursor-pointer">
         <Image
           src={displayedImage}
           width={0}
@@ -68,7 +58,7 @@ const ImageUploader = ({
         <button className="text-black font-medium">
           <span className="underline">Change Icon</span>
         </button>
-      </div>
+      </label>
     </div>
   );
 };

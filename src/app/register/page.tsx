@@ -5,10 +5,10 @@ import { PrimaryInput } from '@/src/components/inputs/input';
 import AuthLayout from '@/src/components/layouts/authLayout';
 import Spinner from '@/src/components/spinner';
 import useAuth from '@/src/hooks/auth/useAuth';
-import { merchantCategories } from '@/src/utils/mockdata';
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
+  console.log({ registerForm });
 
   return (
     <AuthLayout>

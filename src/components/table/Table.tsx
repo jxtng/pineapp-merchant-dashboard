@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import TCell from "./TCell";
-import Thead from "./Thead";
+import React, { useState } from 'react';
+import TCell from './TCell';
+import Thead from './Thead';
 
 interface Column {
   Header: string;
@@ -18,6 +18,9 @@ interface TableProps {
   tbodyClasses?: string;
   table_topMargin?: string;
 }
+const getNestedValue = (obj: any, path: string) => {
+  return path.split('.').reduce((value, key) => value?.[key], obj);
+};
 
 const Table: React.FC<TableProps> = ({
   columns,
@@ -25,7 +28,7 @@ const Table: React.FC<TableProps> = ({
   selectableRows = false,
   handleRowSelect,
   tbodyClasses,
-  headerClasses = "bg-green text-white",
+  headerClasses = 'bg-green text-white',
   tableClasses,
   table_topMargin,
 }) => {
@@ -45,11 +48,11 @@ const Table: React.FC<TableProps> = ({
   };
 
   return (
-    <div className={`${table_topMargin ?? "mt-8 "} w-full flow-root`}>
+    <div className={`${table_topMargin ?? 'mt-8 '} w-full flow-root`}>
       <div className="overflow-auto no-scrollbar shadow sm:rounded-t-lg">
         <table
           className={`min-w-full  ${
-            tableClasses ?? "divide-y divide-gray-300"
+            tableClasses ?? 'divide-y divide-gray-300'
           } `}
         >
           <thead className={headerClasses}>
@@ -83,7 +86,7 @@ const Table: React.FC<TableProps> = ({
           </thead>
           <tbody
             className={`${
-              tbodyClasses ?? "divide-y  bg-white border border-green/[44%]"
+              tbodyClasses ?? 'divide-y  bg-white border border-green/[44%]'
             }`}
             //I deleted divide-green/[44%] from the classNAme because it makes the bottom row all green
           >
@@ -92,8 +95,8 @@ const Table: React.FC<TableProps> = ({
                 key={rowIndex}
                 className={
                   rowIndex % 2 === 0
-                    ? "bg-[#008B4D]/[4%] border-[#008B4D]/[40%] border-b-[1px]"
-                    : "border-b-[1px] mt-[40px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]"
+                    ? 'bg-[#008B4D]/[4%] border-[#008B4D]/[40%] border-b-[1px]'
+                    : 'border-b-[1px] mt-[40px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]'
                 }
               >
                 {selectableRows && (
@@ -110,7 +113,9 @@ const Table: React.FC<TableProps> = ({
                     key={column.accessor}
                     className="px-6 py-4 text-sm whitespace-nowrap"
                   >
-                    {column?.Cell ? column.Cell(row) : row[column.accessor]}
+                    {column?.Cell
+                      ? column.Cell(row)
+                      : getNestedValue(row, column.accessor)}
                   </TCell>
                 ))}
               </tr>
