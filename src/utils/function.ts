@@ -1,57 +1,49 @@
-import Cookies from "js-cookie";
-import { DefaultToastOptions, ToastType, toast } from "react-hot-toast";
+import Cookies from 'js-cookie';
+import { DefaultToastOptions, ToastType, toast } from 'react-hot-toast';
+import { FormatedUpdateStaffPayload, StaffUserPayloadData } from '../api/types';
 
 interface ToastOptions extends DefaultToastOptions {
   type?: ToastType;
 }
 
 export function classNames(...classes: any) {
-  return classes.filter(Boolean).join(" ");
+  return classes.filter(Boolean).join(' ');
 }
 
 export const addCommasToNumber = (number: number) => {
   if (!number && number !== 0) return;
   if (number === 0) return 0;
-  return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 };
 
 export const getToken = () => {
-  return Cookies.get("token");
+  return Cookies.get('token');
 };
 
 export const notify = (message: string, options?: ToastOptions): string => {
   options = options || {};
-  options.type = options.type || "custom";
-  options.position = "top-right";
+  options.type = options.type || 'custom';
+  options.position = 'top-right';
 
   switch (options.type) {
-    case "success":
+    case 'success':
       return toast.success(message, options);
-    case "error":
+    case 'error':
       return toast.error(message, options);
-    case "loading":
+    case 'loading':
       return toast.loading(message, options);
     default:
       return toast.custom(message, options);
   }
 };
 
-//convert Image to base 64 imageUtils.js
-
-// export const convertImageToBase64 = (file: any) => {
-//   return new Promise((resolve, reject) => {
-//     const reader = new FileReader();
-//     reader.readAsDataURL(file);
-
-//     reader.onload = () => {
-//       resolve(reader.result);
-//     };
-
-//     reader.onerror = (error) => {
-//       reject(error);
-//     };
-//   });
-// };
+export function formatTo12Hour(time24: string) {
+  const [hour, minute] = time24.split(':');
+  const hourNum = parseInt(hour, 10);
+  const period = hourNum >= 12 ? 'PM' : 'AM';
+  const hour12 = hourNum % 12 || 12; // Convert hour to 12-hour format and handle midnight (0) case
+  return `${hour12}:${minute} ${period}`;
+}
 
 export const triggerFileInput = (id: string) => {
   const fileInput = document.getElementById(id);
@@ -72,3 +64,40 @@ export const convertImageToBase64 = (file: File): Promise<string> => {
     reader.readAsDataURL(file);
   });
 };
+
+export function findDifferences(changed: any, initial: any) {
+  const differences: any = {};
+
+  for (const key in changed) {
+    if (changed.hasOwnProperty(key) && initial.hasOwnProperty(key)) {
+      if (changed[key] !== initial[key]) {
+        differences[key] = changed[key];
+      }
+    }
+  }
+
+  return differences;
+}
+
+export function formatData(data: Record<string, any>) {
+  const formattedData: FormatedUpdateStaffPayload = {};
+
+  if (data.salary) formattedData.salary = Number(data.salary);
+  if (data.position) formattedData.position = data.position;
+  if (data.details) formattedData.details = data.details;
+
+  const userFields: StaffUserPayloadData = {};
+
+  if (data.name) userFields.name = data.name;
+  if (data.address) userFields.address = data.address;
+  if (data.phone_number) userFields.phone_number = data.phone_number;
+  if (data.image) userFields.image = data.image;
+  if (data.email) userFields.email = data.email;
+  if (data.image) userFields.image = data.image;
+
+  if (Object.keys(userFields).length > 0) {
+    formattedData.user = userFields;
+  }
+
+  return formattedData;
+}

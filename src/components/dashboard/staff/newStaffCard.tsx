@@ -1,74 +1,118 @@
-import { StaffQuerries } from "@/src/api/types";
-import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
-import { stIcons } from "@/src/assets/icons";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { Field, FieldArray, FieldProps, Form, Formik } from "formik";
-import { useAtom } from "jotai";
-import { useState } from "react";
-import ImageUploader from "../../imageUpload/imageUpload";
-import Select from "../../select/select";
-
-const NewStaffCard = () => {
+import { StaffQuerries } from '@/src/api/types';
+import uploadImageIcon from '@/src/assets/dashboardIcons/uploadImageIcon.svg';
+import { stIcons } from '@/src/assets/icons';
+import { PrimaryInput } from '@/src/components/inputs/input';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import { Field, FieldArray, FieldProps, Form, Formik } from 'formik';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import ImageUploader from '@/src/components/imageUpload/imageUpload';
+import Select from '@/src/components/select/select';
+import { newStaffSchema } from '@/src/utils/schemas';
+import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
+import Spinner from '@/src/components/spinner';
+import { findDifferences, formatData } from '@/src/utils/function';
+import { isEmpty } from 'lodash';
+const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
+  const { createStaff, updateStaffDetails } = useStaff();
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
   };
 
-  const initialValues: StaffQuerries["createStaff"]["payload"] = {
-    name: "",
-    phone_number: "",
-    email: "",
-    salary: 0,
-    details: "",
-    role: "",
-    shift: [{ day: "", start_time: "", close_time: "" }],
-    address: "",
-    image: "",
+  const roles = [{ label: 'Admin' }, { label: 'Staff' }];
+
+  const initialValues: StaffQuerries['createStaff']['payload'] = {
+    name: data?.staff?.user?.name ?? '',
+    phone_number: data?.staff?.user?.phone_number ?? '',
+    email: data?.staff?.user?.email ?? '',
+    salary: data?.staff?.salary ?? 0,
+    details: data?.staff?.role ?? '',
+    role: data?.staff?.salary ?? '',
+    shifts: data?.staff?.shifts ?? [{ day: '', start_time: '', end_time: '' }],
+    address: data?.staff?.user?.address ?? '',
+    image: data?.staff?.user?.image ?? '',
   };
 
   const shiftDate = [
-    { label: "Monday" },
-    { label: "Tuesday" },
-    { label: "Wednesday" },
-    { label: "Thursday" },
-    { label: "Friday" },
-    { label: "Saturday" },
-    { label: "Sunday" },
+    { label: 'Monday' },
+    { label: 'Tuesday' },
+    { label: 'Wednesday' },
+    { label: 'Thursday' },
+    { label: 'Friday' },
+    { label: 'Saturday' },
+    { label: 'Sunday' },
   ];
 
   const handleSubmit = async (
-    values: StaffQuerries["createStaff"]["payload"]
+    values: StaffQuerries['createStaff']['payload']
   ) => {
-    // Handle form submission
-    console.log("Form Submitted:", values);
+    if (data) {
+      const updatePayload = formatData(findDifferences(values, initialValues));
+      updateStaffDetails.mutateAsync({
+        staff_id: data?.staff?._id,
+        ...updatePayload,
+      });
+    } else {
+      const newData = {
+        ...values,
+        role: values?.role?.toLocaleUpperCase(),
+        image: base64Image as string,
+        salary: Number(values.salary),
+      };
+
+      createStaff.mutateAsync(newData);
+    }
   };
 
+  const closeForm = () => {
+    setOpensideBar(false);
+  };
+
+  if (updateStaffDetails.isSuccess) {
+    closeForm();
+  }
+
   return (
-    <Formik initialValues={initialValues} onSubmit={handleSubmit}>
-      {({ values, handleChange, handleBlur }) => {
+    <Formik
+      initialValues={initialValues}
+      onSubmit={handleSubmit}
+      validationSchema={newStaffSchema}
+      enableReinitialize={true}
+    >
+      {({
+        values,
+        handleChange,
+        handleBlur,
+        setFieldValue,
+        errors,
+        resetForm,
+      }) => {
         const getFilteredShiftDate = (currentIndex: number) => {
-          const selectedDays = values.shift
-            .map((shift) => shift.day)
+          const selectedDays = values
+            .shifts!.map((shift) => shift.day)
             .filter((day, index) => day && index !== currentIndex);
           return shiftDate.filter(
             (option) => !selectedDays.includes(option.label)
           );
         };
 
+        if (createStaff.isSuccess) {
+          closeForm();
+        }
+
         return (
           <Form className="flex flex-col gap-5 px-4">
             <div className="flex flex-col gap-5 px-4">
               <ImageUploader
                 className="mb-4 w-[239px] rounded-lg h-[273px]"
-                apiImage=""
+                apiImage={data?.staff?.user?.image ?? ''}
                 defaultIcon={uploadImageIcon}
                 onBase64Change={handleBase64Change}
               />
-
               <Field name="name">
-                {({ field }: FieldProps) => (
+                {({ meta }: FieldProps) => (
                   <PrimaryInput
                     name="name"
                     placeholder="Full name"
@@ -77,12 +121,12 @@ const NewStaffCard = () => {
                     value={values.name}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    error={meta.touched && meta.error ? meta.error : ''}
                   />
                 )}
               </Field>
-
               <Field name="phone_number">
-                {({ field }: FieldProps) => (
+                {({ meta }: FieldProps) => (
                   <PrimaryInput
                     name="phone_number"
                     placeholder="Enter Phone number "
@@ -91,12 +135,12 @@ const NewStaffCard = () => {
                     value={values.phone_number}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    error={meta.touched && meta.error ? meta.error : ''}
                   />
                 )}
               </Field>
-
               <Field name="email">
-                {({ field }: FieldProps) => (
+                {({ meta }: FieldProps) => (
                   <PrimaryInput
                     name="email"
                     placeholder="@email.com"
@@ -105,12 +149,12 @@ const NewStaffCard = () => {
                     value={values.email}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    error={meta.touched && meta.error ? meta.error : ''}
                   />
                 )}
               </Field>
-
               <Field name="salary">
-                {({ field }: FieldProps) => (
+                {({ meta }: FieldProps) => (
                   <PrimaryInput
                     name="salary"
                     placeholder="salary"
@@ -120,122 +164,181 @@ const NewStaffCard = () => {
                     value={values.salary}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    error={meta.touched && meta.error ? meta.error : ''}
                   />
                 )}
               </Field>
-
-              <FieldArray name="shift">
-                {({ insert, remove, push }) => (
-                  <div>
-                    {values.shift.map((shift, index) => (
-                      <div key={index} className="grid grid-cols-1 gap-5">
-                        <Field name={`shift.${index}.day`}>
-                          {({ field }: FieldProps) => (
-                            <Select
-                              options={getFilteredShiftDate(index)}
-                              name={`shift.${index}.day`}
-                              placeholder="e.g Monday"
-                              label="Shift Day"
-                              variant="plain"
-                              value={shift.day}
-                              onChange={handleChange}
-                              onBlur={handleBlur}
-                            />
-                          )}
-                        </Field>
-
-                        <div className="grid grid-cols-2 gap-5">
-                          <Field name={`shift.${index}.start_time`}>
-                            {({ field }: FieldProps) => (
-                              <PrimaryInput
-                                name={`shift.${index}.start_time`}
-                                type="time"
-                                placeholder="00:00"
-                                label="Shift Start Timing"
-                                suffix={stIcons["clockIcon"]()}
-                                variant="plain"
-                              />
-                            )}
+              <div>
+                <FieldArray name="shifts">
+                  {({ insert, remove, push }) => (
+                    <div>
+                      {values.shifts!.map((shift, index) => (
+                        <div key={index} className="grid grid-cols-1 gap-5">
+                          <Field name={`shifts.${index}.day`}>
+                            {({ field, meta }: FieldProps) => {
+                              return (
+                                <Select
+                                  options={getFilteredShiftDate(index)}
+                                  name={`shifts.${index}.day`}
+                                  placeholder="e.g Monday"
+                                  label="Shift Day"
+                                  variant="plain"
+                                  value={field.value}
+                                  onSelect={(val: { label: string }) =>
+                                    setFieldValue(
+                                      `shifts.${index}.day`,
+                                      val.label
+                                    )
+                                  }
+                                  error={
+                                    meta.touched && meta.error ? meta.error : ''
+                                  }
+                                />
+                              );
+                            }}
                           </Field>
-                          <Field name={`shift.${index}.close_time`}>
-                            {({ field }: FieldProps) => (
-                              <PrimaryInput
-                                name={`shift.${index}.close_time`}
-                                type="time"
-                                placeholder="00:00"
-                                label="Shift End Timing"
-                                suffix={stIcons["clockIcon"]()}
-                                variant="plain"
-                              />
+
+                          <div className="grid grid-cols-2 gap-5">
+                            <Field name={`shifts.${index}.start_time`}>
+                              {({ field, meta }: FieldProps) => (
+                                <PrimaryInput
+                                  type="time"
+                                  placeholder="00:00"
+                                  label="Shift Start Timing"
+                                  suffix={stIcons['clockIcon']()}
+                                  variant="plain"
+                                  {...field}
+                                  error={
+                                    meta.touched && meta.error ? meta.error : ''
+                                  }
+                                />
+                              )}
+                            </Field>
+                            <Field name={`shifts.${index}.end_time`}>
+                              {({ field, meta }: FieldProps) => (
+                                <PrimaryInput
+                                  type="time"
+                                  placeholder="00:00"
+                                  label="Shift End Timing"
+                                  suffix={stIcons['clockIcon']()}
+                                  variant="plain"
+                                  {...field}
+                                  error={
+                                    meta.touched && meta.error ? meta.error : ''
+                                  }
+                                />
+                              )}
+                            </Field>
+                            {values.shifts!.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => remove(index)}
+                                className="text-red-500"
+                              >
+                                Remove Shift
+                              </button>
                             )}
-                          </Field>
-                          {values.shift.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={() => remove(index)}
-                              className="text-red-500"
-                            >
-                              Remove Shift
-                            </button>
-                          )}
-                          {index === values.shift.length - 1 && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                push({
-                                  day: "",
-                                  start_time: "",
-                                  close_time: "",
-                                })
-                              }
-                              className="bg-blue-500 text-green py-2 px-4 rounded"
-                            >
-                              Add Shift
-                            </button>
-                          )}
+                            {index === values.shifts!.length - 1 && (
+                              <>
+                                {' '}
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    push({
+                                      day: '',
+                                      start_time: '',
+                                      end_time: '',
+                                    })
+                                  }
+                                  className="bg-blue-500 text-green py-2 px-4 rounded"
+                                >
+                                  Add Shift
+                                </button>
+                                {typeof errors.shifts === 'string' ? (
+                                  <small className="text-red-400">
+                                    {errors.shifts}
+                                  </small>
+                                ) : null}
+                              </>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </FieldArray>
-
+                      ))}
+                    </div>
+                  )}
+                </FieldArray>
+              </div>
               <Field name="address">
-                {({ field }: FieldProps) => (
+                {({ field, meta }: FieldProps) => (
                   <PrimaryInput
-                    name="address"
                     placeholder="Home Address"
                     label="Home Address"
                     variant="plain"
+                    {...field}
+                    error={meta.touched && meta.error ? meta.error : ''}
                   />
                 )}
               </Field>
-
+              <Field name="role">
+                {({ field, meta }: FieldProps) => {
+                  return (
+                    <Select
+                      options={roles}
+                      name="role"
+                      placeholder="e.g Staff"
+                      label="Role"
+                      variant="plain"
+                      value={field.value}
+                      onSelect={(val: { label: string }) =>
+                        setFieldValue(`role`, val.label)
+                      }
+                      error={meta.touched && meta.error ? meta.error : ''}
+                    />
+                  );
+                }}
+              </Field>
               <Field name="details">
-                {({ field }: FieldProps) => (
+                {({ field, meta }: FieldProps) => (
                   <PrimaryInput
-                    name="details"
+                    {...field}
                     type="textarea"
                     placeholder="Additional Details"
                     label="Additional Details"
                     variant="plain"
+                    error={meta.touched && meta.error ? meta.error : ''}
                   />
                 )}
               </Field>
-
               <div className="flex justify-end items-center gap-4 mt-[20px]">
                 <button
                   type="button"
-                  onClick={() => setOpensideBar(!opensideBar)}
+                  disabled={
+                    createStaff.isPending || updateStaffDetails?.isPending
+                  }
+                  onClick={() => {
+                    setOpensideBar(!opensideBar);
+                    resetForm();
+                  }}
                   className="text-black font-medium"
                 >
                   <span className="underline">Cancel</span>
                 </button>
                 <button
                   type="submit"
+                  disabled={
+                    createStaff.isPending ||
+                    updateStaffDetails?.isPending ||
+                    (data && isEmpty(findDifferences(values, initialValues)))
+                  }
                   className="bg-[#F17B3A] w-fit px-[3.125rem] py-[1.25rem] rounded-[0.625rem] text-white text-base font-medium"
                 >
-                  Save
+                  {createStaff.isPending || updateStaffDetails?.isPending ? (
+                    <Spinner />
+                  ) : data ? (
+                    'Update'
+                  ) : (
+                    'Save'
+                  )}
                 </button>
               </div>
             </div>

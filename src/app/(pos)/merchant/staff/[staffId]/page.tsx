@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import StaffDetails from "@/src/components/dashboard/staff/staffDetais";
+import StaffDetails from '@/src/components/dashboard/staff/staffDetails';
 
 const StaffDetailsPage = () => {
   return (

@@ -17,7 +17,19 @@ export type LoginResponse = {
     token: string;
   };
 };
-
+export type StaffUserPayloadData = {
+  name?: string;
+  address?: string;
+  image?: string;
+  email?: string;
+  phone_number?: string;
+};
+export type FormatedUpdateStaffPayload = {
+  user?: StaffUserPayloadData;
+  position?: string;
+  salary?: number;
+  details?: string;
+};
 export type OnBoardingResponse = {
   message: string;
   data: {};
@@ -26,18 +38,18 @@ export type OnBoardingResponse = {
 export type StaffQuerries = {
   createStaff: {
     payload: {
-      phone_number: string;
-      image: string;
-      address: string;
-      name: string;
-      email: string;
-      salary: number;
-      details: string;
-      role: string;
-      shift: {
+      phone_number?: string;
+      image?: string;
+      address?: string;
+      name?: string;
+      email?: string;
+      salary?: number;
+      details?: string;
+      role?: string;
+      shifts?: {
         day: string;
         start_time: string;
-        close_time: string;
+        end_time: string;
       }[];
     };
 
@@ -194,5 +206,4 @@ export type OrderQueryTypes = {
       data: any;
     };
   };
-
 };

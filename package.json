@@ -24,6 +24,7 @@
     "jotai": "^2.9.1",
     "js-cookie": "^3.0.5",
     "jwt-decode": "^4.0.0",
+    "lodash": "^4.17.21",
     "next": "^14.2.6",
     "react": "^18",
     "react-dom": "^18",
@@ -37,6 +38,7 @@
   },
   "devDependencies": {
     "@tanstack/eslint-plugin-query": "^5.51.15",
+    "@types/lodash": "^4.17.7",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
