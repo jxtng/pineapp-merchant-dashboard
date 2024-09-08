@@ -1,7 +1,5 @@
 import HomeIcon from '@/src/assets/dashboardIcons/dashboard-fill.svg';
 import eInvoice from '@/src/assets/dashboardIcons/food-menu.svg';
-import hamburgerClose from '@/src/assets/dashboardIcons/hamburgerClose.svg';
-import hamburgerOpen from '@/src/assets/dashboardIcons/hamburgerOpen.svg';
 import logoImg2 from '@/src/assets/dashboardIcons/logo2.svg';
 import logout from '@/src/assets/dashboardIcons/logout.svg';
 import onBoarded from '@/src/assets/dashboardIcons/material-symbols.svg';
@@ -20,7 +18,7 @@ import { useAtom } from 'jotai';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { sidebarAtom } from '@/src/store/uiAtoms';
 import { IoIosClose } from 'react-icons/io';
@@ -37,9 +35,11 @@ interface SidebaProps {
 
 const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
   const pathname = usePathname();
+  const sideBarRef = useRef<HTMLDivElement | null>(null);
   const [currentPage, setCurrentPage] = useAtom(currentPageAtom);
   const [routeName, setRouteName] = useAtom<string>(routeNameAtom);
   const [sidebarLinks, setSidebarLinks] = useState<SidebarLink[]>([]);
+  const [click, setClicked] = useState(false);
 
   useEffect(() => {
     if (pathname) {
@@ -82,6 +82,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
 
   // state for sidebar open and close
   const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
+
   return (
     <aside
       className={`fixed z-20
@@ -92,6 +93,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
           ? 'rounded-br-[0rem] rounded-tr-[0rem] '
           : 'rounded-br-[1.875rem] rounded-tr-[1.875rem] '
       } text-white overflow-y-auto py-[20%] lg:py-10 xxl:py-20 flex flex-col justify-between gap-4`}
+      ref={sideBarRef}
     >
       <button
         onClick={() => setOpenSideBar(!opensideBar)}

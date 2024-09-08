@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import filterIcon from "@/src/assets/dashboardIcons/filter.svg";
-import { useOnClickOutside } from "@/src/hooks/useClickoutside";
-import { classNames } from "@/src/utils/function";
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { FaAngleDown } from "react-icons/fa6";
+import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
+import { useOnClickOutside } from '@/src/hooks/useClickoutside';
+import { classNames } from '@/src/utils/function';
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import { FaAngleDown } from 'react-icons/fa6';
 
 type selectProp = {
   label?: string;
@@ -13,9 +13,9 @@ type selectProp = {
   searchable?: boolean;
   shouldFloat?: boolean;
   placeholder?: string;
-  variant?: "plain" | "coloured";
-  labelVariant?: "plain" | "coloured";
-  size?: "sm" | "md" | "lg";
+  variant?: 'plain' | 'coloured';
+  labelVariant?: 'plain' | 'coloured';
+  size?: 'sm' | 'md' | 'lg';
   options: Record<string, any>[];
   [anyOtherProp: string]: any;
 };
@@ -32,11 +32,11 @@ const Select = ({
   searchable,
   ...props
 }: selectProp) => {
-  const [selected, setSelected] = useState(() => value ?? "");
+  const [selected, setSelected] = useState(() => value ?? '');
   const [showOptions, setShowOptions] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const divRef = useRef<HTMLDivElement | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState('');
   const [data, setData] = useState(options);
   useOnClickOutside(dropdownRef, () => {
     setShowOptions(false);
@@ -54,9 +54,17 @@ const Select = ({
 
   useEffect(() => {
     if (value) {
-      const selectedOption =
-        options.find((option) => option.value === value) ?? {};
-      setSelected(selectedOption.label);
+      if (typeof value === 'string') {
+        const selectedOption =
+          options.find((option) => option.label === value) ||
+          options.find((option) => option.value === value) ||
+          {};
+        setSelected(selectedOption.label);
+      } else {
+        const selectedOption =
+          options.find((option) => option.value === value.value) || {};
+        setSelected(selectedOption.label);
+      }
     }
   }, [value, options]);
 
@@ -71,14 +79,13 @@ const Select = ({
       setData(options);
     }
   }, [searchTerm, options]);
-
   return (
     <div ref={divRef} className="relative flex-1 text-Neutral-Ink">
       {label && (
         <small
           className={classNames(
-            "text-[12px] leading-[18px] lg:text-[15px] lg:leading-[22.4px]",
-            labelVariant === "coloured" ? "text-green " : "text-text-black"
+            'text-[12px] leading-[18px] lg:text-[15px] lg:leading-[22.4px]',
+            labelVariant === 'coloured' ? 'text-green ' : 'text-text-black'
           )}
         >
           {label} {props.required && <sup className="text-[#DD2E44]">*</sup>}
@@ -86,8 +93,8 @@ const Select = ({
       )}
       <button
         className={classNames(
-          variant === "coloured" ? " bg-input-green " : "border-gray ",
-          "relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left flex items-center gap-2 pr-7"
+          variant === 'coloured' ? ' bg-input-green ' : 'border-gray ',
+          'relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left flex items-center gap-2 pr-7'
         )}
         onClick={handleClick}
         type="button"

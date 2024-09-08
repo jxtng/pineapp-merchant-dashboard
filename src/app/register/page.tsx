@@ -1,13 +1,14 @@
 "use client";
 
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import AuthLayout from "@/src/components/layouts/authLayout";
-import Spinner from "@/src/components/spinner";
-import useAuth from "@/src/hooks/auth/useAuth";
+import { PrimaryButton } from '@/src/components/button/button';
+import { PrimaryInput } from '@/src/components/inputs/input';
+import AuthLayout from '@/src/components/layouts/authLayout';
+import Spinner from '@/src/components/spinner';
+import useAuth from '@/src/hooks/auth/useAuth';
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
+  console.log({ registerForm });
 
   return (
     <AuthLayout>

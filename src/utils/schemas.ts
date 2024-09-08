@@ -1,7 +1,6 @@
 import * as Yup from 'yup';
 
 export const registerFormSchema = Yup.object().shape({
-  merchant_category: Yup.string().required('Please Select a category'),
   phone_number: Yup.string()
     .required()
     .matches(/^[0-9]+$/, 'Must be only digits')
@@ -22,4 +21,29 @@ export const loginFormSchema = Yup.object().shape({
     .max(11, 'Must be exactly 10 digits')
     .required('Phone Number is required'),
   password: Yup.string().required('Password is required'),
+});
+
+export const newStaffSchema = Yup.object().shape({
+  name: Yup.string().required('Staff name is required'),
+  phone_number: Yup.string()
+    .required('Phone number is required')
+    .matches(/^[0-9]+$/, 'Phone number is not valid'),
+  email: Yup.string()
+    .email('Invalid email address')
+    .required('Email is required'),
+  salary: Yup.number().required('Salary is required'),
+  details: Yup.string(),
+  shifts: Yup.array()
+    .of(
+      Yup.object().shape({
+        day: Yup.string().required('Shift day is required'),
+        start_time: Yup.string().required('Start time is required'),
+        end_time: Yup.string().required('Close time is required'),
+      })
+    )
+    .required('Must have shift')
+    .min(2, 'Minimum of 2 shifts required'),
+  address: Yup.string().required('Home address is required'),
+  image: Yup.string(),
+  role: Yup.string().required('Role is required'),
 });
