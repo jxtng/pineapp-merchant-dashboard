@@ -3,26 +3,19 @@ import { APIEndpoints } from '@/src/api/endpoints';
 import { StaffQuerries } from '@/src/api/types';
 import { authAtom } from '@/src/store/authAtoms';
 import { notify } from '@/src/utils/function';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
-import { useRouter } from 'next/navigation';
 import React from 'react';
 
 function useStaff() {
   const [staffId, setStaffId] = React.useState('');
   const auth: any = useAtomValue(authAtom);
-  const router = useRouter();
   const queryClient = useQueryClient();
-
-  const allStaff = useQuery({
-    queryKey: ['allStaff'],
-    queryFn: async () => {
-      const response = await api.get(
-        APIEndpoints.merchantStaff.STAFF(auth?.merchant)
-      );
-      return response.data;
-    },
-  });
 
   const staffHistory = useQuery({
     queryKey: ['staffHistory', staffId],
@@ -82,7 +75,13 @@ function useStaff() {
     ) => {
       const response = await api.put<
         StaffQuerries['recordStaffAttendance']['response']
-      >(APIEndpoints.merchantStaff.UPDATE_STAFF_ATTENDANCE, credentials);
+      >(
+        APIEndpoints.merchantStaff.UPDATE_STAFF_ATTENDANCE(
+          credentials?.staffId,
+          auth?.merchant
+        ),
+        { status: credentials.status }
+      );
       return response.data;
     },
     onError: (error) => {
@@ -90,7 +89,7 @@ function useStaff() {
     },
     onSuccess: (data: StaffQuerries['recordStaffAttendance']['response']) => {
       console.log({ data });
-      notify(data.message, { type: 'success' });
+      notify('Attendance recorded successfully!', { type: 'success' });
       invalidateQueries();
     },
   });
@@ -99,16 +98,22 @@ function useStaff() {
     mutationFn: async (
       credentials: StaffQuerries['staffLeaveStatus']['payload']
     ) => {
-      const response = await api.post<
+      const response = await api.put<
         StaffQuerries['staffLeaveStatus']['response']
-      >(APIEndpoints.merchantStaff.UPDATE_STAFF_LEAVE_STATUS, credentials);
+      >(
+        APIEndpoints.merchantStaff.UPDATE_STAFF_LEAVE_STATUS(
+          credentials?.staffId,
+          auth?.merchant
+        ),
+        { isOnLeave: credentials.isOnLeave }
+      );
       return response.data;
     },
     onError: (error) => {
       notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: StaffQuerries['staffLeaveStatus']['response']) => {
-      notify(data.data, { type: 'success' });
+    onSuccess: () => {
+      notify('Leave status updated successfully', { type: 'success' });
       invalidateQueries();
     },
   });
@@ -117,14 +122,20 @@ function useStaff() {
     mutationFn: async (payload: any) => {
       const response = await api.put<
         StaffQuerries['staffActiveStatus']['response']
-      >(APIEndpoints.merchantStaff.STAFF(auth?.merchant), payload);
+      >(
+        APIEndpoints.merchantStaff.UPDATE_ACTIVE_STATUS(
+          payload.staffId,
+          auth?.merchant
+        ),
+        { isActive: payload.isActive }
+      );
       return response.data;
     },
     onError: (error) => {
       notify(error.message, { type: 'error' });
     },
     onSuccess: (data: StaffQuerries['staffActiveStatus']['response']) => {
-      notify(data.data, { type: 'success' });
+      notify('Status Updated successfully', { type: 'success' });
       invalidateQueries();
     },
   });
@@ -150,7 +161,10 @@ function useStaff() {
   const payStaff = useMutation({
     mutationFn: async (credentials: StaffQuerries['payStaff']['payload']) => {
       const response = await api.put<StaffQuerries['payStaff']['response']>(
-        APIEndpoints.merchantStaff.UPDATE_STAFF_PAYMENT,
+        APIEndpoints.merchantStaff.UPDATE_STAFF_PAYMENT(
+          credentials?.staffId,
+          auth?.merchant
+        ),
         credentials
       );
       return response.data;
@@ -230,7 +244,6 @@ function useStaff() {
   };
 
   return {
-    allStaff,
     staffHistory,
     staffAttendance,
     staffPaymentHistory,
@@ -248,6 +261,26 @@ function useStaff() {
 }
 
 export default useStaff;
+
+export const useGetStaff = (page: number = 1) => {
+  const auth: any = useAtomValue(authAtom);
+
+  return useQuery({
+    queryKey: ['allStaff', page],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.merchantStaff.STAFF(auth?.merchant),
+        {
+          params: {
+            page,
+          },
+        }
+      );
+      return response.data;
+    },
+    placeholderData: keepPreviousData,
+  });
+};
 
 export const useSingleStaff = (staffId: string) => {
   const auth: any = useAtomValue(authAtom);

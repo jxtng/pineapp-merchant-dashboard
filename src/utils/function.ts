@@ -101,3 +101,14 @@ export function formatData(data: Record<string, any>) {
 
   return formattedData;
 }
+export function isPaymentMonthGreater(row: any) {
+  if (!row.payments || !row.payments?.month) {
+    return false;
+  }
+
+  const paymentsDate = new Date(row.payments.month);
+  const currentMonth = new Date().getMonth(); // Get the current month (0-11)
+  const paymentsMonth = paymentsDate.getMonth(); // Get the month of payments (0-11)
+
+  return paymentsMonth >= currentMonth;
+}

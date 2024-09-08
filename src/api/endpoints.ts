@@ -49,13 +49,17 @@ export const APIEndpoints = {
     STAFF: (merchant_id: string) => `/merchants/${merchant_id}/staff`,
     STAFF_ATTENDANCE_HISTORY: (staffId: string) =>
       `/merchant/staff/attendance/${staffId}`,
-    UPDATE_STAFF_ATTENDANCE: '/merchant/staff/attendance',
-    UPDATE_STAFF_LEAVE_STATUS: '/merchant/staff/leave-status',
-    UPDATE_ACTIVE_STATUS: '/merchant/staff/active-status',
+    UPDATE_STAFF_ATTENDANCE: (staffId: string, merchant_id: string) =>
+      `/merchants/${merchant_id}/staff/${staffId}/attendance`,
+    UPDATE_STAFF_LEAVE_STATUS: (staffId: string, merchant_id: string) =>
+      `/merchants/${merchant_id}/staff/${staffId}/leave-status`,
+    UPDATE_ACTIVE_STATUS: (staffId: string, merchant_id: string) =>
+      `/merchants/${merchant_id}/staff/${staffId}/active-status`,
     GET_SINGLE_STAFF: (staffId: string, merchant_id: string) =>
       `/merchants/${merchant_id}/staff/${staffId}`,
     UPDATE_STAFF_SALARY: '/merchant/staff/salary',
-    UPDATE_STAFF_PAYMENT: '/merchant/staff/payment',
+    UPDATE_STAFF_PAYMENT: (staffId: string, merchant_id: string) =>
+      `/merchants/${merchant_id}/staff/${staffId}/payment`,
     STAFF_PAYMENT_HISTORY: (staffId: string) =>
       `/merchant/staff/payment/${staffId}`,
     ASSIGN_SHIFT: '/merchant/staff/shift',

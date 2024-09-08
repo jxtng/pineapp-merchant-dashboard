@@ -6,7 +6,7 @@ const Pagination = ({
   totalPages,
 }: {
   page: number;
-  setPage: (x: number) => void;
+  setPage?: (x: number) => void;
   totalPages: number;
 }) => {
   return (
@@ -16,9 +16,9 @@ const Pagination = ({
       nextLabel={'Next'}
       forcePage={page}
       onPageChange={(e) => {
-        setPage(e.selected);
+        setPage && setPage(e.selected);
       }}
-      pageRangeDisplayed={2}
+      pageRangeDisplayed={4}
       pageCount={totalPages}
       renderOnZeroPageCount={null}
       containerClassName={
