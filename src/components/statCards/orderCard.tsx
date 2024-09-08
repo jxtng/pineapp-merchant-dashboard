@@ -1,3 +1,4 @@
+import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import Image from "next/image";
 import { FaPen, FaTrash } from "react-icons/fa";
 
@@ -14,6 +15,9 @@ type OrderCardProps = {
 };
 
 const OrderCard = (props: OrderCardProps) => {
+  const { allOrders } = useOrderQueries();
+  const orders = allOrders?.data?.orders
+  // console.log(allOrders?.data.orders);
   return (
     <div className="h-[539px] p-[15px]  w-[300px] md:items-start items-center lg:w-[381px] font-manrope bg-[#008B4D]/[4%] border-[1px] border-[#008B4D] rounded-[10px]">
       <CardHeader name={props.name} status={props.status} />

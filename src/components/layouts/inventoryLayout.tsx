@@ -1,6 +1,7 @@
 import chicken from "@/src/assets/dashboardIcons/chicken.svg";
 import pizza from "@/src/assets/dashboardIcons/pizza.svg";
 import settingsIcon from "@/src/assets/dashboardIcons/settings2.svg";
+import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useAtom } from "jotai";
 import Image from "next/image";
@@ -20,7 +21,6 @@ type HeaderProps = {
   children: ReactNode;
   filterOption: string;
   headerLink?: string[];
- 
 };
 
 export const InventoryLayout: React.FC<HeaderProps> = ({
@@ -29,11 +29,12 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
   children,
   filterOption,
   headerLink,
-
 }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
+  const { allCategories } = useInventoryQueries();
+
   return (
     <div className="w-full  font-manrope">
       <div className="flex lg:flex-row flex-col my-3 w-full justify-between items-start whitespace-nowrap">
@@ -55,7 +56,7 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
         </div>
       </div>
       <div className="flex gap-2 overflow-auto no-scrollbar w-full items-start">
-        {categories.map((items, i) => (
+        {allCategories?.data?.categories?.map(({ items, i }: any) => (
           <NewCartegoryCard
             key={i}
             icon={items.icon}

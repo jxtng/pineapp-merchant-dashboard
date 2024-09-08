@@ -2,16 +2,19 @@
 import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { InventoryLayout } from "@/src/components/layouts/inventoryLayout";
 import Table from "@/src/components/table/Table";
-import { categories, orderCard } from "@/src/utils/mockdata";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQuesries";
 import Image from "next/image";
 import { useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 type Props = {};
 
 function Inventory({}: Props) {
+  const { allProducts } = useProductQuesries();
+  const products = allProducts?.data?.products;
+  // console.log(allProducts?.data?.products);
   const [filterOption, setFilterOption] = useState("All");
   const [searchKeyword, setSearchKeyword] = useState("");
-  const filteredInventory = orderCard?.filter((list) => {
+  const filteredProducts = products?.filter((list: any) => {
     const matchesStatus =
       filterOption === "All" ||
       filterOption === "" ||
@@ -19,12 +22,14 @@ function Inventory({}: Props) {
 
     const matchesSearch =
       list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list?.order?.some((item) =>
+      list?.order?.some((item: any) =>
         item.item.toLowerCase().includes(searchKeyword.toLowerCase())
       );
 
     return matchesStatus && matchesSearch;
   });
+
+  console.log(filteredProducts);
   const inventoryTabs = ["All", "Food & Breverages", "Linens"];
   const theader = [
     {
@@ -102,7 +107,7 @@ function Inventory({}: Props) {
           <Table
             headerClasses={"bg-transparent text-black"}
             columns={theader}
-            data={categories}
+            data={filteredProducts}
             selectableRows
             handleRowSelect={handleRowSelect}
           />

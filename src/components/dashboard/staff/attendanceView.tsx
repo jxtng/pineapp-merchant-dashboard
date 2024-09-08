@@ -8,12 +8,12 @@ import { FaPen } from "react-icons/fa";
 
 const AttendanceView = () => {
   const { allStaff } = useStaff();
-  const [data, setData] = useState(allStaff);
+  const [data, setData] = useState(allStaff.data);
   const handleRowSelect = (selectedRows: any[]) => {
     console.log("Selected rows:", selectedRows);
   };
   const handleClick = (row: any, status: string) => {
-    const newData = data.map((item: any) => {
+    const newData = data?.map((item: any) => {
       if (item.id === row.id) {
         return { ...item, attendanceStatus: status };
       }

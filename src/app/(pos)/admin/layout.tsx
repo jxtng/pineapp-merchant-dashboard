@@ -1,9 +1,9 @@
-'use client';
-import { authAtom } from '@/src/store/authAtoms';
-import { notify } from '@/src/utils/function';
-import { useAtomValue } from 'jotai';
-import { useRouter } from 'next/navigation';
-import { ReactNode } from 'react';
+"use client";
+import { authAtom } from "@/src/store/authAtoms";
+import { notify } from "@/src/utils/function";
+import { useAtomValue } from "jotai";
+import { useRouter } from "next/navigation";
+import { ReactNode } from "react";
 
 export default function AdminLayout({
   children,
@@ -15,17 +15,13 @@ export default function AdminLayout({
   if (
     !auth ||
     !auth?.isAuthenticated ||
-    auth?.type?.toLowerCase() !== 'admin'
+    auth?.type?.toLowerCase() !== "admin"
   ) {
-    router.push('/sign-in');
-    notify('you have to be an admin to access this page', {
-      type: 'error',
+    router.push("/sign-in");
+    notify("you have to be an admin to access this page", {
+      type: "error",
     });
-    return null; // Return null if not authenticated
+    return null;
   }
-  return (
-    <article>
-      {children}
-    </article>
-  );
+  return <article>{children}</article>;
 }
