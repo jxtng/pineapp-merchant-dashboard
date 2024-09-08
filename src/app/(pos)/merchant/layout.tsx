@@ -12,7 +12,6 @@ export default function MerchantLayout({
 }>) {
   const router = useRouter();
   const auth: any = useAtomValue(authAtom);
-  console.log({ auth });
   if (
     !auth ||
     !auth?.isAuthenticated ||

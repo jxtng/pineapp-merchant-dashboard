@@ -42,7 +42,7 @@ export const newStaffSchema = Yup.object().shape({
       })
     )
     .required('Must have shift')
-    .min(2, 'Minimum of 2 shifts required'),
+    .min(1, 'Minimum of 1 shifts required'),
   address: Yup.string().required('Home address is required'),
   image: Yup.string(),
   role: Yup.string().required('Role is required'),

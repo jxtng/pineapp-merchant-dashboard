@@ -1,17 +1,23 @@
-"use client";
-import { addCommasToNumber, classNames } from "@/src/utils/function";
-import { useState } from "react";
-import { PrimaryButton } from "@/src/components/button/button";
+'use client';
+import { addCommasToNumber, classNames } from '@/src/utils/function';
+import { useState } from 'react';
+import { PrimaryButton } from '@/src/components/button/button';
 
-import { staffData } from "@/src/utils/mockdata";
-import { useModal } from "@/src/components/modals/modal";
-import { FaAngleDown } from "react-icons/fa6";
-import PaySalaryTable from "@/src/components/dashboard/staff/paySalary";
+import { useModal } from '@/src/components/modals/modal';
+import { FaAngleDown } from 'react-icons/fa6';
+import PaySalaryTable from '@/src/components/dashboard/staff/paySalary';
+import { useGetStaff } from '@/src/hooks/dashboardQueries/staffQueries';
+import Spinner from '../../spinner';
 
 const SalaryPaymentContent = () => {
-  const [data, setData] = useState(staffData);
-  const [successText, setSuccessText] = useState("");
+  const [page, setPage] = useState<number>(0);
+  const [successText, setSuccessText] = useState('');
 
+  const { data, isLoading, isFetching } = useGetStaff(page + 1);
+
+  const handleRowSelect = (selectedRows: any[]) => {
+    console.log('Selected rows:', selectedRows);
+  };
   const { openModal } = useModal();
 
   const handlePayAll = () => {
@@ -19,16 +25,16 @@ const SalaryPaymentContent = () => {
     let count = 0;
 
     const newData = data.map((item: any) => {
-      if (item.paymentStatus !== "paid") {
+      if (item.paymentStatus !== 'paid') {
         count++;
-        amountPaid += parseInt(item.salary.split("#")[1]);
-        return { ...item, paymentStatus: "paid" };
+        amountPaid += parseInt(item.salary.split('#')[1]);
+        return { ...item, paymentStatus: 'paid' };
       } else {
         return item;
       }
     });
     if (count > 0) {
-      setData(newData);
+      // setData(newData);
       setSuccessText(
         `Salary Payment Have been made to ${count} Staff, a total sum of #${addCommasToNumber(
           amountPaid
@@ -64,7 +70,7 @@ const SalaryPaymentContent = () => {
               </span>
             </div>
           </div>
-          <div className={classNames("flex items-center gap-3 flex-1 ")}>
+          <div className={classNames('flex items-center gap-3 flex-1 ')}>
             <input
               placeholder="Search a name or Order"
               type="search"
@@ -74,18 +80,27 @@ const SalaryPaymentContent = () => {
               className="h-12 whitespace-nowrap"
               width="max-w-[16.5625rem] w-full"
               onClick={handlePayAll}
+              disabled
             >
               Pay All
             </PrimaryButton>
           </div>
         </div>
 
-        <PaySalaryTable
-          data={data}
-          setData={setData}
-          successText={successText}
-          setSuccessText={setSuccessText}
-        />
+        {isLoading ? (
+          <div className="pt-2">
+            <Spinner />
+          </div>
+        ) : (
+          <PaySalaryTable
+            data={data?.staffs || []}
+            successText={successText}
+            setSuccessText={setSuccessText}
+            page={page}
+            setPage={setPage}
+            totalPages={Math.ceil(data?.meta?.total / data?.meta?.limit) ?? 0}
+          />
+        )}
       </section>
     </article>
   );

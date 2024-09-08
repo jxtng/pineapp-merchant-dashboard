@@ -39,7 +39,6 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
   const [currentPage, setCurrentPage] = useAtom(currentPageAtom);
   const [routeName, setRouteName] = useAtom<string>(routeNameAtom);
   const [sidebarLinks, setSidebarLinks] = useState<SidebarLink[]>([]);
-  const [click, setClicked] = useState(false);
 
   useEffect(() => {
     if (pathname) {
@@ -82,6 +81,10 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
 
   // state for sidebar open and close
   const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
+  const handleLogout = () => {
+    // TODO: implement logout functionality
+    console.log('cliecked');
+  };
 
   return (
     <aside
@@ -120,7 +123,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
                 currentPage === link.page ? 'bg-light-green' : '',
                 'md:w-full py-3 xxl:py-4 text-center px-2 rounded-lg hover:bg-light-green/80'
               )}
-              onClick={() => {}}
+              onClick={() => (link.title === 'Logout' ? handleLogout() : {})}
             >
               <Link href={link.href}>
                 <div className="flex items-center flex-col text-xs xxl:text-base">
