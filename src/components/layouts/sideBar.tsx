@@ -22,6 +22,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import { sidebarAtom } from '@/src/store/uiAtoms';
 import { IoIosClose } from 'react-icons/io';
+import { useModal } from '../modals/modal';
+import LogoutModal from '../modals/logoutModal';
 interface SidebarLink {
   title: string;
   href: string;
@@ -39,6 +41,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
   const [currentPage, setCurrentPage] = useAtom(currentPageAtom);
   const [routeName, setRouteName] = useAtom<string>(routeNameAtom);
   const [sidebarLinks, setSidebarLinks] = useState<SidebarLink[]>([]);
+  const { closeModal, openModal } = useModal();
 
   useEffect(() => {
     if (pathname) {
@@ -81,14 +84,12 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
 
   // state for sidebar open and close
   const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
-  const handleLogout = () => {
-    // TODO: implement logout functionality
-    console.log('cliecked');
-  };
+  const handleLogout = async () => {};
 
   return (
-    <aside
-      className={`fixed z-20
+    <>
+      <aside
+        className={`fixed z-20
       transition-transform duration-700  lg:translate-x-0
       ${opensideBar ? 'transform -translate-x-full' : 'transform translate-x-0'}
       top-0 h-screen w-min xxl:w-[10.6875rem] px-2 xxl:px-[1.6875rem] bg-green  ${
@@ -96,69 +97,71 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
           ? 'rounded-br-[0rem] rounded-tr-[0rem] '
           : 'rounded-br-[1.875rem] rounded-tr-[1.875rem] '
       } text-white overflow-y-auto py-[20%] lg:py-10 xxl:py-20 flex flex-col justify-between gap-4`}
-      ref={sideBarRef}
-    >
-      <button
-        onClick={() => setOpenSideBar(!opensideBar)}
-        className="absolute left-1/2 lg:hidden top-5 -translate-x-1/2"
+        ref={sideBarRef}
       >
-        <IoIosClose className="h-[1.8575rem] w-[1.8575rem]" />
-      </button>
-      <div className="flex-1 max-h-[90vh] overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
-        <Image
-          className="flex h-auto w-auto max-w-[87px] mx-auto"
-          src={
-            routeName === 'admin' || routeName === 'merchant'
-              ? logoImg2
-              : logoImg
-          }
-          alt="Enugu SIRS"
-        />
-        <div className="space-y-0.5">
-          {sidebarLinks.map((link, index) => (
-            <div
-              key={link.title}
-              title={link.title}
-              className={classNames(
-                currentPage === link.page ? 'bg-light-green' : '',
-                'md:w-full py-3 xxl:py-4 text-center px-2 rounded-lg hover:bg-light-green/80'
-              )}
-              onClick={() => (link.title === 'Logout' ? handleLogout() : {})}
-            >
-              <Link href={link.href}>
-                <div className="flex items-center flex-col text-xs xxl:text-base">
-                  <div
-                    className={`rounded-full w-[1.8575rem] h-[1.8575rem] relative ${
-                      index !== sidebarLinks?.length - 1 && 'bg-[#fff]'
-                    } w-auto h-auto p-2`}
-                  >
-                    {rangeNumber && (
-                      <div className="absolute top-0 left-[80%] rounded-full w-6 h-6 bg-red-500 items-center text-center text-[#fff]">
-                        {rangeNumber}
-                      </div>
-                    )}
-                    <Image
-                      src={link.icon}
-                      alt={link.title}
-                      className="w-auto h-auto"
-                    />
-                  </div>
-                  <span className="hidden lg:block mt-0.5">{link.title}</span>
-                </div>
-              </Link>
-              {link.divider &&
-                index !== sidebarLinks.length - 1 &&
-                currentPage !== link.page && (
-                  <div className="h-[1px] mt-3 w-full bg-[#FFFFFF]" />
+        <button
+          onClick={() => setOpenSideBar(!opensideBar)}
+          className="absolute left-1/2 lg:hidden top-5 -translate-x-1/2"
+        >
+          <IoIosClose className="h-[1.8575rem] w-[1.8575rem]" />
+        </button>
+        <div className="flex-1 max-h-[90vh] overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
+          <Image
+            className="flex h-auto w-auto max-w-[87px] mx-auto"
+            src={
+              routeName === 'admin' || routeName === 'merchant'
+                ? logoImg2
+                : logoImg
+            }
+            alt="Enugu SIRS"
+          />
+          <div className="space-y-0.5">
+            {sidebarLinks.map((link, index) => (
+              <div
+                key={link.title}
+                title={link.title}
+                className={classNames(
+                  currentPage === link.page ? 'bg-light-green' : '',
+                  'md:w-full py-3 xxl:py-4 text-center px-2 rounded-lg hover:bg-light-green/80'
                 )}
-            </div>
-          ))}
+                onClick={() => (link.title === 'Logout' ? openModal() : {})}
+              >
+                <Link href={link.href}>
+                  <div className="flex items-center flex-col text-xs xxl:text-base">
+                    <div
+                      className={`rounded-full w-[1.8575rem] h-[1.8575rem] relative ${
+                        index !== sidebarLinks?.length - 1 && 'bg-[#fff]'
+                      } w-auto h-auto p-2`}
+                    >
+                      {rangeNumber && (
+                        <div className="absolute top-0 left-[80%] rounded-full w-6 h-6 bg-red-500 items-center text-center text-[#fff]">
+                          {rangeNumber}
+                        </div>
+                      )}
+                      <Image
+                        src={link.icon}
+                        alt={link.title}
+                        className="w-auto h-auto"
+                      />
+                    </div>
+                    <span className="hidden lg:block mt-0.5">{link.title}</span>
+                  </div>
+                </Link>
+                {link.divider &&
+                  index !== sidebarLinks.length - 1 &&
+                  currentPage !== link.page && (
+                    <div className="h-[1px] mt-3 w-full bg-[#FFFFFF]" />
+                  )}
+              </div>
+            ))}
+          </div>
+          <p className="italic text-center text-xs md:text-sm max-w-[7.8125rem]">
+            Powered By PineAppTech All Right Reserved
+          </p>
         </div>
-        <p className="italic text-center text-xs md:text-sm max-w-[7.8125rem]">
-          Powered By PineAppTech All Right Reserved
-        </p>
-      </div>
-    </aside>
+      </aside>
+      <LogoutModal />
+    </>
   );
 };
 
