@@ -26,7 +26,7 @@ export type StaffUserPayloadData = {
 };
 export type FormatedUpdateStaffPayload = {
   user?: StaffUserPayloadData;
-  position?: string;
+  role?: string;
   salary?: number;
   details?: string;
 };

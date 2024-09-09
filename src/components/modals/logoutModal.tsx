@@ -1,0 +1,41 @@
+import { CgDanger } from 'react-icons/cg';
+import Modal, { useModal } from './modal';
+import { PrimaryButton } from '../button/button';
+import { useSetAtom } from 'jotai';
+import { authAtom } from '@/src/store/authAtoms';
+import { notify } from '@/src/utils/function';
+import { useRouter } from 'next/navigation';
+
+const LogoutModal = ({ openModal }: { openModal: () => void }) => {
+  const { closeModal } = useModal();
+  const router = useRouter();
+  const setAuth = useSetAtom(authAtom);
+  const handleLogout = async () => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem('auth');
+    }
+    notify('You have been logged out', { type: 'success' });
+    router.push('/login');
+    setTimeout(() => {
+      router.refresh();
+    }, 500);
+    setAuth(null);
+    closeModal();
+  };
+  return (
+    <Modal onClose={closeModal} className="max-w-lg">
+      <CgDanger size={'2x'} className="w-12 h-12 mx-auto text-red-500" />
+      <div className="min-h-[20vh] grid place-items-center">
+        <p>Are you sure you want to logout?</p>
+        <div className="flex gap-4 max-sm:flex-col max-sm:mt-5">
+          <PrimaryButton onClick={closeModal}>No, Cancel</PrimaryButton>
+          <PrimaryButton onClick={handleLogout} variant="red">
+            Yes, Logout
+          </PrimaryButton>
+        </div>
+      </div>
+    </Modal>
+  );
+};
+
+export default LogoutModal;
