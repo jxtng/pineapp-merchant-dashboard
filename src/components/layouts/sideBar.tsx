@@ -160,7 +160,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
           </p>
         </div>
       </aside>
-      <LogoutModal openModal={openModal} />
+      <LogoutModal />
     </>
   );
 };

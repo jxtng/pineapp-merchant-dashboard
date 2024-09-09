@@ -6,7 +6,7 @@ import { authAtom } from '@/src/store/authAtoms';
 import { notify } from '@/src/utils/function';
 import { useRouter } from 'next/navigation';
 
-const LogoutModal = ({ openModal }: { openModal: () => void }) => {
+const LogoutModal = () => {
   const { closeModal } = useModal();
   const router = useRouter();
   const setAuth = useSetAtom(authAtom);

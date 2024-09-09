@@ -1,5 +1,7 @@
-import Image from "next/image";
-import { ReactNode } from "react";
+import Image from 'next/image';
+import { ReactNode } from 'react';
+import LogoutModal from '../modals/logoutModal';
+import { useModal } from '../modals/modal';
 
 type Props = {
   children: ReactNode;
@@ -14,6 +16,7 @@ function SettingsLayout({
   setSettingsOption,
   settingTab,
 }: Props) {
+  const { openModal } = useModal();
   return (
     <div className="lg:flex items-start gap-8 justify-start w-full">
       <div className="flex lg:flex-col flex-wrap  items-start justify-center mb-5">
@@ -22,11 +25,15 @@ function SettingsLayout({
             <button
               className={`font-[500] items-start text-start whitespace-nowrap flex-row flex gap-2 text-[16px] leading-[24px] ${
                 settingsOption === setting.name
-                  ? "bg-[#008B4D] px-4 py-2 rounded-[8px] w-full shadow-sm  text-white"
-                  : "border-[#008B4D] w-full px-4 py-2 rounded-[8px] border-[1px]"
+                  ? 'bg-[#008B4D] px-4 py-2 rounded-[8px] w-full shadow-sm  text-white'
+                  : 'border-[#008B4D] w-full px-4 py-2 rounded-[8px] border-[1px]'
               }`}
               key={index}
-              onClick={() => setSettingsOption(setting.name)}
+              onClick={() =>
+                setting.name === 'Logout'
+                  ? openModal()
+                  : setSettingsOption(setting.name)
+              }
             >
               <Image
                 alt="icon"
@@ -43,6 +50,7 @@ function SettingsLayout({
       </div>
 
       {children}
+      <LogoutModal />
     </div>
   );
 }
