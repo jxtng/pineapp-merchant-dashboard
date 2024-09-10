@@ -55,7 +55,10 @@ const StaffContent = () => {
         <div className="flex max-md:flex-col md:items-center jmd:ustify-between gap-8 mt-10">
           <div className="flex max-md:flex-col flex-1 md:items-center">
             <p className="text-[1.5625rem] flex gap-2 items-center leading-[37px] whitespace-nowrap font-semibold mr-4">
-              Staff: <span className="font-extrabold text-green">150</span>{' '}
+              Staff:{' '}
+              <span className="font-extrabold text-green">
+                {allStaff?.data?.meta?.total}
+              </span>{' '}
               <button>
                 <Image src={settingsIcon} alt="" />{' '}
               </button>
