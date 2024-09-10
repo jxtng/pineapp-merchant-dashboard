@@ -262,17 +262,17 @@ function useStaff() {
 
 export default useStaff;
 
-export const useGetStaff = (page: number = 1) => {
+export const useGetStaff = (page: number = 1, query: string = '') => {
   const auth: any = useAtomValue(authAtom);
-
   return useQuery({
-    queryKey: ['allStaff', page],
+    queryKey: ['allStaff', page, query],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.merchantStaff.STAFF(auth?.merchant),
         {
           params: {
             page,
+            query,
           },
         }
       );

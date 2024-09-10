@@ -1,7 +1,5 @@
 import Table from '@/src/components/table/Table';
-import useStaff, {
-  useGetStaff,
-} from '@/src/hooks/dashboardQueries/staffQueries';
+import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
 import { classNames } from '@/src/utils/function';
 import Image from 'next/image';
 import { FaPen } from 'react-icons/fa';
@@ -9,12 +7,19 @@ import Spinner from '../../spinner';
 import { isEmpty } from 'lodash';
 import { useState } from 'react';
 
-const AttendanceView = () => {
-  const [page, setPage] = useState<number>(0);
+const AttendanceView = ({
+  allStaff,
+  page,
+  setPage,
+}: {
+  allStaff: any;
+  page: number;
+  setPage: (x: number) => void;
+}) => {
   const [selected, setSelected] = useState<Record<string, any> | null>(null);
 
   const { staffLeaveStatus, recordStaffAttendance } = useStaff();
-  const { data, isLoading, isFetching } = useGetStaff(page + 1);
+  const { data, isLoading, isFetching } = allStaff;
 
   const handleRowSelect = (selectedRows: any[]) => {
     console.log('Selected rows:', selectedRows);

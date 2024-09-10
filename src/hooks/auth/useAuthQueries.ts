@@ -43,7 +43,6 @@ const useAuthQueries = () => {
       notify(data.message, { type: 'success' });
       Cookies.set('token', data.data.token);
       const decodedToken: any = getDecodedJwtToken(data.data.token);
-      console.log({ decodedToken });
       setAuth({ ...decodedToken, isAuthenticated: true });
 
       router.push(
