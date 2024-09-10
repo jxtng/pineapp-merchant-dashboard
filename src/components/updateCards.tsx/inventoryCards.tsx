@@ -8,16 +8,21 @@ import {
 } from "@/src/utils/validations";
 import { useFormik } from "formik";
 import { useAtom } from "jotai";
-import { useState } from "react";
+import React, { useState } from "react";
 import ImageUploader from "../imageUpload/imageUpload";
 import { PrimaryInput } from "../inputs/input";
 import Select from "../select/select";
+import Toggle from "../toggle/toggle";
 type Props = {};
 
 export const InventoryCards = (props: Props) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
   const { allCategories } = useInventoryQueries();
+  const [toggle, setToggle] = React.useState(true);
+  const handleNameToggleChange = () => {
+    setToggle(!toggle);
+  };
   const formik = useFormik({
     initialValues: {
       inventory: {
@@ -25,7 +30,9 @@ export const InventoryCards = (props: Props) => {
           name: "",
           category: "",
           price: "",
+          description: "",
           availability: false,
+          rating: "",
         },
       },
     },
@@ -37,7 +44,7 @@ export const InventoryCards = (props: Props) => {
 
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
-    formik.setFieldValue("icon", base64String);
+    formik.setFieldValue("image", base64String);
   };
   return (
     <form
@@ -95,9 +102,9 @@ export const InventoryCards = (props: Props) => {
       />
       <PrimaryInput
         name="inventory.payload.description"
-        placeholder="Product name"
-        label="Product Name"
-        value={formik.values.inventory.payload.name}
+        placeholder="Product description"
+        label="Product description"
+        value={formik.values.inventory.payload.description}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
         error={
@@ -111,27 +118,26 @@ export const InventoryCards = (props: Props) => {
         <p className="text-[#008B4D] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
           Perishables ?
         </p>
-        <PrimaryInput
-          name="inventory.payload.availability"
-          type="radio"
-          label="true"
-          value="true"
-          checked={formik.values.inventory.payload.availability === true}
-          onChange={() =>
-            formik.setFieldValue("inventory.payload.availability", true)
-          }
-        />
-        <PrimaryInput
-          name="inventory.payload.availability"
-          type="radio"
-          label="false"
-          value="false"
-          checked={formik.values.inventory.payload.availability === false}
-          onChange={() =>
-            formik.setFieldValue("inventory.payload.availability", false)
-          }
-        />
+        <div className="flex gap-3 leading-relaxed items-center justify-center">
+          false
+          <Toggle onChange={handleNameToggleChange} label="" checked={toggle} />
+          true
+        </div>
       </div>
+      <PrimaryInput
+        name="inventory.payload.price"
+        placeholder="NGN 300 per unit"
+        label="Price per unit"
+        value={formik.values.inventory.payload.price}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.inventory?.payload?.price &&
+          formik.errors.inventory?.payload?.price
+            ? formik.errors.inventory?.payload?.price
+            : undefined
+        }
+      />
 
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button

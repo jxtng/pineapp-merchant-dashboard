@@ -37,23 +37,10 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
 
   return (
     <div className="w-full  font-manrope">
-      <div className="flex lg:flex-row flex-col my-3 w-full justify-between items-start whitespace-nowrap">
+      {/* <div className="flex lg:flex-row flex-col my-3 w-full justify-between items-start whitespace-nowrap">
         <p className="text-[18px] lg:text-[25px] flex gap-2 items-center leading-[37px] whitespace-nowrap font-[500]">
           Categories <Image src={settingsIcon} alt="" />
         </p>
-        <div className="w-full lg:w-fit">
-          <PrimaryButton
-            size="sm"
-            onClick={() => {
-              setSidebarChildren(<InventoryCategoryCards />);
-              setSidebarTitle("Add New Category");
-              setOpensideBar(true);
-            }}
-            variant="green"
-          >
-            Add New Categories
-          </PrimaryButton>
-        </div>
       </div>
       <div className="flex gap-2 overflow-auto no-scrollbar w-full items-start">
         {allCategories?.data?.categories?.map(({ items, i }: any) => (
@@ -65,7 +52,7 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
             name={items.name}
           />
         ))}
-      </div>
+      </div> */}
 
       <div className="flex lg:flex-row flex-col my-3 w-full justify-between items-start whitespace-nowrap">
         <p className="text-[25px] flex gap-2 items-center leading-[37px] whitespace-nowrap font-[500]">
@@ -80,7 +67,18 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
             <Image src={settingsIcon} alt="" />{" "}
           </button>
         </p>
-        <div className="w-full lg:w-fit">
+        <div className="w-full flex gap-3 lg:w-fit">
+          <PrimaryButton
+            size="sm"
+            variant="transparent"
+            onClick={() => {
+              setSidebarChildren(<InventoryCategoryCards />);
+              setSidebarTitle("Add New Category");
+              setOpensideBar(true);
+            }}
+          >
+            Upload Inventory
+          </PrimaryButton>
           <PrimaryButton
             variant="green"
             onClick={() => {
@@ -94,7 +92,7 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
         </div>
       </div>
       <div className="flex  lg:mb-[40px]  w-full flex-col lg:flex-row items-center gap-6 justify-between ">
-        <div className="flex flex-row w-full whitespace-nowrap items-start justify-center">
+        {/* <div className="flex flex-row w-full whitespace-nowrap items-start justify-center">
           <div className="flex flex-wrap w-full gap-3 items-center">
             {headerLink?.map((menu: string, index) => (
               <button
@@ -113,7 +111,7 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
               +
             </button>
           </div>
-        </div>
+        </div> */}
         <div className="flex w-full gap-2 lg:gap-4 my-5">
           <input
             placeholder="Search a name or Order"

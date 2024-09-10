@@ -1,19 +1,19 @@
-import api from '@/src/api/axios';
-import { APIEndpoints } from '@/src/api/endpoints';
+import api from "@/src/api/axios";
+import { APIEndpoints } from "@/src/api/endpoints";
 import {
   LoginPayload,
   LoginResponse,
   OnBoardingResponse,
   RegisterPayload,
-} from '@/src/api/types';
-import { authAtom } from '@/src/store/authAtoms';
-import { OnboardingFormData } from '@/src/utils/formData';
-import { notify } from '@/src/utils/function';
-import { useMutation } from '@tanstack/react-query';
-import { useAtom } from 'jotai';
-import Cookies from 'js-cookie';
-import { useRouter } from 'next/navigation';
-import { getDecodedJwtToken } from './useDecodedJwtToken';
+} from "@/src/api/types";
+import { authAtom } from "@/src/store/authAtoms";
+import { OnboardingFormData } from "@/src/utils/formData";
+import { notify } from "@/src/utils/function";
+import { useMutation } from "@tanstack/react-query";
+import { useAtom } from "jotai";
+import Cookies from "js-cookie";
+import { useRouter } from "next/navigation";
+import { getDecodedJwtToken } from "./useDecodedJwtToken";
 
 const useAuthQueries = () => {
   const [, setAuth] = useAtom(authAtom);
@@ -25,11 +25,11 @@ const useAuthQueries = () => {
       return api.post(APIEndpoints.auth.REGISTER, credentials);
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
-      router.push('/verify');
+      notify(data.message, { type: "success" });
+      router.push("/verify");
     },
   });
   const loginMutation = useMutation({
@@ -37,14 +37,14 @@ const useAuthQueries = () => {
       return api.post(APIEndpoints.auth.LOGIN, credentials);
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
-      Cookies.set('token', data.data.token);
+      notify(data.message, { type: "success" });
+      Cookies.set("token", data.data.token);
       const decodedToken: any = getDecodedJwtToken(data.data.token);
       console.log({ decodedToken });
-      setAuth({ ...decodedToken, isAuthenticated: true });
+      setAuth({ ...decodedToken, isAuthenticated: true,});
 
       router.push(getRedirectUrl(decodedToken?.type?.toLowerCase()));
     },
@@ -60,11 +60,11 @@ const useAuthQueries = () => {
       return api.post(`${APIEndpoints.auth.VERIFY}/${phone_number}`, rest);
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
-      router.push('/sign-in');
+      notify(data.message, { type: "success" });
+      router.push("/sign-in");
     },
   });
   const logoutMutation = useMutation({
@@ -79,15 +79,15 @@ const useAuthQueries = () => {
     ): Promise<OnBoardingResponse> => {
       return api.post(APIEndpoints.auth.MERCHANTS, credentials, {
         headers: {
-          Authorization: `Bearer ${Cookies.get('token')}`,
+          Authorization: `Bearer ${Cookies.get("token")}`,
         },
       });
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
+      notify(data.message, { type: "success" });
     },
   });
 
@@ -103,13 +103,13 @@ const useAuthQueries = () => {
 export default useAuthQueries;
 function getRedirectUrl(type: string): string {
   switch (type) {
-    case 'user':
-      return '/onBoarding';
-    case 'merchant':
-      return '/merchant';
-    case 'superadmin':
-      return '/home';
+    case "user":
+      return "/onBoarding";
+    case "merchant":
+      return "/merchant";
+    case "superadmin":
+      return "/home";
     default:
-      return '/';
+      return "/";
   }
 }
