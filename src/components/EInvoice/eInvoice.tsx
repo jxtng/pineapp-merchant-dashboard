@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { PrimaryInput } from '../inputs/input';
 import Select from '../select/select';
 import { ChairmanStatCard } from '../statCards/card';

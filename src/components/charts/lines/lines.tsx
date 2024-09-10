@@ -6,10 +6,12 @@ export function GridLinesChart({
   height,
   data,
   activeGraph,
+  isLoading,
 }: {
   height?: number;
   activeGraph?: string;
   data?: Record<string, any>;
+  isLoading?: boolean;
 }) {
   const xLabels =
     activeGraph === 'daily'
@@ -73,10 +75,14 @@ export function GridLinesChart({
               },
             ]
       }
-      series={[
-        { data: series1, label: 'Sales', color: '#137C43', area: true },
-        { data: series2, label: 'Revenue', color: '#756DCB' },
-      ]}
+      series={
+        isLoading
+          ? []
+          : [
+              { data: series1, label: 'Sales', color: '#137C43', area: true },
+              { data: series2, label: 'Revenue', color: '#756DCB' },
+            ]
+      }
       height={height ?? 500}
       //   colors="#E70000"
       margin={{ left: 30, right: 30, top: 30, bottom: 50 }}

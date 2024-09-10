@@ -10,7 +10,7 @@ import useDashBoardQueries from '@/src/hooks/dashboardQueries/dashBoardQueries';
 import { useState } from 'react';
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState('monthly');
-  const { statsValues, data } = useDashBoardQueries();
+  const { statsValues, data, isLoading } = useDashBoardQueries();
   return (
     <>
       <article className="flex-col flex gap-3">
@@ -73,7 +73,11 @@ export default function DashboardContent() {
             activeGraph={activeGraph}
             setActiveGraph={setActiveGraph}
           >
-            <GridLinesChart data={data?.overview} activeGraph={activeGraph} />
+            <GridLinesChart
+              data={data?.overview}
+              activeGraph={activeGraph}
+              isLoading={isLoading}
+            />
           </LineChartlayout>
         </section>
       </article>
