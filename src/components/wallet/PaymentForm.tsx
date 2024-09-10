@@ -19,7 +19,7 @@ const PaymentForm = ({
 }: {
   setActiveView: (x: string) => void;
 }) => {
-  const { openModal, closeModal } = useModal();
+  const { isOpen, openModal, closeModal } = useModal();
 
   const formik = useFormik({
     initialValues: {
@@ -127,6 +127,7 @@ const PaymentForm = ({
         </div>
       </section>
       <Modal
+        isOpen={isOpen}
         onClose={() => {
           closeModal();
           setActiveView('wallet');

@@ -16,11 +16,10 @@ interface ModalProps {
   children: ReactNode;
   className?: string;
   onClose?: () => void;
+  isOpen: boolean;
 }
 
-const Modal = ({ children, className, onClose }: ModalProps) => {
-  const [isOpen] = useAtom(isModalOpenAtom);
-
+const Modal = ({ children, className, onClose, isOpen }: ModalProps) => {
   if (!isOpen) return null;
 
   return (

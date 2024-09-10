@@ -1,7 +1,6 @@
 import Image from 'next/image';
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import LogoutModal from '../modals/logoutModal';
-import { useModal } from '../modals/modal';
 
 type Props = {
   children: ReactNode;
@@ -16,7 +15,7 @@ function SettingsLayout({
   setSettingsOption,
   settingTab,
 }: Props) {
-  const { openModal } = useModal();
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="lg:flex items-start gap-8 justify-start w-full">
       <div className="flex lg:flex-col flex-wrap  items-start justify-center mb-5">
@@ -31,7 +30,7 @@ function SettingsLayout({
               key={index}
               onClick={() =>
                 setting.name === 'Logout'
-                  ? openModal()
+                  ? setIsOpen(true)
                   : setSettingsOption(setting.name)
               }
             >
@@ -50,7 +49,10 @@ function SettingsLayout({
       </div>
 
       {children}
-      <LogoutModal />
+      <LogoutModal
+        isOpen={isOpen}
+        closeModal={() => setIsOpen((prev) => !prev)}
+      />
     </div>
   );
 }
