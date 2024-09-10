@@ -34,19 +34,19 @@ export function GridLinesChart({
         ];
   const yLabels = [0, 1, 2, 3, 4, 5];
   const series1 =
-    activeGraph === 'daily'
-      ? [6, 8.5, 4, 8.5, 7.5, 10, 8]
-      : activeGraph === 'weekly'
-      ? [6, 8.5, 4, 8.5]
-      : activeGraph === 'monthly'
+    activeGraph === 'daily' && data?.daily?.sales
+      ? data?.daily?.sales
+      : activeGraph === 'weekly' && data?.weekly?.sales
+      ? data?.weekly?.sales
+      : activeGraph === 'monthly' && data?.monthly?.sales
       ? data?.monthly?.sales
       : [6, 8.5, 4, 8.5, 7.5, 10, 8, 9.5, 7, 8, 9, 6];
   const series2 =
-    activeGraph === 'daily'
-      ? [2, 3.5, 5.5, 9, 6, 8, 4]
-      : activeGraph === 'weekly'
-      ? [3, 4.5, 2, 3.5]
-      : activeGraph === 'monthly'
+    activeGraph === 'daily' && data?.daily?.revenue
+      ? data?.daily?.revenue
+      : activeGraph === 'weekly' && data?.weekly?.revenue
+      ? data?.weekly?.revenue
+      : activeGraph === 'monthly' && data?.monthly?.revenue
       ? data?.monthly?.revenue
       : [3, 4.5, 2, 3.5, 5.5, 9, 6, 8, 4, 5, 7, 3];
 

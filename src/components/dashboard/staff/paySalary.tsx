@@ -92,7 +92,6 @@ const PaySalaryTable = ({
       Header: 'Status',
       accessor: 'status',
       Cell: (row: any) => {
-        console.log({ row: isPaymentMonthGreater(row) });
         return (
           <div className="text-center">
             {selected?._id === row?._id && payStaff.isPending ? (

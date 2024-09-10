@@ -109,6 +109,8 @@ export const APIEndpoints = {
   order: {
     GET_ALL_ORDERS: (merchant_id: string) =>
       `/merchants/${merchant_id}/orders/`,
+    GET_ALL_INVOICES: (merchant_id: string) =>
+      `/merchants/${merchant_id}/orders/invoices`,
     GET_ORDER_DETAILS: ({
       merchant_id,
       order_id,

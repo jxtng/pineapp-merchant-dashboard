@@ -38,7 +38,6 @@ const AttendanceView = ({
         isOnLeave: !row.is_on_Leave,
       });
   };
-  console.log({ data });
 
   const columns = [
     {

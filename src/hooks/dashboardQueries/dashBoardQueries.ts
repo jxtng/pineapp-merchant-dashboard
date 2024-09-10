@@ -23,7 +23,6 @@ const useDashBoardQueries = () => {
       return response.data;
     },
   });
-  console.log({ data });
 
   const statsValues = [
     {

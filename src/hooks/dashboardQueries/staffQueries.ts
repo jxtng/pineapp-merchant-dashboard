@@ -88,7 +88,6 @@ function useStaff() {
       notify(error.message, { type: 'error' });
     },
     onSuccess: (data: StaffQuerries['recordStaffAttendance']['response']) => {
-      console.log({ data });
       notify('Attendance recorded successfully!', { type: 'success' });
       invalidateQueries();
     },
@@ -207,7 +206,6 @@ function useStaff() {
       notify(error.message, { type: 'error' });
     },
     onSuccess: (data: StaffQuerries['createStaff']['response']) => {
-      console.log({ data });
       notify('details updated successfully', { type: 'success' });
       invalidateQueries();
     },
@@ -225,7 +223,6 @@ function useStaff() {
     },
     onSuccess: (data: StaffQuerries['createStaff']['response']) => {
       notify('Record deleted successfully!', { type: 'success' });
-      console.log({ data });
       queryClient.invalidateQueries({ queryKey: ['allStaff'] });
     },
   });

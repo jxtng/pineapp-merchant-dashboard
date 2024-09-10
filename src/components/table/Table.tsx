@@ -56,7 +56,6 @@ const Table: React.FC<TableProps> = ({
       handleRowSelect(updatedRows.map((i) => data[i]));
     }
   };
-  console.log({ loading });
 
   return (
     <>

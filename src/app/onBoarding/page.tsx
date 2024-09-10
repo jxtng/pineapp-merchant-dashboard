@@ -28,7 +28,6 @@ export default function OnboardingPage() {
     values: OnboardingFormData
     // actions: FormikHelpers<OnboardingFormData>
   ) => {
-    console.log('Form submitted with values:', values);
     setFormData(values);
 
     try {
@@ -61,9 +60,7 @@ export default function OnboardingPage() {
     setTouched: any,
     values: OnboardingFormData
   ) => {
-    console.log('Values before validation:', values);
     const errors = await validateForm(values);
-    console.log('Validation errors:', errors);
     if (Object.keys(errors).length === 0) {
       if (currentStep === 0) {
         openModal();
@@ -87,7 +84,6 @@ export default function OnboardingPage() {
       label: bank.name,
       value: bank.code,
     })) || [];
-  console.log(merchantCategoryList);
   const merchantCategoryOptions =
     merchantCategoryList?.categories?.map((category: any) => ({
       label: category.name,

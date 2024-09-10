@@ -1,13 +1,9 @@
 // @ts-nocheck
-import { AddButton, OperatorButton } from '@/src/components/button/button';
+import { AddButton } from '@/src/components/button/button';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import Select from '@/src/components/select/select';
 import { useDataQueries } from '@/src/hooks/useDataQueries';
-import {
-  BankErrors,
-  OnboardingFormData,
-  ServiceDataErrors,
-} from '@/src/utils/formData';
+import { BankErrors, OnboardingFormData } from '@/src/utils/formData';
 import {
   closingTime,
   NumberOfEmployee,
@@ -35,12 +31,11 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
     setFieldValue,
     setFieldError,
   } = useFormikContext<OnboardingFormData>();
-  console.log({ values });
+
   const { bankDetails } = useDataQueries();
   const bankIndex = index ?? 0;
   const selectedBank = values.account_details[bankIndex];
   useEffect(() => {
-    console.log({ accounts: values.account_details });
     values.account_details.forEach((bank, index) => {
       if (selectedBank?.bank && selectedBank?.account_number?.length === 10) {
         bankDetails.mutate(
@@ -70,7 +65,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
       }
     });
   }, [values.account_details, setFieldValue, setFieldError, selectedBank]);
-  console.log({ bankOptions });
 
   return (
     <div className="flex font-manrope flex-col justify-start items-start w-full h-full overflow-y-auto">
@@ -156,7 +150,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                           label: string;
                           value: string;
                         }) => {
-                          console.log({ option });
                           setFieldValue(
                             `account_details.${index}.bank.name`,
                             option.label

@@ -37,7 +37,7 @@ const ManagementView = ({
       return;
     }
   };
-  console.log({ data });
+
   const columns = [
     {
       Header: 'ID',

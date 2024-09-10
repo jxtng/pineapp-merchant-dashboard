@@ -30,7 +30,7 @@ const StaffDetails = () => {
     const path = pathname.split(params?.staffId as string);
     router.push(path[0]);
   }
-  console.log({ pathname, params });
+
   return (
     <article>
       {isLoading ? (

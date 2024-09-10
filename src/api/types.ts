@@ -28,6 +28,7 @@ export type FormatedUpdateStaffPayload = {
   user?: StaffUserPayloadData;
   role?: string;
   salary?: number;
+  shifts?: any[];
   details?: string;
 };
 export type OnBoardingResponse = {
