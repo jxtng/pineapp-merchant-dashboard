@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import React, { ReactNode } from 'react';
 
 interface DishLayoutProps {
   children?: ReactNode;
@@ -20,14 +20,14 @@ const DishLayout: React.FC<DishLayoutProps> = ({
       <div className="flex flex-row items-start justify-between my-4">
         <p
           className={`text-[25px] ${
-            textColor ?? "text-[#333333]"
+            textColor ?? 'text-[#333333]'
           } font-[500] text-start leading-[37.5px]`}
         >
           {title}
         </p>
         <button
           className={`font-[400] justify-end flex flex-col text-[16px] decoration-[#FD7634] leeading-[21px] ${
-            buttonColor ??"text-[#FD7634]"
+            buttonColor ?? 'text-[#FD7634]'
           } text-end`}
         >
           {text}

@@ -1,13 +1,16 @@
-"use client";
+'use client';
 
-import blackdollar from "@/src/assets/dashboardIcons/black-dollar.svg";
-import LineChartlayout from "@/src/components/charts/lines/layout";
-import { GridLinesChart } from "@/src/components/charts/lines/lines";
-import DishLayout from "@/src/components/layouts/dishLayout";
-import { ChairmanStatCard } from "@/src/components/statCards/card";
-import { DishCard } from "@/src/components/statCards/dishCard";
-import { dishMenuItems, statsValues } from "@/src/utils/mockdata";
+import blackdollar from '@/src/assets/dashboardIcons/black-dollar.svg';
+import LineChartlayout from '@/src/components/charts/lines/layout';
+import { GridLinesChart } from '@/src/components/charts/lines/lines';
+import DishLayout from '@/src/components/layouts/dishLayout';
+import { ChairmanStatCard } from '@/src/components/statCards/card';
+import { DishCard } from '@/src/components/statCards/dishCard';
+import useDashBoardQueries from '@/src/hooks/dashboardQueries/dashBoardQueries';
+import { useState } from 'react';
 export default function DashboardContent() {
+  const [activeGraph, setActiveGraph] = useState('monthly');
+  const { statsValues, data } = useDashBoardQueries();
   return (
     <>
       <article className="flex-col flex gap-3">
@@ -34,32 +37,43 @@ export default function DashboardContent() {
           {/* stat card view */}
         </section>
         <section className="grid grid-cols-1 my-3 md:grid-cols-2  gap-4">
-          <DishLayout text="See All" title="Popular Dishes">
-            {dishMenuItems.map((values, i) => (
-              <DishCard
-                status="In Stock"
-                key={i}
-                amount={values.amount}
-                foodName={values.title}
-                quantity={values.quantity}
-              />
-            ))}
+          <DishLayout text="See All" title="Latest Products">
+            {data?.latest?.length <= 0 ? (
+              <p>No Latest product yet</p>
+            ) : (
+              data?.latest?.map((values: Record<string, any>, i: number) => (
+                <DishCard
+                  status="In Stock"
+                  key={i}
+                  amount={values?.amount}
+                  foodName={values?.title}
+                  quantity={values?.quantity}
+                />
+              ))
+            )}
           </DishLayout>
-          <DishLayout text="See All" title="Popular Snacks">
-            {dishMenuItems.map((values, i) => (
-              <DishCard
-                status="In Stock"
-                key={i}
-                amount={values.amount}
-                foodName={values.title}
-                quantity={values.quantity}
-              />
-            ))}
+          <DishLayout text="See All" title="Trending Products">
+            {data?.trending?.length <= 0 ? (
+              <p>No Trending product yet</p>
+            ) : (
+              data?.trending?.map((values: Record<string, any>, i: number) => (
+                <DishCard
+                  status="In Stock"
+                  key={i}
+                  amount={values?.amount}
+                  foodName={values?.title}
+                  quantity={values?.quantity}
+                />
+              ))
+            )}
           </DishLayout>
         </section>
         <section>
-          <LineChartlayout>
-            <GridLinesChart />
+          <LineChartlayout
+            activeGraph={activeGraph}
+            setActiveGraph={setActiveGraph}
+          >
+            <GridLinesChart data={data?.overview} activeGraph={activeGraph} />
           </LineChartlayout>
         </section>
       </article>

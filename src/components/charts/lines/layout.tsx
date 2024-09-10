@@ -7,9 +7,17 @@ type Props = {
   children?: ReactNode;
   containerClass?: string;
   legends?: ReactNode;
+  activeGraph?: string;
+  setActiveGraph?: (x: string) => void;
 };
 
-function LineChartlayout({ children, containerClass, legends }: Props) {
+function LineChartlayout({
+  children,
+  containerClass,
+  legends,
+  activeGraph,
+  setActiveGraph,
+}: Props) {
   return (
     <div
       className={classNames(
@@ -22,9 +30,24 @@ function LineChartlayout({ children, containerClass, legends }: Props) {
           <p className="text-[25px] font-[500] leading-[37.5px]">OverView</p>
         </div>
         <div className="flex flex-row lg:flex-nowrap flex-wrap gap-3">
-          <PlainButton active={true}>Monthly</PlainButton>
-          <PlainButton active={false}>Daily</PlainButton>
-          <PlainButton active={false}>Weekly</PlainButton>
+          <PlainButton
+            active={activeGraph === 'monthly'}
+            onClick={() => (setActiveGraph ? setActiveGraph('monthly') : {})}
+          >
+            Monthly
+          </PlainButton>
+          <PlainButton
+            active={activeGraph === 'daily'}
+            onClick={() => (setActiveGraph ? setActiveGraph('daily') : {})}
+          >
+            Daily
+          </PlainButton>
+          <PlainButton
+            active={activeGraph === 'weekly'}
+            onClick={() => (setActiveGraph ? setActiveGraph('weekly') : {})}
+          >
+            Weekly
+          </PlainButton>
           <PrimaryButton variant="transparent">Download</PrimaryButton>
         </div>
       </div>

@@ -10,16 +10,15 @@ export const merchantCategories = [
   { label: 'Super Markets', value: 'Super Markets' },
 ];
 
-
 export const openingTime = [
-   { value: '0:00 am', label: '0:00 am' },
-   { value: '1:00 am', label: '1:00 am' },
-   { value: '2:00 am', label: '2:00 am' },
-   { value: '3:00 am', label: '3:00 am' },
-   { value: '4:00 am', label: '4:00 am' },
-   { value: '5:00 am', label: '5:00 am' },
-   { value: '6:00 am', label: '6:00 am' },
-   { value: '7:00 am', label: '7:00 am' },
+  { value: '0:00 am', label: '0:00 am' },
+  { value: '1:00 am', label: '1:00 am' },
+  { value: '2:00 am', label: '2:00 am' },
+  { value: '3:00 am', label: '3:00 am' },
+  { value: '4:00 am', label: '4:00 am' },
+  { value: '5:00 am', label: '5:00 am' },
+  { value: '6:00 am', label: '6:00 am' },
+  { value: '7:00 am', label: '7:00 am' },
   { value: '8:00 am', label: '8:00 am' },
   { value: '9:00 am', label: '9:00 am' },
   { value: '10:00 am', label: '10:00 am' },
@@ -28,14 +27,14 @@ export const openingTime = [
 ];
 
 export const closingTime = [
-   { value: '12:00 pm', label: '12:00 pm' },
-   { value: '1:00 pm', label: '1:00 pm' },
-   { value: '2:00 pm', label: '2:00 pm' },
-   { value: '3:00 pm', label: '3:00 pm' },
-   { value: '4:00 pm', label: '4:00 pm' },
-   { value: '5:00 pm', label: '5:00 pm' },
-   { value: '6:00 pm', label: '6:00 pm' },
-   { value: '7:00 pm', label: '7:00 pm' },
+  { value: '12:00 pm', label: '12:00 pm' },
+  { value: '1:00 pm', label: '1:00 pm' },
+  { value: '2:00 pm', label: '2:00 pm' },
+  { value: '3:00 pm', label: '3:00 pm' },
+  { value: '4:00 pm', label: '4:00 pm' },
+  { value: '5:00 pm', label: '5:00 pm' },
+  { value: '6:00 pm', label: '6:00 pm' },
+  { value: '7:00 pm', label: '7:00 pm' },
   { value: '8:00 pm', label: '8:00 pm' },
   { value: '9:00 pm', label: '9:00 pm' },
   { value: '10:00 pm', label: '10:00 pm' },
@@ -49,7 +48,7 @@ export const workingDaysFrom = [
   { value: 'Friday', label: 'Friday' },
   { value: 'Saturday', label: 'Saturday' },
   { value: 'Sunday', label: 'Sunday' },
-]
+];
 
 export const workingDaysTo = [
   { value: 'Monday', label: 'Monday' },
@@ -59,7 +58,7 @@ export const workingDaysTo = [
   { value: 'Friday', label: 'Friday' },
   { value: 'Saturday', label: 'Saturday' },
   { value: 'Sunday', label: 'Sunday' },
-]
+];
 export const NumberOfEmployee = [
   { value: '12 Staff ', label: '12 Staff' },
   { value: '30 Staff', label: '30 Staff' },
@@ -157,54 +156,6 @@ export const stores = [
     eod: 4782050,
     eow: 128700,
     tin: 2345678910,
-  },
-];
-
-export const statsValues = [
-  {
-    amount: 109935.9,
-    date: '20 June 2024',
-    tag: 'Daily Sales',
-    uData: [2, 9, 3, 6, 3, 4, 2],
-    xLabels: [
-      'monday',
-      'tuesday',
-      'wednesday',
-      'thursday',
-      'friday',
-      'saturday',
-      'sunday',
-    ],
-  },
-  {
-    amount: 7209935.9,
-    date: 'June 17th - June 23rd',
-    tag: 'Monthly Revenue',
-    uData: [2, 3, 4, 4, 3, 5, 2],
-    xLabels: [
-      'monday',
-      'tuesday',
-      'wednesday',
-      'thursday',
-      'friday',
-      'saturday',
-      'sunday',
-    ],
-  },
-  {
-    amount: 24209935.9,
-    date: 'June 2024',
-    tag: 'Total Orders',
-    uData: [2, 3, 8, 4, 2, 5, 7],
-    xLabels: [
-      'monday',
-      'tuesday',
-      'wednesday',
-      'thursday',
-      'friday',
-      'saturday',
-      'sunday',
-    ],
   },
 ];
 
@@ -1062,7 +1013,8 @@ export const purchaseCardData = [
       'saturday',
       'sunday',
     ],
-  },{
+  },
+  {
     amount: 109935.9,
     date: '20 June 2024',
     tag: 'Daily Sales',
@@ -1107,4 +1059,4 @@ export const purchaseCardData = [
       'sunday',
     ],
   },
-]
+];

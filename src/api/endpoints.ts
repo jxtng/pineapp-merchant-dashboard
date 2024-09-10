@@ -10,6 +10,10 @@ export const APIEndpoints = {
     BANK_DETAILS: (bank_code: string, account_number: string) =>
       `/payments/validate/${bank_code}/${account_number}`,
   },
+  dashBoard: {
+    MERCHANT_DASHBOARD: (merchant_id: string) =>
+      `/merchants/${merchant_id}/dashboard`,
+  },
 
   products: {
     GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT: (merchant_id: string) =>
