@@ -1,22 +1,22 @@
-"use client";
-import logo from "@/src/assets/logo.png";
-import { PrimaryButton } from "@/src/components/button/button";
-import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
-import Modal, { useModal } from "@/src/components/modals/modal";
-import { ModalCard } from "@/src/components/modals/modalCard";
-import { OnBoardingForm1 } from "@/src/components/onBoarding/onBoarding1";
-import { OnboardingForm2 } from "@/src/components/onBoarding/onBoarding2";
-import { OnBoardingSuccess } from "@/src/components/onBoarding/onBoarding3";
-import useAuth from "@/src/hooks/auth/useAuth";
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { formDataAtom, OnboardingFormData } from "@/src/utils/formData";
+'use client';
+import logo from '@/src/assets/logo.png';
+import { PrimaryButton } from '@/src/components/button/button';
+import { OnBoardingLayout } from '@/src/components/layouts/onBoardingLayout';
+import Modal, { useModal } from '@/src/components/modals/modal';
+import { ModalCard } from '@/src/components/modals/modalCard';
+import { OnBoardingForm1 } from '@/src/components/onBoarding/onBoarding1';
+import { OnboardingForm2 } from '@/src/components/onBoarding/onBoarding2';
+import { OnBoardingSuccess } from '@/src/components/onBoarding/onBoarding3';
+import useAuth from '@/src/hooks/auth/useAuth';
+import { useDataQueries } from '@/src/hooks/useDataQueries';
+import { formDataAtom, OnboardingFormData } from '@/src/utils/formData';
 import {
   formValidationSchema1,
   formValidationSchema2,
-} from "@/src/utils/validations";
-import { Form, Formik } from "formik";
-import { useAtom } from "jotai";
-import { useState } from "react";
+} from '@/src/utils/validations';
+import { Form, Formik } from 'formik';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
 
 export default function OnboardingPage() {
   const [formData, setFormData] = useAtom(formDataAtom);
@@ -28,7 +28,6 @@ export default function OnboardingPage() {
     values: OnboardingFormData
     // actions: FormikHelpers<OnboardingFormData>
   ) => {
-    console.log("Form submitted with values:", values);
     setFormData(values);
 
     try {
@@ -39,7 +38,7 @@ export default function OnboardingPage() {
       // actions.setSubmitting(false);
       nextStep();
     } catch (error) {
-      console.error("Submission error:", error);
+      console.error('Submission error:', error);
       // actions.setSubmitting(false);
     }
   };
@@ -61,9 +60,7 @@ export default function OnboardingPage() {
     setTouched: any,
     values: OnboardingFormData
   ) => {
-    console.log("Values before validation:", values);
     const errors = await validateForm(values);
-    console.log("Validation errors:", errors);
     if (Object.keys(errors).length === 0) {
       if (currentStep === 0) {
         openModal();
@@ -87,7 +84,6 @@ export default function OnboardingPage() {
       label: bank.name,
       value: bank.code,
     })) || [];
-  console.log(merchantCategoryList);
   const merchantCategoryOptions =
     merchantCategoryList?.categories?.map((category: any) => ({
       label: category.name,
@@ -133,7 +129,7 @@ export default function OnboardingPage() {
                     }
                     className="btn btn-primary z-30 lg:h-14 h-12"
                   >
-                    {currentStep < 1 ? "Click to Proceed" : "Proceed"}
+                    {currentStep < 1 ? 'Click to Proceed' : 'Proceed'}
                   </PrimaryButton>
                 </div>
               )}

@@ -88,7 +88,6 @@ function useStaff() {
       notify(error.message, { type: 'error' });
     },
     onSuccess: (data: StaffQuerries['recordStaffAttendance']['response']) => {
-      console.log({ data });
       notify('Attendance recorded successfully!', { type: 'success' });
       invalidateQueries();
     },
@@ -207,7 +206,6 @@ function useStaff() {
       notify(error.message, { type: 'error' });
     },
     onSuccess: (data: StaffQuerries['createStaff']['response']) => {
-      console.log({ data });
       notify('details updated successfully', { type: 'success' });
       invalidateQueries();
     },
@@ -225,7 +223,6 @@ function useStaff() {
     },
     onSuccess: (data: StaffQuerries['createStaff']['response']) => {
       notify('Record deleted successfully!', { type: 'success' });
-      console.log({ data });
       queryClient.invalidateQueries({ queryKey: ['allStaff'] });
     },
   });
@@ -262,17 +259,17 @@ function useStaff() {
 
 export default useStaff;
 
-export const useGetStaff = (page: number = 1) => {
+export const useGetStaff = (page: number = 1, query: string = '') => {
   const auth: any = useAtomValue(authAtom);
-
   return useQuery({
-    queryKey: ['allStaff', page],
+    queryKey: ['allStaff', page, query],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.merchantStaff.STAFF(auth?.merchant),
         {
           params: {
             page,
+            query,
           },
         }
       );

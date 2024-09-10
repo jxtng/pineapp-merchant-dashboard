@@ -85,6 +85,7 @@ export function formatData(data: Record<string, any>) {
   if (data.salary) formattedData.salary = Number(data.salary);
   if (data.role) formattedData.role = data.role.toUpperCase();
   if (data.details) formattedData.details = data.details;
+  if (data.shifts) formattedData.shifts = data.shifts;
 
   const userFields: StaffUserPayloadData = {};
 

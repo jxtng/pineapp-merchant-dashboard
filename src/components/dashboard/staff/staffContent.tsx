@@ -5,18 +5,24 @@ import AttendanceView from '@/src/components/dashboard/staff/attendanceView';
 import ManagementView from '@/src/components/dashboard/staff/managementView';
 import NewStaffCard from '@/src/components/dashboard/staff/newStaffCard';
 import SidebarOptions from '@/src/components/layouts/sidebarOptions';
+import { useGetStaff } from '@/src/hooks/dashboardQueries/staffQueries';
+import useDebounce from '@/src/hooks/useDebounce';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
 import { classNames } from '@/src/utils/function';
-import { useAtom } from 'jotai';
+import { useSetAtom } from 'jotai';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { FaAngleDown } from 'react-icons/fa6';
 
 const StaffContent = () => {
+  const [page, setPage] = useState<number>(0);
+  const [inputValue, setInputValue] = useState('');
+  const debouncedInputValue = useDebounce(inputValue, 700);
   const [activeView, setActiveView] = useState('staffManagement');
-  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const router = useRouter();
+  const allStaff = useGetStaff(page + 1, debouncedInputValue);
 
   return (
     <article>
@@ -49,7 +55,10 @@ const StaffContent = () => {
         <div className="flex max-md:flex-col md:items-center jmd:ustify-between gap-8 mt-10">
           <div className="flex max-md:flex-col flex-1 md:items-center">
             <p className="text-[1.5625rem] flex gap-2 items-center leading-[37px] whitespace-nowrap font-semibold mr-4">
-              Staff: <span className="font-extrabold text-green">150</span>{' '}
+              Staff:{' '}
+              <span className="font-extrabold text-green">
+                {allStaff?.data?.meta?.total}
+              </span>{' '}
               <button>
                 <Image src={settingsIcon} alt="" />{' '}
               </button>
@@ -58,6 +67,8 @@ const StaffContent = () => {
             <input
               placeholder="Search a name or Order"
               type="search"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
               className="h-12 w-full md:max-w-[23.0063rem] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
             />
           </div>
@@ -94,8 +105,12 @@ const StaffContent = () => {
             </PrimaryButton>
           </div>
         </div>
-        {activeView === 'staffManagement' && <ManagementView />}
-        {activeView === 'staffAttendance' && <AttendanceView />}
+        {activeView === 'staffManagement' && (
+          <ManagementView allStaff={allStaff} page={page} setPage={setPage} />
+        )}
+        {activeView === 'staffAttendance' && (
+          <AttendanceView allStaff={allStaff} page={page} setPage={setPage} />
+        )}
       </section>
       <SidebarOptions title={'Add New Staff'}>
         <NewStaffCard />
