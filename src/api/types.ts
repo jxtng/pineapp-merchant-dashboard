@@ -208,3 +208,16 @@ export type OrderQueryTypes = {
     };
   };
 };
+
+export type MechantCategoryTypes = {
+  payload: {
+    name: string;
+    tax_percentage: number;
+    id?: number;
+  };
+  response: {
+    success: boolean;
+    message: string;
+    data: any;
+  };
+};

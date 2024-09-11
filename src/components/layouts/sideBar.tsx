@@ -178,9 +178,9 @@ const sidebarLinksList: SidebarLink[] = [
     divider: false,
   },
   {
-    title: 'e-Invoice',
-    href: '/e-invoice',
-    page: 'e-Invoice',
+    title: 'Merchant Category',
+    href: '/merchant-category',
+    page: 'Merchant Category',
     icon: eInvoice,
     divider: false,
   },
