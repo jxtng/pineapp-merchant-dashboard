@@ -1,45 +1,59 @@
 import Table from '@/src/components/table/Table';
 
 import Image from 'next/image';
-import staffImg from '@/src/assets/staff.png';
-import { useState } from 'react';
 import Modal, { useModal } from '@/src/components/modals/modal';
 import SuccessBox from './SuccessBox';
+import { addCommasToNumber, isPaymentMonthGreater } from '@/src/utils/function';
+import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
+import { useState } from 'react';
+import Spinner from '../../spinner';
 
 const PaySalaryTable = ({
   data,
-  setData,
   successText,
   setSuccessText,
+  setPage,
+  page,
+  totalPages,
 }: {
   data: any;
-  setData: (x: any) => void;
   successText: string;
   setSuccessText: (x: string) => void;
+  setPage: (x: number) => void;
+  page: number;
+  totalPages: number;
 }) => {
   const { openModal, closeModal } = useModal();
-
+  const [selected, setSelected] = useState<Record<string, any> | null>(null);
+  const { payStaff } = useStaff();
   const handleRowSelect = (selectedRows: any[]) => {
     console.log('Selected rows:', selectedRows);
   };
-  const handlePay = (row: any) => {
-    const newData = data.filter((item: any) => item.id !== row.id);
-    setData([...newData, { ...row, paymentStatus: 'paid' }]);
-    setSuccessText(
-      `Salary Payment Have been made Staff Id: ${row.id} ${row.name}, a sum of ${row.salary}`
-    );
+  const handlePay = async (row: any) => {
+    setSelected(row);
+    payStaff.mutateAsync({ staffId: row._id, salary: row.salary });
     openModal();
   };
+
+  if (payStaff.isSuccess) {
+    setSuccessText(
+      `Salary Payment Have been made Staff Id: ${selected?._id} ${
+        selected?.user.name
+      }, a sum of #${addCommasToNumber(selected?.salary)}`
+    );
+  }
 
   const handleClose = () => {
     closeModal();
     setSuccessText('');
+    payStaff.reset();
   };
+
   const columns = [
     {
       Header: 'ID',
-      accessor: 'id',
-      Cell: (row: any) => <span>#{row.id}</span>,
+      accessor: '_id',
+      Cell: (row: any) => <span>#{row._id}</span>,
     },
     {
       Header: 'Name',
@@ -48,25 +62,27 @@ const PaySalaryTable = ({
         <div className="flex gap-2 items-center">
           <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-[#333333] overflow-hidden">
             <Image
-              src={staffImg}
+              src={row.user.image}
               alt="Profile"
-              className="object-cover h-full w-auto"
+              width={27}
+              height={27}
+              className="object-cover h-full w-auto mx-auto"
             />
           </div>
           <div>
-            <p>{row.name}</p>
-            <p className="text-xs text-[#6E4C31]">{row.position}</p>
+            <p>{row.user.name}</p>
+            <p className="text-xs text-[#6E4C31] lowercase">{row?.role}</p>
           </div>
         </div>
       ),
     },
     {
       Header: 'Email',
-      accessor: 'email',
+      accessor: 'user.email',
     },
     {
       Header: 'Phone',
-      accessor: 'phone',
+      accessor: 'user.phone_number',
     },
     {
       Header: 'Salary',
@@ -75,20 +91,25 @@ const PaySalaryTable = ({
     {
       Header: 'Status',
       accessor: 'status',
-      Cell: (row: any) => (
-        <div className="text-center">
-          {row.paymentStatus === 'paid' ? (
-            <span className="text-[#008B4D]">{row.paymentStatus}</span>
-          ) : (
-            <button
-              onClick={() => handlePay(row)}
-              className="bg-[#008B4D] h-[1.9375rem] rounded text-white py-1 px-[1.625rem] w-full"
-            >
-              Pay
-            </button>
-          )}
-        </div>
-      ),
+      Cell: (row: any) => {
+        console.log({ row: isPaymentMonthGreater(row) });
+        return (
+          <div className="text-center">
+            {selected?._id === row?._id && payStaff.isPending ? (
+              <Spinner />
+            ) : isPaymentMonthGreater(row) ? (
+              <span className="text-[#008B4D]">Paid</span>
+            ) : (
+              <button
+                onClick={() => handlePay(row)}
+                className="bg-[#008B4D] h-[1.9375rem] rounded text-white py-1 px-[1.625rem] w-full"
+              >
+                Pay
+              </button>
+            )}
+          </div>
+        );
+      },
     },
   ];
   return (
@@ -100,6 +121,7 @@ const PaySalaryTable = ({
         selectableRows
         handleRowSelect={handleRowSelect}
       />
+
       <Modal onClose={handleClose}>
         <SuccessBox closeModal={handleClose} text={successText} />
       </Modal>

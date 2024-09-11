@@ -1,32 +1,37 @@
 import Table from '@/src/components/table/Table';
-import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
+import useStaff, {
+  useGetStaff,
+} from '@/src/hooks/dashboardQueries/staffQueries';
 import { classNames } from '@/src/utils/function';
 import Image from 'next/image';
 import { FaPen } from 'react-icons/fa';
+import Spinner from '../../spinner';
+import { isEmpty } from 'lodash';
+import { useState } from 'react';
 
 const AttendanceView = () => {
-  const {
-    allStaff: { data },
-    staffLeaveStatus,
-    recordStaffAttendance,
-  } = useStaff();
+  const [page, setPage] = useState<number>(0);
+  const [selected, setSelected] = useState<Record<string, any> | null>(null);
+
+  const { staffLeaveStatus, recordStaffAttendance } = useStaff();
+  const { data, isLoading, isFetching } = useGetStaff(page + 1);
+
   const handleRowSelect = (selectedRows: any[]) => {
     console.log('Selected rows:', selectedRows);
   };
   const handleClick = (row: any, status: string) => {
-    console.log(status);
-    if (status === 'absent' || status === 'present')
-      return recordStaffAttendance.mutateAsync({
-        staffId: row.id,
-        status,
+    setSelected(row);
+    if (status === 'absent' || status === 'present' || status === 'late')
+      recordStaffAttendance.mutateAsync({
+        staffId: row._id,
+        status: status.toLocaleUpperCase(),
       });
-    const newData = data.map((item: any) => {
-      if (item.id === row.id) {
-        return { ...item, attendanceStatus: status };
-      }
-      return item;
-    });
-    // setData(newData);
+
+    if (status === 'leave')
+      staffLeaveStatus.mutateAsync({
+        staffId: row._id,
+        isOnLeave: !row.is_on_Leave,
+      });
   };
   console.log({ data });
 
@@ -66,50 +71,63 @@ const AttendanceView = () => {
     {
       Header: 'Status',
       accessor: 'status',
-      Cell: (row: any) => (
-        <div className="flex justify-end gap-2.5 font-poppins font-medium">
-          {row.attendanceStatus ? (
-            <button
-              className={classNames(
-                row.attendanceStatus === 'present'
-                  ? 'bg-[#008B4D]'
-                  : row.attendanceStatus === 'absent'
-                  ? 'bg-[#E70000]'
-                  : row.attendanceStatus === 'half shift'
-                  ? 'bg-yellowOrange'
-                  : 'bg-[#292C2D]',
-                'text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]'
-              )}
-            >
-              <span className="capitalize">{row.attendanceStatus}</span>
-              <FaPen />
-            </button>
-          ) : (
-            <>
-              {statuses.map((item) => (
-                <button
-                  key={item}
-                  onClick={() =>
-                    handleClick(row, item === 'leave' ? 'on leave' : item)
-                  }
-                  className={classNames(
-                    item === 'present'
-                      ? 'bg-[#008B4D]'
-                      : item === 'absent'
-                      ? 'bg-[#E70000]'
-                      : item === 'half shift'
-                      ? 'bg-yellowOrange'
-                      : 'bg-[#292C2D]',
-                    'text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]'
-                  )}
-                >
-                  <span className="capitalize">{item}</span>
-                </button>
-              ))}
-            </>
-          )}
-        </div>
-      ),
+      Cell: (row: any) => {
+        const today = new Date(); // Gets the current date
+        today.setHours(0, 0, 0, 0);
+
+        const attendanceStatus = row?.is_on_Leave
+          ? 'on leave'
+          : !isEmpty(row.attendance) &&
+            new Date(row.attendance?.date) > new Date(today)
+          ? row?.attendance?.status?.toLocaleLowerCase()
+          : '';
+
+        return (
+          <div className="flex justify-end gap-2.5 font-poppins font-medium">
+            {selected?._id === row?._id &&
+            (recordStaffAttendance.isPending || staffLeaveStatus.isPending) ? (
+              <Spinner />
+            ) : attendanceStatus ? (
+              <button
+                className={classNames(
+                  attendanceStatus === 'present'
+                    ? 'bg-[#008B4D]'
+                    : attendanceStatus === 'absent'
+                    ? 'bg-[#E70000]'
+                    : attendanceStatus === 'late'
+                    ? 'bg-yellowOrange'
+                    : 'bg-[#292C2D]',
+                  'text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]'
+                )}
+              >
+                <span className="capitalize">{attendanceStatus}</span>
+                <FaPen />
+              </button>
+            ) : (
+              <>
+                {statuses.map((item) => (
+                  <button
+                    key={item}
+                    onClick={() => handleClick(row, item)}
+                    className={classNames(
+                      item === 'present'
+                        ? 'bg-[#008B4D]'
+                        : item === 'absent'
+                        ? 'bg-[#E70000]'
+                        : item === 'late'
+                        ? 'bg-yellowOrange'
+                        : 'bg-[#292C2D]',
+                      'text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]'
+                    )}
+                  >
+                    <span className="capitalize">{item}</span>
+                  </button>
+                ))}
+              </>
+            )}
+          </div>
+        );
+      },
     },
   ];
   return (
@@ -120,10 +138,18 @@ const AttendanceView = () => {
         data={data?.staffs}
         selectableRows
         handleRowSelect={handleRowSelect}
+        page={page}
+        setPage={setPage}
+        totalPages={Math.ceil(data?.meta?.total / data?.meta?.limit) ?? 0}
       />
+      {(isLoading || isFetching) && (
+        <div className="w-full inset-0 absolute mx-auto mt-10">
+          <Spinner />
+        </div>
+      )}
     </div>
   );
 };
 
 export default AttendanceView;
-const statuses = ['present', 'absent', 'half shift', 'leave'];
+const statuses = ['present', 'absent', 'late', 'leave'];

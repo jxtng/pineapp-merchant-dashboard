@@ -60,30 +60,42 @@ export const formValidationSchema2 = Yup.object().shape({
     .min(1, "At least one Service is required"),
 });
 
-export const inventoryValidationSchema = Yup.object().shape({
-  inventory: Yup.object().shape({
-    payload: Yup.object().shape({
-      name: Yup.string().required("Name is required"),
-      category: Yup.array().of(Yup.mixed()).required("Category is required"),
-      price: Yup.number()
-        .positive("Price must be a positive number")
-        .required("Price is required"),
-      availability: Yup.boolean().required("Availability status is required"),
-      rating: Yup.number().min(0).max(5).required("Rating is required"),
-      reviews: Yup.array().of(
-        Yup.object().shape({
-          user: Yup.string().required("User name is required"),
-          comment: Yup.string().required("Comment is required"),
-          rating: Yup.number().min(0).max(5).required("Rating is required"),
-        })
-      ),
-      discount: Yup.number().min(0).max(100).required("Discount is required"),
-      tags: Yup.array().of(Yup.mixed()).required("Tags are required"),
-      merchant: Yup.string().required("Merchant is required"),
-    }),
-  }),
-});
+// export const inventoryValidationSchema = Yup.object().shape({
+//   inventory: Yup.object().shape({
+//     payload: Yup.object().shape({
+//       name: Yup.string().required("Name is required"),
+//       category: Yup.array().of(Yup.mixed()).required("Category is required"),
+//
+//       price: Yup.number()
+//         .positive("Price must be a positive number")
+//         .required("Price is required"),
+//       availability: Yup.boolean().required("Availability status is required"),
+//       rating: Yup.number().min(0).max(5).required("Rating is required"),
+//       reviews: Yup.array().of(
+//         Yup.object().shape({
+//           user: Yup.string().required("User name is required"),
+//           comment: Yup.string().required("Comment is required"),
+//           rating: Yup.number().min(0).max(5).required("Rating is required"),
+//         })
+//       ),
+//       discount: Yup.number().min(0).max(100).required("Discount is required"),
+//       tags: Yup.array().of(Yup.mixed()).required("Tags are required"),
+//       merchant: Yup.string().required("Merchant is required"),
+//     }),
+//   }),
+// });
 
+export const inventoryValidationSchema = Yup.object().shape({
+  name: Yup.string().required("Product name is required"),
+  category: Yup.string().nullable(),
+  price: Yup.number().required("Price is required"),
+  expected_revenue: Yup.number().required("Expected revenue is required"),
+  description: Yup.string().required("Description is required"),
+  availability: Yup.boolean().required("Availability is required"),
+  rating: Yup.number(),
+  inventory: Yup.number().required("Inventory count is required"),
+  image: Yup.string().nullable(),
+});
 export const inventoryCategoryValidationSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
 });

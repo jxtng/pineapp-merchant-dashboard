@@ -26,7 +26,7 @@ export type StaffUserPayloadData = {
 };
 export type FormatedUpdateStaffPayload = {
   user?: StaffUserPayloadData;
-  position?: string;
+  role?: string;
   salary?: number;
   details?: string;
 };
@@ -110,7 +110,7 @@ export type MerchantProductQueries = {
   product: {
     payload: {
       name: string;
-      category: any[];
+      category: string[];
       price: number;
       availability: boolean;
       rating: number;
@@ -146,21 +146,15 @@ export type MerchantProductQueries = {
 export type InventoryQueryTypes = {
   inventory: {
     payload: {
+      image: string;
       name: string;
-      category: any[];
+      category: string[];
       price: number;
       availability: boolean;
       rating: number;
-      reviews: [
-        {
-          user: string;
-          comment: string;
-          rating: number;
-        }
-      ];
-      discount: number;
-      tags: any[];
-      merchant: string;
+      expected_revenue: number;
+      inventory: number;
+      description: string;
     };
     response: {
       success: boolean;

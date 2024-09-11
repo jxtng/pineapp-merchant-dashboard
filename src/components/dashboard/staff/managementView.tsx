@@ -1,18 +1,21 @@
 import ActionsPopupModal from '@/src/components/modals/ActionsPopupModal';
 import Table from '@/src/components/table/Table';
-import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
-import { formatTo12Hour } from '@/src/utils/function';
+import useStaff, {
+  useGetStaff,
+} from '@/src/hooks/dashboardQueries/staffQueries';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { IoMdEye } from 'react-icons/io';
 import Spinner from '../../spinner';
+import { useState } from 'react';
 
 const ManagementView = () => {
   const router = useRouter();
-  const {
-    allStaff: { data, isLoading, isFetching },
-    staffActiveStatus,
-  } = useStaff();
+  const [page, setPage] = useState<number>(0);
+
+  const { staffActiveStatus } = useStaff();
+  const { data, isLoading, isFetching } = useGetStaff(page + 1);
+
   const handleRowSelect = (selectedRows: any[]) => {
     console.log('Selected rows:', selectedRows);
   };
@@ -32,6 +35,7 @@ const ManagementView = () => {
       return;
     }
   };
+  console.log({ data });
   const columns = [
     {
       Header: 'ID',
@@ -73,19 +77,19 @@ const ManagementView = () => {
       Header: 'Salary',
       accessor: 'salary',
     },
-    {
-      Header: 'Schedule',
-      accessor: 'schedule',
-      Cell: (row: any) =>
-        row?.shifts?.length > 0 ? (
-          <span>
-            {formatTo12Hour(row?.shifts[0]?.start_time)}-
-            {formatTo12Hour(row?.shifts[0]?.end_time)}
-          </span>
-        ) : (
-          <span>-</span>
-        ),
-    },
+    // {
+    //   Header: 'Schedule',
+    //   accessor: 'schedule',
+    //   Cell: (row: any) =>
+    //     row?.shifts?.length > 0 ? (
+    //       <span>
+    //         {formatTo12Hour(row?.shifts[0]?.start_time)}-
+    //         {formatTo12Hour(row?.shifts[0]?.end_time)}
+    //       </span>
+    //     ) : (
+    //       <span>-</span>
+    //     ),
+    // },
     {
       Header: '',
       accessor: 'status',
@@ -116,18 +120,21 @@ const ManagementView = () => {
   ];
   return (
     <div>
-      <Table
-        headerClasses={'bg-transparent text-black'}
-        columns={columns}
-        data={data?.staffs?.reverse() || []}
-        selectableRows
-        handleRowSelect={handleRowSelect}
-      />
       {(isLoading || isFetching) && (
         <div className="w-full inset-0 absolute mx-auto mt-10">
           <Spinner />
         </div>
       )}
+      <Table
+        headerClasses={'bg-transparent text-black'}
+        columns={columns}
+        data={data?.staffs || []}
+        selectableRows
+        handleRowSelect={handleRowSelect}
+        page={page}
+        setPage={setPage}
+        totalPages={Math.ceil(data?.meta?.total / data?.meta?.limit) ?? 0}
+      />
     </div>
   );
 };

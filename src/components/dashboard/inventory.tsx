@@ -29,7 +29,7 @@ function Inventory({}: Props) {
     return matchesStatus && matchesSearch;
   });
 
-  console.log(filteredProducts);
+  // console.log(filteredProducts);
   const inventoryTabs = ["All", "Food & Breverages", "Linens"];
   const theader = [
     {

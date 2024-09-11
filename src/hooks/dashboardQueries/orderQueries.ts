@@ -10,7 +10,7 @@ import React from "react";
 function useOrderQueries() {
   // const [merchant_id, setMerchant_id] = React.useState("");
   const auth: any = useAtomValue(authAtom);
-  console.log(auth);
+  // console.log(auth);
   const [order_id, setOrder_id] = React.useState("");
   const queryClient = useQueryClient();
   const allOrders = useQuery({

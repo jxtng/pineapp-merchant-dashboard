@@ -40,10 +40,10 @@ function useInventoryQueries() {
     ) => {
       const response = await api.post<
         InventoryQueryTypes["inventory"]["response"]
-      >(
-        APIEndpoints.inventory.CREATE_INVENTORY_ITEM(auth?.merchant),
-        credentials
-      );
+      >(APIEndpoints.inventory.CREATE_INVENTORY_ITEM(auth?.merchant), {
+        ...credentials,
+        category: [],
+      });
       return response.data;
     },
     onError: (error: any) => {
@@ -76,7 +76,7 @@ function useInventoryQueries() {
   });
 
   const deleteInventory = useMutation({
-    mutationFn: async ( inventory_id: string ) => {
+    mutationFn: async (inventory_id: string) => {
       const response = await api.delete(
         APIEndpoints.inventory.DELETE_INVENTORY_ITEM({
           merchant_id: auth?.merchant,
@@ -128,10 +128,7 @@ function useInventoryQueries() {
       console.log(auth?.merchant);
       const response = await api.post<
         InventoryQueryTypes["inventoryCategory"]["response"]
-      >(
-        APIEndpoints.inventory.UPDATE_INVENTORY_ITEM(auth?.merchant),
-        credentials
-      );
+      >(APIEndpoints.inventory.CREATE_CATEGORY(auth?.merchant), credentials);
       return response.data;
     },
     onError: (error: any) => {

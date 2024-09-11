@@ -3,7 +3,8 @@
 import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import Table from "@/src/components/table/Table";
-import { categories, orderCard } from "@/src/utils/mockdata";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQuesries";
+import { categories } from "@/src/utils/mockdata";
 import Image from "next/image";
 import { useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
@@ -12,7 +13,9 @@ type Props = {};
 function Menu({}: Props) {
   const [filterOption, setFilterOption] = useState("Normal Menu");
   const [searchKeyword, setSearchKeyword] = useState("");
-  const filteredOrderCards = orderCard?.filter((list) => {
+  const { allProducts } = useProductQuesries();
+  console.log(allProducts.data);
+  const filteredOrderCards = allProducts?.data?.product?.filter((list: any) => {
     const matchesStatus =
       filterOption === "Normal Menu" ||
       filterOption === "" ||
@@ -20,7 +23,7 @@ function Menu({}: Props) {
 
     const matchesSearch =
       list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list?.order?.some((item) =>
+      list?.order?.some((item: any) =>
         item.item.toLowerCase().includes(searchKeyword.toLowerCase())
       );
 
@@ -87,7 +90,7 @@ function Menu({}: Props) {
           <Table
             headerClasses={"bg-transparent text-black"}
             columns={theader}
-            data={categories}
+            data={filteredOrderCards}
             selectableRows
             handleRowSelect={handleRowSelect}
           />

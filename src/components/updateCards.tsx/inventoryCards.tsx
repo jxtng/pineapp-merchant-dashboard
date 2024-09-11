@@ -23,22 +23,23 @@ export const InventoryCards = (props: Props) => {
   const handleNameToggleChange = () => {
     setToggle(!toggle);
   };
+  const { createNewInventory } = useInventoryQueries();
   const formik = useFormik({
     initialValues: {
-      inventory: {
-        payload: {
-          name: "",
-          category: "",
-          price: "",
-          description: "",
-          availability: false,
-          rating: "",
-        },
-      },
+      name: "",
+      category: [],
+      expected_revenue: 0,
+      description: "",
+      availability: false,
+      rating: 0,
+      price: 0,
+      inventory: 0,
+      image: "",
     },
     validationSchema: inventoryValidationSchema,
     onSubmit: (values) => {
-      console.log("Form submitted with values:", values);
+      console.log("Submitting:", values);
+      createNewInventory.mutate(values);
     },
   });
 
@@ -47,13 +48,7 @@ export const InventoryCards = (props: Props) => {
     formik.setFieldValue("image", base64String);
   };
   return (
-    <form
-      onSubmit={(e) => {
-        console.log("Form is being submitted");
-        formik.handleSubmit(e);
-      }}
-      className="flex flex-col gap-2"
-    >
+    <form onSubmit={formik.handleSubmit} className="flex flex-col gap-2">
       <ImageUploader
         className="mb-4 w-[239px] rounded-lg h-[273px]"
         apiImage=""
@@ -62,55 +57,101 @@ export const InventoryCards = (props: Props) => {
       />
 
       <PrimaryInput
-        name="inventory.payload.name"
+        name="name"
         placeholder="Product name"
         label="Product Name"
-        value={formik.values.inventory.payload.name}
+        value={formik.values.name}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
         error={
-          formik.touched.inventory?.payload?.name &&
-          formik.errors.inventory?.payload?.name
-            ? formik.errors.inventory?.payload?.name
+          formik.touched.name && formik.errors.name
+            ? formik.errors.name
             : undefined
         }
       />
       <Select
         onSelect={(option: { label: string; value: string }) => {
-          formik.setFieldValue("inventory.payload.category", option.value);
+          formik.setFieldValue("category", option.value);
         }}
         variant="coloured"
-        value={formik.values.inventory.payload.category}
+        value={formik.values.category}
         label="Inventory Category"
         placeholder="Select Inventory category"
         options={allCategories?.data?.categories || []}
         name="category"
-      />
-      <PrimaryInput
-        name="inventory.payload.price"
-        placeholder="NGN 300 per unit"
-        label="Price per unit"
-        value={formik.values.inventory.payload.price}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
         error={
-          formik.touched.inventory?.payload?.price &&
-          formik.errors.inventory?.payload?.price
-            ? formik.errors.inventory?.payload?.price
+          formik.touched.category && formik.errors.category
+            ? formik.errors.category
             : undefined
         }
       />
       <PrimaryInput
-        name="inventory.payload.description"
-        placeholder="Product description"
-        label="Product description"
-        value={formik.values.inventory.payload.description}
+        name="inventory"
+        placeholder=""
+        type="number"
+        label="Inventory"
+        value={formik.values.inventory}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
         error={
-          formik.touched.inventory?.payload?.name &&
-          formik.errors.inventory?.payload?.name
-            ? formik.errors.inventory?.payload?.name
+          formik.touched.inventory && formik.errors.inventory
+            ? formik.errors.inventory
+            : undefined
+        }
+      />
+      <PrimaryInput
+        name="price"
+        placeholder="NGN 300 per unit"
+        label="Price per unit"
+        type="number"
+        value={formik.values.price}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.price && formik.errors.price
+            ? formik.errors.price
+            : undefined
+        }
+      />
+
+      <PrimaryInput
+        name="expected_revenue"
+        placeholder=""
+        type="number"
+        label="Expected Revenue"
+        value={formik.values.expected_revenue}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.expected_revenue && formik.errors.expected_revenue
+            ? formik.errors.expected_revenue
+            : undefined
+        }
+      />
+      <PrimaryInput
+        name="rating"
+        placeholder=""
+        type="number"
+        label="Rating"
+        value={formik.values.rating}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.rating && formik.errors.rating
+            ? formik.errors.rating
+            : undefined
+        }
+      />
+      <PrimaryInput
+        name="description"
+        placeholder="Product description"
+        label="Product description"
+        value={formik.values.description}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.description && formik.errors.description
+            ? formik.errors.description
             : undefined
         }
       />
@@ -124,20 +165,6 @@ export const InventoryCards = (props: Props) => {
           true
         </div>
       </div>
-      <PrimaryInput
-        name="inventory.payload.price"
-        placeholder="NGN 300 per unit"
-        label="Price per unit"
-        value={formik.values.inventory.payload.price}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
-        error={
-          formik.touched.inventory?.payload?.price &&
-          formik.errors.inventory?.payload?.price
-            ? formik.errors.inventory?.payload?.price
-            : undefined
-        }
-      />
 
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button
