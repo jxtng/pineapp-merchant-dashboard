@@ -24,7 +24,7 @@ export default function Home() {
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<any>(null);
   const [activeView, setActiveView] = useState('main');
-  const { closeModal } = useModal();
+  const { isOpen, closeModal } = useModal();
   const stats = [
     {
       amount: 109935.9,
@@ -166,7 +166,7 @@ export default function Home() {
           </section>
         </>
       )}
-      <Modal onClose={closeModal}>
+      <Modal isOpen={isOpen} onClose={closeModal}>
         <SelectedItemModal selected={selected} />
       </Modal>
     </article>

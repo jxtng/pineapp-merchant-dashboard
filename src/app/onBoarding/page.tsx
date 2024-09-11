@@ -138,7 +138,7 @@ export default function OnboardingPage() {
         )}
       </Formik>
       {currentStep === 0 && isOpen && (
-        <Modal>
+        <Modal isOpen={isOpen}>
           <ModalCard onContinue={handleModalConfirm} onCancel={closeModal} />
         </Modal>
       )}

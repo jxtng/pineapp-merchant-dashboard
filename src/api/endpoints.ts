@@ -14,7 +14,6 @@ export const APIEndpoints = {
     MERCHANT_DASHBOARD: (merchant_id: string) =>
       `/merchants/${merchant_id}/dashboard`,
   },
-
   products: {
     GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT: (merchant_id: string) =>
       `/merchants/${merchant_id}/products/`,
@@ -48,7 +47,6 @@ export const APIEndpoints = {
       cat_id: string;
     }) => `/merchants/${merchant_id}/products/category/${cat_id}`,
   },
-
   merchantStaff: {
     STAFF: (merchant_id: string) => `/merchants/${merchant_id}/staff`,
     STAFF_ATTENDANCE_HISTORY: (staffId: string) =>
@@ -149,5 +147,8 @@ export const APIEndpoints = {
       merchant_id: string;
       order_id: string;
     }) => `/merchants/${merchant_id}/orders/${order_id}/invoice`,
+  },
+  superAdmin: {
+    MERCHANT_CATEGORY: '/merchants/category',
   },
 };

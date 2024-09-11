@@ -13,7 +13,7 @@ import { useGetInvoices } from '@/src/hooks/dashboardQueries/invoiceQueries';
 import Empty from '../Empty';
 
 const EInvoice = ({ role }: { role: string }) => {
-  const { openModal, closeModal } = useModal();
+  const { isOpen, openModal, closeModal } = useModal();
   const [page, setPage] = useState(0);
   const [inputValue, setInputValue] = useState('');
   const debouncedInputValue = useDebounce(inputValue, 700);
@@ -103,7 +103,7 @@ const EInvoice = ({ role }: { role: string }) => {
             <Pagination page={page} setPage={setPage} totalPages={totalPages} />
           )}
       </article>
-      <Modal onClose={closeModal}>
+      <Modal isOpen={isOpen} onClose={closeModal}>
         <SelectedItemModal selected={selected} hideTitle />
       </Modal>
     </>

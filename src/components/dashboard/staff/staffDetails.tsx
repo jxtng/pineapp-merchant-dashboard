@@ -20,7 +20,7 @@ const StaffDetails = () => {
   const router = useRouter();
   const pathname = usePathname();
   const setOpenSidebar = useSetAtom(sidebarOptionAtom);
-  const { closeModal, openModal } = useModal();
+  const { isOpen, closeModal, openModal } = useModal();
   const {
     singleStaff: { data, isError, isLoading, error },
   } = useSingleStaff(params?.staffId as string);
@@ -120,7 +120,7 @@ const StaffDetails = () => {
           </div>
         </section>
       )}
-      <Modal onClose={closeModal} className="max-w-lg">
+      <Modal isOpen={isOpen} onClose={closeModal} className="max-w-lg">
         <CgDanger size={'2x'} className="w-12 h-12 mx-auto text-red-500" />
         <div className="min-h-[20vh] grid place-items-center">
           <p>

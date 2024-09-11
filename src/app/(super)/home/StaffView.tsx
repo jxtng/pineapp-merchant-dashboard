@@ -1,12 +1,18 @@
-import { ChairmanStatCard } from '@/src/components/statCards/card';
 import downloadIcon from '@/src/assets/dashboardIcons/download-circle.svg';
 import Table from '@/src/components/table/Table';
 import { staffList } from '@/src/utils/mockdata';
 import { classNames } from '@/src/utils/function';
 import { useState } from 'react';
+import { ChairmanStatCard } from '@/src/components/statCards/card';
 import Select from '@/src/components/select/select';
 
-const StaffView = ({ selected }: { selected: Record<string, any> }) => {
+const StaffView = ({
+  selected,
+  fullView,
+}: {
+  selected: Record<string, any>;
+  fullView?: boolean;
+}) => {
   const [value, setValue] = useState({
     startDate: new Date(),
     endDate: new Date().setMonth(11),
@@ -81,43 +87,51 @@ const StaffView = ({ selected }: { selected: Record<string, any> }) => {
   ];
   return (
     <section>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 lg:grid-flow-col lg:grid-cols-fr gap-4 flex-wrap">
-        {stats.map((stat, i) => (
-          <ChairmanStatCard
-            // size="md"
-            key={i}
-            tag={stat.tag}
-            isMoney={stat.isMoney}
-            currency="₦"
-            icon={stat.icon}
-            amount={stat.amount}
-            tagSecondary={stat.tagSecondary}
-            amountSecondary={stat.amountSecondary}
-            date={stat.date}
-          />
-        ))}
-      </div>
+      {fullView && (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 lg:grid-flow-col lg:grid-cols-fr gap-4 flex-wrap">
+          {stats.map((stat, i) => (
+            <ChairmanStatCard
+              // size="md"
+              key={i}
+              tag={stat.tag}
+              isMoney={stat.isMoney}
+              currency="₦"
+              icon={stat.icon}
+              amount={stat.amount}
+              tagSecondary={stat.tagSecondary}
+              amountSecondary={stat.amountSecondary}
+              date={stat.date}
+            />
+          ))}
+        </div>
+      )}
       <>
         <div className="flex justify-between gap-10 items-center mt-10">
           <h2 className="text-green text-xl xxl:text-2xl font-bold">
             XYZ MALL STAFF LIST
           </h2>
-          <div>
-            <Select
-              name="merchant"
-              placeholder="Filter By"
-              options={[
-                { label: 'Active', value: 'active' },
-                { label: 'Deactivated', value: 'deactivated' },
-              ]}
-              icon={true}
-            />
-          </div>
+          {fullView ? (
+            <div>
+              <Select
+                name="merchant"
+                placeholder="Filter By"
+                options={[
+                  { label: 'Active', value: 'active' },
+                  { label: 'Deactivated', value: 'deactivated' },
+                ]}
+                icon={true}
+              />
+            </div>
+          ) : (
+            <button className="text-green cursor-pointer max-md:text-xs hover:text-green/50 ml-auto">
+              View More &gt;&gt;&gt;
+            </button>
+          )}
         </div>
         <Table
           headerClasses="bg-[#D0342C] text-white"
           columns={columns}
-          data={staffList}
+          data={staffList?.slice(0, 5)}
         />
       </>
     </section>
