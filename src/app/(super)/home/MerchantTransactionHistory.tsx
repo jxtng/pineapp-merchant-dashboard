@@ -1,5 +1,5 @@
 import Table from '@/src/components/table/Table';
-import { stores } from '@/src/utils/mockdata';
+import { useGetMerchantTax } from '@/src/hooks/dashboardQueries/useMerchantTax';
 import { useState } from 'react';
 
 const MerchantTransactionHistory = ({
@@ -10,12 +10,8 @@ const MerchantTransactionHistory = ({
   setView: (x: string) => void;
 }) => {
   const [page, setPage] = useState(0);
+  const merchantTax = useGetMerchantTax(page + 1);
   const columns = [
-    {
-      Header: 'SN',
-      accessor: 'sn',
-      Cell: (row: any) => <span>{row.id}</span>,
-    },
     {
       Header: 'Merchant Name',
       accessor: 'name',
@@ -28,24 +24,24 @@ const MerchantTransactionHistory = ({
       ),
     },
     {
-      Header: 'EoD Swipe(₦)',
+      Header: 'Volume(₦)',
       accessor: 'eod',
       Cell: (row: any) => (
-        <span className="text-[#344BFD] font-bold">{row.eod}</span>
+        <span className="text-[#344BFD] font-bold">{row.volume}</span>
       ),
     },
     {
-      Header: 'EoW Swipe(₦)',
+      Header: 'Amount(₦)',
       accessor: 'eow',
       Cell: (row: any) => (
-        <span className="text-light-green font-bold">{row.eow}</span>
+        <span className="text-light-green font-bold">{row.amount}</span>
       ),
     },
-    {
-      Header: 'C-TTIN ID',
-      accessor: 'tin',
-      Cell: (row: any) => <span className="font-bold">{row.tin}</span>,
-    },
+    // {
+    //   Header: 'C-TTIN ID',
+    //   accessor: 'tin',
+    //   Cell: (row: any) => <span className="font-bold">{row.tin}</span>,
+    // },
   ];
   return (
     <section className="mt-10 mb-6">
@@ -65,10 +61,19 @@ const MerchantTransactionHistory = ({
 
       <Table
         columns={columns}
-        data={isMainView ? stores : stores?.slice(0, 5)}
+        data={
+          isMainView
+            ? merchantTax?.data?.tax
+            : merchantTax?.data?.tax?.slice(0, 5)
+        }
         page={page}
         setPage={setPage}
-        totalPages={1}
+        totalPages={
+          Math.ceil(
+            merchantTax?.data?.meta?.total / merchantTax?.data?.meta?.limit
+          ) ?? 0
+        }
+        loading={merchantTax?.isLoading}
       />
     </section>
   );

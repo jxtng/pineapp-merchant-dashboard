@@ -179,7 +179,12 @@ export default function Home() {
               data={merchants?.data?.merchants ?? []}
               page={page}
               setPage={setPage}
-              totalPages={10}
+              totalPages={
+                Math.ceil(
+                  merchants?.data?.meta?.total / merchants?.data?.meta?.limit
+                ) ?? 0
+              }
+              loading={merchants?.isLoading}
             />
           </section>
         </>

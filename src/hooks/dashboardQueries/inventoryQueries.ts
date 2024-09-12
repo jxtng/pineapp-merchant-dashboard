@@ -9,7 +9,6 @@ import React from 'react';
 
 function useInventoryQueries() {
   const auth: any = useAtomValue(authAtom);
-  // const [merchant_id, setMerchant_id] = React.useState();
   const [inventory_id, setInventory_id] = React.useState('');
   const queryClient = useQueryClient();
 
@@ -163,3 +162,16 @@ function useInventoryQueries() {
 }
 
 export default useInventoryQueries;
+export const useGetInventories = (page: number = 1, query: string = '') => {
+  const auth: any = useAtomValue(authAtom);
+  return useQuery({
+    queryKey: ['allInventories', auth?.merchant, page, query],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.inventory.CREATE_INVENTORY_ITEM(auth?.merchant),
+        { params: { page, query } }
+      );
+      return response.data;
+    },
+  });
+};

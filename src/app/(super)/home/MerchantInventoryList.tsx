@@ -1,6 +1,6 @@
 import Table from '@/src/components/table/Table';
+import { useGetInventories } from '@/src/hooks/dashboardQueries/inventoryQueries';
 import { classNames } from '@/src/utils/function';
-import { products } from '@/src/utils/mockdata';
 import { useState } from 'react';
 
 const MerchantInventoryList = ({
@@ -11,6 +11,8 @@ const MerchantInventoryList = ({
   setView: (x: string) => void;
 }) => {
   const [page, setPage] = useState(0);
+  const allInventories = useGetInventories(page + 1);
+  console.log({ allInventories });
   const productColumns = [
     {
       Header: 'SN',
@@ -78,10 +80,20 @@ const MerchantInventoryList = ({
       <Table
         headerClasses="bg-[#D0342C] text-white"
         columns={productColumns}
-        data={isMainView ? products : products?.slice(0, 5)}
+        data={
+          isMainView
+            ? allInventories?.data?.inventory
+            : allInventories?.data?.inventory?.slice(0, 5)
+        }
         page={page}
         setPage={setPage}
-        totalPages={1}
+        totalPages={
+          Math.ceil(
+            allInventories?.data?.meta?.total /
+              allInventories?.data?.meta?.limit
+          ) ?? 0
+        }
+        loading={allInventories?.isLoading}
       />
     </section>
   );
