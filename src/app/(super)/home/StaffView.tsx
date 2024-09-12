@@ -9,10 +9,13 @@ import Select from '@/src/components/select/select';
 const StaffView = ({
   selected,
   fullView,
+  setView,
 }: {
+  setView: (x: string) => void;
   selected: Record<string, any>;
   fullView?: boolean;
 }) => {
+  const [page, setPage] = useState(0);
   const [value, setValue] = useState({
     startDate: new Date(),
     endDate: new Date().setMonth(11),
@@ -123,7 +126,10 @@ const StaffView = ({
               />
             </div>
           ) : (
-            <button className="text-green cursor-pointer max-md:text-xs hover:text-green/50 ml-auto">
+            <button
+              onClick={() => setView('staff')}
+              className="text-green cursor-pointer max-md:text-xs hover:text-green/50 ml-auto"
+            >
               View More &gt;&gt;&gt;
             </button>
           )}
@@ -131,7 +137,10 @@ const StaffView = ({
         <Table
           headerClasses="bg-[#D0342C] text-white"
           columns={columns}
-          data={staffList?.slice(0, 5)}
+          data={fullView ? staffList : staffList?.slice(0, 5)}
+          page={page}
+          setPage={setPage}
+          totalPages={1}
         />
       </>
     </section>

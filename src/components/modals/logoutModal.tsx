@@ -19,7 +19,7 @@ const LogoutModal = ({ isOpen, closeModal }: LogoutProps) => {
       window.localStorage.removeItem('auth');
     }
     notify('You have been logged out', { type: 'success' });
-    router.push('/login');
+    router.push('/sign-in');
     setTimeout(() => {
       router.refresh();
     }, 500);

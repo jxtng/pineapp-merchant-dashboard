@@ -7,7 +7,7 @@ import { useAtomValue } from 'jotai';
 export const useGetInvoices = (page: number = 1, query: string = '') => {
   const auth: any = useAtomValue(authAtom);
   return useQuery({
-    queryKey: ['invoices', page, query],
+    queryKey: ['invoices', auth?.merchant, page, query],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.order.GET_ALL_INVOICES(auth?.merchant),

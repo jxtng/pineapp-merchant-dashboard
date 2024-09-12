@@ -9,13 +9,14 @@ import {
 import { authAtom } from '@/src/store/authAtoms';
 import { OnboardingFormData } from '@/src/utils/formData';
 import { notify } from '@/src/utils/function';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSetAtom } from 'jotai';
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/navigation';
 import { getDecodedJwtToken } from './useDecodedJwtToken';
 
 const useAuthQueries = () => {
+  const queryClient = useQueryClient();
   const setAuth = useSetAtom(authAtom);
   const router = useRouter();
   const registerMutation = useMutation({
@@ -43,6 +44,7 @@ const useAuthQueries = () => {
       notify(data.message, { type: 'success' });
       Cookies.set('token', data.data.token);
       const decodedToken: any = getDecodedJwtToken(data.data.token);
+      console.log({ decodedToken });
       setAuth({ ...decodedToken, isAuthenticated: true });
 
       router.push(
@@ -89,6 +91,7 @@ const useAuthQueries = () => {
     },
     onError: (error) => {
       notify(error.message, { type: 'error' });
+      queryClient.invalidateQueries({ queryKey: ['merchants'] });
     },
     onSuccess: (data) => {
       notify(data.message, { type: 'success' });
@@ -112,7 +115,7 @@ function getRedirectUrl(type: string, staff_role?: string): string {
     return '/merchant';
   } else if (type === 'staff' && staff_role === 'admin') {
     return '/admin';
-  } else if (type === 'superadmin') {
+  } else if (type === 'super') {
     return '/home';
   } else {
     return '/';
