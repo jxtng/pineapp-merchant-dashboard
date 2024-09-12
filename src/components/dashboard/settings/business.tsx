@@ -1,126 +1,237 @@
-import editIcon from "@/src/assets/dashboardIcons/editIcon.svg";
-import logoImg2 from "@/src/assets/dashboardIcons/logo2.svg";
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Image from "next/image";
+import editIcon from '@/src/assets/dashboardIcons/editIcon.svg';
+import logoImg2 from '@/src/assets/dashboardIcons/logo2.svg';
+import { PrimaryButton } from '@/src/components/button/button';
+import { PrimaryInput } from '@/src/components/inputs/input';
+import { useMerchantProfile } from '@/src/hooks/dashboardQueries/useSettings';
+import { findDifferences } from '@/src/utils/function';
+import { Field, FieldProps, Form, Formik } from 'formik';
+import { isEmpty } from 'lodash';
+import Image from 'next/image';
+import Spinner from '../../spinner';
 type Props = {};
 
 export default function Business({}: Props) {
+  const { merchantDetails, updateBusinessInfoMutation } = useMerchantProfile();
+  const initialValues = {
+    name: merchantDetails?.data?.merchant?.name ?? '',
+    category: merchantDetails?.data?.merchant?.category ?? '',
+    location: merchantDetails?.data?.merchant?.location ?? '',
+    address: merchantDetails?.data?.merchant?.address ?? '',
+    cac: merchantDetails?.data?.merchant?.cac ?? '',
+    tin: merchantDetails?.data?.merchant?.tin ?? '',
+    number_of_staff: merchantDetails?.data?.merchant?.number_of_staff ?? '',
+    business_phone: merchantDetails?.data?.merchant?.business_phone ?? '',
+    phone_number: merchantDetails?.data?.merchant?.phone_number ?? '',
+    business_owner_name:
+      merchantDetails?.data?.merchant?.business_owner_name ?? '',
+    business_email: merchantDetails?.data?.merchant?.business_email ?? '',
+    image: merchantDetails?.data?.merchant?.image ?? '',
+    primary_color: merchantDetails?.data?.merchant?.primary_color ?? '',
+    secondary_color: merchantDetails?.data?.merchant?.secondary_color ?? '',
+    website_url: merchantDetails?.data?.merchant?.website_url ?? '',
+    facebook_url: merchantDetails?.data?.merchant?.facebook_url ?? '',
+    instagram_url: merchantDetails?.data?.merchant?.instagram_url ?? '',
+    twitter_url: merchantDetails?.data?.merchant?.twitter_url ?? '',
+    tiktok_url: merchantDetails?.data?.merchant?.tiktok_url ?? '',
+  };
+
+  const handleSubmit = async (values: any) => {
+    const updatePayload = findDifferences(values, initialValues);
+
+    if (!isEmpty(updatePayload)) {
+      updateBusinessInfoMutation.mutateAsync(updatePayload);
+    }
+  };
+  console.log({ merchantDetails });
   return (
     <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
       <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
-        Personal Information
+        Business Information
       </p>
-      <div className="my-4 w-full flex items-center justify-start gap-4 ">
-        <div className="relative w-fit">
-          <Image
-            src={editIcon}
-            alt="profile icon"
-            className="absolute bottom-[9px] right-[4px]"
-          />
-          <Image
-            src={logoImg2}
-            className="w-[141px] h-[141px]"
-            alt="profile icon"
-          />
-        </div>
+      <Formik
+        initialValues={initialValues}
+        onSubmit={handleSubmit}
+        enableReinitialize={true}
+      >
+        {({ resetForm, values }) => {
+          return (
+            <Form>
+              <div className="my-4 w-full flex items-center justify-start gap-4 ">
+                <div className="relative w-fit">
+                  <Image
+                    src={editIcon}
+                    alt="profile icon"
+                    className="absolute bottom-[9px] right-[4px]"
+                  />
+                  <Image
+                    src={logoImg2}
+                    className="w-[141px] h-[141px]"
+                    alt="profile icon"
+                  />
+                </div>
 
-        <div>
-          <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
-            Ntachi Osa
-          </p>
-          <p className="font-[300] lg:text-base text-sm  leading-[25.6px] text-[#333333] ">
-            Edith business name
-          </p>
-        </div>
-      </div>
-      <div className=" space-y-4">
-        <PrimaryInput
-          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
-          name="address"
-          placeholder="123 Street USA, Lion Building Enugu State."
-          type="text"
-          label="Business Physical Address"
-          labelVariant="plain"
-        />
-        <PrimaryInput
-          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
-          name="email"
-          placeholder="ntachiosa@gmail.com"
-          label="Business Email Address"
-          labelVariant="plain"
-        />
-        <PrimaryInput
-          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
-          name="webaddress"
-          placeholder="www.ntachiosa.com"
-          type="text"
-          label="Business Website Url"
-          labelVariant="plain"
-        />
-        <div className="grid grid-cols-2 gap-3">
-          <PrimaryInput
-            name="fbname"
-            labelVariant="coloured"
-            bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-            type="text"
-            label="Facebook Url"
-            placeholder="ntachi-osa"
-          />
+                <div>
+                  <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
+                    {values?.name}
+                  </p>
+                  <p className="font-[300] lg:text-base text-sm  leading-[25.6px] text-[#333333] ">
+                    Edith business name
+                  </p>
+                </div>
+              </div>
+              <div className=" space-y-4">
+                <Field name="address">
+                  {({ field, meta }: FieldProps) => (
+                    <PrimaryInput
+                      bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
+                      placeholder="123 Street USA, Lion Building Enugu State."
+                      type="text"
+                      label="Business Physical Address"
+                      labelVariant="plain"
+                      {...field}
+                      error={meta.touched && meta.error ? meta.error : ''}
+                    />
+                  )}
+                </Field>
 
-          <PrimaryInput
-            name="igname"
-            labelVariant="coloured"
-            bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-            type="text"
-            placeholder="ntachi-osa"
-            label="Instagram Url"
-          />
-          <PrimaryInput
-            name="twname"
-            labelVariant="coloured"
-            bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-            type="text"
-            placeholder="ntachi-osa"
-            label="Twitter Url"
-          />
-          <PrimaryInput
-            name="tiktokname"
-            labelVariant="coloured"
-            bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-            type="text"
-            label="Tiktok Url"
-            placeholder="ntachi-osa"
-          />
+                <Field name="business_email">
+                  {({ field, meta }: FieldProps) => (
+                    <PrimaryInput
+                      bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
+                      placeholder="ntachiosa@gmail.com"
+                      label="Business Email Address"
+                      labelVariant="plain"
+                      {...field}
+                      error={meta.touched && meta.error ? meta.error : ''}
+                    />
+                  )}
+                </Field>
 
-          <PrimaryInput
-            name="password"
-            labelVariant="coloured"
-            bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-            type="password"
-            label="New Password"
-          />
+                <Field name="website_url">
+                  {({ field, meta }: FieldProps) => (
+                    <PrimaryInput
+                      bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
+                      placeholder="www.ntachiosa.com"
+                      type="text"
+                      label="Business Website Url"
+                      labelVariant="plain"
+                      {...field}
+                      error={meta.touched && meta.error ? meta.error : ''}
+                    />
+                  )}
+                </Field>
 
-          <PrimaryInput
-            name="confirm_password"
-            labelVariant="coloured"
-            bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-            type="password"
-            label="Confirm Password"
-          />
-        </div>
-      </div>
-      <div className="flex gap-2 items-end my-12 justify-center  md:justify-end w-full">
-        <div className="flex gap-3 md:flex-row flex-col  items-center md:items-end w-fit h-auto">
-          <button className="underline whitespace-nowrap">
-            Discard Changes
-          </button>
+                <div className="grid grid-cols-2 gap-3">
+                  <Field name="facebook_url">
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        placeholder="ntachi-osa"
+                        type="text"
+                        label="Facebook Url"
+                        labelVariant="coloured"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ''}
+                      />
+                    )}
+                  </Field>
 
-          <PrimaryButton width="fit lg:h-[2.5rem] h-[2rem]">
-            Save Changes
-          </PrimaryButton>
-        </div>
-      </div>
+                  <Field name="instagram_url">
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        placeholder="ntachi-osa"
+                        type="text"
+                        label="Instagram Url"
+                        labelVariant="coloured"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ''}
+                      />
+                    )}
+                  </Field>
+
+                  <Field name="twitter_url">
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        placeholder="ntachi-osa"
+                        type="text"
+                        label="Twitter Url"
+                        labelVariant="coloured"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ''}
+                      />
+                    )}
+                  </Field>
+
+                  <Field name="tiktok_url">
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        placeholder="ntachi-osa"
+                        type="text"
+                        label="Tiktok Url"
+                        labelVariant="coloured"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ''}
+                      />
+                    )}
+                  </Field>
+
+                  <Field name="number_of_staff">
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        type="text"
+                        label="Number of Staff"
+                        labelVariant="coloured"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ''}
+                      />
+                    )}
+                  </Field>
+
+                  <Field name="business_phone">
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        type="text"
+                        label="Business Phone"
+                        labelVariant="coloured"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ''}
+                      />
+                    )}
+                  </Field>
+                </div>
+              </div>
+
+              <div className="flex gap-2 items-end my-12 justify-center  md:justify-end w-full">
+                <div className="flex gap-3 md:flex-row flex-col  items-center md:items-end w-fit h-auto">
+                  <button
+                    onClick={() => resetForm()}
+                    className="underline whitespace-nowrap"
+                  >
+                    Discard Changes
+                  </button>
+
+                  <PrimaryButton
+                    type="submit"
+                    disabled={updateBusinessInfoMutation?.isPending}
+                    width="fit lg:h-[2.5rem] h-[2rem]"
+                  >
+                    {updateBusinessInfoMutation?.isPending ? (
+                      <Spinner />
+                    ) : (
+                      'Save Changes'
+                    )}
+                  </PrimaryButton>
+                </div>
+              </div>
+            </Form>
+          );
+        }}
+      </Formik>
     </div>
   );
 }

@@ -2,16 +2,18 @@
 
 import downloadICon from '@/src/assets/dashboardIcons/download-circle.svg';
 import foodIcon from '@/src/assets/dashboardIcons/food.svg';
-import { categories, merchantCategories } from '@/src/utils/mockdata';
+import { merchantCategories } from '@/src/utils/mockdata';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { PrimaryInput } from '../inputs/input';
 import Select from '../select/select';
 import { ChairmanStatCard } from '../statCards/card';
 import Pagination from '../table/Pagination';
 import Table from '../table/Table';
 import { useGetMerchantTaxSummary } from '@/src/hooks/dashboardQueries/useMerchantTax';
+import { useGetInvoices } from '@/src/hooks/dashboardQueries/invoiceQueries';
+import useDebounce from '@/src/hooks/useDebounce';
 type Props = {};
 
 function Purchase({}: Props) {
@@ -21,7 +23,11 @@ function Purchase({}: Props) {
   });
   const [page, setPage] = useState(0);
   const { purchaseCardData, taxSummary } = useGetMerchantTaxSummary();
-  console.log({ purchaseCardData, taxSummary });
+
+  const [inputValue, setInputValue] = useState('');
+  const debouncedInputValue = useDebounce(inputValue, 700);
+  const { data, isLoading } = useGetInvoices(page + 1, debouncedInputValue);
+
   const theader = [
     {
       Header: 'Customer',
@@ -56,9 +62,11 @@ function Purchase({}: Props) {
       Cell: (row: any) => <p className=" font-[400]">{'Qrcode'}</p>,
     },
   ];
+
   const handleRowSelect = (selectedRows: any[]) => {
     console.log('Selected rows:', selectedRows);
   };
+
   return (
     <article className="flex-col flex gap-3 w-full">
       <section className="sm:grid-cols-2 w-full   lg:grid-cols-3 gap-4 flex-wrap grid">
@@ -103,7 +111,11 @@ function Purchase({}: Props) {
             />
           </div>
           <div>
-            <Pagination page={page} setPage={setPage} totalPages={10} />
+            <Pagination
+              page={page}
+              setPage={setPage}
+              totalPages={Math.ceil(data?.meta?.total / 20)}
+            />
           </div>
         </div>
         <div className="my-5 ">
@@ -118,6 +130,11 @@ function Purchase({}: Props) {
               type="search"
               placeholder="Search"
               name="search"
+              value={inputValue}
+              onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                setInputValue(e.target.value)
+              }
+              disabled={data?.meta?.total === 0}
             />
           </div>
           <div className="flex max-md:w-full gap-4">
@@ -132,9 +149,10 @@ function Purchase({}: Props) {
         <Table
           headerClasses={'bg-transparent text-black'}
           columns={theader}
-          data={categories}
+          data={data?.orders}
           selectableRows
           handleRowSelect={handleRowSelect}
+          loading={isLoading}
         />
       </div>
     </article>

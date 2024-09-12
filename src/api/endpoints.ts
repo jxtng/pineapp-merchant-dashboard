@@ -109,6 +109,8 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/orders/`,
     GET_ALL_INVOICES: (merchant_id: string) =>
       `/merchants/${merchant_id}/orders/invoices`,
+    GET_INVOICE_SUMMARY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/orders/summary`,
     GET_ORDER_DETAILS: ({
       merchant_id,
       order_id,
@@ -154,5 +156,10 @@ export const APIEndpoints = {
     MERCHANTS_TAX: (merchant_id: string) => `/merchants/${merchant_id}/tax`,
     MERCHANT_TAX_SUMMARY: (merchant_id: string) =>
       `/merchants/${merchant_id}/tax/summary`,
+  },
+  user: {
+    MY_PROFILE: '/users/me',
+    UPDATE_PROFILE: '/users/profile',
+    MY_BUSINESS: (merchant_id: string) => `/merchants/${merchant_id}`,
   },
 };

@@ -1,7 +1,20 @@
-import { PrimaryInput } from "@/src/components/inputs/input";
-import PurchaseHistoryCard from "@/src/components/statCards/purchaseHistoryCard";
+'use client';
+import Empty from '@/src/components/Empty';
+import { PrimaryInput } from '@/src/components/inputs/input';
+import Spinner from '@/src/components/spinner';
+import PurchaseHistoryCard from '@/src/components/statCards/purchaseHistoryCard';
+import { useGetMerchantTax } from '@/src/hooks/dashboardQueries/useMerchantTax';
+import useDebounce from '@/src/hooks/useDebounce';
+import { addCommasToNumber } from '@/src/utils/function';
+import dayjs from 'dayjs';
+import { isEmpty } from 'lodash';
+import { useState } from 'react';
 
 function PurchaseHistory() {
+  const [page, setPage] = useState(0);
+  const [inputValue, setInputValue] = useState('');
+  const debouncedInputValue = useDebounce(inputValue, 700);
+  const { data, isLoading } = useGetMerchantTax(page, debouncedInputValue);
   return (
     <div>
       <PrimaryInput
@@ -10,69 +23,32 @@ function PurchaseHistory() {
         size="sm"
         placeholder="search"
         bg="bg-[#FFFFF0]"
+        value={inputValue}
+        onChange={(e: any) => setInputValue(e.target.value)}
       />
-      {data.map((list, i) => (
-        <PurchaseHistoryCard
-          date={list.date}
-          text2={list.text2}
-          text={list.text}
-          time={list.time}
-          key={i}
-        />
-      ))}
+      {isLoading ? (
+        <div className="py-6">
+          <Spinner />
+        </div>
+      ) : isEmpty(data?.tax) ? (
+        <div className="py-6">
+          <Empty />
+        </div>
+      ) : (
+        data?.tax?.map((list: any) => (
+          <PurchaseHistoryCard
+            date={list.date}
+            text2={`#${addCommasToNumber(list.amount)}`}
+            text={`${list.name} - ${dayjs(list.date).format(
+              'MMMM DD, YYYY '
+            )} Purchase Tax`}
+            time={dayjs(list.date).format('hh:mm a')}
+            key={list._id}
+          />
+        ))
+      )}
     </div>
   );
 }
 
 export default PurchaseHistory;
-
-const data = [
-  {
-    text: "Ntachi Osa - June 16-july 2024 Purchase Tax",
-    text2: "#23,987,950",
-    date: "07/04/24",
-    time: "02:34pm",
-  },
-  {
-    text: "Ntachi Osa - June 16-july 2024 Purchase Tax",
-    text2: "#23,987,950",
-    date: "07/04/24",
-    time: "02:34pm",
-  },
-  {
-    text: "Ntachi Osa - June 16-july 2024 Purchase Tax",
-    text2: "#23,987,950",
-    date: "07/04/24",
-    time: "02:34pm",
-  },
-  {
-    text: "Ntachi Osa - June 16-july 2024 Purchase Tax",
-    text2: "#23,987,950",
-    date: "07/04/24",
-    time: "02:34pm",
-  },
-  {
-    text: "Ntachi Osa - June 16-july 2024 Purchase Tax",
-    text2: "#23,987,950",
-    date: "07/04/24",
-    time: "02:34pm",
-  },
-  {
-    text: "Ntachi Osa - June 16-july 2024 Purchase Tax",
-    text2: "#23,987,950",
-    date: "07/04/24",
-    time: "02:34pm",
-  },
-  {
-    text: "Ntachi Osa - June 16-july 2024 Purchase Tax",
-    text2: "#23,987,950",
-    date: "07/04/24",
-    time: "02:34pm",
-  },
-  {
-    text: "Ntachi Osa - June 16-july 2024 Purchase Tax",
-    text2: "#23,987,950",
-    date: "07/04/24",
-    time: "02:34pm",
-  },
-];

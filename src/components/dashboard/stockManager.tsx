@@ -12,7 +12,6 @@ function StockManager({}: Props) {
   const [page, setPage] = useState(0);
   const allInventories = useGetInventories(page + 1);
   const products = allInventories?.data?.inventory;
-  console.log({ products, allInventories });
   // console.log(allProducts?.data?.products);
   const [filterOption, setFilterOption] = useState('All');
   const [searchKeyword, setSearchKeyword] = useState('');
@@ -66,7 +65,9 @@ function StockManager({}: Props) {
       Header: 'Category',
       accessor: 'category',
       Cell: (row: any) => (
-        <p className="truncate max-w-[15rem]">{row?.category?.join(',')}</p>
+        <p className="truncate max-w-[15rem]">
+          {row?.category?.map((item: any) => item.name)?.join(', ')}
+        </p>
       ),
     },
     { Header: 'Unit Price', accessor: 'price' },

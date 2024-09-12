@@ -9,9 +9,15 @@ export const useGetMerchantTax = (page: number = 1, query: string = '') => {
   return useQuery({
     queryKey: ['allInventories', auth?.merchant, page, query],
     queryFn: async () => {
+      const params: any = {
+        page,
+      };
+      if (query) {
+        params.query = query;
+      }
       const response = await api.get(
         APIEndpoints.superAdmin.MERCHANTS_TAX(auth?.merchant),
-        { params: { page, query } }
+        { params }
       );
       return response.data;
     },
