@@ -3,31 +3,33 @@
 import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import Table from "@/src/components/table/Table";
-import useProductQuesries from "@/src/hooks/dashboardQueries/productQuesries";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import Image from "next/image";
+
 import { useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
-type Props = {};
 
-function Menu({}: Props) {
+function Menu() {
   const [filterOption, setFilterOption] = useState("Normal Menu");
   const [searchKeyword, setSearchKeyword] = useState("");
   const { allProducts } = useProductQuesries();
 
-  const filteredOrderCards = allProducts?.data?.products?.filter((list: any) => {
-    const matchesStatus =
-      filterOption === "Normal Menu" ||
-      filterOption === "" ||
-      list.status === filterOption;
+  const filteredOrderCards = allProducts?.data?.products?.filter(
+    (list: any) => {
+      const matchesStatus =
+        filterOption === "Normal Menu" ||
+        filterOption === "" ||
+        list.status === filterOption;
 
-    const matchesSearch =
-      list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list?.order?.some((item: any) =>
-        item.item.toLowerCase().includes(searchKeyword.toLowerCase())
-      );
+      const matchesSearch =
+        list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+        list?.order?.some((item: any) =>
+          item.item.toLowerCase().includes(searchKeyword.toLowerCase())
+        );
 
-    return matchesStatus && matchesSearch;
-  });
+      return matchesStatus && matchesSearch;
+    }
+  );
   const menuTabs = [
     "Normal Menu",
     "Special Deal",
@@ -78,7 +80,7 @@ function Menu({}: Props) {
     console.log("Selected rows:", selectedRows);
   };
 
-  console.log(allProducts?.data.products);
+  // console.log(allProducts?.data.products);
   return (
     <div>
       <MenuLayout

@@ -23,7 +23,7 @@ const PaySalaryTable = ({
   page: number;
   totalPages: number;
 }) => {
-  const { openModal, closeModal } = useModal();
+  const { isOpen, openModal, closeModal } = useModal();
   const [selected, setSelected] = useState<Record<string, any> | null>(null);
   const { payStaff } = useStaff();
   const handleRowSelect = (selectedRows: any[]) => {
@@ -92,7 +92,6 @@ const PaySalaryTable = ({
       Header: 'Status',
       accessor: 'status',
       Cell: (row: any) => {
-        console.log({ row: isPaymentMonthGreater(row) });
         return (
           <div className="text-center">
             {selected?._id === row?._id && payStaff.isPending ? (
@@ -122,7 +121,7 @@ const PaySalaryTable = ({
         handleRowSelect={handleRowSelect}
       />
 
-      <Modal onClose={handleClose}>
+      <Modal isOpen={isOpen} onClose={handleClose}>
         <SuccessBox closeModal={handleClose} text={successText} />
       </Modal>
     </div>

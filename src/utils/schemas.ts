@@ -47,3 +47,8 @@ export const newStaffSchema = Yup.object().shape({
   image: Yup.string(),
   role: Yup.string().required('Role is required'),
 });
+
+export const merchantCategorySchema = Yup.object().shape({
+  name: Yup.string().required('category name is required'),
+  tax_percentage: Yup.string().required('tax percentage is required'),
+});

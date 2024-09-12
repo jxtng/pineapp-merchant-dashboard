@@ -6,11 +6,8 @@ import Modal, { useModal } from '@/src/components/modals/modal';
 import Select from '@/src/components/select/select';
 import { ChairmanStatCard } from '@/src/components/statCards/card';
 import Table from '@/src/components/table/Table';
-import TCell from '@/src/components/table/TCell';
-import Thead from '@/src/components/table/Thead';
 import { merchantCategories, stores } from '@/src/utils/mockdata';
 import { useState } from 'react';
-import ReactPaginate from 'react-paginate';
 import SelectedItemModal from '@/src/components/modals/SelectedItemModal';
 import SuperAdminAnalyticsView from './superAdminAnalyticsView';
 import DashBoardDetails from './DashBoardDetails';
@@ -27,7 +24,7 @@ export default function Home() {
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<any>(null);
   const [activeView, setActiveView] = useState('main');
-  const { closeModal } = useModal();
+  const { isOpen, closeModal } = useModal();
   const stats = [
     {
       amount: 109935.9,
@@ -169,7 +166,7 @@ export default function Home() {
           </section>
         </>
       )}
-      <Modal onClose={closeModal}>
+      <Modal isOpen={isOpen} onClose={closeModal}>
         <SelectedItemModal selected={selected} />
       </Modal>
     </article>

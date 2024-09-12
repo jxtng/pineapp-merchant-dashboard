@@ -1,20 +1,22 @@
 import ActionsPopupModal from '@/src/components/modals/ActionsPopupModal';
 import Table from '@/src/components/table/Table';
-import useStaff, {
-  useGetStaff,
-} from '@/src/hooks/dashboardQueries/staffQueries';
+import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { IoMdEye } from 'react-icons/io';
-import Spinner from '../../spinner';
-import { useState } from 'react';
 
-const ManagementView = () => {
+const ManagementView = ({
+  allStaff,
+  page,
+  setPage,
+}: {
+  allStaff: any;
+  page: number;
+  setPage: (x: number) => void;
+}) => {
   const router = useRouter();
-  const [page, setPage] = useState<number>(0);
-
+  const { data, isLoading, isFetching } = allStaff;
   const { staffActiveStatus } = useStaff();
-  const { data, isLoading, isFetching } = useGetStaff(page + 1);
 
   const handleRowSelect = (selectedRows: any[]) => {
     console.log('Selected rows:', selectedRows);
@@ -35,7 +37,7 @@ const ManagementView = () => {
       return;
     }
   };
-  console.log({ data });
+
   const columns = [
     {
       Header: 'ID',
@@ -120,11 +122,6 @@ const ManagementView = () => {
   ];
   return (
     <div>
-      {(isLoading || isFetching) && (
-        <div className="w-full inset-0 absolute mx-auto mt-10">
-          <Spinner />
-        </div>
-      )}
       <Table
         headerClasses={'bg-transparent text-black'}
         columns={columns}
@@ -133,6 +130,7 @@ const ManagementView = () => {
         handleRowSelect={handleRowSelect}
         page={page}
         setPage={setPage}
+        loading={isLoading || isFetching}
         totalPages={Math.ceil(data?.meta?.total / data?.meta?.limit) ?? 0}
       />
     </div>

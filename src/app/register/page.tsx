@@ -8,7 +8,6 @@ import useAuth from '@/src/hooks/auth/useAuth';
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
-  console.log({ registerForm });
 
   return (
     <AuthLayout>

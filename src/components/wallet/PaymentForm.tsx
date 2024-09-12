@@ -4,13 +4,11 @@ import {
   InputLabel,
   MenuItem,
   Select,
-  SelectChangeEvent,
   TextField,
 } from '@mui/material';
 import { useFormik } from 'formik';
-import { useState } from 'react';
 import { PrimaryButton } from '../button/button';
-import { FaAngleDown, FaAngleRight, FaCheck } from 'react-icons/fa6';
+import { FaAngleDown, FaAngleRight } from 'react-icons/fa6';
 import Image from 'next/image';
 import noResult from '@/src/assets/no-results.svg';
 import Modal, { useModal } from '../modals/modal';
@@ -21,7 +19,7 @@ const PaymentForm = ({
 }: {
   setActiveView: (x: string) => void;
 }) => {
-  const { openModal, closeModal } = useModal();
+  const { isOpen, openModal, closeModal } = useModal();
 
   const formik = useFormik({
     initialValues: {
@@ -129,6 +127,7 @@ const PaymentForm = ({
         </div>
       </section>
       <Modal
+        isOpen={isOpen}
         onClose={() => {
           closeModal();
           setActiveView('wallet');

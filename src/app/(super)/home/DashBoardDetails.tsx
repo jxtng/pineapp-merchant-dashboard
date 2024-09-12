@@ -1,10 +1,6 @@
 import { PrimaryButton } from '@/src/components/button/button';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import Select from '@/src/components/select/select';
 import Table from '@/src/components/table/Table';
-import TCell from '@/src/components/table/TCell';
-import Thead from '@/src/components/table/Thead';
-import { merchantCategories, products, stores } from '@/src/utils/mockdata';
+import { products, stores } from '@/src/utils/mockdata';
 import { FaAngleLeft } from 'react-icons/fa6';
 import { useState } from 'react';
 import StaffView from './StaffView';
@@ -19,8 +15,7 @@ const DashBoardDetails = ({
   setActiveView: React.Dispatch<React.SetStateAction<string>>;
 }) => {
   const [view, setView] = useState('main');
-  const detailsToDisplay =
-    view === 'main' ? { account: secondaryDetails.account } : secondaryDetails;
+  const detailsToDisplay = secondaryDetails;
 
   const columns = [
     {
@@ -120,25 +115,19 @@ const DashBoardDetails = ({
         >
           <FaAngleLeft /> Go back
         </button>
-        {view !== 'ai' && view !== 'staff' && (
-          <div>
-            <PrimaryButton
-              variant="transparent"
-              onClick={() =>
-                view !== 'main' ? setView('staff') : setView('ai')
-              }
-            >
-              {view === 'main'
-                ? 'Click to Generate AI Analytics'
-                : 'View XYZ MALL Employees'}
+        {view !== 'ai' && (
+          <div className="flex items-center gap-4 py-3">
+            <PrimaryButton onClick={() => setView('ai')}>
+              View XYZ MALL Invoices
+            </PrimaryButton>
+            <PrimaryButton variant="transparent" onClick={() => setView('ai')}>
+              Click to Generate AI Analytics
             </PrimaryButton>
           </div>
         )}
       </div>
       {view === 'ai' ? (
         <GenerativeAi selected={selected} />
-      ) : view === 'staff' ? (
-        <StaffView selected={selected} />
       ) : (
         <>
           <h2 className="text-green text-xl xxl:text-2xl font-bold">
@@ -181,52 +170,43 @@ const DashBoardDetails = ({
                 ))}
               </div>
             </div>
-            {view === 'main' && (
+          </div>
+          <section className="mt-10 mb-6">
+            <div className="flex justify-between items-center">
+              <h3 className="text-xl xxl:text-2xl font-medium">
+                Inventory Details
+              </h3>
               <button
                 onClick={() => setView('details')}
                 className="text-green cursor-pointer max-md:text-xs hover:text-green/50 ml-auto"
               >
-                View More Details
+                View More &gt;&gt;&gt;
               </button>
-            )}
-          </div>
-
-          {view === 'details' && (
-            <h2 className="text-green text-xl xxl:text-2xl font-bold">
-              Product/Service Details
-            </h2>
-          )}
-          <Table
-            headerClasses="bg-[#D0342C] text-white"
-            columns={productColumns}
-            data={products}
-          />
-          {view === 'main' && (
-            <div>
-              <h3 className="text-xl xxl:text-2xl font-medium mt-10 mb-6">
-                Transaction
-              </h3>
-              <section className="flex items-center gap-4">
-                <div className="flex-1 w-full">
-                  <PrimaryInput
-                    variant="plain"
-                    type="search"
-                    placeholder="Search"
-                    name="search"
-                  />
-                </div>
-                <div className="">
-                  <Select
-                    name="merchant"
-                    placeholder="Merchant Category"
-                    options={merchantCategories}
-                    icon={true}
-                  />
-                </div>
-              </section>
-              <Table columns={columns} data={stores} />
             </div>
-          )}
+
+            <Table
+              headerClasses="bg-[#D0342C] text-white"
+              columns={productColumns}
+              data={products?.slice(0, 5)}
+            />
+          </section>
+
+          <div className="mt-10 mb-6">
+            <div className="flex justify-between items-center">
+              <h3 className="text-xl xxl:text-2xl font-medium">
+                Transaction History
+              </h3>
+              <button
+                onClick={() => setView('details')}
+                className="text-green cursor-pointer max-md:text-xs hover:text-green/50 ml-auto"
+              >
+                View More &gt;&gt;&gt;
+              </button>
+            </div>
+
+            <Table columns={columns} data={stores?.slice(0, 5)} />
+          </div>
+          <StaffView selected={selected} />
         </>
       )}
     </article>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import TCell from './TCell';
 import Thead from './Thead';
 import Pagination from './Pagination';
+import Spinner from '../spinner';
 
 interface Column {
   Header: string;
@@ -21,6 +22,7 @@ interface TableProps {
   totalPages?: number;
   page?: number;
   setPage?: (x: number) => void;
+  loading?: boolean;
 }
 const getNestedValue = (obj: any, path: string) => {
   return path.split('.').reduce((value, key) => value?.[key], obj);
@@ -38,6 +40,7 @@ const Table: React.FC<TableProps> = ({
   totalPages = 0,
   page = 0,
   setPage,
+  loading,
 }) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
 
@@ -93,47 +96,58 @@ const Table: React.FC<TableProps> = ({
                 ))}
               </tr>
             </thead>
-            <tbody
-              className={`${
-                tbodyClasses ?? 'divide-y  bg-white border border-green/[44%]'
-              }`}
-              //I deleted divide-green/[44%] from the classNAme because it makes the bottom row all green
-            >
-              {data?.map((row, rowIndex) => (
-                <tr
-                  key={rowIndex}
-                  className={
-                    rowIndex % 2 === 0
-                      ? 'bg-[#008B4D]/[4%] border-[#008B4D]/[40%] border-b-[1px]'
-                      : 'border-b-[1px] mt-[40px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]'
-                  }
-                >
-                  {selectableRows && (
-                    <TCell>
-                      <input
-                        type="checkbox"
-                        checked={selectedRows.includes(rowIndex)}
-                        onChange={() => handleSelectRow(rowIndex)}
-                      />
-                    </TCell>
-                  )}
-                  {columns?.map((column) => (
-                    <TCell
-                      key={column.accessor}
-                      className="px-6 py-4 text-sm whitespace-nowrap"
-                    >
-                      {column?.Cell
-                        ? column.Cell(row)
-                        : getNestedValue(row, column.accessor)}
-                    </TCell>
-                  ))}
+            {loading ? (
+              <tbody>
+                <tr>
+                  <td className={`row-span-[${columns?.length}]`}>
+                    <div className="w-full relative mx-auto mt-10">
+                      <Spinner />
+                    </div>
+                  </td>
                 </tr>
-              ))}
-            </tbody>
+              </tbody>
+            ) : (
+              <tbody
+                className={`${
+                  tbodyClasses ?? 'divide-y  bg-white border border-green/[44%]'
+                }`}
+              >
+                {data?.map((row, rowIndex) => (
+                  <tr
+                    key={rowIndex}
+                    className={
+                      rowIndex % 2 === 0
+                        ? 'bg-[#008B4D]/[4%] border-[#008B4D]/[40%] border-b-[1px]'
+                        : 'border-b-[1px] mt-[40px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]'
+                    }
+                  >
+                    {selectableRows && (
+                      <TCell>
+                        <input
+                          type="checkbox"
+                          checked={selectedRows.includes(rowIndex)}
+                          onChange={() => handleSelectRow(rowIndex)}
+                        />
+                      </TCell>
+                    )}
+                    {columns?.map((column) => (
+                      <TCell
+                        key={column.accessor}
+                        className="px-6 py-4 text-sm whitespace-nowrap"
+                      >
+                        {column?.Cell
+                          ? column.Cell(row)
+                          : getNestedValue(row, column.accessor)}
+                      </TCell>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            )}
           </table>
         </div>
       </div>
-      {totalPages > 1 && (
+      {totalPages > 1 && ((data?.length >= 20 && page === 0) || page > 0) && (
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       )}
     </>

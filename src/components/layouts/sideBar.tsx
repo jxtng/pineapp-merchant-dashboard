@@ -22,7 +22,6 @@ import { useEffect, useRef, useState } from 'react';
 
 import { sidebarAtom } from '@/src/store/uiAtoms';
 import { IoIosClose } from 'react-icons/io';
-import { useModal } from '../modals/modal';
 import LogoutModal from '../modals/logoutModal';
 interface SidebarLink {
   title: string;
@@ -41,7 +40,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
   const [currentPage, setCurrentPage] = useAtom(currentPageAtom);
   const [routeName, setRouteName] = useAtom<string>(routeNameAtom);
   const [sidebarLinks, setSidebarLinks] = useState<SidebarLink[]>([]);
-  const { closeModal, openModal } = useModal();
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     if (pathname) {
@@ -124,7 +123,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
                   currentPage === link.page ? 'bg-light-green' : '',
                   'md:w-full py-3 xxl:py-4 text-center px-2 rounded-lg hover:bg-light-green/80'
                 )}
-                onClick={() => (link.title === 'Logout' ? openModal() : {})}
+                onClick={() => (link.title === 'Logout' ? setIsOpen(true) : {})}
               >
                 <Link href={link.href}>
                   <div className="flex items-center flex-col text-xs xxl:text-base">
@@ -160,7 +159,10 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
           </p>
         </div>
       </aside>
-      <LogoutModal />
+      <LogoutModal
+        isOpen={isOpen}
+        closeModal={() => setIsOpen((prev) => !prev)}
+      />
     </>
   );
 };
@@ -176,9 +178,9 @@ const sidebarLinksList: SidebarLink[] = [
     divider: false,
   },
   {
-    title: 'e-Invoice',
-    href: '/e-invoice',
-    page: 'e-Invoice',
+    title: 'Merchant Category',
+    href: '/merchant-category',
+    page: 'Merchant Category',
     icon: eInvoice,
     divider: false,
   },
