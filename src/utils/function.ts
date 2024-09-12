@@ -113,3 +113,17 @@ export function isPaymentMonthGreater(row: any) {
 
   return paymentsMonth >= currentMonth;
 }
+
+
+
+const options: Intl.DateTimeFormatOptions = {
+  weekday: "long", // Full day of the week (e.g., "Wednesday")
+  year: "numeric", // Full numeric year (e.g., "2024")
+  month: "numeric", // Numeric month (e.g., "8" for August)
+  day: "numeric", // Day of the month (e.g., "28")
+  hour: "numeric", // Hour in 12-hour format
+  minute: "2-digit", // Minutes with two digits
+  hour12: true, // Display time in 12-hour format
+};
+
+export const formattedDate = new Date().toLocaleString("en-US", options);
