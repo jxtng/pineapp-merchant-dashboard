@@ -11,6 +11,7 @@ import Pagination from '../table/Pagination';
 import useDebounce from '@/src/hooks/useDebounce';
 import { useGetInvoices } from '@/src/hooks/dashboardQueries/invoiceQueries';
 import Empty from '../Empty';
+import Spinner from '../spinner';
 
 const EInvoice = ({ role }: { role: string }) => {
   const { isOpen, openModal, closeModal } = useModal();
@@ -18,7 +19,7 @@ const EInvoice = ({ role }: { role: string }) => {
   const [inputValue, setInputValue] = useState('');
   const debouncedInputValue = useDebounce(inputValue, 700);
   const [selected, setSelected] = useState<any>(null);
-  const { data } = useGetInvoices(page + 1, debouncedInputValue);
+  const { data, isLoading } = useGetInvoices(page + 1, debouncedInputValue);
   const stats = [
     {
       amount: 109935.9,
@@ -84,7 +85,11 @@ const EInvoice = ({ role }: { role: string }) => {
             </div>
           </div>
         </section>
-        {data?.orders?.length === 0 ? (
+        {isLoading ? (
+          <div className="my-4 w-full grid place-items-center ">
+            <Spinner />
+          </div>
+        ) : data?.orders?.length === 0 ? (
           <Empty />
         ) : (
           <section className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">

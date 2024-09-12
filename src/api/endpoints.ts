@@ -152,5 +152,7 @@ export const APIEndpoints = {
     MERCHANT_CATEGORY: '/merchants/category',
     MERCHANTS: '/merchants',
     MERCHANTS_TAX: (merchant_id: string) => `/merchants/${merchant_id}/tax`,
+    MERCHANT_TAX_SUMMARY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/tax/summary`,
   },
 };

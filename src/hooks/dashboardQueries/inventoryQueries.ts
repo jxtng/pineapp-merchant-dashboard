@@ -12,15 +12,6 @@ function useInventoryQueries() {
   const [inventory_id, setInventory_id] = React.useState('');
   const queryClient = useQueryClient();
 
-  const allInventories = useQuery({
-    queryKey: ['allInventories', auth?.merchant],
-    queryFn: async () => {
-      const response = await api.get(
-        APIEndpoints.inventory.CREATE_INVENTORY_ITEM(auth?.merchant)
-      );
-      return response.data;
-    },
-  });
   const singleInventory = useQuery({
     queryKey: ['singlInventory', auth?.merchant],
     queryFn: async () => {
@@ -39,17 +30,17 @@ function useInventoryQueries() {
     ) => {
       const response = await api.post<
         InventoryQueryTypes['inventory']['response']
-      >(APIEndpoints.inventory.CREATE_INVENTORY_ITEM(auth?.merchant), {
-        ...credentials,
-        category: [],
-      });
+      >(
+        APIEndpoints.inventory.CREATE_INVENTORY_ITEM(auth?.merchant),
+        credentials
+      );
       return response.data;
     },
     onError: (error: any) => {
       notify(error.message, { type: 'error' });
     },
     onSuccess: (data: InventoryQueryTypes['inventory']['response']) => {
-      notify(data.message, { type: 'success' });
+      notify('Inventory created successfully!', { type: 'success' });
       invalidateQueries();
     },
   });
@@ -119,6 +110,12 @@ function useInventoryQueries() {
       );
       return response.data;
     },
+    select: (data) => {
+      return data?.categories?.map((item: any) => ({
+        ...item,
+        label: item.name,
+      }));
+    },
   });
   const createCategory = useMutation({
     mutationFn: async (
@@ -134,7 +131,7 @@ function useInventoryQueries() {
       notify(error.message, { type: 'error' });
     },
     onSuccess: (data: InventoryQueryTypes['inventoryCategory']['response']) => {
-      notify(data.message, { type: 'success' });
+      notify('Category created successfully!', { type: 'success' });
       invalidateQueries();
     },
   });
@@ -149,7 +146,6 @@ function useInventoryQueries() {
     });
   };
   return {
-    allInventories,
     singleInventory,
     createNewInventory,
     deleteInventory,
@@ -162,15 +158,26 @@ function useInventoryQueries() {
 }
 
 export default useInventoryQueries;
+
 export const useGetInventories = (page: number = 1, query: string = '') => {
   const auth: any = useAtomValue(authAtom);
+
   return useQuery({
     queryKey: ['allInventories', auth?.merchant, page, query],
     queryFn: async () => {
+      const params: any = {
+        page,
+      };
+      if (query) {
+        params.query = query;
+      }
       const response = await api.get(
-        APIEndpoints.inventory.CREATE_INVENTORY_ITEM(auth?.merchant),
-        { params: { page, query } }
+        APIEndpoints.inventory.GET_ALL_INVENTORY(auth?.merchant),
+        {
+          params,
+        }
       );
+      console.log({ response });
       return response.data;
     },
   });
