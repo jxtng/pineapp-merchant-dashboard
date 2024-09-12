@@ -4,12 +4,17 @@ import { PrimaryInput } from '@/src/components/inputs/input';
 import Spinner from '@/src/components/spinner';
 import PurchaseHistoryCard from '@/src/components/statCards/purchaseHistoryCard';
 import { useGetMerchantTax } from '@/src/hooks/dashboardQueries/useMerchantTax';
+import useDebounce from '@/src/hooks/useDebounce';
 import { addCommasToNumber } from '@/src/utils/function';
 import dayjs from 'dayjs';
 import { isEmpty } from 'lodash';
+import { useState } from 'react';
 
 function PurchaseHistory() {
-  const { data, isLoading } = useGetMerchantTax();
+  const [page, setPage] = useState(0);
+  const [inputValue, setInputValue] = useState('');
+  const debouncedInputValue = useDebounce(inputValue, 700);
+  const { data, isLoading } = useGetMerchantTax(page, debouncedInputValue);
   return (
     <div>
       <PrimaryInput
@@ -18,6 +23,8 @@ function PurchaseHistory() {
         size="sm"
         placeholder="search"
         bg="bg-[#FFFFF0]"
+        value={inputValue}
+        onChange={(e: any) => setInputValue(e.target.value)}
       />
       {isLoading ? (
         <div className="py-6">

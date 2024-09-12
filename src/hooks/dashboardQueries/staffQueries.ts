@@ -264,13 +264,16 @@ export const useGetStaff = (page: number = 1, query: string = '') => {
   return useQuery({
     queryKey: ['allStaff', auth?.merchant, page, query],
     queryFn: async () => {
+      const params: any = {
+        page,
+      };
+      if (query) {
+        params.query = query;
+      }
       const response = await api.get(
         APIEndpoints.merchantStaff.STAFF(auth?.merchant),
         {
-          params: {
-            page,
-            query,
-          },
+          params,
         }
       );
       return response.data;

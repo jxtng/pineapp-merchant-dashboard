@@ -82,11 +82,14 @@ export const useMerchants = (page: number = 1, query: string = '') => {
   const merchants = useQuery({
     queryKey: ['merchants', page, query],
     queryFn: async () => {
+      const params: any = {
+        page,
+      };
+      if (query) {
+        params.query = query;
+      }
       const response = await api.get(APIEndpoints.superAdmin.MERCHANTS, {
-        params: {
-          page,
-          query,
-        },
+        params,
       });
       return response.data;
     },

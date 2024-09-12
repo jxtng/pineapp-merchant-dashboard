@@ -9,13 +9,16 @@ export const useGetInvoices = (page: number = 1, query: string = '') => {
   return useQuery({
     queryKey: ['invoices', auth?.merchant, page, query],
     queryFn: async () => {
+      const params: any = {
+        page,
+      };
+      if (query) {
+        params.query = query;
+      }
       const response = await api.get(
         APIEndpoints.order.GET_ALL_INVOICES(auth?.merchant),
         {
-          params: {
-            page,
-            query,
-          },
+          params,
         }
       );
       return response.data;
