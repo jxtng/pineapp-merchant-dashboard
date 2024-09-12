@@ -6,7 +6,7 @@ import SidebarOptions from '@/src/components/layouts/sidebarOptions';
 import Modal from '@/src/components/modals/modal';
 import Spinner from '@/src/components/spinner';
 import Table from '@/src/components/table/Table';
-import useMerchantCategory from '@/src/hooks/dashboardQueries/useMerchantCategory';
+import useMerchantCategory from '@/src/hooks/dashboardQueries/useMerchant';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
 import { findDifferences } from '@/src/utils/function';
 import { merchantCategorySchema } from '@/src/utils/schemas';

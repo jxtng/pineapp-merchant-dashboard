@@ -1,16 +1,32 @@
 'use client';
 
+import Empty from '@/src/components/Empty';
 import { PrimaryButton } from '@/src/components/button/button';
+import Spinner from '@/src/components/spinner';
 import BalanceCard from '@/src/components/wallet/BalanceCard';
 import PaymentForm from '@/src/components/wallet/PaymentForm';
+import { useGetMerchantTax } from '@/src/hooks/dashboardQueries/useMerchantTax';
+import { authAtom } from '@/src/store/authAtoms';
 import { addCommasToNumber } from '@/src/utils/function';
-import { recentTransactions } from '@/src/utils/mockdata';
+import dayjs from 'dayjs';
+import { useAtomValue } from 'jotai';
+import { isEmpty } from 'lodash';
 import { useState } from 'react';
 import { FaArrowRightLong } from 'react-icons/fa6';
 import { FaAngleDown } from 'react-icons/fa6';
 
 const PayeWallet = () => {
   const [activeView, setActiveView] = useState('wallet');
+  const auth: any = useAtomValue(authAtom);
+  const [page, setPage] = useState(0);
+
+  const merchantTax = useGetMerchantTax(page + 1);
+  const [time, setTime] = useState(() => dayjs()?.format('hh:mm'));
+
+  setInterval(() => {
+    setTime(dayjs()?.format('hh:mm'));
+  }, 5000);
+
   return (
     <article>
       <section className="bg-white rounded-lg max-w-[53.0625rem] px-6 py-5 flex-1 md:ml-[5%]">
@@ -18,10 +34,10 @@ const PayeWallet = () => {
           <>
             <div className="mb-12">
               <h2 className="text-3xl xxl:text-[2rem] leading-[2.625rem] font-semibold tracking-[2%] text-[#01002E]">
-                Welcome Chairman 👌🏼
+                Welcome {auth?.name} 👌🏼
               </h2>
               <span className="text-[#8C8C8C] text-sm">
-                18th June 2024 • 09:47
+                {dayjs()?.format('DD MMMM YYYY')} • {time}
               </span>
               <div
                 className="relative text-[0.8594rem] leading-[20.62px] w-max border border-[#712258] flex items-center
@@ -62,24 +78,32 @@ const PayeWallet = () => {
                   VIEW ALL
                 </span>
               </div>
-              {recentTransactions.map((item) => (
-                <div
-                  key={item.merchant}
-                  className="flex items-center justify-between pl-6 pr-[0.5625rem] py-4"
-                >
-                  <div className="flex flex-col">
-                    <span className="text-sm text-[#01002E] font-bold">
-                      {item.merchant}
-                    </span>
-                    <small className="text-xs text-[#A5A5A5]">
-                      {item.date}
-                    </small>
-                  </div>
-                  <div className="text-sm font-bold">
-                    #{addCommasToNumber(item.amount as unknown as number)}
-                  </div>
+              {merchantTax?.isLoading ? (
+                <Spinner />
+              ) : isEmpty(merchantTax?.data?.tax) ? (
+                <div className="py-3">
+                  <Empty />
                 </div>
-              ))}
+              ) : (
+                merchantTax?.data?.tax?.map((item: any) => (
+                  <div
+                    key={item._id}
+                    className="flex items-center justify-between pl-6 pr-[0.5625rem] py-4"
+                  >
+                    <div className="flex flex-col">
+                      <span className="text-sm text-[#01002E] font-bold">
+                        {item.name}
+                      </span>
+                      <small className="text-xs text-[#A5A5A5]">
+                        {dayjs(item.date).format('MMMM DD, YYYY ')}
+                      </small>
+                    </div>
+                    <div className="text-sm font-bold">
+                      #{addCommasToNumber(item.amount as unknown as number)}
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </>
         ) : (

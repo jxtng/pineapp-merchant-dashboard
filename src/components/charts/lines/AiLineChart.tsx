@@ -79,8 +79,8 @@ const Colorswitch = () => {
           y2={`${svgHeight}px`}
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0.3" stop-color="#50CD89" stop-opacity="0.4" />
-          <stop offset="0.9" stop-color="#E70000" stop-opacity="0.4" />
+          <stop offset="0.3" stopColor="#50CD89" stop-opacity="0.4" />
+          <stop offset="0.9" stopColor="#E70000" stop-opacity="0.4" />
         </linearGradient>
       </defs>
     </>

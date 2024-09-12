@@ -77,3 +77,31 @@ const useMerchantCategory = () => {
 };
 
 export default useMerchantCategory;
+
+export const useMerchants = (page: number = 1, query: string = '') => {
+  const merchants = useQuery({
+    queryKey: ['merchants', page, query],
+    queryFn: async () => {
+      const response = await api.get(APIEndpoints.superAdmin.MERCHANTS, {
+        params: {
+          page,
+          query,
+        },
+      });
+      return response.data;
+    },
+    staleTime: 1000 * 60 * 15, // 5 minutes
+    refetchInterval: 1000 * 60 * 15, // 5 minutes
+  });
+
+  // const createMerchant = useMutation({
+  //   mutationFn: async (credentials: any) => {
+  //     const response = await api.post<any>(APIEndpoints.superAdmin.MERCHANTS, credentials);
+  //     return response.data;
+  //   },
+  //   onError: (error: any) => {
+  //     notify(error.message, { type: 'error' });
+  //   },
+  //   onSuccess: ()
+  return { merchants };
+};

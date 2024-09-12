@@ -1,5 +1,5 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
+import api from '@/src/api/axios';
+import { APIEndpoints } from '@/src/api/endpoints';
 import {
   LoginPayload,
   LoginResponse,
@@ -9,13 +9,14 @@ import {
 import { authAtom } from '@/src/store/authAtoms';
 import { OnboardingFormData } from '@/src/utils/formData';
 import { notify } from '@/src/utils/function';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSetAtom } from 'jotai';
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/navigation';
 import { getDecodedJwtToken } from './useDecodedJwtToken';
 
 const useAuthQueries = () => {
+  const queryClient = useQueryClient();
   const setAuth = useSetAtom(authAtom);
   const router = useRouter();
   const registerMutation = useMutation({
@@ -25,11 +26,11 @@ const useAuthQueries = () => {
       return api.post(APIEndpoints.auth.REGISTER, credentials);
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: "success" });
-      router.push("/verify");
+      notify(data.message, { type: 'success' });
+      router.push('/verify');
     },
   });
   const loginMutation = useMutation({
@@ -37,12 +38,13 @@ const useAuthQueries = () => {
       return api.post(APIEndpoints.auth.LOGIN, credentials);
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: "success" });
-      Cookies.set("token", data.data.token);
+      notify(data.message, { type: 'success' });
+      Cookies.set('token', data.data.token);
       const decodedToken: any = getDecodedJwtToken(data.data.token);
+      console.log({ decodedToken });
       setAuth({ ...decodedToken, isAuthenticated: true });
 
       router.push(
@@ -64,11 +66,11 @@ const useAuthQueries = () => {
       return api.post(`${APIEndpoints.auth.VERIFY}/${phone_number}`, rest);
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: "success" });
-      router.push("/sign-in");
+      notify(data.message, { type: 'success' });
+      router.push('/sign-in');
     },
   });
   const logoutMutation = useMutation({
@@ -83,15 +85,16 @@ const useAuthQueries = () => {
     ): Promise<OnBoardingResponse> => {
       return api.post(APIEndpoints.auth.MERCHANTS, credentials, {
         headers: {
-          Authorization: `Bearer ${Cookies.get("token")}`,
+          Authorization: `Bearer ${Cookies.get('token')}`,
         },
       });
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
+      queryClient.invalidateQueries({ queryKey: ['merchants'] });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: "success" });
+      notify(data.message, { type: 'success' });
     },
   });
 
@@ -112,7 +115,7 @@ function getRedirectUrl(type: string, staff_role?: string): string {
     return '/merchant';
   } else if (type === 'staff' && staff_role === 'admin') {
     return '/admin';
-  } else if (type === 'superadmin') {
+  } else if (type === 'super') {
     return '/home';
   } else {
     return '/';

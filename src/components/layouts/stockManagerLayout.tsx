@@ -1,18 +1,18 @@
-import chicken from "@/src/assets/dashboardIcons/chicken.svg";
-import pizza from "@/src/assets/dashboardIcons/pizza.svg";
-import settingsIcon from "@/src/assets/dashboardIcons/settings2.svg";
-import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { useAtom } from "jotai";
-import Image from "next/image";
-import { ReactNode, useState } from "react";
-import { PrimaryButton } from "../button/button";
-import { NewCartegoryCard } from "../statCards/orderCard";
+import chicken from '@/src/assets/dashboardIcons/chicken.svg';
+import pizza from '@/src/assets/dashboardIcons/pizza.svg';
+import settingsIcon from '@/src/assets/dashboardIcons/settings2.svg';
+import useInventoryQueries from '@/src/hooks/dashboardQueries/inventoryQueries';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import { useAtom } from 'jotai';
+import Image from 'next/image';
+import { ReactNode, useState } from 'react';
+import { PrimaryButton } from '../button/button';
+import { NewCartegoryCard } from '../statCards/orderCard';
 import {
   InventoryCards,
   InventoryCategoryCards,
-} from "../updateCards.tsx/inventoryCards";
-import SidebarOptions from "./sidebarOptions";
+} from '../updateCards.tsx/inventoryCards';
+import SidebarOptions from './sidebarOptions';
 type HeaderProps = {
   setFilterOption: (option: string) => void;
   setSearchKeyword: (keyword: string) => void;
@@ -30,7 +30,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
-  const [sidebarTitle, setSidebarTitle] = useState("");
+  const [sidebarTitle, setSidebarTitle] = useState('');
   const { allCategories } = useInventoryQueries();
 
   return (
@@ -45,7 +45,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             size="sm"
             onClick={() => {
               setSidebarChildren(<InventoryCategoryCards />);
-              setSidebarTitle("Add New Category");
+              setSidebarTitle('Add New Category');
               setOpensideBar(true);
             }}
             variant="green"
@@ -58,10 +58,10 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
         {allCategories?.data?.categories?.map(({ items, i }: any) => (
           <NewCartegoryCard
             key={i}
-            icon={items.icon}
-            desc={items.desc}
-            status={items.status}
-            name={items.name}
+            icon={items?.icon}
+            desc={items?.desc}
+            status={items?.status}
+            name={items?.name}
           />
         ))}
       </div>
@@ -74,8 +74,8 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
               <button
                 className={`font-[500] text-[16px] leading-[24px] ${
                   filterOption === menu
-                    ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]"
-                    : ""
+                    ? 'border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]'
+                    : ''
                 }`}
                 key={index}
                 onClick={() => setFilterOption(menu)}
@@ -88,26 +88,28 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             </button>
           </div>
         </div>
-        <div className="flex w-full gap-2 lg:gap-4 my-5">
-          <input
-            placeholder="Search a name or Order"
-            type="search"
-            className="h-[52px] w-full px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
-            onChange={(e) => setSearchKeyword(e.target.value)}
-          />
-        </div>
-        <div className="flex whitespace-nowrap flex-row gap-3">
-          <div className="w-full lg:w-fit">
-            <PrimaryButton
-              variant="green"
-              onClick={() => {
-                setSidebarChildren(<InventoryCards />);
-                setSidebarTitle("Add New Stock Items");
-                setOpensideBar(true);
-              }}
-            >
-              Add New Stock Item
-            </PrimaryButton>
+        <div className="flex max-md:items-center gap-2 w-full">
+          <div className="flex w-full gap-2 lg:gap-4">
+            <input
+              placeholder="Search a name or Order"
+              type="search"
+              className="h-[52px] w-full px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
+              onChange={(e) => setSearchKeyword(e.target.value)}
+            />
+          </div>
+          <div className="flex whitespace-nowrap flex-row gap-3">
+            <div className="w-full lg:w-fit">
+              <PrimaryButton
+                variant="green"
+                onClick={() => {
+                  setSidebarChildren(<InventoryCards />);
+                  setSidebarTitle('Add New Stock Items');
+                  setOpensideBar(true);
+                }}
+              >
+                Add New Stock Item
+              </PrimaryButton>
+            </div>
           </div>
         </div>
       </div>
@@ -118,18 +120,18 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 };
 
 const fiterValue = [
-  { label: "Restaurants", value: "Restaurants" },
-  { label: "Pharmacy", value: "Pharmacy" },
-  { label: "Super Markets", value: "Super Markets" },
+  { label: 'Restaurants', value: 'Restaurants' },
+  { label: 'Pharmacy', value: 'Pharmacy' },
+  { label: 'Super Markets', value: 'Super Markets' },
 ];
 
 const categories = [
-  { icon: chicken, desc: "20", name: "Chicken", status: false },
+  { icon: chicken, desc: '20', name: 'Chicken', status: false },
 
-  { icon: pizza, desc: "20", name: "pizza", status: false },
-  { icon: pizza, desc: "20", name: "pizza", status: false },
-  { icon: pizza, desc: "20", name: "pizza", status: false },
-  { icon: pizza, desc: "20", name: "pizza", status: false },
-  { icon: pizza, desc: "20", name: "pizza", status: true },
-  { icon: pizza, desc: "20", name: "pizza", status: false },
+  { icon: pizza, desc: '20', name: 'pizza', status: false },
+  { icon: pizza, desc: '20', name: 'pizza', status: false },
+  { icon: pizza, desc: '20', name: 'pizza', status: false },
+  { icon: pizza, desc: '20', name: 'pizza', status: false },
+  { icon: pizza, desc: '20', name: 'pizza', status: true },
+  { icon: pizza, desc: '20', name: 'pizza', status: false },
 ];
