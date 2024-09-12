@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { PrimaryButton } from '@/src/components/button/button';
 import { PrimaryInput } from '@/src/components/inputs/input';
@@ -34,7 +34,7 @@ export default function Register() {
             registerForm.touched.phone_number &&
             !!registerForm.errors.phone_number
               ? registerForm.errors.phone_number
-              : ''
+              : ""
           }
         />
 
@@ -51,7 +51,7 @@ export default function Register() {
           error={
             registerForm.touched.password && !!registerForm.errors.password
               ? registerForm.errors.password
-              : ''
+              : ""
           }
         />
 
@@ -69,18 +69,20 @@ export default function Register() {
             registerForm.touched.confirmPassword &&
             !!registerForm.errors.confirmPassword
               ? registerForm.errors.confirmPassword
-              : ''
+              : ""
           }
         />
         <PrimaryButton
           disabled={!registerForm.isValid || registerForm.isSubmitting}
           type="submit"
           variant="green"
+          onClick={()=>console.log("yes")}
           size="sm"
         >
-          {registerMutation.isPending ? <Spinner /> : 'Register'}
+          {registerMutation.isPending ? <Spinner /> : "Register"}
         </PrimaryButton>
       </form>
     </AuthLayout>
   );
 }
+

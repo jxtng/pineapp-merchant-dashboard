@@ -1,36 +1,42 @@
 import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
 import { MerchantProductQueries } from "@/src/api/types";
+import { authAtom } from "@/src/store/authAtoms";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAtomValue } from "jotai";
+
 import React from "react";
 function useProductQuesries() {
-  const [merchant_id, setMerchant_id] = React.useState("");
+
   const [product_id, setProduct_id] = React.useState("");
   const queryClient = useQueryClient();
+  const auth: any = useAtomValue(authAtom);
 
   const allProducts = useQuery({
     queryKey: ["allProducts"],
     queryFn: async () => {
       const response = await api.get(
-        APIEndpoints.products.GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT(merchant_id)
+        APIEndpoints.products.GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT(
+          auth?.merchant
+        )
       );
       return response.data;
     },
   });
 
   const singleMerchantProduct = useQuery({
-    queryKey: ["singleMerchantProduct", merchant_id],
+    queryKey: ["singleMerchantProduct", auth?.merchant],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.products.GET_SINGLE_MERCHANT_PRODUCT({
-          merchant_id,
+          merchant_id: auth?.merchant,
           product_id,
         })
       );
       return response.data;
     },
-    enabled: !!merchant_id,
+    enabled: !!auth?.merchant,
   });
 
   const createNewProduct = useMutation({
@@ -39,7 +45,7 @@ function useProductQuesries() {
     ) => {
       const response = await api.post<
         MerchantProductQueries["product"]["response"]
-      >(APIEndpoints.products.CREATE_NEW_PRODUCTS(merchant_id), credentials);
+      >(APIEndpoints.products.CREATE_NEW_PRODUCTS(auth?.merchant), credentials);
       return response.data;
     },
     onError: (error: any) => {
@@ -58,7 +64,7 @@ function useProductQuesries() {
       const response = await api.put<
         MerchantProductQueries["product"]["response"]
       >(
-        APIEndpoints.products.UPDATE_PRODUCT_OF_A_MERCHANT(merchant_id),
+        APIEndpoints.products.UPDATE_PRODUCT_OF_A_MERCHANT(auth?.merchant),
         credentials
       );
       return response.data;
@@ -73,16 +79,10 @@ function useProductQuesries() {
   });
 
   const deleteProduct = useMutation({
-    mutationFn: async ({
-      merchant_id,
-      product_id,
-    }: {
-      merchant_id: string;
-      product_id: string;
-    }) => {
+    mutationFn: async (product_id: string) => {
       const response = await api.delete(
         APIEndpoints.products.DELETE_SINGLE_MERCHANT_PRODUCT({
-          merchant_id,
+          merchant_id: auth?.merchant,
           product_id,
         })
       );
@@ -103,7 +103,7 @@ function useProductQuesries() {
     ) => {
       const response = await api.post<
         MerchantProductQueries["category"]["response"]
-      >(APIEndpoints.products.CREATE_CATEGORY(merchant_id), credentials);
+      >(APIEndpoints.products.CREATE_CATEGORY(auth?.merchant), credentials);
       return response.data;
     },
     onError: (error: any) => {
@@ -115,16 +115,10 @@ function useProductQuesries() {
     },
   });
   const deleteCategory = useMutation({
-    mutationFn: async ({
-      merchant_id,
-      cat_id,
-    }: {
-      merchant_id: string;
-      cat_id: string;
-    }) => {
+    mutationFn: async (cat_id: string) => {
       const response = await api.delete(
         APIEndpoints.products.DELETE_CATEGORY({
-          merchant_id,
+          merchant_id: auth?.merchant,
           cat_id,
         })
       );
@@ -139,10 +133,10 @@ function useProductQuesries() {
     },
   });
   const categories = useQuery({
-    queryKey: ["allCategories", merchant_id],
+    queryKey: ["allCategories", auth?.merchant],
     queryFn: async () => {
       const response = await api.get(
-        APIEndpoints.products.CATEGORY(merchant_id)
+        APIEndpoints.products.CATEGORY(auth?.merchant)
       );
       return response.data;
     },
@@ -151,8 +145,8 @@ function useProductQuesries() {
   const invalidateQueries = () => {
     const queryKeysToInvalidate = [
       ["allProducts"],
-      ["singleMerchantProduct", merchant_id],
-      ["allCategories", merchant_id],
+      ["singleMerchantProduct", auth?.merchant],
+      ["allCategories", auth?.merchant],
     ];
     queryKeysToInvalidate.forEach((key) => {
       queryClient.invalidateQueries({ queryKey: key });
@@ -167,7 +161,6 @@ function useProductQuesries() {
     deleteProduct,
     deleteCategory,
     newProductCategory,
-    setMerchant_id,
     setProduct_id,
   };
 }
