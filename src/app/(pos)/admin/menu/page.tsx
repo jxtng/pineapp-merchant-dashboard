@@ -4,7 +4,6 @@ import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import Table from "@/src/components/table/Table";
 import useProductQuesries from "@/src/hooks/dashboardQueries/productQuesries";
-import { categories } from "@/src/utils/mockdata";
 import Image from "next/image";
 import { useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
@@ -14,8 +13,8 @@ function Menu({}: Props) {
   const [filterOption, setFilterOption] = useState("Normal Menu");
   const [searchKeyword, setSearchKeyword] = useState("");
   const { allProducts } = useProductQuesries();
-  console.log(allProducts.data);
-  const filteredOrderCards = allProducts?.data?.product?.filter((list: any) => {
+
+  const filteredOrderCards = allProducts?.data?.products?.filter((list: any) => {
     const matchesStatus =
       filterOption === "Normal Menu" ||
       filterOption === "" ||
@@ -35,14 +34,15 @@ function Menu({}: Props) {
     "New Year Special",
     "Dersert and Drinks",
   ];
+  console.log(allProducts);
   const theader = [
     {
       Header: "Product",
       accessor: "product",
       Cell: () => <Image src={foodIcon} alt="" />,
     },
-    { Header: "Product Name", accessor: "product_Name" },
-    { Header: "Item Id", accessor: "id" },
+    { Header: "Product Name", accessor: "name" },
+    { Header: "Item Id", accessor: "_id" },
     { Header: "Stock", accessor: "stock" },
     { Header: "Category", accessor: "category" },
     { Header: "Price", accessor: "price" },
@@ -77,6 +77,8 @@ function Menu({}: Props) {
   const handleRowSelect = (selectedRows: any[]) => {
     console.log("Selected rows:", selectedRows);
   };
+
+  console.log(allProducts?.data.products);
   return (
     <div>
       <MenuLayout

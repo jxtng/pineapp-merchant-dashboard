@@ -15,6 +15,7 @@ type Props = {};
 function NewOrder({}: Props) {
   const [filterOption, setFilterOption] = useState("All");
   const [searchKeyword, setSearchKeyword] = useState("");
+  const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
   const orderChoices = [
     "All",
     "Appetizer & Starter",
@@ -24,6 +25,23 @@ function NewOrder({}: Props) {
     "Drinks",
     "Beverages",
   ];
+  const handleItemClick = (item: Item) => {
+    setSelectedItems((prevItems) => {
+      const existingItem = prevItems.find((i) => i.name === item.name);
+
+      if (existingItem) {
+        // If the item is already in the list, increase its qty and update the price
+        return prevItems.map((i) =>
+          i.name === item.name
+            ? { ...i, qty: i.qty + 1, price: i.price * (i.qty + 1) }
+            : i
+        );
+      } else {
+        // Add the item to the list with initial qty 1
+        return [...prevItems, { ...item, qty: 1 }];
+      }
+    });
+  };
   return (
     <div>
       <OrderLayout
@@ -35,7 +53,7 @@ function NewOrder({}: Props) {
       >
         <div className="flex w-full lg:flex-row gap-y-4 flex-col">
           <div className="w-full  ">
-            <div className="w-full gap-3 flex flex-wrap items-start ">
+            <div className="w-full gap-3 flex  flex-wrap items-start ">
               {newOrder.map((items, i) => (
                 <NewCartegoryCard
                   key={i}
@@ -43,6 +61,7 @@ function NewOrder({}: Props) {
                   desc={items.desc}
                   name={items.name}
                   status={items.status}
+                  onClick={() => handleItemClick(items)}
                 />
               ))}
             </div>
@@ -62,7 +81,7 @@ function NewOrder({}: Props) {
             </div>
           </div>
 
-          <OrderTicket />
+          <OrderTicket selectedItems={selectedItems} />
         </div>
       </OrderLayout>
     </div>
@@ -70,15 +89,34 @@ function NewOrder({}: Props) {
 }
 
 export default NewOrder;
-
-const newOrder = [
-  { icon: chicken, desc: "20", name: "Chicken", status: false },
-  { icon: burga, desc: "20", name: "burga", status: true },
-  { icon: pizza, desc: "20", name: "pizza", status: true },
-  { icon: pizza, desc: "20", name: "pizza", status: false },
-  { icon: pizza, desc: "20", name: "pizza", status: false },
-  { icon: pizza, desc: "20", name: "pizza", status: false },
-  { icon: pizza, desc: "20", name: "pizza", status: false },
-  { icon: pizza, desc: "20", name: "pizza", status: true },
-  { icon: pizza, desc: "20", name: "pizza", status: false },
+type SelectedItem = {
+  name: string; // This would be the item name
+  qty: number; // Default to 1 on click
+  price: number; // Add a placeholder or dynamic price if available
+};
+interface Item {
+  icon: string;
+  name: string;
+  desc: string;
+  status: boolean;
+  qty: number;
+  price: number;
+}
+const newOrder: Item[] = [
+  {
+    icon: chicken,
+    desc: "20",
+    name: "Chicken",
+    status: false,
+    qty: 1,
+    price: 20,
+  },
+  { icon: burga, desc: "20", name: "burga", status: true, qty: 1, price: 15 },
+  { icon: pizza, desc: "20", name: "pizza", status: true, qty: 1, price: 12 },
+  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
+  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
+  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
+  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
+  { icon: pizza, desc: "20", name: "pizza", status: true, qty: 1, price: 12 },
+  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
 ];

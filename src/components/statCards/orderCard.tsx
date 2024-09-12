@@ -1,4 +1,3 @@
-import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import Image from "next/image";
 import { FaPen, FaTrash } from "react-icons/fa";
 
@@ -15,9 +14,6 @@ type OrderCardProps = {
 };
 
 const OrderCard = (props: OrderCardProps) => {
-  const { allOrders } = useOrderQueries();
-  const orders = allOrders?.data?.orders
-  // console.log(allOrders?.data.orders);
   return (
     <div className="h-[539px] p-[15px]  w-[300px] md:items-start items-center lg:w-[381px] font-manrope bg-[#008B4D]/[4%] border-[1px] border-[#008B4D] rounded-[10px]">
       <CardHeader name={props.name} status={props.status} />
@@ -128,7 +124,7 @@ const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
   ];
 
   const Thead = ["Qty", "Items", "Price"];
-  console.log(order);
+  // console.log(order);
   return (
     <div className="flex flex-col w-full">
       <div className="overflow-auto no-scrollbar h-[200px] ">
@@ -182,9 +178,13 @@ export const NewCartegoryCard: React.FC<{
   name?: string;
   desc?: string;
   status?: boolean;
-}> = ({ icon, name, desc, status }) => {
+  onClick?: React.MouseEventHandler<HTMLDivElement>;
+}> = ({ icon, name, desc, status, onClick }) => {
   return (
-    <div className="min-w-[48%] md:min-w-[152px] h-[146px] border-[1px] relative p-2 rounded-[10px] border-[#008B4D] ">
+    <div
+      onClick={onClick}
+      className="min-w-[48%] cursor-pointer md:min-w-[152px] h-[146px] border-[1px] relative p-2 rounded-[10px] border-[#008B4D] "
+    >
       {icon && (
         <Image src={icon} alt="icon" className="absolute top-2 right-2" />
       )}
@@ -238,13 +238,11 @@ export const CustomerCartegoryCard: React.FC<{
   );
 };
 
-export const OrderTicket: React.FC<{}> = ({}) => {
+export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
+  selectedItems,
+}) => {
   const theader = ["S/N", "Items", "QTY(pcs)", "Price"];
-  const stores: List[] = [
-    { item: "Chicken Parmesan", qty: 2, price: 55 },
-    { item: "Chicken Parmesan", qty: 2, price: 55 },
-    { item: "Chicken Parmesan", qty: 2, price: 55 },
-  ];
+
   return (
     <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
       <div className="text-white gap-2">
@@ -279,7 +277,7 @@ export const OrderTicket: React.FC<{}> = ({}) => {
           </div>
 
           <div className="w-full">
-            {stores.map((list, i) => {
+            {selectedItems?.map((list, i) => {
               console.log(list);
               return <ListCard key={i} i={i} list={list} />;
             })}
@@ -296,7 +294,7 @@ export const OrderTicket: React.FC<{}> = ({}) => {
   );
 };
 
-type List = { item: string; qty: number; price: number };
+type List = { name: string; qty: number; price: number };
 
 export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
   return (
@@ -306,7 +304,7 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
           {i !== undefined ? i + 1 : ""}
         </p>
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
-          {list.item}
+          {list.name}
         </p>
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
           {list.qty}

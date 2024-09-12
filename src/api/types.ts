@@ -110,19 +110,12 @@ export type MerchantProductQueries = {
   product: {
     payload: {
       name: string;
-      category: string[];
-      price: number;
-      availability: boolean;
-      rating: number;
-      reviews: {
-        user: string;
-        comment: string;
-        rating: number;
-      }[];
-
-      discount: string;
-      tags: any[];
+      description: string;
       merchant: string;
+      inventory: number;
+      // stock_available: number;
+      price: number;
+      image: string;
     };
     response: {
       success: boolean;
@@ -193,6 +186,25 @@ export type OrderQueryTypes = {
       discount: number;
       tax_percent: number;
       total: number;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+};
+
+export type ProductQueryTypes = {
+  product: {
+    payload: {
+      name: string;
+      description: string;
+      merchant: string;
+      inventory: number;
+      stock_available: number;
+      price: number;
+      image: string;
     };
     response: {
       success: boolean;

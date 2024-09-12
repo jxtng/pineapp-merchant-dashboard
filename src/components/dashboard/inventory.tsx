@@ -1,5 +1,4 @@
 "use client";
-import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { InventoryLayout } from "@/src/components/layouts/inventoryLayout";
 import Table from "@/src/components/table/Table";
 import useProductQuesries from "@/src/hooks/dashboardQueries/productQuesries";
@@ -29,21 +28,24 @@ function Inventory({}: Props) {
     return matchesStatus && matchesSearch;
   });
 
-  // console.log(filteredProducts);
+  console.log(filteredProducts);
   const inventoryTabs = ["All", "Food & Breverages", "Linens"];
   const theader = [
     {
       Header: "Product",
-      accessor: "",
-      Cell: () => <Image src={foodIcon} alt="" />,
+      accessor: "image",
+      Cell: ({ row }: any) => {
+        console.log(row);
+        return <Image src={row?.image} alt="" className="w-16 h-16" />;
+      },
     },
     {
       Header: "Product Name",
-      accessor: "",
+      accessor: "name",
       Cell: (row: any) => (
         <>
-          <p className=" font-[700] ">{row.product_Name}</p>
-          <p className=" font-[300] ">{row.desc}</p>
+          <p className=" font-[700] ">{row.name}</p>
+          <p className=" font-[300] ">{row.description}</p>
         </>
       ),
     },

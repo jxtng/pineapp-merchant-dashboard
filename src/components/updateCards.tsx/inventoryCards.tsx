@@ -38,7 +38,7 @@ export const InventoryCards = (props: Props) => {
     },
     validationSchema: inventoryValidationSchema,
     onSubmit: (values) => {
-      console.log("Submitting:", values);
+      // console.log("Submitting:", values);
       createNewInventory.mutate(values);
     },
   });
