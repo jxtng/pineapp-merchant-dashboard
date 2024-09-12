@@ -1,5 +1,11 @@
-import Image from 'next/image';
-import { FaPen, FaTrash } from 'react-icons/fa';
+import thumb from "@/src/assets/dashboardIcons/thumb.svg";
+import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
+import { authAtom } from "@/src/store/authAtoms";
+import { formattedDate } from "@/src/utils/function";
+import { useAtomValue } from "jotai";
+import Image from "next/image";
+import { FaPen, FaTrash } from "react-icons/fa";
+import Spinner from "../spinner";
 
 type OrderItems = {
   item: string;
@@ -14,6 +20,7 @@ type OrderCardProps = {
 };
 
 const OrderCard = (props: OrderCardProps) => {
+  const { deleteOrder } = useOrderQueries();
   return (
     <div className="h-[539px] p-[15px]  w-[300px] md:items-start items-center lg:w-[381px] font-manrope bg-[#008B4D]/[4%] border-[1px] border-[#008B4D] rounded-[10px]">
       <CardHeader name={props.name} status={props.status} />
@@ -69,13 +76,13 @@ const CardHeader: React.FC<{ status?: string; name?: string }> = ({
         <div className="flex flex-col items-end justify-end">
           <p
             className={` w-[66px] h-[28px] rounded-[5px] flex items-center justify-center text-center   ${
-              status === 'Ready'
-                ? 'bg-[#95F699]'
-                : status === 'In process'
-                ? 'bg-[#FFEDBE]'
-                : status === 'Cancelled'
-                ? 'bg-[#FFEDBE]'
-                : 'bg-[#B2E8FF]'
+              status === "Ready"
+                ? "bg-[#95F699]"
+                : status === "In process"
+                ? "bg-[#FFEDBE]"
+                : status === "Cancelled"
+                ? "bg-[#FFEDBE]"
+                : "bg-[#B2E8FF]"
             } text-[12px] font-[300] leading-[18px] p-2 whitespace-nowrap text-[#333333]`}
           >
             {status}
@@ -83,13 +90,13 @@ const CardHeader: React.FC<{ status?: string; name?: string }> = ({
           <div className="flex flex-row items-center justify-center gap-3">
             <div
               className={`rounded-full ${
-                status === 'Ready'
-                  ? 'bg-[#95F699]'
-                  : status === 'In process'
-                  ? 'bg-[#FFEDBE]'
-                  : status === 'Cancelled'
-                  ? 'bg-[#E70000]'
-                  : 'bg-[#B2E8FF]'
+                status === "Ready"
+                  ? "bg-[#95F699]"
+                  : status === "In process"
+                  ? "bg-[#FFEDBE]"
+                  : status === "Cancelled"
+                  ? "bg-[#E70000]"
+                  : "bg-[#B2E8FF]"
               }  w-[6px] h-[6px] `}
             />
             <p className="text-[12px] font-[300] leading-[18px] text-[#333333]">
@@ -113,14 +120,15 @@ const CardHeader: React.FC<{ status?: string; name?: string }> = ({
 };
 
 const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
+
   const tableData = [
     {
-      column2: 'Scrambled eggs with toast',
-      column3: 'Row 1 Col 3',
+      column2: "Scrambled eggs with toast",
+      column3: "Row 1 Col 3",
     },
-    { column2: 'Smoked Salmon Bagel', column3: 'Row 2 Col 3' },
-    { column2: 'Belgian Wlfles', column3: 'Row 3 Col 3' },
-    { column2: 'Classi Lemoniade', column3: 'Row 3 Col 3' },
+    { column2: "Smoked Salmon Bagel", column3: "Row 2 Col 3" },
+    { column2: "Belgian Wlfles", column3: "Row 3 Col 3" },
+    { column2: "Classi Lemoniade", column3: "Row 3 Col 3" },
   ];
 
   const Thead = ["Qty", "Items", "Price"];
@@ -207,10 +215,12 @@ export const NewCartegoryCard: React.FC<{
 };
 
 export const CustomerCartegoryCard: React.FC<{
+  decrememt?: React.MouseEventHandler<HTMLButtonElement>;
+  increment?: React.MouseEventHandler<HTMLButtonElement>;
   name?: string;
-  desc?: string;
+  description?: string;
   value?: number;
-}> = ({ name, desc, value }) => {
+}> = ({ name, description, value, decrememt, increment }) => {
   return (
     <div className="min-w-[48%] md:min-w-[152px] justify-between flex flex-col h-[146px] bg-[#008B4D]/[4%] border-[1px]  p-2 rounded-[10px] border-[#F17B3A] ">
       <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
@@ -222,15 +232,21 @@ export const CustomerCartegoryCard: React.FC<{
           {name}
         </p>
         <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
-          {desc}
+          {description}
         </p>
       </div>
       <div className="flex w-full gap-3 justify-end items-center">
-        <button className="text-white flex justify-center rounded-full items-center text-center  h-[19px]  bg-black w-[19px]">
+        <button
+          onClick={decrememt}
+          className="text-white flex justify-center rounded-full items-center text-center  h-[19px]  bg-black w-[19px]"
+        >
           -
         </button>
         {value}
-        <button className="text-white flex rounded-full justify-center items-center h-[19px] text-center  bg-[#008B4D] w-[19px]">
+        <button
+          onClick={increment}
+          className="text-white flex rounded-full justify-center items-center h-[19px] text-center  bg-[#008B4D] w-[19px]"
+        >
           +
         </button>
       </div>
@@ -242,6 +258,39 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   selectedItems,
 }) => {
   const theader = ["S/N", "Items", "QTY(pcs)", "Price"];
+  const auth: any = useAtomValue(authAtom);
+  const subtotal = selectedItems.reduce(
+    (total, item) => total + item.price * item.qty,
+    0
+  );
+
+  console.log(selectedItems);
+
+  const tax = subtotal * 0.05;
+
+  const total = subtotal + tax;
+  const { createOrder } = useOrderQueries();
+  const addOrder = () => {
+    const items = selectedItems.map((item) => ({
+      name: item.name,
+      quantity: item.qty,
+      price: item.price,
+
+      product: item?._id,
+    }));
+    const values = {
+      customer_name: auth?.name,
+      items: items,
+      sub_total: subtotal,
+      tax: tax,
+      discount: 0,
+      tax_percent: 5,
+      total: 1,
+    };
+    try {
+      createOrder.mutate(values);
+    } catch (error) {}
+  };
 
   return (
     <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
@@ -249,11 +298,9 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
         <p className="font-[500] text-[25px] leading-[37px]">
           Table 01 Invoice
         </p>
-        <p className="font-[400] text-[16px] leading-[24px]">Watson Joyce</p>
-        <p>Invoice ID: EF13425698790</p>
-        <p className="font-[400] text-[18px] leading-[24px]">
-          Wednesday, 28, 2024, 4:48pm
-        </p>
+        <p className="font-[400] text-[16px] leading-[24px]">{auth?.name}</p>
+        <p>Invoice ID: {auth.id}</p>
+        <p className="font-[400] text-[18px] leading-[24px]">{formattedDate}</p>
       </div>
       <div>
         <div className="w-full">
@@ -278,15 +325,34 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
 
           <div className="w-full">
             {selectedItems?.map((list, i) => {
-              console.log(list);
+              // console.log(list);
               return <ListCard key={i} i={i} list={list} />;
             })}
           </div>
         </div>
-        <div className="h-[697px] px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
-          <div className="flex justify-between w-full items-start">
-            <p>item</p>
-            <p className="w-full flex items-end">{'value'}</p>
+        <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
+          <div className=" justify-between space-y-4 font-normal text-base w-full items-start">
+            <p className=" w-full flex items-start justify-between text-green">
+              <p>Sub Total</p> <span>{subtotal}</span>
+            </p>
+            <p className=" w-full flex items-start justify-between text-green">
+              Purchase Tax <span>{tax.toFixed(3)}</span>
+            </p>
+            <hr className="my-15" />
+            <p className=" w-full flex items-start justify-between text-green">
+              <p>Total</p> <span>{total}</span>
+            </p>
+          </div>
+
+          <div className="items-center  absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
+            <Image src={thumb} alt="thumb" />
+            <button
+              disabled={createOrder.isPending || selectedItems?.length < 1}
+              onClick={addOrder}
+              className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A]"
+            >
+              {createOrder.isPending ? <Spinner /> : "Send To Kitchen"}
+            </button>
           </div>
         </div>
       </div>
@@ -294,25 +360,31 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   );
 };
 
-type List = { name: string; qty: number; price: number };
+type List = {
+  _id?: string;
+  name: string;
+  qty: number;
+  price: number;
+  product: string;
+};
 
 export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
   return (
     <div className="items-start mt-[10px] bg-[white] p-2 rounded-[10px] flex justify-between">
       <div className="flex flex-row gap-3">
         <p className="text-white rounded-full w-8 h-8 justify-center bg-[#008B4D] p-2 text-center flex items-center text-[14px] font-[400] leading-[21px]">
-          {i !== undefined ? i + 1 : ''}
+          {i !== undefined ? i + 1 : ""}
         </p>
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
           {list.name}
         </p>
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
-          {list.qty}
+          x {list.qty}
         </p>
       </div>
       <div className="flex items-end">
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
-          {list.price}
+          # {list.price}
         </p>
       </div>
     </div>
