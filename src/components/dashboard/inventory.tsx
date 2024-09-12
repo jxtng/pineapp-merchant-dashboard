@@ -36,7 +36,15 @@ function Inventory({}: Props) {
       Header: "Product",
       accessor: "image",
       Cell: (row: any) => {
-        return <Image src={row?.image} alt="" className="w-16 h-16" />;
+        return (
+          <Image
+            src={row.image}
+            alt="Profile"
+            width={27}
+            height={27}
+            className="object-cover h-full w-auto mx-auto"
+          />
+        );
       },
     },
     {

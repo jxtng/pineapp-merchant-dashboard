@@ -40,7 +40,15 @@ function Menu() {
     {
       Header: "Product",
       accessor: "product",
-      Cell: (row: any) => <Image src={row.image} alt="" />,
+      Cell: (row: any) => (
+        <Image
+          src={row.image}
+          alt="Profile"
+          width={27}
+          height={27}
+          className=""
+        />
+      ),
     },
     { Header: "Product Name", accessor: "name" },
     { Header: "Item Id", accessor: "_id" },

@@ -1,5 +1,9 @@
-import Image from 'next/image';
-import { FaPen, FaTrash } from 'react-icons/fa';
+import thumb from "@/src/assets/dashboardIcons/thumb.svg";
+import { authAtom } from "@/src/store/authAtoms";
+import { formattedDate } from "@/src/utils/function";
+import { useAtomValue } from "jotai";
+import Image from "next/image";
+import { FaPen, FaTrash } from "react-icons/fa";
 
 type OrderItems = {
   item: string;
@@ -69,13 +73,13 @@ const CardHeader: React.FC<{ status?: string; name?: string }> = ({
         <div className="flex flex-col items-end justify-end">
           <p
             className={` w-[66px] h-[28px] rounded-[5px] flex items-center justify-center text-center   ${
-              status === 'Ready'
-                ? 'bg-[#95F699]'
-                : status === 'In process'
-                ? 'bg-[#FFEDBE]'
-                : status === 'Cancelled'
-                ? 'bg-[#FFEDBE]'
-                : 'bg-[#B2E8FF]'
+              status === "Ready"
+                ? "bg-[#95F699]"
+                : status === "In process"
+                ? "bg-[#FFEDBE]"
+                : status === "Cancelled"
+                ? "bg-[#FFEDBE]"
+                : "bg-[#B2E8FF]"
             } text-[12px] font-[300] leading-[18px] p-2 whitespace-nowrap text-[#333333]`}
           >
             {status}
@@ -83,13 +87,13 @@ const CardHeader: React.FC<{ status?: string; name?: string }> = ({
           <div className="flex flex-row items-center justify-center gap-3">
             <div
               className={`rounded-full ${
-                status === 'Ready'
-                  ? 'bg-[#95F699]'
-                  : status === 'In process'
-                  ? 'bg-[#FFEDBE]'
-                  : status === 'Cancelled'
-                  ? 'bg-[#E70000]'
-                  : 'bg-[#B2E8FF]'
+                status === "Ready"
+                  ? "bg-[#95F699]"
+                  : status === "In process"
+                  ? "bg-[#FFEDBE]"
+                  : status === "Cancelled"
+                  ? "bg-[#E70000]"
+                  : "bg-[#B2E8FF]"
               }  w-[6px] h-[6px] `}
             />
             <p className="text-[12px] font-[300] leading-[18px] text-[#333333]">
@@ -115,12 +119,12 @@ const CardHeader: React.FC<{ status?: string; name?: string }> = ({
 const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
   const tableData = [
     {
-      column2: 'Scrambled eggs with toast',
-      column3: 'Row 1 Col 3',
+      column2: "Scrambled eggs with toast",
+      column3: "Row 1 Col 3",
     },
-    { column2: 'Smoked Salmon Bagel', column3: 'Row 2 Col 3' },
-    { column2: 'Belgian Wlfles', column3: 'Row 3 Col 3' },
-    { column2: 'Classi Lemoniade', column3: 'Row 3 Col 3' },
+    { column2: "Smoked Salmon Bagel", column3: "Row 2 Col 3" },
+    { column2: "Belgian Wlfles", column3: "Row 3 Col 3" },
+    { column2: "Classi Lemoniade", column3: "Row 3 Col 3" },
   ];
 
   const Thead = ["Qty", "Items", "Price"];
@@ -207,10 +211,12 @@ export const NewCartegoryCard: React.FC<{
 };
 
 export const CustomerCartegoryCard: React.FC<{
+  decrememt?: React.MouseEventHandler<HTMLButtonElement>;
+  increment?: React.MouseEventHandler<HTMLButtonElement>;
   name?: string;
   desc?: string;
   value?: number;
-}> = ({ name, desc, value }) => {
+}> = ({ name, desc, value, decrememt, increment }) => {
   return (
     <div className="min-w-[48%] md:min-w-[152px] justify-between flex flex-col h-[146px] bg-[#008B4D]/[4%] border-[1px]  p-2 rounded-[10px] border-[#F17B3A] ">
       <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
@@ -226,11 +232,17 @@ export const CustomerCartegoryCard: React.FC<{
         </p>
       </div>
       <div className="flex w-full gap-3 justify-end items-center">
-        <button className="text-white flex justify-center rounded-full items-center text-center  h-[19px]  bg-black w-[19px]">
+        <button
+          onClick={decrememt}
+          className="text-white flex justify-center rounded-full items-center text-center  h-[19px]  bg-black w-[19px]"
+        >
           -
         </button>
         {value}
-        <button className="text-white flex rounded-full justify-center items-center h-[19px] text-center  bg-[#008B4D] w-[19px]">
+        <button
+          onClick={increment}
+          className="text-white flex rounded-full justify-center items-center h-[19px] text-center  bg-[#008B4D] w-[19px]"
+        >
           +
         </button>
       </div>
@@ -242,18 +254,18 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   selectedItems,
 }) => {
   const theader = ["S/N", "Items", "QTY(pcs)", "Price"];
+  const auth: any = useAtomValue(authAtom);
 
+  console.log(auth);
   return (
     <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
       <div className="text-white gap-2">
         <p className="font-[500] text-[25px] leading-[37px]">
           Table 01 Invoice
         </p>
-        <p className="font-[400] text-[16px] leading-[24px]">Watson Joyce</p>
-        <p>Invoice ID: EF13425698790</p>
-        <p className="font-[400] text-[18px] leading-[24px]">
-          Wednesday, 28, 2024, 4:48pm
-        </p>
+        <p className="font-[400] text-[16px] leading-[24px]">{auth?.name}</p>
+        <p>Invoice ID: {auth.id}</p>
+        <p className="font-[400] text-[18px] leading-[24px]">{formattedDate}</p>
       </div>
       <div>
         <div className="w-full">
@@ -278,15 +290,30 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
 
           <div className="w-full">
             {selectedItems?.map((list, i) => {
-              console.log(list);
+              // console.log(list);
               return <ListCard key={i} i={i} list={list} />;
             })}
           </div>
         </div>
         <div className="h-[697px] px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
-          <div className="flex justify-between w-full items-start">
-            <p>item</p>
-            <p className="w-full flex items-end">{'value'}</p>
+          <div className=" justify-between w-full items-start">
+            <p className=" w-full flex items-start justify-between text-green">
+              <p>Discount</p>{" "}
+              <span className="w-full justify-end items-end">0</span>
+            </p>
+            <p className=" w-full flex items-start justify-between text-green">
+              <p>Sub Total</p> <span>0</span>
+            </p>
+            <p className=" w-full flex items-start justify-between text-green">
+              Purchase Tax <span>0</span>
+            </p>
+            <p className=" w-full items-start justify-between text-green">
+              Total <span>0</span>
+            </p>
+          </div>
+          <div className="items-center w-full ">
+            <Image src={thumb} alt="thumb" />
+            <button>Send To Kitchen</button>
           </div>
         </div>
       </div>
@@ -301,18 +328,18 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
     <div className="items-start mt-[10px] bg-[white] p-2 rounded-[10px] flex justify-between">
       <div className="flex flex-row gap-3">
         <p className="text-white rounded-full w-8 h-8 justify-center bg-[#008B4D] p-2 text-center flex items-center text-[14px] font-[400] leading-[21px]">
-          {i !== undefined ? i + 1 : ''}
+          {i !== undefined ? i + 1 : ""}
         </p>
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
           {list.name}
         </p>
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
-          {list.qty}
+          x {list.qty}
         </p>
       </div>
       <div className="flex items-end">
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
-          {list.price}
+          # {list.price}
         </p>
       </div>
     </div>

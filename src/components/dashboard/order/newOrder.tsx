@@ -5,7 +5,6 @@ import pizza from "@/src/assets/dashboardIcons/pizza.svg";
 import { OrderLayout } from "@/src/components/layouts/orderLatout";
 import {
   CustomerCartegoryCard,
-  NewCartegoryCard,
   OrderTicket,
 } from "@/src/components/statCards/orderCard";
 import { useState } from "react";
@@ -30,18 +29,35 @@ function NewOrder({}: Props) {
       const existingItem = prevItems.find((i) => i.name === item.name);
 
       if (existingItem) {
-        // If the item is already in the list, increase its qty and update the price
         return prevItems.map((i) =>
           i.name === item.name
             ? { ...i, qty: i.qty + 1, price: i.price * (i.qty + 1) }
             : i
         );
       } else {
-        // Add the item to the list with initial qty 1
         return [...prevItems, { ...item, qty: 1 }];
       }
     });
   };
+
+  const handleItemDecrement = (item: Item) => {
+    setSelectedItems((prevItems) => {
+      const existingItem = prevItems.find((i) => i.name === item.name);
+
+      if (existingItem && existingItem.qty > 1) {
+        return prevItems.map((i) =>
+          i.name === item.name
+            ? { ...i, qty: i.qty - 1, price: i.price / i.qty }
+            : i
+        );
+      } else if (existingItem && existingItem.qty === 1) {
+        return prevItems.filter((i) => i.name !== item.name);
+      } else {
+        return prevItems;
+      }
+    });
+  };
+
   return (
     <div>
       <OrderLayout
@@ -53,7 +69,7 @@ function NewOrder({}: Props) {
       >
         <div className="flex w-full lg:flex-row gap-y-4 flex-col">
           <div className="w-full  ">
-            <div className="w-full gap-3 flex  flex-wrap items-start ">
+            {/* <div className="w-full gap-3 flex  flex-wrap items-start ">
               {newOrder.map((items, i) => (
                 <NewCartegoryCard
                   key={i}
@@ -64,7 +80,7 @@ function NewOrder({}: Props) {
                   onClick={() => handleItemClick(items)}
                 />
               ))}
-            </div>
+            </div> */}
             <div className="mt-[50px]">
               <p className="font-[500] my-4 text-[25px] leading-[37.5px] text-[#333333]">
                 Place Order for Customer
@@ -75,6 +91,8 @@ function NewOrder({}: Props) {
                     key={i}
                     desc={items.desc}
                     name={items.name}
+                    decrememt={() => handleItemDecrement(items)}
+                    increment={() => handleItemClick(items)}
                   />
                 ))}
               </div>
