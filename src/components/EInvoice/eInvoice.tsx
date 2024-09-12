@@ -9,7 +9,10 @@ import SelectedItemModal from '../modals/SelectedItemModal';
 import { ChangeEvent, useState } from 'react';
 import Pagination from '../table/Pagination';
 import useDebounce from '@/src/hooks/useDebounce';
-import { useGetInvoices } from '@/src/hooks/dashboardQueries/invoiceQueries';
+import {
+  useGetInvoiceSummary,
+  useGetInvoices,
+} from '@/src/hooks/dashboardQueries/invoiceQueries';
 import Empty from '../Empty';
 import Spinner from '../spinner';
 
@@ -20,21 +23,23 @@ const EInvoice = ({ role }: { role: string }) => {
   const debouncedInputValue = useDebounce(inputValue, 700);
   const [selected, setSelected] = useState<any>(null);
   const { data, isLoading } = useGetInvoices(page + 1, debouncedInputValue);
+  const invoiceSummary = useGetInvoiceSummary();
+  console.log({ invoiceSummary });
   const stats = [
     {
-      amount: 109935.9,
-      date: '20 June 2024',
-      tag: 'Daily Commissions Remittance',
+      amount: invoiceSummary?.data?.summary?.totalSales,
+
+      tag: 'Total Sales',
     },
     {
-      amount: 7209935.9,
-      date: 'June 17th - June 23rd',
-      tag: 'Weekly Commissions Remittance',
+      amount: invoiceSummary?.data?.summary?.totalOrders,
+
+      tag: 'Total Orders',
     },
     {
-      amount: 24209935.9,
-      date: 'June 2024',
-      tag: 'Monthly Commissions Remittance',
+      amount: invoiceSummary?.data?.summary?.averageOrderValue,
+
+      tag: 'Average Order Value',
     },
   ];
   const handleOpenDetails = (details: any) => {
@@ -53,7 +58,6 @@ const EInvoice = ({ role }: { role: string }) => {
               currency="₦"
               icon={downloadIcon}
               amount={stat.amount}
-              date={stat.date}
             />
           ))}
         </section>

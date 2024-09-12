@@ -1,6 +1,5 @@
 import booking from '@/src/assets/dashboardIcons/booking.svg';
 import HomeIcon from '@/src/assets/dashboardIcons/dashboard-fill.svg';
-import fileFill from '@/src/assets/dashboardIcons/file.svg';
 import foodIcon from '@/src/assets/dashboardIcons/food-menu.svg';
 import invoice from '@/src/assets/dashboardIcons/invoice.svg';
 import logout from '@/src/assets/dashboardIcons/logout.svg';
@@ -52,13 +51,13 @@ export const adminSidebarLinksList = [
     icon: peopleFill,
     divider: true,
   },
-  {
-    title: 'Report',
-    href: '/admin/reports',
-    icon: fileFill,
-    page: 'Report',
-    divider: true,
-  },
+  // {
+  //   title: 'Report',
+  //   href: '/admin/reports',
+  //   icon: fileFill,
+  //   page: 'Report',
+  //   divider: true,
+  // },
   {
     title: 'Settings',
     href: '/admin/settings',
@@ -110,13 +109,13 @@ export const merchantSidebarLinksList = [
     icon: peopleFill,
     divider: true,
   },
-  {
-    title: 'Report',
-    href: '/merchant/reports',
-    page: 'Report',
-    icon: fileFill,
-    divider: true,
-  },
+  // {
+  //   title: 'Report',
+  //   href: '/merchant/reports',
+  //   page: 'Report',
+  //   icon: fileFill,
+  //   divider: true,
+  // },
   {
     title: 'Settings',
     href: '/merchant/settings',

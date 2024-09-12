@@ -26,3 +26,17 @@ export const useGetInvoices = (page: number = 1, query: string = '') => {
     placeholderData: keepPreviousData,
   });
 };
+
+export const useGetInvoiceSummary = () => {
+  const auth: any = useAtomValue(authAtom);
+  return useQuery({
+    queryKey: ['invoice summary', auth?.merchant],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.order.GET_INVOICE_SUMMARY(auth?.merchant)
+      );
+      return response.data;
+    },
+    placeholderData: keepPreviousData,
+  });
+};

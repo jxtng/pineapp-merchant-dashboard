@@ -1,22 +1,27 @@
-"use client";
-import logistics1 from "@/src/assets/dashboardIcons/logistics1.png";
-import logistics2 from "@/src/assets/dashboardIcons/logistics2.png";
-import logistics3 from "@/src/assets/dashboardIcons/logistics3.png";
-import logistics4 from "@/src/assets/dashboardIcons/logistics4.png";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import SidebarOptions from "@/src/components/layouts/sidebarOptions";
-import LogisticsCard from "@/src/components/statCards/logisticsCard";
-import LogisticsSignupCard from "@/src/components/updateCards.tsx/logisticsSignupCard";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { useAtom } from "jotai";
-import { ReactNode, useState } from "react";
+'use client';
+import logistics1 from '@/src/assets/dashboardIcons/logistics1.png';
+import logistics2 from '@/src/assets/dashboardIcons/logistics2.png';
+import logistics3 from '@/src/assets/dashboardIcons/logistics3.png';
+import logistics4 from '@/src/assets/dashboardIcons/logistics4.png';
+import { PrimaryInput } from '@/src/components/inputs/input';
+import SidebarOptions from '@/src/components/layouts/sidebarOptions';
+import LogisticsCard from '@/src/components/statCards/logisticsCard';
+import LogisticsSignupCard from '@/src/components/updateCards.tsx/logisticsSignupCard';
+import { useGetLogistics } from '@/src/hooks/dashboardQueries/useSettings';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import { useAtom } from 'jotai';
+import { ReactNode, useState } from 'react';
+import Spinner from '../../spinner';
+import { isEmpty } from 'lodash';
+import Empty from '../../Empty';
 
 type Props = {};
 
 export default function Logistics({}: Props) {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
-  const [sidebarTitle, setSidebarTitle] = useState("");
+  const [sidebarTitle, setSidebarTitle] = useState('');
+  const logistics = useGetLogistics();
   return (
     <div className="w-full flex-col">
       <div className="items-center space-y-3 justify-center w-full">
@@ -39,23 +44,31 @@ export default function Logistics({}: Props) {
       </div>
       <div className="flex items-center justify-center h-full w-full">
         <div className="w-full my-5 grid md:grid-cols-2  lg:grid-cols-3 lg:gap-x-2 gap-y-4 lg:gap-y-10 justify-center items-center">
-          {cards?.map((card, i) => (
-            <button
-              onClick={() => {
-                setSidebarChildren(<LogisticsSignupCard />);
-                setSidebarTitle("Logistics Signup Details");
-                setOpensideBar(!opensideBar);
-              }}
-              key={i}
-              className="flex  justify-center w-full "
-            >
-              <LogisticsCard
-                location={card.location}
-                logo={card.logo}
-                country={card.countryName}
-              />
-            </button>
-          ))}
+          {logistics.isPending ? (
+            <Spinner />
+          ) : isEmpty(logistics?.data?.logistics) ? (
+            <div className="md:col-span-2  lg:col-span-3">
+              <Empty />
+            </div>
+          ) : (
+            cards?.map((card, i) => (
+              <button
+                onClick={() => {
+                  setSidebarChildren(<LogisticsSignupCard />);
+                  setSidebarTitle('Logistics Signup Details');
+                  setOpensideBar(!opensideBar);
+                }}
+                key={i}
+                className="flex  justify-center w-full "
+              >
+                <LogisticsCard
+                  location={card.location}
+                  logo={card.logo}
+                  country={card.countryName}
+                />
+              </button>
+            ))
+          )}
         </div>
       </div>
       <SidebarOptions title={sidebarTitle}>{sidebarChildren}</SidebarOptions>
@@ -65,43 +78,43 @@ export default function Logistics({}: Props) {
 
 const cards = [
   {
-    countryName: "Ogwugo!",
-    location: "Agbani Road",
+    countryName: 'Ogwugo!',
+    location: 'Agbani Road',
     logo: logistics1,
   },
   {
-    countryName: "United Parcel Service",
-    location: "Agbani Road",
+    countryName: 'United Parcel Service',
+    location: 'Agbani Road',
     logo: logistics2,
   },
   {
-    countryName: "United Parcel Service",
-    location: "Agbani Road",
+    countryName: 'United Parcel Service',
+    location: 'Agbani Road',
     logo: logistics4,
   },
   {
-    countryName: "United Parcel Service",
-    location: "Agbani Road",
+    countryName: 'United Parcel Service',
+    location: 'Agbani Road',
     logo: logistics3,
   },
   {
-    countryName: "United Parcel Service",
-    location: "Agbani Road",
+    countryName: 'United Parcel Service',
+    location: 'Agbani Road',
     logo: logistics2,
   },
   {
-    countryName: "United Parcel Service",
-    location: "Agbani Road",
+    countryName: 'United Parcel Service',
+    location: 'Agbani Road',
     logo: logistics2,
   },
   {
-    countryName: "United Parcel Service",
-    location: "Agbani Road",
+    countryName: 'United Parcel Service',
+    location: 'Agbani Road',
     logo: logistics4,
   },
   {
-    countryName: "United Parcel Service",
-    location: "Agbani Road",
+    countryName: 'United Parcel Service',
+    location: 'Agbani Road',
     logo: logistics3,
   },
 ];
