@@ -41,7 +41,7 @@ const EInvoice = ({ role }: { role: string }) => {
     setSelected(details);
     openModal();
   };
-  const totalPages = data?.meta?.total / 20;
+  const totalPages = Math.ceil(data?.meta?.total / 20);
   return (
     <>
       <article className=" space-y-10 xxl:space-y-[3.75rem]">
