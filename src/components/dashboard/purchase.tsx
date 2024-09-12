@@ -1,40 +1,36 @@
-"use client";
+'use client';
 
-import downloadICon from "@/src/assets/dashboardIcons/download-circle.svg";
-import foodIcon from "@/src/assets/dashboardIcons/food.svg";
-import {
-  categories,
-  merchantCategories,
-  purchaseCardData,
-} from "@/src/utils/mockdata";
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
-import { PrimaryInput } from "../inputs/input";
-import Select from "../select/select";
-import { ChairmanStatCard } from "../statCards/card";
-import Pagination from "../table/Pagination";
-import Table from "../table/Table";
+import downloadICon from '@/src/assets/dashboardIcons/download-circle.svg';
+import foodIcon from '@/src/assets/dashboardIcons/food.svg';
+import { categories, merchantCategories } from '@/src/utils/mockdata';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
+import { PrimaryInput } from '../inputs/input';
+import Select from '../select/select';
+import { ChairmanStatCard } from '../statCards/card';
+import Pagination from '../table/Pagination';
+import Table from '../table/Table';
+import { useGetMerchantTaxSummary } from '@/src/hooks/dashboardQueries/useMerchantTax';
 type Props = {};
 
 function Purchase({}: Props) {
-
-
-
   const [value, setValue] = useState({
     startDate: new Date(),
     endDate: new Date().setMonth(11),
   });
   const [page, setPage] = useState(0);
+  const { purchaseCardData, taxSummary } = useGetMerchantTaxSummary();
+  console.log({ purchaseCardData, taxSummary });
   const theader = [
     {
-      Header: "Customer",
-      accessor: "",
+      Header: 'Customer',
+      accessor: 'customer',
       Cell: () => <Image src={foodIcon} alt="" />,
     },
     {
-      Header: "Product Details",
-      accessor: "",
+      Header: 'Product Details',
+      accessor: 'product_Name',
       Cell: (row: any) => (
         <>
           <p className=" font-[700] ">{row.product_Name}</p>
@@ -43,25 +39,25 @@ function Purchase({}: Props) {
       ),
     },
     {
-      Header: "Invoice Id",
-      accessor: "id",
+      Header: 'Invoice Id',
+      accessor: 'id',
       Cell: (row: any) => <p className=" font-[400] ">#{row.id}</p>,
     },
     {
-      Header: "Total Sum",
-      accessor: "",
+      Header: 'Total Sum',
+      accessor: 'stock',
       Cell: (row: any) => <p className=" font-[400] ">{row.stock} In Stock</p>,
     },
-    { Header: "Purchase tax(%)", accessor: "category" },
+    { Header: 'Purchase tax(%)', accessor: 'category' },
 
     {
-      Header: " Mode Of payment",
-      accessor: "",
-      Cell: (row: any) => <p className=" font-[400]">{"Qrcode"}</p>,
+      Header: ' Mode Of payment',
+      accessor: 'Qrcode',
+      Cell: (row: any) => <p className=" font-[400]">{'Qrcode'}</p>,
     },
   ];
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log("Selected rows:", selectedRows);
+    console.log('Selected rows:', selectedRows);
   };
   return (
     <article className="flex-col flex gap-3 w-full">
@@ -134,7 +130,7 @@ function Purchase({}: Props) {
           </div>
         </section>
         <Table
-          headerClasses={"bg-transparent text-black"}
+          headerClasses={'bg-transparent text-black'}
           columns={theader}
           data={categories}
           selectableRows

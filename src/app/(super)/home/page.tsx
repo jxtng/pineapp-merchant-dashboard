@@ -35,22 +35,22 @@ export default function Home() {
   console.log({ merchants });
   const stats = [
     {
-      amount: 109935.9,
+      amount: 0,
       date: '20 June 2024',
       tag: 'Daily Commissions Remittance',
     },
     {
-      amount: 7209935.9,
+      amount: 0,
       date: 'June 17th - June 23rd',
       tag: 'Weekly Commissions Remittance',
     },
     {
-      amount: 24209935.9,
+      amount: 0,
       date: 'June 2024',
       tag: 'Monthly Commissions Remittance',
     },
     {
-      amount: 24209935.9,
+      amount: 0,
       date: 'June 2024',
       tag: 'Yearly Commissions Remittance',
     },
