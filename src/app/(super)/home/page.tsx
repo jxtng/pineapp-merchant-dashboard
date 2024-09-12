@@ -6,13 +6,16 @@ import Modal, { useModal } from '@/src/components/modals/modal';
 import Select from '@/src/components/select/select';
 import { ChairmanStatCard } from '@/src/components/statCards/card';
 import Table from '@/src/components/table/Table';
-import { merchantCategories, stores } from '@/src/utils/mockdata';
+import { merchantCategories } from '@/src/utils/mockdata';
 import { useState } from 'react';
 import SelectedItemModal from '@/src/components/modals/SelectedItemModal';
 import SuperAdminAnalyticsView from './superAdminAnalyticsView';
 import DashBoardDetails from './DashBoardDetails';
 import DateRangePicker from '@/src/components/filters/DateRangePicker';
-import Pagination from '@/src/components/table/Pagination';
+import { useAtom } from 'jotai';
+import { authAtom } from '@/src/store/authAtoms';
+import { useMerchants } from '@/src/hooks/dashboardQueries/useMerchant';
+import useDebounce from '@/src/hooks/useDebounce';
 
 const pageSize = 10;
 
@@ -21,10 +24,15 @@ export default function Home() {
     startDate: new Date(),
     endDate: new Date().setMonth(11),
   });
+  const [auth, setAuth] = useAtom(authAtom);
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<any>(null);
   const [activeView, setActiveView] = useState('main');
   const { isOpen, closeModal } = useModal();
+  const [inputValue, setInputValue] = useState('');
+  const debouncedInputValue = useDebounce(inputValue, 700);
+  const { merchants } = useMerchants(page + 1, debouncedInputValue);
+  console.log({ merchants });
   const stats = [
     {
       amount: 109935.9,
@@ -48,16 +56,19 @@ export default function Home() {
     },
   ];
   const handleOpenDetails = (details: any) => {
+    console.log({ details });
+    // @ts-ignore
+    setAuth((prev) => ({ ...prev, merchant: details._id }));
     setSelected(details);
     setActiveView('details');
     // openModal();
   };
-
+  console.log({ auth });
   const columns = [
     {
       Header: 'SN',
       accessor: 'sn',
-      Cell: (row: any) => <span>{page * pageSize + row.id}</span>,
+      Cell: (row: any) => <span>{row._id}</span>,
     },
     {
       Header: 'Merchant Name',
@@ -78,20 +89,20 @@ export default function Home() {
         <span className="text-light-green font-bold">{row.category}</span>
       ),
     },
-    {
-      Header: 'EoD Swipe(₦)',
-      accessor: 'eod',
-      Cell: (row: any) => (
-        <span className="text-[#344BFD] font-bold">{row.eod}</span>
-      ),
-    },
-    {
-      Header: 'EoW Swipe(₦)',
-      accessor: 'eow',
-      Cell: (row: any) => (
-        <span className="text-light-green font-bold">{row.eow}</span>
-      ),
-    },
+    // {
+    //   Header: 'EoD Swipe(₦)',
+    //   accessor: 'eod',
+    //   Cell: (row: any) => (
+    //     <span className="text-[#344BFD] font-bold">{row.eod}</span>
+    //   ),
+    // },
+    // {
+    //   Header: 'EoW Swipe(₦)',
+    //   accessor: 'eow',
+    //   Cell: (row: any) => (
+    //     <span className="text-light-green font-bold">{row.eow}</span>
+    //   ),
+    // },
     {
       Header: 'C-TTIN ID',
       accessor: 'tin',
@@ -143,6 +154,8 @@ export default function Home() {
                 type="search"
                 placeholder="Search"
                 name="search"
+                onChange={(e: any) => setInputValue(e.target.value)}
+                value={inputValue}
               />
             </div>
             <div className="flex max-md:w-full gap-4">
@@ -161,8 +174,18 @@ export default function Home() {
           </section>
           {/* Table */}
           <section>
-            <Table columns={columns} data={stores} />
-            <Pagination page={page} setPage={setPage} totalPages={10} />
+            <Table
+              columns={columns}
+              data={merchants?.data?.merchants ?? []}
+              page={page}
+              setPage={setPage}
+              totalPages={
+                Math.ceil(
+                  merchants?.data?.meta?.total / merchants?.data?.meta?.limit
+                ) ?? 0
+              }
+              loading={merchants?.isLoading}
+            />
           </section>
         </>
       )}

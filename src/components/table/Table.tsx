@@ -3,6 +3,8 @@ import TCell from './TCell';
 import Thead from './Thead';
 import Pagination from './Pagination';
 import Spinner from '../spinner';
+import Empty from '../Empty';
+import { isEmpty } from 'lodash';
 
 interface Column {
   Header: string;
@@ -98,9 +100,19 @@ const Table: React.FC<TableProps> = ({
             {loading ? (
               <tbody>
                 <tr>
-                  <td className={`row-span-[${columns?.length}]`}>
+                  <td colSpan={columns?.length}>
                     <div className="w-full relative mx-auto mt-10">
                       <Spinner />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            ) : isEmpty(data) ? (
+              <tbody>
+                <tr>
+                  <td colSpan={columns?.length}>
+                    <div className="w-full relative mx-auto mt-10">
+                      <Empty />
                     </div>
                   </td>
                 </tr>

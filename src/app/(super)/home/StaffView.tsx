@@ -1,43 +1,48 @@
 import downloadIcon from '@/src/assets/dashboardIcons/download-circle.svg';
 import Table from '@/src/components/table/Table';
-import { staffList } from '@/src/utils/mockdata';
 import { classNames } from '@/src/utils/function';
 import { useState } from 'react';
 import { ChairmanStatCard } from '@/src/components/statCards/card';
 import Select from '@/src/components/select/select';
-
+import { useGetStaff } from '@/src/hooks/dashboardQueries/staffQueries';
+import dayjs from 'dayjs';
 const StaffView = ({
   selected,
   fullView,
+  setView,
 }: {
+  setView: (x: string) => void;
   selected: Record<string, any>;
   fullView?: boolean;
 }) => {
+  const [page, setPage] = useState(0);
   const [value, setValue] = useState({
     startDate: new Date(),
     endDate: new Date().setMonth(11),
   });
+  const staff = useGetStaff(page + 1);
+  console.log({ staff });
   const stats = [
     {
-      amount: 54,
+      amount: staff?.data?.meta?.total ?? 0,
       tag: 'Total Number of Staff',
       isMoney: false,
     },
     {
-      amount: 32,
+      amount: staff?.data?.meta?.total ?? 0,
       tag: 'Number Active Staff',
       tagSecondary: 'Number Deactivated  Staff',
-      amountSecondary: 3,
+      amountSecondary: 0,
       isMoney: false,
     },
     {
-      amount: 24209935.9,
+      amount: 0,
       date: 'June 2024',
       tag: 'Total Salary Payout',
       icon: downloadIcon,
     },
     {
-      amount: 24209935.9,
+      amount: 0,
       date: 'June 2024',
       tag: 'Monthly PAYE Generated ',
       icon: downloadIcon,
@@ -45,16 +50,12 @@ const StaffView = ({
   ];
   const columns = [
     {
-      Header: 'SN',
-      accessor: 'id',
-    },
-    {
       Header: 'Employee Name',
-      accessor: 'employeeName',
+      accessor: 'user.name',
     },
     {
       Header: 'Staff ID',
-      accessor: 'staffId',
+      accessor: '_id',
     },
     {
       Header: 'Salary(₦)',
@@ -62,25 +63,26 @@ const StaffView = ({
     },
     {
       Header: 'Onboarding Date',
-      accessor: 'onboardingDate',
+      accessor: 'createdAt',
+      Cell: (row: any) => (
+        <span>{dayjs(row.createdAt).format('DD-MMM-YYYY')}</span>
+      ),
     },
     {
       Header: 'Badge/Position',
-      accessor: 'badgePosition',
+      accessor: 'role',
     },
     {
       Header: 'Current Status',
-      accessor: 'currentStatus',
+      accessor: 'is_active',
       Cell: (row: any) => (
         <span
           className={classNames(
-            row.currentStatus === 'Active'
-              ? 'text-light-green'
-              : 'text-[#D0342C]',
+            row.is_active ? 'text-light-green' : 'text-[#D0342C]',
             'font-bold'
           )}
         >
-          {row.currentStatus}
+          {row.is_active ? 'active' : 'Deactivated'}
         </span>
       ),
     },
@@ -123,7 +125,10 @@ const StaffView = ({
               />
             </div>
           ) : (
-            <button className="text-green cursor-pointer max-md:text-xs hover:text-green/50 ml-auto">
+            <button
+              onClick={() => setView('staff')}
+              className="text-green cursor-pointer max-md:text-xs hover:text-green/50 ml-auto"
+            >
               View More &gt;&gt;&gt;
             </button>
           )}
@@ -131,7 +136,15 @@ const StaffView = ({
         <Table
           headerClasses="bg-[#D0342C] text-white"
           columns={columns}
-          data={staffList?.slice(0, 5)}
+          data={
+            fullView ? staff?.data?.staffs : staff?.data?.staffs?.slice(0, 5)
+          }
+          page={page}
+          setPage={setPage}
+          totalPages={
+            Math.ceil(staff?.data?.meta?.total / staff?.data?.meta?.limit) ?? 0
+          }
+          loading={staff?.isLoading}
         />
       </>
     </section>

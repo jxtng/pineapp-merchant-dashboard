@@ -150,5 +150,7 @@ export const APIEndpoints = {
   },
   superAdmin: {
     MERCHANT_CATEGORY: '/merchants/category',
+    MERCHANTS: '/merchants',
+    MERCHANTS_TAX: (merchant_id: string) => `/merchants/${merchant_id}/tax`,
   },
 };

@@ -2,27 +2,29 @@
 
 import { PrimaryInput } from '@/src/components/inputs/input';
 import Select from '@/src/components/select/select';
-import Pagination from '@/src/components/table/Pagination';
 import Table from '@/src/components/table/Table';
-import TCell from '@/src/components/table/TCell';
-import Thead from '@/src/components/table/Thead';
-import { merchants } from '@/src/utils/mockdata';
+import { useMerchants } from '@/src/hooks/dashboardQueries/useMerchant';
+import useDebounce from '@/src/hooks/useDebounce';
+import dayjs from 'dayjs';
 import { useState } from 'react';
 
 const OnboardedMerchants = () => {
   const [page, setPage] = useState(0);
-
+  const [inputValue, setInputValue] = useState('');
+  const debouncedInputValue = useDebounce(inputValue, 700);
+  const { merchants } = useMerchants(page + 1, debouncedInputValue);
   const columns = [
     {
       Header: 'SN',
       accessor: 'sn',
+      Cell: (row: any) => <span>{row._id}</span>,
     },
     {
       Header: 'Merchant Name',
       accessor: 'merchantName',
       Cell: (row: any) => (
         <button className="underline text-text-black underline-offset-8 font-bold">
-          {row.merchantName}
+          {row.name}
         </button>
       ),
     },
@@ -30,21 +32,21 @@ const OnboardedMerchants = () => {
       Header: 'Merchant Category',
       accessor: 'merchantCategory',
       Cell: (row: any) => (
-        <span className="text-light-green font-bold">
-          {row.merchantCategory}
-        </span>
+        <span className="text-light-green font-bold">{row.category}</span>
       ),
     },
     {
       Header: 'C-TTIN ID',
       accessor: 'cTtInId',
-      Cell: (row: any) => <span className="font-bold">{row.cTtInId}</span>,
+      Cell: (row: any) => <span className="font-bold">{row.tin}</span>,
     },
     {
       Header: 'Onboarding Date',
       accessor: 'onboardingDate',
       Cell: (row: any) => (
-        <span className="font-bold">{row.onboardingDate}</span>
+        <span className="font-bold">
+          {dayjs(row.createdAt).format('DD-MMM-YYYY')}
+        </span>
       ),
     },
   ];
@@ -57,6 +59,8 @@ const OnboardedMerchants = () => {
             type="search"
             placeholder="Search"
             name="search"
+            onChange={(e: any) => setInputValue(e.target.value)}
+            value={inputValue}
           />
         </div>
         <div>
@@ -77,9 +81,16 @@ const OnboardedMerchants = () => {
         <Table
           headerClasses="bg-[#D0342C] text-white"
           columns={columns}
-          data={merchants}
+          data={merchants?.data?.merchants ?? []}
+          page={page}
+          setPage={setPage}
+          totalPages={
+            Math.ceil(
+              merchants?.data?.meta?.total / merchants?.data?.meta?.limit
+            ) ?? 0
+          }
+          loading={merchants?.isLoading}
         />
-        <Pagination page={page} setPage={setPage} totalPages={10} />
       </section>
     </article>
   );

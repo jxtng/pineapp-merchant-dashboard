@@ -201,7 +201,7 @@ const sidebarLinksList: SidebarLink[] = [
   {
     title: 'PAYE Wallet',
     href: '/paye-wallet',
-    page: 'Wallet',
+    page: 'PAYE Wallet',
     icon: paye,
     divider: false,
   },
