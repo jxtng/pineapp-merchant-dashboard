@@ -5,6 +5,7 @@ import { formattedDate } from "@/src/utils/function";
 import { useAtomValue } from "jotai";
 import Image from "next/image";
 import { FaPen, FaTrash } from "react-icons/fa";
+import Spinner from "../spinner";
 
 type OrderItems = {
   item: string;
@@ -19,6 +20,7 @@ type OrderCardProps = {
 };
 
 const OrderCard = (props: OrderCardProps) => {
+  const { deleteOrder } = useOrderQueries();
   return (
     <div className="h-[539px] p-[15px]  w-[300px] md:items-start items-center lg:w-[381px] font-manrope bg-[#008B4D]/[4%] border-[1px] border-[#008B4D] rounded-[10px]">
       <CardHeader name={props.name} status={props.status} />
@@ -118,6 +120,7 @@ const CardHeader: React.FC<{ status?: string; name?: string }> = ({
 };
 
 const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
+
   const tableData = [
     {
       column2: "Scrambled eggs with toast",
@@ -273,7 +276,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
       quantity: item.qty,
       price: item.price,
 
-      product: item?._id ,
+      product: item?._id,
     }));
     const values = {
       customer_name: auth?.name,
@@ -344,10 +347,11 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
           <div className="items-center  absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
             <Image src={thumb} alt="thumb" />
             <button
+              disabled={createOrder.isPending || selectedItems?.length < 1}
               onClick={addOrder}
-              className="px-4 py-3 rounded-md text-white text-center w-[80%] justify-center bg-[#F17B3A]"
+              className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A]"
             >
-              Send To Kitchen
+              {createOrder.isPending ? <Spinner /> : "Send To Kitchen"}
             </button>
           </div>
         </div>
@@ -357,7 +361,11 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
 };
 
 type List = {
-  _id?: string; name: string; qty: number; price: number; product: string
+  _id?: string;
+  name: string;
+  qty: number;
+  price: number;
+  product: string;
 };
 
 export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {

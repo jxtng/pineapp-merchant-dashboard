@@ -36,7 +36,7 @@ function Order() {
         filterOption={filterOption}
       >
         <div className="grid md:grid-cols-2 xl:grid-cols-3 place-items-center w-full justify-center gap-3">
-          {filteredOrderCards?.map((list: any, index: number) => (
+          {orders?.map((list: any, index: number) => (
             <OrderCard
               order={list.order}
               name={list.name}
