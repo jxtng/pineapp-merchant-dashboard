@@ -1,4 +1,5 @@
 import thumb from "@/src/assets/dashboardIcons/thumb.svg";
+import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { authAtom } from "@/src/store/authAtoms";
 import { formattedDate } from "@/src/utils/function";
 import { useAtomValue } from "jotai";
@@ -214,9 +215,9 @@ export const CustomerCartegoryCard: React.FC<{
   decrememt?: React.MouseEventHandler<HTMLButtonElement>;
   increment?: React.MouseEventHandler<HTMLButtonElement>;
   name?: string;
-  desc?: string;
+  description?: string;
   value?: number;
-}> = ({ name, desc, value, decrememt, increment }) => {
+}> = ({ name, description, value, decrememt, increment }) => {
   return (
     <div className="min-w-[48%] md:min-w-[152px] justify-between flex flex-col h-[146px] bg-[#008B4D]/[4%] border-[1px]  p-2 rounded-[10px] border-[#F17B3A] ">
       <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
@@ -228,7 +229,7 @@ export const CustomerCartegoryCard: React.FC<{
           {name}
         </p>
         <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
-          {desc}
+          {description}
         </p>
       </div>
       <div className="flex w-full gap-3 justify-end items-center">
@@ -255,8 +256,39 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
 }) => {
   const theader = ["S/N", "Items", "QTY(pcs)", "Price"];
   const auth: any = useAtomValue(authAtom);
+  const subtotal = selectedItems.reduce(
+    (total, item) => total + item.price * item.qty,
+    0
+  );
 
-  console.log(auth);
+  console.log(selectedItems);
+
+  const tax = subtotal * 0.05;
+
+  const total = subtotal + tax;
+  const { createOrder } = useOrderQueries();
+  const addOrder = () => {
+    const items = selectedItems.map((item) => ({
+      name: item.name,
+      quantity: item.qty,
+      price: item.price,
+
+      product: item?._id ,
+    }));
+    const values = {
+      customer_name: auth?.name,
+      items: items,
+      sub_total: subtotal,
+      tax: tax,
+      discount: 0,
+      tax_percent: 5,
+      total: 1,
+    };
+    try {
+      createOrder.mutate(values);
+    } catch (error) {}
+  };
+
   return (
     <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
       <div className="text-white gap-2">
@@ -295,25 +327,28 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
             })}
           </div>
         </div>
-        <div className="h-[697px] px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
-          <div className=" justify-between w-full items-start">
+        <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
+          <div className=" justify-between space-y-4 font-normal text-base w-full items-start">
             <p className=" w-full flex items-start justify-between text-green">
-              <p>Discount</p>{" "}
-              <span className="w-full justify-end items-end">0</span>
+              <p>Sub Total</p> <span>{subtotal}</span>
             </p>
             <p className=" w-full flex items-start justify-between text-green">
-              <p>Sub Total</p> <span>0</span>
+              Purchase Tax <span>{tax.toFixed(3)}</span>
             </p>
+            <hr className="my-15" />
             <p className=" w-full flex items-start justify-between text-green">
-              Purchase Tax <span>0</span>
-            </p>
-            <p className=" w-full items-start justify-between text-green">
-              Total <span>0</span>
+              <p>Total</p> <span>{total}</span>
             </p>
           </div>
-          <div className="items-center w-full ">
+
+          <div className="items-center  absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
             <Image src={thumb} alt="thumb" />
-            <button>Send To Kitchen</button>
+            <button
+              onClick={addOrder}
+              className="px-4 py-3 rounded-md text-white text-center w-[80%] justify-center bg-[#F17B3A]"
+            >
+              Send To Kitchen
+            </button>
           </div>
         </div>
       </div>
@@ -321,7 +356,9 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   );
 };
 
-type List = { name: string; qty: number; price: number };
+type List = {
+  _id?: string; name: string; qty: number; price: number; product: string
+};
 
 export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
   return (

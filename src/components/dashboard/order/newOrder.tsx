@@ -1,12 +1,10 @@
 "use client";
-import burga from "@/src/assets/dashboardIcons/burger.svg";
-import chicken from "@/src/assets/dashboardIcons/chicken.svg";
-import pizza from "@/src/assets/dashboardIcons/pizza.svg";
 import { OrderLayout } from "@/src/components/layouts/orderLatout";
 import {
   CustomerCartegoryCard,
   OrderTicket,
 } from "@/src/components/statCards/orderCard";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import { useState } from "react";
 
 type Props = {};
@@ -24,6 +22,8 @@ function NewOrder({}: Props) {
     "Drinks",
     "Beverages",
   ];
+
+  console.log(selectedItems);
   const handleItemClick = (item: Item) => {
     setSelectedItems((prevItems) => {
       const existingItem = prevItems.find((i) => i.name === item.name);
@@ -31,11 +31,20 @@ function NewOrder({}: Props) {
       if (existingItem) {
         return prevItems.map((i) =>
           i.name === item.name
-            ? { ...i, qty: i.qty + 1, price: i.price * (i.qty + 1) }
+            ? { ...i, qty: i.qty + 1, price: i.price + item.price }
             : i
         );
       } else {
-        return [...prevItems, { ...item, qty: 1 }];
+        // Add _id to the item
+        return [
+          ...prevItems,
+          {
+            ...item,
+            qty: 1,
+            price: item.price,
+            product: item._id,
+          },
+        ];
       }
     });
   };
@@ -47,7 +56,7 @@ function NewOrder({}: Props) {
       if (existingItem && existingItem.qty > 1) {
         return prevItems.map((i) =>
           i.name === item.name
-            ? { ...i, qty: i.qty - 1, price: i.price / i.qty }
+            ? { ...i, qty: i.qty - 1, price: i.price - item.price }
             : i
         );
       } else if (existingItem && existingItem.qty === 1) {
@@ -58,6 +67,8 @@ function NewOrder({}: Props) {
     });
   };
 
+  const { allProducts } = useProductQuesries();
+  console.log(allProducts?.data?.products);
   return (
     <div>
       <OrderLayout
@@ -86,13 +97,12 @@ function NewOrder({}: Props) {
                 Place Order for Customer
               </p>
               <div className="flex flex-wrap gap-3 items-start">
-                {newOrder.map((items, i) => (
+                {allProducts?.data?.products.map((items: any, i: number) => (
                   <CustomerCartegoryCard
                     key={i}
-                    desc={items.desc}
-                    name={items.name}
                     decrememt={() => handleItemDecrement(items)}
                     increment={() => handleItemClick(items)}
+                    {...items}
                   />
                 ))}
               </div>
@@ -108,9 +118,10 @@ function NewOrder({}: Props) {
 
 export default NewOrder;
 type SelectedItem = {
-  name: string; // This would be the item name
-  qty: number; // Default to 1 on click
-  price: number; // Add a placeholder or dynamic price if available
+  name: string;
+  qty: number;
+  product: string;
+  price: number;
 };
 interface Item {
   icon: string;
@@ -118,23 +129,6 @@ interface Item {
   desc: string;
   status: boolean;
   qty: number;
+  _id: string;
   price: number;
 }
-const newOrder: Item[] = [
-  {
-    icon: chicken,
-    desc: "20",
-    name: "Chicken",
-    status: false,
-    qty: 1,
-    price: 20,
-  },
-  { icon: burga, desc: "20", name: "burga", status: true, qty: 1, price: 15 },
-  { icon: pizza, desc: "20", name: "pizza", status: true, qty: 1, price: 12 },
-  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
-  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
-  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
-  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
-  { icon: pizza, desc: "20", name: "pizza", status: true, qty: 1, price: 12 },
-  { icon: pizza, desc: "20", name: "pizza", status: false, qty: 1, price: 12 },
-];

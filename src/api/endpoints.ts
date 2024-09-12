@@ -116,7 +116,7 @@ export const APIEndpoints = {
       merchant_id: string;
       order_id: string;
     }) => `/merchants/${merchant_id}/orders/${order_id}`,
-    CREATE_ORDERS: (merchant_id: string) => `/merchants/${merchant_id}/orders/`,
+    CREATE_ORDERS: (merchant_id: string) => `/merchants/${merchant_id}/orders`,
     ORDER_SUMMARY: (merchant_id: string) =>
       `/merchants/${merchant_id}/orders/summary`,
     DELETE_ORDER: ({

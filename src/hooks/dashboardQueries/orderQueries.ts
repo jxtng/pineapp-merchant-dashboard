@@ -35,8 +35,8 @@ function useOrderQueries() {
     },
   });
   const createOrder = useMutation({
-    mutationFn: async (credentials: OrderQueryTypes["order"]["payload"]) => {
-      const response = await api.post<OrderQueryTypes["order"]["response"]>(
+    mutationFn: async (credentials: any) => {
+      const response = await api.post(
         APIEndpoints.order.CREATE_ORDERS(auth?.merchant),
         credentials
       );

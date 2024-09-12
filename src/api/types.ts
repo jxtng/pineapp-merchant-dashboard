@@ -174,14 +174,7 @@ export type OrderQueryTypes = {
   order: {
     payload: {
       customer_name: string;
-      items: [
-        {
-          qty: number;
-          name: string;
-          price: number;
-          id: string;
-        }
-      ];
+      items: [];
       sub_total: number;
       tax: number;
       discount: number;
