@@ -5,7 +5,7 @@ import { useAtom } from "jotai";
 import { useState } from "react";
 import * as Yup from "yup";
 
-import useProductQuesries from "@/src/hooks/dashboardQueries/productQuesries";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import ImageUploader from "../imageUpload/imageUpload";
 import { PrimaryInput } from "../inputs/input";
 const menuCardValidationSchema = Yup.object().shape({

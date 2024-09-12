@@ -1,6 +1,5 @@
 "use client";
 
-import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import Table from "@/src/components/table/Table";
 import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
@@ -41,7 +40,7 @@ function Menu() {
     {
       Header: "Product",
       accessor: "product",
-      Cell: () => <Image src={foodIcon} alt="" />,
+      Cell: (row: any) => <Image src={row.image} alt="" />,
     },
     { Header: "Product Name", accessor: "name" },
     { Header: "Item Id", accessor: "_id" },

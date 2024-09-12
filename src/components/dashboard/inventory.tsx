@@ -1,7 +1,8 @@
 "use client";
 import { InventoryLayout } from "@/src/components/layouts/inventoryLayout";
 import Table from "@/src/components/table/Table";
-import useProductQuesries from "@/src/hooks/dashboardQueries/productQuesries";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
+
 import Image from "next/image";
 import { useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
@@ -34,8 +35,7 @@ function Inventory({}: Props) {
     {
       Header: "Product",
       accessor: "image",
-      Cell: ({ row }: any) => {
-        console.log(row);
+      Cell: (row: any) => {
         return <Image src={row?.image} alt="" className="w-16 h-16" />;
       },
     },
