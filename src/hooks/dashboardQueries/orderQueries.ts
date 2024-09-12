@@ -1,29 +1,33 @@
 import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
 import { OrderQueryTypes } from "@/src/api/types";
+import { authAtom } from "@/src/store/authAtoms";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAtomValue } from "jotai";
 import React from "react";
 
 function useOrderQueries() {
-  const [merchant_id, setMerchant_id] = React.useState("");
+  // const [merchant_id, setMerchant_id] = React.useState("");
+  const auth: any = useAtomValue(authAtom);
+  // console.log(auth);
   const [order_id, setOrder_id] = React.useState("");
   const queryClient = useQueryClient();
   const allOrders = useQuery({
     queryKey: ["allOrders"],
     queryFn: async () => {
       const response = await api.get(
-        APIEndpoints.order.GET_ALL_ORDERS(merchant_id)
+        APIEndpoints.order.GET_ALL_ORDERS(auth?.merchant)
       );
       return response.data;
     },
   });
   const singleOrder = useQuery({
-    queryKey: ["singleOrder", merchant_id],
+    queryKey: ["singleOrder", auth?.merchant],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.order.GET_ORDER_DETAILS({
-          merchant_id,
+          merchant_id: auth?.merchant,
           order_id,
         })
       );
@@ -33,7 +37,7 @@ function useOrderQueries() {
   const createOrder = useMutation({
     mutationFn: async (credentials: OrderQueryTypes["order"]["payload"]) => {
       const response = await api.post<OrderQueryTypes["order"]["response"]>(
-        APIEndpoints.order.CREATE_ORDERS(merchant_id),
+        APIEndpoints.order.CREATE_ORDERS(auth?.merchant),
         credentials
       );
       return response.data;
@@ -48,16 +52,10 @@ function useOrderQueries() {
   });
 
   const deleteOrder = useMutation({
-    mutationFn: async ({
-      merchant_id,
-      order_id,
-    }: {
-      merchant_id: string;
-      order_id: string;
-    }) => {
+    mutationFn: async ({ order_id }: { order_id: string }) => {
       const response = await api.delete(
         APIEndpoints.order.DELETE_ORDER({
-          merchant_id,
+          merchant_id: auth?.merchant,
           order_id,
         })
       );
@@ -75,7 +73,7 @@ function useOrderQueries() {
   const invalidateQueries = () => {
     const queryKeysToInvalidate = [
       ["allInventories"],
-      ["singleMerchantProduct", merchant_id],
+      ["singleMerchantProduct", auth?.merchant],
     ];
     queryKeysToInvalidate.forEach((key) => {
       queryClient.invalidateQueries({ queryKey: key });
@@ -87,7 +85,6 @@ function useOrderQueries() {
     deleteOrder,
     singleOrder,
     setOrder_id,
-    setMerchant_id,
   };
 }
 

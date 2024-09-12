@@ -59,7 +59,6 @@ const Table: React.FC<TableProps> = ({
 
   return (
     <>
-      {' '}
       <div className={`${table_topMargin ?? 'mt-8 '} w-full flow-root`}>
         <div className="overflow-auto no-scrollbar shadow sm:rounded-t-lg">
           <table

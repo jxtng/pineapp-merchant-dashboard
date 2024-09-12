@@ -1,45 +1,49 @@
 "use client";
 
-import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import Table from "@/src/components/table/Table";
-import { categories, orderCard } from "@/src/utils/mockdata";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import Image from "next/image";
+
 import { useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
-type Props = {};
 
-function Menu({}: Props) {
+function Menu() {
   const [filterOption, setFilterOption] = useState("Normal Menu");
   const [searchKeyword, setSearchKeyword] = useState("");
-  const filteredOrderCards = orderCard?.filter((list) => {
-    const matchesStatus =
-      filterOption === "Normal Menu" ||
-      filterOption === "" ||
-      list.status === filterOption;
+  const { allProducts } = useProductQuesries();
 
-    const matchesSearch =
-      list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list?.order?.some((item) =>
-        item.item.toLowerCase().includes(searchKeyword.toLowerCase())
-      );
+  const filteredOrderCards = allProducts?.data?.products?.filter(
+    (list: any) => {
+      const matchesStatus =
+        filterOption === "Normal Menu" ||
+        filterOption === "" ||
+        list.status === filterOption;
 
-    return matchesStatus && matchesSearch;
-  });
+      const matchesSearch =
+        list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+        list?.order?.some((item: any) =>
+          item.item.toLowerCase().includes(searchKeyword.toLowerCase())
+        );
+
+      return matchesStatus && matchesSearch;
+    }
+  );
   const menuTabs = [
     "Normal Menu",
     "Special Deal",
     "New Year Special",
     "Dersert and Drinks",
   ];
+  console.log(allProducts);
   const theader = [
     {
       Header: "Product",
       accessor: "product",
-      Cell: () => <Image src={foodIcon} alt="" />,
+      Cell: (row: any) => <Image src={row.image} alt="" />,
     },
-    { Header: "Product Name", accessor: "product_Name" },
-    { Header: "Item Id", accessor: "id" },
+    { Header: "Product Name", accessor: "name" },
+    { Header: "Item Id", accessor: "_id" },
     { Header: "Stock", accessor: "stock" },
     { Header: "Category", accessor: "category" },
     { Header: "Price", accessor: "price" },
@@ -74,6 +78,8 @@ function Menu({}: Props) {
   const handleRowSelect = (selectedRows: any[]) => {
     console.log("Selected rows:", selectedRows);
   };
+
+  // console.log(allProducts?.data.products);
   return (
     <div>
       <MenuLayout
@@ -87,7 +93,7 @@ function Menu({}: Props) {
           <Table
             headerClasses={"bg-transparent text-black"}
             columns={theader}
-            data={categories}
+            data={filteredOrderCards}
             selectableRows
             handleRowSelect={handleRowSelect}
           />

@@ -1,93 +1,286 @@
 import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
+import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import {
+  inventoryCategoryValidationSchema,
+  inventorySettingsValidationSchema,
+  inventoryValidationSchema,
+} from "@/src/utils/validations";
+import { useFormik } from "formik";
 import { useAtom } from "jotai";
-import Image from "next/image";
+import React, { useState } from "react";
+import ImageUploader from "../imageUpload/imageUpload";
 import { PrimaryInput } from "../inputs/input";
+import Select from "../select/select";
+import Toggle from "../toggle/toggle";
 type Props = {};
 
 export const InventoryCards = (props: Props) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const [base64Image, setBase64Image] = useState<string | null>(null);
+  const { allCategories } = useInventoryQueries();
+  const [toggle, setToggle] = React.useState(true);
+  const handleNameToggleChange = () => {
+    setToggle(!toggle);
+  };
+  const { createNewInventory } = useInventoryQueries();
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      category: [],
+      expected_revenue: 0,
+      description: "",
+      availability: false,
+      rating: 0,
+      price: 0,
+      inventory: 0,
+      image: "",
+    },
+    validationSchema: inventoryValidationSchema,
+    onSubmit: (values) => {
+      // console.log("Submitting:", values);
+      createNewInventory.mutate(values);
+    },
+  });
+
+  const handleBase64Change = (base64String: string) => {
+    setBase64Image(base64String);
+    formik.setFieldValue("image", base64String);
+  };
   return (
-    <div className="flex flex-col gap-2">
-      <Image src={uploadImageIcon} alt="" className="mb-4" />
+    <form onSubmit={formik.handleSubmit} className="flex flex-col gap-2">
+      <ImageUploader
+        className="mb-4 w-[239px] rounded-lg h-[273px]"
+        apiImage=""
+        defaultIcon={uploadImageIcon}
+        onBase64Change={handleBase64Change}
+      />
+
       <PrimaryInput
-        name="prouct_name"
+        name="name"
         placeholder="Product name"
         label="Product Name"
+        value={formik.values.name}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.name && formik.errors.name
+            ? formik.errors.name
+            : undefined
+        }
+      />
+      <Select
+        onSelect={(option: { label: string; value: string }) => {
+          formik.setFieldValue("category", option.value);
+        }}
+        variant="coloured"
+        value={formik.values.category}
+        label="Inventory Category"
+        placeholder="Select Inventory category"
+        options={allCategories?.data?.categories || []}
+        name="category"
+        error={
+          formik.touched.category && formik.errors.category
+            ? formik.errors.category
+            : undefined
+        }
       />
       <PrimaryInput
-        name="prouct_category"
-        placeholder="Enter Category name"
-        label="Product Category"
+        name="inventory"
+        placeholder=""
+        type="number"
+        label="Inventory"
+        value={formik.values.inventory}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.inventory && formik.errors.inventory
+            ? formik.errors.inventory
+            : undefined
+        }
       />
       <PrimaryInput
-        name="stock_available"
-        placeholder="Enter number of available stock"
-        label="Number of stock available(Quantity)"
-      />
-      <PrimaryInput
-        name="prouct_price"
-        placeholder="NGN     300 per unit"
+        name="price"
+        placeholder="NGN 300 per unit"
         label="Price per unit"
+        type="number"
+        value={formik.values.price}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.price && formik.errors.price
+            ? formik.errors.price
+            : undefined
+        }
+      />
+
+      <PrimaryInput
+        name="expected_revenue"
+        placeholder=""
+        type="number"
+        label="Expected Revenue"
+        value={formik.values.expected_revenue}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.expected_revenue && formik.errors.expected_revenue
+            ? formik.errors.expected_revenue
+            : undefined
+        }
+      />
+      <PrimaryInput
+        name="rating"
+        placeholder=""
+        type="number"
+        label="Rating"
+        value={formik.values.rating}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.rating && formik.errors.rating
+            ? formik.errors.rating
+            : undefined
+        }
+      />
+      <PrimaryInput
+        name="description"
+        placeholder="Product description"
+        label="Product description"
+        value={formik.values.description}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.description && formik.errors.description
+            ? formik.errors.description
+            : undefined
+        }
       />
       <div className="flex mt-[20px] items-center justify-start gap-3">
         <p className="text-[#008B4D] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
           Perishables ?
         </p>
-        <input type="radio" />
-        <input type="radio" />
+        <div className="flex gap-3 leading-relaxed items-center justify-center">
+          false
+          <Toggle onChange={handleNameToggleChange} label="" checked={toggle} />
+          true
+        </div>
       </div>
 
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button
+          type="button"
           onClick={() => setOpensideBar(!opensideBar)}
           className="text-black text-[16px] font-[500] leading-[24px]"
         >
           Cancel
         </button>
-        <button className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
+        <button
+          type="submit"
+          className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+        >
           Save
         </button>
       </div>
-    </div>
+    </form>
   );
 };
 
-export const InventoryCategoryCards = (props: Props) => {
+export const InventoryCategoryCards = () => {
+  const { createCategory } = useInventoryQueries();
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const [base64Image, setBase64Image] = useState<string | null>(null);
+
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      icon: null,
+    },
+    validationSchema: inventoryCategoryValidationSchema,
+    onSubmit: (values) => {
+      console.log("Form Submitted", values);
+      createCategory.mutate(values);
+    },
+  });
+
+  const handleBase64Change = (base64String: string) => {
+    setBase64Image(base64String);
+    formik.setFieldValue("icon", base64String);
+  };
+
   return (
-    <div className="flex flex-col gap-2">
-      <Image src={uploadImageIcon} alt="" className="mb-4" />
+    <form
+      onSubmit={(e) => {
+        console.log("Form is being submitted");
+        formik.handleSubmit(e);
+      }}
+      className="flex flex-col gap-2"
+    >
+      <ImageUploader
+        className="mb-4 w-[239px] rounded-lg h-[273px]"
+        apiImage=""
+        defaultIcon={uploadImageIcon}
+        onBase64Change={handleBase64Change}
+      />
       <PrimaryInput
-        name="prouct_name"
+        name="name"
         placeholder="Product name"
         label="Category Name"
-      />
-      <PrimaryInput
-        name="prouct_category"
-        placeholder="Enter Category name"
-        label="Number Of Items"
+        value={formik.values.name}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.name && formik.errors.name
+            ? formik.errors.name
+            : undefined
+        }
       />
 
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button
+          type="button"
           onClick={() => setOpensideBar(!opensideBar)}
           className="text-black text-[16px] font-[500] leading-[24px]"
         >
           Cancel
         </button>
-        <button className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
+        <button
+          type="submit"
+          className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+        >
           Save
         </button>
       </div>
-    </div>
+    </form>
   );
 };
 
-export const InventorySettingsCards = (props: Props) => {
+export const InventorySettingsCards = () => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      category: [],
+      price: 0,
+      availability: false,
+      rating: 0,
+      discount: 0,
+      tags: [],
+      merchant: "",
+    },
+
+    validationSchema: inventorySettingsValidationSchema,
+    onSubmit: (values) => {
+      console.log(values);
+    },
+  });
   return (
-    <div className="flex flex-col gap-2">
+    <form
+      onSubmit={(e) => {
+        console.log("Form is being submitted");
+        formik.handleSubmit(e);
+      }}
+      className="flex flex-col gap-2"
+    >
       <div className="grid gap-2 grid-cols-2">
         <PrimaryInput
           name="prouct_category"
@@ -142,6 +335,6 @@ export const InventorySettingsCards = (props: Props) => {
           Save
         </button>
       </div>
-    </div>
+    </form>
   );
 };

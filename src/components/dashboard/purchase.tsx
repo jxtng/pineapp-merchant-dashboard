@@ -18,6 +18,9 @@ import Table from "../table/Table";
 type Props = {};
 
 function Purchase({}: Props) {
+
+
+
   const [value, setValue] = useState({
     startDate: new Date(),
     endDate: new Date().setMonth(11),

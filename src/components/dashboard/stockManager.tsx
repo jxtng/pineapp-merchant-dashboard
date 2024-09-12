@@ -1,0 +1,120 @@
+"use client";
+import foodIcon from "@/src/assets/dashboardIcons/food.svg";
+import Table from "@/src/components/table/Table";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQuesries";
+import Image from "next/image";
+import { useState } from "react";
+import { FaPen, FaTrash } from "react-icons/fa";
+import { StockMangerLayout } from "../layouts/stockManagerLayout";
+type Props = {};
+
+function StockManager({}: Props) {
+  const { allProducts } = useProductQuesries();
+  const products = allProducts?.data?.products;
+  // console.log(allProducts?.data?.products);
+  const [filterOption, setFilterOption] = useState("All");
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const filteredProducts = products?.filter((list: any) => {
+    const matchesStatus =
+      filterOption === "All" ||
+      filterOption === "" ||
+      list.status === filterOption;
+
+    const matchesSearch =
+      list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+      list?.order?.some((item: any) =>
+        item.item.toLowerCase().includes(searchKeyword.toLowerCase())
+      );
+
+    return matchesStatus && matchesSearch;
+  });
+
+  console.log(filteredProducts);
+  const inventoryTabs = ["All", "Food & Breverages", "Disposables"];
+  const theader = [
+    {
+      Header: "Product",
+      accessor: "",
+      Cell: () => <Image src={foodIcon} alt="" />,
+    },
+    {
+      Header: "Product Name",
+      accessor: "",
+      Cell: (row: any) => (
+        <>
+          <p className=" font-[700] ">{row.product_Name}</p>
+          <p className=" font-[300] ">{row.desc}</p>
+        </>
+      ),
+    },
+    {
+      Header: "Item Id",
+      accessor: "id",
+      Cell: (row: any) => <p className=" font-[400] ">#{row.id}</p>,
+    },
+    {
+      Header: "Stock",
+      accessor: "",
+      Cell: (row: any) => <p className=" font-[400] ">{row.stock} In Stock</p>,
+    },
+    { Header: "Category", accessor: "category" },
+    { Header: "Unit Price", accessor: "price" },
+    {
+      Header: "Expected Revenue",
+      accessor: "",
+      Cell: (row: any) => <p className=" font-[400]">#{row.revenue}</p>,
+    },
+    {
+      Header: "Availability",
+      accessor: "availability",
+      Cell: (row: any) => (
+        <>
+          {row.availability ? (
+            <p className=" text-[#008B4D] font-[400] ">In Stock</p>
+          ) : (
+            <p className=" text-red-500 font-[400] ">Out of Stock</p>
+          )}{" "}
+        </>
+      ),
+    },
+    {
+      Header: "",
+      accessor: "",
+      Cell: (row: any) => (
+        <div className="flex gap-4">
+          <button>
+            <FaPen />
+          </button>
+          <button>
+            <FaTrash color="#E70000" />
+          </button>
+        </div>
+      ),
+    },
+  ];
+  const handleRowSelect = (selectedRows: any[]) => {
+    console.log("Selected rows:", selectedRows);
+  };
+  return (
+    <div>
+      <StockMangerLayout
+        headerLink={inventoryTabs}
+        setFilterOption={setFilterOption}
+        setSearchKeyword={setSearchKeyword}
+        filterOption={filterOption}
+      >
+        <div>
+          <Table
+            headerClasses={"bg-transparent text-black"}
+            columns={theader}
+            data={filteredProducts}
+            selectableRows
+            handleRowSelect={handleRowSelect}
+          />
+        </div>
+      </StockMangerLayout>
+    </div>
+  );
+}
+
+export default StockManager;
