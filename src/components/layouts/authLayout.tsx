@@ -16,7 +16,7 @@ const AuthLayout = ({
         <div className="absolute top-0 right-0 w-[50%] overflow-hidden">
           <Image
             className="flex h-auto object-contain w-full"
-            src={bgPattern2}
+            src={'/logo.png'}
             alt="Enugu SIRS"
           />
         </div>
