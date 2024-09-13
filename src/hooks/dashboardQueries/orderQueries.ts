@@ -52,7 +52,7 @@ function useOrderQueries() {
   });
 
   const deleteOrder = useMutation({
-    mutationFn: async ({ order_id }: { order_id: string }) => {
+    mutationFn: async (order_id: string) => {
       const response = await api.delete(
         APIEndpoints.order.DELETE_ORDER({
           merchant_id: auth?.merchant,
@@ -70,10 +70,50 @@ function useOrderQueries() {
     },
   });
 
+  const updateOrder = useMutation({
+    mutationFn: async (credentials: any) => {
+      const response = await api.put(
+        APIEndpoints.order.UPDATE_ORDER_STATUS({
+          merchant_id: auth?.merchant,
+          order_id: credentials.order_id,
+        }),
+        credentials
+      );
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: (data: OrderQueryTypes["order"]["response"]) => {
+      notify(data.message, { type: "success" });
+      invalidateQueries();
+    },
+  });
+
+  const payOrder = useMutation({
+    mutationFn: async (credentials: any) => {
+      const response = await api.post(
+        APIEndpoints.order.PROCESS_PAYMENT({
+          merchant_id: auth?.merchant,
+          order_id: credentials.order_id,
+        }),
+        credentials
+      );
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: (data: OrderQueryTypes["order"]["response"]) => {
+      notify(data.message, { type: "success" });
+      invalidateQueries();
+    },
+  });
+
   const invalidateQueries = () => {
     const queryKeysToInvalidate = [
-      ["allInventories"],
-      ["singleMerchantProduct", auth?.merchant],
+      ["allOrders"],
+      ["singleOrder", auth?.merchant],
     ];
     queryKeysToInvalidate.forEach((key) => {
       queryClient.invalidateQueries({ queryKey: key });
@@ -84,7 +124,9 @@ function useOrderQueries() {
     createOrder,
     deleteOrder,
     singleOrder,
+    payOrder,
     setOrder_id,
+    updateOrder,
   };
 }
 

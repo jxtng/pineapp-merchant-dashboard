@@ -38,10 +38,14 @@ function Order() {
         <div className="grid md:grid-cols-2 xl:grid-cols-3 place-items-center w-full justify-center gap-3">
           {orders?.map((list: any, index: number) => (
             <OrderCard
-              order={list.order}
-              name={list.name}
+              tax={list.tax}
+              sub_total={list.sub_total}
+              order_id={list._id}
+              items={list.items}
+              customer_name={list.customer_name}
               status={list.status}
               key={index}
+              number={index}
             />
           ))}
         </div>

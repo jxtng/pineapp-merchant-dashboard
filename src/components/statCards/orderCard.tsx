@@ -1,12 +1,16 @@
 import thumb from "@/src/assets/dashboardIcons/thumb.svg";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { authAtom } from "@/src/store/authAtoms";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { formattedDate } from "@/src/utils/function";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import Image from "next/image";
+import { ReactNode, useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
+import ActionsStatusModal from "../modals/ActionStatusModal";
 import Spinner from "../spinner";
 
+// "PENDING" | "PAID" | "READY" | "COMPLETED" | "CANCELED";
 type OrderItems = {
   item: string;
   qty: number;
@@ -15,18 +19,37 @@ type OrderItems = {
 
 type OrderCardProps = {
   status: string;
-  name: string;
-  order: OrderItems[];
+  customer_name: string;
+  items: OrderItems[];
+  order_id: string;
+  sub_total: string;
+  tax: string;
+  key: number;
+  number: number;
 };
 
 const OrderCard = (props: OrderCardProps) => {
   const { deleteOrder } = useOrderQueries();
+  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
+  const [sidebarTitle, setSidebarTitle] = useState("");
+
   return (
     <div className="h-[539px] p-[15px]  w-[300px] md:items-start items-center lg:w-[381px] font-manrope bg-[#008B4D]/[4%] border-[1px] border-[#008B4D] rounded-[10px]">
-      <CardHeader name={props.name} status={props.status} />
-      <CardTable order={props.order} />
+      <CardHeader
+        number={props.number}
+        name={props.customer_name}
+        status={props.status}
+        order_id={props.order_id}
+      />
+      <CardTable
+        items={props.items}
+        sub_total={props.sub_total}
+        tax={props.tax}
+      />
       <div className="flex-grow gap-2 h-[180px] w-full flex flex-row items-center justify-between">
         <button
+          onClick={() => deleteOrder.mutate(props.order_id)}
           type="button"
           className="flex gap-2 items-center  border-[1px] border-[#E70000] lg:h-[3.5rem] h-[3rem] px-[30px] w-fit rounded-md"
         >
@@ -39,6 +62,11 @@ const OrderCard = (props: OrderCardProps) => {
           <FaPen className="text-[#F57939]" />
         </button>
         <button
+          onClick={() => {
+            setSidebarChildren(<PayTicket orderItems={props} />);
+            setSidebarTitle("Payment");
+            setOpensideBar(true);
+          }}
           type="button"
           className="flex gap-2 items-center text-green border-[1px] border-green lg:h-[3.5rem] h-[3rem] px-[30px] w-full text-center justify-center rounded-md"
         >
@@ -51,17 +79,19 @@ const OrderCard = (props: OrderCardProps) => {
 
 export default OrderCard;
 
-const CardHeader: React.FC<{ status?: string; name?: string }> = ({
-  status,
-  name,
-}) => {
+const CardHeader: React.FC<{
+  status?: string;
+  name?: string;
+  number: number;
+  order_id: string;
+}> = ({ status, name, number, order_id }) => {
   return (
     <div className="flex flex-col w-full">
       <div className="flex flex-row items start justify-between w-full">
         <div className="flex  gap-2 flex-row items-start flex-1 w-full">
           <div className="lg:w-[60px] h-[40px] w-[40px] lg:h-[60px] items-center justify-center flex  bg-green rounded-[5px]">
             <p className="lg:text-[25px] text-[20px] leading-[30px] lg:leading-[37.5px] text-center text-white font-[500]">
-              01
+              {number + 1}
             </p>
           </div>
           <div className="flex flex-col">
@@ -69,32 +99,42 @@ const CardHeader: React.FC<{ status?: string; name?: string }> = ({
               {name}
             </p>
             <p className="font-[300] text-[12px] text-[#333333] leading-[18px]">
-              Order # 990
+              Order Id {order_id}
             </p>
           </div>
         </div>
         <div className="flex flex-col items-end justify-end">
-          <p
-            className={` w-[66px] h-[28px] rounded-[5px] flex items-center justify-center text-center   ${
-              status === "Ready"
-                ? "bg-[#95F699]"
-                : status === "In process"
-                ? "bg-[#FFEDBE]"
-                : status === "Cancelled"
-                ? "bg-[#FFEDBE]"
-                : "bg-[#B2E8FF]"
-            } text-[12px] font-[300] leading-[18px] p-2 whitespace-nowrap text-[#333333]`}
-          >
-            {status}
-          </p>
+          <div className="flex">
+            {" "}
+            <button
+              onClick={() => {}}
+              className={` w-[66px] h-[28px] rounded-[5px] flex items-center justify-center text-center   ${
+                status === "READY"
+                  ? "bg-[#95F699]"
+                  : status === "PENDING"
+                  ? "bg-[#FFEDBE]"
+                  : status === "CANCELED"
+                  ? "bg-[#FFEDBE]"
+                  : "bg-[#B2E8FF]"
+              } text-[12px] font-[300] leading-[18px] p-2 whitespace-nowrap text-[#333333]`}
+            >
+              {status}
+            </button>
+            <ActionsStatusModal
+              order_id={order_id}
+              active={true}
+              onClick={() => {}}
+            />
+          </div>
+
           <div className="flex flex-row items-center justify-center gap-3">
             <div
               className={`rounded-full ${
-                status === "Ready"
+                status === "READY"
                   ? "bg-[#95F699]"
-                  : status === "In process"
+                  : status === "PENDING"
                   ? "bg-[#FFEDBE]"
-                  : status === "Cancelled"
+                  : status === "CANCELED"
                   ? "bg-[#E70000]"
                   : "bg-[#B2E8FF]"
               }  w-[6px] h-[6px] `}
@@ -119,8 +159,11 @@ const CardHeader: React.FC<{ status?: string; name?: string }> = ({
   );
 };
 
-const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
-
+const CardTable: React.FC<{
+  items?: any[];
+  tax: string;
+  sub_total: string;
+}> = ({ items, tax, sub_total }) => {
   const tableData = [
     {
       column2: "Scrambled eggs with toast",
@@ -132,7 +175,7 @@ const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
   ];
 
   const Thead = ["Qty", "Items", "Price"];
-  // console.log(order);
+  console.log(items);
   return (
     <div className="flex flex-col w-full">
       <div className="overflow-auto no-scrollbar h-[200px] ">
@@ -150,16 +193,16 @@ const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
             </tr>
           </thead>
           <tbody className="">
-            {order?.map((orders, index) => (
+            {items?.map((item, index) => (
               <tr key={index}>
                 <td className="px-2 py-2 whitespace-nowrap text-sm text-gray-900">
-                  {index}
+                  {item.quantity}
                 </td>
                 <td className="px-2 py-2 whitespace-nowrap text-sm text-gray-900">
-                  {orders.item}
+                  {item.name}
                 </td>
                 <td className="px-2 py-2 whitespace-nowrap text-sm text-gray-900">
-                  {orders.price}
+                  {item.price}
                 </td>
               </tr>
             ))}
@@ -169,11 +212,13 @@ const CardTable: React.FC<{ order?: any[] }> = ({ order }) => {
       <div className="w-full h-[1px] my-3 bg-[#5E5E5E] " />
       <div className="flex w-full">
         <p className="text-start w-full flex items-start">C-Tax</p>
-        <p className=" text-end flex w-full items-end justify-end">#64</p>
+        <p className=" text-end flex w-full items-end justify-end">#{tax}</p>
       </div>
       <div className="flex w-full">
         <p className="text-start w-full flex items-start">Total</p>
-        <p className=" text-end flex w-full items-end justify-end">#657</p>
+        <p className=" text-end flex w-full items-end justify-end">
+          #{sub_total}
+        </p>
       </div>
     </div>
   );
@@ -386,6 +431,86 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
           # {list.price}
         </p>
+      </div>
+    </div>
+  );
+};
+
+export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
+  const theader = ["S/N", "Items", "QTY(pcs)", "Price"];
+  const auth: any = useAtomValue(authAtom);
+  const { createOrder } = useOrderQueries();
+
+  console.log(orderItems);
+  const payOrder = () => {
+    const values = {};
+    try {
+    } catch (error) {}
+  };
+
+  return (
+    <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
+      <div className="text-white gap-2">
+        <p className="font-[500] text-[25px] leading-[37px]">
+          Table 01 Invoice
+        </p>
+        <p className="font-[400] text-[16px] leading-[24px]">{auth?.name}</p>
+        <p>Invoice ID: {auth.id}</p>
+        <p className="font-[400] text-[18px] leading-[24px]">{formattedDate}</p>
+      </div>
+      <div>
+        <div className="w-full">
+          <div className="items-start mt-[30px] p-2 flex justify-between">
+            <div className="flex flex-row gap-3">
+              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                S/N
+              </p>
+              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                Items
+              </p>
+              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                QTY(pcs)
+              </p>
+            </div>
+            <div className="flex items-end">
+              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                Price
+              </p>
+            </div>
+          </div>
+
+          <div className="w-full">
+            {orderItems.items?.map((list: any, i: number) => {
+              // console.log(list);
+              return <ListCard key={i} i={i} list={list} />;
+            })}
+          </div>
+        </div>
+        <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
+          <div className=" justify-between space-y-4 font-normal text-base w-full items-start">
+            <p className=" w-full flex items-start justify-between text-green">
+              <p>Sub Total</p> <span>{orderItems.sub_total}</span>
+            </p>
+            <p className=" w-full flex items-start justify-between text-green">
+              Purchase Tax <span>{orderItems.tax.toFixed(3)}</span>
+            </p>
+            <hr className="my-15" />
+            <p className=" w-full flex items-start justify-between text-green">
+              <p>Total</p> <span>{}</span>
+            </p>
+          </div>
+
+          <div className="items-center  absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
+            <Image src={thumb} alt="thumb" />
+            <button
+              // disabled={payOrder}
+              onClick={payOrder}
+              className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A]"
+            >
+              Process Transaction
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
