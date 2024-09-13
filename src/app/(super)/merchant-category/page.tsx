@@ -30,7 +30,8 @@ const MerchantCategory = () => {
     if (deleteCategory.isSuccess) {
       handleClose();
     }
-  }, [deleteCategory.isSuccess]);
+  }, [deleteCategory.isSuccess, handleClose]);
+  
   const columns = [
     {
       Header: 'Merchant Category',

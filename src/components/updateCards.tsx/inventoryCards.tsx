@@ -103,8 +103,8 @@ export const InventoryCards = (props: Props) => {
         <div>
           <span> Selected Categories:</span>
           <div className="flex items-center gap-3 flex-wrap">
-            {selectedCategories.map((category) => (
-              <p className="flex px-2.5 py-1 rounded-full border border-green gap-2 items-center">
+            {selectedCategories.map((category, key) => (
+              <p key={key} className="flex px-2.5 py-1 rounded-full border border-green gap-2 items-center">
                 <span>{category.label}</span>{' '}
                 <button
                   className="hover:text-red-500"

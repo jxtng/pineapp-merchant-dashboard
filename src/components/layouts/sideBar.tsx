@@ -62,7 +62,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
 
       setSidebarLinks(links);
     }
-  }, [pathname]);
+  }, [pathname, setRouteName]);
 
   useEffect(() => {
     if (pathname) {

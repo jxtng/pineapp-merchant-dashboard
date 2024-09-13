@@ -8,6 +8,7 @@ type Props = { children?: ReactNode; title?: string };
 function SidebarOptions({ children, title }: Props) {
   const [opensideBar, setOpenSideBar] = useAtom(sidebarOptionAtom);
   const [open, setOpen] = useState(false);
+  
   useEffect(() => {
     if (opensideBar) {
       setTimeout(() => {
@@ -19,7 +20,7 @@ function SidebarOptions({ children, title }: Props) {
         setOpen(false);
       }, 500);
     }
-  }, [opensideBar]);
+  }, [opensideBar, open]);
 
   return (
     <Drawer

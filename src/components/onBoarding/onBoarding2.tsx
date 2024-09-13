@@ -64,7 +64,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
         );
       }
     });
-  }, [values.account_details, setFieldValue, setFieldError, selectedBank]);
+  }, [values.account_details, setFieldValue, setFieldError, selectedBank, bankDetails]);
 
   return (
     <div className="flex font-manrope flex-col justify-start items-start w-full h-full overflow-y-auto">
