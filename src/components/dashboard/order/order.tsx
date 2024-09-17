@@ -2,13 +2,16 @@
 import { OrderLayout } from "@/src/components/layouts/orderLatout";
 import OrderCard from "@/src/components/statCards/orderCard";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
-import { useState } from "react";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useAtom } from "jotai";
+import { ReactNode, useState } from "react";
+import SidebarOptions from "../../layouts/sidebarOptions";
 
 function Order() {
   const [filterOption, setFilterOption] = useState("All");
   const { allOrders } = useOrderQueries();
   const orders = allOrders?.data?.orders;
-  console.log(orders);
+  // console.log(orders);
   const [searchKeyword, setSearchKeyword] = useState("");
   const filteredOrderCards = orders?.filter((list: any) => {
     const matchesStatus =
@@ -26,6 +29,14 @@ function Order() {
   });
 
   const orderChoices = ["All", "In Process", "Completed", "Cancelled"];
+  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
+  const [sidebarTitle, setSidebarTitle] = useState("");
+  const handleSidebarOpen = (children: ReactNode, title: string) => {
+    setSidebarChildren(children);
+    setSidebarTitle(title);
+    setOpensideBar(true);
+  };
   return (
     <div className="flex flex-col items-start">
       <OrderLayout
@@ -46,10 +57,12 @@ function Order() {
               status={list.status}
               key={index}
               number={index}
+              onSidebarOpen={handleSidebarOpen}
             />
           ))}
         </div>
       </OrderLayout>
+      <SidebarOptions>{sidebarChildren}</SidebarOptions>
     </div>
   );
 }

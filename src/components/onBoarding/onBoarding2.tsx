@@ -1,21 +1,20 @@
 // @ts-nocheck
-import { AddButton } from '@/src/components/button/button';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import Select from '@/src/components/select/select';
-import { useDataQueries } from '@/src/hooks/useDataQueries';
-import { BankErrors, OnboardingFormData } from '@/src/utils/formData';
+import { AddButton } from "@/src/components/button/button";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import Select from "@/src/components/select/select";
+import { useDataQueries } from "@/src/hooks/useDataQueries";
+import { BankErrors, OnboardingFormData } from "@/src/utils/formData";
 import {
   closingTime,
-  NumberOfEmployee,
   openingTime,
   workingDaysFrom,
   workingDaysTo,
-} from '@/src/utils/mockdata';
-import { FieldArray, FormikErrors, useFormikContext } from 'formik';
-import Image from 'next/image';
-import { useEffect } from 'react';
-import { FaTrash } from 'react-icons/fa';
-import plus from '../../../public/onboardingIcons/plus.svg';
+} from "@/src/utils/mockdata";
+import { FieldArray, FormikErrors, useFormikContext } from "formik";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { FaTrash } from "react-icons/fa";
+import plus from "../../../public/onboardingIcons/plus.svg";
 type Props = {
   bankOptions: { label: string; value: string }[];
   index?: number;
@@ -32,29 +31,47 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
     setFieldError,
   } = useFormikContext<OnboardingFormData>();
 
-  const { bankDetails } = useDataQueries();
   const bankIndex = index ?? 0;
-  const selectedBank = values.account_details[bankIndex];
+  const { bankDetails } = useDataQueries();
+  const [bankFetchedArray, setBankFetchedArray] = useState(
+    Array(values.account_details.length).fill(false)
+  );
+
   useEffect(() => {
     values.account_details.forEach((bank, index) => {
-      if (selectedBank?.bank && selectedBank?.account_number?.length === 10) {
+      const accountNumber = bank?.account_number;
+      const bankCode = bank?.bank?.code;
+
+      // Check if the bank and account number conditions are met and this bank hasn't been fetched
+      if (
+        accountNumber?.length === 10 &&
+        bankCode &&
+        !bankFetchedArray[index]
+      ) {
+        console.log(`Fetching bank details for bank ${index}`);
+
         bankDetails.mutate(
           {
-            account_number: bank?.account_number,
-            bank_code: bank?.bank?.code,
+            account_number: accountNumber,
+            bank_code: bankCode,
           },
           {
             onSuccess: (response) => {
               const { data } = response;
-              if (data && data.account && data.account.accountName) {
+              if (data?.account?.accountName) {
                 setFieldValue(
                   `account_details.${index}.account_name`,
-                  data?.account?.accountName
+                  data.account.accountName
                 );
               }
+
+              // Mark this index as fetched to prevent re-fetching
+              const newBankFetchedArray = [...bankFetchedArray];
+              newBankFetchedArray[index] = true;
+              setBankFetchedArray(newBankFetchedArray);
             },
             onError: (error) => {
-              console.error('API error:', error);
+              console.error("API error:", error);
               setFieldError(
                 `account_details.${index}.account_name`,
                 error.message
@@ -64,10 +81,10 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
         );
       }
     });
-  }, [values.account_details, setFieldValue, setFieldError, selectedBank, bankDetails]);
+  }, [values.account_details, setFieldValue, setFieldError, bankFetchedArray]);
 
   return (
-    <div className="flex font-manrope flex-col justify-start items-start w-full h-full overflow-y-auto">
+    <div className="flex font-manrope flex-col justify-start items-start w-full h-auto overflow-y-auto no-scrollbar">
       <div className="flex p-3 flex-col h-full items-start justify-start w-full  ">
         <p className="w-full text-start items-start my-3 font-manrope font-bold text-[#050404] text-[20px] leading-[27.31px]">
           Business Account Details
@@ -78,7 +95,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               {values.account_details.map((bank, index) => (
                 <div key={index} className="grid w-full lg:grid-cols-2 gap-3">
                   <div className="w-full flex-col flex">
-                    <PrimaryInput
+                    {/* <PrimaryInput
                       size="lg"
                       type="text"
                       value={bank?.account_name}
@@ -89,10 +106,16 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                       name={`account_details.${index}.account_name`}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                    />
+                    /> */}
+
+                    {bank.account_name && (
+                      <p className="text-xl font-semibold mt-5">
+                        {bank.account_name}
+                      </p>
+                    )}
 
                     {errors.account_details &&
-                      typeof errors.account_details === 'object' &&
+                      typeof errors.account_details === "object" &&
                       (errors.account_details as FormikErrors<BankErrors[]>)[
                         index
                       ]?.account_name && (
@@ -107,43 +130,44 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                         </div>
                       )}
                   </div>
-                  <div className="w-full flex-col flex">
-                    <PrimaryInput
-                      size="lg"
-                      type="text"
-                      value={bank?.account_number}
-                      variant="coloured"
-                      label="Account Number"
-                      placeholder="Enter Account Number"
-                      name={`account_details.${index}.account_number`}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        const value = e.target.value.replace(/[^0-9]/g, '');
-                        setFieldValue(
-                          `account_details.${index}.account_number`,
-                          value
-                        );
-                      }}
-                      onBlur={handleBlur}
-                    />
-                    {touched.account_details &&
-                      touched.account_details[index] &&
-                      errors.account_details &&
-                      typeof errors.account_details === 'object' &&
-                      (errors.account_details as FormikErrors<BankErrors[]>)[
-                        index
-                      ]?.account_number && (
-                        <div className="text-[#D0342C] font-[400] text-[14px]">
-                          {
-                            (
-                              errors.account_details as FormikErrors<
-                                BankErrors[]
-                              >
-                            )[index]?.account_number
-                          }
-                        </div>
-                      )}
-                  </div>
+
                   <div className="col-span-2 grid w-full lg:grid-cols-2 gap-3">
+                    <div className="w-full flex-col flex">
+                      <PrimaryInput
+                        size="lg"
+                        type="text"
+                        value={bank?.account_number}
+                        variant="coloured"
+                        label="Account Number"
+                        placeholder="Enter Account Number"
+                        name={`account_details.${index}.account_number`}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                          const value = e.target.value.replace(/[^0-9]/g, "");
+                          setFieldValue(
+                            `account_details.${index}.account_number`,
+                            value
+                          );
+                        }}
+                        onBlur={handleBlur}
+                      />
+                      {touched.account_details &&
+                        touched.account_details[index] &&
+                        errors.account_details &&
+                        typeof errors.account_details === "object" &&
+                        (errors.account_details as FormikErrors<BankErrors[]>)[
+                          index
+                        ]?.account_number && (
+                          <div className="text-[#D0342C] font-[400] text-[14px]">
+                            {
+                              (
+                                errors.account_details as FormikErrors<
+                                  BankErrors[]
+                                >
+                              )[index]?.account_number
+                            }
+                          </div>
+                        )}
+                    </div>
                     <div className="w-full flex-col flex">
                       <Select
                         onSelect={(option: {
@@ -172,7 +196,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                       {touched.account_details &&
                         touched.account_details[index] &&
                         errors.account_details &&
-                        typeof errors.account_details === 'object' &&
+                        typeof errors.account_details === "object" &&
                         (errors.account_details as FormikErrors<BankErrors[]>)[
                           index
                         ]?.bank && (
@@ -208,9 +232,9 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                         <AddButton
                           onClick={() =>
                             push({
-                              accountName: '',
-                              accountNumber: '',
-                              selectBank: '',
+                              accountName: "",
+                              accountNumber: "",
+                              selectBank: "",
                             })
                           }
                         >
@@ -236,7 +260,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             <Select
               options={workingDaysFrom}
               onSelect={(option: { label: string; value: string }) => {
-                setFieldValue('work_period.day_from', option.value);
+                setFieldValue("work_period.day_from", option.value);
               }}
               type="text/number"
               value={values.work_period.day_from}
@@ -259,7 +283,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             <Select
               options={workingDaysTo}
               onSelect={(option: { label: string; value: string }) => {
-                setFieldValue('work_period.day_to', option.value);
+                setFieldValue("work_period.day_to", option.value);
               }}
               variant="coloured"
               type="text/number"
@@ -280,7 +304,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
           <div className="w-full flex-col flex">
             <Select
               onSelect={(option: { label: string; value: string }) => {
-                setFieldValue('work_period.open_time', option.value);
+                setFieldValue("work_period.open_time", option.value);
               }}
               variant="coloured"
               label="Opening Time"
@@ -303,7 +327,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
           <div className="w-full flex-col flex">
             <Select
               onSelect={(option: { label: string; value: string }) => {
-                setFieldValue('work_period.close_time', option.value);
+                setFieldValue("work_period.close_time", option.value);
               }}
               variant="coloured"
               name="work_period.close_time"
@@ -325,16 +349,12 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
         </div>
         <div className="w-full items-start flex flex-col">
           <div className="w-full flex-col flex">
-            <Select
-              onSelect={(option: { label: string; value: string }) => {
-                setFieldValue('number_of_staff', option.value);
-              }}
+            <PrimaryInput
               variant="coloured"
               name="number_of_staff"
               label="Number of Staff"
-              placeholder="88 Staff"
-              options={NumberOfEmployee}
-              type="text/number"
+              placeholder="88"
+              type="number"
               value={values.number_of_staff}
               onChange={handleChange}
               onBlur={handleBlur}

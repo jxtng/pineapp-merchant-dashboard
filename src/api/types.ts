@@ -127,7 +127,7 @@ export type MerchantProductQueries = {
   category: {
     payload: {
       name: string;
-      icon: any;
+      // icon: any;
     };
     response: {
       success: boolean;

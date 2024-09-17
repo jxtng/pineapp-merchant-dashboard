@@ -1,23 +1,23 @@
-import editIcon from '@/src/assets/dashboardIcons/editIcon.svg';
-import profileImage from '@/src/assets/dashboardIcons/profileImage.png';
-import { PrimaryButton } from '@/src/components/button/button';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import useUserProfile from '@/src/hooks/dashboardQueries/useSettings';
-import { findDifferences } from '@/src/utils/function';
-import { Field, FieldProps, Form, Formik } from 'formik';
-import { isEmpty } from 'lodash';
-import Image from 'next/image';
-import Spinner from '../../spinner';
+import editIcon from "@/src/assets/dashboardIcons/editIcon.svg";
+import profileImage from "@/src/assets/dashboardIcons/profileImage.png";
+import { PrimaryButton } from "@/src/components/button/button";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
+import { findDifferences } from "@/src/utils/function";
+import { Field, FieldProps, Form, Formik } from "formik";
+import { isEmpty } from "lodash";
+import Image from "next/image";
+import Spinner from "../../spinner";
 type Props = {};
 
 function Profile({}: Props) {
   const { user, updateProfileMutation } = useUserProfile();
   const initialValues = {
-    name: user?.data?.name ?? '',
-    email: user?.data?.email ?? '',
-    address: user?.data?.address ?? '',
-    password: user?.data?.password ?? '',
-    image: user?.data?.image ?? '',
+    name: user?.data?.name ?? "",
+    email: user?.data?.email ?? "",
+    address: user?.data?.address ?? "",
+    password: user?.data?.password ?? "",
+    image: user?.data?.image ?? "",
   };
   const handleSubmit = async (values: any) => {
     const updatePayload = findDifferences(values, initialValues);
@@ -25,6 +25,7 @@ function Profile({}: Props) {
       updateProfileMutation.mutateAsync(updatePayload);
     }
   };
+  console.log(user.data);
   return (
     <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
       <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
@@ -54,10 +55,10 @@ function Profile({}: Props) {
 
                 <div>
                   <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
-                    John Doe
+                    {user?.data?.name ?? "John Doe"}
                   </p>
-                  <p className="font-[300] lg:text-base text-sm leading-[25.6px] text-[#333333] ">
-                    manager
+                  <p className="font-[300] lg:text-base capitalize text-sm leading-[25.6px] text-[#333333] ">
+                    {user?.data?.type ?? "manager"}
                   </p>
                 </div>
               </div>
@@ -71,7 +72,7 @@ function Profile({}: Props) {
                       label="Full Name"
                       labelVariant="plain"
                       {...field}
-                      error={meta.touched && meta.error ? meta.error : ''}
+                      error={meta.touched && meta.error ? meta.error : ""}
                     />
                   )}
                 </Field>
@@ -84,7 +85,7 @@ function Profile({}: Props) {
                       label="Email"
                       labelVariant="plain"
                       {...field}
-                      error={meta.touched && meta.error ? meta.error : ''}
+                      error={meta.touched && meta.error ? meta.error : ""}
                     />
                   )}
                 </Field>
@@ -97,7 +98,7 @@ function Profile({}: Props) {
                       label="Address"
                       labelVariant="plain"
                       {...field}
-                      error={meta.touched && meta.error ? meta.error : ''}
+                      error={meta.touched && meta.error ? meta.error : ""}
                     />
                   )}
                 </Field>
@@ -110,7 +111,7 @@ function Profile({}: Props) {
                         type="password"
                         label="New Password"
                         {...field}
-                        error={meta.touched && meta.error ? meta.error : ''}
+                        error={meta.touched && meta.error ? meta.error : ""}
                       />
                     )}
                   </Field>
@@ -123,7 +124,7 @@ function Profile({}: Props) {
                         type="password"
                         label="Confirm Password"
                         {...field}
-                        error={meta.touched && meta.error ? meta.error : ''}
+                        error={meta.touched && meta.error ? meta.error : ""}
                       />
                     )}
                   </Field>
@@ -146,7 +147,7 @@ function Profile({}: Props) {
                     {updateProfileMutation.isPending ? (
                       <Spinner />
                     ) : (
-                      'Save Changes'
+                      "Save Changes"
                     )}
                   </PrimaryButton>
                 </div>

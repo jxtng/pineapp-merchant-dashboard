@@ -48,18 +48,19 @@ interface WorkDaysErrors {
 }
 
 export interface OnboardingFormData {
-  name: string | number;
-  business_owner_name: string | number;
-  category: string | number;
-  location: string | number;
-  cac: string | number;
-  tin: string | number;
-  address: string | number;
-  phone_number: string | number;
-  business_phone: string | number;
+  name: string;
+  business_owner_name: string ;
+  category: string;
+  // tin_category: string | number;
+  location: string;
+  cac: string;
+  tin: string ;
+  address: string;
+  phone_number: string ;
+  business_phone: string ;
   account_details: BankData[];
   work_period: WorkDays;
-  number_of_staff: string | number;
+  number_of_staff: string ;
 }
 
 // curl --request POST \
@@ -99,6 +100,7 @@ export interface FormErrors {
   name?: string;
   business_owner_name?: string;
   category?: string;
+  // tin_category: string;
   location?: string;
   cac?: string;
   tin?: string;
@@ -113,6 +115,7 @@ export interface FormErrors {
 const initialFormData: OnboardingFormData = {
   name: '',
   category: '',
+  // tin_category:'',
   location: '',
   cac: '',
   tin: '',

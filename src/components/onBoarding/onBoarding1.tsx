@@ -1,19 +1,21 @@
-import { PrimaryInput } from '@/src/components/inputs/input';
-import Select from '@/src/components/select/select';
-import { OnboardingFormData } from '@/src/utils/formData';
-import { useFormikContext } from 'formik';
+import { PrimaryInput } from "@/src/components/inputs/input";
+import Select from "@/src/components/select/select";
+import { OnboardingFormData } from "@/src/utils/formData";
+import { useFormikContext } from "formik";
 
 type Props = { merchantCategoryOptions: { label: string; value: string }[] };
 
 export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   const { values, handleChange, handleBlur, errors, touched, setFieldValue } =
     useFormikContext<OnboardingFormData>();
-
+console.log(merchantCategoryOptions);
   return (
     <div className=" ">
       <p className="text-[#D0342C] text-center my-2 lg:my-4 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-bold">
-        Please note that once you start the onboarding process you will need to
-        finish to be fully onboarded and avoid penalties
+        To ensure a smooth onboarding experience and avoid any penalties, please
+        complete the entire onboarding process once you start. If needed, you
+        can save your progress and resume the process later when you have
+        additional details available.
       </p>
       <div className="grid lg:grid-cols-2 gap-3">
         <div className="w-full h-full flex-col flex">
@@ -54,7 +56,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         <div className="w-full h-full flex-col flex">
           <Select
             onSelect={(option: { label: string; value: string }) => {
-              setFieldValue('category', option.value);
+              setFieldValue("category", option.value);
             }}
             variant="coloured"
             value={values?.category}
@@ -111,7 +113,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <PrimaryInput
             size="lg"
             variant="coloured"
-            type="tel"
+            type="number"
             value={values.phone_number}
             label="Phone Number"
             placeholder="Enter Phone Number"
@@ -147,7 +149,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <PrimaryInput
             size="lg"
             variant="coloured"
-            type="tel"
+            type="number"
             value={values.business_phone}
             label="Business Phone Number"
             placeholder="Enter Business Phone Number"
@@ -161,11 +163,34 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             </div>
           )}
         </div>
+        {/* <div className="w-full h-full flex-col flex">
+          <Select
+            onSelect={(option: { label: string; value: string }) => {
+              setFieldValue("tin_category", option.value);
+            }}
+            variant="coloured"
+            value={values?.category}
+            label="Select Category of Tax Identification Number (TIN)"
+            placeholder="Select Category of Tax Identification Number (TIN)"
+            options={[
+              { label: "Individual TIN", value: "Individual TIN" },
+              { label: "Co-Operate TIN", value: "Co-Operate TIN" },
+            ]}
+            name="tin_category"
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.tin_category && errors.tin_category && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.tin_category}
+            </div>
+          )}
+        </div> */}
         <div className="w-full h-full flex-col flex">
           <PrimaryInput
             size="lg"
             variant="coloured"
-            type="text/number"
+            type="number"
             value={values.tin}
             label="Tax Identification Number (TIN)"
             placeholder="Enter Tax Identification Number"

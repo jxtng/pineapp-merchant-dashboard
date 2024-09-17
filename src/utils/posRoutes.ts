@@ -17,8 +17,8 @@ export const adminSidebarLinksList = [
     divider: true,
   },
   {
-    title: 'Menu',
-    href: '/admin/menu',
+    title: 'Products',
+    href: '/admin/products',
     page: 'Menu',
     icon: foodIcon,
     divider: true,
@@ -31,7 +31,7 @@ export const adminSidebarLinksList = [
     divider: true,
   },
   {
-    title: 'Inventory',
+    title: 'Inventory Manager',
     href: '/admin/inventory',
     page: 'Inventory',
     icon: readyStock,

@@ -1,11 +1,12 @@
+import qrcode from "@/src/assets/dashboardIcons/PayqrCode.svg";
+import cardPay from "@/src/assets/dashboardIcons/debitCard.svg";
+import money from "@/src/assets/dashboardIcons/money.svg";
 import thumb from "@/src/assets/dashboardIcons/thumb.svg";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { authAtom } from "@/src/store/authAtoms";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { formattedDate } from "@/src/utils/function";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtomValue } from "jotai";
 import Image from "next/image";
-import { ReactNode, useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
 import ActionsStatusModal from "../modals/ActionStatusModal";
 import Spinner from "../spinner";
@@ -18,6 +19,7 @@ type OrderItems = {
 };
 
 type OrderCardProps = {
+  onSidebarOpen: any;
   status: string;
   customer_name: string;
   items: OrderItems[];
@@ -30,9 +32,6 @@ type OrderCardProps = {
 
 const OrderCard = (props: OrderCardProps) => {
   const { deleteOrder } = useOrderQueries();
-  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
-  const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
-  const [sidebarTitle, setSidebarTitle] = useState("");
 
   return (
     <div className="h-[539px] p-[15px]  w-[300px] md:items-start items-center lg:w-[381px] font-manrope bg-[#008B4D]/[4%] border-[1px] border-[#008B4D] rounded-[10px]">
@@ -63,9 +62,7 @@ const OrderCard = (props: OrderCardProps) => {
         </button>
         <button
           onClick={() => {
-            setSidebarChildren(<PayTicket orderItems={props} />);
-            setSidebarTitle("Payment");
-            setOpensideBar(true);
+            props.onSidebarOpen(<PayTicket orderItems={props} />, "Payment");
           }}
           type="button"
           className="flex gap-2 items-center text-green border-[1px] border-green lg:h-[3.5rem] h-[3rem] px-[30px] w-full text-center justify-center rounded-md"
@@ -175,7 +172,7 @@ const CardTable: React.FC<{
   ];
 
   const Thead = ["Qty", "Items", "Price"];
-  console.log(items);
+  // console.log(items);
   return (
     <div className="flex flex-col w-full">
       <div className="overflow-auto no-scrollbar h-[200px] ">
@@ -239,7 +236,13 @@ export const NewCartegoryCard: React.FC<{
       className="min-w-[48%] cursor-pointer md:min-w-[152px] h-[146px] border-[1px] relative p-2 rounded-[10px] border-[#008B4D] "
     >
       {icon && (
-        <Image src={icon} alt="icon" className="absolute top-2 right-2" />
+        <Image
+          src={icon}
+          alt="icon"
+          height={40}
+          width={40}
+          className="absolute top-2 right-2"
+        />
       )}
 
       <div className="w-full h-full justify-end flex flex-col items-start">
@@ -309,7 +312,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
     0
   );
 
-  console.log(selectedItems);
+  // console.log(selectedItems);
 
   const tax = subtotal * 0.05;
 
@@ -383,7 +386,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
             <p className=" w-full flex items-start justify-between text-green">
               Purchase Tax <span>{tax.toFixed(3)}</span>
             </p>
-            <hr className="my-15" />
+            <hr className="my-15 border-t-2 border-dashed border-gray-400" />
             <p className=" w-full flex items-start justify-between text-green">
               <p>Total</p> <span>{total}</span>
             </p>
@@ -441,15 +444,20 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   const auth: any = useAtomValue(authAtom);
   const { createOrder } = useOrderQueries();
 
-  console.log(orderItems);
+  // console.log(orderItems);
   const payOrder = () => {
     const values = {};
     try {
     } catch (error) {}
   };
-
+  // console.log("PayTicket component rendered with:", orderItems);
+  const cardDetails = [
+    { name: "Cash", icon: money, active: true },
+    { name: "Card", icon: cardPay, active: true },
+    { name: "QR Code", icon: qrcode, active: true },
+  ];
   return (
-    <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
+    <div className="w-full px-3 bg-[#008B4D] font-manrope rounded-[10px] py-4">
       <div className="text-white gap-2">
         <p className="font-[500] text-[25px] leading-[37px]">
           Table 01 Invoice
@@ -494,14 +502,26 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
             <p className=" w-full flex items-start justify-between text-green">
               Purchase Tax <span>{orderItems.tax.toFixed(3)}</span>
             </p>
-            <hr className="my-15" />
+            <hr className="my-15 border-t-2 border-dashed border-gray-400" />
             <p className=" w-full flex items-start justify-between text-green">
-              <p>Total</p> <span>{}</span>
+              <p>Total</p> <span>{orderItems.sub_total}</span>
             </p>
           </div>
 
           <div className="items-center  absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
-            <Image src={thumb} alt="thumb" />
+            <div className="flex flex-row gap-4 items-center justify-center">
+              {cardDetails.map((items, i) => (
+                <div
+                  className="items-center justify-center flex flex-col gap-2"
+                  key={i}
+                >
+                  <button className="rounded-[8px] border-[1px] border-green py-4 px-8">
+                    <Image src={items.icon} alt="" />
+                  </button>
+                  <p className="">{items.name}</p>
+                </div>
+              ))}
+            </div>
             <button
               // disabled={payOrder}
               onClick={payOrder}

@@ -8,9 +8,15 @@
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope",'Segoe Script', sans-serif;
 }
 
+@font-face {
+  font-family: 'Segoe Script';
+  src: url('/src/assets/font/segoesc.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
 /* @media (prefers-color-scheme: dark) {
   :root {
     --foreground-rgb: 255, 255, 255;
@@ -30,9 +36,29 @@ input:-internal-autofill-selected {
   appearance: none;
 }
 
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+   .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+          .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+    }
+}
+@layer base {
+  /* Hide spinner arrows */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
   }
 }
 

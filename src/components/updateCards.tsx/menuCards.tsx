@@ -8,6 +8,7 @@ import * as Yup from "yup";
 import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import ImageUploader from "../imageUpload/imageUpload";
 import { PrimaryInput } from "../inputs/input";
+import Spinner from "../spinner";
 const menuCardValidationSchema = Yup.object().shape({
   name: Yup.string().required("Product name is required"),
   description: Yup.string().required("Product description is required"),
@@ -20,6 +21,7 @@ const menuCardValidationSchema = Yup.object().shape({
     .required("Price per unit is required")
     .positive("Price must be positive"),
 });
+
 export const MenuCard = () => {
   const { createNewProduct } = useProductQuesries();
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
@@ -134,6 +136,69 @@ export const MenuCard = () => {
           className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
         >
           {formik.isSubmitting ? "Saving..." : "Save"}
+        </button>
+      </div>
+    </form>
+  );
+};
+
+const categoryvalidationSchema = Yup.object({
+  name: Yup.string()
+    .required("Category name is required")
+    .min(2, "Category name must be at least 2 characters long")
+    .max(30, "Category name cannot be more than 50 characters"),
+});
+export const MenuCartegoryCard = () => {
+  const { newProductCategory } = useProductQuesries();
+  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+    },
+    validationSchema: categoryvalidationSchema,
+    onSubmit: (values) => {
+      console.log("Form Submitted", values);
+      newProductCategory.mutate(values);
+    },
+  });
+
+  return (
+    <form
+      onSubmit={(e) => {
+        console.log("Form is being submitted");
+        formik.handleSubmit(e);
+      }}
+      className="flex flex-col gap-2"
+    >
+      <PrimaryInput
+        name="name"
+        placeholder="Product name"
+        label="Category Name"
+        value={formik.values.name}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.name && formik.errors.name
+            ? formik.errors.name
+            : undefined
+        }
+      />
+
+      <div className="flex justify-end items-center gap-4 mt-[20px]">
+        <button
+          type="button"
+          onClick={() => setOpensideBar(!opensideBar)}
+          className="text-black text-[16px] font-[500] leading-[24px]"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          disabled={newProductCategory?.isPending}
+          className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+        >
+          {newProductCategory?.isPending ? <Spinner /> : "Save"}
         </button>
       </div>
     </form>

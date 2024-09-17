@@ -35,7 +35,7 @@ function Menu() {
     "New Year Special",
     "Dersert and Drinks",
   ];
-  console.log(allProducts);
+
   const theader = [
     {
       Header: "Product",
@@ -84,7 +84,7 @@ function Menu() {
     },
   ];
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log("Selected rows:", selectedRows);
+    // console.log("Selected rows:", selectedRows);
   };
 
   // console.log(allProducts?.data.products);

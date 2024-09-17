@@ -1,9 +1,9 @@
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useAtom } from "jotai";
+import Link from "next/link";
 import { ReactNode, useState } from "react";
 import { PrimaryButton } from "../button/button";
-import Link from "next/link";
 import SidebarOptions from "./sidebarOptions";
-import { useAtom } from "jotai";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 
 type HeaderProps = {
   setFilterOption: (option: string) => void;
@@ -23,9 +23,9 @@ export const OrderLayout: React.FC<HeaderProps> = ({
   newOrder,
 }) => {
 
-   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
-   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
-   const [sidebarTitle, setSidebarTitle] = useState("");
+  //  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  //  const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
+  //  const [sidebarTitle, setSidebarTitle] = useState("");
   return (
     <div className="w-full font-manrope">
       <div className="flex mb-[40px] w-full flex-col lg:flex-row items-start justify-between ">
@@ -46,7 +46,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
             ))}
           </div>
         </div>
-        <div className="flex w-full flex-col lg:flex-row gap-3">
+        <div className="flex w-full justify-end flex-col lg:flex-row gap-3">
           <input
             placeholder="Search a name or Order"
             type="search"
@@ -61,7 +61,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
         </div>
       </div>
       {children}
-      <SidebarOptions >{sidebarChildren}</SidebarOptions>
+      {/* <SidebarOptions >{sidebarChildren}</SidebarOptions> */}
     </div>
   );
 };
