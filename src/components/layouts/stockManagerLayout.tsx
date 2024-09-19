@@ -57,7 +57,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
       <div className=" gap-2 overflow-auto no-scrollbar w-full items-start flex flex-wrap">
         <NewCartegoryCard icon="" desc="" status={true} name="All" />
 
-        {allCategories?.data?.map(({ items, i }: any) => {
+        {allCategories?.data?.categories.map(({ items, i }: any) => {
           console.log(items);
           return (
             <NewCartegoryCard
