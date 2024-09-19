@@ -8,6 +8,8 @@ import { Field, FieldProps, Form, Formik } from 'formik';
 import { isEmpty } from 'lodash';
 import Image from 'next/image';
 import Spinner from '../../spinner';
+import ImageUploader from '../../imageUpload/imageUpload';
+import { useState } from 'react';
 type Props = {};
 
 export default function Business({}: Props) {
@@ -42,7 +44,8 @@ export default function Business({}: Props) {
       updateBusinessInfoMutation.mutateAsync(updatePayload);
     }
   };
-  console.log({ merchantDetails });
+  // console.log({ merchantDetails });
+    const [base64Image, setBase64Image] = useState<string | null>(null);
   return (
     <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
       <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
@@ -53,7 +56,7 @@ export default function Business({}: Props) {
         onSubmit={handleSubmit}
         enableReinitialize={true}
       >
-        {({ resetForm, values }) => {
+        {({ resetForm, values, setFieldValue }) => {
           return (
             <Form>
               <div className="my-4 w-full flex items-center justify-start gap-4 ">
@@ -61,12 +64,16 @@ export default function Business({}: Props) {
                   <Image
                     src={editIcon}
                     alt="profile icon"
-                    className="absolute bottom-[9px] right-[4px]"
+                    className="absolute bottom-[25px] z-30 right-[4px]"
                   />
-                  <Image
-                    src={logoImg2}
-                    className="w-[141px] h-[141px]"
-                    alt="profile icon"
+                  <ImageUploader
+                    className="w-[141px] rounded-full h-[141px]"
+                    apiImage=""
+                    defaultIcon={values?.image}
+                    onBase64Change={(base64String: string) => {
+                      setBase64Image(base64String);
+                      setFieldValue("image", base64String);
+                    }}
                   />
                 </div>
 
@@ -89,7 +96,7 @@ export default function Business({}: Props) {
                       label="Business Physical Address"
                       labelVariant="plain"
                       {...field}
-                      error={meta.touched && meta.error ? meta.error : ''}
+                      error={meta.touched && meta.error ? meta.error : ""}
                     />
                   )}
                 </Field>
@@ -102,7 +109,7 @@ export default function Business({}: Props) {
                       label="Business Email Address"
                       labelVariant="plain"
                       {...field}
-                      error={meta.touched && meta.error ? meta.error : ''}
+                      error={meta.touched && meta.error ? meta.error : ""}
                     />
                   )}
                 </Field>
@@ -116,7 +123,7 @@ export default function Business({}: Props) {
                       label="Business Website Url"
                       labelVariant="plain"
                       {...field}
-                      error={meta.touched && meta.error ? meta.error : ''}
+                      error={meta.touched && meta.error ? meta.error : ""}
                     />
                   )}
                 </Field>
@@ -131,7 +138,7 @@ export default function Business({}: Props) {
                         label="Facebook Url"
                         labelVariant="coloured"
                         {...field}
-                        error={meta.touched && meta.error ? meta.error : ''}
+                        error={meta.touched && meta.error ? meta.error : ""}
                       />
                     )}
                   </Field>
@@ -145,7 +152,7 @@ export default function Business({}: Props) {
                         label="Instagram Url"
                         labelVariant="coloured"
                         {...field}
-                        error={meta.touched && meta.error ? meta.error : ''}
+                        error={meta.touched && meta.error ? meta.error : ""}
                       />
                     )}
                   </Field>
@@ -159,7 +166,7 @@ export default function Business({}: Props) {
                         label="Twitter Url"
                         labelVariant="coloured"
                         {...field}
-                        error={meta.touched && meta.error ? meta.error : ''}
+                        error={meta.touched && meta.error ? meta.error : ""}
                       />
                     )}
                   </Field>
@@ -173,7 +180,7 @@ export default function Business({}: Props) {
                         label="Tiktok Url"
                         labelVariant="coloured"
                         {...field}
-                        error={meta.touched && meta.error ? meta.error : ''}
+                        error={meta.touched && meta.error ? meta.error : ""}
                       />
                     )}
                   </Field>
@@ -186,7 +193,7 @@ export default function Business({}: Props) {
                         label="Number of Staff"
                         labelVariant="coloured"
                         {...field}
-                        error={meta.touched && meta.error ? meta.error : ''}
+                        error={meta.touched && meta.error ? meta.error : ""}
                       />
                     )}
                   </Field>
@@ -199,7 +206,7 @@ export default function Business({}: Props) {
                         label="Business Phone"
                         labelVariant="coloured"
                         {...field}
-                        error={meta.touched && meta.error ? meta.error : ''}
+                        error={meta.touched && meta.error ? meta.error : ""}
                       />
                     )}
                   </Field>
@@ -223,7 +230,7 @@ export default function Business({}: Props) {
                     {updateBusinessInfoMutation?.isPending ? (
                       <Spinner />
                     ) : (
-                      'Save Changes'
+                      "Save Changes"
                     )}
                   </PrimaryButton>
                 </div>

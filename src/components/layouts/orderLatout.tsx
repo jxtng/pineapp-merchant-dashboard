@@ -1,9 +1,6 @@
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { useAtom } from "jotai";
 import Link from "next/link";
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 import { PrimaryButton } from "../button/button";
-import SidebarOptions from "./sidebarOptions";
 
 type HeaderProps = {
   setFilterOption: (option: string) => void;
@@ -22,10 +19,6 @@ export const OrderLayout: React.FC<HeaderProps> = ({
   headerLink,
   newOrder,
 }) => {
-
-  //  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
-  //  const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
-  //  const [sidebarTitle, setSidebarTitle] = useState("");
   return (
     <div className="w-full font-manrope">
       <div className="flex mb-[40px] w-full flex-col lg:flex-row items-start justify-between ">
@@ -33,7 +26,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
           <div className="flex flex-wrap whitespace-nowrap mb-3  gap-3 items-start">
             {headerLink?.map((orders: string, index) => (
               <button
-                className={`font-[500]  text-[16px] leading-[24px] ${
+                className={`font-[500] capitalize  text-[16px] leading-[24px] ${
                   filterOption === orders
                     ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]  shadow-sm border-[#008B4D] text-[#008B4D]"
                     : ""
@@ -61,7 +54,6 @@ export const OrderLayout: React.FC<HeaderProps> = ({
         </div>
       </div>
       {children}
-      {/* <SidebarOptions >{sidebarChildren}</SidebarOptions> */}
     </div>
   );
 };

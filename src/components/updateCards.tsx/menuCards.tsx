@@ -1,13 +1,16 @@
 import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useFormik } from "formik";
-import { useAtom } from "jotai";
-import { useState } from "react";
+import { useAtom, useAtomValue } from "jotai";
+import React, { useState } from "react";
 import * as Yup from "yup";
 
 import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
+import { authAtom } from "@/src/store/authAtoms";
+import { isEmpty } from "lodash";
 import ImageUploader from "../imageUpload/imageUpload";
 import { PrimaryInput } from "../inputs/input";
+import Select from "../select/select";
 import Spinner from "../spinner";
 const menuCardValidationSchema = Yup.object().shape({
   name: Yup.string().required("Product name is required"),
@@ -23,28 +26,58 @@ const menuCardValidationSchema = Yup.object().shape({
 });
 
 export const MenuCard = () => {
-  const { createNewProduct } = useProductQuesries();
+  const { createNewProduct, categories } = useProductQuesries();
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
+  const [toggle, setToggle] = React.useState(true);
+  const auth: any = useAtomValue(authAtom);
+  const [selectedCategories, setSelectedCategories] = React.useState<
+    Record<string, any>[]
+  >([]);
   const formik = useFormik({
     initialValues: {
       name: "",
       description: "",
-      merchant: "",
+      merchant: auth?.merchant,
       inventory: 0,
-      // stock_available: 0,
+      category: [],
       price: 0,
       image: "",
     },
     validationSchema: menuCardValidationSchema,
-    onSubmit: (values) => {
-      console.log("Form Submitted", values);
-      createNewProduct.mutate(values);
+    onSubmit: async (values) => {
+      try {
+        createNewProduct.mutate(values);
+        setOpensideBar(false);
+      } catch (error) {}
     },
   });
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
     formik.setFieldValue("image", base64String);
+  };
+
+  const handleCategoriesChange = (category: any) => {
+    let newData: any[] = selectedCategories;
+    if (!newData.some((cat) => cat._id === category._id)) {
+      newData = [...newData, category];
+    }
+    setSelectedCategories(newData);
+    formik.setFieldValue(
+      "category",
+      newData.map((item) => item._id)
+    );
+  };
+  const handleRemove = (category: any) => {
+    const newData: any[] = selectedCategories?.filter(
+      (item) => item.id !== category._id
+    );
+
+    setSelectedCategories(newData);
+    formik.setFieldValue(
+      "category",
+      newData.map((item) => item._id)
+    );
   };
   return (
     <form onSubmit={formik.handleSubmit} className="flex flex-col gap-2">
@@ -68,20 +101,6 @@ export const MenuCard = () => {
         }
       />
       <PrimaryInput
-        name="price"
-        placeholder="NGN 300 per unit"
-        label="Price per unit"
-        type="number"
-        value={formik.values.price}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
-        error={
-          formik.touched.price && formik.errors.price
-            ? formik.errors.price
-            : undefined
-        }
-      />
-      <PrimaryInput
         name="description"
         placeholder="Product description"
         label="Product Description"
@@ -94,23 +113,47 @@ export const MenuCard = () => {
             : undefined
         }
       />
-      <PrimaryInput
-        name="merchant"
-        placeholder="merchant"
-        label="Merchant"
-        value={formik.values.merchant}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
+      {!isEmpty(selectedCategories) && (
+        <div>
+          <span> Selected Categories:</span>
+          <div className="flex items-center gap-3 flex-wrap">
+            {selectedCategories.map((category, key) => (
+              <p
+                key={key}
+                className="flex px-2.5 py-1 rounded-full border border-green gap-2 items-center"
+              >
+                <span>{category.label}</span>{" "}
+                <button
+                  className="hover:text-red-500"
+                  onClick={() => handleRemove(category)}
+                >
+                  x
+                </button>
+              </p>
+            ))}
+          </div>
+        </div>
+      )}
+      <Select
+        onSelect={(option: { label: string; value: string }) => {
+          handleCategoriesChange(option);
+        }}
+        variant="coloured"
+        value={formik.values.category}
+        label="Inventory Category"
+        placeholder="Select Inventory category"
+        options={categories?.data?.products || []}
+        name="category"
         error={
-          formik.touched.merchant && formik.errors.merchant
-            ? formik.errors.merchant
+          formik.touched.category && formik.errors.category
+            ? formik.errors.category
             : undefined
         }
       />
       <PrimaryInput
         name="inventory"
         placeholder="Enter stock quantity"
-        label="Inventory"
+        label="Number of stock available"
         type="number"
         value={formik.values.inventory}
         onChange={formik.handleChange}
@@ -118,6 +161,20 @@ export const MenuCard = () => {
         error={
           formik.touched.inventory && formik.errors.inventory
             ? formik.errors.inventory
+            : undefined
+        }
+      />
+      <PrimaryInput
+        name="price"
+        placeholder="NGN 300 per unit"
+        label="Price per unit"
+        type="number"
+        value={formik.values.price}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.price && formik.errors.price
+            ? formik.errors.price
             : undefined
         }
       />
@@ -143,6 +200,7 @@ export const MenuCard = () => {
 };
 
 const categoryvalidationSchema = Yup.object({
+  icon: Yup.string(),
   name: Yup.string()
     .required("Category name is required")
     .min(2, "Category name must be at least 2 characters long")
@@ -155,6 +213,7 @@ export const MenuCartegoryCard = () => {
   const formik = useFormik({
     initialValues: {
       name: "",
+      icon: "",
     },
     validationSchema: categoryvalidationSchema,
     onSubmit: (values) => {

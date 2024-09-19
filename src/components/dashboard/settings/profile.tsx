@@ -7,6 +7,8 @@ import { findDifferences } from "@/src/utils/function";
 import { Field, FieldProps, Form, Formik } from "formik";
 import { isEmpty } from "lodash";
 import Image from "next/image";
+import { useState } from "react";
+import ImageUploader from "../../imageUpload/imageUpload";
 import Spinner from "../../spinner";
 type Props = {};
 
@@ -25,7 +27,9 @@ function Profile({}: Props) {
       updateProfileMutation.mutateAsync(updatePayload);
     }
   };
-  console.log(user.data);
+  // console.log(user.data);
+  const [base64Image, setBase64Image] = useState<string | null>(null);
+
   return (
     <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
       <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
@@ -36,7 +40,7 @@ function Profile({}: Props) {
         onSubmit={handleSubmit}
         enableReinitialize={true}
       >
-        {({ resetForm }) => {
+        {({ resetForm, setFieldValue }) => {
           return (
             <Form>
               <div className="my-4 w-full flex items-center justify-start gap-4 ">
@@ -44,12 +48,16 @@ function Profile({}: Props) {
                   <Image
                     src={editIcon}
                     alt="profile icon"
-                    className="absolute bottom-[9px] right-[4px]"
+                    className="absolute bottom-[25px] z-30 right-[4px]"
                   />
-                  <Image
-                    src={profileImage}
-                    className="w-[141px] h-[141px]"
-                    alt="profile icon"
+                  <ImageUploader
+                    className="w-[141px] rounded-full h-[141px]"
+                    apiImage=""
+                    defaultIcon={user?.data?.image ?? profileImage}
+                    onBase64Change={(base64String: string) => {
+                      setBase64Image(base64String);
+                      setFieldValue("image", base64String);
+                    }}
                   />
                 </div>
 

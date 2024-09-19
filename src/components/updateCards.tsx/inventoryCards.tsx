@@ -1,20 +1,20 @@
-import uploadImageIcon from '@/src/assets/dashboardIcons/uploadImageIcon.svg';
-import useInventoryQueries from '@/src/hooks/dashboardQueries/inventoryQueries';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
+import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import {
   inventoryCategoryValidationSchema,
   inventorySettingsValidationSchema,
   inventoryValidationSchema,
-} from '@/src/utils/validations';
-import { useFormik } from 'formik';
-import { useAtom } from 'jotai';
-import React, { useState } from 'react';
-import ImageUploader from '../imageUpload/imageUpload';
-import { PrimaryInput } from '../inputs/input';
-import Select from '../select/select';
-import Toggle from '../toggle/toggle';
-import { isEmpty } from 'lodash';
-import Spinner from '../spinner';
+} from "@/src/utils/validations";
+import { useFormik } from "formik";
+import { useAtom } from "jotai";
+import { isEmpty } from "lodash";
+import React, { useState } from "react";
+import ImageUploader from "../imageUpload/imageUpload";
+import { PrimaryInput } from "../inputs/input";
+import Select from "../select/select";
+import Spinner from "../spinner";
+import Toggle from "../toggle/toggle";
 type Props = {};
 
 export const InventoryCards = (props: Props) => {
@@ -33,15 +33,15 @@ export const InventoryCards = (props: Props) => {
   const {} = useInventoryQueries();
   const formik = useFormik({
     initialValues: {
-      name: '',
+      name: "",
       category: [],
       expected_revenue: 0,
-      description: '',
+      description: "",
       availability: false,
       rating: 0,
       price: 0,
       inventory: 0,
-      image: '',
+      image: "",
     },
     validationSchema: inventoryValidationSchema,
     onSubmit: (values) => {
@@ -52,7 +52,7 @@ export const InventoryCards = (props: Props) => {
 
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
-    formik.setFieldValue('image', base64String);
+    formik.setFieldValue("image", base64String);
   };
   const handleCategoriesChange = (category: any) => {
     let newData: any[] = selectedCategories;
@@ -61,7 +61,7 @@ export const InventoryCards = (props: Props) => {
     }
     setSelectedCategories(newData);
     formik.setFieldValue(
-      'category',
+      "category",
       newData.map((item) => item._id)
     );
   };
@@ -72,7 +72,7 @@ export const InventoryCards = (props: Props) => {
 
     setSelectedCategories(newData);
     formik.setFieldValue(
-      'category',
+      "category",
       newData.map((item) => item._id)
     );
   };
@@ -104,8 +104,11 @@ export const InventoryCards = (props: Props) => {
           <span> Selected Categories:</span>
           <div className="flex items-center gap-3 flex-wrap">
             {selectedCategories.map((category, key) => (
-              <p key={key} className="flex px-2.5 py-1 rounded-full border border-green gap-2 items-center">
-                <span>{category.label}</span>{' '}
+              <p
+                key={key}
+                className="flex px-2.5 py-1 rounded-full border border-green gap-2 items-center"
+              >
+                <span>{category.label}</span>{" "}
                 <button
                   className="hover:text-red-500"
                   onClick={() => handleRemove(category)}
@@ -227,7 +230,7 @@ export const InventoryCards = (props: Props) => {
           disabled={createNewInventory?.isPending}
           className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
         >
-          {createNewInventory?.isPending ? <Spinner /> : 'Save'}
+          {createNewInventory?.isPending ? <Spinner /> : "Save"}
         </button>
       </div>
     </form>
@@ -241,25 +244,29 @@ export const InventoryCategoryCards = () => {
 
   const formik = useFormik({
     initialValues: {
-      name: '',
+      name: "",
       icon: null,
     },
     validationSchema: inventoryCategoryValidationSchema,
     onSubmit: (values) => {
-      console.log('Form Submitted', values);
-      createCategory.mutate(values);
+      // console.log('Form Submitted', values);
+
+      try {
+        createCategory.mutate(values);
+        setOpensideBar(false);
+      } catch (error) {}
     },
   });
 
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
-    formik.setFieldValue('icon', base64String);
+    formik.setFieldValue("icon", base64String);
   };
 
   return (
     <form
       onSubmit={(e) => {
-        console.log('Form is being submitted');
+        console.log("Form is being submitted");
         formik.handleSubmit(e);
       }}
       className="flex flex-col gap-2"
@@ -297,7 +304,7 @@ export const InventoryCategoryCards = () => {
           disabled={createCategory?.isPending}
           className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
         >
-          {createCategory?.isPending ? <Spinner /> : 'Save'}
+          {createCategory?.isPending ? <Spinner /> : "Save"}
         </button>
       </div>
     </form>
@@ -308,14 +315,14 @@ export const InventorySettingsCards = () => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const formik = useFormik({
     initialValues: {
-      name: '',
+      name: "",
       category: [],
       price: 0,
       availability: false,
       rating: 0,
       discount: 0,
       tags: [],
-      merchant: '',
+      merchant: "",
     },
 
     validationSchema: inventorySettingsValidationSchema,
@@ -326,7 +333,7 @@ export const InventorySettingsCards = () => {
   return (
     <form
       onSubmit={(e) => {
-        console.log('Form is being submitted');
+        console.log("Form is being submitted");
         formik.handleSubmit(e);
       }}
       className="flex flex-col gap-2"

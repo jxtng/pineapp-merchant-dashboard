@@ -1,6 +1,7 @@
 "use client";
 
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
+import Spinner from "@/src/components/spinner";
 import Table from "@/src/components/table/Table";
 import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import Image from "next/image";
@@ -11,8 +12,8 @@ import { FaPen, FaTrash } from "react-icons/fa";
 function Menu() {
   const [filterOption, setFilterOption] = useState("Normal Menu");
   const [searchKeyword, setSearchKeyword] = useState("");
-  const { allProducts } = useProductQuesries();
-
+  const { allProducts, deleteProduct } = useProductQuesries();
+  const [deletingProductId, setDeletingProductId] = useState(null);
   const filteredOrderCards = allProducts?.data?.products?.filter(
     (list: any) => {
       const matchesStatus =
@@ -29,6 +30,7 @@ function Menu() {
       return matchesStatus && matchesSearch;
     }
   );
+
   const menuTabs = [
     "Normal Menu",
     "Special Deal",
@@ -76,8 +78,21 @@ function Menu() {
           <button>
             <FaPen />
           </button>
-          <button>
-            <FaTrash color="#E70000" />
+          <button
+            onClick={() => {
+              setDeletingProductId(row._id);
+              deleteProduct.mutate(row._id, {
+                onSettled: () => {
+                  setDeletingProductId(null);
+                },
+              });
+            }}
+          >
+            {deletingProductId === row._id && deleteProduct.isPending ? (
+              <Spinner size="w-6 h-6" color="text-[#E70000]" />
+            ) : (
+              <FaTrash color="#E70000" />
+            )}
           </button>
         </div>
       ),

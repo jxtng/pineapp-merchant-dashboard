@@ -41,7 +41,7 @@ function Inventory({}: Props) {
             alt="Profile"
             width={27}
             height={27}
-            className="object-cover h-full w-auto mx-auto"
+            className="object-cover "
           />
         );
       },
