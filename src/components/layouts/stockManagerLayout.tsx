@@ -32,7 +32,8 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
   const { allCategories } = useInventoryQueries();
-  console.log(allCategories?.data);
+  const { data: categoriesData } = allCategories;
+
   return (
     <div className="w-full  font-manrope">
       <div className="flex lg:flex-row flex-col my-3 w-full justify-between items-start whitespace-nowrap">
@@ -57,15 +58,15 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
       <div className=" gap-2 overflow-auto no-scrollbar w-full items-start flex flex-wrap">
         <NewCartegoryCard icon="" desc="" status={true} name="All" />
 
-        {allCategories?.data?.categories.map(({ items, i }: any) => {
-          console.log(items);
+        {categoriesData?.map((item: any, i: number) => {
+          console.log(item);
           return (
             <NewCartegoryCard
               key={i}
-              icon={items?.icon}
-              desc={items?.label}
-              status={items?.status}
-              name={items?.name}
+              icon={item.icon}
+              desc={item.label}
+              status={item.status}
+              name={item.name}
             />
           );
         })}

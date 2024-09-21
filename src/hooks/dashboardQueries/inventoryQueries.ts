@@ -110,16 +110,12 @@ function useInventoryQueries() {
       );
       return response.data;
     },
-    // select: (data) => {
-    //   if (data.categories) {
-    //     return (
-    //       data?.categories?.map((item: any) => ({
-    //         ...item,
-    //         label: item.name,
-    //       })) || []
-    //     );
-    //   }
-    // },
+    select: (data) => {
+      data?.categories?.map((item: any) => ({
+        ...item,
+        label: item.name,
+      })) || [];
+    },
   });
   const createCategory = useMutation({
     mutationFn: async (

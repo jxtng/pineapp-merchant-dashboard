@@ -1,14 +1,67 @@
 import { PrimaryInput } from "@/src/components/inputs/input";
 import Select from "@/src/components/select/select";
+import useAuthQueries from "@/src/hooks/auth/useAuthQueries";
 import { OnboardingFormData } from "@/src/utils/formData";
 import { useFormikContext } from "formik";
+import { useEffect, useState } from "react";
 
 type Props = { merchantCategoryOptions: { label: string; value: string }[] };
 
 export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   const { values, handleChange, handleBlur, errors, touched, setFieldValue } =
     useFormikContext<OnboardingFormData>();
-console.log(merchantCategoryOptions);
+  const { getCac, getTin } = useAuthQueries();
+  const [isPopulated, setIsPopulated] = useState(false);
+
+  useEffect(() => {
+    const fetchCacData = async () => {
+      if (!isPopulated && values.cac && values.cac.length >= 6) {
+        try {
+          const response = await getCac.mutateAsync(values.cac);
+          console.log(response);
+          if (response) {
+            setFieldValue("business_owner_name", response.TaxPayerName);
+            setFieldValue("name", response.TaxOfficeName);
+            setFieldValue("location", response.Address);
+            setFieldValue("phone_number", response.Phone);
+            setFieldValue("tin", response.TIN);
+            setFieldValue("tin_category", response.TaxPayerType);
+            setFieldValue("business_phone", response.Phone);
+            setIsPopulated(true);
+          }
+        } catch (error) {
+          console.error("Error fetching CAC data:", error);
+        }
+      }
+    };
+
+    fetchCacData();
+  }, [values.cac, isPopulated]);
+
+  useEffect(() => {
+    const fetchTinData = async () => {
+      if (!isPopulated && values.tin && values.tin.length >= 7) {
+        try {
+          const response = await getTin.mutateAsync(values.tin);
+          if (response) {
+            setFieldValue("business_owner_name", response.TaxPayerName);
+            setFieldValue("name", response.TaxOfficeName);
+            setFieldValue("location", response.Address);
+            setFieldValue("phone_number", response.Phone);
+            setFieldValue("cac", response.RCNumber);
+            setFieldValue("tin_category", response.TaxPayerType);
+            setFieldValue("business_phone", response.Phone);
+            setIsPopulated(true);
+          }
+        } catch (error) {
+          console.error("Error fetching TIN data:", error);
+        }
+      }
+    };
+
+    fetchTinData();
+  }, [values.tin, isPopulated]);
+
   return (
     <div className=" ">
       <p className="text-[#D0342C] text-center my-2 lg:my-4 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-bold">
@@ -60,7 +113,7 @@ console.log(merchantCategoryOptions);
             }}
             variant="coloured"
             value={values?.category}
-            label="Merchant Category"
+            label="Business Category"
             placeholder="Select Merchant category"
             options={merchantCategoryOptions || []}
             name="category"
@@ -97,7 +150,7 @@ console.log(merchantCategoryOptions);
             variant="coloured"
             type="text/number"
             value={values.location}
-            label="Merchant Location"
+            label="Business Location"
             placeholder="Enter Merchant Location"
             name="location"
             onChange={handleChange}
@@ -131,7 +184,7 @@ console.log(merchantCategoryOptions);
           <PrimaryInput
             size="lg"
             variant="coloured"
-            type="number"
+            type="text"
             value={values.cac}
             label="CAC Number"
             placeholder="Enter CAC Number"
@@ -163,7 +216,7 @@ console.log(merchantCategoryOptions);
             </div>
           )}
         </div>
-        {/* <div className="w-full h-full flex-col flex">
+        <div className="w-full h-full flex-col flex">
           <Select
             onSelect={(option: { label: string; value: string }) => {
               setFieldValue("tin_category", option.value);
@@ -185,12 +238,12 @@ console.log(merchantCategoryOptions);
               {errors.tin_category}
             </div>
           )}
-        </div> */}
+        </div>
         <div className="w-full h-full flex-col flex">
           <PrimaryInput
             size="lg"
             variant="coloured"
-            type="number"
+            type="text/number"
             value={values.tin}
             label="Tax Identification Number (TIN)"
             placeholder="Enter Tax Identification Number"

@@ -51,7 +51,7 @@ export interface OnboardingFormData {
   name: string;
   business_owner_name: string ;
   category: string;
-  // tin_category: string | number;
+   tin_category: string | number;
   location: string;
   cac: string;
   tin: string ;
@@ -100,7 +100,7 @@ export interface FormErrors {
   name?: string;
   business_owner_name?: string;
   category?: string;
-  // tin_category: string;
+  tin_category: string;
   location?: string;
   cac?: string;
   tin?: string;
@@ -115,7 +115,7 @@ export interface FormErrors {
 const initialFormData: OnboardingFormData = {
   name: '',
   category: '',
-  // tin_category:'',
+  tin_category:'',
   location: '',
   cac: '',
   tin: '',
