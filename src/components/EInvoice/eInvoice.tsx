@@ -1,45 +1,46 @@
-import { PrimaryInput } from '../inputs/input';
-import Select from '../select/select';
-import { ChairmanStatCard } from '../statCards/card';
-import downloadIcon from '@/src/assets/dashboardIcons/download-circle.svg';
+import downloadIcon from "@/src/assets/dashboardIcons/download-circle.svg";
+import { PrimaryInput } from "../inputs/input";
+import Select from "../select/select";
+import { ChairmanStatCard } from "../statCards/card";
 
-import InvoiceCard from './invoiceCard';
-import Modal, { useModal } from '../modals/modal';
-import SelectedItemModal from '../modals/SelectedItemModal';
-import { ChangeEvent, useState } from 'react';
-import Pagination from '../table/Pagination';
-import useDebounce from '@/src/hooks/useDebounce';
 import {
-  useGetInvoiceSummary,
   useGetInvoices,
-} from '@/src/hooks/dashboardQueries/invoiceQueries';
-import Empty from '../Empty';
-import Spinner from '../spinner';
+  useGetInvoiceSummary,
+} from "@/src/hooks/dashboardQueries/invoiceQueries";
+import useDebounce from "@/src/hooks/useDebounce";
+import { formatTimestamp } from "@/src/utils/function";
+import { ChangeEvent, useState } from "react";
+import Empty from "../Empty";
+import Modal, { useModal } from "../modals/modal";
+import SelectedItemModal from "../modals/SelectedItemModal";
+import Spinner from "../spinner";
+import Pagination from "../table/Pagination";
+import InvoiceCard from "./invoiceCard";
 
 const EInvoice = ({ role }: { role: string }) => {
   const { isOpen, openModal, closeModal } = useModal();
   const [page, setPage] = useState(0);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
   const [selected, setSelected] = useState<any>(null);
   const { data, isLoading } = useGetInvoices(page + 1, debouncedInputValue);
   const invoiceSummary = useGetInvoiceSummary();
-  console.log({ invoiceSummary });
+  // console.log(invoiceSummary.data);
   const stats = [
     {
       amount: invoiceSummary?.data?.summary?.totalSales,
 
-      tag: 'Total Sales',
+      tag: "This Month Total e-Invoice",
     },
     {
       amount: invoiceSummary?.data?.summary?.totalOrders,
 
-      tag: 'Total Orders',
+      tag: "Last Month Total e-Invoice",
     },
     {
       amount: invoiceSummary?.data?.summary?.averageOrderValue,
 
-      tag: 'Average Order Value',
+      tag: "This Year Total e-Invoice",
     },
   ];
   const handleOpenDetails = (details: any) => {
@@ -58,6 +59,7 @@ const EInvoice = ({ role }: { role: string }) => {
               currency="₦"
               icon={downloadIcon}
               amount={stat.amount}
+              date={formatTimestamp(invoiceSummary?.dataUpdatedAt)}
             />
           ))}
         </section>
@@ -81,8 +83,8 @@ const EInvoice = ({ role }: { role: string }) => {
                 name="filter"
                 placeholder="Filter By"
                 options={[
-                  { label: 'Active', value: 'active' },
-                  { label: 'Deactivated', value: 'deactivated' },
+                  { label: "Active", value: "active" },
+                  { label: "Deactivated", value: "deactivated" },
                 ]}
                 icon={true}
               />

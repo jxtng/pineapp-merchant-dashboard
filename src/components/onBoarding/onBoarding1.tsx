@@ -1,19 +1,74 @@
-import { PrimaryInput } from '@/src/components/inputs/input';
-import Select from '@/src/components/select/select';
-import { OnboardingFormData } from '@/src/utils/formData';
-import { useFormikContext } from 'formik';
+import { PrimaryInput } from "@/src/components/inputs/input";
+import Select from "@/src/components/select/select";
+import useAuthQueries from "@/src/hooks/auth/useAuthQueries";
+import { OnboardingFormData } from "@/src/utils/formData";
+import { useFormikContext } from "formik";
+import { useEffect, useState } from "react";
 
 type Props = { merchantCategoryOptions: { label: string; value: string }[] };
 
 export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   const { values, handleChange, handleBlur, errors, touched, setFieldValue } =
     useFormikContext<OnboardingFormData>();
+  const { getCac, getTin } = useAuthQueries();
+  const [isPopulated, setIsPopulated] = useState(false);
+
+  useEffect(() => {
+    const fetchCacData = async () => {
+      if (!isPopulated && values.cac && values.cac.length >= 6) {
+        try {
+          const response = await getCac.mutateAsync(values.cac);
+          console.log(response);
+          if (response) {
+            setFieldValue("business_owner_name", response.TaxPayerName);
+            setFieldValue("name", response.TaxOfficeName);
+            setFieldValue("location", response.Address);
+            setFieldValue("phone_number", response.Phone);
+            setFieldValue("tin", response.TIN);
+            setFieldValue("tin_category", response.TaxPayerType);
+            setFieldValue("business_phone", response.Phone);
+            setIsPopulated(true);
+          }
+        } catch (error) {
+          console.error("Error fetching CAC data:", error);
+        }
+      }
+    };
+
+    fetchCacData();
+  }, [values.cac, isPopulated]);
+
+  useEffect(() => {
+    const fetchTinData = async () => {
+      if (!isPopulated && values.tin && values.tin.length >= 7) {
+        try {
+          const response = await getTin.mutateAsync(values.tin);
+          if (response) {
+            setFieldValue("business_owner_name", response.TaxPayerName);
+            setFieldValue("name", response.TaxOfficeName);
+            setFieldValue("location", response.Address);
+            setFieldValue("phone_number", response.Phone);
+            setFieldValue("cac", response.RCNumber);
+            setFieldValue("tin_category", response.TaxPayerType);
+            setFieldValue("business_phone", response.Phone);
+            setIsPopulated(true);
+          }
+        } catch (error) {
+          console.error("Error fetching TIN data:", error);
+        }
+      }
+    };
+
+    fetchTinData();
+  }, [values.tin, isPopulated]);
 
   return (
     <div className=" ">
       <p className="text-[#D0342C] text-center my-2 lg:my-4 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-bold">
-        Please note that once you start the onboarding process you will need to
-        finish to be fully onboarded and avoid penalties
+        To ensure a smooth onboarding experience and avoid any penalties, please
+        complete the entire onboarding process once you start. If needed, you
+        can save your progress and resume the process later when you have
+        additional details available.
       </p>
       <div className="grid lg:grid-cols-2 gap-3">
         <div className="w-full h-full flex-col flex">
@@ -54,11 +109,11 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         <div className="w-full h-full flex-col flex">
           <Select
             onSelect={(option: { label: string; value: string }) => {
-              setFieldValue('category', option.value);
+              setFieldValue("category", option.value);
             }}
             variant="coloured"
             value={values?.category}
-            label="Merchant Category"
+            label="Business Category"
             placeholder="Select Merchant category"
             options={merchantCategoryOptions || []}
             name="category"
@@ -95,7 +150,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             variant="coloured"
             type="text/number"
             value={values.location}
-            label="Merchant Location"
+            label="Business Location"
             placeholder="Enter Merchant Location"
             name="location"
             onChange={handleChange}
@@ -111,7 +166,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <PrimaryInput
             size="lg"
             variant="coloured"
-            type="tel"
+            type="number"
             value={values.phone_number}
             label="Phone Number"
             placeholder="Enter Phone Number"
@@ -129,7 +184,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <PrimaryInput
             size="lg"
             variant="coloured"
-            type="number"
+            type="text"
             value={values.cac}
             label="CAC Number"
             placeholder="Enter CAC Number"
@@ -147,7 +202,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <PrimaryInput
             size="lg"
             variant="coloured"
-            type="tel"
+            type="number"
             value={values.business_phone}
             label="Business Phone Number"
             placeholder="Enter Business Phone Number"
@@ -158,6 +213,29 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           {touched.business_phone && errors.business_phone && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
               {errors.business_phone}
+            </div>
+          )}
+        </div>
+        <div className="w-full h-full flex-col flex">
+          <Select
+            onSelect={(option: { label: string; value: string }) => {
+              setFieldValue("tin_category", option.value);
+            }}
+            variant="coloured"
+            value={values?.category}
+            label="Select Category of Tax Identification Number (TIN)"
+            placeholder="Select Category of Tax Identification Number (TIN)"
+            options={[
+              { label: "Individual TIN", value: "Individual TIN" },
+              { label: "Co-Operate TIN", value: "Co-Operate TIN" },
+            ]}
+            name="tin_category"
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.tin_category && errors.tin_category && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.tin_category}
             </div>
           )}
         </div>

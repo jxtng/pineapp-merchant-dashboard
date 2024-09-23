@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { PrimaryButton } from '@/src/components/button/button';
-import { OnBoardingLayout } from '@/src/components/layouts/onBoardingLayout';
-import SlideIndicator from '@/src/components/slide/slideIndicator';
-import SlideShow from '@/src/components/slide/slider';
-import Link from 'next/link';
-import { useState } from 'react';
+import { PrimaryButton } from "@/src/components/button/button";
+import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
+import SlideIndicator from "@/src/components/slide/slideIndicator";
+import SlideShow from "@/src/components/slide/slider";
+import Link from "next/link";
+import { useState } from "react";
 
 export default function Welcome() {
   const slideData = [
-    "Follow the steps to complete the process. Don't worry, it's totally free.",
-    'Simplify Your Business & Support Enugu with the Purchase Tax Software.',
-    'Effortless Purchase Tax Compliance. Automate Tax Collection & Reporting with the Purchase Tax Software.',
+    "Follow the steps to complete the process Don't worry, its totally free",
+    "Simplify Your Business & Support Enugu with the Purchase Tax Software",
+    "Effortless Purchase Tax Compliance, Automate Tax Collection & Reporting with the Purchase Tax Software",
   ];
 
   const [currentSlide, setCurrentSlide] = useState<number>(0);
@@ -23,11 +23,11 @@ export default function Welcome() {
           Welcome to
         </p>
         <p className="font-bold leading-[60px] text-center text-[40px] text-text-black">
-          EIRS PORTAL
+          Welcome to PINE BUSINESS GROW PORTAL
         </p>
         <p className="text-[24px] w-[65%] px-4 leading-[36px] font-[400] text-[#66676B] text-center">
           It is mandatory for all business owners to get their services enrolled
-          and onboarded.
+          and onboarded
         </p>
 
         <div className="h-[2px] bg-gray border-gray  w-[20%] my-[4rem]"></div>

@@ -114,7 +114,7 @@ export type MerchantProductQueries = {
       description: string;
       merchant: string;
       inventory: number;
-      // stock_available: number;
+      category: string[];
       price: number;
       image: string;
     };
@@ -127,7 +127,7 @@ export type MerchantProductQueries = {
   category: {
     payload: {
       name: string;
-      icon: any;
+       icon: any;
     };
     response: {
       success: boolean;

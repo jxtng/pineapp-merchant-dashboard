@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import downloadICon from '@/src/assets/dashboardIcons/download-circle.svg';
-import foodIcon from '@/src/assets/dashboardIcons/food.svg';
-import { merchantCategories } from '@/src/utils/mockdata';
-import Image from 'next/image';
-import Link from 'next/link';
-import { ChangeEvent, useState } from 'react';
-import { PrimaryInput } from '../inputs/input';
-import Select from '../select/select';
-import { ChairmanStatCard } from '../statCards/card';
-import Pagination from '../table/Pagination';
-import Table from '../table/Table';
-import { useGetMerchantTaxSummary } from '@/src/hooks/dashboardQueries/useMerchantTax';
-import { useGetInvoices } from '@/src/hooks/dashboardQueries/invoiceQueries';
-import useDebounce from '@/src/hooks/useDebounce';
+import downloadICon from "@/src/assets/dashboardIcons/download-circle.svg";
+import foodIcon from "@/src/assets/dashboardIcons/food.svg";
+import { useGetInvoices } from "@/src/hooks/dashboardQueries/invoiceQueries";
+import { useGetMerchantTaxSummary } from "@/src/hooks/dashboardQueries/useMerchantTax";
+import useDebounce from "@/src/hooks/useDebounce";
+import { merchantCategories } from "@/src/utils/mockdata";
+import Image from "next/image";
+import Link from "next/link";
+import { ChangeEvent, useState } from "react";
+import { PrimaryInput } from "../inputs/input";
+import Select from "../select/select";
+import { ChairmanStatCard, TaxAction } from "../statCards/card";
+import Pagination from "../table/Pagination";
+import Table from "../table/Table";
 type Props = {};
 
 function Purchase({}: Props) {
@@ -24,19 +24,19 @@ function Purchase({}: Props) {
   const [page, setPage] = useState(0);
   const { purchaseCardData, taxSummary } = useGetMerchantTaxSummary();
 
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { data, isLoading } = useGetInvoices(page + 1, debouncedInputValue);
 
   const theader = [
     {
-      Header: 'Customer',
-      accessor: 'customer',
+      Header: "Customer",
+      accessor: "customer",
       Cell: () => <Image src={foodIcon} alt="" />,
     },
     {
-      Header: 'Product Details',
-      accessor: 'product_Name',
+      Header: "Product Details",
+      accessor: "product_Name",
       Cell: (row: any) => (
         <>
           <p className=" font-[700] ">{row.product_Name}</p>
@@ -45,61 +45,82 @@ function Purchase({}: Props) {
       ),
     },
     {
-      Header: 'Invoice Id',
-      accessor: 'id',
+      Header: "Invoice Id",
+      accessor: "id",
       Cell: (row: any) => <p className=" font-[400] ">#{row.id}</p>,
     },
     {
-      Header: 'Total Sum',
-      accessor: 'stock',
+      Header: "Total Sum",
+      accessor: "stock",
       Cell: (row: any) => <p className=" font-[400] ">{row.stock} In Stock</p>,
     },
-    { Header: 'Purchase tax(%)', accessor: 'category' },
+    { Header: "Purchase tax(%)", accessor: "category" },
 
     {
-      Header: ' Mode Of payment',
-      accessor: 'Qrcode',
-      Cell: (row: any) => <p className=" font-[400]">{'Qrcode'}</p>,
+      Header: " Mode Of payment",
+      accessor: "Qrcode",
+      Cell: (row: any) => <p className=" font-[400]">{"Qrcode"}</p>,
     },
   ];
 
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log('Selected rows:', selectedRows);
+    console.log("Selected rows:", selectedRows);
   };
 
   return (
     <article className="flex-col flex gap-3 w-full">
-      <section className="sm:grid-cols-2 w-full   lg:grid-cols-3 gap-4 flex-wrap grid">
+      <TaxAction />
+      <section className="sm:grid-cols-2 w-full   lg:grid-cols-2 gap-8 flex-wrap grid">
         {/* stat card view */}
-        {purchaseCardData.map((values, i) => (
-          <ChairmanStatCard
-            barColor="green"
-            key={i}
-            color="bg-[#1C6B33]/[5%]"
-            amount={values.amount}
-            currency=""
-            date={values.date}
-            icon={downloadICon}
-            styles="w-full h-[180px]"
-            uData={values.uData}
-            tag={values.tag}
-            xLabels={values.xLabels}
-            tagColor="text-[#008B4D]"
-            amountColor="text-[#000000]"
-            dateColor="text-[#fff]"
-          />
-        ))}
+        {purchaseCardData.map((values, i) => {
+          // console.log(values);
+          return (
+            <ChairmanStatCard
+              barColor="green"
+              key={i}
+              color="bg-[#1C6B33]/[5%]"
+              amount={values.amount}
+              currency=""
+              date={values.date}
+              icon={downloadICon}
+              styles="w-full h-[180px]"
+              uData={values.uData}
+              tag={values.tag}
+              xLabels={values.xLabels}
+              tagColor="text-[#008B4D]"
+              amountColor="text-[#000000]"
+              dateColor="text-[#fff]"
+            />
+          );
+        })}
 
         {/* stat card view */}
       </section>
-      <div className="flex items-end w-full  justify-end">
-        <Link
-          href="/merchant/purchase/history"
-          className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]"
-        >
-          Purchase Tax History
-        </Link>
-      </div>
+      <section className="flex-col flex gap-12">
+        <div className="flex  w-full  justify-between items-start">
+          <p className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]">
+            Purchase Tax History
+          </p>
+          <Link
+            href="/merchant/purchase/history"
+            className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]"
+          >
+            View All
+          </Link>
+        </div>{" "}
+        <div className="flex  w-full  justify-between items-start">
+          <p className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]">
+            Staff Salary
+          </p>
+          <Link
+            href="/merchant/purchase/staff"
+            className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]"
+          >
+            View All
+          </Link>
+        </div>
+      </section>
+
       <div className="mt-[3rem]">
         <div className="flex md:flex-row flex-col items-center justify-between">
           <div>
@@ -147,7 +168,7 @@ function Purchase({}: Props) {
           </div>
         </section>
         <Table
-          headerClasses={'bg-transparent text-black'}
+          headerClasses={"bg-transparent text-black"}
           columns={theader}
           data={data?.orders}
           selectableRows

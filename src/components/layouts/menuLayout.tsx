@@ -1,8 +1,9 @@
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useAtom } from "jotai";
 import { ReactNode, useState } from "react";
 import { PrimaryButton } from "../button/button";
-import { MenuCard } from "../updateCards.tsx/menuCards";
+import { MenuCard, MenuCartegoryCard } from "../updateCards.tsx/menuCards";
 import SidebarOptions from "./sidebarOptions";
 
 type HeaderProps = {
@@ -22,9 +23,11 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   headerLink,
   newMenu,
 }) => {
+  const { categories } = useProductQuesries();
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
+  console.log(categories.data);
   return (
     <div className="font-manrope">
       <div className="flex w-full items-start lg:items-center gap-x-5 flex-col lg:flex-row my-5">
@@ -40,8 +43,8 @@ export const MenuLayout: React.FC<HeaderProps> = ({
       </div>
       <div className="flex mb-[40px] gap-y-5 w-full flex-col lg:flex-row items-center justify-between ">
         <div className="flex flex-row w-full items-start justify-center">
-          <div className="flex flex-wrap w-full gap-3 items-start">
-            {headerLink?.map((menu: string, index) => (
+          <div className="flex flex-wrap w-full gap-3 items-center justify-start">
+            {categories?.data?.products?.map((menu: string, index: number) => (
               <button
                 className={`font-[500] text-[16px] leading-[24px] ${
                   filterOption === menu
@@ -54,6 +57,16 @@ export const MenuLayout: React.FC<HeaderProps> = ({
                 {menu}
               </button>
             ))}
+            <button
+              onClick={() => {
+                setSidebarChildren(<MenuCartegoryCard />);
+                setSidebarTitle("Add New Product Category");
+                setOpensideBar(true);
+              }}
+              className="text-3xl font-bold rounded-full text-white bg-[#008B4D] items-center justify-center flex h-[35.5px] w-[35.5px]"
+            >
+              +
+            </button>
           </div>
         </div>
         <div className="flex w-full lg:w-fit whitespace-nowrap  flex-row gap-3">
@@ -63,7 +76,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
               width="w-fit"
               onClick={() => {
                 setSidebarChildren(<MenuCard />);
-                setSidebarTitle("Add New Menu Items");
+                setSidebarTitle("Add New Product");
                 setOpensideBar(true);
               }}
             >

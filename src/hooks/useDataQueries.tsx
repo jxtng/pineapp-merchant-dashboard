@@ -1,9 +1,9 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
-import api from '../api/axios';
-import { APIEndpoints } from '../api/endpoints';
+import { useMutation, useQuery } from "@tanstack/react-query";
+import api from "../api/axios";
+import { APIEndpoints } from "../api/endpoints";
 
 export const useDataQueries = () => {
-  const fetchBankDetails = ({
+  const fetchBankDetails = async ({
     account_number,
     bank_code,
   }: {
@@ -14,12 +14,12 @@ export const useDataQueries = () => {
       bank_code,
       account_number.toString()
     );
-    console.log({ url });
-
-    return api.get(url).catch((error) => {
-      // console.error("API error:", error.response?.data || error.message);
+    try {
+      return await api.get(url);
+    } catch (error) {
+      
       throw error;
-    });
+    }
   };
 
   const bankDetails = useMutation({
@@ -31,10 +31,10 @@ export const useDataQueries = () => {
     isLoading: isBankListLoading,
     isError: isBankListError,
   } = useQuery({
-    queryKey: ['bankList'],
+    queryKey: ["bankList"],
     queryFn: async () => {
       const response = await api.get(APIEndpoints.auth.BANK_LIST);
-      // console.log("Bank List Response:", response.data);
+
       return response.data;
     },
   });
@@ -44,10 +44,9 @@ export const useDataQueries = () => {
     isLoading: isMerchantCategoryListLoading,
     isError: isMerchantCategoryListError,
   } = useQuery({
-    queryKey: ['merchantCategoryList'],
+    queryKey: ["merchantCategoryList"],
     queryFn: async () => {
       const response = await api.get(APIEndpoints.auth.MERCHANT_CATEGORY);
-      // console.log("Merchant Category List Response:", response.data);
       return response.data;
     },
   });

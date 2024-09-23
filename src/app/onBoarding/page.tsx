@@ -1,5 +1,5 @@
 'use client';
-import logo from '@/src/assets/logo.png';
+import logo from '@/src/assets/newOnboarlogo.svg';
 import { PrimaryButton } from '@/src/components/button/button';
 import { OnBoardingLayout } from '@/src/components/layouts/onBoardingLayout';
 import Modal, { useModal } from '@/src/components/modals/modal';
@@ -16,7 +16,7 @@ import {
 } from '@/src/utils/validations';
 import { Form, Formik } from 'formik';
 import { useAtom } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function OnboardingPage() {
   const [formData, setFormData] = useAtom(formDataAtom);
@@ -24,24 +24,24 @@ export default function OnboardingPage() {
   const { isOpen, openModal, closeModal } = useModal();
   const { onBoardingMutation } = useAuth();
 
-  const handleSubmit = async (
-    values: OnboardingFormData
-    // actions: FormikHelpers<OnboardingFormData>
-  ) => {
-    setFormData(values);
-
-    try {
-      await onBoardingMutation.mutateAsync({
-        ...values,
-        cac: values.cac.toString(),
-      });
-      // actions.setSubmitting(false);
-      nextStep();
-    } catch (error) {
-      console.error('Submission error:', error);
-      // actions.setSubmitting(false);
-    }
+const handleSubmit = async (values: OnboardingFormData) => {
+  // Ensure the required fields are sent as strings
+  const payload = {
+    ...values,
+    cac: values.cac.toString(),
+    number_of_staff:values.number_of_staff.toString(),
+    phone_number: values.phone_number.toString(),
+    tin: values.tin.toString(),
+    business_phone: values.business_phone.toString(),
   };
+
+  try {
+    await onBoardingMutation.mutateAsync(payload);
+    nextStep();
+  } catch (error) {
+    console.error("Submission error:", error);
+  }
+};
   const nextStep = () => setCurrentStep((prev) => prev + 1);
 
   const getValidationSchema = () => {
@@ -84,11 +84,15 @@ export default function OnboardingPage() {
       label: bank.name,
       value: bank.code,
     })) || [];
+
+
   const merchantCategoryOptions =
     merchantCategoryList?.categories?.map((category: any) => ({
       label: category.name,
       value: category._id,
     })) || [];
+
+
 
   return (
     <OnBoardingLayout logo={logo}>
@@ -104,7 +108,7 @@ export default function OnboardingPage() {
                 merchantCategoryOptions={merchantCategoryOptions}
               />
             )}
-            {currentStep === 1 && <OnboardingForm2 bankOptions={bankOptions} />}
+            {currentStep === 1 && <OnboardingForm2  bankOptions={bankOptions} />}
             {currentStep === 2 && <OnBoardingSuccess />}
             <div className="flex gap-2">
               {currentStep === 1 && (

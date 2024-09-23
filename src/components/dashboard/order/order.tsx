@@ -2,30 +2,49 @@
 import { OrderLayout } from "@/src/components/layouts/orderLatout";
 import OrderCard from "@/src/components/statCards/orderCard";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
-import { useState } from "react";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useAtom } from "jotai";
+import { ReactNode, useState } from "react";
+import SidebarOptions from "../../layouts/sidebarOptions";
 
 function Order() {
-  const [filterOption, setFilterOption] = useState("All");
+  const [filterOption, setFilterOption] = useState("ALL");
   const { allOrders } = useOrderQueries();
   const orders = allOrders?.data?.orders;
-  console.log(orders);
+
   const [searchKeyword, setSearchKeyword] = useState("");
   const filteredOrderCards = orders?.filter((list: any) => {
+    // console.log("Order List:", list);
     const matchesStatus =
-      filterOption === "All" ||
+      filterOption === "ALL" ||
       filterOption === "" ||
-      list.status === filterOption;
-
+      list?.status === filterOption;
     const matchesSearch =
-      list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list?.order?.some((item: any) =>
-        item.item.toLowerCase().includes(searchKeyword.toLowerCase())
-      );
+      searchKeyword === "" ||
+      (list?.items.name
+        ?.toLowerCase?.()
+        .includes(searchKeyword.toLowerCase()) ??
+        false) ||
+      (Array.isArray(list?.items) &&
+        list.items.some((item: any) =>
+          item?.name?.toLowerCase?.().includes(searchKeyword.toLowerCase())
+        ));
 
     return matchesStatus && matchesSearch;
   });
 
-  const orderChoices = ["All", "In Process", "Completed", "Cancelled"];
+  // console.log("Filtered Order Cards:", filteredOrderCards);
+
+  // console.log(filteredOrderCards);
+  const orderChoices = ["ALL", "PENDING", "COMPLETED", "CANCELED"];
+  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
+  const [sidebarTitle, setSidebarTitle] = useState("");
+  const handleSidebarOpen = (children: ReactNode, title: string) => {
+    setSidebarChildren(children);
+    setSidebarTitle(title);
+    setOpensideBar(true);
+  };
   return (
     <div className="flex flex-col items-start">
       <OrderLayout
@@ -36,7 +55,7 @@ function Order() {
         filterOption={filterOption}
       >
         <div className="grid md:grid-cols-2 xl:grid-cols-3 place-items-center w-full justify-center gap-3">
-          {orders?.map((list: any, index: number) => (
+          {filteredOrderCards?.map((list: any, index: number) => (
             <OrderCard
               tax={list.tax}
               sub_total={list.sub_total}
@@ -46,10 +65,13 @@ function Order() {
               status={list.status}
               key={index}
               number={index}
+              onSidebarOpen={handleSidebarOpen}
+              date={list.date}
             />
           ))}
         </div>
       </OrderLayout>
+      <SidebarOptions>{sidebarChildren}</SidebarOptions>
     </div>
   );
 }
