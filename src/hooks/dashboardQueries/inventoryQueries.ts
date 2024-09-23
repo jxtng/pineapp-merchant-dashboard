@@ -111,12 +111,36 @@ function useInventoryQueries() {
       return response.data;
     },
     select: (data) => {
-      data?.categories?.map((item: any) => ({
-        ...item,
-        label: item.name,
-      })) || [];
+      if (data?.categories) {
+        return data.categories.map((item: any) => ({
+          ...item,
+          label: item.name,
+        }));
+      }
+      return []; // Return an empty array if there are no categories
     },
   });
+
+
+  // const allCategories = useQuery({
+  //   queryKey: ["allCategories"],
+  //   queryFn: async () => {
+  //     const response = await api.get(
+  //       APIEndpoints.inventory.CATEGORY(auth?.merchant)
+  //     );
+  //     return response.data;
+  //   },
+  //   select: (data) => {
+  //     if (data.categories) {
+  //       return (
+  //         data?.categories?.map((item: any) => ({
+  //           ...item,
+  //           label: item.name,
+  //         })) || []
+  //       );
+  //     }
+  //   },
+  // });
   const createCategory = useMutation({
     mutationFn: async (
       credentials: InventoryQueryTypes["inventoryCategory"]["payload"]
@@ -139,6 +163,7 @@ function useInventoryQueries() {
   const invalidateQueries = () => {
     const queryKeysToInvalidate = [
       ["allInventories"],
+      ["allCategories"],
       ["singleMerchantProduct", auth?.merchant],
     ];
     queryKeysToInvalidate.forEach((key) => {

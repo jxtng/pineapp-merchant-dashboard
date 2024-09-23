@@ -66,6 +66,7 @@ function Order() {
               key={index}
               number={index}
               onSidebarOpen={handleSidebarOpen}
+              date={list.date}
             />
           ))}
         </div>

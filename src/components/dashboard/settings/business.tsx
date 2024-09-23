@@ -1,40 +1,40 @@
-import editIcon from '@/src/assets/dashboardIcons/editIcon.svg';
-import logoImg2 from '@/src/assets/dashboardIcons/logo2.svg';
-import { PrimaryButton } from '@/src/components/button/button';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import { useMerchantProfile } from '@/src/hooks/dashboardQueries/useSettings';
-import { findDifferences } from '@/src/utils/function';
-import { Field, FieldProps, Form, Formik } from 'formik';
-import { isEmpty } from 'lodash';
-import Image from 'next/image';
-import Spinner from '../../spinner';
-import ImageUploader from '../../imageUpload/imageUpload';
-import { useState } from 'react';
+import editIcon from "@/src/assets/dashboardIcons/editIcon.svg";
+import { PrimaryButton } from "@/src/components/button/button";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
+import { findDifferences } from "@/src/utils/function";
+import { Field, FieldProps, Form, Formik } from "formik";
+import { isEmpty } from "lodash";
+import Image from "next/image";
+import { useState } from "react";
+import ImageUploader from "../../imageUpload/imageUpload";
+import Spinner from "../../spinner";
+import Toggle from "../../toggle/toggle";
 type Props = {};
 
 export default function Business({}: Props) {
   const { merchantDetails, updateBusinessInfoMutation } = useMerchantProfile();
   const initialValues = {
-    name: merchantDetails?.data?.merchant?.name ?? '',
-    category: merchantDetails?.data?.merchant?.category ?? '',
-    location: merchantDetails?.data?.merchant?.location ?? '',
-    address: merchantDetails?.data?.merchant?.address ?? '',
-    cac: merchantDetails?.data?.merchant?.cac ?? '',
-    tin: merchantDetails?.data?.merchant?.tin ?? '',
-    number_of_staff: merchantDetails?.data?.merchant?.number_of_staff ?? '',
-    business_phone: merchantDetails?.data?.merchant?.business_phone ?? '',
-    phone_number: merchantDetails?.data?.merchant?.phone_number ?? '',
+    name: merchantDetails?.data?.merchant?.name ?? "",
+    category: merchantDetails?.data?.merchant?.category ?? "",
+    location: merchantDetails?.data?.merchant?.location ?? "",
+    address: merchantDetails?.data?.merchant?.address ?? "",
+    cac: merchantDetails?.data?.merchant?.cac ?? "",
+    tin: merchantDetails?.data?.merchant?.tin ?? "",
+    number_of_staff: merchantDetails?.data?.merchant?.number_of_staff ?? "",
+    business_phone: merchantDetails?.data?.merchant?.business_phone ?? "",
+    phone_number: merchantDetails?.data?.merchant?.phone_number ?? "",
     business_owner_name:
-      merchantDetails?.data?.merchant?.business_owner_name ?? '',
-    business_email: merchantDetails?.data?.merchant?.business_email ?? '',
-    image: merchantDetails?.data?.merchant?.image ?? '',
-    primary_color: merchantDetails?.data?.merchant?.primary_color ?? '',
-    secondary_color: merchantDetails?.data?.merchant?.secondary_color ?? '',
-    website_url: merchantDetails?.data?.merchant?.website_url ?? '',
-    facebook_url: merchantDetails?.data?.merchant?.facebook_url ?? '',
-    instagram_url: merchantDetails?.data?.merchant?.instagram_url ?? '',
-    twitter_url: merchantDetails?.data?.merchant?.twitter_url ?? '',
-    tiktok_url: merchantDetails?.data?.merchant?.tiktok_url ?? '',
+      merchantDetails?.data?.merchant?.business_owner_name ?? "",
+    business_email: merchantDetails?.data?.merchant?.business_email ?? "",
+    image: merchantDetails?.data?.merchant?.image ?? "",
+    primary_color: merchantDetails?.data?.merchant?.primary_color ?? "",
+    secondary_color: merchantDetails?.data?.merchant?.secondary_color ?? "",
+    website_url: merchantDetails?.data?.merchant?.website_url ?? "",
+    facebook_url: merchantDetails?.data?.merchant?.facebook_url ?? "",
+    instagram_url: merchantDetails?.data?.merchant?.instagram_url ?? "",
+    twitter_url: merchantDetails?.data?.merchant?.twitter_url ?? "",
+    tiktok_url: merchantDetails?.data?.merchant?.tiktok_url ?? "",
   };
 
   const handleSubmit = async (values: any) => {
@@ -45,7 +45,10 @@ export default function Business({}: Props) {
     }
   };
   // console.log({ merchantDetails });
-    const [base64Image, setBase64Image] = useState<string | null>(null);
+  const [toggle, setToggle] = useState(false);
+  const [toggle2, setToggle2] = useState(false);
+  const [base64Image, setBase64Image] = useState<string | null>(null);
+
   return (
     <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
       <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
@@ -87,6 +90,28 @@ export default function Business({}: Props) {
                 </div>
               </div>
               <div className=" space-y-4">
+                <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
+                  <p className="text-[#333333] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
+                    Change Brand Color(Main/Primary Color)
+                  </p>
+
+                  <Toggle
+                    onChange={() => setToggle(!toggle)}
+                    label=""
+                    checked={toggle}
+                  />
+                </div>
+                <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
+                  <p className="text-[#333333] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
+                    Change Brand Color(Secondary Color)
+                  </p>
+
+                  <Toggle
+                    onChange={() => setToggle2(!toggle2)}
+                    label=""
+                    checked={toggle2}
+                  />
+                </div>
                 <Field name="address">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput

@@ -127,3 +127,13 @@ const options: Intl.DateTimeFormatOptions = {
 };
 
 export const formattedDate = new Date().toLocaleString("en-US", options);
+
+export const formatTimestamp = (timestamp: number): string => {
+  const date = new Date(timestamp);
+  return date.toLocaleString("en-US", options);
+};
+
+export const formatIsoDate = (isoDateString: string): string => {
+  const date = new Date(isoDateString);
+  return date.toLocaleString("en-US", options); 
+};

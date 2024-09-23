@@ -44,9 +44,11 @@ export const InventoryCards = (props: Props) => {
       image: "",
     },
     validationSchema: inventoryValidationSchema,
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       // console.log("Submitting:", values);
-      createNewInventory.mutate(values);
+
+      await createNewInventory.mutate(values);
+      await setOpensideBar(false);
     },
   });
 

@@ -2,9 +2,10 @@ import qrcode from "@/src/assets/dashboardIcons/PayqrCode.svg";
 import cardPay from "@/src/assets/dashboardIcons/debitCard.svg";
 import money from "@/src/assets/dashboardIcons/money.svg";
 import thumb from "@/src/assets/dashboardIcons/thumb.svg";
+import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { authAtom } from "@/src/store/authAtoms";
-import { formattedDate } from "@/src/utils/function";
+import { formatIsoDate, formattedDate } from "@/src/utils/function";
 import { useAtomValue } from "jotai";
 import Image from "next/image";
 import { FaPen, FaTrash } from "react-icons/fa";
@@ -28,6 +29,7 @@ type OrderCardProps = {
   tax: string;
   key: number;
   number: number;
+  date: string;
 };
 
 const OrderCard = (props: OrderCardProps) => {
@@ -40,6 +42,7 @@ const OrderCard = (props: OrderCardProps) => {
         name={props.customer_name}
         status={props.status}
         order_id={props.order_id}
+        date={props.date}
       />
       <CardTable
         items={props.items}
@@ -67,7 +70,7 @@ const OrderCard = (props: OrderCardProps) => {
           type="button"
           className="flex gap-2 items-center text-green border-[1px] border-green lg:h-[3.5rem] h-[3rem] px-[30px] w-full text-center justify-center rounded-md"
         >
-          Bill Paid
+          Pay Bill
         </button>
       </div>
     </div>
@@ -81,7 +84,8 @@ const CardHeader: React.FC<{
   name?: string;
   number: number;
   order_id: string;
-}> = ({ status, name, number, order_id }) => {
+  date: string;
+}> = ({ status, name, number, order_id, date }) => {
   return (
     <div className="flex flex-col w-full">
       <div className="flex flex-row items start justify-between w-full">
@@ -144,11 +148,7 @@ const CardHeader: React.FC<{
       </div>
       <div className="flex flex-row my-2 justify-between items-start flex-1 w-full">
         <p className=" text-[14px] leading-[18px] lg:text-[16px] w-full items-start  font-[300] lg:leading-[24px] text-[#333333]">
-          Wednesday, 28, 2024
-        </p>
-
-        <p className="text-[14px] leading-[18px] lg:text-[16px] w-full items-start  font-[300] lg:leading-[24px] text-[#333333]">
-          4:48 PM
+          {formatIsoDate(date)}
         </p>
       </div>
       <div className="w-full h-[1px] my-2 bg-[#5E5E5E] " />
@@ -228,28 +228,51 @@ export const NewCartegoryCard: React.FC<{
   name?: string;
   desc?: string;
   status?: boolean;
+  cat_id?: string;
+  bg?: string;
   onClick?: React.MouseEventHandler<HTMLDivElement>;
-}> = ({ icon, name, desc, status, onClick }) => {
+}> = ({ icon, name, desc, status, onClick, cat_id, bg }) => {
+  const { deleteCategory } = useInventoryQueries();
+  // console.log(cat_id)
   return (
     <div
       onClick={onClick}
-      className="min-w-[48%] cursor-pointer md:min-w-[152px] h-[146px] border-[1px] relative p-2 rounded-[10px] border-[#008B4D] "
+      className={`min-w-[48%] cursor-pointer md:min-w-[152px] h-[146px] border-[1px]  relative p-2 rounded-[10px] border-[#008B4D] ${
+        bg ?? "transparent"
+      }`}
     >
+      {cat_id && (
+        <div className="flex flex-row top-2 left-1 absolute items-start gap-2">
+          <FaPen className="text-[#333333] h-[22px] w-[22px]" />
+          <button onClick={() => deleteCategory.mutate(cat_id)}>
+            <FaTrash className="text-[#E70000] h-[22px] w-[22px]" />
+          </button>
+        </div>
+      )}
+
       {icon && (
         <Image
           src={icon}
           alt="icon"
-          height={40}
-          width={40}
-          className="absolute top-2 right-2"
+          height={44}
+          width={44}
+          className="absolute rounded-md top-3 right-2"
         />
       )}
 
       <div className="w-full h-full justify-end flex flex-col items-start">
-        <p className="text-[16px] font-[500] leading-[24px] text-[#333333]">
+        <p
+          className={`text-[16px] font-[500] leading-[24px] ${
+            bg ? "text-white" : "text-[#333333]"
+          }`}
+        >
           {name}
         </p>
-        <p className="text-[16px] font-[300]  leading-[24px] text-[#333333]">
+        <p
+          className={`text-[16px] font-[300]  leading-[24px] ${
+            bg ? "text-white" : "text-[#333333]"
+          }`}
+        >
           {desc}
           {status && (
             <span className="ml-4 text-[#E70000] font-[400] text-[8px] leading-[12px]">

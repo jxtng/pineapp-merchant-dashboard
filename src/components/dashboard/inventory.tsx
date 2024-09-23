@@ -1,23 +1,23 @@
-'use client';
-import { InventoryLayout } from '@/src/components/layouts/inventoryLayout';
-import Table from '@/src/components/table/Table';
-import useProductQuesries from '@/src/hooks/dashboardQueries/productQueries';
+"use client";
+import Table from "@/src/components/table/Table";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 
-import Image from 'next/image';
-import { useState } from 'react';
-import { FaPen, FaTrash } from 'react-icons/fa';
+import Image from "next/image";
+import { useState } from "react";
+import { FaPen, FaTrash } from "react-icons/fa";
+import { StockMangerLayout } from "../layouts/stockManagerLayout";
 type Props = {};
 
 function Inventory({}: Props) {
   const { allProducts } = useProductQuesries();
   const products = allProducts?.data?.products;
   // console.log(allProducts?.data?.products);
-  const [filterOption, setFilterOption] = useState('All');
-  const [searchKeyword, setSearchKeyword] = useState('');
+  const [filterOption, setFilterOption] = useState("All");
+  const [searchKeyword, setSearchKeyword] = useState("");
   const filteredProducts = products?.filter((list: any) => {
     const matchesStatus =
-      filterOption === 'All' ||
-      filterOption === '' ||
+      filterOption === "All" ||
+      filterOption === "" ||
       list.status === filterOption;
 
     const matchesSearch =
@@ -29,11 +29,11 @@ function Inventory({}: Props) {
     return matchesStatus && matchesSearch;
   });
 
-  const inventoryTabs = ['All', 'Food & Breverages', 'Linens'];
+  const inventoryTabs = ["All", "Food & Breverages", "Linens"];
   const theader = [
     {
-      Header: 'Product',
-      accessor: 'image',
+      Header: "Product",
+      accessor: "image",
       Cell: (row: any) => {
         return (
           <Image
@@ -47,8 +47,8 @@ function Inventory({}: Props) {
       },
     },
     {
-      Header: 'Product Name',
-      accessor: 'name',
+      Header: "Product Name",
+      accessor: "name",
       Cell: (row: any) => (
         <>
           <p className=" font-[700] ">{row.name}</p>
@@ -57,38 +57,38 @@ function Inventory({}: Props) {
       ),
     },
     {
-      Header: 'Item Id',
-      accessor: 'id',
+      Header: "Item Id",
+      accessor: "id",
       Cell: (row: any) => <p className=" font-[400] ">#{row.id}</p>,
     },
     {
-      Header: 'Stock',
-      accessor: '',
+      Header: "Stock",
+      accessor: "",
       Cell: (row: any) => <p className=" font-[400] ">{row.stock} In Stock</p>,
     },
-    { Header: 'Category', accessor: 'category' },
-    { Header: 'Unit Price', accessor: 'price' },
+    { Header: "Category", accessor: "category" },
+    { Header: "Unit Price", accessor: "price" },
     {
-      Header: 'Expected Revenue',
-      accessor: '',
+      Header: "Expected Revenue",
+      accessor: "",
       Cell: (row: any) => <p className=" font-[400]">#{row.revenue}</p>,
     },
     {
-      Header: 'Availability',
-      accessor: 'availability',
+      Header: "Availability",
+      accessor: "availability",
       Cell: (row: any) => (
         <>
           {row.availability ? (
             <p className=" text-[#008B4D] font-[400] ">In Stock</p>
           ) : (
             <p className=" text-red-500 font-[400] ">Out of Stock</p>
-          )}{' '}
+          )}{" "}
         </>
       ),
     },
     {
-      Header: '',
-      accessor: '',
+      Header: "",
+      accessor: "",
       Cell: (row: any) => (
         <div className="flex gap-4">
           <button>
@@ -102,26 +102,26 @@ function Inventory({}: Props) {
     },
   ];
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log('Selected rows:', selectedRows);
+    console.log("Selected rows:", selectedRows);
   };
   return (
     <div>
-      <InventoryLayout
-        headerLink={inventoryTabs}
+      <StockMangerLayout
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
+        total={products?.length}
       >
         <div>
           <Table
-            headerClasses={'bg-transparent text-black'}
+            headerClasses={"bg-transparent text-black"}
             columns={theader}
             data={filteredProducts}
             selectableRows
             handleRowSelect={handleRowSelect}
           />
         </div>
-      </InventoryLayout>
+      </StockMangerLayout>
     </div>
   );
 }
