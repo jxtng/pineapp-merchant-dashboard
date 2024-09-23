@@ -16,49 +16,47 @@ const MerchantInventoryList = ({
   const productColumns = [
     {
       Header: 'SN',
-      accessor: 'SN',
+      accessor: '_id',
     },
     {
       Header: 'Product Category',
       accessor: 'productCategory',
       Cell: (row: any) => (
         <span className="text-light-green font-bold">
-          {row.productCategory}
+          {row?.category?.map((item: any) => item.name)?.join(', ')}
         </span>
       ),
     },
     {
       Header: 'Product Name',
       accessor: 'productName',
-      Cell: (row: any) => <span className="font-bold">{row.productName}</span>,
+      Cell: (row: any) => <span className="font-bold">{row.name}</span>,
     },
     {
       Header: 'Price(₦)',
       accessor: 'Price',
       Cell: (row: any) => (
-        <span className="text-[#344BFD] font-bold">{row.Price}</span>
+        <span className="text-[#344BFD] font-bold">{row.price}</span>
       ),
     },
     {
       Header: 'Stock Quantity(pcs)',
       accessor: 'stockQuantity',
       Cell: (row: any) => (
-        <span className="text-light-green font-bold">{row.stockQuantity}</span>
+        <span className="text-light-green font-bold">{row.inventory}</span>
       ),
     },
     {
       Header: 'Stock Availability',
-      accessor: 'stockAvailability',
+      accessor: 'availability',
       Cell: (row: any) => (
         <span
           className={classNames(
-            row.stockAvailability.toLowerCase() === 'in stock'
-              ? 'text-light-green'
-              : 'text-[#D0342C]',
+            row?.availability ? 'text-light-green' : 'text-[#D0342C]',
             'font-bold'
           )}
         >
-          {row.stockAvailability}
+          {row.availability ? 'In stock' : 'Out of stock'}
         </span>
       ),
     },
