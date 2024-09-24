@@ -24,10 +24,7 @@ export default function Home() {
           >
             Signin as Admin
           </PrimaryButton>
-          <PrimaryButton
-            variant="transparent"
-            onClick={() => router.push('/sign-in/super-admin')}
-          >
+          <PrimaryButton onClick={() => router.push('/sign-in/super-admin')}>
             Signin as Super Admin
           </PrimaryButton>
         </div>
