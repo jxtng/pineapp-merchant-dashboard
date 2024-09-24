@@ -56,9 +56,11 @@ const EInvoice = ({ role }: { role: string }) => {
             <ChairmanStatCard
               key={i}
               tag={stat.tag}
+              color={"bg-[#1C6B330D]"}
               currency="₦"
               icon={downloadIcon}
               amount={stat.amount}
+              tagColor="text-green"
               date={formatTimestamp(invoiceSummary?.dataUpdatedAt)}
             />
           ))}
