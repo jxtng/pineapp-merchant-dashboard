@@ -3,6 +3,8 @@ import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
 import { findDifferences } from "@/src/utils/function";
+import { hsvaToHex } from "@uiw/color-convert";
+import Wheel from "@uiw/react-color-wheel";
 import { Field, FieldProps, Form, Formik } from "formik";
 import { isEmpty } from "lodash";
 import Image from "next/image";
@@ -48,7 +50,18 @@ export default function Business({}: Props) {
   const [toggle, setToggle] = useState(false);
   const [toggle2, setToggle2] = useState(false);
   const [base64Image, setBase64Image] = useState<string | null>(null);
+  const [hsva, setHsva] = useState({ h: 214, s: 43, v: 90, a: 1 });
+  const [dragValue, setDragValue] = useState(25);
+  const [dragValue2, setDragValue2] = useState(75);
+  const handleFirstDrag = (value: number) => {
+    setDragValue(value);
+    setHsva({ ...hsva, h: value });
+  };
 
+  const handleSecondDrag = (value: number) => {
+    setDragValue2(value);
+    setHsva({ ...hsva, s: value });
+  };
   return (
     <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
       <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
@@ -100,6 +113,38 @@ export default function Business({}: Props) {
                     label=""
                     checked={toggle}
                   />
+                  {toggle && (
+                    <div>
+                      <Wheel
+                        color={hsva}
+                        onChange={(color) =>
+                          setHsva({ ...hsva, ...color.hsva })
+                        }
+                      />
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={dragValue}
+                        onChange={(e: any) => handleFirstDrag(e.target.value)}
+                        style={{
+                          background: hsvaToHex({ ...hsva, h: dragValue }),
+                        }}
+                        className="mt-4 w-full"
+                      />
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={dragValue2}
+                        onChange={(e: any) => handleSecondDrag(e.target.value)}
+                        className="mt-4 w-full"
+                        style={{
+                          background: hsvaToHex({ ...hsva, s: dragValue2 }),
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
                   <p className="text-[#333333] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
@@ -111,6 +156,39 @@ export default function Business({}: Props) {
                     label=""
                     checked={toggle2}
                   />
+                  {toggle2 && (
+                    <div>
+                      <Wheel
+                        color={hsva}
+                        onChange={(color) =>
+                          setHsva({ ...hsva, ...color.hsva })
+                        }
+                      />
+
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={dragValue}
+                        onChange={(e: any) => handleFirstDrag(e.target.value)}
+                        style={{
+                          background: hsvaToHex({ ...hsva, h: dragValue }),
+                        }}
+                        className="mt-4 w-full"
+                      />
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={dragValue2}
+                        onChange={(e: any) => handleSecondDrag(e.target.value)}
+                        className="mt-4 w-full"
+                        style={{
+                          background: hsvaToHex({ ...hsva, s: dragValue2 }),
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
                 <Field name="address">
                   {({ field, meta }: FieldProps) => (
