@@ -56,7 +56,9 @@ const StaffView = ({
     {
       Header: 'Staff ID',
       accessor: '_id',
-      Cell: (row: any) => <span className="max-w-6 truncate">{row?._id}</span>,
+      Cell: (row: any) => (
+        <span className="truncate max-w-16 inline-block">{row?._id}</span>
+      ),
     },
     {
       Header: 'Salary(₦)',
@@ -111,7 +113,7 @@ const StaffView = ({
       <>
         <div className="flex justify-between gap-10 items-center mt-10">
           <h2 className="text-green text-xl xxl:text-2xl font-bold">
-            XYZ MALL STAFF LIST
+            {selected?.name} STAFF LIST
           </h2>
           {fullView ? (
             <div>

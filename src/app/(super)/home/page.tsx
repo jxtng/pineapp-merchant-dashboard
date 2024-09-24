@@ -68,7 +68,9 @@ export default function Home() {
     {
       Header: 'SN',
       accessor: 'sn',
-      Cell: (row: any) => <span>{row._id}</span>,
+      Cell: (row: any) => (
+        <span className="truncate max-w-16 inline-block">{row._id}</span>
+      ),
     },
     {
       Header: 'Merchant Name',
@@ -86,7 +88,7 @@ export default function Home() {
       Header: 'Merchant Category',
       accessor: 'category',
       Cell: (row: any) => (
-        <span className="text-light-green font-bold">{row.category}</span>
+        <span className="text-light-green font-bold">{row.category.name}</span>
       ),
     },
     // {

@@ -140,6 +140,7 @@ export type MerchantProductQueries = {
 export type InventoryQueryTypes = {
   inventory: {
     payload: {
+      id?: string;
       image: string;
       name: string;
       category: string[];

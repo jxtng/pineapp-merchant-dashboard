@@ -15,7 +15,6 @@ function Menu() {
   const [filterOption, setFilterOption] = useState('all');
   const [searchKeyword, setSearchKeyword] = useState('');
   const { allProducts, deleteProduct } = useProductQuesries();
-  const [deletingProductId, setDeletingProductId] = useState(null);
   const [isOpen, setIsopen] = useState(false);
   const [selected, setSelected] = useState<any | null>(null);
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
@@ -125,7 +124,6 @@ function Menu() {
       handleClose();
     }, 500);
   }
-  console.log({ deleteProduct });
   return (
     <div>
       <MenuLayout

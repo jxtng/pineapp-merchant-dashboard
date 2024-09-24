@@ -60,7 +60,7 @@ function StockManager({}: Props) {
       Header: 'Item Id',
       accessor: 'id',
       Cell: (row: any) => (
-        <p className="truncate max-w-16 inline-block font-[400] ">#{row._id}</p>
+        <p className="truncate max-w-16 inline-block font-[400]">#{row._id}</p>
       ),
     },
     {
@@ -138,6 +138,8 @@ function StockManager({}: Props) {
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
         total={products?.length}
+        selected={null}
+        setSelected={() => {}}
       >
         <div>
           <Table
