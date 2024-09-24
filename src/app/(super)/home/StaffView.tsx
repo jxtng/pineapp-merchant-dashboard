@@ -56,6 +56,7 @@ const StaffView = ({
     {
       Header: 'Staff ID',
       accessor: '_id',
+      Cell: (row: any) => <span className="max-w-6 truncate">{row?._id}</span>,
     },
     {
       Header: 'Salary(₦)',

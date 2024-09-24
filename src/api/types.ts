@@ -110,6 +110,7 @@ export type StaffQuerries = {
 export type MerchantProductQueries = {
   product: {
     payload: {
+      id?: string;
       name: string;
       description: string;
       merchant: string;
@@ -127,7 +128,6 @@ export type MerchantProductQueries = {
   category: {
     payload: {
       name: string;
-       icon: any;
     };
     response: {
       success: boolean;
