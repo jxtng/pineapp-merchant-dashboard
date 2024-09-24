@@ -45,13 +45,17 @@ function useInventoryQueries() {
     },
   });
   const updateInventory = useMutation({
-    mutationFn: async (
-      credentials: InventoryQueryTypes['inventory']['payload']
-    ) => {
+    mutationFn: async ({
+      id,
+      ...credentials
+    }: InventoryQueryTypes['inventory']['payload']) => {
       const response = await api.put<
         InventoryQueryTypes['inventory']['response']
       >(
-        APIEndpoints.inventory.UPDATE_INVENTORY_ITEM(auth?.merchant),
+        APIEndpoints.inventory.UPDATE_INVENTORY_ITEM(
+          auth?.merchant,
+          id as string
+        ),
         credentials
       );
       return response.data;

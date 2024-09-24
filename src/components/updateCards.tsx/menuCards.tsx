@@ -49,6 +49,7 @@ export const MenuCard = ({
       category: data?.category ?? [],
       price: data?.price ?? 0,
       image: data?.image ?? '',
+      cost_price: data?.cost_price ?? 0,
     },
     validationSchema: menuCardValidationSchema,
     enableReinitialize: true,
@@ -90,7 +91,6 @@ export const MenuCard = ({
     const newData: any[] = selectedCategories?.filter(
       (item) => item._id !== category._id
     );
-    console.log({ category, formVal: formik.values.category, newData });
     setSelectedCategories(newData);
     formik.setFieldValue(
       'category',
@@ -200,9 +200,23 @@ export const MenuCard = ({
         }
       />
       <PrimaryInput
+        name="cost_price"
+        placeholder="NGN 300 per unit"
+        label="Cost Price per unit"
+        type="number"
+        value={formik.values.cost_price}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.cost_price && formik.errors.cost_price
+            ? (formik.errors.cost_price as string)
+            : ''
+        }
+      />
+      <PrimaryInput
         name="price"
         placeholder="NGN 300 per unit"
-        label="Price per unit"
+        label="Selling Price per unit"
         type="number"
         value={formik.values.price}
         onChange={formik.handleChange}

@@ -5,21 +5,31 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { FaPen, FaTrash } from 'react-icons/fa';
 import { StockMangerLayout } from '../layouts/stockManagerLayout';
-import { useGetInventories } from '@/src/hooks/dashboardQueries/inventoryQueries';
+import useInventoryQueries, {
+  useGetInventories,
+} from '@/src/hooks/dashboardQueries/inventoryQueries';
+import { useSetAtom } from 'jotai';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import DeleteModal from '../modals/DeleteModal';
 type Props = {};
 
 function Inventory({}: Props) {
   const [page, setPage] = useState(0);
   const allInventories = useGetInventories(page + 1);
+  const { deleteInventory } = useInventoryQueries();
   const products = allInventories?.data?.inventory;
-  // console.log(allProducts?.data?.products);
+  const [isOpen, setIsopen] = useState(false);
+  const [selected, setSelected] = useState<any | null>(null);
+  const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const [filterOption, setFilterOption] = useState('All');
   const [searchKeyword, setSearchKeyword] = useState('');
   const filteredProducts = products?.filter((list: any) => {
     const matchesStatus =
       filterOption === 'All' ||
       filterOption === '' ||
-      list.status === filterOption;
+      Boolean(
+        list.category.find((item: any) => item.name.includes(filterOption))
+      );
 
     const matchesSearch =
       list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
@@ -30,7 +40,6 @@ function Inventory({}: Props) {
     return matchesStatus && matchesSearch;
   });
 
-  const inventoryTabs = ['All', 'Food & Breverages', 'Linens'];
   const theader = [
     {
       Header: 'Product',
@@ -60,7 +69,9 @@ function Inventory({}: Props) {
     {
       Header: 'Item Id',
       accessor: 'id',
-      Cell: (row: any) => <p className=" font-[400] ">#{row.id}</p>,
+      Cell: (row: any) => (
+        <p className="truncate max-w-16 inline-block font-[400]">#{row._id}</p>
+      ),
     },
     {
       Header: 'Stock',
@@ -79,8 +90,10 @@ function Inventory({}: Props) {
     { Header: 'Unit Price', accessor: 'price' },
     {
       Header: 'Expected Revenue',
-      accessor: '',
-      Cell: (row: any) => <p className=" font-[400]">#{row.revenue}</p>,
+      accessor: 'expected_revenue',
+      Cell: (row: any) => (
+        <p className=" font-[400]">#{row.expected_revenue}</p>
+      ),
     },
     {
       Header: 'Availability',
@@ -97,13 +110,24 @@ function Inventory({}: Props) {
     },
     {
       Header: '',
-      accessor: '',
+      accessor: 'action',
       Cell: (row: any) => (
         <div className="flex gap-4">
-          <button>
+          <button
+            onClick={() => {
+              setSelected(row);
+              setOpensideBar(true);
+              // console.log("Selected row:", row);
+            }}
+          >
             <FaPen />
           </button>
-          <button>
+          <button
+            onClick={() => {
+              setSelected(row);
+              setIsopen(true);
+            }}
+          >
             <FaTrash color="#E70000" />
           </button>
         </div>
@@ -113,6 +137,17 @@ function Inventory({}: Props) {
   const handleRowSelect = (selectedRows: any[]) => {
     console.log('Selected rows:', selectedRows);
   };
+  const handleClose = () => {
+    setSelected(null);
+    setIsopen(false);
+  };
+  // console.log(allProducts?.data.products);
+  if (deleteInventory?.isSuccess) {
+    deleteInventory.reset();
+    setTimeout(() => {
+      handleClose();
+    }, 500);
+  }
   return (
     <div>
       <StockMangerLayout
@@ -120,6 +155,8 @@ function Inventory({}: Props) {
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
         total={products?.length}
+        selected={selected}
+        setSelected={setSelected}
       >
         <div>
           <Table
@@ -131,6 +168,14 @@ function Inventory({}: Props) {
           />
         </div>
       </StockMangerLayout>
+      <DeleteModal
+        isOpen={isOpen}
+        setIsOpen={setIsopen}
+        selected={selected}
+        handleClose={handleClose}
+        handleDelete={() => deleteInventory.mutate(selected?._id)}
+        isLoading={deleteInventory?.isPending}
+      />
     </div>
   );
 }

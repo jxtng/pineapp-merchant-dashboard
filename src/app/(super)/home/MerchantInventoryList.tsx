@@ -17,7 +17,9 @@ const MerchantInventoryList = ({
     {
       Header: 'SN',
       accessor: '_id',
-      Cell: (row: any) => <span className="max-w-6 truncate">{row?._id}</span>,
+      Cell: (row: any) => (
+        <span className="truncate max-w-16 inline-block">{row?._id}</span>
+      ),
     },
     {
       Header: 'Product Category',
