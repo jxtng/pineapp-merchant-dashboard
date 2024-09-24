@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { PrimaryButton } from "@/src/components/button/button";
-import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
-import SlideIndicator from "@/src/components/slide/slideIndicator";
-import SlideShow from "@/src/components/slide/slider";
-import Link from "next/link";
-import { useState } from "react";
+import { PrimaryButton } from '@/src/components/button/button';
+import { OnBoardingLayout } from '@/src/components/layouts/onBoardingLayout';
+import SlideIndicator from '@/src/components/slide/slideIndicator';
+import SlideShow from '@/src/components/slide/slider';
+import Link from 'next/link';
+import { useState } from 'react';
 
 export default function Welcome() {
   const slideData = [
     "Follow the steps to complete the process Don't worry, its totally free",
-    "Simplify Your Business & Support Enugu with the Purchase Tax Software",
-    "Effortless Purchase Tax Compliance, Automate Tax Collection & Reporting with the Purchase Tax Software",
+    'Simplify Your Business & Support Enugu with the Purchase Tax Software',
+    'Effortless Purchase Tax Compliance, Automate Tax Collection & Reporting with the Purchase Tax Software',
   ];
 
   const [currentSlide, setCurrentSlide] = useState<number>(0);
@@ -37,7 +37,10 @@ export default function Welcome() {
           setCurrentSlide={setCurrentSlide}
         />
 
-        <Link href="/sign-in" className="flex flex-col mb-[3rem] mt-[2rem]">
+        <Link
+          href="/sign-in/merchant"
+          className="flex flex-col mb-[3rem] mt-[2rem]"
+        >
           <PrimaryButton>Go To Login</PrimaryButton>
         </Link>
         <SlideIndicator

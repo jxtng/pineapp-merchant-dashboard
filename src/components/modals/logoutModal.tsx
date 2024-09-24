@@ -1,7 +1,7 @@
 import { CgDanger } from 'react-icons/cg';
 import Modal from './modal';
 import { PrimaryButton } from '../button/button';
-import { useSetAtom } from 'jotai';
+import { useAtom } from 'jotai';
 import { authAtom } from '@/src/store/authAtoms';
 import { notify } from '@/src/utils/function';
 import { useRouter } from 'next/navigation';
@@ -13,13 +13,19 @@ type LogoutProps = {
 
 const LogoutModal = ({ isOpen, closeModal }: LogoutProps) => {
   const router = useRouter();
-  const setAuth = useSetAtom(authAtom);
+  const [auth, setAuth] = useAtom(authAtom);
   const handleLogout = async () => {
     if (typeof window !== 'undefined') {
       window.localStorage.removeItem('auth');
     }
     notify('You have been logged out', { type: 'success' });
-    router.push('/sign-in');
+    if ((auth as any)?.type?.toLowerCase() === 'merchant') {
+      router.push('/sign-in/merchant');
+    } else if ((auth as any)?.type?.toLowerCase() === 'super') {
+      router.push('/sign-in/super-admin');
+    } else {
+      router.push('/sign-in/admin');
+    }
     setTimeout(() => {
       router.refresh();
     }, 500);
