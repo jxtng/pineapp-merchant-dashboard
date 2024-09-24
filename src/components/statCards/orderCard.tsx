@@ -5,8 +5,9 @@ import thumb from "@/src/assets/dashboardIcons/thumb.svg";
 import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { authAtom } from "@/src/store/authAtoms";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { formatIsoDate, formattedDate } from "@/src/utils/function";
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import Image from "next/image";
 import { FaPen, FaTrash } from "react-icons/fa";
 import ActionsStatusModal from "../modals/ActionStatusModal";
@@ -465,12 +466,18 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
 export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   const theader = ["S/N", "Items", "QTY(pcs)", "Price"];
   const auth: any = useAtomValue(authAtom);
-  const { createOrder } = useOrderQueries();
+  const { createOrder, payOrder } = useOrderQueries();
+  const setOpensideBar = useSetAtom(sidebarOptionAtom);
+  const processPayOrder = () => {
+    console.log(orderItems);
+    const values = {
+      transaction_id: orderItems.order_id,
+      payment_method: "CASH",
+    };
 
-  // console.log(orderItems);
-  const payOrder = () => {
-    const values = {};
     try {
+      payOrder.mutate(values);
+      payOrder.isSuccess ?? setOpensideBar(false);
     } catch (error) {}
   };
   // console.log("PayTicket component rendered with:", orderItems);
@@ -547,7 +554,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
             </div>
             <button
               // disabled={payOrder}
-              onClick={payOrder}
+              onClick={processPayOrder}
               className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A]"
             >
               Process Transaction

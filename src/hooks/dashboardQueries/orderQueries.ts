@@ -95,7 +95,7 @@ function useOrderQueries() {
       const response = await api.post(
         APIEndpoints.order.PROCESS_PAYMENT({
           merchant_id: auth?.merchant,
-          order_id: credentials.order_id,
+          order_id: credentials.transaction_id,
         }),
         credentials
       );

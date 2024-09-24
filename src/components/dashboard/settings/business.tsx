@@ -6,10 +6,12 @@ import { findDifferences } from "@/src/utils/function";
 import { Field, FieldProps, Form, Formik } from "formik";
 import { isEmpty } from "lodash";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import ImageUploader from "../../imageUpload/imageUpload";
 import Spinner from "../../spinner";
 import Toggle from "../../toggle/toggle";
+import Wheel from "@uiw/react-color-wheel";
+import { hsvaToHex } from "@uiw/color-convert";
 type Props = {};
 
 export default function Business({}: Props) {
@@ -48,7 +50,7 @@ export default function Business({}: Props) {
   const [toggle, setToggle] = useState(false);
   const [toggle2, setToggle2] = useState(false);
   const [base64Image, setBase64Image] = useState<string | null>(null);
-
+ const [hsva, setHsva] = useState({ h: 214, s: 43, v: 90, a: 1 });
   return (
     <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
       <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
@@ -100,6 +102,34 @@ export default function Business({}: Props) {
                     label=""
                     checked={toggle}
                   />
+                  {toggle && (
+                    <div>
+                      <Wheel
+                        color={hsva}
+                        onChange={(color) =>
+                          setHsva({ ...hsva, ...color.hsva })
+                        }
+                      />
+                      <div
+                        className={`w-fit h-2 mt-8 bg-[${hsvaToHex(hsva)}]`}
+                        style={{
+                          width: "100%",
+                          height: 8,
+                          marginTop: 20,
+                          background: hsvaToHex(hsva),
+                        }}
+                      ></div>
+                      <div
+                        className={`w-fit h-2 mt-8 bg-[${hsvaToHex(hsva)}]`}
+                        style={{
+                          width: "100%",
+                          height: 8,
+                          marginTop: 20,
+                          background: hsvaToHex(hsva),
+                        }}
+                      ></div>
+                    </div>
+                  )}
                 </div>
                 <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
                   <p className="text-[#333333] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
@@ -111,6 +141,34 @@ export default function Business({}: Props) {
                     label=""
                     checked={toggle2}
                   />
+                  {toggle2 && (
+                    <div>
+                      <Wheel
+                        color={hsva}
+                        onChange={(color) =>
+                          setHsva({ ...hsva, ...color.hsva })
+                        }
+                      />
+                      <div
+                        className={`w-fit h-2 mt-8 bg-[${hsvaToHex(hsva)}]`}
+                        style={{
+                          width: "100%",
+                          height: 8,
+                          marginTop: 20,
+                          background: hsvaToHex(hsva),
+                        }}
+                      ></div>
+                      <div
+                        className={`w-fit h-2 mt-8 bg-[${hsvaToHex(hsva)}]`}
+                        style={{
+                          width: "100%",
+                          height: 8,
+                          marginTop: 20,
+                          background: hsvaToHex(hsva),
+                        }}
+                      ></div>
+                    </div>
+                  )}
                 </div>
                 <Field name="address">
                   {({ field, meta }: FieldProps) => (
