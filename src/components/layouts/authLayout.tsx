@@ -9,6 +9,7 @@ import { ReactNode } from 'react';
 import { classNames } from '@/src/utils/function';
 import Clock from '../clock';
 import { PrimaryButton } from '../button/button';
+import Link from 'next/link';
 const AuthLayout = ({
   children,
   title = 'Register here',
@@ -94,13 +95,16 @@ const AuthLayout = ({
               'flex flex-col w-full mx-auto mt-[5rem] '
             )}
           >
-            <div className="items-center justify-center mb-8 flex  flex-col w-full">
-              <Image
-                className="flex"
-                src={role === 'super' ? esirsLogo : logo}
-                alt="Enugu SIRS"
-              />
-            </div>
+            <Link href={'/'}>
+              {' '}
+              <div className="items-center justify-center mb-8 flex  flex-col w-full">
+                <Image
+                  className="flex"
+                  src={role === 'super' ? esirsLogo : logo}
+                  alt="Enugu SIRS"
+                />
+              </div>
+            </Link>
 
             {role === 'admin' ? (
               <div className="bg-[#008B4D] px-[10%] rounded-[3.125rem] text-white py-12">
