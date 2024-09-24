@@ -1,20 +1,19 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { MerchantProductQueries } from "@/src/api/types";
-import { authAtom } from "@/src/store/authAtoms";
-import { notify } from "@/src/utils/function";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAtomValue } from "jotai";
+import api from '@/src/api/axios';
+import { APIEndpoints } from '@/src/api/endpoints';
+import { MerchantProductQueries } from '@/src/api/types';
+import { authAtom } from '@/src/store/authAtoms';
+import { notify } from '@/src/utils/function';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useAtomValue } from 'jotai';
 
-import React from "react";
+import React from 'react';
 function useProductQuesries() {
-
-  const [product_id, setProduct_id] = React.useState("");
+  const [product_id, setProduct_id] = React.useState('');
   const queryClient = useQueryClient();
   const auth: any = useAtomValue(authAtom);
 
   const allProducts = useQuery({
-    queryKey: ["allProducts"],
+    queryKey: ['allProducts'],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.products.GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT(
@@ -26,7 +25,7 @@ function useProductQuesries() {
   });
 
   const singleMerchantProduct = useQuery({
-    queryKey: ["singleMerchantProduct", auth?.merchant],
+    queryKey: ['singleMerchantProduct', auth?.merchant],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.products.GET_SINGLE_MERCHANT_PRODUCT({
@@ -41,39 +40,43 @@ function useProductQuesries() {
 
   const createNewProduct = useMutation({
     mutationFn: async (
-      credentials: MerchantProductQueries["product"]["payload"]
+      credentials: MerchantProductQueries['product']['payload']
     ) => {
       const response = await api.post<
-        MerchantProductQueries["product"]["response"]
+        MerchantProductQueries['product']['response']
       >(APIEndpoints.products.CREATE_NEW_PRODUCTS(auth?.merchant), credentials);
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: MerchantProductQueries["product"]["response"]) => {
-      notify(data.message, { type: "success" });
+    onSuccess: (data: MerchantProductQueries['product']['response']) => {
+      notify(data.message, { type: 'success' });
       invalidateQueries();
     },
   });
 
   const updateProduct = useMutation({
-    mutationFn: async (
-      credentials: MerchantProductQueries["product"]["payload"]
-    ) => {
+    mutationFn: async ({
+      id,
+      ...credentials
+    }: MerchantProductQueries['product']['payload']) => {
       const response = await api.put<
-        MerchantProductQueries["product"]["response"]
+        MerchantProductQueries['product']['response']
       >(
-        APIEndpoints.products.UPDATE_PRODUCT_OF_A_MERCHANT(auth?.merchant),
+        APIEndpoints.products.UPDATE_PRODUCT_OF_A_MERCHANT(
+          auth?.merchant,
+          id as string
+        ),
         credentials
       );
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: MerchantProductQueries["product"]["response"]) => {
-      notify(data.message, { type: "success" });
+    onSuccess: (data: MerchantProductQueries['product']['response']) => {
+      notify('Product updated Successfully', { type: 'success' });
       invalidateQueries();
     },
   });
@@ -89,28 +92,28 @@ function useProductQuesries() {
       return response.data;
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
     onSuccess: () => {
       invalidateQueries();
-      notify("Product deleted successfully", { type: "success" });
+      notify('Product deleted successfully', { type: 'success' });
     },
   });
 
   const newProductCategory = useMutation({
     mutationFn: async (
-      credentials: MerchantProductQueries["category"]["payload"]
+      credentials: MerchantProductQueries['category']['payload']
     ) => {
       const response = await api.post<
-        MerchantProductQueries["category"]["response"]
+        MerchantProductQueries['category']['response']
       >(APIEndpoints.products.CREATE_CATEGORY(auth?.merchant), credentials);
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
-    onSuccess: (data: MerchantProductQueries["category"]["response"]) => {
-      notify(data.message, { type: "success" });
+    onSuccess: (data: MerchantProductQueries['category']['response']) => {
+      notify('Category added successfully', { type: 'success' });
       invalidateQueries();
     },
   });
@@ -125,15 +128,15 @@ function useProductQuesries() {
       return response.data;
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message, { type: 'error' });
     },
     onSuccess: () => {
       invalidateQueries();
-      notify("Product deleted successfully", { type: "success" });
+      notify('Product deleted successfully', { type: 'success' });
     },
   });
   const categories = useQuery({
-    queryKey: ["allCategories", auth?.merchant],
+    queryKey: ['allCategories', auth?.merchant],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.products.CATEGORY(auth?.merchant)
@@ -144,9 +147,9 @@ function useProductQuesries() {
 
   const invalidateQueries = () => {
     const queryKeysToInvalidate = [
-      ["allProducts"],
-      ["singleMerchantProduct", auth?.merchant],
-      ["allCategories", auth?.merchant],
+      ['allProducts'],
+      ['singleMerchantProduct', auth?.merchant],
+      ['allCategories', auth?.merchant],
     ];
     queryKeysToInvalidate.forEach((key) => {
       queryClient.invalidateQueries({ queryKey: key });

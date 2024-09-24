@@ -32,7 +32,7 @@ const Select = ({
   searchable,
   ...props
 }: selectProp) => {
-  const [selected, setSelected] = useState(() => value ?? '');
+  const [selected, setSelected] = useState('');
   const [showOptions, setShowOptions] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const divRef = useRef<HTMLDivElement | null>(null);
