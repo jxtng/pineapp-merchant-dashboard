@@ -2,7 +2,7 @@ import { classNames } from '@/src/utils/function';
 import React from 'react';
 
 interface ButtonProps {
-  variant?: 'green' | 'transparent' | 'violet' | 'red';
+  variant?: 'green' | 'transparent' | 'violet' | 'red' | 'orange' | 'black';
   size?: 'sm' | 'md' | 'lg';
   width?: string;
   disabled?: boolean;
@@ -20,6 +20,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
   onClick,
   children,
   className,
+  rounded,
   ...props
 }) => {
   return (
@@ -36,8 +37,13 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
           ? 'border border-[#1C6B33] bg-white text-[#712258]'
           : variant === 'red'
           ? 'border border-[#CD7F32] bg-white text-[#E70000]'
+          : variant === 'black'
+          ? 'border border-[#CD7F32] bg-black text-[#E70000]'
+          : variant === 'orange'
+          ? 'bg-[#F47A36] hover:bg-[#904c27]'
           : 'bg-light-green text-white hover:bg-green border-none',
         disabled ? 'opacity-50 cursor-not-allowed' : '',
+        rounded ? 'rounded-full' : 'rounded-[8px]',
         ' font-medium text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center '
       )}
       onClick={onClick}

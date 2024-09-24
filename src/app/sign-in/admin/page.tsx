@@ -10,15 +10,20 @@ export default function Test() {
   const { loginForm, loginMutation } = useAuth();
 
   return (
-    <AuthLayout title="Log into your account">
+    <AuthLayout
+      title="Login!"
+      subTitle="Kindly enter your credentials below to continue"
+      role="admin"
+      showClock
+    >
       <form
         onSubmit={loginForm.handleSubmit}
         className="flex-col flex gap-3 mb-6"
       >
         <PrimaryInput
           name="phone_number"
-          labelVariant="coloured"
-          variant="plain"
+          labelVariant="white"
+          variant="white"
           size="lg"
           type="text"
           label="Phone Number"
@@ -35,8 +40,8 @@ export default function Test() {
 
         <PrimaryInput
           name="password"
-          labelVariant="coloured"
-          variant="plain"
+          labelVariant="white"
+          variant="white"
           size="lg"
           type="password"
           label="Password"
@@ -58,7 +63,7 @@ export default function Test() {
             !loginForm.values.phone_number ||
             loginForm.isSubmitting
           }
-          variant="green"
+          variant="orange"
           size="sm"
           type="submit"
         >

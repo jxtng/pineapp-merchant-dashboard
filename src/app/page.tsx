@@ -8,15 +8,27 @@ export default function Home() {
   return (
     <div className="min-h-screen grid place-items-center">
       <div className="space-y-4">
-        <div className="flex gap-4">
+        <div className="grid grid-cols-2 gap-4">
           <PrimaryButton onClick={() => router.push('/register')}>
             Register
           </PrimaryButton>
           <PrimaryButton
             variant="transparent"
-            onClick={() => router.push('/sign-in')}
+            onClick={() => router.push('/sign-in/merchant')}
           >
-            Signin
+            Signin as Merchant
+          </PrimaryButton>
+          <PrimaryButton
+            variant="transparent"
+            onClick={() => router.push('/sign-in/admin')}
+          >
+            Signin as Admin
+          </PrimaryButton>
+          <PrimaryButton
+            variant="transparent"
+            onClick={() => router.push('/sign-in/super-admin')}
+          >
+            Signin as Super Admin
           </PrimaryButton>
         </div>
         <PrimaryButton onClick={() => router.push('/home')}>

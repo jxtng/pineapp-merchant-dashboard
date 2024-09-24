@@ -17,7 +17,7 @@ export default function SuperAdminLayout({
     !auth?.isAuthenticated ||
     auth?.type?.toLowerCase() !== 'super'
   ) {
-    router.push('/sign-in');
+    router.push('/sign-in/super-admin');
     notify('you have to be a supper admin to access this page', {
       type: 'error',
     });
