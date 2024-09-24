@@ -16,6 +16,44 @@ const DashBoardDetails = ({
   setActiveView: React.Dispatch<React.SetStateAction<string>>;
 }) => {
   const [view, setView] = useState('main');
+
+  const primaryDetails = {
+    location: [
+      { key: 'location', value: selected?.location },
+      { key: 'Business Phone', value: selected?.business_phone },
+    ],
+    registration: [
+      { key: 'CAC Number', value: selected?.cac },
+      { key: 'TIN', value: selected?.tin },
+      { key: 'C-TTIN ID', value: selected?.tin },
+    ],
+    businessOwner: [
+      { key: 'Business Owners Name', value: selected?.business_owner_name },
+      { key: 'Business Owners Phone', value: selected?.phone_number },
+      { key: 'Business Owners Address', value: selected?.address },
+    ],
+  };
+  const secondaryDetails = {
+    account: selected?.account_details
+      ?.map((account: any) => [
+        { key: 'Account Name', value: account?.account_name },
+        { key: 'Account Number', value: account?.account_number },
+        { key: 'Bank', value: account?.bank?.name },
+      ])
+      ?.flat(),
+    business: [
+      {
+        key: 'Business Working days',
+        value: `${selected?.work_period?.day_from} - ${selected?.work_period?.day_to}`,
+      },
+      {
+        key: 'Business Working Hours',
+        value: `${selected?.work_period?.open_time} - ${selected?.work_period?.close_time}`,
+      },
+      { key: 'Number of Employee/Staff', value: selected?.number_of_staff },
+    ],
+  };
+
   const detailsToDisplay = secondaryDetails;
 
   return (
@@ -32,7 +70,7 @@ const DashBoardDetails = ({
         {view !== 'ai' && (
           <div className="flex items-center gap-4 py-3">
             <PrimaryButton onClick={() => setView('invoice')}>
-              View XYZ MALL Invoices
+              View {selected?.name} Invoices
             </PrimaryButton>
             <PrimaryButton variant="transparent" onClick={() => setView('ai')}>
               Click to Generate AI Analytics
@@ -67,31 +105,3 @@ const DashBoardDetails = ({
 };
 
 export default DashBoardDetails;
-const primaryDetails = {
-  location: [
-    { key: 'location', value: 'Wuse 2, Market, FCT, Abuja' },
-    { key: 'Business Phone', value: '2347089665401' },
-  ],
-  registration: [
-    { key: 'CAC Number', value: 'RF29876436788' },
-    { key: 'TIN', value: '786453789025' },
-    { key: 'C-TTIN ID', value: '1965387024' },
-  ],
-  businessOwner: [
-    { key: 'Business Owners Name', value: 'Edwin Amah' },
-    { key: 'Business Owners Phone', value: '2347031597862' },
-    { key: 'Business Owners Address', value: 'Life Camp Estate, Abuja' },
-  ],
-};
-const secondaryDetails = {
-  account: [
-    { key: 'Account Name', value: 'XYZ MALL' },
-    { key: 'Account Number', value: '7031597862' },
-    { key: 'Bank', value: 'First Bank' },
-  ],
-  business: [
-    { key: 'Business Working days', value: 'Monday-Friday' },
-    { key: 'Business Working Hours', value: '9am-12am' },
-    { key: 'Number of Employee/Staff', value: '88 Staff' },
-  ],
-};

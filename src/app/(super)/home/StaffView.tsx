@@ -113,7 +113,7 @@ const StaffView = ({
       <>
         <div className="flex justify-between gap-10 items-center mt-10">
           <h2 className="text-green text-xl xxl:text-2xl font-bold">
-            XYZ MALL STAFF LIST
+            {selected?.name} STAFF LIST
           </h2>
           {fullView ? (
             <div>

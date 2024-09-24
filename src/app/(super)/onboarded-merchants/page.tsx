@@ -34,7 +34,7 @@ const OnboardedMerchants = () => {
       Header: 'Merchant Category',
       accessor: 'merchantCategory',
       Cell: (row: any) => (
-        <span className="text-light-green font-bold">{row.category}</span>
+        <span className="text-light-green font-bold">{row.category.name}</span>
       ),
     },
     {

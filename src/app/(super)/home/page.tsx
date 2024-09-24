@@ -88,7 +88,7 @@ export default function Home() {
       Header: 'Merchant Category',
       accessor: 'category',
       Cell: (row: any) => (
-        <span className="text-light-green font-bold">{row.category}</span>
+        <span className="text-light-green font-bold">{row.category.name}</span>
       ),
     },
     // {

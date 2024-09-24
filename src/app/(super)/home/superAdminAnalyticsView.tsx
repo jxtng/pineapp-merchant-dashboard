@@ -3,6 +3,7 @@ import Select from '@/src/components/select/select';
 import { BarChart } from '@mui/x-charts';
 import { useMediaQuery } from '@mui/material';
 import React from 'react';
+import { FaAngleLeft } from 'react-icons/fa6';
 const uData = [4000, 3000, 2000, 2780, 1890];
 const xLabels = [
   'AYZ Mall',
@@ -17,8 +18,15 @@ const SuperAdminAnalyticsView = ({
   setActiveView: React.Dispatch<React.SetStateAction<string>>;
 }) => {
   const matches = useMediaQuery('(max-width:600px)');
+
   return (
     <div className="mt-6">
+      <button
+        className="text-[#D0342C] flex items-center mb-4"
+        onClick={() => setActiveView('main')}
+      >
+        <FaAngleLeft /> Go back
+      </button>
       <span>Merchant's Performance</span>
       <section>
         <div className="flex justify-between items-center gap-4 py-[2.1875rem] xxl:pt-[5.4356rem]">
