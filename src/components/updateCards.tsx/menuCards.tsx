@@ -123,8 +123,8 @@ export const MenuCard = ({
         onBlur={formik.handleBlur}
         error={
           formik.touched.name && formik.errors.name
-            ? formik.errors.name
-            : undefined
+            ? (formik.errors.name as string)
+            : ''
         }
       />
       <PrimaryInput
@@ -136,8 +136,8 @@ export const MenuCard = ({
         onBlur={formik.handleBlur}
         error={
           formik.touched.description && formik.errors.description
-            ? formik.errors.description
-            : undefined
+            ? (formik.errors.description as string)
+            : ''
         }
       />
       {!isEmpty(selectedCategories) && (
@@ -182,7 +182,7 @@ export const MenuCard = ({
         error={
           formik.touched.category && formik.errors.category
             ? formik.errors.category
-            : undefined
+            : ''
         }
       />
       <PrimaryInput
@@ -195,8 +195,8 @@ export const MenuCard = ({
         onBlur={formik.handleBlur}
         error={
           formik.touched.inventory && formik.errors.inventory
-            ? formik.errors.inventory
-            : undefined
+            ? (formik.errors.inventory as string)
+            : ''
         }
       />
       <PrimaryInput
@@ -209,8 +209,8 @@ export const MenuCard = ({
         onBlur={formik.handleBlur}
         error={
           formik.touched.price && formik.errors.price
-            ? formik.errors.price
-            : undefined
+            ? (formik.errors.price as string)
+            : ''
         }
       />
 
@@ -277,9 +277,7 @@ export const MenuCartegoryCard = () => {
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
         error={
-          formik.touched.name && formik.errors.name
-            ? formik.errors.name
-            : undefined
+          formik.touched.name && formik.errors.name ? formik.errors.name : ''
         }
       />
 
