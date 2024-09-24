@@ -7,6 +7,7 @@ import peopleFill from "@/src/assets/dashboardIcons/people-fill.svg";
 import readyStock from "@/src/assets/dashboardIcons/ready-stock.svg";
 import settingsFill from "@/src/assets/dashboardIcons/settings.svg";
 import teaTime from "@/src/assets/dashboardIcons/tea-time.svg";
+import fileFill from "@/src/assets/dashboardIcons/file.svg";
 
 export const adminSidebarLinksList = [
   {
@@ -51,13 +52,13 @@ export const adminSidebarLinksList = [
     icon: peopleFill,
     divider: true,
   },
-  // {
-  //   title: 'Report',
-  //   href: '/admin/reports',
-  //   icon: fileFill,
-  //   page: 'Report',
-  //   divider: true,
-  // },
+  {
+    title: 'Report',
+    href: '/admin/reports',
+    icon: fileFill,
+    page: 'Report',
+    divider: true,
+  },
   {
     title: "Settings",
     href: "/admin/settings",
@@ -110,13 +111,13 @@ export const merchantSidebarLinksList = [
     icon: peopleFill,
     divider: true,
   },
-  // {
-  //   title: 'Report',
-  //   href: '/merchant/reports',
-  //   page: 'Report',
-  //   icon: fileFill,
-  //   divider: true,
-  // },
+  {
+    title: 'Report',
+    href: '/merchant/reports',
+    page: 'Report',
+    icon: fileFill,
+    divider: true,
+  },
   {
     title: "Settings",
     href: "/merchant/settings",
