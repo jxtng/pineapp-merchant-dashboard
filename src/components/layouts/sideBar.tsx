@@ -1,28 +1,28 @@
-import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
-import eInvoice from "@/src/assets/dashboardIcons/food-menu.svg";
-import logout from "@/src/assets/dashboardIcons/logout.svg";
-import onBoarded from "@/src/assets/dashboardIcons/material-symbols.svg";
+import HomeIcon from '@/src/assets/dashboardIcons/dashboard-fill.svg';
+import eInvoice from '@/src/assets/dashboardIcons/food-menu.svg';
+import logout from '@/src/assets/dashboardIcons/logout.svg';
+import onBoarded from '@/src/assets/dashboardIcons/material-symbols.svg';
 import {
   default as consumption,
   default as paye,
-} from "@/src/assets/dashboardIcons/wallet-fill.svg";
-import logoImg from "@/src/assets/logo.png";
-import { currentPageAtom, routeNameAtom } from "@/src/store/uiAtoms";
-import { classNames } from "@/src/utils/function";
+} from '@/src/assets/dashboardIcons/wallet-fill.svg';
+import logoImg from '@/src/assets/logo.png';
+import { currentPageAtom, routeNameAtom } from '@/src/store/uiAtoms';
+import { classNames } from '@/src/utils/function';
 import {
   adminSidebarLinksList,
   merchantSidebarLinksList,
-} from "@/src/utils/posRoutes";
-import { useAtom } from "jotai";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+} from '@/src/utils/posRoutes';
+import { useAtom } from 'jotai';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 
-import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
-import { sidebarAtom } from "@/src/store/uiAtoms";
-import { IoIosClose } from "react-icons/io";
-import LogoutModal from "../modals/logoutModal";
+import { useMerchantProfile } from '@/src/hooks/dashboardQueries/useSettings';
+import { sidebarAtom } from '@/src/store/uiAtoms';
+import { IoIosClose } from 'react-icons/io';
+import LogoutModal from '../modals/logoutModal';
 interface SidebarLink {
   title: string;
   href: string;
@@ -44,19 +44,19 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
   const { merchantDetails } = useMerchantProfile();
   useEffect(() => {
     if (pathname) {
-      const allPaths = pathname.split("/");
+      const allPaths = pathname.split('/');
       const route = allPaths.length > 1 ? allPaths[1] : allPaths[0];
       const routeFixedName =
-        route === "admin"
-          ? "admin"
-          : route === "merchant"
-          ? "merchant"
-          : "super";
+        route === 'admin'
+          ? 'admin'
+          : route === 'merchant'
+          ? 'merchant'
+          : 'super';
       setRouteName(routeFixedName);
 
-      const links = routeFixedName.includes("admin")
+      const links = routeFixedName.includes('admin')
         ? adminSidebarLinksList
-        : routeFixedName.includes("merchant")
+        : routeFixedName.includes('merchant')
         ? merchantSidebarLinksList
         : sidebarLinksList;
 
@@ -66,15 +66,15 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
 
   useEffect(() => {
     if (pathname) {
-      let pageName = "";
-      if (routeName === "admin" || routeName === "merchant") {
-        const allPaths = pathname.split("/");
+      let pageName = '';
+      if (routeName === 'admin' || routeName === 'merchant') {
+        const allPaths = pathname.split('/');
         const route = allPaths.length > 2 ? allPaths[2] : allPaths[1];
         pageName =
-          sidebarLinks.find((item) => item.href.includes(route))?.page || "";
+          sidebarLinks.find((item) => item.href.includes(route))?.page || '';
       } else {
         pageName =
-          sidebarLinks.find((item) => pathname.includes(item.href))?.page || "";
+          sidebarLinks.find((item) => pathname.includes(item.href))?.page || '';
       }
 
       setCurrentPage(pageName);
@@ -90,11 +90,11 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
       <aside
         className={`fixed z-20
       transition-transform duration-700  lg:translate-x-0
-      ${opensideBar ? "transform -translate-x-full" : "transform translate-x-0"}
+      ${opensideBar ? 'transform -translate-x-full' : 'transform translate-x-0'}
       top-0 h-screen w-min xxl:w-[10.6875rem] px-2 xxl:px-[1.6875rem] bg-green  ${
-        routeName === "admin" || routeName === "merchant"
-          ? "rounded-br-[0rem] rounded-tr-[0rem] "
-          : "rounded-br-[1.875rem] rounded-tr-[1.875rem] "
+        routeName === 'admin' || routeName === 'merchant'
+          ? 'rounded-br-[0rem] rounded-tr-[0rem] '
+          : 'rounded-br-[1.875rem] rounded-tr-[1.875rem] '
       } text-white overflow-y-auto py-[20%] lg:py-10 xxl:py-20 flex flex-col justify-between gap-4`}
         ref={sideBarRef}
       >
@@ -110,8 +110,8 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
             width={87}
             height={87}
             src={
-              routeName === "admin" || routeName === "merchant"
-                ? merchantDetails?.data?.merchant?.image ?? ""
+              routeName === 'admin' || routeName === 'merchant'
+                ? merchantDetails?.data?.merchant?.image ?? ''
                 : logoImg
             }
             alt=""
@@ -122,16 +122,16 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
                 key={link.title}
                 title={link.title}
                 className={classNames(
-                  currentPage === link.page ? "bg-light-green" : "",
-                  "md:w-full py-3 xxl:py-4 text-center px-2 rounded-lg hover:bg-light-green/80"
+                  currentPage === link.page ? 'bg-light-green' : '',
+                  'md:w-full py-3 xxl:py-4 text-center px-2 rounded-lg hover:bg-light-green/80'
                 )}
-                onClick={() => (link.title === "Logout" ? setIsOpen(true) : {})}
+                onClick={() => (link.title === 'Logout' ? setIsOpen(true) : {})}
               >
                 <Link href={link.href}>
                   <div className="flex items-center flex-col text-xs xxl:text-base">
                     <div
                       className={`rounded-full w-[1.8575rem] h-[1.8575rem] relative ${
-                        index !== sidebarLinks?.length - 1 && "bg-[#fff]"
+                        index !== sidebarLinks?.length - 1 && 'bg-[#fff]'
                       } w-auto h-auto p-2`}
                     >
                       {rangeNumber && (
@@ -173,39 +173,39 @@ export default SideBar;
 
 const sidebarLinksList: SidebarLink[] = [
   {
-    title: "Dashboard",
-    href: "/home",
-    page: "Dashboard",
+    title: 'Dashboard',
+    href: '/home',
+    page: 'Dashboard',
     icon: HomeIcon,
     divider: false,
   },
   {
-    title: "Merchant Category",
-    href: "/merchant-category",
-    page: "Merchant Category",
+    title: 'Merchant Category',
+    href: '/merchant-category',
+    page: 'Merchant Category',
     icon: eInvoice,
     divider: false,
   },
   {
-    title: "Onboarded Merchants",
-    href: "/onboarded-merchants",
-    page: "Onboarded Merchants",
+    title: 'Onboarded Merchants',
+    href: '/onboarded-merchants',
+    page: 'Onboarded Merchants',
     icon: onBoarded,
     divider: false,
   },
   {
-    title: "Consumption Tax Wallet",
-    href: "/consumption-wallet",
-    page: "Wallet",
+    title: 'Purchase Tax Wallet',
+    href: '/purchase-tax',
+    page: 'Wallet',
     icon: consumption,
     divider: false,
   },
   {
-    title: "PAYE Wallet",
-    href: "/paye-wallet",
-    page: "PAYE Wallet",
+    title: 'PAYE Wallet',
+    href: '/paye-wallet',
+    page: 'PAYE Wallet',
     icon: paye,
     divider: false,
   },
-  { title: "Logout", href: "#", icon: logout, divider: false },
+  { title: 'Logout', href: '#', icon: logout, divider: false },
 ];

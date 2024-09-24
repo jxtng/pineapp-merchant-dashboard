@@ -1,28 +1,38 @@
-"use client";
+'use client';
 
-import { MenuLayout } from "@/src/components/layouts/menuLayout";
-import Spinner from "@/src/components/spinner";
-import Table from "@/src/components/table/Table";
-import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
-import Image from "next/image";
+import { MenuLayout } from '@/src/components/layouts/menuLayout';
+import DeleteModal from '@/src/components/modals/DeleteModal';
+import Table from '@/src/components/table/Table';
+import useProductQuesries from '@/src/hooks/dashboardQueries/productQueries';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import { useSetAtom } from 'jotai';
+import Image from 'next/image';
 
-import { useState } from "react";
-import { FaPen, FaTrash } from "react-icons/fa";
+import { useState } from 'react';
+import { FaPen, FaTrash } from 'react-icons/fa';
 
 function Menu() {
-  const [filterOption, setFilterOption] = useState("Normal Menu");
-  const [searchKeyword, setSearchKeyword] = useState("");
+  const [filterOption, setFilterOption] = useState('all');
+  const [searchKeyword, setSearchKeyword] = useState('');
   const { allProducts, deleteProduct } = useProductQuesries();
   const [deletingProductId, setDeletingProductId] = useState(null);
+  const [isOpen, setIsopen] = useState(false);
+  const [selected, setSelected] = useState<any | null>(null);
+  const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const filteredOrderCards = allProducts?.data?.products?.filter(
     (list: any) => {
       const matchesStatus =
-        filterOption === "Normal Menu" ||
-        filterOption === "" ||
-        list.status === filterOption;
+        filterOption === 'all' ||
+        filterOption === '' ||
+        Boolean(
+          list.category.find((item: any) => item.name.includes(filterOption))
+        );
 
       const matchesSearch =
         list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+        // list?.category?.filter(
+        //   (item: any) => item.name.includes(searchKeyword.toLowerCase()) && item
+        // ) ||
         list?.order?.some((item: any) =>
           item.item.toLowerCase().includes(searchKeyword.toLowerCase())
         );
@@ -31,17 +41,10 @@ function Menu() {
     }
   );
 
-  const menuTabs = [
-    "Normal Menu",
-    "Special Deal",
-    "New Year Special",
-    "Dersert and Drinks",
-  ];
-
   const theader = [
     {
-      Header: "Product",
-      accessor: "product",
+      Header: 'Product',
+      accessor: 'product',
       Cell: (row: any) => (
         <Image
           src={row.image}
@@ -52,14 +55,26 @@ function Menu() {
         />
       ),
     },
-    { Header: "Product Name", accessor: "name" },
-    { Header: "Item Id", accessor: "_id" },
-    { Header: "Stock", accessor: "stock" },
-    { Header: "Category", accessor: "category" },
-    { Header: "Price", accessor: "price" },
+    { Header: 'Product Name', accessor: 'name' },
     {
-      Header: "Availability",
-      accessor: "availability",
+      Header: 'Item Id',
+      accessor: '_id',
+      Cell: (row: any) => (
+        <span className="truncate max-w-16 inline-block">{row?._id}</span>
+      ),
+    },
+    { Header: 'Stock', accessor: 'inventory' },
+    {
+      Header: 'Category',
+      accessor: 'category',
+      Cell: (row: any) => (
+        <span>{row?.category?.map((item: any) => item.name)?.join(', ')}</span>
+      ),
+    },
+    { Header: 'Price', accessor: 'price' },
+    {
+      Header: 'Availability',
+      accessor: 'availability',
       Cell: (row: any) => (
         <>
           {row.availability ? (
@@ -71,28 +86,26 @@ function Menu() {
       ),
     },
     {
-      Header: "",
-      accessor: "",
+      Header: '',
+      accessor: '',
       Cell: (row: any) => (
         <div className="flex gap-4">
-          <button>
+          <button
+            onClick={() => {
+              setSelected(row);
+              setOpensideBar(true);
+              // console.log("Selected row:", row);
+            }}
+          >
             <FaPen />
           </button>
           <button
             onClick={() => {
-              setDeletingProductId(row._id);
-              deleteProduct.mutate(row._id, {
-                onSettled: () => {
-                  setDeletingProductId(null);
-                },
-              });
+              setSelected(row);
+              setIsopen(true);
             }}
           >
-            {deletingProductId === row._id && deleteProduct.isPending ? (
-              <Spinner size="w-6 h-6" color="text-[#E70000]" />
-            ) : (
-              <FaTrash color="#E70000" />
-            )}
+            <FaTrash color="#E70000" />
           </button>
         </div>
       ),
@@ -101,20 +114,31 @@ function Menu() {
   const handleRowSelect = (selectedRows: any[]) => {
     // console.log("Selected rows:", selectedRows);
   };
-
+  const handleClose = () => {
+    setSelected(null);
+    setIsopen(false);
+  };
   // console.log(allProducts?.data.products);
+  if (deleteProduct?.isSuccess) {
+    deleteProduct.reset();
+    setTimeout(() => {
+      handleClose();
+    }, 500);
+  }
+  console.log({ deleteProduct });
   return (
     <div>
       <MenuLayout
         newMenu={true}
-        headerLink={menuTabs}
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
+        selected={selected}
+        setSelected={setSelected}
       >
         <div>
           <Table
-            headerClasses={"bg-transparent text-black"}
+            headerClasses={'bg-transparent text-black'}
             columns={theader}
             data={filteredOrderCards}
             selectableRows
@@ -122,6 +146,14 @@ function Menu() {
           />
         </div>
       </MenuLayout>
+      <DeleteModal
+        isOpen={isOpen}
+        setIsOpen={setIsopen}
+        selected={selected}
+        handleClose={handleClose}
+        handleDelete={() => deleteProduct.mutate(selected?._id)}
+        isLoading={deleteProduct?.isPending}
+      />
     </div>
   );
 }

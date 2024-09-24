@@ -1,16 +1,16 @@
-import qrcode from "@/src/assets/dashboardIcons/PayqrCode.svg";
-import cardPay from "@/src/assets/dashboardIcons/debitCard.svg";
-import money from "@/src/assets/dashboardIcons/money.svg";
-import thumb from "@/src/assets/dashboardIcons/thumb.svg";
-import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
-import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
-import { authAtom } from "@/src/store/authAtoms";
-import { formatIsoDate, formattedDate } from "@/src/utils/function";
-import { useAtomValue } from "jotai";
-import Image from "next/image";
-import { FaPen, FaTrash } from "react-icons/fa";
-import ActionsStatusModal from "../modals/ActionStatusModal";
-import Spinner from "../spinner";
+import qrcode from '@/src/assets/dashboardIcons/PayqrCode.svg';
+import cardPay from '@/src/assets/dashboardIcons/debitCard.svg';
+import money from '@/src/assets/dashboardIcons/money.svg';
+import thumb from '@/src/assets/dashboardIcons/thumb.svg';
+import useInventoryQueries from '@/src/hooks/dashboardQueries/inventoryQueries';
+import useOrderQueries from '@/src/hooks/dashboardQueries/orderQueries';
+import { authAtom } from '@/src/store/authAtoms';
+import { formatIsoDate, formattedDate } from '@/src/utils/function';
+import { useAtomValue } from 'jotai';
+import Image from 'next/image';
+import { FaPen, FaTrash } from 'react-icons/fa';
+import ActionsStatusModal from '../modals/ActionStatusModal';
+import Spinner from '../spinner';
 
 // "PENDING" | "PAID" | "READY" | "COMPLETED" | "CANCELED";
 type OrderItems = {
@@ -65,7 +65,7 @@ const OrderCard = (props: OrderCardProps) => {
         </button>
         <button
           onClick={() => {
-            props.onSidebarOpen(<PayTicket orderItems={props} />, "Payment");
+            props.onSidebarOpen(<PayTicket orderItems={props} />, 'Payment');
           }}
           type="button"
           className="flex gap-2 items-center text-green border-[1px] border-green lg:h-[3.5rem] h-[3rem] px-[30px] w-full text-center justify-center rounded-md"
@@ -106,17 +106,17 @@ const CardHeader: React.FC<{
         </div>
         <div className="flex flex-col items-end justify-end">
           <div className="flex">
-            {" "}
+            {' '}
             <button
               onClick={() => {}}
               className={` w-[66px] h-[28px] rounded-[5px] flex items-center justify-center text-center   ${
-                status === "READY"
-                  ? "bg-[#95F699]"
-                  : status === "PENDING"
-                  ? "bg-[#FFEDBE]"
-                  : status === "CANCELED"
-                  ? "bg-[#FFEDBE]"
-                  : "bg-[#B2E8FF]"
+                status === 'READY'
+                  ? 'bg-[#95F699]'
+                  : status === 'PENDING'
+                  ? 'bg-[#FFEDBE]'
+                  : status === 'CANCELED'
+                  ? 'bg-[#FFEDBE]'
+                  : 'bg-[#B2E8FF]'
               } text-[12px] font-[300] leading-[18px] p-2 whitespace-nowrap text-[#333333]`}
             >
               {status}
@@ -131,13 +131,13 @@ const CardHeader: React.FC<{
           <div className="flex flex-row items-center justify-center gap-3">
             <div
               className={`rounded-full ${
-                status === "READY"
-                  ? "bg-[#95F699]"
-                  : status === "PENDING"
-                  ? "bg-[#FFEDBE]"
-                  : status === "CANCELED"
-                  ? "bg-[#E70000]"
-                  : "bg-[#B2E8FF]"
+                status === 'READY'
+                  ? 'bg-[#95F699]'
+                  : status === 'PENDING'
+                  ? 'bg-[#FFEDBE]'
+                  : status === 'CANCELED'
+                  ? 'bg-[#E70000]'
+                  : 'bg-[#B2E8FF]'
               }  w-[6px] h-[6px] `}
             />
             <p className="text-[12px] font-[300] leading-[18px] text-[#333333]">
@@ -163,15 +163,15 @@ const CardTable: React.FC<{
 }> = ({ items, tax, sub_total }) => {
   const tableData = [
     {
-      column2: "Scrambled eggs with toast",
-      column3: "Row 1 Col 3",
+      column2: 'Scrambled eggs with toast',
+      column3: 'Row 1 Col 3',
     },
-    { column2: "Smoked Salmon Bagel", column3: "Row 2 Col 3" },
-    { column2: "Belgian Wlfles", column3: "Row 3 Col 3" },
-    { column2: "Classi Lemoniade", column3: "Row 3 Col 3" },
+    { column2: 'Smoked Salmon Bagel', column3: 'Row 2 Col 3' },
+    { column2: 'Belgian Wlfles', column3: 'Row 3 Col 3' },
+    { column2: 'Classi Lemoniade', column3: 'Row 3 Col 3' },
   ];
 
-  const Thead = ["Qty", "Items", "Price"];
+  const Thead = ['Qty', 'Items', 'Price'];
   // console.log(items);
   return (
     <div className="flex flex-col w-full">
@@ -238,7 +238,7 @@ export const NewCartegoryCard: React.FC<{
     <div
       onClick={onClick}
       className={`min-w-[48%] cursor-pointer md:min-w-[152px] h-[146px] border-[1px]  relative p-2 rounded-[10px] border-[#008B4D] ${
-        bg ?? "transparent"
+        bg ?? 'transparent'
       }`}
     >
       {cat_id && (
@@ -263,14 +263,14 @@ export const NewCartegoryCard: React.FC<{
       <div className="w-full h-full justify-end flex flex-col items-start">
         <p
           className={`text-[16px] font-[500] leading-[24px] ${
-            bg ? "text-white" : "text-[#333333]"
+            bg ? 'text-white' : 'text-[#333333]'
           }`}
         >
           {name}
         </p>
         <p
           className={`text-[16px] font-[300]  leading-[24px] ${
-            bg ? "text-white" : "text-[#333333]"
+            bg ? 'text-white' : 'text-[#333333]'
           }`}
         >
           {desc}
@@ -328,7 +328,7 @@ export const CustomerCartegoryCard: React.FC<{
 export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   selectedItems,
 }) => {
-  const theader = ["S/N", "Items", "QTY(pcs)", "Price"];
+  const theader = ['S/N', 'Items', 'QTY(pcs)', 'Price'];
   const auth: any = useAtomValue(authAtom);
   const subtotal = selectedItems.reduce(
     (total, item) => total + item.price * item.qty,
@@ -422,7 +422,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
               onClick={addOrder}
               className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A]"
             >
-              {createOrder.isPending ? <Spinner /> : "Send To Kitchen"}
+              {createOrder.isPending ? <Spinner /> : 'Start Processing Order'}
             </button>
           </div>
         </div>
@@ -444,7 +444,7 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
     <div className="items-start mt-[10px] bg-[white] p-2 rounded-[10px] flex justify-between">
       <div className="flex flex-row gap-3">
         <p className="text-white rounded-full w-8 h-8 justify-center bg-[#008B4D] p-2 text-center flex items-center text-[14px] font-[400] leading-[21px]">
-          {i !== undefined ? i + 1 : ""}
+          {i !== undefined ? i + 1 : ''}
         </p>
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
           {list.name}
@@ -463,7 +463,7 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
 };
 
 export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
-  const theader = ["S/N", "Items", "QTY(pcs)", "Price"];
+  const theader = ['S/N', 'Items', 'QTY(pcs)', 'Price'];
   const auth: any = useAtomValue(authAtom);
   const { createOrder } = useOrderQueries();
 
@@ -475,9 +475,9 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   };
   // console.log("PayTicket component rendered with:", orderItems);
   const cardDetails = [
-    { name: "Cash", icon: money, active: true },
-    { name: "Card", icon: cardPay, active: true },
-    { name: "QR Code", icon: qrcode, active: true },
+    { name: 'Cash', icon: money, active: true },
+    { name: 'Card', icon: cardPay, active: true },
+    { name: 'QR Code', icon: qrcode, active: true },
   ];
   return (
     <div className="w-full px-3 bg-[#008B4D] font-manrope rounded-[10px] py-4">
