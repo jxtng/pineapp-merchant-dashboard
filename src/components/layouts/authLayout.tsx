@@ -68,12 +68,12 @@ const AuthLayout = ({
       <section
         className={classNames(
           role === 'admin' ? '' : 'md:max-w-[41.125rem] flex flex-col',
-          showClock ? 'md:grid grid-cols-2 xl:grid-cols-3 gap-2' : '',
+          showClock ? 'md:grid grid-cols-2 xl:grid-cols-5 gap-2' : '',
           'items-center justify-center  w-full  overflow-y-auto overflow-x-hidden px-[40px] md:px-[80px] h-screen'
         )}
       >
         {showClock && (
-          <div className="flex-1 space-y-4 max-md:hidden">
+          <div className="flex-1 space-y-4 max-md:hidden xl:col-span-2">
             <Clock />
             <div className="max-w-[22.5rem] space-y-4">
               <PrimaryButton rounded variant="transparent">
@@ -88,7 +88,7 @@ const AuthLayout = ({
             </div>
           </div>
         )}
-        <div className={showClock ? 'xl:col-span-2' : ''}>
+        <div className={showClock ? 'xl:col-span-3' : ''}>
           <div
             className={classNames(
               role === 'admin' ? 'max-w-[48rem] flex-1' : 'max-w-[23.875rem]',

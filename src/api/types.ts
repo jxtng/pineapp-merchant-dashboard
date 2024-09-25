@@ -1,3 +1,5 @@
+import { BankData } from '../utils/formData';
+
 export type RegisterPayload = {
   merchant_category?: string;
   phone_number: string;
@@ -52,6 +54,7 @@ export type StaffQuerries = {
         start_time: string;
         end_time: string;
       }[];
+      account_details?: BankData;
     };
 
     response: {
