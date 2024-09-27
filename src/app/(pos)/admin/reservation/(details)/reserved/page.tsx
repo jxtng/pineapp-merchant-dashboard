@@ -1,36 +1,25 @@
-import reserverImg from "@/src/assets/dashboardIcons/reserved.svg";
-import { PrimaryButton } from "@/src/components/button/button";
-import ReservationCards from "@/src/components/statCards/reservationCards";
-import Table from "@/src/components/table/Table";
-import TCell from "@/src/components/table/TCell";
-import Thead from "@/src/components/table/Thead";
-import Image from "next/image";
+import reserverImg from '@/src/assets/dashboardIcons/reserved.svg';
+import { PrimaryButton } from '@/src/components/button/button';
+import ReservationCards from '@/src/components/statCards/reservationCards';
+import Image from 'next/image';
 
 function Reserved() {
   return (
     <div className="flex flex-col w-full items-start">
       <div className="w-full flex items-center justify-center">
-        <Image src={reserverImg} alt={"reservation"} className="w-full" />
+        <Image src={reserverImg} alt={'reservation'} className="w-full" />
       </div>
       <div className="w-full my-3">
         <p className="text-[25px] font-[500] leading-[35.7px] text-[#333333] font-manrope ">
           Reservation Details
         </p>
-        <ReservationCards
-          data={reservation_}
-          renderRow={renderCustomReservationRow}
-          headers={reservation_theader}
-        />
+        <ReservationCards className="xl:grid-cols-6" data={reservation_det} />
       </div>
       <div className="w-full my-3">
         <p className="text-[25px] font-[500] leading-[35.7px] text-[#333333] font-manrope ">
           Customer Details
         </p>
-        <ReservationCards
-          data={customer_details}
-          renderRow={renderCustomCustomerDetailsRow}
-          headers={customer_thead}
-        />
+        <ReservationCards className="xl:grid-cols-5" data={customer_details} />
       </div>
       <div className="w-full mt-3  ">
         <p className="text-[25px] font-[500] leading-[35.7px] text-[#333333] font-manrope ">
@@ -71,86 +60,47 @@ function Reserved() {
 }
 
 export default Reserved;
-
-const reservation_theader = [
-  "Table number",
-  "Max number",
-  "reservation date",
-  "reservation time",
-  "deposite fee",
-  "status",
-];
-const reservation_ = [
+const reservation_det = [
   {
-    Max_number: 4,
-    date: "28. 03. 2024",
-    time: "03 : 18 PM",
-    deposite_fee: "#12,000",
-    status: "Confirmed",
+    key: 'Table number',
+    value: 1,
   },
   {
-    Max_number: 4,
-    date: "28. 03. 2024",
-    time: "03 : 18 PM",
-    deposite_fee: "#12,000",
-    status: "Confirmed",
+    key: 'Max number',
+    value: 4,
   },
   {
-    Max_number: 4,
-    date: "28. 03. 2024",
-    time: "03 : 18 PM",
-    deposite_fee: "#12,000",
-    status: "Confirmed",
+    key: 'reservation date',
+    value: '28. 03. 2024',
+  },
+  {
+    key: 'reservation time',
+    value: '03 : 18 PM',
+  },
+  {
+    key: 'deposite fee',
+    value: '#12,000',
+  },
+  {
+    key: 'status',
+    value: 'Confirmed',
   },
 ];
-const customer_thead = [
-  "title",
-  "Full name",
-  "Phone number",
-  "Email address",
-  "Card id",
-];
-
 const customer_details = [
-  {
-    title: "Mr",
-    fullName: "Alex Ikwere",
-    phone_no: "+1234567890",
-    email: "Ikwere@gmail.com",
-    card_id: "Voters Card (1256 NIG)",
-  },
+  { key: 'title', value: 'Mr' },
+  { key: 'Full name', value: 'Alex Ikwere' },
+  { key: 'Phone number', value: '+1234567890' },
+  { key: 'Email address', value: 'Ikwere@gmail.com' },
+  { key: 'Card id', value: 'Voters Card (1256 NIG)' },
 ];
 
 const additional_info = [
   {
-    title: "Third Party Booking for",
-    text: "Mrs Starr ezedinobi",
+    title: 'Third Party Booking for',
+    text: 'Mrs Starr ezedinobi',
   },
   {
-    title: "Reservation Instruction",
-    text: "I would want you to suprise her with Money Bouquet, also have the trumpet guy present to add melody to our wedding proposal reservation",
+    title: 'Reservation Instruction',
+    text: 'I would want you to suprise her with Money Bouquet, also have the trumpet guy present to add melody to our wedding proposal reservation',
   },
 ];
-
-const renderCustomReservationRow = (item: any, index: number) => (
-  <>
-    <p className="text-[14px] font-[700] leading-[24px]">{index + 1}</p>
-    <p className="text-[14px] font-[700] leading-[24px]">
-      {item.Max_number} Persons
-    </p>
-    <p className="text-[14px] font-[700] leading-[24px]">{item.date}</p>
-    <p className="text-[14px] font-[700] leading-[24px]">{item.time}</p>
-    <p className="text-[14px] font-[700] leading-[24px]">{item.deposite_fee}</p>
-    <p className="text-[14px] font-[700] leading-[24px]">{item.status}</p>
-  </>
-);
-
-const renderCustomCustomerDetailsRow = (item: any, index: number) => (
-  <>
-    <p className="text-[14px] font-[700] leading-[24px]">{item.title}</p>
-    <p className="text-[14px] font-[700] leading-[24px]">{item.fullName}</p>
-    <p className="text-[14px] font-[700] leading-[24px]">{item.phone_no}</p>
-    <p className="text-[14px] font-[700] leading-[24px]">{item.email}</p>
-    <p className="text-[14px] font-[700] leading-[24px]">{item.card_id}</p>
-  </>
-);
