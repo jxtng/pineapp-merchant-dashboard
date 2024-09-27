@@ -8,7 +8,7 @@ export interface BankErrors {
     code: string;
   };
 }
-interface BankData {
+export interface BankData {
   account_name: string;
   account_number: string;
   bank: {
@@ -49,18 +49,18 @@ interface WorkDaysErrors {
 
 export interface OnboardingFormData {
   name: string;
-  business_owner_name: string ;
+  business_owner_name: string;
   category: string;
-   tin_category: string | number;
+  tin_category: string | number;
   location: string;
   cac: string;
-  tin: string ;
+  tin: string;
   address: string;
-  phone_number: string ;
-  business_phone: string ;
+  phone_number: string;
+  business_phone: string;
   account_details: BankData[];
   work_period: WorkDays;
-  number_of_staff: string ;
+  number_of_staff: string;
 }
 
 // curl --request POST \
@@ -115,7 +115,7 @@ export interface FormErrors {
 const initialFormData: OnboardingFormData = {
   name: '',
   category: '',
-  tin_category:'',
+  tin_category: '',
   location: '',
   cac: '',
   tin: '',

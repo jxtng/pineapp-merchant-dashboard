@@ -31,7 +31,9 @@ export const newStaffSchema = Yup.object().shape({
   email: Yup.string()
     .email('Invalid email address')
     .required('Email is required'),
-  salary: Yup.number().required('Salary is required'),
+  salary: Yup.number()
+    .min(10000, 'Salary must be a number greater than 10,000')
+    .required('Salary is required'),
   details: Yup.string(),
   shifts: Yup.array()
     .of(
@@ -46,6 +48,21 @@ export const newStaffSchema = Yup.object().shape({
   address: Yup.string().required('Home address is required'),
   image: Yup.string(),
   role: Yup.string().required('Role is required'),
+  account_details: Yup.object()
+    .shape({
+      account_name: Yup.string().required('Account name is required'),
+      account_number: Yup.string()
+        .required('Account number is required')
+        .matches(/^[0-9]+$/, 'Account number is not valid'),
+      bank: Yup.object()
+        .shape({
+          name: Yup.string().required('Bank name is required'),
+          code: Yup.string().required('Bank code is required'),
+        })
+        .nullable()
+        .required('This field is required.'),
+    })
+    .required('Must have account details'),
 });
 
 export const merchantCategorySchema = Yup.object().shape({

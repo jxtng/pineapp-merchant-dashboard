@@ -1,46 +1,45 @@
-"use client";
-import scheduleTable from "@/src/assets/dashboardIcons/scheduleCalender.svg";
-import { PrimaryButton } from "@/src/components/button/button";
-import { useGetStaff } from "@/src/hooks/dashboardQueries/staffQueries";
-import useDebounce from "@/src/hooks/useDebounce";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { classNames } from "@/src/utils/function";
-import { useSetAtom } from "jotai";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+'use client';
+import SchedulerComponent from '@/src/components/Reservation/ReservationCalendar';
+import { PrimaryButton } from '@/src/components/button/button';
+import { useGetStaff } from '@/src/hooks/dashboardQueries/staffQueries';
+import useDebounce from '@/src/hooks/useDebounce';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import { classNames } from '@/src/utils/function';
+import { useSetAtom } from 'jotai';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 function Reservation() {
   const [page, setPage] = useState<number>(0);
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useState('');
   const debouncedInputValue = useDebounce(inputValue, 700);
-  const [activeView, setActiveView] = useState("staffManagement");
+  const [activeView, setActiveView] = useState('staffManagement');
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const router = useRouter();
   const allStaff = useGetStaff(page + 1, debouncedInputValue);
-  const filterOption = "1st floor";
+  const filterOption = '1st floor';
   return (
     <div className="flex flex-col items-start">
       <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xxl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
         <button
           className={classNames(
-            activeView === "staffManagement"
-              ? "bg-[#008B4D] text-white"
-              : "bg-[#8585851C] text-[#ADAFB5]",
-            "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
+            activeView === 'staffManagement'
+              ? 'bg-[#008B4D] text-white'
+              : 'bg-[#8585851C] text-[#ADAFB5]',
+            'flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2'
           )}
-          onClick={() => setActiveView("staffManagement")}
+          onClick={() => setActiveView('staffManagement')}
         >
           Table Reservation
         </button>
         <button
           className={classNames(
-            activeView === "staffAttendance"
-              ? "bg-[#008B4D] text-white"
-              : "bg-[#8585851C] text-[#ADAFB5]",
-            "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
+            activeView === 'staffAttendance'
+              ? 'bg-[#008B4D] text-white'
+              : 'bg-[#8585851C] text-[#ADAFB5]',
+            'flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2'
           )}
-          onClick={() => setActiveView("staffAttendance")}
+          onClick={() => setActiveView('staffAttendance')}
         >
           Room Reservation
         </button>
@@ -53,10 +52,10 @@ function Reservation() {
               <button
                 className={`font-[500] text-base capitalize ${
                   filterOption === category.name
-                    ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]"
-                    : ""
+                    ? 'border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]'
+                    : ''
                 }`}
-                key={category._id}
+                key={category._id ?? category.name}
                 // onClick={() => setFilterOption(category.name)}
               >
                 {category.name}
@@ -95,8 +94,12 @@ function Reservation() {
           </div>
         </div>
       </div>
-      <div className="w-full flex">
-        <Image src={scheduleTable} className="w-screen" width={100} alt="" />
+      <div className="w-full">
+        <SchedulerComponent
+          events={events}
+          locations={locations}
+          timeSlots={timeSlots}
+        />
       </div>
     </div>
   );
@@ -105,7 +108,65 @@ function Reservation() {
 export default Reservation;
 
 const category = [
-  { name: "1st Floor" },
-  { name: "2nd Floor" },
-  { name: "3rd Floor" },
+  { name: '1st Floor' },
+  { name: '2nd Floor' },
+  { name: '3rd Floor' },
+];
+const timeSlots = [
+  '10:00',
+  '11:00',
+  '12:00',
+  '13:00',
+  '14:00',
+  '15:00',
+  '16:00',
+  '17:00',
+  '18:00',
+  '19:00',
+  '20:00',
+];
+
+const locations = ['Bar', 'A1', 'A2', 'B1', 'B2', 'B3', 'C1', 'C2'];
+
+const events = [
+  {
+    name: 'Alex Ikwere',
+    location: 'A1',
+    time: '10:00',
+    duration: 1,
+    people: 1,
+    status: 'booked',
+  },
+  {
+    name: 'Alex Ikwere',
+    location: 'B1',
+    time: '13:00',
+    duration: 2,
+    people: 8,
+    status: 'booked',
+  },
+  {
+    name: 'Alex Ikwere',
+    location: 'Bar',
+    time: '14:00',
+    duration: 3,
+    people: 8,
+    status: 'reserved',
+  },
+  {
+    name: 'Alex Ikwere',
+    location: 'C2',
+    time: '16:00',
+    duration: 1,
+    people: 8,
+    status: 'reserved',
+  },
+  {
+    name: 'Alex Ikwere',
+    location: 'B2',
+    time: '19:00',
+    duration: 1,
+    people: 1,
+    status: 'reserved',
+  },
 ];
