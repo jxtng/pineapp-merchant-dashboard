@@ -21,6 +21,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
   children,
   className,
   rounded,
+  padding,
   ...props
 }) => {
   return (
@@ -44,7 +45,8 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
           : 'bg-light-green text-white hover:bg-green border-none',
         disabled ? 'opacity-50 cursor-not-allowed' : '',
         rounded ? 'rounded-full' : 'rounded-[8px]',
-        ' font-medium text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center '
+        ' font-medium text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center  justify-center flex-col text-center ',
+        padding ?? 'px-[40px]'
       )}
       onClick={onClick}
       disabled={disabled}
