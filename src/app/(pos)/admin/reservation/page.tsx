@@ -189,7 +189,7 @@ const events = [
   },
   {
     name: 'Alex Ikwere',
-    location: 'ist floor 2',
+    location: '2nd floor 2',
     time: '04:00',
     duration: 3,
     people: 8,
@@ -197,7 +197,7 @@ const events = [
   },
   {
     name: 'Alex Ikwere',
-    location: 'ist floor 3',
+    location: '2nd floor 3',
     time: '11:00',
     duration: 1,
     people: 8,
