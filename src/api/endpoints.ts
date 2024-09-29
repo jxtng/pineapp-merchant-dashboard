@@ -164,4 +164,8 @@ export const APIEndpoints = {
     UPDATE_PROFILE: '/users/profile',
     MY_BUSINESS: (merchant_id: string) => `/merchants/${merchant_id}`,
   },
+  reservation: {
+    RESERVATIONS: (merchant_id: string) =>
+      `/merchants/${merchant_id}/reservations`,
+  },
 };
