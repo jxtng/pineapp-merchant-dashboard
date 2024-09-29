@@ -1,0 +1,47 @@
+import { CgChevronDown } from 'react-icons/cg';
+import { PrimaryButton } from '../button/button';
+import { forwardRef } from 'react';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
+import { format } from 'date-fns';
+
+const PrimaryDatePicker = ({
+  selected,
+  setSelected,
+}: {
+  selected: Date;
+  setSelected: (x: Date) => void;
+}) => {
+  const CustomInput = forwardRef(
+    ({ value, onClick }: { value?: string; onClick?: () => void }, ref) => {
+      return (
+        <PrimaryButton
+          variant="transparent"
+          padding={'px-5'}
+          onClick={onClick}
+          ref={ref}
+          title="Click to View schedules for other days"
+        >
+          <span className="inline-flex items-center gap-5">
+            <span>
+              {value === format(new Date(), 'MM/dd/yyyy') ? 'Today' : value}{' '}
+            </span>
+            <CgChevronDown />
+          </span>
+        </PrimaryButton>
+      );
+    }
+  );
+  const handleSelected = (date: Date) => {
+    setSelected(date);
+  };
+  return (
+    <DatePicker
+      selected={selected}
+      onChange={(date) => handleSelected(date as Date)}
+      customInput={<CustomInput />}
+    />
+  );
+};
+
+export default PrimaryDatePicker;

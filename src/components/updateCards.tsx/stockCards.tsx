@@ -1,18 +1,18 @@
-import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
-import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import uploadImageIcon from '@/src/assets/dashboardIcons/uploadImageIcon.svg';
+import useInventoryQueries from '@/src/hooks/dashboardQueries/inventoryQueries';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
 import {
   inventoryCategoryValidationSchema,
   inventorySettingsValidationSchema,
   inventoryValidationSchema,
-} from "@/src/utils/validations";
-import { useFormik } from "formik";
-import { useAtom } from "jotai";
-import React, { useState } from "react";
-import ImageUploader from "../imageUpload/imageUpload";
-import { PrimaryInput } from "../inputs/input";
-import Select from "../select/select";
-import Toggle from "../toggle/toggle";
+} from '@/src/utils/validations';
+import { useFormik } from 'formik';
+import { useAtom } from 'jotai';
+import React, { useState } from 'react';
+import ImageUploader from '../imageUpload/imageUpload';
+import { PrimaryInput } from '../inputs/input';
+import Select from '../select/select';
+import Toggle from '../toggle/toggle';
 type Props = {};
 
 export const StockCards = (props: Props) => {
@@ -27,37 +27,37 @@ export const StockCards = (props: Props) => {
     initialValues: {
       inventory: {
         payload: {
-          name: "",
-          itemId: "",
-          category: "",
-          price: "",
-          description: "",
-          revenue: "",
+          name: '',
+          itemId: '',
+          category: '',
+          price: '',
+          description: '',
+          revenue: '',
           availability: false,
-          rating: "",
+          rating: '',
         },
       },
     },
     validationSchema: inventoryValidationSchema,
     onSubmit: (values) => {
-      console.log("Form submitted with values:", values);
+      console.log('Form submitted with values:', values);
     },
   });
 
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
-    formik.setFieldValue("image", base64String);
+    formik.setFieldValue('image', base64String);
   };
   return (
     <form
       onSubmit={(e) => {
-        console.log("Form is being submitted");
+        console.log('Form is being submitted');
         formik.handleSubmit(e);
       }}
       className="flex flex-col gap-2"
     >
       <ImageUploader
-        className="mb-4 w-[239px] rounded-lg h-[273px]"
+        className="mb-4 rounded-lg"
         apiImage=""
         defaultIcon={uploadImageIcon}
         onBase64Change={handleBase64Change}
@@ -93,7 +93,7 @@ export const StockCards = (props: Props) => {
       />
       <Select
         onSelect={(option: { label: string; value: string }) => {
-          formik.setFieldValue("inventory.payload.category", option.value);
+          formik.setFieldValue('inventory.payload.category', option.value);
         }}
         variant="coloured"
         value={formik.values.inventory.payload.category}
@@ -181,25 +181,25 @@ export const StockCategoryCards = () => {
 
   const formik = useFormik({
     initialValues: {
-      name: "",
+      name: '',
       icon: null,
     },
     validationSchema: inventoryCategoryValidationSchema,
     onSubmit: (values) => {
-      console.log("Form Submitted", values);
+      console.log('Form Submitted', values);
       createCategory.mutate(values);
     },
   });
 
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
-    formik.setFieldValue("icon", base64String);
+    formik.setFieldValue('icon', base64String);
   };
 
   return (
     <form
       onSubmit={(e) => {
-        console.log("Form is being submitted");
+        console.log('Form is being submitted');
         formik.handleSubmit(e);
       }}
       className="flex flex-col gap-2"
@@ -247,14 +247,14 @@ export const StockSettingsCards = () => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const formik = useFormik({
     initialValues: {
-      name: "",
+      name: '',
       category: [],
       price: 0,
       availability: false,
       rating: 0,
       discount: 0,
       tags: [],
-      merchant: "",
+      merchant: '',
     },
 
     validationSchema: inventorySettingsValidationSchema,
@@ -265,7 +265,7 @@ export const StockSettingsCards = () => {
   return (
     <form
       onSubmit={(e) => {
-        console.log("Form is being submitted");
+        console.log('Form is being submitted');
         formik.handleSubmit(e);
       }}
       className="flex flex-col gap-2"

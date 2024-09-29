@@ -97,14 +97,5 @@ export const useMerchants = (page: number = 1, query: string = '') => {
     refetchInterval: 1000 * 60 * 15, // 5 minutes
   });
 
-  // const createMerchant = useMutation({
-  //   mutationFn: async (credentials: any) => {
-  //     const response = await api.post<any>(APIEndpoints.superAdmin.MERCHANTS, credentials);
-  //     return response.data;
-  //   },
-  //   onError: (error: any) => {
-  //     notify(error.message, { type: 'error' });
-  //   },
-  //   onSuccess: ()
   return { merchants };
 };
