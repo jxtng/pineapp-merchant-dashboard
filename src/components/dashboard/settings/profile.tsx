@@ -23,6 +23,7 @@ function Profile({}: Props) {
   };
   const handleSubmit = async (values: any) => {
     const updatePayload = findDifferences(values, initialValues);
+    console.log(updatePayload);
     if (!isEmpty(updatePayload)) {
       updateProfileMutation.mutateAsync(updatePayload);
     }

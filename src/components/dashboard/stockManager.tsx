@@ -1,14 +1,14 @@
-'use client';
-import foodIcon from '@/src/assets/dashboardIcons/food.svg';
-import Table from '@/src/components/table/Table';
+"use client";
+import foodIcon from "@/src/assets/dashboardIcons/food.svg";
+import Table from "@/src/components/table/Table";
 import useInventoryQueries, {
   useGetInventories,
-} from '@/src/hooks/dashboardQueries/inventoryQueries';
-import Image from 'next/image';
-import { useState } from 'react';
-import { FaPen, FaTrash } from 'react-icons/fa';
-import { StockMangerLayout } from '../layouts/stockManagerLayout';
-import Spinner from '../spinner';
+} from "@/src/hooks/dashboardQueries/inventoryQueries";
+import Image from "next/image";
+import { useState } from "react";
+import { FaPen, FaTrash } from "react-icons/fa";
+import { StockMangerLayout } from "../layouts/stockManagerLayout";
+import Spinner from "../spinner";
 type Props = {};
 
 function StockManager({}: Props) {
@@ -16,15 +16,17 @@ function StockManager({}: Props) {
   const allInventories = useGetInventories(page + 1);
   const products = allInventories?.data?.inventory;
   // console.log(allProducts?.data?.products);
-  const [filterOption, setFilterOption] = useState('All');
-  const [searchKeyword, setSearchKeyword] = useState('');
+  const [filterOption, setFilterOption] = useState("All");
+  const [searchKeyword, setSearchKeyword] = useState("");
   const [deletingInventory, setDeletingInventory] = useState(null);
   const { deleteInventory } = useInventoryQueries();
+  const [selected, setSelected] = useState<any | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
   const filteredProducts = products?.filter((list: any) => {
-    console.log(list);
+    // console.log(list);
     const matchesStatus =
-      filterOption === 'All' ||
-      filterOption === '' ||
+      filterOption === "All" ||
+      filterOption === "" ||
       list?.category?.some(
         (cat: any) => cat.name.toLowerCase() === filterOption.toLowerCase()
       );
@@ -40,15 +42,15 @@ function StockManager({}: Props) {
 
   const theader = [
     {
-      Header: 'Product',
-      accessor: 'product',
+      Header: "Product",
+      accessor: "product",
       Cell: (row: any) => (
         <Image src={row?.image ?? foodIcon} width={40} height={40} alt="" />
       ),
     },
     {
-      Header: 'Product Name',
-      accessor: 'product_Name',
+      Header: "Product Name",
+      accessor: "product_Name",
       Cell: (row: any) => (
         <>
           <p className=" font-[700] ">{row.name}</p>
@@ -57,52 +59,52 @@ function StockManager({}: Props) {
       ),
     },
     {
-      Header: 'Item Id',
-      accessor: 'id',
+      Header: "Item Id",
+      accessor: "id",
       Cell: (row: any) => (
         <p className="truncate max-w-16 inline-block font-[400]">#{row._id}</p>
       ),
     },
     {
-      Header: 'Stock',
-      accessor: 'stock',
+      Header: "Stock",
+      accessor: "stock",
       Cell: (row: any) => (
         <p className=" font-[400] ">{row.inventory} In Stock</p>
       ),
     },
     {
-      Header: 'Category',
-      accessor: 'category',
+      Header: "Category",
+      accessor: "category",
       Cell: (row: any) => (
         <p className="truncate max-w-[15rem]">
-          {row?.category?.map((item: any) => item.name)?.join(', ')}
+          {row?.category?.map((item: any) => item.name)?.join(", ")}
         </p>
       ),
     },
-    { Header: 'Unit Price', accessor: 'price' },
+    { Header: "Unit Price", accessor: "price" },
     {
-      Header: 'Expected Revenue',
-      accessor: 'revenue',
+      Header: "Expected Revenue",
+      accessor: "revenue",
       Cell: (row: any) => (
         <p className=" font-[400]">#{row.expected_revenue}</p>
       ),
     },
     {
-      Header: 'Availability',
-      accessor: 'availability',
+      Header: "Availability",
+      accessor: "availability",
       Cell: (row: any) => (
         <>
           {row.availability ? (
             <p className=" text-[#008B4D] font-[400] ">In Stock</p>
           ) : (
             <p className=" text-red-500 font-[400] ">Out of Stock</p>
-          )}{' '}
+          )}{" "}
         </>
       ),
     },
     {
-      Header: '',
-      accessor: 'action',
+      Header: "",
+      accessor: "action",
       Cell: (row: any) => (
         <div className="flex gap-4">
           <button>
@@ -129,7 +131,7 @@ function StockManager({}: Props) {
     },
   ];
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log('Selected rows:', selectedRows);
+    // console.log('Selected rows:', selectedRows);
   };
   return (
     <div>
@@ -138,12 +140,14 @@ function StockManager({}: Props) {
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
         total={products?.length}
-        selected={null}
-        setSelected={() => {}}
+        selected={selected}
+        setSelected={setSelected}
+        selectedCategory={selectedCategory}
+        setSelectedCategory={setSelectedCategory}
       >
         <div>
           <Table
-            headerClasses={'bg-transparent text-black'}
+            headerClasses={"bg-transparent text-black"}
             columns={theader}
             data={filteredProducts}
             selectableRows
