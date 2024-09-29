@@ -126,7 +126,7 @@ export const PurchaseDetails = () => {
   ];
 
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log("Selected rows:", selectedRows);
+    // console.log("Selected rows:", selectedRows);
   };
   const options = [
     { label: "January", value: "January" },

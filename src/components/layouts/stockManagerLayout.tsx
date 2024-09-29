@@ -1,41 +1,47 @@
-import squareIcon from '@/src/assets/4squareIcon.svg';
-import settingsIcon from '@/src/assets/dashboardIcons/settings2.svg';
-import useInventoryQueries from '@/src/hooks/dashboardQueries/inventoryQueries';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { useAtom } from 'jotai';
-import Image from 'next/image';
-import { ReactNode, useState } from 'react';
-import { PrimaryButton } from '../button/button';
-import Select from '../select/select';
-import { NewCartegoryCard } from '../statCards/orderCard';
+import squareIcon from "@/src/assets/4squareIcon.svg";
+import settingsIcon from "@/src/assets/dashboardIcons/settings2.svg";
+import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useAtom } from "jotai";
+import Image from "next/image";
+import { ReactNode, useState } from "react";
+import { PrimaryButton } from "../button/button";
+import Select from "../select/select";
+import { NewCartegoryCard } from "../statCards/orderCard";
 import {
   InventoryCards,
   InventoryCategoryCards,
-} from '../updateCards.tsx/inventoryCards';
-import SidebarOptions from './sidebarOptions';
+} from "../updateCards.tsx/inventoryCards";
+import SidebarOptions from "./sidebarOptions";
 type HeaderProps = {
-  setFilterOption: (option: string) => void;
+  setFilterOption: (option: any) => void;
   setSearchKeyword: (keyword: string) => void;
+
   children: ReactNode;
   filterOption: string;
   headerLink?: string[];
   total?: string | number;
   selected?: Record<string, any> | null;
   setSelected: (x: any | null) => void;
+  selectedCategory: Record<string, any> | null;
+  setSelectedCategory: (x: any | null) => void;
 };
 
 export const StockMangerLayout: React.FC<HeaderProps> = ({
   setFilterOption,
   setSearchKeyword,
+
   children,
   filterOption,
   total,
   selected,
   setSelected,
+  selectedCategory,
+  setSelectedCategory,
 }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
-  const [sidebarTitle, setSidebarTitle] = useState('');
+  const [sidebarTitle, setSidebarTitle] = useState("");
   const { allCategories } = useInventoryQueries();
   const [categorieItems, setCategoryItem] = useState(allCategories);
   // console.log(allCategories?.data);
@@ -51,7 +57,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             size="sm"
             onClick={() => {
               setSidebarChildren(<InventoryCategoryCards />);
-              setSidebarTitle('Add New Category');
+              setSidebarTitle("Add New Category");
               setOpensideBar(true);
             }}
             variant="green"
@@ -61,8 +67,8 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
         </div>
       </div>
       <div className=" gap-2 overflow-auto no-scrollbar w-full items-start flex flex-wrap">
-        <button onClick={() => setFilterOption('All')}>
-          {' '}
+        <button onClick={() => setFilterOption("All")}>
+          {" "}
           <NewCartegoryCard
             icon={squareIcon}
             desc={`${total} Items`}
@@ -81,6 +87,10 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
               onClick={() => setFilterOption(category.name)}
             >
               <NewCartegoryCard
+                editClick={() => {
+                  setSelectedCategory(category);
+                  setOpensideBar(true);
+                }}
                 icon={category.icon}
                 desc={`${category.length} items`}
                 status={true}
@@ -115,7 +125,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
               variant="green"
               onClick={() => {
                 setSidebarChildren(<InventoryCards />);
-                setSidebarTitle('Add New Inventory');
+                setSidebarTitle("Add New Inventory");
                 setOpensideBar(true);
               }}
             >
@@ -129,11 +139,11 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
           <div className="flex flex-wrap w-full gap-3 items-center">
             <button
               className={`font-[500] text-base capitalize ${
-                filterOption === 'All'
-                  ? 'border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]'
-                  : ''
+                filterOption === "All"
+                  ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]"
+                  : ""
               }`}
-              onClick={() => setFilterOption('All')}
+              onClick={() => setFilterOption("All")}
             >
               All
             </button>
@@ -141,8 +151,8 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
               <button
                 className={`font-[500] text-base capitalize ${
                   filterOption === category.name
-                    ? 'border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]'
-                    : ''
+                    ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]"
+                    : ""
                 }`}
                 key={category._id}
                 onClick={() => setFilterOption(category.name)}
@@ -153,7 +163,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             <button
               onClick={() => {
                 setSidebarChildren(<InventoryCategoryCards />);
-                setSidebarTitle('Add New Category');
+                setSidebarTitle("Add New Category");
                 setOpensideBar(true);
               }}
               className="rounded-full items-center block bg-green w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
@@ -174,28 +184,36 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
           <div className="flex whitespace-nowrap flex-row gap-3">
             <div className="w-full lg:w-fit">
               <Select
-                // onSelect={(option: { label: string; value: string }) => {
-
-                // }}
                 variant="plain"
-                value=""
+                value={filterOption}
                 placeholder="Filter By"
                 options={[
-                  { label: 'InStock', value: 'InStock' },
-                  { label: 'Out of Stock', value: 'Out of Stock' },
+                  { label: "InStock", value: true },
+                  { label: "Out of Stock", value: false },
                 ]}
                 name="filter"
-                // onChange={handleChange}
-                // onBlur={handleBlur}
+                onSelect={(option: { label: string; value: boolean }) => {
+                  setFilterOption(option.value);
+                }}
               />
             </div>
           </div>
         </div>
       </div>
       {children}
-      <SidebarOptions title={selected ? 'Edit Product' : sidebarTitle}>
+      <SidebarOptions
+        title={
+          selected
+            ? "Edit Product"
+            : selectedCategory
+            ? "Edit Category"
+            : sidebarTitle
+        }
+      >
         {selected ? (
           <InventoryCards data={selected} setSelected={setSelected} />
+        ) : selectedCategory ? (
+          <InventoryCategoryCards data={selectedCategory} />
         ) : (
           sidebarChildren
         )}

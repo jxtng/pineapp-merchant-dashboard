@@ -31,7 +31,7 @@ const MerchantCategory = () => {
       handleClose();
     }
   }, [deleteCategory.isSuccess, handleClose]);
-  
+
   const columns = [
     {
       Header: 'Merchant Category',
@@ -144,7 +144,7 @@ const InventoryCategoryCards = ({
   data?: Record<string, any> | null;
   handleClose: () => void;
 }) => {
-  console.log({ data });
+  // console.log({ data });
   const { updateCategory, createCategory } = useMerchantCategory();
   const initialValues = {
     name: data?.name ?? '',
