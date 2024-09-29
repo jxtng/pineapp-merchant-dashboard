@@ -224,3 +224,48 @@ export type MechantCategoryTypes = {
     data: any;
   };
 };
+
+export type ReservationQueryTypes = {
+  reservation: {
+    payload: {
+      reserved_for: 'table' | 'room';
+      reserved_for_name: string;
+      reservable: string;
+      start_time: string;
+      end_time: string;
+      status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
+      expected_number_of_guests: number;
+      third_party_contact: {
+        name: string;
+        phone_number: string;
+      };
+      customer_details: {
+        title: string;
+        full_name: string;
+        id_type: string;
+        id_number: string;
+        phone_number: string;
+        email_address: string;
+      };
+      other_details: string;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+
+  reservationCategory: {
+    payload: {
+      name: string;
+      columns: number;
+      type: 'room' | 'table';
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+};

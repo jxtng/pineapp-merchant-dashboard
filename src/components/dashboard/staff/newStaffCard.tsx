@@ -24,8 +24,6 @@ import { useEffect, useState } from "react";
 const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
-  const [accountNumber, setAccountNumber] = useState<string | null>(null);
-  const [banlkCode, setBankCode] = useState<string | null>(null);
   const { createStaff, updateStaffDetails } = useStaff();
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);

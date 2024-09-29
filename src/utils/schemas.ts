@@ -69,3 +69,10 @@ export const merchantCategorySchema = Yup.object().shape({
   name: Yup.string().required('category name is required'),
   tax_percentage: Yup.string().required('tax percentage is required'),
 });
+
+export const reservationCategorySchema = Yup.object().shape({
+  name: Yup.string().required('category name is required'),
+  columns: Yup.number()
+    .min(1, 'cannot be less than 1')
+    .required('This field is required'),
+});
