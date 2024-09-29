@@ -114,26 +114,54 @@ export function isPaymentMonthGreater(row: any) {
   return paymentsMonth >= currentMonth;
 }
 
-
-
 const options: Intl.DateTimeFormatOptions = {
-  weekday: "long", // Full day of the week (e.g., "Wednesday")
-  year: "numeric", // Full numeric year (e.g., "2024")
-  month: "numeric", // Numeric month (e.g., "8" for August)
-  day: "numeric", // Day of the month (e.g., "28")
-  hour: "numeric", // Hour in 12-hour format
-  minute: "2-digit", // Minutes with two digits
+  weekday: 'long', // Full day of the week (e.g., "Wednesday")
+  year: 'numeric', // Full numeric year (e.g., "2024")
+  month: 'numeric', // Numeric month (e.g., "8" for August)
+  day: 'numeric', // Day of the month (e.g., "28")
+  hour: 'numeric', // Hour in 12-hour format
+  minute: '2-digit', // Minutes with two digits
   hour12: true, // Display time in 12-hour format
 };
 
-export const formattedDate = new Date().toLocaleString("en-US", options);
+export const formattedDate = new Date().toLocaleString('en-US', options);
 
 export const formatTimestamp = (timestamp: number): string => {
   const date = new Date(timestamp);
-  return date.toLocaleString("en-US", options);
+  return date.toLocaleString('en-US', options);
 };
 
 export const formatIsoDate = (isoDateString: string): string => {
   const date = new Date(isoDateString);
-  return date.toLocaleString("en-US", options); 
+  return date.toLocaleString('en-US', options);
 };
+
+export function generateTimeSlots(openTime: string, closeTime: string) {
+  const parseTime = (timeStr: string) => {
+    const [time, modifier] = timeStr.split(' ');
+    let [hours, minutes] = time.split(':').map(Number);
+
+    if (modifier.toLowerCase() === 'pm' && hours < 12) {
+      hours += 12;
+    } else if (modifier.toLowerCase() === 'am' && hours === 12) {
+      hours = 0;
+    }
+
+    return { hours, minutes };
+  };
+
+  const formatTime = (hours: number) => {
+    return hours < 10 ? `0${hours}:00` : `${hours}:00`;
+  };
+
+  const open = parseTime(openTime);
+  const close = parseTime(closeTime);
+
+  const timeSlots = [];
+
+  for (let hour = open.hours; hour < close.hours; hour++) {
+    timeSlots.push(formatTime(hour));
+  }
+
+  return timeSlots;
+}

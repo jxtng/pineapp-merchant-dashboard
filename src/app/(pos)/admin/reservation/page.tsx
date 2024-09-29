@@ -1,27 +1,32 @@
 'use client';
+import Empty from '@/src/components/Empty';
 import SchedulerComponent from '@/src/components/Reservation/ReservationCalendar';
 import AddReservation from '@/src/components/Reservation/addReservation';
 import { ReservationCategoryCards } from '@/src/components/Reservation/reservationCards';
 import { PrimaryButton } from '@/src/components/button/button';
+import PrimaryDatePicker from '@/src/components/date-picker';
 import SidebarOptions from '@/src/components/layouts/sidebarOptions';
+import Spinner from '@/src/components/spinner';
 import {
   useGetReservationCategory,
   useGetReservations,
 } from '@/src/hooks/dashboardQueries/reservationQueries';
+import { useMerchantProfile } from '@/src/hooks/dashboardQueries/useSettings';
 import useDebounce from '@/src/hooks/useDebounce';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { classNames } from '@/src/utils/function';
+import { classNames, generateTimeSlots } from '@/src/utils/function';
 import { useSetAtom } from 'jotai';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { CgChevronDown } from 'react-icons/cg';
+import { useEffect, useState } from 'react';
 
 function Reservation() {
   const [page, setPage] = useState<number>(0);
   const [inputValue, setInputValue] = useState('');
   const [sideBarItems, setSideBarItems] = useState('');
+  const [timeSlots, setTimeSlots] = useState<string[]>([]);
   const [date, setDate] = useState(new Date());
   const debouncedInputValue = useDebounce(inputValue, 700);
+  const { merchantDetails } = useMerchantProfile();
   const [activeView, setActiveView] = useState<'table' | 'room'>('table');
   const { data: categories, isLoading: isLoadingCategories } =
     useGetReservationCategory(activeView);
@@ -35,11 +40,19 @@ function Reservation() {
     setOpensideBar(false);
     setSideBarItems('');
   };
-  const [filterOption, setFilterOption] = useState(
-    categories?.length > 0 ? categories[0] : null
-  );
+  const [filterOption, setFilterOption] = useState<any | null>(null);
+  useEffect(() => {
+    if (!filterOption && categories?.length > 0) {
+      setFilterOption(categories[0]);
+      const workPeriod = merchantDetails?.data?.merchant?.work_period;
+      const timeSlotsFromWorkPeriod = workPeriod
+        ? generateTimeSlots(workPeriod?.open_time, workPeriod?.close_time)
+        : [];
+      console.log({ timeSlotsFromWorkPeriod });
+      setTimeSlots(timeSlotsFromWorkPeriod);
+    }
+  }, [categories]);
 
-  console.log({ reservations });
   return (
     <div className="flex flex-col items-start">
       <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xxl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
@@ -73,7 +86,7 @@ function Reservation() {
             {categories?.map((category: any) => (
               <button
                 className={`font-[500] text-base capitalize ${
-                  filterOption === category.name
+                  filterOption?.name === category.name
                     ? 'border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]'
                     : ''
                 }`}
@@ -88,6 +101,7 @@ function Reservation() {
                 setSideBarItems('Add New Category');
                 setOpensideBar(true);
               }}
+              title="Add new category"
               className="rounded-full items-center block bg-green w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
             >
               +
@@ -96,12 +110,7 @@ function Reservation() {
           <div className="flex lg:flex-row flex-col my-8 w-full justify-end items-end whitespace-nowrap">
             <div className="flex flex-row w-auto justify-end gap-3">
               <div className="w-full lg:w-fit">
-                <PrimaryButton variant="transparent" padding={'px-5'}>
-                  <span className="inline-flex items-center gap-5">
-                    <span>Today </span>
-                    <CgChevronDown />
-                  </span>
-                </PrimaryButton>
+                <PrimaryDatePicker selected={date} setSelected={setDate} />
               </div>
               <div className="w-full lg:w-fit">
                 <PrimaryButton
@@ -122,19 +131,24 @@ function Reservation() {
             <input
               placeholder="Search a name or Order"
               type="search"
-              disabled={categories.length === 0}
+              disabled={categories?.length === 0}
               className="h-[52px] w-full px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
               // onChange={(e) => setSearchKeyword(e.target.value)}
             />
           </div>
         </div>
       </div>
-      <div className="w-full">
-        {filterOption ? (
+      <div className="w-full max-lg:mt-10">
+        {isLoadingCategories || isLoading ? (
+          <Spinner />
+        ) : !categories || categories?.length <= 0 ? (
+          <Empty />
+        ) : filterOption && timeSlots?.length > 0 ? (
           <SchedulerComponent
             events={events}
-            locations={locations}
+            locations={filterOption?.reservables}
             timeSlots={timeSlots}
+            columnLength={timeSlots.length + 1}
           />
         ) : null}
       </div>
@@ -156,31 +170,10 @@ function Reservation() {
 
 export default Reservation;
 
-const category = [
-  { name: '1st Floor' },
-  { name: '2nd Floor' },
-  { name: '3rd Floor' },
-];
-const timeSlots = [
-  '10:00',
-  '11:00',
-  '12:00',
-  '13:00',
-  '14:00',
-  '15:00',
-  '16:00',
-  '17:00',
-  '18:00',
-  '19:00',
-  '20:00',
-];
-
-const locations = ['Bar', 'A1', 'A2', 'B1', 'B2', 'B3', 'C1', 'C2'];
-
 const events = [
   {
     name: 'Alex Ikwere',
-    location: 'A1',
+    location: 'ist floor 1',
     time: '10:00',
     duration: 1,
     people: 1,
@@ -188,32 +181,32 @@ const events = [
   },
   {
     name: 'Alex Ikwere',
-    location: 'B1',
-    time: '13:00',
+    location: 'ist floor 4',
+    time: '01:00',
     duration: 2,
     people: 8,
     status: 'booked',
   },
   {
     name: 'Alex Ikwere',
-    location: 'Bar',
-    time: '14:00',
+    location: '2nd floor 2',
+    time: '04:00',
     duration: 3,
     people: 8,
     status: 'reserved',
   },
   {
     name: 'Alex Ikwere',
-    location: 'C2',
-    time: '16:00',
+    location: '2nd floor 3',
+    time: '11:00',
     duration: 1,
     people: 8,
     status: 'reserved',
   },
   {
     name: 'Alex Ikwere',
-    location: 'B2',
-    time: '19:00',
+    location: 'ist floor 2',
+    time: '08:00',
     duration: 1,
     people: 1,
     status: 'reserved',
