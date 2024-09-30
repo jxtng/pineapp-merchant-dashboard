@@ -213,7 +213,10 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
         {selected ? (
           <InventoryCards data={selected} setSelected={setSelected} />
         ) : selectedCategory ? (
-          <InventoryCategoryCards data={selectedCategory} />
+          <InventoryCategoryCards
+            data={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+          />
         ) : (
           sidebarChildren
         )}
