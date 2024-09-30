@@ -48,7 +48,6 @@ function Reservation() {
       const timeSlotsFromWorkPeriod = workPeriod
         ? generateTimeSlots(workPeriod?.open_time, workPeriod?.close_time)
         : [];
-      console.log({ timeSlotsFromWorkPeriod });
       setTimeSlots(timeSlotsFromWorkPeriod);
     }
   }, [categories]);
