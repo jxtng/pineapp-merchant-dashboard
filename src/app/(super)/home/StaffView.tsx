@@ -21,7 +21,7 @@ const StaffView = ({
     endDate: new Date().setMonth(11),
   });
   const staff = useGetStaff(page + 1);
-  console.log({ staff });
+  // console.log({ staff });
   const stats = [
     {
       amount: staff?.data?.meta?.total ?? 0,

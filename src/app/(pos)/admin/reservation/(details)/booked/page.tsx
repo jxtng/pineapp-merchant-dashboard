@@ -5,7 +5,7 @@ import ReservationCards from '@/src/components/statCards/reservationCards';
 import Image from 'next/image';
 function Booked() {
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log('Selected rows:', selectedRows);
+    // console.log('Selected rows:', selectedRows);
   };
   return (
     <div className="flex flex-col w-full items-start">

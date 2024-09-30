@@ -1,18 +1,16 @@
-'use client';
-import Table from '@/src/components/table/Table';
-
-import Image from 'next/image';
-import { useState } from 'react';
-import { FaPen, FaTrash } from 'react-icons/fa';
-import { StockMangerLayout } from '../layouts/stockManagerLayout';
+"use client";
+import Table from "@/src/components/table/Table";
 import useInventoryQueries, {
   useGetInventories,
-} from '@/src/hooks/dashboardQueries/inventoryQueries';
-import { useSetAtom } from 'jotai';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import DeleteModal from '../modals/DeleteModal';
+} from "@/src/hooks/dashboardQueries/inventoryQueries";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useSetAtom } from "jotai";
+import Image from "next/image";
+import { useState } from "react";
+import { FaPen, FaTrash } from "react-icons/fa";
+import { StockMangerLayout } from "../layouts/stockManagerLayout";
+import DeleteModal from "../modals/DeleteModal";
 type Props = {};
-
 function Inventory({}: Props) {
   const [page, setPage] = useState(0);
   const allInventories = useGetInventories(page + 1);
@@ -20,16 +18,20 @@ function Inventory({}: Props) {
   const products = allInventories?.data?.inventory;
   const [isOpen, setIsopen] = useState(false);
   const [selected, setSelected] = useState<any | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
-  const [filterOption, setFilterOption] = useState('All');
-  const [searchKeyword, setSearchKeyword] = useState('');
+  const [filterOption, setFilterOption] = useState("All");
+  const [searchKeyword, setSearchKeyword] = useState("");
+
+  // console.log(filterOption);
   const filteredProducts = products?.filter((list: any) => {
     const matchesStatus =
-      filterOption === 'All' ||
-      filterOption === '' ||
-      Boolean(
-        list.category.find((item: any) => item.name.includes(filterOption))
-      );
+      filterOption === "All" ||
+      filterOption === "" ||
+      list.availability === filterOption;
+    Boolean(
+      list.category.find((item: any) => item.name.includes(filterOption))
+    );
 
     const matchesSearch =
       list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
@@ -42,8 +44,8 @@ function Inventory({}: Props) {
 
   const theader = [
     {
-      Header: 'Product',
-      accessor: 'image',
+      Header: "Product",
+      accessor: "image",
       Cell: (row: any) => {
         return (
           <Image
@@ -57,8 +59,8 @@ function Inventory({}: Props) {
       },
     },
     {
-      Header: 'Product Name',
-      accessor: 'name',
+      Header: "Product Name",
+      accessor: "name",
       Cell: (row: any) => (
         <>
           <p className=" font-[700] ">{row.name}</p>
@@ -67,50 +69,50 @@ function Inventory({}: Props) {
       ),
     },
     {
-      Header: 'Item Id',
-      accessor: 'id',
+      Header: "Item Id",
+      accessor: "id",
       Cell: (row: any) => (
         <p className="truncate max-w-16 inline-block font-[400]">#{row._id}</p>
       ),
     },
     {
-      Header: 'Stock',
-      accessor: '',
+      Header: "Stock",
+      accessor: "",
       Cell: (row: any) => <p className=" font-[400] ">{row.stock} In Stock</p>,
     },
     {
-      Header: 'Category',
-      accessor: 'category',
+      Header: "Category",
+      accessor: "category",
       Cell: (row: any) => (
         <p className=" font-[400] ">
-          {row?.category?.map((item: any) => item.name)?.join(', ')}
+          {row?.category?.map((item: any) => item.name)?.join(", ")}
         </p>
       ),
     },
-    { Header: 'Unit Price', accessor: 'price' },
+    { Header: "Unit Price", accessor: "price" },
     {
-      Header: 'Expected Revenue',
-      accessor: 'expected_revenue',
+      Header: "Expected Revenue",
+      accessor: "expected_revenue",
       Cell: (row: any) => (
         <p className=" font-[400]">#{row.expected_revenue}</p>
       ),
     },
     {
-      Header: 'Availability',
-      accessor: 'availability',
+      Header: "Availability",
+      accessor: "availability",
       Cell: (row: any) => (
         <>
           {row.availability ? (
             <p className=" text-[#008B4D] font-[400] ">In Stock</p>
           ) : (
             <p className=" text-red-500 font-[400] ">Out of Stock</p>
-          )}{' '}
+          )}{" "}
         </>
       ),
     },
     {
-      Header: '',
-      accessor: 'action',
+      Header: "",
+      accessor: "action",
       Cell: (row: any) => (
         <div className="flex gap-4">
           <button
@@ -135,7 +137,7 @@ function Inventory({}: Props) {
     },
   ];
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log('Selected rows:', selectedRows);
+    // console.log("Selected rows:", selectedRows);
   };
   const handleClose = () => {
     setSelected(null);
@@ -157,10 +159,12 @@ function Inventory({}: Props) {
         total={products?.length}
         selected={selected}
         setSelected={setSelected}
+        selectedCategory={selectedCategory}
+        setSelectedCategory={setSelectedCategory}
       >
         <div>
           <Table
-            headerClasses={'bg-transparent text-black'}
+            headerClasses={"bg-transparent text-black"}
             columns={theader}
             data={filteredProducts}
             selectableRows

@@ -1,16 +1,16 @@
-import { StaffQuerries } from '@/src/api/types';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
-import { useAtom } from 'jotai';
-import { useState } from 'react';
-import Select from '@/src/components/select/select';
-import { newStaffSchema } from '@/src/utils/schemas';
-import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
-import Spinner from '@/src/components/spinner';
-import { useDataQueries } from '@/src/hooks/useDataQueries';
-import { PrimaryButton } from '../button/button';
-const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
+import { StaffQuerries } from "@/src/api/types";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import Select from "@/src/components/select/select";
+import Spinner from "@/src/components/spinner";
+import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
+import { useDataQueries } from "@/src/hooks/useDataQueries";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { newStaffSchema } from "@/src/utils/schemas";
+import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
+import { useAtom } from "jotai";
+import { useState } from "react";
+import { PrimaryButton } from "../button/button";
+const AddReservation = ({ type }: { type: "table" | "room" }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
   const { createStaff, updateStaffDetails } = useStaff();
@@ -23,29 +23,29 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
       label: bank.name,
       value: bank.code,
     })) || [];
-  const roles = [{ label: 'Admin' }, { label: 'Staff' }];
+  const roles = [{ label: "Admin" }, { label: "Staff" }];
 
   const initialValues = {
     reserved_for: type,
-    reserved_for_name: '',
-    reservable: '',
-    start_time: '',
-    end_time: '',
-    status: 'pending',
+    reserved_for_name: "",
+    reservable: "",
+    start_time: "",
+    end_time: "",
+    status: "pending",
     expected_number_of_guests: null,
     third_party_contact: {
-      name: '',
-      phone_number: '',
+      name: "",
+      phone_number: "",
     },
     customer_details: {
-      title: '',
-      full_name: '',
-      id_type: '',
-      id_number: '',
-      phone_number: '',
-      email_address: '',
+      title: "",
+      full_name: "",
+      id_type: "",
+      id_number: "",
+      phone_number: "",
+      email_address: "",
     },
-    other_details: '',
+    other_details: "",
   };
   const formik = useFormik({
     initialValues,
@@ -58,7 +58,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
   });
 
   const handleSubmit = async (
-    values: StaffQuerries['createStaff']['payload']
+    values: StaffQuerries["createStaff"]["payload"]
   ) => {
     const newData = {
       ...values,
@@ -84,7 +84,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
       <Form className="flex flex-col gap-5 px-4">
         <div className="flex flex-col gap-5 px-4">
           <div>
-            {' '}
+            {" "}
             <Select
               onSelect={(option: { label: string; value: string }) => {
                 formik.setFieldValue(`reserved_for_name`, option.label);
@@ -92,7 +92,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
               variant="coloured"
               type="text"
               name={`reserved_for_name`}
-              label={type === 'table' ? 'Select Table' : 'Select Room'}
+              label={type === "table" ? "Select Table" : "Select Room"}
               placeholder="e.g Table 1A"
               options={bankOptions || []}
               onBlur={formik.handleBlur}
@@ -107,10 +107,60 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                 variant="plain"
                 type="number"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
+          <div className="grid grid-cols-2 gap-5">
+            <Field name={`chechin_date`}>
+              {({ field, meta }: FieldProps) => (
+                <PrimaryInput
+                  type="date"
+                  placeholder="dd-mm-yy"
+                  label="Check in date"
+                  variant="plain"
+                  {...field}
+                  error={meta.touched && meta.error ? meta.error : ""}
+                />
+              )}
+            </Field>
+            <Field name={`checkin_time`}>
+              {({ field, meta }: FieldProps) => (
+                <PrimaryInput
+                  type="time"
+                  placeholder="00:00"
+                  label="Check in Time"
+                  variant="plain"
+                  {...field}
+                  error={meta.touched && meta.error ? meta.error : ""}
+                />
+              )}
+            </Field>
+            <Field name={`chechout_date`}>
+              {({ field, meta }: FieldProps) => (
+                <PrimaryInput
+                  type="date"
+                  placeholder="dd-mm-yy"
+                  label="Check out date"
+                  variant="plain"
+                  {...field}
+                  error={meta.touched && meta.error ? meta.error : ""}
+                />
+              )}
+            </Field>
+            <Field name={`checkout_time`}>
+              {({ field, meta }: FieldProps) => (
+                <PrimaryInput
+                  type="time"
+                  placeholder="00:00"
+                  label="Check out Time"
+                  variant="plain"
+                  {...field}
+                  error={meta.touched && meta.error ? meta.error : ""}
+                />
+              )}
+            </Field>
+          </div>
           <Field name="third_party_contact.name">
             {({ field, meta }: FieldProps) => (
               <PrimaryInput
@@ -118,7 +168,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                 label="Reservation is for (3rd party name)"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -129,7 +179,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                 label="Contact Number of the third Party"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -141,7 +191,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                 type="textarea"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -154,7 +204,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                   label="Title"
                   variant="plain"
                   {...field}
-                  error={meta.touched && meta.error ? meta.error : ''}
+                  error={meta.touched && meta.error ? meta.error : ""}
                 />
               )}
             </Field>
@@ -167,7 +217,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                   variant="plain"
                   disabled
                   {...field}
-                  error={meta.touched && meta.error ? meta.error : ''}
+                  error={meta.touched && meta.error ? meta.error : ""}
                 />
               )}
             </Field>
@@ -197,7 +247,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                   label="Customer's ID Number"
                   variant="plain"
                   {...field}
-                  error={meta.touched && meta.error ? meta.error : ''}
+                  error={meta.touched && meta.error ? meta.error : ""}
                 />
               )}
             </Field>
@@ -209,7 +259,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                     label="Phone Number"
                     variant="plain"
                     {...field}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -220,7 +270,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                     label="Email Address"
                     variant="plain"
                     {...field}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -228,7 +278,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
           </div>
 
           <PrimaryButton type="submit" disabled={createStaff.isPending}>
-            {createStaff.isPending ? <Spinner /> : 'Preview Reservation'}
+            {createStaff.isPending ? <Spinner /> : "Preview Reservation"}
           </PrimaryButton>
         </div>
       </Form>

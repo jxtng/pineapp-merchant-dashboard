@@ -32,7 +32,7 @@ export default function Home() {
   const [inputValue, setInputValue] = useState('');
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { merchants } = useMerchants(page + 1, debouncedInputValue);
-  console.log({ merchants });
+  // console.log({ merchants });
   const stats = [
     {
       amount: 0,
@@ -56,14 +56,14 @@ export default function Home() {
     },
   ];
   const handleOpenDetails = (details: any) => {
-    console.log({ details });
+    // console.log({ details });
     // @ts-ignore
     setAuth((prev) => ({ ...prev, merchant: details._id }));
     setSelected(details);
     setActiveView('details');
     // openModal();
   };
-  console.log({ auth });
+  // console.log({ auth });
   const columns = [
     {
       Header: 'SN',

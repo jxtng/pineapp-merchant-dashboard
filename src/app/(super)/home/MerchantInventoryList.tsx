@@ -12,7 +12,7 @@ const MerchantInventoryList = ({
 }) => {
   const [page, setPage] = useState(0);
   const allInventories = useGetInventories(page + 1);
-  console.log({ allInventories });
+  // console.log({ allInventories });
   const productColumns = [
     {
       Header: 'SN',
