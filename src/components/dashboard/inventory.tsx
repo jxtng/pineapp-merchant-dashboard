@@ -1,6 +1,5 @@
 "use client";
 import Table from "@/src/components/table/Table";
-
 import useInventoryQueries, {
   useGetInventories,
 } from "@/src/hooks/dashboardQueries/inventoryQueries";
@@ -12,7 +11,6 @@ import { FaPen, FaTrash } from "react-icons/fa";
 import { StockMangerLayout } from "../layouts/stockManagerLayout";
 import DeleteModal from "../modals/DeleteModal";
 type Props = {};
-
 function Inventory({}: Props) {
   const [page, setPage] = useState(0);
   const allInventories = useGetInventories(page + 1);

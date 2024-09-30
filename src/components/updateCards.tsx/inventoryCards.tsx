@@ -288,10 +288,12 @@ export const InventoryCards = ({
 
 export const InventoryCategoryCards = ({
   data,
+  setSelectedCategory,
 }: {
   data?: Record<string, any> | null;
+  setSelectedCategory?: (x: any) => void;
 }) => {
-  const { createCategory, updateInventory } = useInventoryQueries();
+  const { createCategory, updateCategory } = useInventoryQueries();
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
 
@@ -301,19 +303,32 @@ export const InventoryCategoryCards = ({
       icon: data?.icon ?? "",
     },
     validationSchema: inventoryCategoryValidationSchema,
-    onSubmit: (values) => {
+    onSubmit: (values: any) => {
       try {
-        createCategory.mutate(values);
+        if (data) {
+          const updatePayload = findDifferences(values, formik.initialValues);
+          if (!isEmpty(updatePayload)) {
+            updateCategory.mutate({ ...values, id: data?._id });
+          }
+        } else {
+          createCategory.mutate(values);
+        }
       } catch (error) {}
     },
   });
 
-  if (createCategory.isSuccess) setOpensideBar(false);
+  if (createCategory.isSuccess || updateCategory.isSuccess)
+    setOpensideBar(false);
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
     formik.setFieldValue("icon", base64String);
   };
-
+  const handleClose = () => {
+    setOpensideBar(false);
+    if (setSelectedCategory) {
+      setSelectedCategory(null);
+    }
+  };
   return (
     <form
       onSubmit={(e) => {
@@ -345,7 +360,7 @@ export const InventoryCategoryCards = ({
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button
           type="button"
-          onClick={() => setOpensideBar(!opensideBar)}
+          onClick={handleClose}
           className="text-black text-[16px] font-[500] leading-[24px]"
         >
           Cancel
@@ -355,7 +370,7 @@ export const InventoryCategoryCards = ({
           disabled={createCategory?.isPending}
           className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
         >
-          {createCategory?.isPending || updateInventory?.isPending ? (
+          {createCategory?.isPending || updateCategory?.isPending ? (
             <Spinner />
           ) : data ? (
             "Update"
