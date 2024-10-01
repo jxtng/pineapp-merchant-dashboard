@@ -45,12 +45,12 @@ const EditTableDetails = ({
       base64Image3,
       base64Image4,
     ].filter((img) => !isEmpty(img));
-    formik.setFieldValue('image', nonEmptyImages);
+    formik.setFieldValue('images', nonEmptyImages);
   }, [base64Image1, base64Image2, base64Image3, base64Image4]);
 
   const handleSubmit = async (values: any) => {
     // Uncomment this part when you're done so that you can create new staff
-    slotReservableMutation.mutateAsync({ ...data, ...values });
+    slotReservableMutation.mutateAsync({ _id: data?._id, ...values });
   };
 
   const closeForm = () => {

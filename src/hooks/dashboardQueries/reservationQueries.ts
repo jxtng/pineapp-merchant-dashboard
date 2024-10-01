@@ -98,6 +98,35 @@ export const useGetReservations = (
     enabled: Boolean(type),
   });
 };
+
+export const useGetReservables = (
+  page: number = 1,
+  { type, name }: { type: 'table' | 'room'; name?: string }
+) => {
+  const auth: any = useAtomValue(authAtom);
+  return useQuery({
+    queryKey: ['reservables', auth?.merchant, name],
+    queryFn: async () => {
+      const params: any = {
+        page,
+        type,
+      };
+      if (name) {
+        params.name = name;
+      }
+
+      const response = await api.get(
+        `${APIEndpoints.reservation.RESERVABLES(auth?.merchant)}/search`,
+        {
+          params,
+        }
+      );
+      console.log({ response });
+      return response.data;
+    },
+    enabled: Boolean(type),
+  });
+};
 export const useGetReservationCategory = (type: 'room' | 'table') => {
   const auth: any = useAtomValue(authAtom);
   return useQuery({

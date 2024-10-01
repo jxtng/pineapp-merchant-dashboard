@@ -4,15 +4,17 @@ import Select from '@/src/components/select/select';
 import { useDataQueries } from '@/src/hooks/useDataQueries';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
 import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
-import { useAtom } from 'jotai';
+import { useSetAtom } from 'jotai';
 import { PrimaryButton } from '../button/button';
 import { ReservationPreview } from './reservationCards';
+import { useGetReservables } from '@/src/hooks/dashboardQueries/reservationQueries';
 
 const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
-  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const [showPreview, setShowPreview] = useState(false);
   const { bankList } = useDataQueries();
-
+  const { data: reservables } = useGetReservables(1, { type });
+  console.log({ reservables });
   const bankOptions =
     bankList?.banks?.map((bank: any) => ({
       label: bank.name,
@@ -69,7 +71,6 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
       ) : (
         <FormikProvider value={formik}>
           <Form className="flex flex-col gap-5">
-            <h2 className="text-2xl font-bold">New Reservation</h2>
             <Select
               onSelect={(option: { label: string; value: string }) => {
                 formik.setFieldValue(`reserved_for_name`, option.label);
