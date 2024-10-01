@@ -99,6 +99,7 @@ const Select = ({
         onClick={handleClick}
         type="button"
         name={name}
+        disabled={props.disabled}
       >
         {props?.icon && <Image src={filterIcon} alt="filter" />}
         {selected ? (

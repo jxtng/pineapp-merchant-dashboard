@@ -147,4 +147,43 @@ export const stIcons = {
       </defs>
     </svg>
   ),
+  upLoad: () => (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M16.125 15.25H18.25C19.9069 15.25 21.25 16.5931 21.25 18.25C21.25 19.9069 19.9069 21.25 18.25 21.25H5.75C4.09315 21.25 2.75 19.9069 2.75 18.25C2.75 16.5931 4.09315 15.25 5.75 15.25H7.875"
+        stroke="#333333"
+        strokeOpacity="0.3"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8 6.75L11.5959 2.92789C11.8191 2.6907 12.1809 2.6907 12.4041 2.92789L16 6.75"
+        stroke="#333333"
+        strokeOpacity="0.3"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 14.5V3.75"
+        stroke="#333333"
+        strokeOpacity="0.3"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M16.25 18.25H18.2502"
+        stroke="#333333"
+        strokeOpacity="0.3"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
 };

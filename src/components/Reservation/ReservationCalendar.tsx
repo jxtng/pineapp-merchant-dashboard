@@ -7,11 +7,13 @@ const SchedulerComponent = ({
   locations,
   events,
   columnLength,
+  onClick,
 }: {
   timeSlots: any[];
   locations: any[];
   events: any[];
   columnLength: number;
+  onClick: (x: Record<string, any>) => void;
 }) => {
   const router = useRouter();
 
@@ -42,8 +44,11 @@ const SchedulerComponent = ({
                 <span className="text-[#6E4C31] line-clamp-2">
                   {location?.name}
                 </span>
-                <button className="text-xs flex gap-2 items-center">
-                  Edit <FaPen />
+                <button
+                  className="text-xs flex gap-2 items-center p-2 bg-red-100"
+                  onClick={() => onClick(location)}
+                >
+                  <span>Edit</span> <FaPen />
                 </button>
               </td>
 
