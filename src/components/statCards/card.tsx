@@ -1,9 +1,13 @@
+import { useDataQueries } from "@/src/hooks/useDataQueries";
 import { addCommasToNumber, classNames } from "@/src/utils/function";
+import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect } from "react";
 import { PrimaryButton } from "../button/button";
 import TinyBarChart from "../charts/bars/charts";
+import { PrimaryInput } from "../inputs/input";
 import Modal, { useModal } from "../modals/modal";
+import Select from "../select/select";
 
 interface CardProps {
   variant?: "chairman" | "admin" | "merchant";
@@ -44,7 +48,6 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
   tagSecondary,
   amountSecondary,
 }) => {
-
   return (
     <div
       className={`w-full relative ${
@@ -116,7 +119,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
 };
 
 export const TaxAction = () => {
-    const { isOpen, openModal, closeModal } = useModal();
+  const { isOpen, openModal, closeModal } = useModal();
   return (
     <div>
       <div className="flex gap-8 items-start w-full">
@@ -187,7 +190,176 @@ export const TaxAction = () => {
           <PrimaryButton variant="transparent">Pay Staff Salary</PrimaryButton>
         </div>
       </div>
-      {isOpen && <Modal isOpen={isOpen}>"hrllo"</Modal>}
+      {isOpen && (
+        <Modal isOpen={isOpen}>
+          <PayCard closeModal={closeModal} isOpen={isOpen} />
+        </Modal>
+      )}
+    </div>
+  );
+};
+
+const PayCard = ({
+  closeModal,
+  isOpen,
+}: {
+  closeModal: () => void;
+  isOpen: boolean;
+}) => {
+  const options = [
+    { label: "January", value: "January" },
+    { label: "Feburary", value: "Feburary" },
+    { label: "March", value: "March" },
+    { label: "April", value: "April" },
+    { label: "May", value: "May" },
+    { label: "June", value: "June" },
+    { label: "July", value: "July" },
+    { label: "August", value: "August" },
+    { label: "September", value: "September" },
+    { label: "October", value: "October" },
+    { label: "November", value: "November" },
+    { label: "December", value: "December" },
+  ];
+  const { bankList, bankDetails } = useDataQueries();
+  const bankOptions =
+    bankList?.banks?.map((bank: any) => ({
+      label: bank.name,
+      value: bank.code,
+    })) || [];
+  const initialValues = {
+    account_details: {
+      account_name: "",
+      account_number: "",
+      bank: null,
+    },
+    amount: 0,
+  };
+  const formik = useFormik({
+    initialValues,
+    validationSchema: "",
+    onSubmit: (values) => {
+      // handleSubmit(values);
+    },
+  });
+  useEffect(() => {
+    if (
+      formik.values.account_details &&
+      formik.values.account_details?.account_number?.length === 10 &&
+      formik.values.account_details?.bank?.code
+    ) {
+      const accountNumber = formik.values.account_details?.account_number;
+      const bankCode = formik.values.account_details?.bank?.code;
+
+      bankDetails.mutate(
+        {
+          account_number: accountNumber,
+          bank_code: bankCode,
+        },
+        {
+          onSuccess: (response) => {
+            const { data } = response;
+            console.log({ data });
+            if (data?.account?.accountName) {
+              formik.setFieldValue(
+                `account_details.account_name`,
+                data.account.accountName
+              );
+            }
+          },
+          onError: (error) => {
+            console.error("API error:", error);
+            formik.setFieldError(`account_details.account_name`, error.message);
+          },
+        }
+      );
+    }
+  }, [formik.values.account_details]);
+
+  return (
+    <div className="bg-white h-[70%] w-[70%] flex-col gap-5 justify-center flex rounded-lg p-12">
+      <div className="mb-16 items-center justify-between flex relative h-auto">
+        <button
+          onClick={() => closeModal()}
+          className="w-[35.66px] rounded-full items-center text-center text-md h-[35.66px] bg-[#333333] text-white font-[500]"
+        >
+          {!isOpen ? ">" : "<"}
+        </button>
+        <button
+          onClick={() => closeModal()}
+          className=" border-[2px] border-[#333] text-black left-2 w-[35.66px] rounded-full items-center text-center h-[35.66px] bg-transparent text-md font-[500]"
+        >
+          x
+        </button>
+      </div>
+      <div className="flex flex-row items-center justify-between">
+        <div>
+          <p className="font-semibold text-3xl text-[#01002E] font-manrope">
+            Pay Purchase Tax
+          </p>
+          <p className="text-[#050404] font-semibold text-xs  ">
+            Estimate Tax on Purchase Due
+          </p>
+        </div>
+        <div>
+          <Select
+            name="date"
+            placeholder="August"
+            options={options}
+            icon={true}
+          />
+        </div>
+      </div>
+      <FormikProvider value={formik}>
+        <Form className="flex flex-col gap-10 ">
+          <div>
+            <Select
+              onSelect={(option: { label: string; value: string }) => {
+                formik.setFieldValue(`account_details.bank.name`, option.label);
+
+                formik.setFieldValue(`account_details.bank.code`, option.value);
+              }}
+              variant="coloured"
+              type="text"
+              name={`account_details.bank`}
+              label="Select Bank"
+              placeholder="Select Bank"
+              options={bankOptions || []}
+              onBlur={formik.handleBlur}
+              searchable={true}
+            />
+          </div>
+          <Field name="account_details.account_number">
+            {({ field, meta }: FieldProps) => (
+              <PrimaryInput
+                placeholder="Enter Account number "
+                label="Account Number"
+                variant="plain"
+                {...field}
+                error={meta.touched && meta.error ? meta.error : ""}
+              />
+            )}
+          </Field>
+          <div className="flex w-fit border-green rounded-lg text-green border-[2px] p-4 font-normal text-sm font-manrope">
+            Recipient Name: {formik.values.account_details.account_name ?? ""}
+          </div>
+          <Field name="amount">
+            {({ meta }: FieldProps) => (
+              <PrimaryInput
+                name="amount"
+                placeholder="amount"
+                label="Amount"
+                suffix="NGN"
+                variant="plain"
+                value={formik.values.amount}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                error={meta.touched && meta.error ? meta.error : ""}
+              />
+            )}
+          </Field>
+          <PrimaryButton variant="green">Proceed</PrimaryButton>
+        </Form>
+      </FormikProvider>
     </div>
   );
 };
