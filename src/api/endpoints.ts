@@ -12,6 +12,11 @@ export const APIEndpoints = {
     TIN_VERIFICATION: (tin: string) => `/verify/tin/${tin}`,
     CAC_VERIFICATION: (cac: string) => `/verify/cac/${cac}`,
   },
+  notification: {
+    ALL_NOTIFICATION: "/notifications",
+    MARK_NOTIFICATION: (notification_id: string) =>
+      `/notifications/${notification_id}/read`,
+  },
   dashBoard: {
     MERCHANT_DASHBOARD: (merchant_id: string) =>
       `/merchants/${merchant_id}/dashboard`,

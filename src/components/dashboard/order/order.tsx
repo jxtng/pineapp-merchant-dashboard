@@ -4,8 +4,11 @@ import OrderCard from "@/src/components/statCards/orderCard";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useAtom } from "jotai";
+import { isEmpty } from "lodash";
 import { ReactNode, useState } from "react";
+import Empty from "../../Empty";
 import SidebarOptions from "../../layouts/sidebarOptions";
+import Spinner from "../../spinner";
 
 function Order() {
   const [filterOption, setFilterOption] = useState("ALL");
@@ -54,22 +57,30 @@ function Order() {
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
       >
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 place-items-center w-full justify-center gap-3">
-          {filteredOrderCards?.map((list: any, index: number) => (
-            <OrderCard
-              tax={list.tax}
-              sub_total={list.sub_total}
-              order_id={list._id}
-              items={list.items}
-              customer_name={list.customer_name}
-              status={list.status}
-              key={index}
-              number={index}
-              onSidebarOpen={handleSidebarOpen}
-              date={list.date}
-            />
-          ))}
-        </div>
+        {allOrders.isLoading ? (
+          <Spinner />
+        ) : isEmpty(orders) ? (
+          <div className="w-full relative mx-auto mt-10">
+            <Empty />
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 place-items-center w-full justify-center gap-3">
+            {filteredOrderCards?.map((list: any, index: number) => (
+              <OrderCard
+                tax={list.tax}
+                sub_total={list.sub_total}
+                order_id={list._id}
+                items={list.items}
+                customer_name={list.customer_name}
+                status={list.status}
+                key={index}
+                number={index}
+                onSidebarOpen={handleSidebarOpen}
+                date={list.date}
+              />
+            ))}
+          </div>
+        )}
       </OrderLayout>
       <SidebarOptions>{sidebarChildren}</SidebarOptions>
     </div>
