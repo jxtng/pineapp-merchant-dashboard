@@ -45,7 +45,7 @@ const SchedulerComponent = ({
                   {location?.name}
                 </span>
                 <button
-                  className="text-xs flex gap-2 items-center p-2 bg-red-100"
+                  className="text-xs flex gap-2 items-center p-2"
                   onClick={() => onClick(location)}
                 >
                   <span>Edit</span> <FaPen />

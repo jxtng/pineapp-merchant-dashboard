@@ -6,9 +6,13 @@ import { useRouter } from 'next/navigation';
 const SuccessBox = ({
   closeModal,
   text,
+  buttonText,
+  goHome = true,
 }: {
   closeModal: () => void;
   text?: string;
+  buttonText?: string;
+  goHome?: boolean;
 }) => {
   const router = useRouter();
   return (
@@ -30,11 +34,13 @@ const SuccessBox = ({
           <button
             onClick={() => {
               closeModal();
-              router.push('/home');
+              if (goHome) {
+                router.push('/home');
+              }
             }}
             className="inline-block hover:opacity-60 text-[#008B4D] mt-6 font-semibold text-lg pb-8"
           >
-            Back to Dashboard
+            {buttonText ?? 'Back to Dashboard'}
           </button>
         </div>
       </div>

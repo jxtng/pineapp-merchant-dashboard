@@ -101,22 +101,21 @@ export const useGetReservations = (
 
 export const useGetReservables = (
   page: number = 1,
-  { type, name }: { type: 'table' | 'room'; name?: string }
+  { type, query }: { type: 'table' | 'room'; query?: string }
 ) => {
   const auth: any = useAtomValue(authAtom);
   return useQuery({
-    queryKey: ['reservables', auth?.merchant, name],
+    queryKey: ['reservables', auth?.merchant, query],
     queryFn: async () => {
       const params: any = {
         page,
-        type,
       };
-      if (name) {
-        params.name = name;
+      if (query) {
+        params.query = query;
       }
 
       const response = await api.get(
-        `${APIEndpoints.reservation.RESERVABLES(auth?.merchant)}/search`,
+        `${APIEndpoints.reservation.RESERVABLES(auth?.merchant)}/type/${type}`,
         {
           params,
         }

@@ -94,7 +94,7 @@ const EditTableDetails = ({
               <PrimaryInput
                 placeholder="e.g 12"
                 label="Guest Capacity"
-                type="text"
+                type="number"
                 variant="plain"
                 {...field}
                 error={meta.touched && meta.error ? meta.error : ''}

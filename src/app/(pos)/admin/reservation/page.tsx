@@ -6,8 +6,10 @@ import EditTableDetails from '@/src/components/Reservation/editTableDetails';
 import EditRoomDetails from '@/src/components/Reservation/edithRoomDetails';
 import { ReservationCategoryCards } from '@/src/components/Reservation/reservationCards';
 import { PrimaryButton } from '@/src/components/button/button';
+import SuccessBox from '@/src/components/dashboard/staff/SuccessBox';
 import PrimaryDatePicker from '@/src/components/date-picker';
 import SidebarOptions from '@/src/components/layouts/sidebarOptions';
+import Modal from '@/src/components/modals/modal';
 import Spinner from '@/src/components/spinner';
 import {
   useGetReservationCategory,
@@ -18,10 +20,10 @@ import useDebounce from '@/src/hooks/useDebounce';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
 import { classNames, generateTimeSlots } from '@/src/utils/function';
 import { useSetAtom } from 'jotai';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 function Reservation() {
+  const [open, setOpen] = useState<boolean>(false);
   const [page, setPage] = useState<number>(0);
   const [inputValue, setInputValue] = useState('');
   const [sideBarItems, setSideBarItems] = useState('');
@@ -38,7 +40,6 @@ function Reservation() {
     { type: 'date', query: date.toISOString() }
   );
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
-  const router = useRouter();
   const handleClose = () => {
     setOpensideBar(false);
     setSideBarItems('');
@@ -169,7 +170,7 @@ function Reservation() {
 
       <SidebarOptions title={sideBarItems}>
         {sideBarItems === 'New Reservation' && (
-          <AddReservation type={activeView} />
+          <AddReservation type={activeView} filterOption={filterOption} />
         )}
         {sideBarItems === 'Add New Category' && (
           <ReservationCategoryCards
@@ -190,6 +191,17 @@ function Reservation() {
           />
         )}
       </SidebarOptions>
+      <Modal isOpen={open} onClose={() => setOpen(false)}>
+        <SuccessBox
+          closeModal={() => {
+            setOpen(false);
+            setSideBarItems('Add New Category');
+            setOpensideBar(true);
+          }}
+          goHome={false}
+          buttonText="Make more Reservations"
+        />
+      </Modal>
     </div>
   );
 }

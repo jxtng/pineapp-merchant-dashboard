@@ -1,24 +1,35 @@
 import { useState } from 'react';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import Select from '@/src/components/select/select';
-import { useDataQueries } from '@/src/hooks/useDataQueries';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
 import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
 import { useSetAtom } from 'jotai';
 import { PrimaryButton } from '../button/button';
 import { ReservationPreview } from './reservationCards';
-import { useGetReservables } from '@/src/hooks/dashboardQueries/reservationQueries';
+import {
+  useGetReservables,
+  useReservationMutations,
+} from '@/src/hooks/dashboardQueries/reservationQueries';
+import useDebounce from '@/src/hooks/useDebounce';
 
-const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
+const AddReservation = ({
+  type,
+  filterOption,
+}: {
+  type: 'table' | 'room';
+  filterOption: any;
+}) => {
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
+  const [inputValue, setInputValue] = useState('');
+  const debouncedInputValue = useDebounce(inputValue, 700);
   const [showPreview, setShowPreview] = useState(false);
-  const { bankList } = useDataQueries();
-  const { data: reservables } = useGetReservables(1, { type });
-  console.log({ reservables });
-  const bankOptions =
-    bankList?.banks?.map((bank: any) => ({
-      label: bank.name,
-      value: bank.code,
+  const { data } = useGetReservables(1, { type, query: debouncedInputValue });
+
+  const { createReservationMutation } = useReservationMutations();
+  const options =
+    data?.reservables?.map((reseervable: any) => ({
+      label: reseervable.name,
+      value: reseervable._id,
     })) || [];
 
   const initialValues = {
@@ -57,6 +68,28 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
   const closeForm = () => {
     setOpensideBar(false);
   };
+  const handleCreateReservation = (paymentMethod: string) => {
+    const {
+      checkin_date,
+      checkin_time,
+      checkout_date,
+      checkout_time,
+      ...rest
+    } = formik.values;
+    const newData = {
+      ...rest,
+      expected_number_of_guests: formik.values
+        .expected_number_of_guests as unknown as number,
+      start_time: `${checkin_date}T${checkin_time}`,
+      end_time: `${checkout_date}T${checkout_time}`,
+      payment_method: paymentMethod,
+    };
+    console.log({ newData });
+    createReservationMutation.mutateAsync(newData);
+  };
+  if (createReservationMutation.isSuccess) {
+    closeForm();
+  }
 
   return (
     <div className="flex flex-col gap-5 px-4">
@@ -66,6 +99,9 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
             values={formik.values}
             setShowPreview={setShowPreview}
             type={type}
+            filterOption={filterOption}
+            handlePay={handleCreateReservation}
+            isLoading={createReservationMutation.isPending}
           />
         </>
       ) : (
@@ -74,15 +110,19 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
             <Select
               onSelect={(option: { label: string; value: string }) => {
                 formik.setFieldValue(`reserved_for_name`, option.label);
+                formik.setFieldValue(`reservable`, option.value);
               }}
               variant="coloured"
               type="text"
+              value={formik.values.reserved_for_name}
               name={`reserved_for_name`}
               label={type === 'table' ? 'Select Table' : 'Select Room'}
               placeholder="e.g Table 1A"
-              options={bankOptions}
+              options={options}
               onBlur={formik.handleBlur}
-              searchable={true}
+              apiSearch={true}
+              setApiSearchTerm={setInputValue}
+              apiSearchTerm={inputValue}
             />
             <Field name="expected_number_of_guests">
               {({ field, meta }: FieldProps) => (
@@ -211,6 +251,7 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                     option.label
                   );
                 }}
+                value={formik.values.customer_details.id_type}
                 variant="coloured"
                 type="text"
                 name={`customer_details.id_type`}
@@ -222,7 +263,6 @@ const AddReservation = ({ type }: { type: 'table' | 'room' }) => {
                   { label: 'National ID', value: 'national' },
                 ]}
                 onBlur={formik.handleBlur}
-                searchable={true}
               />
               <Field name="customer_details.id_number">
                 {({ field, meta }: FieldProps) => (
