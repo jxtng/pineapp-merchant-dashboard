@@ -85,7 +85,6 @@ export const newReservationSchema = Yup.object().shape({
   checkin_time: Yup.string().required('Field is required'),
   checkout_date: Yup.string().required('Field is required'),
   checkout_time: Yup.string().required('Field is required'),
-  status: Yup.string().required('Field is required'),
   expected_number_of_guests: Yup.number().required('Field is required'),
   third_party_contact: Yup.object().shape({
     name: Yup.string(),
@@ -101,5 +100,5 @@ export const newReservationSchema = Yup.object().shape({
       email_address: Yup.string().required('Field is required'),
     })
     .required(),
-  other_details: Yup.string().required('Field is required'),
+  other_details: Yup.string(),
 });

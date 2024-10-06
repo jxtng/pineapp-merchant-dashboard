@@ -11,6 +11,7 @@ import {
   useReservationMutations,
 } from '@/src/hooks/dashboardQueries/reservationQueries';
 import useDebounce from '@/src/hooks/useDebounce';
+import { newReservationSchema } from '@/src/utils/schemas';
 
 const AddReservation = ({
   type,
@@ -59,8 +60,8 @@ const AddReservation = ({
 
   const formik = useFormik({
     initialValues,
-    onSubmit: (values) => {
-      console.log({ values });
+    validationSchema: newReservationSchema,
+    onSubmit: () => {
       setShowPreview(true);
     },
   });
@@ -84,7 +85,6 @@ const AddReservation = ({
       end_time: `${checkout_date}T${checkout_time}`,
       payment_method: paymentMethod,
     };
-    console.log({ newData });
     createReservationMutation.mutateAsync(newData);
   };
   if (createReservationMutation.isSuccess) {
