@@ -76,3 +76,29 @@ export const reservationCategorySchema = Yup.object().shape({
     .min(1, 'cannot be less than 1')
     .required('This field is required'),
 });
+
+export const newReservationSchema = Yup.object().shape({
+  reserved_for: Yup.string().required('Field is required'),
+  reserved_for_name: Yup.string().required('Field is required'),
+  reservable: Yup.string().required('Field is required'),
+  checkin_date: Yup.string().required('Field is required'),
+  checkin_time: Yup.string().required('Field is required'),
+  checkout_date: Yup.string().required('Field is required'),
+  checkout_time: Yup.string().required('Field is required'),
+  expected_number_of_guests: Yup.number().required('Field is required'),
+  third_party_contact: Yup.object().shape({
+    name: Yup.string(),
+    phone_number: Yup.string(),
+  }),
+  customer_details: Yup.object()
+    .shape({
+      title: Yup.string().required('Field is required'),
+      full_name: Yup.string().required('Field is required'),
+      id_type: Yup.string().required('Field is required'),
+      id_number: Yup.string().required('Field is required'),
+      phone_number: Yup.string().required('Field is required'),
+      email_address: Yup.string().required('Field is required'),
+    })
+    .required(),
+  other_details: Yup.string(),
+});

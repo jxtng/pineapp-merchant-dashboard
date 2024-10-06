@@ -1,6 +1,7 @@
 import { dayLabels } from '@/src/hooks/dashboardQueries/dashBoardQueries';
 import { useDrawingArea } from '@mui/x-charts';
 import { LineChart } from '@mui/x-charts/LineChart';
+import Spinner from '../../spinner';
 
 export function GridLinesChart({
   height,
@@ -50,7 +51,9 @@ export function GridLinesChart({
       ? data?.monthly?.revenue
       : [3, 4.5, 2, 3.5, 5.5, 9, 6, 8, 4, 5, 7, 3];
 
-  return (
+  return isLoading ? (
+    <Spinner />
+  ) : (
     // <div className="relative bg-gradient-to-r from-[#E70000] via-[#50CD89] to-[#50CD89] p-4 rounded-lg">
     <LineChart
       yAxis={[

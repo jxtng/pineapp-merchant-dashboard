@@ -1,13 +1,19 @@
-import { StaffQuerries } from "@/src/api/types";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { newStaffSchema } from "@/src/utils/schemas";
-import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
-import { useAtom } from "jotai";
-import { useState } from "react";
-import Spinner from "../spinner";
-const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
+import { StaffQuerries } from '@/src/api/types';
+import { PrimaryInput } from '@/src/components/inputs/input';
+import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import { newStaffSchema } from '@/src/utils/schemas';
+import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import Spinner from '../spinner';
+const EditRoomDetails = ({
+  data,
+  handleClose,
+}: {
+  data?: Record<string, any> | null;
+  handleClose: () => void;
+}) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
   const { createStaff, updateStaffDetails } = useStaff();
@@ -15,16 +21,16 @@ const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
     setBase64Image(base64String);
   };
 
-  const roles = [{ label: "Admin" }, { label: "Staff" }];
+  const roles = [{ label: 'Admin' }, { label: 'Staff' }];
 
   const initialValues = {
-    room_name: "",
+    room_name: '',
     room_price: 0,
-    room_size: "",
-    guest_capacity: "",
-    room_view: "",
-    bed_configuration: "",
-    Amneities: "",
+    room_size: '',
+    guest_capacity: '',
+    room_view: '',
+    bed_configuration: '',
+    Amneities: '',
   };
   const formik = useFormik({
     initialValues,
@@ -37,7 +43,7 @@ const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
   });
 
   const handleSubmit = async (
-    values: StaffQuerries["createStaff"]["payload"]
+    values: StaffQuerries['createStaff']['payload']
   ) => {
     const newData = {
       ...values,
@@ -70,7 +76,7 @@ const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
                 variant="plain"
                 type="text"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -82,7 +88,7 @@ const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
                 variant="plain"
                 type="number"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -93,7 +99,7 @@ const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
                 label="Room Size"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -105,7 +111,7 @@ const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
                 type="text"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -117,7 +123,7 @@ const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
                   label="Room View"
                   variant="plain"
                   {...field}
-                  error={meta.touched && meta.error ? meta.error : ""}
+                  error={meta.touched && meta.error ? meta.error : ''}
                 />
               )}
             </Field>
@@ -130,7 +136,7 @@ const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
                   variant="plain"
                   disabled
                   {...field}
-                  error={meta.touched && meta.error ? meta.error : ""}
+                  error={meta.touched && meta.error ? meta.error : ''}
                 />
               )}
             </Field>
@@ -142,18 +148,19 @@ const EditRoomDetails = ({ type }: { type: "table" | "room" }) => {
                   label="Customer's ID Number"
                   variant="plain"
                   {...field}
-                  error={meta.touched && meta.error ? meta.error : ""}
+                  error={meta.touched && meta.error ? meta.error : ''}
                 />
               )}
             </Field>
           </div>
+
           <div className="w-full items-end justify-end">
             <button
               className="bg-[#F17B3A] p-6 text-white font-normal rounded-[10px] text-base"
               type="submit"
               disabled={createStaff.isPending}
             >
-              {"" ? <Spinner /> : "save"}
+              {'' ? <Spinner /> : 'save'}
             </button>
           </div>
         </div>

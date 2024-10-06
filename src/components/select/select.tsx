@@ -30,6 +30,9 @@ const Select = ({
   labelVariant,
   onSelect,
   searchable,
+  apiSearch,
+  apiSearchTerm,
+  setApiSearchTerm,
   ...props
 }: selectProp) => {
   const [selected, setSelected] = useState('');
@@ -99,6 +102,7 @@ const Select = ({
         onClick={handleClick}
         type="button"
         name={name}
+        disabled={props.disabled}
       >
         {props?.icon && <Image src={filterIcon} alt="filter" />}
         {selected ? (
@@ -121,6 +125,16 @@ const Select = ({
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
               placeholder={`Type to search list`}
+              className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray my-2"
+            />
+          )}
+          {apiSearch && (
+            <input
+              type="text"
+              value={apiSearchTerm}
+              onChange={(e) => setApiSearchTerm(e.target.value)}
+              name="searchterm"
+              placeholder={`Type to at least 3 letter to search list`}
               className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray my-2"
             />
           )}

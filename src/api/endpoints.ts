@@ -1,12 +1,12 @@
 export const APIEndpoints = {
   auth: {
-    REGISTER: "/auth/register",
-    LOGIN: "/auth/login",
-    LOGOUT: "/auth/logout",
-    VERIFY: "/auth/verify",
-    MERCHANTS: "/merchants",
-    MERCHANT_CATEGORY: "/merchants/category",
-    BANK_LIST: "/payments/banks",
+    REGISTER: '/auth/register',
+    LOGIN: '/auth/login',
+    LOGOUT: '/auth/logout',
+    VERIFY: '/auth/verify',
+    MERCHANTS: '/merchants',
+    MERCHANT_CATEGORY: '/merchants/category',
+    BANK_LIST: '/payments/banks',
     BANK_DETAILS: (bank_code: string, account_number: string) =>
       `/payments/validate/${bank_code}/${account_number}`,
     TIN_VERIFICATION: (tin: string) => `/verify/tin/${tin}`,
@@ -66,12 +66,12 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/staff/${staffId}/active-status`,
     GET_SINGLE_STAFF: (staffId: string, merchant_id: string) =>
       `/merchants/${merchant_id}/staff/${staffId}`,
-    UPDATE_STAFF_SALARY: "/merchant/staff/salary",
+    UPDATE_STAFF_SALARY: '/merchant/staff/salary',
     UPDATE_STAFF_PAYMENT: (staffId: string, merchant_id: string) =>
       `/merchants/${merchant_id}/staff/${staffId}/payment`,
     STAFF_PAYMENT_HISTORY: (staffId: string) =>
       `/merchant/staff/payment/${staffId}`,
-    ASSIGN_SHIFT: "/merchant/staff/shift",
+    ASSIGN_SHIFT: '/merchant/staff/shift',
     STAFF_SHIFT_HISTORY: (staffId: string) =>
       `/merchant/staff/shift/${staffId}`,
   },
@@ -160,19 +160,21 @@ export const APIEndpoints = {
     }) => `/merchants/${merchant_id}/orders/${order_id}/invoice`,
   },
   superAdmin: {
-    MERCHANT_CATEGORY: "/merchants/category",
-    MERCHANTS: "/merchants",
+    MERCHANT_CATEGORY: '/merchants/category',
+    MERCHANTS: '/merchants',
     MERCHANTS_TAX: (merchant_id: string) => `/merchants/${merchant_id}/tax`,
     MERCHANT_TAX_SUMMARY: (merchant_id: string) =>
       `/merchants/${merchant_id}/tax/summary`,
   },
   user: {
-    MY_PROFILE: "/users/me",
-    UPDATE_PROFILE: "/users/profile",
+    MY_PROFILE: '/users/me',
+    UPDATE_PROFILE: '/users/profile',
     MY_BUSINESS: (merchant_id: string) => `/merchants/${merchant_id}`,
   },
   reservation: {
     RESERVATIONS: (merchant_id: string) =>
       `/merchants/${merchant_id}/reservations`,
+    RESERVABLES: (merchant_id: string) =>
+      `/merchants/${merchant_id}/reservables`,
   },
 };

@@ -60,7 +60,7 @@ function Clock() {
 
   return (
     <div className="w-max">
-      <div className="flex gap-2 font-poppins font-[275] text-[10rem] items-baseline leading-none">
+      <div className="flex gap-2 font-poppins font-[275] text-[6rem] lg:text-[10rem] items-baseline leading-none">
         <p>{hours + ':'}</p>
         <p>{minutes}</p>
         <p className="text-[2.75rem]">{session}</p>

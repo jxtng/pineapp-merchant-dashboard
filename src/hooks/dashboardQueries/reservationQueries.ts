@@ -3,12 +3,7 @@ import { APIEndpoints } from '@/src/api/endpoints';
 import { ReservationQueryTypes } from '@/src/api/types';
 import { authAtom } from '@/src/store/authAtoms';
 import { notify } from '@/src/utils/function';
-import {
-  keepPreviousData,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
 
 export const useReservationMutations = () => {
@@ -22,6 +17,24 @@ export const useReservationMutations = () => {
         ReservationQueryTypes['reservationCategory']['response']
       >(
         `${APIEndpoints.reservation.RESERVATIONS(auth?.merchant)}/category`,
+        credentials
+      );
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: 'error' });
+    },
+    onSuccess: () => {
+      notify('Category Created Successfully', { type: 'success' });
+      queryClient.invalidateQueries({ queryKey: ['reservation_categories'] });
+    },
+  });
+  const slotReservableMutation = useMutation({
+    mutationFn: async ({ _id, ...credentials }: any) => {
+      const response = await api.put<
+        ReservationQueryTypes['reservationCategory']['response']
+      >(
+        `${APIEndpoints.reservation.RESERVABLES(auth?.merchant)}/${_id}`,
         credentials
       );
       return response.data;
@@ -53,7 +66,11 @@ export const useReservationMutations = () => {
     },
   });
 
-  return { createCategoryMutation, createReservationMutation };
+  return {
+    createCategoryMutation,
+    createReservationMutation,
+    slotReservableMutation,
+  };
 };
 
 export const useGetReservations = (
@@ -79,7 +96,34 @@ export const useGetReservations = (
       return response.data;
     },
     enabled: Boolean(type),
-    placeholderData: keepPreviousData,
+  });
+};
+
+export const useGetReservables = (
+  page: number = 1,
+  { type, query }: { type: 'table' | 'room'; query?: string }
+) => {
+  const auth: any = useAtomValue(authAtom);
+  return useQuery({
+    queryKey: ['reservables', auth?.merchant, query],
+    queryFn: async () => {
+      const params: any = {
+        page,
+      };
+      if (query) {
+        params.query = query;
+      }
+
+      const response = await api.get(
+        `${APIEndpoints.reservation.RESERVABLES(auth?.merchant)}/type/${type}`,
+        {
+          params,
+        }
+      );
+      console.log({ response });
+      return response.data;
+    },
+    enabled: Boolean(type),
   });
 };
 export const useGetReservationCategory = (type: 'room' | 'table') => {
@@ -101,7 +145,6 @@ export const useGetReservationCategory = (type: 'room' | 'table') => {
         label: category.name,
       })),
     enabled: Boolean(type),
-    placeholderData: keepPreviousData,
   });
 };
 

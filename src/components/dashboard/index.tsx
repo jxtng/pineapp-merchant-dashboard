@@ -8,6 +8,7 @@ import { ChairmanStatCard } from '@/src/components/statCards/card';
 import { DishCard } from '@/src/components/statCards/dishCard';
 import useDashBoardQueries from '@/src/hooks/dashboardQueries/dashBoardQueries';
 import { useState } from 'react';
+import Spinner from '../spinner';
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState('monthly');
   const { statsValues, data, isLoading } = useDashBoardQueries();
@@ -38,7 +39,9 @@ export default function DashboardContent() {
         </section>
         <section className="grid grid-cols-1 my-3 md:grid-cols-2  gap-4">
           <DishLayout text="See All" title="Latest Products">
-            {data?.latest?.length <= 0 ? (
+            {isLoading ? (
+              <Spinner />
+            ) : data?.latest?.length <= 0 ? (
               <p>No Latest product yet</p>
             ) : (
               data?.latest?.map((values: Record<string, any>, i: number) => (
@@ -53,7 +56,9 @@ export default function DashboardContent() {
             )}
           </DishLayout>
           <DishLayout text="See All" title="Trending Products">
-            {data?.trending?.length <= 0 ? (
+            {isLoading ? (
+              <Spinner />
+            ) : data?.trending?.length <= 0 ? (
               <p>No Trending product yet</p>
             ) : (
               data?.trending?.map((values: Record<string, any>, i: number) => (
