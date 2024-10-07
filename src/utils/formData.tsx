@@ -1,4 +1,4 @@
-import { atom } from 'jotai';
+import { atom } from "jotai";
 
 export interface BankErrors {
   account_name?: string;
@@ -58,6 +58,7 @@ export interface OnboardingFormData {
   address: string;
   phone_number: string;
   business_phone: string;
+  business_email: string;
   account_details: BankData[];
   work_period: WorkDays;
   number_of_staff: string;
@@ -113,33 +114,34 @@ export interface FormErrors {
 }
 
 const initialFormData: OnboardingFormData = {
-  name: '',
-  category: '',
-  tin_category: '',
-  location: '',
-  cac: '',
-  tin: '',
-  business_owner_name: '',
-  address: '',
-  phone_number: '',
-  business_phone: '',
+  name: "",
+  category: "",
+  tin_category: "",
+  location: "",
+  cac: "",
+  tin: "",
+  business_email: "",
+  business_owner_name: "",
+  address: "",
+  phone_number: "",
+  business_phone: "",
   account_details: [
     {
-      account_name: '',
-      account_number: '',
+      account_name: "",
+      account_number: "",
       bank: {
-        name: '',
-        code: '',
+        name: "",
+        code: "",
       },
     },
   ],
   work_period: {
-    day_from: '',
-    day_to: '',
-    open_time: '',
-    close_time: '',
+    day_from: "",
+    day_to: "",
+    open_time: "",
+    close_time: "",
   },
-  number_of_staff: '',
+  number_of_staff: "",
 };
 
 export const formDataAtom = atom<OnboardingFormData>(initialFormData);

@@ -27,6 +27,8 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             setFieldValue("tin", response.TIN);
             setFieldValue("tin_category", response.TaxPayerType);
             setFieldValue("business_phone", response.Phone);
+            setFieldValue("business_email", response.Email);
+
             setIsPopulated(true);
           }
         } catch (error) {
@@ -51,6 +53,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             setFieldValue("cac", response.RCNumber);
             setFieldValue("tin_category", response.TaxPayerType);
             setFieldValue("business_phone", response.Phone);
+            setFieldValue("business_email", response.Email);
             setIsPopulated(true);
           }
         } catch (error) {
