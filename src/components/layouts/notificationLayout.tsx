@@ -8,11 +8,13 @@ type Props = {
   filterOption: string;
   headerLink?: string[];
   newOrder?: boolean;
+  notificationCount?: string | number;
 };
 
 function NotificationLayout({
   setFilterOption,
   setSearchKeyword,
+  notificationCount,
   children,
   filterOption,
   headerLink,
@@ -20,7 +22,9 @@ function NotificationLayout({
   return (
     <div>
       <div className="flex flex-col space-y-5">
-        <p className="text-[#008B4D] text-base">you have 3 notification</p>
+        <p className="text-[#008B4D] text-base">
+          you have {notificationCount} notification
+        </p>
         <div className="flex lg:flex-row flex-col w-full items-center justify-center mb-5">
           <div className="flex flex-row w-full items-start justify-start">
             <div className="flex flex-wrap whitespace-nowrap mb-3  gap-3 items-start">

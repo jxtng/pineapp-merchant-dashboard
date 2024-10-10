@@ -17,6 +17,17 @@ export const APIEndpoints = {
     MARK_NOTIFICATION: (notification_id: string) =>
       `/notifications/${notification_id}/read`,
   },
+  taxes: {
+    LIST_MERCHANT_TAXES: (merchant_id: string) =>
+      `/merchants/${merchant_id}/tax`,
+    MERCHANT_TAX_SUMMARY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/tax/summary`,
+    TAX_DETAILS: (merchant_id: string, tax_id: string) =>
+      `/merchants/${merchant_id}/tax/${tax_id}`,
+    PAY_TAX: (merchant_id: string, tax_id: string) =>
+      `/merchants/${merchant_id}/tax/${tax_id}/pay`,
+  },
+
   dashBoard: {
     MERCHANT_DASHBOARD: (merchant_id: string) =>
       `/merchants/${merchant_id}/dashboard`,
