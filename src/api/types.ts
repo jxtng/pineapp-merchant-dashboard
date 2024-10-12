@@ -1,4 +1,4 @@
-import { BankData } from "../utils/formData";
+import { BankData } from '../utils/formData';
 
 export type RegisterPayload = {
   merchant_category?: string;
@@ -229,12 +229,12 @@ export type MechantCategoryTypes = {
 export type ReservationQueryTypes = {
   reservation: {
     payload: {
-      reserved_for: "table" | "room";
+      reserved_for: 'table' | 'room';
       reserved_for_name: string;
       reservable: string;
       start_time: string;
       end_time: string;
-      status: "pending" | "confirmed" | "cancelled" | "completed";
+      status: string;
       expected_number_of_guests: number;
       third_party_contact: {
         name: string;
@@ -261,7 +261,7 @@ export type ReservationQueryTypes = {
     payload: {
       name: string;
       columns: number;
-      type: "room" | "table";
+      type: 'room' | 'table';
     };
     response: {
       success: boolean;

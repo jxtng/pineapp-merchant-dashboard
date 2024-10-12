@@ -13,10 +13,11 @@ import { useSetAtom } from 'jotai';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { FaAngleDown } from 'react-icons/fa6';
+import PrimaryDatePicker from '../../date-picker';
 
 const StaffContent = () => {
   const [page, setPage] = useState<number>(0);
+  const [date, setDate] = useState(new Date());
   const [inputValue, setInputValue] = useState('');
   const debouncedInputValue = useDebounce(inputValue, 700);
   const [activeView, setActiveView] = useState('staffManagement');
@@ -86,16 +87,15 @@ const StaffContent = () => {
               >
                 Pay Salary
               </PrimaryButton>
-            )}
+            )}{' '}
             {activeView === 'staffAttendance' && (
-              <PrimaryButton
-                variant="transparent"
-                className="relative h-12 whitespace-nowrap font-poppins"
-                onClick={() => router.push('staff/pay-salary')}
-              >
-                <span className="pr-6">Today</span>
-                <FaAngleDown className="absolute right-2 top-1/2 -translate-y-1/2" />
-              </PrimaryButton>
+              <div className="w-full flex justify-end">
+                <PrimaryDatePicker
+                  className="relative h-12 whitespace-nowrap font-poppins"
+                  selected={date}
+                  setSelected={setDate}
+                />
+              </div>
             )}
             <PrimaryButton
               className="h-12 whitespace-nowrap"
