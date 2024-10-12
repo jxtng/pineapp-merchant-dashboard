@@ -12,19 +12,28 @@ import {
 } from '@/src/hooks/dashboardQueries/reservationQueries';
 import useDebounce from '@/src/hooks/useDebounce';
 import { newReservationSchema } from '@/src/utils/schemas';
+import TimeInput from '../inputs/timeInput';
 
 const AddReservation = ({
   type,
   filterOption,
+  workPeriod,
 }: {
   type: 'table' | 'room';
   filterOption: any;
+  workPeriod: {
+    open_time: string;
+    close_time: string;
+  };
 }) => {
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const [inputValue, setInputValue] = useState('');
   const debouncedInputValue = useDebounce(inputValue, 700);
   const [showPreview, setShowPreview] = useState(false);
-  const { data } = useGetReservables(1, { type, query: debouncedInputValue });
+  const { data, isLoading } = useGetReservables(1, {
+    type,
+    query: debouncedInputValue,
+  });
 
   const { createReservationMutation } = useReservationMutations();
   const options =
@@ -123,6 +132,7 @@ const AddReservation = ({
               apiSearch={true}
               setApiSearchTerm={setInputValue}
               apiSearchTerm={inputValue}
+              isLoading={isLoading}
             />
             <Field name="expected_number_of_guests">
               {({ field, meta }: FieldProps) => (
@@ -151,12 +161,16 @@ const AddReservation = ({
               </Field>
               <Field name={`checkin_time`}>
                 {({ field, meta }: FieldProps) => (
-                  <PrimaryInput
-                    type="time"
-                    placeholder="00:00"
+                  <TimeInput
+                    minTime={workPeriod?.open_time}
+                    maxTime={workPeriod?.close_time}
                     label="Check in Time"
-                    variant="plain"
-                    {...field}
+                    placeholder="00:00"
+                    name="checkin_time"
+                    value={field.value}
+                    onChange={(val: string) =>
+                      formik.setFieldValue(`checkin_time`, val)
+                    }
                     error={meta.touched && meta.error ? meta.error : ''}
                   />
                 )}
@@ -175,12 +189,16 @@ const AddReservation = ({
               </Field>
               <Field name={`checkout_time`}>
                 {({ field, meta }: FieldProps) => (
-                  <PrimaryInput
-                    type="time"
+                  <TimeInput
+                    minTime={workPeriod?.open_time}
+                    maxTime={workPeriod?.close_time}
+                    label="Check Out Time"
                     placeholder="00:00"
-                    label="Check out Time"
-                    variant="plain"
-                    {...field}
+                    name="checkout_time"
+                    value={field.value}
+                    onChange={(val: string) =>
+                      formik.setFieldValue(`checkout_time`, val)
+                    }
                     error={meta.touched && meta.error ? meta.error : ''}
                   />
                 )}

@@ -6,6 +6,7 @@ import { classNames } from '@/src/utils/function';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { FaAngleDown } from 'react-icons/fa6';
+import Spinner from '../spinner';
 
 type selectProp = {
   label?: string;
@@ -33,6 +34,7 @@ const Select = ({
   apiSearch,
   apiSearchTerm,
   setApiSearchTerm,
+  isLoading,
   ...props
 }: selectProp) => {
   const [selected, setSelected] = useState('');
@@ -138,17 +140,21 @@ const Select = ({
               className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray my-2"
             />
           )}
-          {data?.map((option, index) =>
-            option.label === value?.label ? (
-              []
-            ) : (
-              <div
-                key={index}
-                className="px-4 py-2 overflow-auto cursor-pointer text-sm last:border-0 text-[#10375C] border-b border-[#10375C] "
-                onClick={() => handleOptionClick(option)}
-              >
-                {option.label}
-              </div>
+          {isLoading ? (
+            <Spinner />
+          ) : (
+            data?.map((option, index) =>
+              option.label === value?.label ? (
+                []
+              ) : (
+                <div
+                  key={index}
+                  className="px-4 py-2 overflow-auto cursor-pointer text-sm last:border-0 text-[#10375C] border-b border-[#10375C] "
+                  onClick={() => handleOptionClick(option)}
+                >
+                  {option.label}
+                </div>
+              )
             )
           )}
         </div>
