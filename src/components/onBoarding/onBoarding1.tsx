@@ -15,7 +15,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
 
   useEffect(() => {
     const fetchCacData = async () => {
-      if (!isPopulated && values.cac && values.cac.length >= 6) {
+      if (values.cac && values.cac.length >= 6) {
         try {
           const response = await getCac.mutateAsync(values.cac);
           console.log(response);
@@ -36,7 +36,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
     };
 
     fetchCacData();
-  }, [values.cac, isPopulated]);
+  }, [values.cac]);
 
   useEffect(() => {
     const fetchTinData = async () => {

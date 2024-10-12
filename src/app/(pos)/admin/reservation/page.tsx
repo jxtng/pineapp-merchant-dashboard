@@ -170,7 +170,11 @@ function Reservation() {
 
       <SidebarOptions title={sideBarItems}>
         {sideBarItems === 'New Reservation' && (
-          <AddReservation type={activeView} filterOption={filterOption} />
+          <AddReservation
+            type={activeView}
+            filterOption={filterOption}
+            workPeriod={merchantDetails?.data?.merchant?.work_period}
+          />
         )}
         {sideBarItems === 'Add New Category' && (
           <ReservationCategoryCards

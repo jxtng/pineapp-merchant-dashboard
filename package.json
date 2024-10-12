@@ -19,6 +19,7 @@
     "@tanstack/react-query-devtools": "^5.51.23",
     "@types/js-cookie": "^3.0.6",
     "@uiw/react-color-wheel": "^2.3.1",
+    "@undecaf/barcode-detector-polyfill": "^0.9.21",
     "axios": "^1.7.4",
     "date-fns": "^4.1.0",
     "dayjs": "^1.11.12",
