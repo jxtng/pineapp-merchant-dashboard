@@ -62,6 +62,8 @@ export interface OnboardingFormData {
   account_details: BankData[];
   work_period: WorkDays;
   number_of_staff: string;
+  bvn: string;
+  nin: string;
 }
 
 // curl --request POST \
@@ -110,7 +112,9 @@ export interface FormErrors {
   business_phone?: string;
   work_period: WorkDaysErrors;
   number_of_staff?: string;
-  products: ServiceDataErrors[];
+  nin: string;
+  bvn: string;
+  // products: ServiceDataErrors[];
 }
 
 const initialFormData: OnboardingFormData = {
@@ -120,6 +124,8 @@ const initialFormData: OnboardingFormData = {
   location: "",
   cac: "",
   tin: "",
+  bvn: "",
+  nin: "",
   business_email: "",
   business_owner_name: "",
   address: "",

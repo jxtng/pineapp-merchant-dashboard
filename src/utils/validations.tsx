@@ -56,6 +56,8 @@ export const formValidationSchema2 = Yup.object().shape({
     open_time: Yup.string().required("Opening time from is required"),
     close_time: Yup.string().required("Opening time to is required"),
   }),
+  nin: Yup.string().required("NIN is required"),
+  bvn: Yup.string().required("BVN is required"),
   number_of_staff: Yup.string().required("Number of employees is required"),
   services: Yup.array()
     .of(servicesSchema)

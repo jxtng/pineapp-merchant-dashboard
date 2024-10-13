@@ -1,20 +1,20 @@
-import { useFormik } from 'formik';
-import { useAtom } from 'jotai';
-import { useRouter } from 'next/navigation';
-import { registerNumber } from '../../store/uiAtoms';
-import useAuthQueries from './useAuthQueries';
-import { useState } from 'react';
-import { loginFormSchema, registerFormSchema } from '@/src/utils/schemas';
+import { loginFormSchema, registerFormSchema } from "@/src/utils/schemas";
 import {
   formValidationSchema1,
   formValidationSchema2,
-} from '@/src/utils/validations';
+} from "@/src/utils/validations";
+import { useFormik } from "formik";
+import { useAtom } from "jotai";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { registerNumber } from "../../store/uiAtoms";
+import useAuthQueries from "./useAuthQueries";
 
 const useAuth = () => {
   const [phoneNumber, setPhoneNumber] = useAtom(registerNumber);
 
-  const [OTP, setOTP] = useState('');
-  const [view, setView] = useState('main');
+  const [OTP, setOTP] = useState("");
+  const [view, setView] = useState("main");
   const [onboardingStep, setOnboardingStep] = useState(1);
   const {
     registerMutation,
@@ -31,9 +31,9 @@ const useAuth = () => {
    */
   const registerForm = useFormik({
     initialValues: {
-      phone_number: '',
-      password: '',
-      confirmPassword: '',
+      phone_number: "",
+      password: "",
+      confirmPassword: "",
     },
     validationSchema: registerFormSchema,
     onSubmit: async (values) => {
@@ -60,8 +60,8 @@ const useAuth = () => {
 
   const loginForm = useFormik({
     initialValues: {
-      phone_number: '',
-      password: '',
+      phone_number: "",
+      password: "",
     },
     validationSchema: loginFormSchema,
     onSubmit: async (values) => {
@@ -77,15 +77,17 @@ const useAuth = () => {
 
   const onboardingForm1 = useFormik({
     initialValues: {
-      name: '',
-      business_owner_name: '',
-      category: '',
-      location: '',
-      cac: '',
-      tin: '',
-      address: '',
-      phone_number: '',
-      business_phone: '',
+      name: "",
+      business_owner_name: "",
+      category: "",
+      location: "",
+      cac: "",
+      tin: "",
+      address: "",
+      phone_number: "",
+      business_phone: "",
+      bvn: "",
+      nin: "",
     },
     validationSchema: formValidationSchema1,
     onSubmit: (values) => {
@@ -96,20 +98,20 @@ const useAuth = () => {
 
   const onboardingForm2 = useFormik({
     initialValues: {
-      account_details: [{ accountName: '', accountNumber: '', selectBank: '' }],
-      workingDaysFrom: '',
-      workingDaysTo: '',
-      openingTimeFrom: '',
-      openingTimeTo: '',
-      number_of_staff: '',
+      account_details: [{ accountName: "", accountNumber: "", selectBank: "" }],
+      workingDaysFrom: "",
+      workingDaysTo: "",
+      openingTimeFrom: "",
+      openingTimeTo: "",
+      number_of_staff: "",
       services: [
         {
-          productName: '',
-          itemsDescription: '',
-          productCategory: '',
+          productName: "",
+          itemsDescription: "",
+          productCategory: "",
           quantityOfProduct: 0,
-          pricePerRate: '',
-          discountedPrice: '',
+          pricePerRate: "",
+          discountedPrice: "",
         },
       ],
     },

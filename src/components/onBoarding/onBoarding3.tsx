@@ -1,12 +1,13 @@
-'use client';
-import { PrimaryButton } from '@/src/components/button/button';
-import { OnboardingCard } from '@/src/components/statCards/onBoardingCard';
-import Image from 'next/image';
-import successTick from '../../../public/onboardingIcons/successTick.svg';
-import { useRouter } from 'next/navigation';
+"use client";
+import { PrimaryButton } from "@/src/components/button/button";
+import { OnboardingCard } from "@/src/components/statCards/onBoardingCard";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import successTick from "../../../public/onboardingIcons/successTick.svg";
 type Props = {};
 
-export const OnBoardingSuccess = (props: Props) => {
+export const OnBoardingSuccess = (data: any) => {
+  console.log(data);
   const router = useRouter();
   return (
     <div className="flex flex-col h-full  font-manrope justify-center items-center w-full">
@@ -41,7 +42,7 @@ export const OnBoardingSuccess = (props: Props) => {
       <div className="flex flex-col mt-[5rem] mb-[3rem] w-fit ">
         <PrimaryButton
           variant="transparent"
-          onClick={() => router.push('/welcome')}
+          onClick={() => router.push("/welcome")}
         >
           Choose Package
         </PrimaryButton>
