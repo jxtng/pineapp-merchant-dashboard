@@ -16,7 +16,7 @@ const SchedulerComponent = ({
   onClick: (x: Record<string, any>) => void;
 }) => {
   const router = useRouter();
-
+  console.log({ events });
   return (
     <section className="w-full overflow-x-auto">
       <table className=" w-full font-poppins border">
@@ -77,9 +77,7 @@ const SchedulerComponent = ({
                             : 'bg-[#CD7F32]',
                           'text-white rounded-lg p-2 text-xs flex flex-col justify-between h-full cursor-pointer'
                         )}
-                        onClick={() =>
-                          router.push(`reservation/${event.status}`)
-                        }
+                        onClick={() => router.push(`reservation/${event.id}`)}
                       >
                         <span>{event.name}</span>
                         <div className="flex items-center gap-2">

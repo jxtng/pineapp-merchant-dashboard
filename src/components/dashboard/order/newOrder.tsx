@@ -1,27 +1,37 @@
-"use client";
-import { OrderLayout } from "@/src/components/layouts/orderLatout";
+'use client';
+import { OrderLayout } from '@/src/components/layouts/orderLatout';
 import {
   CustomerCartegoryCard,
   NewCartegoryCard,
   OrderTicket,
-} from "@/src/components/statCards/orderCard";
-import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
-import { useState } from "react";
+} from '@/src/components/statCards/orderCard';
+import useProductQuesries from '@/src/hooks/dashboardQueries/productQueries';
+import dynamic from 'next/dynamic';
+import { useRef, useState } from 'react';
+import Modal from '../../modals/modal';
 
 type Props = {};
-
+const BarcodeScanner = dynamic(
+  () => import('@/src/components/BarcodeScanner'),
+  {
+    ssr: false,
+  }
+);
 function NewOrder({}: Props) {
-  const [filterOption, setFilterOption] = useState("All");
-  const [searchKeyword, setSearchKeyword] = useState("");
+  const scannerRef = useRef<{ stopCamera: () => void }>(null);
+  const [filterOption, setFilterOption] = useState('All');
+  const { singleMerchantProduct } = useProductQuesries();
+  const [openScanner, setOpenScanner] = useState(false);
+  const [searchKeyword, setSearchKeyword] = useState('');
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
   const orderChoices = [
-    "All",
-    "Appetizer & Starter",
-    "Main Course",
-    "Side Dishes",
-    "Desert",
-    "Drinks",
-    "Beverages",
+    'All',
+    'Appetizer & Starter',
+    'Main Course',
+    'Side Dishes',
+    'Desert',
+    'Drinks',
+    'Beverages',
   ];
 
   console.log(selectedItems);
@@ -67,9 +77,21 @@ function NewOrder({}: Props) {
       }
     });
   };
-
+  const handleModalClose = () => {
+    setOpenScanner(false);
+    if (scannerRef.current) {
+      scannerRef.current.stopCamera(); // Stop the camera when the modal is closed
+    }
+  };
   const { allProducts } = useProductQuesries();
-  console.log(allProducts?.data?.products);
+  const handleScan = (item: string) => {
+    handleModalClose();
+    singleMerchantProduct
+      .mutateAsync(item)
+      .then((item) => handleItemClick(item.product))
+      .catch((err) => console.log(err));
+  };
+
   return (
     <div>
       <OrderLayout
@@ -78,6 +100,7 @@ function NewOrder({}: Props) {
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}
         headerLink={orderChoices}
+        setOpen={() => setOpenScanner(true)}
       >
         <div className="flex w-full lg:flex-row gap-y-4 flex-col">
           <div className="w-full  ">
@@ -113,6 +136,9 @@ function NewOrder({}: Props) {
           <OrderTicket selectedItems={selectedItems} />
         </div>
       </OrderLayout>
+      <Modal isOpen={openScanner} onClose={handleModalClose}>
+        <BarcodeScanner ref={scannerRef} onScan={handleScan} />
+      </Modal>
     </div>
   );
 }

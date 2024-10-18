@@ -24,18 +24,16 @@ function useProductQuesries() {
     },
   });
 
-  const singleMerchantProduct = useQuery({
-    queryKey: ['singleMerchantProduct', auth?.merchant],
-    queryFn: async () => {
+  const singleMerchantProduct = useMutation({
+    mutationFn: async (_id: string) => {
       const response = await api.get(
         APIEndpoints.products.GET_SINGLE_MERCHANT_PRODUCT({
           merchant_id: auth?.merchant,
-          product_id,
+          product_id: _id,
         })
       );
       return response.data;
     },
-    enabled: !!auth?.merchant,
   });
 
   const createNewProduct = useMutation({

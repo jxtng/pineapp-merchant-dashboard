@@ -165,3 +165,30 @@ export function generateTimeSlots(openTime: string, closeTime: string) {
 
   return timeSlots;
 }
+
+export const transformReservationToEvent = (reservation: any) => {
+  // Extract the start and end times
+  const startTime = new Date(reservation.start_time);
+  const endTime = new Date(reservation.end_time);
+
+  // Calculate the duration in hours
+  const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60 * 60);
+
+  // Format the start time to 'HH:mm'
+  const formattedTime = startTime.toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+  return {
+    name:
+      reservation.third_party_contact.name ||
+      reservation.customer_details.full_name,
+    location: reservation.reservable.name,
+    time: formattedTime,
+    duration: duration,
+    people: reservation.expected_number_of_guests,
+    status: reservation.status === 'confirmed' ? 'booked' : 'reserved',
+    id: reservation._id,
+  };
+};

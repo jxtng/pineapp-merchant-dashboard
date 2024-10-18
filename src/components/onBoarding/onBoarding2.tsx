@@ -1,20 +1,21 @@
 // @ts-nocheck
-import { AddButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Select from "@/src/components/select/select";
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { BankErrors, OnboardingFormData } from "@/src/utils/formData";
+import { AddButton } from '@/src/components/button/button';
+import { PrimaryInput } from '@/src/components/inputs/input';
+import Select from '@/src/components/select/select';
+import { useDataQueries } from '@/src/hooks/useDataQueries';
+import { BankErrors, OnboardingFormData } from '@/src/utils/formData';
 import {
   closingTime,
   openingTime,
   workingDaysFrom,
   workingDaysTo,
-} from "@/src/utils/mockdata";
-import { FieldArray, FormikErrors, useFormikContext } from "formik";
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { FaTrash } from "react-icons/fa";
-import plus from "../../../public/onboardingIcons/plus.svg";
+} from '@/src/utils/mockdata';
+import { FieldArray, FormikErrors, useFormikContext } from 'formik';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { FaTrash } from 'react-icons/fa';
+import plus from '../../../public/onboardingIcons/plus.svg';
+import Spinner from '../spinner';
 type Props = {
   bankOptions: { label: string; value: string }[];
   index?: number;
@@ -71,7 +72,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               setBankFetchedArray(newBankFetchedArray);
             },
             onError: (error) => {
-              console.error("API error:", error);
+              console.error('API error:', error);
               setFieldError(
                 `account_details.${index}.account_name`,
                 error.message
@@ -107,15 +108,14 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                       onChange={handleChange}
                       onBlur={handleBlur}
                     /> */}
-
                     {bank.account_name && (
                       <p className="text-xl font-semibold mt-5">
                         {bank.account_name}
                       </p>
                     )}
-
+                    {bankDetails?.isPending && <Spinner />}
                     {errors.account_details &&
-                      typeof errors.account_details === "object" &&
+                      typeof errors.account_details === 'object' &&
                       (errors.account_details as FormikErrors<BankErrors[]>)[
                         index
                       ]?.account_name && (
@@ -142,7 +142,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                         placeholder="Enter Account Number"
                         name={`account_details.${index}.account_number`}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          const value = e.target.value.replace(/[^0-9]/g, "");
+                          const value = e.target.value.replace(/[^0-9]/g, '');
                           setFieldValue(
                             `account_details.${index}.account_number`,
                             value
@@ -153,7 +153,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                       {touched.account_details &&
                         touched.account_details[index] &&
                         errors.account_details &&
-                        typeof errors.account_details === "object" &&
+                        typeof errors.account_details === 'object' &&
                         (errors.account_details as FormikErrors<BankErrors[]>)[
                           index
                         ]?.account_number && (
@@ -196,7 +196,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                       {touched.account_details &&
                         touched.account_details[index] &&
                         errors.account_details &&
-                        typeof errors.account_details === "object" &&
+                        typeof errors.account_details === 'object' &&
                         (errors.account_details as FormikErrors<BankErrors[]>)[
                           index
                         ]?.bank && (
@@ -232,9 +232,9 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                         <AddButton
                           onClick={() =>
                             push({
-                              accountName: "",
-                              accountNumber: "",
-                              selectBank: "",
+                              accountName: '',
+                              accountNumber: '',
+                              selectBank: '',
                             })
                           }
                         >
@@ -301,7 +301,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             <Select
               options={workingDaysFrom}
               onSelect={(option: { label: string; value: string }) => {
-                setFieldValue("work_period.day_from", option.value);
+                setFieldValue('work_period.day_from', option.value);
               }}
               type="text/number"
               value={values.work_period.day_from}
@@ -324,7 +324,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             <Select
               options={workingDaysTo}
               onSelect={(option: { label: string; value: string }) => {
-                setFieldValue("work_period.day_to", option.value);
+                setFieldValue('work_period.day_to', option.value);
               }}
               variant="coloured"
               type="text/number"
@@ -345,7 +345,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
           <div className="w-full flex-col flex">
             <Select
               onSelect={(option: { label: string; value: string }) => {
-                setFieldValue("work_period.open_time", option.value);
+                setFieldValue('work_period.open_time', option.value);
               }}
               variant="coloured"
               label="Opening Time"
@@ -368,7 +368,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
           <div className="w-full flex-col flex">
             <Select
               onSelect={(option: { label: string; value: string }) => {
-                setFieldValue("work_period.close_time", option.value);
+                setFieldValue('work_period.close_time', option.value);
               }}
               variant="coloured"
               name="work_period.close_time"
