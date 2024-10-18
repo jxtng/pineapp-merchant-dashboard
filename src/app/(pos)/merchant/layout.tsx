@@ -4,6 +4,13 @@ import { notify } from '@/src/utils/function';
 import { useAtomValue } from 'jotai';
 import { useRouter } from 'next/navigation';
 import { ReactNode } from 'react';
+declare global {
+  interface Window {
+    MonnifySDK: {
+      initialize: (config: any) => void;
+    };
+  }
+}
 
 export default function MerchantLayout({
   children,

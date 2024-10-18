@@ -52,3 +52,15 @@ const useDashBoardQueries = () => {
 };
 
 export default useDashBoardQueries;
+
+export const useGetProfile = () => {
+  return useQuery({
+    queryKey: ['profile'],
+    queryFn: async () => {
+      const response = await api.get(`/users/me`);
+      return response.data;
+    },
+    staleTime: 0,
+    refetchInterval: 0,
+  });
+};

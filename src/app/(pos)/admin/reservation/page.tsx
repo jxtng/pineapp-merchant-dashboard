@@ -14,17 +14,21 @@ import Spinner from '@/src/components/spinner';
 import {
   useGetReservationCategory,
   useGetReservations,
+  useSearchReservations,
 } from '@/src/hooks/dashboardQueries/reservationQueries';
 import { useMerchantProfile } from '@/src/hooks/dashboardQueries/useSettings';
 import useDebounce from '@/src/hooks/useDebounce';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { classNames, generateTimeSlots } from '@/src/utils/function';
+import {
+  classNames,
+  generateTimeSlots,
+  transformReservationToEvent,
+} from '@/src/utils/function';
 import { useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
 
 function Reservation() {
   const [open, setOpen] = useState<boolean>(false);
-  const [page, setPage] = useState<number>(0);
   const [inputValue, setInputValue] = useState('');
   const [sideBarItems, setSideBarItems] = useState('');
   const [selectedReservable, setSelectedReservable] = useState(null);
@@ -33,18 +37,21 @@ function Reservation() {
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { merchantDetails } = useMerchantProfile();
   const [activeView, setActiveView] = useState<'table' | 'room'>('table');
+  const [filterOption, setFilterOption] = useState<any | null>(null);
   const { data: categories, isLoading: isLoadingCategories } =
     useGetReservationCategory(activeView);
-  const { data: reservations, isLoading: isLoading } = useGetReservations(
-    page,
-    { type: 'date', query: date.toISOString() }
+  const { data: reservations, isLoading } = useGetReservations(
+    date.toISOString(),
+    filterOption?._id
   );
+  const { data: results, isLoading: isLoadingSearch } =
+    useSearchReservations(debouncedInputValue);
+  console.log({ reservations, results });
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const handleClose = () => {
     setOpensideBar(false);
     setSideBarItems('');
   };
-  const [filterOption, setFilterOption] = useState<any | null>(null);
   useEffect(() => {
     if (categories?.length > 0) {
       setFilterOption(categories[0]);
@@ -140,15 +147,28 @@ function Reservation() {
             </div>
           </div>
         </div>
-        <div className="flex max-md:items-center gap-2 justify-end w-full">
-          <div className="flex w-full gap-2 lg:gap-4">
+        <div className="w-full">
+          <div className="flex w-full gap-2 lg:gap-4 relative">
             <input
               placeholder="Search a name or Order"
               type="search"
               disabled={categories?.length === 0}
               className="h-[52px] w-full px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
-              // onChange={(e) => setSearchKeyword(e.target.value)}
+              onChange={(e) => setInputValue(e.target.value)}
             />
+            {debouncedInputValue && (
+              <div className="px-1 absolute -bottom-6 left-0 w-full">
+                <div className=" bg-white drop-shadow px-3 py-10 rounded-xl">
+                  {isLoadingSearch ? (
+                    <Spinner />
+                  ) : (
+                    <pre className="whitespace-pre-line">
+                      handle Close me to here for it duk
+                    </pre>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -159,7 +179,9 @@ function Reservation() {
           <Empty />
         ) : filterOption && timeSlots?.length > 0 ? (
           <SchedulerComponent
-            events={events}
+            events={
+              reservations.reservations.map(transformReservationToEvent) ?? []
+            }
             locations={filterOption?.reservables}
             timeSlots={timeSlots}
             columnLength={timeSlots.length + 1}

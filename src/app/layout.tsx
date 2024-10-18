@@ -6,6 +6,13 @@ const manrope = Manrope({
   variable: '--font-manrope',
   display: 'swap',
 });
+declare global {
+  interface Window {
+    MonnifySDK: {
+      initialize: (config: any) => void;
+    };
+  }
+}
 
 const poppins = Poppins({
   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],

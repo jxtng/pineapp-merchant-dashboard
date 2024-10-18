@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import Select from '@/src/components/select/select';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
@@ -13,6 +13,7 @@ import {
 import useDebounce from '@/src/hooks/useDebounce';
 import { newReservationSchema } from '@/src/utils/schemas';
 import TimeInput from '../inputs/timeInput';
+import { RESERVATION_STATUS } from '@/src/utils/constants';
 
 const AddReservation = ({
   type,
@@ -30,12 +31,14 @@ const AddReservation = ({
   const [inputValue, setInputValue] = useState('');
   const debouncedInputValue = useDebounce(inputValue, 700);
   const [showPreview, setShowPreview] = useState(false);
+  const [amountToPay, setAmountTopay] = useState(0);
   const { data, isLoading } = useGetReservables(1, {
     type,
     query: debouncedInputValue,
   });
 
-  const { createReservationMutation } = useReservationMutations();
+  const { createReservationMutation, updateReservationMutation } =
+    useReservationMutations();
   const options =
     data?.reservables?.map((reseervable: any) => ({
       label: reseervable.name,
@@ -51,7 +54,7 @@ const AddReservation = ({
     checkout_date: '',
     checkout_time: '',
     status: 'pending',
-    expected_number_of_guests: null,
+    expected_number_of_guests: '',
     third_party_contact: {
       name: '',
       phone_number: '',
@@ -78,7 +81,8 @@ const AddReservation = ({
   const closeForm = () => {
     setOpensideBar(false);
   };
-  const handleCreateReservation = (paymentMethod: string) => {
+  const handleCreateReservation = (paymentMethod: string, amount: number) => {
+    console.log({ amount });
     const {
       checkin_date,
       checkin_time,
@@ -94,12 +98,80 @@ const AddReservation = ({
       end_time: `${checkout_date}T${checkout_time}`,
       payment_method: paymentMethod,
     };
-    createReservationMutation.mutateAsync(newData);
+    createReservationMutation.mutateAsync(newData).then((res: any) => {
+      if (paymentMethod !== 'Cash') {
+        payWithMonnify(res?.reservation, Number(amount));
+      }
+
+      if (paymentMethod === 'Cash') {
+        updateReservationMutation.mutateAsync({
+          id: res?.reservation?.id,
+          status: RESERVATION_STATUS.CONFIRMED,
+        });
+      }
+    });
   };
-  if (createReservationMutation.isSuccess) {
+  useEffect(() => {
+    const loadMonnifySDK = () => {
+      const script = document.createElement('script');
+      script.src = 'https://sdk.monnify.com/plugin/monnify.js';
+      script.async = true;
+      script.onload = () => {
+        console.log('Monnify SDK loaded');
+      };
+      document.body.appendChild(script);
+    };
+
+    // Call the function to load the script
+    loadMonnifySDK();
+  }, []);
+
+  const payWithMonnify = (data: any, amount: number) => {
+    if (window.MonnifySDK) {
+      window.MonnifySDK.initialize({
+        amount: amount ?? 1000,
+        currency: 'NGN',
+        reference: data._id,
+        customerFullName: formik.values.customer_details.full_name,
+        customerEmail: formik.values.customer_details.email_address,
+        apiKey: 'MK_TEST_7WYUDA06P0',
+        contractCode: '4935116289',
+        paymentDescription: `Reservation for ${type} - ${formik.values.reserved_for_name} on ${formik.values.checkin_date}  ${amount}`,
+        metadata: {
+          reference: data?._id,
+          reservation_id: data?._id,
+          merchant_id: data?.merchant,
+          customer_details: JSON.stringify(data.customer_details),
+          payment_description: `Reservation for ${type} - ${formik.values.reserved_for_name} on ${formik.values.checkin_date}  ${amount}`,
+        },
+        onLoadStart: () => {
+          console.log('loading has started');
+        },
+        onLoadComplete: () => {
+          console.log('SDK is UP');
+        },
+        onComplete: (response: any) => {
+          // Handle transaction completion
+          console.log('Transaction complete:', response);
+          if (response.status === 'SUCCESS') {
+            updateReservationMutation.mutateAsync({
+              id: data?._id,
+              status: RESERVATION_STATUS.CONFIRMED,
+            });
+          }
+        },
+        onClose: (data: any) => {
+          // Handle modal close
+          console.log('Payment modal closed:', data);
+        },
+      });
+    } else {
+      console.error('Monnify SDK not loaded');
+    }
+  };
+  if (updateReservationMutation?.isSuccess) {
     closeForm();
   }
-
   return (
     <div className="flex flex-col gap-5 px-4">
       {showPreview ? (
@@ -110,7 +182,10 @@ const AddReservation = ({
             type={type}
             filterOption={filterOption}
             handlePay={handleCreateReservation}
-            isLoading={createReservationMutation.isPending}
+            isLoading={
+              createReservationMutation.isPending ||
+              updateReservationMutation.isPending
+            }
           />
         </>
       ) : (
@@ -266,7 +341,7 @@ const AddReservation = ({
                 onSelect={(option: { label: string; value: string }) => {
                   formik.setFieldValue(
                     `customer_details.id_type`,
-                    option.label
+                    option.value
                   );
                 }}
                 value={formik.values.customer_details.id_type}
@@ -276,9 +351,10 @@ const AddReservation = ({
                 label="Customer's ID"
                 placeholder="e.g Voter's Card"
                 options={[
-                  { label: "Voter's Card", value: 'voter' },
-                  { label: "Driver's License", value: 'driver' },
-                  { label: 'National ID', value: 'national' },
+                  { label: "Voter's Card", value: 'other' },
+                  { label: "Driver's License", value: 'driver_license' },
+                  { label: 'National ID', value: 'national_id' },
+                  { label: 'Passport', value: 'passport' },
                 ]}
                 onBlur={formik.handleBlur}
               />

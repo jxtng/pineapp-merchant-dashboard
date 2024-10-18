@@ -66,36 +66,74 @@ export const useReservationMutations = () => {
     },
   });
 
+  const updateReservationMutation = useMutation({
+    mutationFn: async (credentials: any) => {
+      console.log({ credentials });
+      const response = await api.put(
+        `/merchants/${auth?.merchant}/reservations/${credentials?.id}/status`,
+        { status: credentials?.status }
+      );
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: 'error' });
+    },
+    onSuccess: () => {
+      notify('Reservation Created Successfully', { type: 'success' });
+      queryClient.invalidateQueries({ queryKey: ['reservations'] });
+    },
+  });
+
   return {
     createCategoryMutation,
     createReservationMutation,
     slotReservableMutation,
+    updateReservationMutation,
   };
 };
 
-export const useGetReservations = (
-  page: number = 1,
-  { type, query }: { type: 'date' | 'search'; query: string }
-) => {
+export const useGetReservations = (query: string, cat_id: string) => {
   const auth: any = useAtomValue(authAtom);
   return useQuery({
-    queryKey: ['reservations', auth?.merchant, page, query],
+    queryKey: ['reservations', auth?.merchant, query, cat_id],
     queryFn: async () => {
-      const params: any = {
-        page,
-      };
-
+      const params: any = {};
+      if (cat_id) {
+        params.category_id = cat_id;
+      }
       const response = await api.get(
-        `${APIEndpoints.reservation.RESERVATIONS(auth?.merchant)}/${
-          type === 'search' ? 'search' : 'date/' + query
-        }`,
+        `${APIEndpoints.reservation.RESERVATIONS(
+          auth?.merchant
+        )}/date/${query}`,
         {
           params,
         }
       );
       return response.data;
     },
-    enabled: Boolean(type),
+    enabled: Boolean(query) && Boolean(cat_id),
+  });
+};
+
+export const useSearchReservations = (query: string) => {
+  const auth: any = useAtomValue(authAtom);
+  return useQuery({
+    queryKey: ['reservations', auth?.merchant, query],
+    queryFn: async () => {
+      const params: any = {};
+      if (query) {
+        params.query = query;
+      }
+
+      const response = await api.get(
+        `${APIEndpoints.reservation.RESERVATIONS(auth?.merchant)}/search`,
+        {
+          params,
+        }
+      );
+      return response.data;
+    },
+    enabled: Boolean(query),
   });
 };
 
@@ -148,9 +186,9 @@ export const useGetReservationCategory = (type: 'room' | 'table') => {
   });
 };
 
-export const useSingleReservations = (resId: string) => {
+export const useSingleReservation = (resId: string) => {
   const auth: any = useAtomValue(authAtom);
-  const singleReservation = useQuery({
+  return useQuery({
     queryKey: ['singleReservation', resId],
     queryFn: async () => {
       const response = await api.get(
@@ -160,5 +198,4 @@ export const useSingleReservations = (resId: string) => {
     },
     enabled: !!resId,
   });
-  return { singleReservation };
 };
