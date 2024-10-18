@@ -531,7 +531,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
         metadata: {
           reference: orderItems.order_id,
           order_id: orderItems.order_id,
-          merchant_id: auth?._id,
+          merchant_id: auth?.merchant,
           payment_description: `${
             orderItems?.sub_total + orderItems?.tax
           } paid for order #${orderItems.order_id}`,
