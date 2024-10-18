@@ -491,11 +491,9 @@ const cardDetails = [
 ];
 
 export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
-  console.log({ orderItems });
   const { user } = useUserProfile();
   const [paymentMethod, setPaymentMethod] = useState('');
   const auth: any = useAtomValue(authAtom);
-  console.log({ user, auth });
   const { createOrder, payOrder } = useOrderQueries();
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
 

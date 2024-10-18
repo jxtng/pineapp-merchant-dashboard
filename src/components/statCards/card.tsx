@@ -1,16 +1,19 @@
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { addCommasToNumber, classNames } from "@/src/utils/function";
-import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
-import Image from "next/image";
-import React, { useEffect } from "react";
-import { PrimaryButton } from "../button/button";
-import TinyBarChart from "../charts/bars/charts";
-import { PrimaryInput } from "../inputs/input";
-import Modal, { useModal } from "../modals/modal";
-import Select from "../select/select";
+import { useDataQueries } from '@/src/hooks/useDataQueries';
+import { addCommasToNumber, classNames } from '@/src/utils/function';
+import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
+import Image from 'next/image';
+import React, { useEffect } from 'react';
+import { PrimaryButton } from '../button/button';
+import TinyBarChart from '../charts/bars/charts';
+import { PrimaryInput } from '../inputs/input';
+import Modal, { useModal } from '../modals/modal';
+import Select from '../select/select';
+import { useGetMerchantDetails } from '@/src/hooks/dashboardQueries/useMerchant';
+import Spinner from '../spinner';
+import { useGetAccountByReference } from '@/src/hooks/dashboardQueries/useAccounts';
 
 interface CardProps {
-  variant?: "chairman" | "admin" | "merchant";
+  variant?: 'chairman' | 'admin' | 'merchant';
   styles?: string;
   tag?: string | number;
   tagSecondary?: string;
@@ -51,21 +54,21 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
   return (
     <div
       className={`w-full relative ${
-        color ? color : "bg-transparent"
+        color ? color : 'bg-transparent'
       }  flex flex-col items-start font-manrope justify-between  p-4 ${
-        styles ? styles : "min-h-[140.03px] "
+        styles ? styles : 'min-h-[140.03px] '
       }   rounded-[7.4px] border-[0.74px] border-green`}
     >
       <div
         className={` ${
-          tagColor ? tagColor : "text-green"
+          tagColor ? tagColor : 'text-green'
         } font-medium text-[14.8px] leading-[20.22px]`}
       >
         {tag}
       </div>
       <div
         className={`font-manrope font-bold text-[23.68px] leading-[32.5px] mt-4 ${
-          amountColor ? amountColor : "text-text-black"
+          amountColor ? amountColor : 'text-text-black'
         }`}
       >
         {isMoney && currency} {addCommasToNumber(amount)}
@@ -74,7 +77,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         <>
           <div
             className={` ${
-              tagColor ? tagColor : "text-green"
+              tagColor ? tagColor : 'text-green'
             } font-medium text-[14.8px] leading-[20.22px]`}
           >
             {tagSecondary}
@@ -82,7 +85,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           {amountSecondary && (
             <div
               className={`font-manrope font-bold text-[23.68px] leading-[32.5px] ${
-                amountColor ? amountColor : "text-text-black"
+                amountColor ? amountColor : 'text-text-black'
               }`}
             >
               {isMoney && currency} {addCommasToNumber(amountSecondary)}
@@ -94,8 +97,8 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         <p
           className={classNames(
             dateColor,
-            uData && xLabels ? "py-4" : "pt-4",
-            "text-text-black"
+            uData && xLabels ? 'py-4' : 'pt-4',
+            'text-text-black'
           )}
         >
           {date}
@@ -107,8 +110,8 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
       {icon && (
         <Image
           className={classNames(
-            amount <= 0 ? "saturate-0" : "",
-            "flex h-auto w-auto flex-col absolute right-[10px] top-[30px] mt-4"
+            amount <= 0 ? 'saturate-0' : '',
+            'flex h-auto w-auto flex-col absolute right-[10px] top-[30px] mt-4'
           )}
           alt="icon"
           src={icon}
@@ -120,7 +123,15 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
 
 export const TaxAction = () => {
   const { isOpen, openModal, closeModal } = useModal();
-  return (
+  const { data: merchantDetails, isLoading: isLoadingDetails } =
+    useGetMerchantDetails();
+  const { data, isLoading } = useGetAccountByReference(
+    merchantDetails?.merchant?.account_reference
+  );
+  console.log({ merchantDetails, data });
+  return isLoading || isLoadingDetails ? (
+    <Spinner />
+  ) : (
     <div>
       <div className="flex gap-8 items-start w-full">
         <div className="flex flex-col flex-1 gap-8 p-6">
@@ -141,7 +152,9 @@ export const TaxAction = () => {
               <p className="font-manrope text-sm font-normal ">
                 Wallet Balance
               </p>
-              <p className="text-3xl font-bold">$0.00</p>
+              <p className="text-3xl font-bold">
+                ₦ {addCommasToNumber(data?.account?.balance)}
+              </p>
             </div>
 
             <div className="flex justify-between gap-6 w-full items-center">
@@ -172,7 +185,9 @@ export const TaxAction = () => {
               <p className="font-manrope text-sm font-normal ">
                 Wallet Balance
               </p>
-              <p className="text-3xl font-bold">$0.00</p>
+              <p className="text-3xl font-bold">
+                ₦ {addCommasToNumber(data?.account?.balance)}
+              </p>
             </div>
 
             <div className="flex justify-between gap-6 w-full items-center">
@@ -207,18 +222,18 @@ const PayCard = ({
   isOpen: boolean;
 }) => {
   const options = [
-    { label: "January", value: "January" },
-    { label: "Feburary", value: "Feburary" },
-    { label: "March", value: "March" },
-    { label: "April", value: "April" },
-    { label: "May", value: "May" },
-    { label: "June", value: "June" },
-    { label: "July", value: "July" },
-    { label: "August", value: "August" },
-    { label: "September", value: "September" },
-    { label: "October", value: "October" },
-    { label: "November", value: "November" },
-    { label: "December", value: "December" },
+    { label: 'January', value: 'January' },
+    { label: 'Feburary', value: 'Feburary' },
+    { label: 'March', value: 'March' },
+    { label: 'April', value: 'April' },
+    { label: 'May', value: 'May' },
+    { label: 'June', value: 'June' },
+    { label: 'July', value: 'July' },
+    { label: 'August', value: 'August' },
+    { label: 'September', value: 'September' },
+    { label: 'October', value: 'October' },
+    { label: 'November', value: 'November' },
+    { label: 'December', value: 'December' },
   ];
   const { bankList, bankDetails } = useDataQueries();
   const bankOptions =
@@ -228,15 +243,18 @@ const PayCard = ({
     })) || [];
   const initialValues = {
     account_details: {
-      account_name: "",
-      account_number: "",
-      bank: null,
+      account_name: '',
+      account_number: '',
+      bank: {
+        code: '',
+        name: '',
+      },
     },
     amount: 0,
   };
   const formik = useFormik({
     initialValues,
-    validationSchema: "",
+    validationSchema: '',
     onSubmit: (values) => {
       // handleSubmit(values);
     },
@@ -267,7 +285,7 @@ const PayCard = ({
             }
           },
           onError: (error) => {
-            console.error("API error:", error);
+            console.error('API error:', error);
             formik.setFieldError(`account_details.account_name`, error.message);
           },
         }
@@ -276,13 +294,13 @@ const PayCard = ({
   }, [formik.values.account_details]);
 
   return (
-    <div className="bg-white h-[70%] w-[70%] flex-col gap-5 justify-center flex rounded-lg p-12">
+    <div className="bg-white h-auto w-[70%] flex-col gap-5 justify-center flex rounded-lg p-12">
       <div className="mb-16 items-center justify-between flex relative h-auto">
         <button
           onClick={() => closeModal()}
           className="w-[35.66px] rounded-full items-center text-center text-md h-[35.66px] bg-[#333333] text-white font-[500]"
         >
-          {!isOpen ? ">" : "<"}
+          {!isOpen ? '>' : '<'}
         </button>
         <button
           onClick={() => closeModal()}
@@ -335,12 +353,12 @@ const PayCard = ({
                 label="Account Number"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
           <div className="flex w-fit border-green rounded-lg text-green border-[2px] p-4 font-normal text-sm font-manrope">
-            Recipient Name: {formik.values.account_details.account_name ?? ""}
+            Recipient Name: {formik.values.account_details.account_name ?? ''}
           </div>
           <Field name="amount">
             {({ meta }: FieldProps) => (
@@ -353,7 +371,7 @@ const PayCard = ({
                 value={formik.values.amount}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
