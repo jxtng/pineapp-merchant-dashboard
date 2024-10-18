@@ -116,7 +116,7 @@ export const ReservationPreview = ({
   setShowPreview: (x: boolean) => void;
   filterOption: any;
   isLoading: boolean;
-  handlePay: (x: string) => void;
+  handlePay: (x: string, y: number) => void;
 }) => {
   const [makePayment, setMakePayment] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState('');
@@ -238,9 +238,11 @@ export const ReservationPreview = ({
 
           <PrimaryButton
             onClick={() =>
-              makePayment ? handlePay(paymentMethod) : setMakePayment(true)
+              makePayment
+                ? handlePay(paymentMethod, total)
+                : setMakePayment(true)
             }
-            disabled={makePayment && !paymentMethod}
+            disabled={(makePayment && !paymentMethod) || isLoading}
           >
             {makePayment ? 'Process Transaction' : 'Make Payment'}
           </PrimaryButton>

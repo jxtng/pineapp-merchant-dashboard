@@ -87,7 +87,7 @@ function NewOrder({}: Props) {
   const handleScan = (item: string) => {
     handleModalClose();
     singleMerchantProduct
-      .mutateAsync('66f94dea42378f73cb278769')
+      .mutateAsync(item)
       .then((item) => handleItemClick(item.product))
       .catch((err) => console.log(err));
   };

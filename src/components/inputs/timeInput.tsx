@@ -24,8 +24,8 @@ const TimeInput: React.FC<TimeInputProps> = ({
 }) => {
   const generateTimeOptions = (minTime: string, maxTime: string) => {
     const options: Record<string, string>[] = [];
-    const [minHour, minMinute] = minTime.split(':').map(Number);
-    const [maxHour, maxMinute] = maxTime.split(':').map(Number);
+    const minHour = Number(minTime?.split(':')[0]);
+    const [maxHour, maxMinute] = maxTime?.split(':').map(Number);
 
     for (let hour = minHour; hour <= maxHour; hour++) {
       for (let minute = 0; minute < 60; minute += 60) {

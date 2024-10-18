@@ -2,8 +2,14 @@
 import reserverImg from '@/src/assets/dashboardIcons/reserved.svg';
 import { PrimaryButton } from '@/src/components/button/button';
 import ReservationCards from '@/src/components/statCards/reservationCards';
+import { useSingleReservation } from '@/src/hooks/dashboardQueries/reservationQueries';
 import Image from 'next/image';
+import { useParams } from 'next/navigation';
+
 function Booked() {
+  const { id } = useParams();
+  const { data, isLoading } = useSingleReservation(id as string);
+  console.log({ data, isLoading });
   const handleRowSelect = (selectedRows: any[]) => {
     // console.log('Selected rows:', selectedRows);
   };
