@@ -1,5 +1,5 @@
 import { useDataQueries } from '@/src/hooks/useDataQueries';
-import { addCommasToNumber, classNames } from '@/src/utils/function';
+import { addCommasToNumber, classNames, notify } from '@/src/utils/function';
 import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
 import Image from 'next/image';
 import React, { useEffect } from 'react';
@@ -10,7 +10,11 @@ import Modal, { useModal } from '../modals/modal';
 import Select from '../select/select';
 import { useGetMerchantDetails } from '@/src/hooks/dashboardQueries/useMerchant';
 import Spinner from '../spinner';
-import { useGetAccountByReference } from '@/src/hooks/dashboardQueries/useAccounts';
+import {
+  useAccountsMutations,
+  useGetAccountByReference,
+} from '@/src/hooks/dashboardQueries/useAccounts';
+import { useRouter } from 'next/navigation';
 
 interface CardProps {
   variant?: 'chairman' | 'admin' | 'merchant';
@@ -122,13 +126,14 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
 };
 
 export const TaxAction = () => {
+  const router = useRouter();
   const { isOpen, openModal, closeModal } = useModal();
   const { data: merchantDetails, isLoading: isLoadingDetails } =
     useGetMerchantDetails();
   const { data, isLoading } = useGetAccountByReference(
     merchantDetails?.merchant?.account_reference
   );
-  console.log({ merchantDetails, data });
+
   return isLoading || isLoadingDetails ? (
     <Spinner />
   ) : (
@@ -150,7 +155,7 @@ export const TaxAction = () => {
           >
             <div className=" text-black ">
               <p className="font-manrope text-sm font-normal ">
-                Wallet Balance
+                Total Revenue Generated
               </p>
               <p className="text-3xl font-bold">
                 ₦ {addCommasToNumber(data?.account?.balance)}
@@ -159,6 +164,7 @@ export const TaxAction = () => {
 
             <div className="flex justify-between gap-6 w-full items-center">
               <PrimaryButton
+                onClick={() => router.push('purchase/details')}
                 variant="transparent"
                 className="font-medium mx-12 my-3 text-green lg:h-[3.5rem] h-[3rem] text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center border=white border-[1px]"
               >
@@ -166,7 +172,10 @@ export const TaxAction = () => {
               </PrimaryButton>
             </div>
           </div>
-          <PrimaryButton onClick={() => openModal()} variant="transparent">
+          <PrimaryButton
+            onClick={() => router.push('purchase/tax')}
+            variant="transparent"
+          >
             Pay Purchase tax
           </PrimaryButton>
         </div>
@@ -202,12 +211,21 @@ export const TaxAction = () => {
               </PrimaryButton>
             </div>
           </div>
-          <PrimaryButton variant="transparent">Pay Staff Salary</PrimaryButton>
+          <PrimaryButton
+            variant="transparent"
+            onClick={() => router.push('staff/pay-salary')}
+          >
+            Pay Staff Salary
+          </PrimaryButton>
         </div>
       </div>
       {isOpen && (
         <Modal isOpen={isOpen}>
-          <PayCard closeModal={closeModal} isOpen={isOpen} />
+          <PayCard
+            closeModal={closeModal}
+            isOpen={isOpen}
+            account={data?.account}
+          />
         </Modal>
       )}
     </div>
@@ -217,10 +235,13 @@ export const TaxAction = () => {
 const PayCard = ({
   closeModal,
   isOpen,
+  account,
 }: {
   closeModal: () => void;
   isOpen: boolean;
+  account: any;
 }) => {
+  const { intitateTransfer } = useAccountsMutations();
   const options = [
     { label: 'January', value: 'January' },
     { label: 'Feburary', value: 'Feburary' },
@@ -256,9 +277,23 @@ const PayCard = ({
     initialValues,
     validationSchema: '',
     onSubmit: (values) => {
-      // handleSubmit(values);
+      const amount = 0;
+      if (amount > 100) {
+        intitateTransfer.mutateAsync({
+          from: account?.account_reference,
+          bank_code: values?.account_details?.bank?.code,
+          account_number: values?.account_details?.account_number,
+          amount: Number(values?.amount?.toString()?.replace(/,/g, '')),
+          reference: account?.account_reference,
+        });
+      } else {
+        notify('Amount should be greater than 100', { type: 'error' });
+      }
     },
   });
+  if (intitateTransfer.isSuccess) {
+    closeModal();
+  }
   useEffect(() => {
     if (
       formik.values.account_details &&
@@ -375,7 +410,14 @@ const PayCard = ({
               />
             )}
           </Field>
-          <PrimaryButton variant="green">Proceed</PrimaryButton>
+          <PrimaryButton
+            variant="green"
+            type="submit"
+            disabled={intitateTransfer?.isPending}
+          >
+            {intitateTransfer?.isPending && <Spinner />}
+            Proceed
+          </PrimaryButton>
         </Form>
       </FormikProvider>
     </div>
