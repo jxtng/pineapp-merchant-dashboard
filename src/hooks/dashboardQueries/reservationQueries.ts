@@ -66,6 +66,25 @@ export const useReservationMutations = () => {
     },
   });
 
+  const updateReservationTableOrRoomMutation = useMutation({
+    mutationFn: async ({ _id, ...credentials }: any) => {
+      console.log({ credentials });
+      const response = await api.put(
+        `/merchants/${auth?.merchant}/reservations/${_id}`,
+        credentials
+      );
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: 'error' });
+    },
+    onSuccess: () => {
+      notify('Reservation Updated Successfully', { type: 'success' });
+      queryClient.invalidateQueries({ queryKey: ['singleReservation'] });
+      queryClient.invalidateQueries({ queryKey: ['reservations'] });
+    },
+  });
+
   const updateReservationMutation = useMutation({
     mutationFn: async (credentials: any) => {
       console.log({ credentials });
@@ -84,11 +103,30 @@ export const useReservationMutations = () => {
     },
   });
 
+  const checkinCheckoutCancelReservation = useMutation({
+    mutationFn: async (credentials: any) => {
+      const response = await api.put(
+        `/merchants/${auth?.merchant}/reservations/${credentials?.id}/${credentials?.type}`
+      );
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: 'error' });
+    },
+    onSuccess: () => {
+      notify('Reservation Updated Successfully', { type: 'success' });
+      queryClient.invalidateQueries({ queryKey: ['singleReservation'] });
+      queryClient.invalidateQueries({ queryKey: ['reservations'] });
+    },
+  });
+
   return {
     createCategoryMutation,
     createReservationMutation,
     slotReservableMutation,
     updateReservationMutation,
+    checkinCheckoutCancelReservation,
+    updateReservationTableOrRoomMutation,
   };
 };
 

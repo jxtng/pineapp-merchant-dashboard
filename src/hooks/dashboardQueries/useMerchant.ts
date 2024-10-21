@@ -1,8 +1,10 @@
 import api from '@/src/api/axios';
 import { APIEndpoints } from '@/src/api/endpoints';
 import { MechantCategoryTypes } from '@/src/api/types';
+import { authAtom } from '@/src/store/authAtoms';
 import { notify } from '@/src/utils/function';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 const useMerchantCategory = () => {
   const queryClient = useQueryClient();
@@ -98,4 +100,15 @@ export const useMerchants = (page: number = 1, query: string = '') => {
   });
 
   return { merchants };
+};
+export const useGetMerchantDetails = () => {
+  const auth: any = useAtomValue(authAtom);
+  return useQuery({
+    queryKey: ['merchant', auth?.merchant],
+    queryFn: async () => {
+      const response = await api.get(`/merchants/${auth?.merchant}/`);
+      return response.data;
+    },
+    staleTime: Infinity,
+  });
 };

@@ -1,54 +1,54 @@
-import booking from "@/src/assets/dashboardIcons/booking.svg";
-import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
-import foodIcon from "@/src/assets/dashboardIcons/food-menu.svg";
-import invoice from "@/src/assets/dashboardIcons/invoice.svg";
-import logout from "@/src/assets/dashboardIcons/logout.svg";
-import peopleFill from "@/src/assets/dashboardIcons/people-fill.svg";
-import readyStock from "@/src/assets/dashboardIcons/ready-stock.svg";
-import settingsFill from "@/src/assets/dashboardIcons/settings.svg";
-import teaTime from "@/src/assets/dashboardIcons/tea-time.svg";
-import fileFill from "@/src/assets/dashboardIcons/file.svg";
+import booking from '@/src/assets/dashboardIcons/booking.svg';
+import HomeIcon from '@/src/assets/dashboardIcons/dashboard-fill.svg';
+import foodIcon from '@/src/assets/dashboardIcons/food-menu.svg';
+import invoice from '@/src/assets/dashboardIcons/invoice.svg';
+import logout from '@/src/assets/dashboardIcons/logout.svg';
+import peopleFill from '@/src/assets/dashboardIcons/people-fill.svg';
+import readyStock from '@/src/assets/dashboardIcons/ready-stock.svg';
+import settingsFill from '@/src/assets/dashboardIcons/settings.svg';
+import teaTime from '@/src/assets/dashboardIcons/tea-time.svg';
+import fileFill from '@/src/assets/dashboardIcons/file.svg';
 
 export const adminSidebarLinksList = [
   {
-    title: "Dashboard",
-    href: "/admin",
-    page: "Dashboard",
+    title: 'Dashboard',
+    href: '/admin',
+    page: 'Dashboard',
     icon: HomeIcon,
     divider: true,
   },
   {
-    title: "Products",
-    href: "/admin/products",
-    page: "Menu",
+    title: 'Products',
+    href: '/admin/products',
+    page: 'Menu',
     icon: foodIcon,
     divider: true,
   },
   {
-    title: "Pos Manager",
-    href: "/admin/order",
-    page: "Pos Manager",
+    title: 'Pos Manager',
+    href: '/admin/order',
+    page: 'Pos Manager',
     icon: teaTime,
     divider: true,
   },
   {
-    title: "Inventory Manager",
-    href: "/admin/inventory",
-    page: "Inventory",
+    title: 'Inventory Manager',
+    href: '/admin/inventory',
+    page: 'Inventory',
     icon: readyStock,
     divider: true,
   },
   {
-    title: "Reservation",
-    href: "/admin/reservation",
-    page: "Reservation",
+    title: 'Reservation',
+    href: '/admin/reservation',
+    page: 'Reservation',
     icon: booking,
     divider: true,
   },
   {
-    title: "Staff",
-    href: "/admin/staff",
-    page: "Staff Management",
+    title: 'Staff',
+    href: '/admin/staff',
+    page: 'Staff Management',
     icon: peopleFill,
     divider: true,
   },
@@ -60,15 +60,15 @@ export const adminSidebarLinksList = [
     divider: true,
   },
   {
-    title: "Settings",
-    href: "/admin/settings",
+    title: 'Settings',
+    href: '/admin/settings',
     icon: settingsFill,
-    page: "Settings",
+    page: 'Settings',
     divider: false,
   },
   {
-    title: "Logout",
-    href: "#",
+    title: 'Logout',
+    href: '#',
     icon: logout,
     divider: false,
   },
@@ -76,38 +76,37 @@ export const adminSidebarLinksList = [
 
 export const merchantSidebarLinksList = [
   {
-    title: "Dashboard",
-    href: "/merchant",
-    page: "Dashboard",
+    title: 'Dashboard',
+    href: '/merchant',
+    page: 'Dashboard',
     icon: HomeIcon,
     divider: true,
   },
   {
-    title: "Inventory Manager",
-    href: "/merchant/stock",
-    page: "Inventory Manager",
+    title: 'Inventory Manager',
+    href: '/merchant/stock',
+    page: 'Inventory Manager',
     icon: foodIcon,
     divider: true,
   },
   {
-    title: "e-Invoice",
-    href: "/merchant/e-invoice",
-    page: "e-Invoice",
+    title: 'e-Invoice',
+    href: '/merchant/e-invoice',
+    page: 'e-Invoice',
     icon: invoice,
     divider: true,
   },
   {
-    title: "Wallet & Payments",
-    href: "/merchant/purchase",
-
-    page: "",
+    title: 'Wallet & Payments',
+    href: '/merchant/purchase',
+    page: 'Wallet and Payment',
     icon: readyStock,
     divider: true,
   },
   {
-    title: "Staff",
-    href: "/merchant/staff",
-    page: "Staff",
+    title: 'Staff',
+    href: '/merchant/staff',
+    page: 'Staff',
     icon: peopleFill,
     divider: true,
   },
@@ -119,15 +118,15 @@ export const merchantSidebarLinksList = [
     divider: true,
   },
   {
-    title: "Settings",
-    href: "/merchant/settings",
-    page: "Settings",
+    title: 'Settings',
+    href: '/merchant/settings',
+    page: 'Settings',
     icon: settingsFill,
     divider: false,
   },
   {
-    title: "Logout",
-    href: "#",
+    title: 'Logout',
+    href: '#',
     icon: logout,
     divider: false,
   },

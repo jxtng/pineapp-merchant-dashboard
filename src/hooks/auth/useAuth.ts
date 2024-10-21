@@ -20,7 +20,6 @@ const useAuth = () => {
     registerMutation,
     loginMutation,
     verifyMutation,
-    logoutMutation,
     onBoardingMutation,
   } = useAuthQueries();
 

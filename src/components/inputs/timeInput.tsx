@@ -10,6 +10,7 @@ interface TimeInputProps {
   label: string;
   error: string;
   placeholder: string;
+  disabled: boolean;
 }
 
 const TimeInput: React.FC<TimeInputProps> = ({
@@ -21,6 +22,7 @@ const TimeInput: React.FC<TimeInputProps> = ({
   label,
   error,
   placeholder,
+  disabled,
 }) => {
   const generateTimeOptions = (minTime: string, maxTime: string) => {
     const options: Record<string, string>[] = [];
@@ -55,6 +57,7 @@ const TimeInput: React.FC<TimeInputProps> = ({
       value={value}
       onSelect={(val: { label: string }) => onChange(val.label)}
       error={error}
+      disabled={disabled}
     />
   );
 };
