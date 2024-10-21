@@ -3,16 +3,22 @@ import useInventoryQueries from '@/src/hooks/dashboardQueries/inventoryQueries';
 import useOrderQueries from '@/src/hooks/dashboardQueries/orderQueries';
 import { authAtom } from '@/src/store/authAtoms';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { classNames, formatIsoDate, formattedDate } from '@/src/utils/function';
+import {
+  classNames,
+  formatIsoDate,
+  formattedDate,
+  notify,
+} from '@/src/utils/function';
 import { useAtomValue, useSetAtom } from 'jotai';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { FaPen, FaTrash } from 'react-icons/fa';
 import ActionsStatusModal from '../modals/ActionStatusModal';
 import DeleteModal from '../modals/DeleteModal';
 import Spinner from '../spinner';
 import { stIcons } from '@/src/assets/icons';
 import useUserProfile from '@/src/hooks/dashboardQueries/useSettings';
+import usePayWithMonify from '@/src/hooks/usePayWithMonify';
 
 // "PENDING" | "PAID" | "READY" | "COMPLETED" | "CANCELED";
 type OrderItems = {
@@ -491,76 +497,51 @@ const cardDetails = [
 ];
 
 export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
-  console.log({ orderItems });
   const { user } = useUserProfile();
+  const payWithMonify = usePayWithMonify();
   const [paymentMethod, setPaymentMethod] = useState('');
   const auth: any = useAtomValue(authAtom);
-  console.log({ user, auth });
-  const { createOrder, payOrder } = useOrderQueries();
+  const { payOrder } = useOrderQueries();
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
 
-  useEffect(() => {
-    const loadMonnifySDK = () => {
-      const script = document.createElement('script');
-      script.src = 'https://sdk.monnify.com/plugin/monnify.js';
-      script.async = true;
-      script.onload = () => {
-        console.log('Monnify SDK loaded');
-      };
-      document.body.appendChild(script);
-    };
-
-    // Call the function to load the script
-    loadMonnifySDK();
-  }, []);
-
   const payWithMonnify = (values: any) => {
-    if (window.MonnifySDK) {
-      window.MonnifySDK.initialize({
-        amount: orderItems?.sub_total + orderItems?.tax ?? 0,
-        currency: 'NGN',
+    payWithMonify({
+      amount: orderItems?.sub_total + orderItems?.tax ?? 0,
+      currency: 'NGN',
+      reference: String(new Date().getTime()),
+      customerFullName: orderItems?.customer_name,
+      customerEmail: user?.data?.email ?? `${orderItems.order_id}@merchant.com`,
+      apiKey: 'MK_TEST_7WYUDA06P0',
+      contractCode: '4935116289',
+      paymentDescription: `${
+        orderItems?.sub_total + orderItems?.tax
+      } paid for order #${orderItems.order_id}`,
+      metadata: {
         reference: orderItems.order_id,
-        customerFullName: orderItems?.customer_name,
-        customerEmail:
-          user?.data?.email ?? `${orderItems.order_id}@merchant.com`,
-        apiKey: 'MK_TEST_7WYUDA06P0',
-        contractCode: '4935116289',
-        paymentDescription: `${
+        order_id: orderItems.order_id,
+        merchant_id: auth?.merchant,
+        payment_description: `${
           orderItems?.sub_total + orderItems?.tax
         } paid for order #${orderItems.order_id}`,
-        metadata: {
-          reference: orderItems.order_id,
-          order_id: orderItems.order_id,
-          merchant_id: auth?._id,
-          payment_description: `${
-            orderItems?.sub_total + orderItems?.tax
-          } paid for order #${orderItems.order_id}`,
-        },
-        onLoadStart: () => {
-          console.log('loading has started');
-        },
-        onLoadComplete: () => {
-          console.log('SDK is UP');
-        },
-        onComplete: (response: any) => {
-          // Handle transaction completion
-          console.log('Transaction complete:', response);
-          if (response.status === 'SUCCESS') {
-            payOrder.mutateAsync(values).then(() => setOpensideBar(false));
-          }
-        },
-        onClose: (data: any) => {
-          // Handle modal close
-          console.log('Payment modal closed:', data);
-        },
-      });
-    } else {
-      console.error('Monnify SDK not loaded');
-    }
+      },
+      onComplete: (response: any) => {
+        if (response.status === 'FAILED') {
+          notify('Payment failed, please try again later', {
+            type: 'error',
+            duration: 3000,
+          });
+        }
+        if (response.status === 'SUCCESS') {
+          notify(
+            'Payment Sent successfully, Continue with your activities, comeback a little later to view your updated status',
+            { type: 'success', duration: 6000 }
+          );
+        }
+      },
+    });
   };
 
   const processPayOrder = () => {
-    console.log(orderItems);
     const values = {
       transaction_id: orderItems.order_id,
       payment_method: paymentMethod === 'Cash' ? 'CASH' : 'CARD',
@@ -574,7 +555,6 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
       }
     } catch (error) {}
   };
-  // console.log("PayTicket component rendered with:", orderItems);
 
   return (
     <div className="w-full px-3 bg-[#008B4D] font-manrope rounded-[10px] py-4">

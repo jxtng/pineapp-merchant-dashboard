@@ -63,38 +63,6 @@ export interface OnboardingFormData {
   number_of_staff: string;
 }
 
-// curl --request POST \
-//   --url https://purchase-tax-backend-c4ab.onrender.com/api/v1/merchants \
-//   --header 'Content-Type: application/json' \
-//   --data '{
-//   "name": "",
-//   "category": "",
-//   "location": "",
-//   "cac": "",
-//   "tin": "",
-//   "business_phone": "",
-//   "business_email": "",
-//   "account_details": [
-//     {
-//       "account_name": "",
-//       "bank": "",
-//       "account_number": 1
-//     }
-//   ],
-//   "work_period": {
-//     "day_from": "",
-//     "day_to": "",
-//     "open_time": "",
-//     "close_time": ""
-//   },
-//   "products": [
-//     {
-//       "name": "",
-//       "_id": ""
-//     }
-//   ]
-// }'
-
 export interface FormErrors {
   account_details?: BankErrors[];
   name?: string;

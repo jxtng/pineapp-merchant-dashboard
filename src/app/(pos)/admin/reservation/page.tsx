@@ -17,6 +17,7 @@ import {
   useSearchReservations,
 } from '@/src/hooks/dashboardQueries/reservationQueries';
 import { useMerchantProfile } from '@/src/hooks/dashboardQueries/useSettings';
+import { useOnClickOutside } from '@/src/hooks/useClickoutside';
 import useDebounce from '@/src/hooks/useDebounce';
 import { sidebarOptionAtom } from '@/src/store/uiAtoms';
 import {
@@ -25,10 +26,11 @@ import {
   transformReservationToEvent,
 } from '@/src/utils/function';
 import { useSetAtom } from 'jotai';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 function Reservation() {
   const [open, setOpen] = useState<boolean>(false);
+  const [showOptions, setShowOptions] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState('');
   const [sideBarItems, setSideBarItems] = useState('');
   const [selectedReservable, setSelectedReservable] = useState(null);
@@ -44,9 +46,12 @@ function Reservation() {
     date.toISOString(),
     filterOption?._id
   );
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  useOnClickOutside(dropdownRef, () => {
+    setShowOptions(false);
+  });
   const { data: results, isLoading: isLoadingSearch } =
     useSearchReservations(debouncedInputValue);
-  console.log({ reservations, results });
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const handleClose = () => {
     setOpensideBar(false);
@@ -63,13 +68,13 @@ function Reservation() {
     }
   }, [categories, activeView]);
   const handleEditReservable = (reservable: any) => {
-    console.log({ reservable });
     setSelectedReservable(reservable);
     setSideBarItems(
       reservable.type === 'table' ? 'Slot /Table /Space' : 'Room Details'
     );
     setOpensideBar(true);
   };
+  console.log({ results });
   return (
     <div className="flex flex-col items-start">
       <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xxl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
@@ -154,18 +159,18 @@ function Reservation() {
               type="search"
               disabled={categories?.length === 0}
               className="h-[52px] w-full px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
-              onChange={(e) => setInputValue(e.target.value)}
+              onChange={(e) => {
+                setInputValue(e.target.value);
+              }}
+              onClick={() => setShowOptions(true)}
             />
-            {debouncedInputValue && (
-              <div className="px-1 absolute -bottom-6 left-0 w-full">
+            {showOptions && (
+              <div
+                className="px-1 absolute top-full -bottom-6 left-0 w-full z-10"
+                ref={dropdownRef}
+              >
                 <div className=" bg-white drop-shadow px-3 py-10 rounded-xl">
-                  {isLoadingSearch ? (
-                    <Spinner />
-                  ) : (
-                    <pre className="whitespace-pre-line">
-                      handle Close me to here for it duk
-                    </pre>
-                  )}
+                  {isLoadingSearch ? <Spinner /> : <Empty />}
                 </div>
               </div>
             )}

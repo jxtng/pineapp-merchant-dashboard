@@ -1,16 +1,23 @@
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { addCommasToNumber, classNames } from "@/src/utils/function";
-import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
-import Image from "next/image";
-import React, { useEffect } from "react";
-import { PrimaryButton } from "../button/button";
-import TinyBarChart from "../charts/bars/charts";
-import { PrimaryInput } from "../inputs/input";
-import Modal, { useModal } from "../modals/modal";
-import Select from "../select/select";
+import { useDataQueries } from '@/src/hooks/useDataQueries';
+import { addCommasToNumber, classNames, notify } from '@/src/utils/function';
+import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
+import Image from 'next/image';
+import React, { useEffect } from 'react';
+import { PrimaryButton } from '../button/button';
+import TinyBarChart from '../charts/bars/charts';
+import { PrimaryInput } from '../inputs/input';
+import Modal, { useModal } from '../modals/modal';
+import Select from '../select/select';
+import { useGetMerchantDetails } from '@/src/hooks/dashboardQueries/useMerchant';
+import Spinner from '../spinner';
+import {
+  useAccountsMutations,
+  useGetAccountByReference,
+} from '@/src/hooks/dashboardQueries/useAccounts';
+import { useRouter } from 'next/navigation';
 
 interface CardProps {
-  variant?: "chairman" | "admin" | "merchant";
+  variant?: 'chairman' | 'admin' | 'merchant';
   styles?: string;
   tag?: string | number;
   tagSecondary?: string;
@@ -51,21 +58,21 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
   return (
     <div
       className={`w-full relative ${
-        color ? color : "bg-transparent"
+        color ? color : 'bg-transparent'
       }  flex flex-col items-start font-manrope justify-between  p-4 ${
-        styles ? styles : "min-h-[140.03px] "
+        styles ? styles : 'min-h-[140.03px] '
       }   rounded-[7.4px] border-[0.74px] border-green`}
     >
       <div
         className={` ${
-          tagColor ? tagColor : "text-green"
+          tagColor ? tagColor : 'text-green'
         } font-medium text-[14.8px] leading-[20.22px]`}
       >
         {tag}
       </div>
       <div
         className={`font-manrope font-bold text-[23.68px] leading-[32.5px] mt-4 ${
-          amountColor ? amountColor : "text-text-black"
+          amountColor ? amountColor : 'text-text-black'
         }`}
       >
         {isMoney && currency} {addCommasToNumber(amount)}
@@ -74,7 +81,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         <>
           <div
             className={` ${
-              tagColor ? tagColor : "text-green"
+              tagColor ? tagColor : 'text-green'
             } font-medium text-[14.8px] leading-[20.22px]`}
           >
             {tagSecondary}
@@ -82,7 +89,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           {amountSecondary && (
             <div
               className={`font-manrope font-bold text-[23.68px] leading-[32.5px] ${
-                amountColor ? amountColor : "text-text-black"
+                amountColor ? amountColor : 'text-text-black'
               }`}
             >
               {isMoney && currency} {addCommasToNumber(amountSecondary)}
@@ -94,8 +101,8 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         <p
           className={classNames(
             dateColor,
-            uData && xLabels ? "py-4" : "pt-4",
-            "text-text-black"
+            uData && xLabels ? 'py-4' : 'pt-4',
+            'text-text-black'
           )}
         >
           {date}
@@ -107,8 +114,8 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
       {icon && (
         <Image
           className={classNames(
-            amount <= 0 ? "saturate-0" : "",
-            "flex h-auto w-auto flex-col absolute right-[10px] top-[30px] mt-4"
+            amount <= 0 ? 'saturate-0' : '',
+            'flex h-auto w-auto flex-col absolute right-[10px] top-[30px] mt-4'
           )}
           alt="icon"
           src={icon}
@@ -119,8 +126,17 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
 };
 
 export const TaxAction = () => {
+  const router = useRouter();
   const { isOpen, openModal, closeModal } = useModal();
-  return (
+  const { data: merchantDetails, isLoading: isLoadingDetails } =
+    useGetMerchantDetails();
+  const { data, isLoading } = useGetAccountByReference(
+    merchantDetails?.merchant?.account_reference
+  );
+
+  return isLoading || isLoadingDetails ? (
+    <Spinner />
+  ) : (
     <div>
       <div className="flex gap-8 items-start w-full">
         <div className="flex flex-col flex-1 gap-8 p-6">
@@ -139,13 +155,16 @@ export const TaxAction = () => {
           >
             <div className=" text-black ">
               <p className="font-manrope text-sm font-normal ">
-                Wallet Balance
+                Total Revenue Generated
               </p>
-              <p className="text-3xl font-bold">$0.00</p>
+              <p className="text-3xl font-bold">
+                ₦ {addCommasToNumber(data?.account?.balance)}
+              </p>
             </div>
 
             <div className="flex justify-between gap-6 w-full items-center">
               <PrimaryButton
+                onClick={() => router.push('purchase/details')}
                 variant="transparent"
                 className="font-medium mx-12 my-3 text-green lg:h-[3.5rem] h-[3rem] text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center border=white border-[1px]"
               >
@@ -153,7 +172,10 @@ export const TaxAction = () => {
               </PrimaryButton>
             </div>
           </div>
-          <PrimaryButton onClick={() => openModal()} variant="transparent">
+          <PrimaryButton
+            onClick={() => router.push('purchase/tax')}
+            variant="transparent"
+          >
             Pay Purchase tax
           </PrimaryButton>
         </div>
@@ -172,7 +194,9 @@ export const TaxAction = () => {
               <p className="font-manrope text-sm font-normal ">
                 Wallet Balance
               </p>
-              <p className="text-3xl font-bold">$0.00</p>
+              <p className="text-3xl font-bold">
+                ₦ {addCommasToNumber(data?.account?.balance)}
+              </p>
             </div>
 
             <div className="flex justify-between gap-6 w-full items-center">
@@ -187,12 +211,21 @@ export const TaxAction = () => {
               </PrimaryButton>
             </div>
           </div>
-          <PrimaryButton variant="transparent">Pay Staff Salary</PrimaryButton>
+          <PrimaryButton
+            variant="transparent"
+            onClick={() => router.push('staff/pay-salary')}
+          >
+            Pay Staff Salary
+          </PrimaryButton>
         </div>
       </div>
       {isOpen && (
         <Modal isOpen={isOpen}>
-          <PayCard closeModal={closeModal} isOpen={isOpen} />
+          <PayCard
+            closeModal={closeModal}
+            isOpen={isOpen}
+            account={data?.account}
+          />
         </Modal>
       )}
     </div>
@@ -202,23 +235,26 @@ export const TaxAction = () => {
 const PayCard = ({
   closeModal,
   isOpen,
+  account,
 }: {
   closeModal: () => void;
   isOpen: boolean;
+  account: any;
 }) => {
+  const { intitateTransfer } = useAccountsMutations();
   const options = [
-    { label: "January", value: "January" },
-    { label: "Feburary", value: "Feburary" },
-    { label: "March", value: "March" },
-    { label: "April", value: "April" },
-    { label: "May", value: "May" },
-    { label: "June", value: "June" },
-    { label: "July", value: "July" },
-    { label: "August", value: "August" },
-    { label: "September", value: "September" },
-    { label: "October", value: "October" },
-    { label: "November", value: "November" },
-    { label: "December", value: "December" },
+    { label: 'January', value: 'January' },
+    { label: 'Feburary', value: 'Feburary' },
+    { label: 'March', value: 'March' },
+    { label: 'April', value: 'April' },
+    { label: 'May', value: 'May' },
+    { label: 'June', value: 'June' },
+    { label: 'July', value: 'July' },
+    { label: 'August', value: 'August' },
+    { label: 'September', value: 'September' },
+    { label: 'October', value: 'October' },
+    { label: 'November', value: 'November' },
+    { label: 'December', value: 'December' },
   ];
   const { bankList, bankDetails } = useDataQueries();
   const bankOptions =
@@ -228,19 +264,36 @@ const PayCard = ({
     })) || [];
   const initialValues = {
     account_details: {
-      account_name: "",
-      account_number: "",
-      bank: null,
+      account_name: '',
+      account_number: '',
+      bank: {
+        code: '',
+        name: '',
+      },
     },
     amount: 0,
   };
   const formik = useFormik({
     initialValues,
-    validationSchema: "",
+    validationSchema: '',
     onSubmit: (values) => {
-      // handleSubmit(values);
+      const amount = 0;
+      if (amount > 100) {
+        intitateTransfer.mutateAsync({
+          from: account?.account_reference,
+          bank_code: values?.account_details?.bank?.code,
+          account_number: values?.account_details?.account_number,
+          amount: Number(values?.amount?.toString()?.replace(/,/g, '')),
+          reference: account?.account_reference,
+        });
+      } else {
+        notify('Amount should be greater than 100', { type: 'error' });
+      }
     },
   });
+  if (intitateTransfer.isSuccess) {
+    closeModal();
+  }
   useEffect(() => {
     if (
       formik.values.account_details &&
@@ -267,7 +320,7 @@ const PayCard = ({
             }
           },
           onError: (error) => {
-            console.error("API error:", error);
+            console.error('API error:', error);
             formik.setFieldError(`account_details.account_name`, error.message);
           },
         }
@@ -276,13 +329,13 @@ const PayCard = ({
   }, [formik.values.account_details]);
 
   return (
-    <div className="bg-white h-[70%] w-[70%] flex-col gap-5 justify-center flex rounded-lg p-12">
+    <div className="bg-white h-auto w-[70%] flex-col gap-5 justify-center flex rounded-lg p-12">
       <div className="mb-16 items-center justify-between flex relative h-auto">
         <button
           onClick={() => closeModal()}
           className="w-[35.66px] rounded-full items-center text-center text-md h-[35.66px] bg-[#333333] text-white font-[500]"
         >
-          {!isOpen ? ">" : "<"}
+          {!isOpen ? '>' : '<'}
         </button>
         <button
           onClick={() => closeModal()}
@@ -335,12 +388,12 @@ const PayCard = ({
                 label="Account Number"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
           <div className="flex w-fit border-green rounded-lg text-green border-[2px] p-4 font-normal text-sm font-manrope">
-            Recipient Name: {formik.values.account_details.account_name ?? ""}
+            Recipient Name: {formik.values.account_details.account_name ?? ''}
           </div>
           <Field name="amount">
             {({ meta }: FieldProps) => (
@@ -353,11 +406,18 @@ const PayCard = ({
                 value={formik.values.amount}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
-          <PrimaryButton variant="green">Proceed</PrimaryButton>
+          <PrimaryButton
+            variant="green"
+            type="submit"
+            disabled={intitateTransfer?.isPending}
+          >
+            {intitateTransfer?.isPending && <Spinner />}
+            Proceed
+          </PrimaryButton>
         </Form>
       </FormikProvider>
     </div>
