@@ -253,6 +253,47 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
       </div>
       <div className="flex p-3 flex-col items-start justify-start w-full ">
         <p className="w-full text-start items-start my-3 font-manrope font-[700] text-[#050404] text-[20px] leading-[27.31px]">
+          Identification Details
+        </p>
+        <div className="grid w-full lg:grid-cols-2 gap-3">
+          <div className="w-full flex-col flex">
+            <PrimaryInput
+              variant="coloured"
+              name="nin"
+              label="NIN Number"
+              placeholder="nin"
+              type="number"
+              value={values.nin}
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {touched.nin && errors.nin && (
+              <div className="text-[#D0342C] font-[400] text-[14px]">
+                {errors.nin}
+              </div>
+            )}
+          </div>
+          <div className="w-full flex-col flex">
+            <PrimaryInput
+              variant="coloured"
+              name="bvn"
+              label="BVN Number"
+              placeholder="bvn number"
+              type="number"
+              value={values.bvn}
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {touched.bvn && errors.bvn && (
+              <div className="text-[#D0342C] font-[400] text-[14px]">
+                {errors.bvn}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="flex p-3 flex-col items-start justify-start w-full ">
+        <p className="w-full text-start items-start my-3 font-manrope font-[700] text-[#050404] text-[20px] leading-[27.31px]">
           Business Working Days
         </p>
         <div className="grid w-full lg:grid-cols-2 gap-3">

@@ -12,6 +12,7 @@ import { useState } from "react";
 import ImageUploader from "../../imageUpload/imageUpload";
 import Spinner from "../../spinner";
 import Toggle from "../../toggle/toggle";
+import ColorWheelComponent from "../../wheel/colorWheel";
 type Props = {};
 
 export default function Business({}: Props) {
@@ -114,36 +115,37 @@ export default function Business({}: Props) {
                     checked={toggle}
                   />
                   {toggle && (
-                    <div>
-                      <Wheel
-                        color={hsva}
-                        onChange={(color) =>
-                          setHsva({ ...hsva, ...color.hsva })
-                        }
-                      />
-                      <input
-                        type="range"
-                        min="0"
-                        max="100"
-                        value={dragValue}
-                        onChange={(e: any) => handleFirstDrag(e.target.value)}
-                        style={{
-                          background: hsvaToHex({ ...hsva, h: dragValue }),
-                        }}
-                        className="mt-4 w-full"
-                      />
-                      <input
-                        type="range"
-                        min="0"
-                        max="100"
-                        value={dragValue2}
-                        onChange={(e: any) => handleSecondDrag(e.target.value)}
-                        className="mt-4 w-full"
-                        style={{
-                          background: hsvaToHex({ ...hsva, s: dragValue2 }),
-                        }}
-                      />
-                    </div>
+                    // <div>
+                    //   <Wheel
+                    //     color={hsva}
+                    //     onChange={(color) =>
+                    //       setHsva({ ...hsva, ...color.hsva })
+                    //     }
+                    //   />
+                    //   <input
+                    //     type="range"
+                    //     min="0"
+                    //     max="100"
+                    //     value={dragValue}
+                    //     onChange={(e: any) => handleFirstDrag(e.target.value)}
+                    //     style={{
+                    //       background: hsvaToHex({ ...hsva, h: dragValue }),
+                    //     }}
+                    //     className="mt-4 w-full"
+                    //   />
+                    //   <input
+                    //     type="range"
+                    //     min="0"
+                    //     max="100"
+                    //     value={dragValue2}
+                    //     onChange={(e: any) => handleSecondDrag(e.target.value)}
+                    //     className="mt-4 w-full"
+                    //     style={{
+                    //       background: hsvaToHex({ ...hsva, s: dragValue2 }),
+                    //     }}
+                    //   />
+                    // </div>
+                    <ColorWheelComponent/>
                   )}
                 </div>
                 <div className="flex flex-col mt-[20px] items-start justify-start gap-3">

@@ -10,13 +10,13 @@ import { FaCheck } from 'react-icons/fa6';
 import OTPInput from 'react-otp-input';
 
 export default function Test() {
-  const { phoneNumber, view, OTP, router, handleOtpChange, handleVerify } =
+  const { phoneNumber, email, view, OTP, router, handleOtpChange, handleVerify } =
     useAuth();
 
   return view === 'main' ? (
     <AuthLayout title="Verify Phone Number">
       <p className="mb-6 text-[#10375C]">
-        Input Code sent to {phoneNumber.substring(0, 3)} ********
+        Input Code sent to {phoneNumber.substring(0, 3)} ******** <br/> and <br /> {email.substring(0,3)} ******.com
       </p>
       <div className="flex-col flex gap-3 mb-6">
         <div className="otp">

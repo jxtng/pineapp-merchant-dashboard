@@ -138,8 +138,8 @@ export const TaxAction = () => {
     <Spinner />
   ) : (
     <div>
-      <div className="flex gap-8 items-start w-full">
-        <div className="flex flex-col flex-1 gap-8 p-6">
+      <div className="lg:flex fex-col gap-8 items-start w-full">
+        <div className="flex flex-col flex-1 gap-8 p-3 lg:p-6">
           <div>
             <p className="text-3xl font-medium font-manrope">
               Welcome Business Owner 👌🏼
@@ -179,7 +179,7 @@ export const TaxAction = () => {
             Pay Purchase tax
           </PrimaryButton>
         </div>
-        <div className="flex flex-col flex-1 gap-8 p-6">
+        <div className="flex flex-col flex-1 gap-8 p-3 lg:p-6">
           <div>
             <p className="text-3xl font-medium font-manrope">Fund Wallet 👌🏼</p>
             <p className="text-sm font-normal font-manrope">
@@ -199,7 +199,7 @@ export const TaxAction = () => {
               </p>
             </div>
 
-            <div className="flex justify-between gap-6 w-full items-center">
+            <div className="lg:flex flex-col justify-between gap-2 lg:gap-6 w-full items-center">
               <PrimaryButton
                 variant="transparent"
                 className="font-medium text-white lg:h-[3.5rem] h-[3rem] text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center border=white border-[1px]"
@@ -333,7 +333,7 @@ const PayCard = ({
       <div className="mb-16 items-center justify-between flex relative h-auto">
         <button
           onClick={() => closeModal()}
-          className="w-[35.66px] rounded-full items-center text-center text-md h-[35.66px] bg-[#333333] text-white font-[500]"
+          className="w-[35.66px] hidden lg:block rounded-full items-center text-center text-md h-[35.66px] bg-[#333333] text-white font-[500]"
         >
           {!isOpen ? '>' : '<'}
         </button>
@@ -346,7 +346,7 @@ const PayCard = ({
       </div>
       <div className="flex flex-row items-center justify-between">
         <div>
-          <p className="font-semibold text-3xl text-[#01002E] font-manrope">
+          <p className="font-semibold text-xl lg:text-3xl text-[#01002E] font-manrope">
             Pay Purchase Tax
           </p>
           <p className="text-[#050404] font-semibold text-xs  ">
@@ -363,7 +363,7 @@ const PayCard = ({
         </div>
       </div>
       <FormikProvider value={formik}>
-        <Form className="flex flex-col gap-10 ">
+        <Form className="flex flex-col gap-10 w-full">
           <div>
             <Select
               onSelect={(option: { label: string; value: string }) => {

@@ -20,13 +20,15 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           const response = await getCac.mutateAsync(values.cac);
           console.log(response);
           if (response) {
-            setFieldValue('business_owner_name', response.TaxPayerName);
-            setFieldValue('name', response.TaxOfficeName);
-            setFieldValue('location', response.Address);
-            setFieldValue('phone_number', response.Phone);
-            setFieldValue('tin', response.TIN);
-            setFieldValue('tin_category', response.TaxPayerType);
-            setFieldValue('business_phone', response.Phone);
+            setFieldValue("business_owner_name", response.TaxPayerName);
+            setFieldValue("name", response.TaxOfficeName);
+            setFieldValue("location", response.Address);
+            setFieldValue("phone_number", response.Phone);
+            setFieldValue("tin", response.TIN);
+            setFieldValue("tin_category", response.TaxPayerType);
+            setFieldValue("business_phone", response.Phone);
+            setFieldValue("business_email", response.Email);
+
             setIsPopulated(true);
           }
         } catch (error) {
@@ -44,13 +46,14 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         try {
           const response = await getTin.mutateAsync(values.tin);
           if (response) {
-            setFieldValue('business_owner_name', response.TaxPayerName);
-            setFieldValue('name', response.TaxOfficeName);
-            setFieldValue('location', response.Address);
-            setFieldValue('phone_number', response.Phone);
-            setFieldValue('cac', response.RCNumber);
-            setFieldValue('tin_category', response.TaxPayerType);
-            setFieldValue('business_phone', response.Phone);
+            setFieldValue("business_owner_name", response.TaxPayerName);
+            setFieldValue("name", response.TaxOfficeName);
+            setFieldValue("location", response.Address);
+            setFieldValue("phone_number", response.Phone);
+            setFieldValue("cac", response.RCNumber);
+            setFieldValue("tin_category", response.TaxPayerType);
+            setFieldValue("business_phone", response.Phone);
+            setFieldValue("business_email", response.Email);
             setIsPopulated(true);
           }
         } catch (error) {

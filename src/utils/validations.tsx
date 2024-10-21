@@ -6,7 +6,7 @@ export const formValidationSchema1 = Yup.object().shape({
     "Business owner’s name is required"
   ),
   category: Yup.string().required("Merchant category is required"),
-  // tin_category: Yup.string().required("Merchant category is required"),
+  //  category: Yup.string().required("Merchant category is required"),
   location: Yup.string().required("Merchant location is required"),
   cac: Yup.string().required("CAC is required"),
   tin_category: Yup.string().required("tin category is required"),
@@ -56,6 +56,8 @@ export const formValidationSchema2 = Yup.object().shape({
     open_time: Yup.string().required("Opening time from is required"),
     close_time: Yup.string().required("Opening time to is required"),
   }),
+  nin: Yup.string().required("NIN is required"),
+  bvn: Yup.string().required("BVN is required"),
   number_of_staff: Yup.string().required("Number of employees is required"),
   services: Yup.array()
     .of(servicesSchema)
