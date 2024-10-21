@@ -7,12 +7,12 @@ import { useFormik } from "formik";
 import { useAtom } from "jotai";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { registerNumber } from "../../store/uiAtoms";
+import { registerEmail, registerNumber } from "../../store/uiAtoms";
 import useAuthQueries from "./useAuthQueries";
 
 const useAuth = () => {
   const [phoneNumber, setPhoneNumber] = useAtom(registerNumber);
-
+  const [email, setEmail] = useAtom(registerEmail);
   const [OTP, setOTP] = useState("");
   const [view, setView] = useState("main");
   const [onboardingStep, setOnboardingStep] = useState(1);
@@ -32,12 +32,14 @@ const useAuth = () => {
   const registerForm = useFormik({
     initialValues: {
       phone_number: "",
+      email: "",
       password: "",
       confirmPassword: "",
     },
     validationSchema: registerFormSchema,
     onSubmit: async (values) => {
       setPhoneNumber(values.phone_number);
+      setEmail(values.email);
       await registerMutation.mutateAsync(values);
     },
   });
@@ -131,6 +133,7 @@ const useAuth = () => {
     loginMutation,
     loginForm,
     phoneNumber,
+    email,
     view,
     router,
     OTP,
