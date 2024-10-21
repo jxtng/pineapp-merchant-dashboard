@@ -51,6 +51,34 @@ function PurchaseTaxHistory() {
             item._id
           }`,
         },
+        incomeSplitConfig: [
+          {
+            subAccountCode: 'MFY_SUB_093287968902',
+            feePercentage: 95,
+            accountNumber: '1014312518',
+            accountName: 'LOISSE AND TAMAR CONSULTING LIMITED',
+            currencyCode: 'NGN',
+            email: 'pineapprepo@gmail.com',
+            bankCode: '057',
+            bankName: 'Zenith bank',
+            defaultSplitPercentage: 95,
+            settlementProfileCode: '8717495899',
+            feeBearer: true,
+          },
+          {
+            subAccountCode: 'MFY_SUB_269665872920',
+            feePercentage: 5,
+            accountNumber: '0236251503',
+            accountName: 'OFOEDUM CHUKWUBUIKEM PETER',
+            currencyCode: 'NGN',
+            email: 'ikempeter2020@gmail.com',
+            bankCode: '058',
+            bankName: 'GTBank',
+            defaultSplitPercentage: 5,
+            settlementProfileCode: '8717495899',
+            feeBearer: true,
+          },
+        ],
         onComplete: (response: any) => {
           if (response.status === 'FAILED') {
             notify('Payment failed, please try again later', {
