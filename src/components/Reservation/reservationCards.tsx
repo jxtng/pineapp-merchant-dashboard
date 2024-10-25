@@ -123,8 +123,15 @@ export const ReservationPreview = ({
   const tableOrRoomDetails = filterOption.reservables?.find(
     (item: any) => item.name === values.reserved_for_name
   );
-  const subTotal = tableOrRoomDetails?.price ?? 0;
-  const tax = tableOrRoomDetails?.price * 0.05;
+  const duration = Math.round(
+    (new Date(`${values.checkout_date}T${values.checkout_time}:00`).getTime() -
+      new Date(`${values.checkin_date}T${values.checkin_time}:00`).getTime()) /
+      (1000 * 60 * 60)
+  );
+  const subTotal = tableOrRoomDetails?.price
+    ? tableOrRoomDetails?.price * duration
+    : 0;
+  const tax = subTotal * 0.05;
   const total = subTotal + tax;
 
   return (
@@ -169,15 +176,7 @@ export const ReservationPreview = ({
         <p>{values.checkin_date}</p>
 
         <p className="font-semibold">Duration</p>
-        <p>{`${Math.round(
-          (new Date(
-            `${values.checkout_date}T${values.checkout_time}:00`
-          ).getTime() -
-            new Date(
-              `${values.checkin_date}T${values.checkin_time}:00`
-            ).getTime()) /
-            (1000 * 60 * 60)
-        )}hrs`}</p>
+        <p>{`${duration}hrs`}</p>
 
         <p className="font-semibold">Check-out Date</p>
         <p>{values.checkout_date}</p>

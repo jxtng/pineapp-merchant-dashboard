@@ -5,6 +5,7 @@ import { classNames } from '@/src/utils/function';
 import Image from 'next/image';
 import React, { ReactNode, useState } from 'react';
 import { BsEye, BsEyeSlash } from 'react-icons/bs';
+import Spinner from '../spinner';
 interface InputProps {
   label?: string;
   variant?: 'plain' | 'coloured' | 'otpCode' | 'white';
@@ -36,6 +37,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
   error,
   disabled,
   suffix,
+  loading,
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -70,52 +72,56 @@ export const PrimaryInput: React.FC<InputProps> = ({
           {label}
         </label>
       )}
-      <div className={inputClasses}>
-        {suffix && (
-          <span className="grid place-items-center text-base font-light leading-5 text-[#333333] mr-[1.3125rem]">
-            {suffix}
-          </span>
-        )}
-        {flag && (
-          <span className=" inline-flex items-center px-2 py-1 text-xs font-medium leading-5 text-gray-500 bg-gray-200 rounded-full gap-2 mr-2">
-            <Image
-              className="flex h-auto w-auto"
-              src={nigerianFlag}
-              alt="Enugu SIRS"
+      {loading ? (
+        <Spinner />
+      ) : (
+        <div className={inputClasses}>
+          {suffix && (
+            <span className="grid place-items-center text-base font-light leading-5 text-[#333333] mr-[1.3125rem]">
+              {suffix}
+            </span>
+          )}
+          {flag && (
+            <span className=" inline-flex items-center px-2 py-1 text-xs font-medium leading-5 text-gray-500 bg-gray-200 rounded-full gap-2 mr-2">
+              <Image
+                className="flex h-auto w-auto"
+                src={nigerianFlag}
+                alt="Enugu SIRS"
+              />
+              +234
+            </span>
+          )}
+          {type === 'textarea' ? (
+            <textarea
+              name={name}
+              id={name}
+              placeholder={placeholder}
+              value={value}
+              className="bg-transparent w-full h-auto outline-none text-[#333333]"
+              {...props}
             />
-            +234
-          </span>
-        )}
-        {type === 'textarea' ? (
-          <textarea
-            name={name}
-            id={name}
-            placeholder={placeholder}
-            value={value}
-            className="bg-transparent w-full h-auto outline-none text-[#333333]"
-            {...props}
-          />
-        ) : (
-          <input
-            type={showPassword ? 'text' : type}
-            name={name}
-            disabled={disabled}
-            id={name}
-            placeholder={placeholder}
-            value={value}
-            className="bg-transparent w-full h-auto outline-none text-[#333333]"
-            {...props}
-          />
-        )}
-        {type === 'password' && (
-          <div
-            onClick={() => setShowPassword(!showPassword)}
-            className="inline-flex items-center px-1.5 py-1 cursor-pointer"
-          >
-            {showPassword ? <BsEye /> : <BsEyeSlash />}
-          </div>
-        )}
-      </div>
+          ) : (
+            <input
+              type={showPassword ? 'text' : type}
+              name={name}
+              disabled={disabled}
+              id={name}
+              placeholder={placeholder}
+              value={value}
+              className="bg-transparent w-full h-auto outline-none text-[#333333]"
+              {...props}
+            />
+          )}
+          {type === 'password' && (
+            <div
+              onClick={() => setShowPassword(!showPassword)}
+              className="inline-flex items-center px-1.5 py-1 cursor-pointer"
+            >
+              {showPassword ? <BsEye /> : <BsEyeSlash />}
+            </div>
+          )}
+        </div>
+      )}
       {error && (
         <small
           className={variant === 'white' ? 'text-red-700' : 'text-red-400'}

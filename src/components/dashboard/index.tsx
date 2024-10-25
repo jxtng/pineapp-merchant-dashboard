@@ -9,11 +9,18 @@ import { DishCard } from '@/src/components/statCards/dishCard';
 import useDashBoardQueries from '@/src/hooks/dashboardQueries/dashBoardQueries';
 import { useState } from 'react';
 import Spinner from '../spinner';
+import { useAtomValue } from 'jotai';
+import { businessNameAtom } from '@/src/store/uiAtoms';
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState('monthly');
+  const merchantName = useAtomValue(businessNameAtom);
+
   const { statsValues, data, isLoading } = useDashBoardQueries();
   return (
     <>
+      <h1 className="text-[25px] text-[#333333]font-[500] text-start leading-[37.5px] mb-6">
+        Hi! welcome to {merchantName}
+      </h1>
       <article className="flex-col flex gap-3">
         <section className="sm:grid-cols-2 lg:grid-cols-3 lg:grid-flow-col lg:grid-cols-fr gap-4 flex-wrap grid">
           {/* stat card view */}

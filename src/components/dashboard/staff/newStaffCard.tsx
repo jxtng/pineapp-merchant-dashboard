@@ -1,15 +1,15 @@
-import { StaffQuerries } from "@/src/api/types";
-import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
-import { stIcons } from "@/src/assets/icons";
-import ImageUploader from "@/src/components/imageUpload/imageUpload";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Select from "@/src/components/select/select";
-import Spinner from "@/src/components/spinner";
-import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { findDifferences, formatData } from "@/src/utils/function";
-import { newStaffSchema } from "@/src/utils/schemas";
+import { StaffQuerries } from '@/src/api/types';
+import uploadImageIcon from '@/src/assets/dashboardIcons/uploadImageIcon.svg';
+import { stIcons } from '@/src/assets/icons';
+import ImageUploader from '@/src/components/imageUpload/imageUpload';
+import { PrimaryInput } from '@/src/components/inputs/input';
+import Select from '@/src/components/select/select';
+import Spinner from '@/src/components/spinner';
+import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
+import { useDataQueries } from '@/src/hooks/useDataQueries';
+import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import { findDifferences, formatData } from '@/src/utils/function';
+import { newStaffSchema } from '@/src/utils/schemas';
 import {
   Field,
   FieldArray,
@@ -17,10 +17,10 @@ import {
   Form,
   FormikProvider,
   useFormik,
-} from "formik";
-import { useAtom } from "jotai";
-import { isEmpty } from "lodash";
-import { useEffect, useState } from "react";
+} from 'formik';
+import { useAtom } from 'jotai';
+import { isEmpty } from 'lodash';
+import { useEffect, useState } from 'react';
 const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
@@ -34,21 +34,21 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
       label: bank.name,
       value: bank.code,
     })) || [];
-  const roles = [{ label: "Admin" }, { label: "Staff" }];
+  const roles = [{ label: 'Admin' }, { label: 'Staff' }];
 
-  const initialValues: StaffQuerries["createStaff"]["payload"] = {
-    name: data?.staff?.user?.name ?? "",
-    phone_number: data?.staff?.user?.phone_number ?? "",
-    email: data?.staff?.user?.email ?? "",
+  const initialValues: StaffQuerries['createStaff']['payload'] = {
+    name: data?.staff?.user?.name ?? '',
+    phone_number: data?.staff?.user?.phone_number ?? '',
+    email: data?.staff?.user?.email ?? '',
     salary: data?.staff?.salary ?? 0,
-    details: data?.staff?.details ?? "",
-    role: data?.staff?.role ?? "",
-    shifts: data?.staff?.shifts ?? [{ day: "", start_time: "", end_time: "" }],
-    address: data?.staff?.user?.address ?? "",
-    image: data?.staff?.user?.image ?? "",
+    details: data?.staff?.details ?? '',
+    role: data?.staff?.role ?? '',
+    shifts: data?.staff?.shifts ?? [{ day: '', start_time: '', end_time: '' }],
+    address: data?.staff?.user?.address ?? '',
+    image: data?.staff?.user?.image ?? '',
     account_details: data?.staff?.account_details ?? {
-      account_name: "",
-      account_number: "",
+      account_name: '',
+      account_number: '',
       bank: null,
     },
   };
@@ -61,17 +61,17 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
   });
 
   const shiftDate = [
-    { label: "Monday" },
-    { label: "Tuesday" },
-    { label: "Wednesday" },
-    { label: "Thursday" },
-    { label: "Friday" },
-    { label: "Saturday" },
-    { label: "Sunday" },
+    { label: 'Monday' },
+    { label: 'Tuesday' },
+    { label: 'Wednesday' },
+    { label: 'Thursday' },
+    { label: 'Friday' },
+    { label: 'Saturday' },
+    { label: 'Sunday' },
   ];
 
   const handleSubmit = async (
-    values: StaffQuerries["createStaff"]["payload"]
+    values: StaffQuerries['createStaff']['payload']
   ) => {
     if (data) {
       const updatePayload = formatData(findDifferences(values, initialValues));
@@ -107,6 +107,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
     ) {
       const accountNumber = formik.values.account_details?.account_number;
       const bankCode = formik.values.account_details?.bank?.code;
+      console.log({ accountNumber: accountNumber, bankCode: bankCode });
 
       bankDetails.mutate(
         {
@@ -125,7 +126,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
             }
           },
           onError: (error) => {
-            console.error("API error:", error);
+            console.error('API error:', error);
             formik.setFieldError(`account_details.account_name`, error.message);
           },
         }
@@ -145,7 +146,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
         <div className="flex flex-col gap-5 px-4">
           <ImageUploader
             className="mb-4 w-[239px] rounded-lg h-[273px]"
-            apiImage={data?.staff?.user?.image ?? ""}
+            apiImage={data?.staff?.user?.image ?? ''}
             defaultIcon={uploadImageIcon}
             onBase64Change={handleBase64Change}
           />
@@ -159,7 +160,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 value={formik.values.name}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -173,7 +174,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 value={formik.values.phone_number}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -187,7 +188,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 value={formik.values.email}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -202,7 +203,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 value={formik.values.salary}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -213,13 +214,13 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 label="Account Number"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
 
           <div>
-            {" "}
+            {' '}
             <Select
               onSelect={(option: { label: string; value: string }) => {
                 formik.setFieldValue(`account_details.bank.name`, option.label);
@@ -244,8 +245,9 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 label="Account Name"
                 variant="plain"
                 disabled
+                loading={bankDetails?.isPending}
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -272,7 +274,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                                 )
                               }
                               error={
-                                meta.touched && meta.error ? meta.error : ""
+                                meta.touched && meta.error ? meta.error : ''
                               }
                             />
                           );
@@ -286,11 +288,11 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                               type="time"
                               placeholder="00:00"
                               label="Shift Start Timing"
-                              suffix={stIcons["clockIcon"]()}
+                              suffix={stIcons['clockIcon']()}
                               variant="plain"
                               {...field}
                               error={
-                                meta.touched && meta.error ? meta.error : ""
+                                meta.touched && meta.error ? meta.error : ''
                               }
                             />
                           )}
@@ -301,11 +303,11 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                               type="time"
                               placeholder="00:00"
                               label="Shift End Timing"
-                              suffix={stIcons["clockIcon"]()}
+                              suffix={stIcons['clockIcon']()}
                               variant="plain"
                               {...field}
                               error={
-                                meta.touched && meta.error ? meta.error : ""
+                                meta.touched && meta.error ? meta.error : ''
                               }
                             />
                           )}
@@ -321,21 +323,21 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                         )}
                         {index === formik.values.shifts!.length - 1 && (
                           <>
-                            {" "}
+                            {' '}
                             <button
                               type="button"
                               onClick={() =>
                                 push({
-                                  day: "",
-                                  start_time: "",
-                                  end_time: "",
+                                  day: '',
+                                  start_time: '',
+                                  end_time: '',
                                 })
                               }
                               className="bg-blue-500 text-green py-2 px-4 rounded"
                             >
                               Add Shift
                             </button>
-                            {typeof formik.errors.shifts === "string" ? (
+                            {typeof formik.errors.shifts === 'string' ? (
                               <small className="text-red-400">
                                 {formik.errors.shifts}
                               </small>
@@ -356,7 +358,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 label="Home Address"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -373,7 +375,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                   onSelect={(val: { label: string }) =>
                     formik.setFieldValue(`role`, val.label)
                   }
-                  error={meta.touched && meta.error ? meta.error : ""}
+                  error={meta.touched && meta.error ? meta.error : ''}
                 />
               );
             }}
@@ -386,7 +388,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 placeholder="Additional Details"
                 label="Additional Details"
                 variant="plain"
-                error={meta.touched && meta.error ? meta.error : ""}
+                error={meta.touched && meta.error ? meta.error : ''}
               />
             )}
           </Field>
@@ -414,9 +416,9 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
               {createStaff.isPending || updateStaffDetails?.isPending ? (
                 <Spinner />
               ) : data ? (
-                "Update"
+                'Update'
               ) : (
-                "Save"
+                'Save'
               )}
             </button>
           </div>

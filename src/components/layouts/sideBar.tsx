@@ -7,13 +7,17 @@ import {
   default as paye,
 } from '@/src/assets/dashboardIcons/wallet-fill.svg';
 import logoImg from '@/src/assets/logo.png';
-import { currentPageAtom, routeNameAtom } from '@/src/store/uiAtoms';
+import {
+  businessNameAtom,
+  currentPageAtom,
+  routeNameAtom,
+} from '@/src/store/uiAtoms';
 import { classNames } from '@/src/utils/function';
 import {
   adminSidebarLinksList,
   merchantSidebarLinksList,
 } from '@/src/utils/posRoutes';
-import { useAtom } from 'jotai';
+import { useAtom, useSetAtom } from 'jotai';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -83,8 +87,12 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
 
   // state for sidebar open and close
   const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
+  const setBusinessName = useSetAtom(businessNameAtom);
   const handleLogout = async () => {};
-
+  useEffect(() => {
+    if (merchantDetails?.data?.merchant?.name)
+      setBusinessName(merchantDetails?.data?.merchant?.name);
+  }, [merchantDetails?.data?.merchant?.name]);
   return (
     <>
       <aside
@@ -105,17 +113,23 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
           <IoIosClose className="h-[1.8575rem] w-[1.8575rem]" />
         </button>
         <div className="flex-1 max-h-[90vh] overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
-          <Image
-            className="flex h-auto w-auto max-w-[87px] mx-auto rounded-full"
-            width={87}
-            height={87}
-            src={
-              routeName === 'admin' || routeName === 'merchant'
-                ? merchantDetails?.data?.merchant?.image ?? ''
-                : logoImg
-            }
-            alt=""
-          />
+          {merchantDetails?.data?.merchant?.image ? (
+            <Image
+              className="flex h-auto w-auto max-w-[87px] mx-auto rounded-full"
+              width={87}
+              height={87}
+              src={
+                routeName === 'admin' || routeName === 'merchant'
+                  ? merchantDetails?.data?.merchant?.image ?? ''
+                  : logoImg
+              }
+              alt=""
+            />
+          ) : (
+            <span className="text-sm font-bold">
+              {merchantDetails?.data?.merchant?.name}
+            </span>
+          )}
           <div className="space-y-0.5">
             {sidebarLinks.map((link, index) => (
               <div

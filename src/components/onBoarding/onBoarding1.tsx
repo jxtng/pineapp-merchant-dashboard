@@ -20,14 +20,14 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           const response = await getCac.mutateAsync(values.cac);
           console.log(response);
           if (response) {
-            setFieldValue("business_owner_name", response.TaxPayerName);
-            setFieldValue("name", response.TaxOfficeName);
-            setFieldValue("location", response.Address);
-            setFieldValue("phone_number", response.Phone);
-            setFieldValue("tin", response.TIN);
-            setFieldValue("tin_category", response.TaxPayerType);
-            setFieldValue("business_phone", response.Phone);
-            setFieldValue("business_email", response.Email);
+            setFieldValue('business_owner_name', response.TaxPayerName);
+            setFieldValue('name', response.TaxOfficeName);
+            setFieldValue('location', response.Address);
+            setFieldValue('phone_number', response.Phone);
+            setFieldValue('tin', response.TIN);
+            setFieldValue('tin_category', response.TaxPayerType);
+            setFieldValue('business_phone', response.Phone);
+            setFieldValue('business_email', response.Email);
 
             setIsPopulated(true);
           }
@@ -46,14 +46,14 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         try {
           const response = await getTin.mutateAsync(values.tin);
           if (response) {
-            setFieldValue("business_owner_name", response.TaxPayerName);
-            setFieldValue("name", response.TaxOfficeName);
-            setFieldValue("location", response.Address);
-            setFieldValue("phone_number", response.Phone);
-            setFieldValue("cac", response.RCNumber);
-            setFieldValue("tin_category", response.TaxPayerType);
-            setFieldValue("business_phone", response.Phone);
-            setFieldValue("business_email", response.Email);
+            setFieldValue('business_owner_name', response.TaxPayerName);
+            setFieldValue('name', response.TaxOfficeName);
+            setFieldValue('location', response.Address);
+            setFieldValue('phone_number', response.Phone);
+            setFieldValue('cac', response.RCNumber);
+            setFieldValue('tin_category', response.TaxPayerType);
+            setFieldValue('business_phone', response.Phone);
+            setFieldValue('business_email', response.Email);
             setIsPopulated(true);
           }
         } catch (error) {
@@ -97,7 +97,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             size="lg"
             variant="coloured"
             type="text"
-            disabled={true}
+            // disabled={true}
             value={values.name}
             label="Name Of Business"
             placeholder="Filled automatically from your CAC"
@@ -116,7 +116,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             size="lg"
             value={values.business_owner_name}
             variant="coloured"
-            disabled={true}
+            // disabled={true}
             label="Business Owners Name"
             placeholder="Filled automatically from your CAC"
             name="business_owner_name"
