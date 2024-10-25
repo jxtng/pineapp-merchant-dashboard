@@ -14,7 +14,7 @@ export default function Home() {
           </PrimaryButton>
           <PrimaryButton
             variant="transparent"
-            onClick={() => router.push('/sign-in/merchant')}
+            onClick={() => router.push('/sign-in/business')}
           >
             Signin as Merchant
           </PrimaryButton>

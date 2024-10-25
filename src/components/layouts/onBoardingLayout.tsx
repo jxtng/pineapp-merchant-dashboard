@@ -20,7 +20,7 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
   const router = useRouter();
   const auth: any = useAtomValue(authAtom);
   if (!auth || !auth?.isAuthenticated) {
-    router.push('/sign-in/merchant');
+    router.push('/sign-in/business');
     notify('please sign in first to access this page', { type: 'error' });
     return null; // Return null if not authenticated
   }

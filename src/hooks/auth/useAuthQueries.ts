@@ -12,12 +12,15 @@ import { notify } from '@/src/utils/function';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSetAtom } from 'jotai';
 import Cookies from 'js-cookie';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { getDecodedJwtToken } from './useDecodedJwtToken';
+import { registerToken } from '@/src/store/uiAtoms';
 
 const useAuthQueries = () => {
+  const path = usePathname();
   const queryClient = useQueryClient();
   const setAuth = useSetAtom(authAtom);
+  const setToken = useSetAtom(registerToken);
   const router = useRouter();
   const registerMutation = useMutation({
     mutationFn: async (
@@ -33,6 +36,28 @@ const useAuthQueries = () => {
       router.push('/verify');
     },
   });
+
+  const resetMutation = useMutation({
+    mutationFn: async (credentials: {
+      password: string;
+      confirmPassword: string;
+      token: string;
+    }): Promise<{ message: string }> => {
+      return api.post(`/auth/reset`, {
+        new_password: credentials?.password,
+        token: credentials?.token,
+      });
+    },
+    onError: (error) => {
+      notify(error.message, { type: 'error' });
+    },
+    onSuccess: (data) => {
+      notify(data.message, { type: 'success' });
+      setToken('');
+      router.push('/sign-in/business');
+    },
+  });
+
   const loginMutation = useMutation({
     mutationFn: async (credentials: LoginPayload): Promise<LoginResponse> => {
       return api.post(APIEndpoints.auth.LOGIN, credentials);
@@ -61,21 +86,46 @@ const useAuthQueries = () => {
       ...rest
     }: {
       phone_number: string;
+      action?: string;
       otp: string;
-    }): Promise<{ message: string }> => {
-      return api.post(`${APIEndpoints.auth.VERIFY}/${phone_number}`, rest);
+      email?: string;
+    }): Promise<{ message: string; data: any }> => {
+      if (path === '/verify-otp') {
+        rest.action = 'forget_password';
+      }
+      return api.post(
+        `${APIEndpoints.auth.VERIFY}/${phone_number ?? rest?.email}`,
+        rest
+      );
     },
     onError: (error) => {
       notify(error.message, { type: 'error' });
     },
     onSuccess: (data) => {
       notify(data.message, { type: 'success' });
-      router.push('/sign-in/merchant');
+      if (path === '/verify-otp') {
+        setToken(data?.data?.token);
+        router.push('/enter-new-password');
+      } else {
+        router.push('/sign-in/business');
+      }
     },
   });
   const logoutMutation = useMutation({
     mutationFn: () => {
       return api.get(APIEndpoints.auth.LOGOUT);
+    },
+  });
+  const forgotPasswordMutation = useMutation({
+    mutationFn: async (email: string): Promise<{ message: string }> => {
+      return api.post(`/auth/forgot`, { email });
+    },
+    onError: (error) => {
+      notify(error.message, { type: 'error' });
+    },
+    onSuccess: (data) => {
+      notify(data.message, { type: 'success' });
+      router.push('/verify-otp');
     },
   });
 
@@ -122,10 +172,12 @@ const useAuthQueries = () => {
     getTin,
     getCac,
     registerMutation,
+    forgotPasswordMutation,
     loginMutation,
     verifyMutation,
     logoutMutation,
     onBoardingMutation,
+    resetMutation,
   };
 };
 

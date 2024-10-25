@@ -1,13 +1,16 @@
-"use client";
-import { PrimaryButton } from "@/src/components/button/button";
-import { OnboardingCard } from "@/src/components/statCards/onBoardingCard";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import successTick from "../../../public/onboardingIcons/successTick.svg";
+'use client';
+import { PrimaryButton } from '@/src/components/button/button';
+import { OnboardingCard } from '@/src/components/statCards/onBoardingCard';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import successTick from '../../../public/onboardingIcons/successTick.svg';
+import { useAtomValue } from 'jotai';
+import { businessNameAtom } from '@/src/store/uiAtoms';
 type Props = {};
 
 export const OnBoardingSuccess = (data: any) => {
-  console.log(data);
+  const businessName = useAtomValue(businessNameAtom);
+
   const router = useRouter();
   return (
     <div className="flex flex-col h-full  font-manrope justify-center items-center w-full">
@@ -24,8 +27,8 @@ export const OnBoardingSuccess = (data: any) => {
 
       <span className="h-auto lg:h-[56px] my-[2rem]  text-[24px] lg:text-[32px]  text-center gap-2 text-green font-bold leading-[35px] lg:leading-[44px]">
         Congratulations
-        <span className="h-auto lg:h-[56px] text-[30px] lg:text-[40px] font-bold leading-[35px] lg:leading-[56px]">
-          AYZ MALL
+        <span className="h-auto lg:h-[56px] text-[30px] lg:text-[40px] font-bold leading-[35px] lg:leading-[56px] ml-2">
+          {data?.data?.data?.merchant?.name ?? businessName?.replace(/-/g, ' ')}
         </span>
       </span>
 
@@ -35,14 +38,14 @@ export const OnBoardingSuccess = (data: any) => {
           certificate has been sent to your email
         </p>
         <p className="text-green font-bold text-[24px] leading-[30px] lg:text-[32px] lg:leading-[44.8px]">
-          TIN ID - 1965387024
+          TIN ID - {data?.data?.data?.merchant?.tin}
         </p>
       </div>
 
       <div className="flex flex-col mt-[5rem] mb-[3rem] w-fit ">
         <PrimaryButton
           variant="transparent"
-          onClick={() => router.push("/welcome")}
+          onClick={() => router.push('/welcome')}
         >
           Choose Package
         </PrimaryButton>

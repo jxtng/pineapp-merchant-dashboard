@@ -8,6 +8,7 @@ import Spinner from '../spinner';
 import ImageUploader from '../imageUpload/imageUpload';
 import { isEmpty } from 'lodash';
 import { useReservationMutations } from '@/src/hooks/dashboardQueries/reservationQueries';
+import { reservableSchema } from '@/src/utils/schemas';
 const EditTableDetails = ({
   data,
   handleClose,
@@ -26,12 +27,12 @@ const EditTableDetails = ({
 
   const initialValues = {
     name: data?.name ?? '',
-    price: data?.price ?? 0,
-    capacity: data?.capacity ?? '',
+    price: data?.price ?? undefined,
+    capacity: data?.capacity ?? undefined,
   };
   const formik = useFormik({
     initialValues,
-    // validationSchema: newStaffSchema,
+    validationSchema: reservableSchema,
     enableReinitialize: true,
     onSubmit: (values) => {
       console.log({ values, data });
@@ -173,7 +174,7 @@ const EditTableDetails = ({
               type="submit"
               disabled={slotReservableMutation.isPending}
             >
-              {'' ? <Spinner /> : 'save'}
+              {slotReservableMutation.isPending ? <Spinner /> : 'save'}
             </button>
           </div>
         </div>

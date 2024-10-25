@@ -25,6 +25,7 @@ import {
   generateTimeSlots,
   transformReservationToEvent,
 } from '@/src/utils/function';
+import dayjs from 'dayjs';
 import { useSetAtom } from 'jotai';
 import { useEffect, useRef, useState } from 'react';
 
@@ -43,7 +44,7 @@ function Reservation() {
   const { data: categories, isLoading: isLoadingCategories } =
     useGetReservationCategory(activeView);
   const { data: reservations, isLoading } = useGetReservations(
-    date.toISOString(),
+    dayjs(date).format('YYYY-MM-DD'),
     filterOption?._id
   );
   const dropdownRef = useRef<HTMLDivElement | null>(null);

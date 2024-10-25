@@ -506,7 +506,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
 
   const payWithMonnify = (values: any) => {
     payWithMonify({
-      amount: orderItems?.sub_total + orderItems?.tax ?? 0,
+      amount: orderItems?.sub_total + orderItems?.tax,
       currency: 'NGN',
       reference: String(new Date().getTime()),
       customerFullName: orderItems?.customer_name,
