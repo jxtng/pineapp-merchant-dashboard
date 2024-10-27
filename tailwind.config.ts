@@ -1,4 +1,4 @@
-import type { Config } from 'tailwindcss';
+import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
@@ -25,7 +25,6 @@ const config: Config = {
       fontFamily: {
         manrope: ["Manrope", "sans-serif"],
         poppins: ["Poppins", "sans-serif"],
-        segoe: ["Segoe Script", "cursive"],
       },
       screens: {
         xxl: "1440px",

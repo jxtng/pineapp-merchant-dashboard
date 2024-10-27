@@ -7,7 +7,7 @@ import { useGetAccountByReference } from '@/src/hooks/dashboardQueries/useAccoun
 import { useGetMerchantDetails } from '@/src/hooks/dashboardQueries/useMerchant';
 import {
   useGetMerchantTax,
-  useMerchantTaxMutations,
+  // useMerchantTaxMutations,
 } from '@/src/hooks/dashboardQueries/useMerchantTax';
 import useDebounce from '@/src/hooks/useDebounce';
 import usePayWithMonify from '@/src/hooks/usePayWithMonify';
@@ -24,7 +24,7 @@ function PurchaseTaxHistory() {
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { data, isLoading } = useGetMerchantTax(page, debouncedInputValue);
   const payWithMonify = usePayWithMonify();
-  const { payTax } = useMerchantTaxMutations();
+  // const { payTax } = useMerchantTaxMutations();
 
   const { data: accounts, isLoading: isLoadingAccounts } =
     useGetAccountByReference(merchantDetails?.merchant?.account_reference);
@@ -81,20 +81,20 @@ function PurchaseTaxHistory() {
         },
       });
     } else {
-      payTax
-        .mutateAsync({ tax_id: item._id })
-        .then(() =>
-          notify(
-            notify('Payment Sent successfully', {
-              type: 'success',
-              duration: 5000,
-            })
-          )
-        )
-        .catch((error) => {
-          console.log({ error });
-          notify(error?.message, { type: 'error', duration: 3000 });
-        });
+      // payTax
+      //   .mutateAsync({ tax_id: item._id })
+      //   .then(() =>
+      //     notify(
+      //       notify('Payment Sent successfully', {
+      //         type: 'success',
+      //         duration: 5000,
+      //       })
+      //     )
+      //   )
+      //   .catch((error) => {
+      //     console.log({ error });
+      //     notify(error?.message, { type: 'error', duration: 3000 });
+      //   });
     }
   };
 
