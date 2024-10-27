@@ -5,7 +5,7 @@ import AuthLayout from '@/src/components/layouts/authLayout';
 import Spinner from '@/src/components/spinner';
 import useAuth from '@/src/hooks/auth/useAuth';
 
-const page = () => {
+const NewPasswordPage = () => {
   const { resetForm, resetMutation } = useAuth();
   return (
     <AuthLayout title="Forgot Password?" role="admin">
@@ -64,4 +64,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default NewPasswordPage;
