@@ -113,7 +113,7 @@ const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
           <IoIosClose className="h-[1.8575rem] w-[1.8575rem]" />
         </button>
         <div className="flex-1 max-h-[90vh] overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
-          {merchantDetails?.data?.merchant?.image ? (
+          {merchantDetails?.data?.merchant?.image || routeName === 'super' ? (
             <Image
               className="flex h-auto w-auto max-w-[87px] mx-auto rounded-full"
               width={87}
@@ -208,16 +208,23 @@ const sidebarLinksList: SidebarLink[] = [
     divider: false,
   },
   {
-    title: 'Purchase Tax Wallet',
+    title: 'Purchase Tax Report',
     href: '/purchase-tax',
-    page: 'Wallet',
+    page: 'Report',
     icon: consumption,
     divider: false,
   },
   {
-    title: 'PAYE Wallet',
+    title: 'PAYE Report',
     href: '/paye-wallet',
-    page: 'PAYE Wallet',
+    page: 'PAYE Report',
+    icon: paye,
+    divider: false,
+  },
+  {
+    title: 'VAT Report',
+    href: '/vat-report',
+    page: 'VAT Report',
     icon: paye,
     divider: false,
   },
