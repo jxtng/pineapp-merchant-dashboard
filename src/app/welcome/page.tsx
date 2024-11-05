@@ -26,7 +26,7 @@ export default function Welcome() {
           Welcome to
         </p>
         <p className="font-bold leading-[60px] text-center text-[40px] text-text-black">
-          Welcome to {businessName?.replace(/-/g, ' ')} PORTAL
+          {businessName?.replace(/-_/g, ' ')} PORTAL
         </p>
         <p className="text-[24px] w-[65%] px-4 leading-[36px] font-[400] text-[#66676B] text-center">
           It is mandatory for all business owners to get their services enrolled

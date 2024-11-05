@@ -32,6 +32,7 @@ const AuthLayout = ({
     params?.slug?.length >= 2
       ? params?.slug[1]?.replace(/_/g, ' ')
       : businessName;
+  console.log({ name });
   return (
     <main className="flex h-screen w-full">
       {role === 'admin' && (
@@ -54,10 +55,10 @@ const AuthLayout = ({
           </div>
           <div className="max-w-[41.3125rem] mx-auto text-[2rem] leading-normal">
             <span className=" text-white">Welcome to the</span>
-            <h1 className="text-[#FFD235] font-bold">
+            <h1 className="text-[#FFD235] font-bold capitalize">
               {role === 'super'
                 ? 'ESIRS Dashboard'
-                : businessName
+                : name
                 ? `${name} Platform`
                 : 'Business Owner Onboarding Platform'}
             </h1>
@@ -109,7 +110,9 @@ const AuthLayout = ({
             <Link href={'/'}>
               <div className="items-center justify-center mb-8 flex  flex-col w-full">
                 {role !== 'super' && name ? (
-                  <span className="text-sm lg:text-xl">{name}</span>
+                  <span className="text-lg font-extrabold uppercase font-poppins lg:text-xl">
+                    {name}
+                  </span>
                 ) : (
                   <Image
                     className="flex"
