@@ -5,7 +5,9 @@ import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import React, { useState } from 'react';
 import * as Yup from 'yup';
 
-import useProductQuesries from '@/src/hooks/dashboardQueries/productQueries';
+import useProductQuesries, {
+  useGetUniversalCategories,
+} from '@/src/hooks/dashboardQueries/productQueries';
 import { authAtom } from '@/src/store/authAtoms';
 import { isEmpty } from 'lodash';
 import ImageUploader from '../imageUpload/imageUpload';
@@ -255,7 +257,7 @@ export const MenuCard = ({
 };
 
 const categoryvalidationSchema = Yup.object({
-  name: Yup.string()
+  tax_category_id: Yup.string()
     .required('Category name is required')
     .min(2, 'Category name must be at least 2 characters long')
     .max(30, 'Category name cannot be more than 50 characters'),
@@ -263,10 +265,12 @@ const categoryvalidationSchema = Yup.object({
 export const MenuCartegoryCard = () => {
   const { newProductCategory } = useProductQuesries();
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const { data } = useGetUniversalCategories();
+  console.log({ data });
 
   const formik = useFormik({
     initialValues: {
-      name: '',
+      tax_category_id: '',
     },
     validationSchema: categoryvalidationSchema,
     onSubmit: (values) => {
@@ -283,15 +287,25 @@ export const MenuCartegoryCard = () => {
       }}
       className="flex flex-col gap-2"
     >
-      <PrimaryInput
-        name="name"
+      <Select
+        options={data?.categories?.map(
+          (item: { name: string; _id: string }) => ({
+            label: item.name,
+            value: item._id,
+          })
+        )}
+        onSelect={(option: { label: string; value: string }) => {
+          formik.setFieldValue('tax_category_id', option.value);
+        }}
+        name="tax_category_id"
         placeholder="Product name"
         label="Category Name"
-        value={formik.values.name}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
+        value={formik.values.tax_category_id}
+        searchable
         error={
-          formik.touched.name && formik.errors.name ? formik.errors.name : ''
+          formik.touched.tax_category_id && formik.errors.tax_category_id
+            ? formik.errors.tax_category_id
+            : ''
         }
       />
 
