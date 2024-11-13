@@ -13,7 +13,7 @@ export const APIEndpoints = {
     CAC_VERIFICATION: (cac: string) => `/verify/cac/${cac}`,
   },
   notification: {
-    ALL_NOTIFICATION: "/notifications",
+    ALL_NOTIFICATION: '/notifications',
     MARK_NOTIFICATION: (notification_id: string) =>
       `/notifications/${notification_id}/read`,
   },
@@ -64,6 +64,7 @@ export const APIEndpoints = {
       merchant_id: string;
       cat_id: string;
     }) => `/merchants/${merchant_id}/products/category/${cat_id}`,
+    UNIVERSAL_CATEGORIES: 'categories',
   },
   merchantStaff: {
     STAFF: (merchant_id: string) => `/merchants/${merchant_id}/staff`,

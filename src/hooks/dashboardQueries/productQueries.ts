@@ -167,3 +167,15 @@ function useProductQuesries() {
 }
 
 export default useProductQuesries;
+
+export const useGetUniversalCategories = () => {
+  return useQuery({
+    queryKey: ['universalCategories'],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.products.UNIVERSAL_CATEGORIES
+      );
+      return response.data;
+    },
+  });
+};
