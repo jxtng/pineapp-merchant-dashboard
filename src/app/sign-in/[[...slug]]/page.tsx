@@ -1,25 +1,32 @@
-'use client';
-import { PrimaryButton } from '@/src/components/button/button';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import AuthLayout from '@/src/components/layouts/authLayout';
-import Spinner from '@/src/components/spinner';
-import useAuth from '@/src/hooks/auth/useAuth';
-import Link from 'next/link';
-import SignIn from '../SignIn';
+"use client";
+import { PrimaryButton } from "@/src/components/button/button";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import AuthLayout from "@/src/components/layouts/authLayout";
+import Spinner from "@/src/components/spinner";
+import useAuth from "@/src/hooks/auth/useAuth";
+import Link from "next/link";
+import SignIn from "../SignIn";
 
 export default function Page({ params }: { params: { slug: string } }) {
-  const slug = params.slug;
   const { loginForm, loginMutation } = useAuth();
-  const role = slug?.length >= 2 ? slug[0] : 'admin';
+
+  const slug = params.slug;
+  type AllowedRoles = "super" | "admin" | "merchant";
+
+  const isValidRole = (role: string): role is AllowedRoles =>
+    ["super", "admin", "merchant"].includes(role);
+
+  const role = isValidRole(slug?.[0]) ? slug[0] : "merchant";
+
   return (
     <AuthLayout
-      title="Login!"
+      title="Log into your account"
       subTitle="Kindly enter your credentials below to continue"
       role={role}
       params={params}
-      showClock={role === 'admin'}
+      showClock={role === "admin"}
     >
-      {role === 'admin' ? (
+      {role === "admin" ? (
         <form
           onSubmit={loginForm.handleSubmit}
           className="flex-col flex gap-3 mb-6"
@@ -37,7 +44,7 @@ export default function Page({ params }: { params: { slug: string } }) {
             error={
               loginForm.touched.phone_number && !!loginForm.errors.phone_number
                 ? loginForm.errors.phone_number
-                : ''
+                : ""
             }
             flag
           />
@@ -55,11 +62,11 @@ export default function Page({ params }: { params: { slug: string } }) {
             error={
               loginForm.touched.password && !!loginForm.errors.password
                 ? loginForm.errors.password
-                : ''
+                : ""
             }
           />
           <div className="flex justify-end">
-            <Link href={'#'}>Forgot Password</Link>
+            <Link href={"#"}>Forgot Password</Link>
           </div>
           <PrimaryButton
             disabled={
@@ -71,7 +78,7 @@ export default function Page({ params }: { params: { slug: string } }) {
             size="sm"
             type="submit"
           >
-            {loginMutation.isPending ? <Spinner /> : 'Login'}
+            {loginMutation.isPending ? <Spinner /> : "Login"}
           </PrimaryButton>
         </form>
       ) : (

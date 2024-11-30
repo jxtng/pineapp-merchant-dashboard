@@ -11,7 +11,7 @@ const config: Config = {
     extend: {
       colors: {
         green: "#155127",
-        "light-green": "#289C4A ",
+        "light-green": "#289C4A",
         "input-green": "#DEE0E8",
         gray: "#ADAFB5",
         "dark-gray": "#5F7992",
@@ -21,6 +21,10 @@ const config: Config = {
         "text-black": "#050404",
         orange: "#F47A36",
         yellowOrange: "#F99C32",
+
+        primary: {
+          black: "#050404",
+        },
       },
       fontFamily: {
         manrope: ["Manrope", "sans-serif"],

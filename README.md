@@ -59,7 +59,8 @@ public/                 # Static assets and images
 #### Authentication
 
 - `/register`: User registration
-- `/sign-in/business`: Merchant sign-in
+- `/sign-in`: Default merchant sign-in
+- `/sign-in/merchant`: Merchant sign-in
 - `/sign-in/admin`: Admin sign-in
 - `/sign-in/super-admin`: Super Admin sign-in
 
