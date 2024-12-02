@@ -20,6 +20,7 @@ interface InputProps {
   bg?: string;
   disabled?: boolean;
   suffix?: ReactNode;
+  options?: { label: string; value: string;  }[]
   [x: string]: any;
 }
 
@@ -37,6 +38,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
   error,
   disabled,
   suffix,
+  options,
   loading,
   ...props
 }) => {
@@ -120,6 +122,23 @@ export const PrimaryInput: React.FC<InputProps> = ({
               className="bg-transparent w-full h-auto outline-none text-primary-black"
               {...props}
             />
+          ) : type === 'select' && options ? (
+            <select
+            name={name}
+            id={name}
+            value={value}
+            className="bg-transparent w-full h-auto outline-none text-[#333333]"
+            {...props}
+            >
+              <option value="" disabled>
+                {placeholder}
+              </option>
+              {options.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
           ) : (
             <input
               type={showPassword ? "text" : type}

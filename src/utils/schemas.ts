@@ -14,6 +14,7 @@ export const registerFormSchema = Yup.object().shape({
   email: Yup.string()
     .email('Invalid email address')
     .required('Email is required'),
+    businessCategory: Yup.string().required('Business category is required'),
 });
 export const resetFormSchema = Yup.object().shape({
   password: Yup.string().required('Password is required'),

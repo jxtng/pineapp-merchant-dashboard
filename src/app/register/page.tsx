@@ -5,15 +5,17 @@ import { PrimaryInput } from '@/src/components/inputs/input';
 import AuthLayout from '@/src/components/layouts/authLayout';
 import Spinner from '@/src/components/spinner';
 import useAuth from '@/src/hooks/auth/useAuth';
+import { useRouter } from 'next/navigation'; 
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
+  const router = useRouter();
 
   return (
     <AuthLayout>
       <form
         onSubmit={registerForm.handleSubmit}
-        className="flex-col flex gap-3 mb-6"
+        className="flex-col flex gap-3 mb-4"
       >
         <PrimaryInput
           name="phone_number"
@@ -56,6 +58,34 @@ export default function Register() {
               : ''
           }
         />
+        {/* <PrimaryInput
+          name="businessCategory"
+          labelVariant="coloured"
+          varinat="plain"
+          size="lg"
+          label="Business Category"
+          placeholder='Choose Business Category'
+          type="select"
+          value={registerForm.values.businessCategory}
+          onChange={registerForm.handleChange}
+          onBlur={registerForm.handleBlur}
+          options={[
+            { label: 'Resturant', value: 'Restaurant' },
+            { label: 'Clubs', value: 'Clubs' },
+            { label: 'Hotels', value: 'Hotels' },
+            { label: 'Supermarket', value: 'Supermarket' },
+            { label: 'Entertainment Garden', value: 'Entertainment Garden' },
+            { label: 'Pharmacy', value: 'Pharmacy'},
+          ]}
+          required={true}
+          error={
+            registerForm.touched.businessCategory &&
+            !!registerForm.errors.businessCategory
+            ? registerForm.errors.businessCategory
+            : ''
+          }
+
+        /> */}
 
         <PrimaryInput
           name="password"
@@ -101,6 +131,15 @@ export default function Register() {
           {registerMutation.isPending ? <Spinner /> : 'Register'}
         </PrimaryButton>
       </form>
+      <div className="mt-4 text-center mb-4">
+        <span>Already have an account? </span>
+        <button
+          className="text-green-600 hover:underline"
+          onClick={() => router.push('/sign-in/business')}
+        >
+          Login
+        </button>
+      </div>
     </AuthLayout>
   );
 }

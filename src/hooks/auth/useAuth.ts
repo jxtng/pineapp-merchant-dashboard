@@ -46,6 +46,7 @@ const useAuth = () => {
       email: '',
       password: '',
       confirmPassword: '',
+      businessCategory: '',
     },
     validationSchema: registerFormSchema,
     onSubmit: async (values) => {
