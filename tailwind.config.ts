@@ -27,8 +27,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        manrope: ["Manrope", "sans-serif"],
-        poppins: ["Poppins", "sans-serif"],
+        manrope: ["var(--font-manrope)"],
+        poppins: ["var(--font-poppins)"],
       },
       screens: {
         xxl: "1440px",

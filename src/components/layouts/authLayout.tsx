@@ -62,7 +62,7 @@ const AuthLayout = ({
           </div>
 
           <div className="max-w-2xl mx-auto text-2xl xl:text-[2rem] leading-normal">
-            <span className="text-white">Welcome to the</span>
+            <span className="text-white font-manrope">Welcome to the</span>
 
             <h1 className="text-[#FFD235] font-bold capitalize">
               {role === "super"
@@ -72,7 +72,7 @@ const AuthLayout = ({
                 : "Business Owner Onboarding Platform"}
             </h1>
 
-            <p className="text-xl xl:text-2xl text-[#FAFBFF] mt-6 max-w-xl mx-auto">
+            <p className="text-xl xl:text-2xl text-[#FAFBFF] mt-6 max-w-xl mx-auto font-normal">
               {role === "super"
                 ? "Onboard and track all businesses in Profile and generate necessary data to track sales activities"
                 : "Onboard and manage your businesses across your locality. Create profiles and generate essential data to monitor sales activities effortlessly"}
@@ -113,11 +113,13 @@ const AuthLayout = ({
           </div>
         )}
 
-        <div className={showClock ? "xl:col-span-3" : ""}>
+        <div className={showClock ? "xl:col-span-3" : "w-full"}>
           <div
             className={classNames(
-              role === "admin" ? "max-w-[48rem] flex-1" : "max-w-[23.875rem]",
-              "flex flex-col w-full mx-auto mt-[5rem] "
+              role === "admin"
+                ? "max-w-[48rem] flex-1"
+                : "max-w-[23.875rem] flex-1",
+              "flex flex-col w-full mx-auto mt-[5rem]"
             )}
           >
             <Link href={"/"}>

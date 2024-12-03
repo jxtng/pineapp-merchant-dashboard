@@ -31,26 +31,27 @@ A comprehensive sales tax management dashboard built for merchants, admins, and 
   - React Datepicker
   - JWT Decode
 
-### Project Structure
+  ```plaintext
+  src/
+  ├── pos/                        # POS routes
+  │   ├── admin/                  # Admin dashboard routes
+  │   ├── merchant/               # Merchant dashboard routes
+  ├── super/                      # Super admin routes and dashboard items
+  ├── merchant/                   # Merchant dashboard routes
+  ├── forgot-password/            # Forgot password routes
+  │   ├── verify-otp/             # Verify OTP routes for merchants
+  │   ├── reset/                  # Merchant enter new password routes
+  │   ├── admin/                  # Admin forgot password routes
+  │   │   ├── verify-otp/         # Admin verify OTP routes
+  │   │   ├── reset/              # Admin enter new password routes
+  ├── sign-in/                    # Authentication routes
+  ├── layout.tsx                  # Root layout
+  └── page.tsx                    # Home page
 
-```plaintext
-src/
-├── app/                # Next.js app router and pages
-│   ├── admin/          # Admin dashboard routes
-│   ├── merchant/       # Merchant dashboard routes
-│   ├── sign-in/        # Authentication routes
-│   ├── layout.tsx      # Root layout
-│   └── page.tsx        # Home page
-├── components/         # Reusable UI components
-│   ├── button/         # Button components
-│   ├── forms/          # Form components
-│   └── onBoarding/     # Onboarding flow components
-├── types/              # TypeScript type definitions
-├── utils/              # Utility functions and helpers
-└── styles/             # Global styles and CSS modules
+  components/                     # Reusable UI components
 
-public/                 # Static assets and images
-```
+  public/                         # Static assets and images
+  ```
 
 ## Getting Started
 

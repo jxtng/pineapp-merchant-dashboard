@@ -66,7 +66,7 @@ export default function Page({ params }: { params: { slug: string } }) {
             }
           />
           <div className="flex justify-end">
-            <Link href={"#"}>Forgot Password</Link>
+            <Link href="/forgot-password/admin">Forgot Password</Link>
           </div>
           <PrimaryButton
             disabled={

@@ -1,11 +1,11 @@
 "use client";
-
 import nigerianFlag from "@/src/assets/flag.png";
 import { classNames } from "@/src/utils/function";
 import Image from "next/image";
 import React, { ReactNode, useState } from "react";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
 import Spinner from "../spinner";
+
 interface InputProps {
   label?: string;
   variant?: "plain" | "coloured" | "otpCode" | "white";
@@ -20,7 +20,7 @@ interface InputProps {
   bg?: string;
   disabled?: boolean;
   suffix?: ReactNode;
-  options?: { label: string; value: string;  }[]
+  options?: { label: string; value: string }[];
   [x: string]: any;
 }
 
@@ -48,20 +48,20 @@ export const PrimaryInput: React.FC<InputProps> = ({
   const inputClasses = classNames(
     bg ?? "transparent",
     variant === "plain"
-      ? ` border-[#ADAFB5] text-gray border-gray bg-transparent ${
+      ? `border-[#ADAFB5] text-gray border-gray bg-transparent ${
           isFocused ? "border-primary-black" : ""
         }`
       : variant === "white"
-      ? ` border-transparent text-gray border-gray bg-white ${
+      ? `border-transparent text-gray border-gray bg-white ${
           isFocused ? "border-[#e6e6e6]" : ""
         }`
       : variant === "coloured"
-      ? ` bg-green/[4%] border-[#DEE0E8] text-gray ${
+      ? `bg-green/[4%] border-[#DEE0E8] text-gray ${
           isFocused ? "border-[#b3b5bd]" : ""
         }`
       : variant === "otpCode"
       ? `border-dark-gray text-gray ${isFocused ? "border-[#666]" : ""}`
-      : " ",
+      : "",
     "border rounded w-full py-2 px-4 outline-none flex-1 min-h-12 lg:min-h-14 relative flex gap-2 transition-all"
   );
 
@@ -72,9 +72,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
         : labelVariant === "white"
         ? "text-white"
         : "text-text-black"
-    }
-    font-normal text-base
-    `;
+    }`;
 
   return (
     <div className="flex flex-col gap-2">
@@ -122,17 +120,18 @@ export const PrimaryInput: React.FC<InputProps> = ({
               className="bg-transparent w-full h-auto outline-none text-primary-black"
               {...props}
             />
-          ) : type === 'select' && options ? (
+          ) : type === "select" && options ? (
             <select
-            name={name}
-            id={name}
-            value={value}
-            className="bg-transparent w-full h-auto outline-none text-[#333333]"
-            {...props}
+              name={name}
+              id={name}
+              value={value}
+              className="bg-transparent w-full h-auto outline-none text-[#333333]"
+              {...props}
             >
               <option value="" disabled>
                 {placeholder}
               </option>
+
               {options.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
@@ -164,6 +163,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
           )}
         </div>
       )}
+
       {error && (
         <small
           className={variant === "white" ? "text-red-700" : "text-red-400"}

@@ -6,22 +6,14 @@ import dynamic from "next/dynamic";
 
 const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--variable_1b340f",
   display: "swap",
 });
-
-declare global {
-  interface Window {
-    MonnifySDK: {
-      initialize: (config: any) => void;
-    };
-  }
-}
 
 const poppins = Poppins({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   subsets: ["latin"],
-  variable: "--font-poppins",
+  variable: "--variable_e16692",
   display: "swap",
 });
 

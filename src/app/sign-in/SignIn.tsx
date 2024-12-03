@@ -66,7 +66,10 @@ const SignIn = () => {
 
       <p className="text-center mt-4">
         Don't have an account?{" "}
-        <Link href="/register" className="hover:underline font-semibold">
+        <Link
+          href="/register"
+          className="hover:underline font-semibold text-green"
+        >
           Register Here
         </Link>
       </p>

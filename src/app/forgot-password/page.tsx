@@ -1,58 +1,68 @@
-'use client';
-import { PrimaryButton } from '@/src/components/button/button';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import AuthLayout from '@/src/components/layouts/authLayout';
-import Spinner from '@/src/components/spinner';
-import useAuth from '@/src/hooks/auth/useAuth';
-import Link from 'next/link';
+"use client";
+import { PrimaryButton } from "@/src/components/button/button";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import AuthLayout from "@/src/components/layouts/authLayout";
+import Spinner from "@/src/components/spinner";
+import useAuth from "@/src/hooks/auth/useAuth";
+import Link from "next/link";
 
 export default function ForgotPassword() {
-  const { forgotPasswordForm, forgotPasswordMutation } = useAuth();
+  const { forgotPasswordPhoneForm, forgotPasswordMutation } = useAuth();
 
   return (
     <AuthLayout
       title="Forgot Password?"
-      subTitle="Please enter your email to recover your password"
-      role="admin"
+      subTitle="Please enter your phone number to recover your password"
+      role="merchant"
     >
       <form
-        onSubmit={forgotPasswordForm.handleSubmit}
-        className="flex-col flex gap-3 mb-6"
+        onSubmit={forgotPasswordPhoneForm.handleSubmit}
+        className="flex-col flex gap-6 mb-6"
       >
         <PrimaryInput
-          name="email"
-          labelVariant="white"
-          variant="white"
+          name="phone_number"
+          labelVariant="coloured"
+          variant="plain"
           size="lg"
           type="text"
-          placeholder="Enter your Email"
-          label="Email Address"
-          value={forgotPasswordForm.values.email}
-          onChange={forgotPasswordForm.handleChange}
-          onBlur={forgotPasswordForm.handleBlur}
+          label="Phone Number"
+          value={forgotPasswordPhoneForm.values.phone_number}
+          onChange={forgotPasswordPhoneForm.handleChange}
+          onBlur={forgotPasswordPhoneForm.handleBlur}
           error={
-            forgotPasswordForm.touched.email &&
-            !!forgotPasswordForm.errors.email
-              ? forgotPasswordForm.errors.email
-              : ''
+            forgotPasswordPhoneForm.touched.phone_number &&
+            !!forgotPasswordPhoneForm.errors.phone_number
+              ? forgotPasswordPhoneForm.errors.phone_number
+              : ""
           }
+          flag
         />
+
         <PrimaryButton
           disabled={
-            !forgotPasswordForm.values.email || forgotPasswordForm.isSubmitting
+            !forgotPasswordPhoneForm.values.phone_number ||
+            forgotPasswordPhoneForm.isSubmitting
           }
-          variant="orange"
+          variant="green"
           size="sm"
           type="submit"
         >
-          {forgotPasswordMutation.isPending ? <Spinner /> : 'Submit'}
+          {forgotPasswordMutation.isPending ? (
+            <Spinner />
+          ) : (
+            "Request Confirmation Code"
+          )}
         </PrimaryButton>
       </form>
-      <div className="text-center pt-[6.25rem]">
+
+      <div className="text-center mt-11">
         <span>
-          Back to{' '}
-          <Link href="#" className="font-bold">
-            Login
+          Don't have an account?{" "}
+          <Link
+            href="/register"
+            className="hover:underline font-semibold text-green"
+          >
+            Register Here
           </Link>
         </span>
       </div>

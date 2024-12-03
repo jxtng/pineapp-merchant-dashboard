@@ -1,20 +1,20 @@
-import api from '@/src/api/axios';
-import { APIEndpoints } from '@/src/api/endpoints';
+import api from "@/src/api/axios";
+import { APIEndpoints } from "@/src/api/endpoints";
 import {
   LoginPayload,
   LoginResponse,
   OnBoardingResponse,
   RegisterPayload,
-} from '@/src/api/types';
-import { authAtom } from '@/src/store/authAtoms';
-import { OnboardingFormData } from '@/src/utils/formData';
-import { notify } from '@/src/utils/function';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useSetAtom } from 'jotai';
-import Cookies from 'js-cookie';
-import { usePathname, useRouter } from 'next/navigation';
-import { getDecodedJwtToken } from './useDecodedJwtToken';
-import { registerToken } from '@/src/store/uiAtoms';
+} from "@/src/api/types";
+import { authAtom } from "@/src/store/authAtoms";
+import { OnboardingFormData } from "@/src/utils/formData";
+import { notify } from "@/src/utils/function";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useSetAtom } from "jotai";
+import Cookies from "js-cookie";
+import { usePathname, useRouter } from "next/navigation";
+import { getDecodedJwtToken } from "./useDecodedJwtToken";
+import { registerToken } from "@/src/store/uiAtoms";
 
 const useAuthQueries = () => {
   const path = usePathname();
@@ -29,11 +29,11 @@ const useAuthQueries = () => {
       return api.post(APIEndpoints.auth.REGISTER, credentials);
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
-      router.push('/verify');
+      notify(data.message, { type: "success" });
+      router.push("/verify");
     },
   });
 
@@ -49,12 +49,12 @@ const useAuthQueries = () => {
       });
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
-      setToken('');
-      router.push('/sign-in/business');
+      notify(data.message, { type: "success" });
+      setToken("");
+      router.push("/sign-in/business");
     },
   });
 
@@ -63,11 +63,11 @@ const useAuthQueries = () => {
       return api.post(APIEndpoints.auth.LOGIN, credentials);
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
-      Cookies.set('token', data.data.token);
+      notify(data.message, { type: "success" });
+      Cookies.set("token", data.data.token);
       const decodedToken: any = getDecodedJwtToken(data.data.token);
 
       setAuth({ ...decodedToken, isAuthenticated: true });
@@ -80,6 +80,7 @@ const useAuthQueries = () => {
       );
     },
   });
+
   const verifyMutation = useMutation({
     mutationFn: async ({
       phone_number,
@@ -90,8 +91,8 @@ const useAuthQueries = () => {
       otp: string;
       email?: string;
     }): Promise<{ message: string; data: any }> => {
-      if (path === '/verify-otp') {
-        rest.action = 'forget_password';
+      if (path === "/forgot-password/admin/verify-otp") {
+        rest.action = "forget_password";
       }
       return api.post(
         `${APIEndpoints.auth.VERIFY}/${phone_number ?? rest?.email}`,
@@ -99,33 +100,35 @@ const useAuthQueries = () => {
       );
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
-      if (path === '/verify-otp') {
+      notify(data.message, { type: "success" });
+      if (path === "/forgot-password/admin/verify-otp") {
         setToken(data?.data?.token);
-        router.push('/enter-new-password');
+        router.push("/forgot-password/admin/reset");
       } else {
-        router.push('/sign-in/business');
+        router.push("/sign-in/business");
       }
     },
   });
+
   const logoutMutation = useMutation({
     mutationFn: () => {
       return api.get(APIEndpoints.auth.LOGOUT);
     },
   });
+
   const forgotPasswordMutation = useMutation({
     mutationFn: async (email: string): Promise<{ message: string }> => {
       return api.post(`/auth/forgot`, { email });
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
-      router.push('/verify-otp');
+      notify(data.message, { type: "success" });
+      router.push("/forgot-password/admin/verify-otp");
     },
   });
 
@@ -135,16 +138,16 @@ const useAuthQueries = () => {
     ): Promise<OnBoardingResponse> => {
       return api.post(APIEndpoints.auth.MERCHANTS, credentials, {
         headers: {
-          Authorization: `Bearer ${Cookies.get('token')}`,
+          Authorization: `Bearer ${Cookies.get("token")}`,
         },
       });
     },
     onError: (error) => {
-      notify(error.message, { type: 'error' });
-      queryClient.invalidateQueries({ queryKey: ['merchants'] });
+      notify(error.message, { type: "error" });
+      queryClient.invalidateQueries({ queryKey: ["merchants"] });
     },
     onSuccess: (data) => {
-      notify(data.message, { type: 'success' });
+      notify(data.message, { type: "success" });
     },
   });
 
@@ -154,7 +157,7 @@ const useAuthQueries = () => {
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
   });
 
@@ -164,7 +167,7 @@ const useAuthQueries = () => {
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
   });
 
@@ -183,15 +186,15 @@ const useAuthQueries = () => {
 
 export default useAuthQueries;
 function getRedirectUrl(type: string, staff_role?: string): string {
-  if (type === 'user') {
-    return '/onBoarding';
-  } else if (type === 'merchant') {
-    return '/merchant';
-  } else if (type === 'staff' && staff_role === 'admin') {
-    return '/admin';
-  } else if (type === 'super') {
-    return '/home';
+  if (type === "user") {
+    return "/onBoarding";
+  } else if (type === "merchant") {
+    return "/merchant";
+  } else if (type === "staff" && staff_role === "admin") {
+    return "/admin";
+  } else if (type === "super") {
+    return "/home";
   } else {
-    return '/';
+    return "/";
   }
 }

@@ -1,29 +1,30 @@
 import {
   forgotPasswordFormSchema,
+  forgotPasswordPhoneFormSchema,
   loginFormSchema,
   registerFormSchema,
   resetFormSchema,
-} from '@/src/utils/schemas';
+} from "@/src/utils/schemas";
 import {
   formValidationSchema1,
   formValidationSchema2,
-} from '@/src/utils/validations';
-import { useFormik } from 'formik';
-import { useAtom } from 'jotai';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+} from "@/src/utils/validations";
+import { useFormik } from "formik";
+import { useAtom } from "jotai";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import {
   registerEmail,
   registerNumber,
   registerToken,
-} from '../../store/uiAtoms';
-import useAuthQueries from './useAuthQueries';
+} from "../../store/uiAtoms";
+import useAuthQueries from "./useAuthQueries";
 
 const useAuth = () => {
   const [phoneNumber, setPhoneNumber] = useAtom(registerNumber);
   const [email, setEmail] = useAtom(registerEmail);
   const [OTP, setOTP] = useAtom(registerToken);
-  const [view, setView] = useState('main');
+  const [view, setView] = useState("main");
 
   const [onboardingStep, setOnboardingStep] = useState(1);
   const {
@@ -42,11 +43,11 @@ const useAuth = () => {
    */
   const registerForm = useFormik({
     initialValues: {
-      phone_number: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
-      businessCategory: '',
+      phone_number: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      businessCategory: "",
     },
     validationSchema: registerFormSchema,
     onSubmit: async (values) => {
@@ -61,8 +62,8 @@ const useAuth = () => {
    */
   const resetForm = useFormik({
     initialValues: {
-      password: '',
-      confirmPassword: '',
+      password: "",
+      confirmPassword: "",
     },
     validationSchema: resetFormSchema,
     onSubmit: async (values) => {
@@ -96,8 +97,8 @@ const useAuth = () => {
 
   const loginForm = useFormik({
     initialValues: {
-      phone_number: '',
-      password: '',
+      phone_number: "",
+      password: "",
     },
     validationSchema: loginFormSchema,
     onSubmit: async (values) => {
@@ -111,12 +112,22 @@ const useAuth = () => {
    */
   const forgotPasswordForm = useFormik({
     initialValues: {
-      email: '',
+      email: "",
     },
     validationSchema: forgotPasswordFormSchema,
     onSubmit: async (values) => {
       setEmail(values.email);
       await forgotPasswordMutation.mutateAsync(values.email);
+    },
+  });
+
+  const forgotPasswordPhoneForm = useFormik({
+    initialValues: {
+      phone_number: "",
+    },
+    validationSchema: forgotPasswordPhoneFormSchema,
+    onSubmit: async (values) => {
+      await forgotPasswordMutation.mutateAsync(values.phone_number);
     },
   });
 
@@ -127,17 +138,17 @@ const useAuth = () => {
 
   const onboardingForm1 = useFormik({
     initialValues: {
-      name: '',
-      business_owner_name: '',
-      category: '',
-      location: '',
-      cac: '',
-      tin: '',
-      address: '',
-      phone_number: '',
-      business_phone: '',
-      bvn: '',
-      nin: '',
+      name: "",
+      business_owner_name: "",
+      category: "",
+      location: "",
+      cac: "",
+      tin: "",
+      address: "",
+      phone_number: "",
+      business_phone: "",
+      bvn: "",
+      nin: "",
     },
     validationSchema: formValidationSchema1,
     onSubmit: (values) => {
@@ -148,20 +159,20 @@ const useAuth = () => {
 
   const onboardingForm2 = useFormik({
     initialValues: {
-      account_details: [{ accountName: '', accountNumber: '', selectBank: '' }],
-      workingDaysFrom: '',
-      workingDaysTo: '',
-      openingTimeFrom: '',
-      openingTimeTo: '',
-      number_of_staff: '',
+      account_details: [{ accountName: "", accountNumber: "", selectBank: "" }],
+      workingDaysFrom: "",
+      workingDaysTo: "",
+      openingTimeFrom: "",
+      openingTimeTo: "",
+      number_of_staff: "",
       services: [
         {
-          productName: '',
-          itemsDescription: '',
-          productCategory: '',
+          productName: "",
+          itemsDescription: "",
+          productCategory: "",
           quantityOfProduct: 0,
-          pricePerRate: '',
-          discountedPrice: '',
+          pricePerRate: "",
+          discountedPrice: "",
         },
       ],
     },
@@ -193,6 +204,7 @@ const useAuth = () => {
     onboardingForm1,
     onboardingForm2,
     forgotPasswordForm,
+    forgotPasswordPhoneForm,
     forgotPasswordMutation,
     verifyMutation,
     resetForm,
