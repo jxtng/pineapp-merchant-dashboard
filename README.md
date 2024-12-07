@@ -31,6 +31,8 @@ A comprehensive sales tax management dashboard built for merchants, admins, and 
   - React Datepicker
   - JWT Decode
 
+### Folder Structure
+
   ```plaintext
   src/
   ├── pos/                        # POS routes

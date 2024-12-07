@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
-import TCell from './TCell';
-import Thead from './Thead';
-import Pagination from './Pagination';
-import Spinner from '../spinner';
-import Empty from '../Empty';
-import { isEmpty } from 'lodash';
+import type React from "react";
+import { useState } from "react";
+import TCell from "./TCell";
+import Thead from "./Thead";
+import Pagination from "./Pagination";
+import Spinner from "../spinner";
+import Empty from "../Empty";
+import { isEmpty } from "lodash";
 
 interface Column {
   Header: string;
@@ -26,8 +27,9 @@ interface TableProps {
   setPage?: (x: number) => void;
   loading?: boolean;
 }
+
 const getNestedValue = (obj: any, path: string) => {
-  return path.split('.').reduce((value, key) => value?.[key], obj);
+  return path.split(".").reduce((value, key) => value?.[key], obj);
 };
 
 const Table: React.FC<TableProps> = ({
@@ -36,7 +38,7 @@ const Table: React.FC<TableProps> = ({
   selectableRows = false,
   handleRowSelect,
   tbodyClasses,
-  headerClasses = 'bg-green text-white',
+  headerClasses = "bg-green text-white",
   tableClasses,
   table_topMargin,
   totalPages = 0,
@@ -61,18 +63,15 @@ const Table: React.FC<TableProps> = ({
 
   return (
     <>
-      <div className={`${table_topMargin ?? 'mt-8 '} w-full flow-root`}>
-        <div className="overflow-auto no-scrollbar shadow sm:rounded-t-lg">
-          <table
-            className={`min-w-full  ${
-              tableClasses ?? 'divide-y divide-gray-300'
-            } `}
-          >
-            <thead className={headerClasses}>
+      <div className={`${table_topMargin ?? "mt-8 "} w-full flow-root`}>
+        <div className="overflow-auto no-scrollbar sm:rounded-t-lg">
+          <table className={`min-w-full ${tableClasses ?? ""}`}>
+            <thead className={`${headerClasses}`}>
               <tr>
                 {selectableRows && (
                   <Thead>
                     <input
+                      aria-label="Select all rows"
                       type="checkbox"
                       onChange={(e) => {
                         const allRowsSelected = e.target.checked;
@@ -87,21 +86,18 @@ const Table: React.FC<TableProps> = ({
                     />
                   </Thead>
                 )}
+
                 {columns?.map((column) => (
-                  <Thead
-                    key={column.accessor}
-                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                  >
-                    {column.Header}
-                  </Thead>
+                  <Thead key={column.accessor}>{column.Header}</Thead>
                 ))}
               </tr>
             </thead>
+
             {loading ? (
               <tbody>
                 <tr>
                   <td colSpan={columns?.length}>
-                    <div className="w-full relative mx-auto mt-10">
+                    <div className="w-full relative mx-auto py-40">
                       <Spinner />
                     </div>
                   </td>
@@ -111,26 +107,22 @@ const Table: React.FC<TableProps> = ({
               <tbody>
                 <tr>
                   <td colSpan={columns?.length}>
-                    <div className="w-full relative mx-auto mt-10">
-                      <Empty />
-                    </div>
+                    <Empty />
                   </td>
                 </tr>
               </tbody>
             ) : (
-              <tbody
-                className={`${
-                  tbodyClasses ?? 'divide-y  bg-white border border-green/[44%]'
-                }`}
-              >
+              <tbody className={`${tbodyClasses ?? "divide-y bg-white"}`}>
                 {data?.map((row, rowIndex) => (
                   <tr
                     key={rowIndex}
-                    className={
-                      rowIndex % 2 === 0
-                        ? 'bg-[#008B4D]/[4%] border-[#008B4D]/[40%] border-b-[1px]'
-                        : 'border-b-[1px] mt-[40px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]'
-                    }
+                    className={`border-b ${
+                      rowIndex === 0
+                        ? "bg-mid-green/5 border-mid-green/40"
+                        : rowIndex % 2 === 0
+                        ? "bg-mid-green/5 border-yellow/40"
+                        : "mt-10 bg-yellow/5 border-mid-green/40"
+                    }`}
                   >
                     {selectableRows && (
                       <TCell>
@@ -138,14 +130,13 @@ const Table: React.FC<TableProps> = ({
                           type="checkbox"
                           checked={selectedRows.includes(rowIndex)}
                           onChange={() => handleSelectRow(rowIndex)}
+                          aria-label="Select this row"
                         />
                       </TCell>
                     )}
+
                     {columns?.map((column) => (
-                      <TCell
-                        key={column.accessor}
-                        className="px-6 py-4 text-sm whitespace-nowrap"
-                      >
+                      <TCell key={column.accessor}>
                         {column?.Cell
                           ? column.Cell(row)
                           : getNestedValue(row, column.accessor)}
@@ -158,6 +149,7 @@ const Table: React.FC<TableProps> = ({
           </table>
         </div>
       </div>
+
       {totalPages > 1 && ((data?.length >= 20 && page === 0) || page > 0) && (
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       )}

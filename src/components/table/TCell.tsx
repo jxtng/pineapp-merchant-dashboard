@@ -1,5 +1,5 @@
-import { classNames } from '@/src/utils/function';
-import { ReactNode } from 'react';
+import { classNames } from "@/src/utils/function";
+import { ReactNode } from "react";
 
 const TCell = ({
   children,
@@ -11,8 +11,8 @@ const TCell = ({
   return (
     <td
       className={classNames(
-        className ?? 'py-4 px-3 text-sm first-of-type:pl-6',
-        'whitespace-nowrap font-medium text-gray-900'
+        className ?? "py-4 px-3 text-sm first-of-type:pl-6",
+        "whitespace-nowrap text-black"
       )}
     >
       {children}

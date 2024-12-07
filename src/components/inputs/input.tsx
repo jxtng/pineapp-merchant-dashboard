@@ -61,17 +61,18 @@ export const PrimaryInput: React.FC<InputProps> = ({
         }`
       : variant === "otpCode"
       ? `border-dark-gray text-gray ${isFocused ? "border-[#666]" : ""}`
-      : "",
-    "border rounded w-full py-2 px-4 outline-none flex-1 min-h-12 lg:min-h-14 relative flex gap-2 transition-all"
+      : `border-black/30 ${isFocused ? "border-black/80" : ""}`,
+    disabled ? "cursor-not-allowed" : "",
+    "border rounded-[10px] w-full py-2 px-4 outline-none flex-1 min-h-12 lg:min-h-14 relative flex gap-2 transition-all"
   );
 
-  const labelClasses = `
+  const labelClasses = `font-medium text-base
     ${
       labelVariant === "coloured"
         ? "text-green"
         : labelVariant === "white"
         ? "text-white"
-        : "text-text-black"
+        : "text-black"
     }`;
 
   return (

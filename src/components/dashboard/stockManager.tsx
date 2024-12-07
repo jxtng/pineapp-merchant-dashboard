@@ -1,29 +1,40 @@
 "use client";
-import foodIcon from "@/src/assets/dashboardIcons/food.svg";
+import Image from "next/image";
+import { useState } from "react";
+import { FaPen } from "react-icons/fa";
+import { HiTrash } from "react-icons/hi2";
+import { TbHomeCheck, TbHomeX } from "react-icons/tb";
+
 import Table from "@/src/components/table/Table";
+
+import Spinner from "../spinner";
+import { StockMangerLayout } from "../layouts/stockManagerLayout";
 import useInventoryQueries, {
   useGetInventories,
 } from "@/src/hooks/dashboardQueries/inventoryQueries";
-import Image from "next/image";
-import { useState } from "react";
-import { FaPen, FaTrash } from "react-icons/fa";
-import { StockMangerLayout } from "../layouts/stockManagerLayout";
-import Spinner from "../spinner";
-type Props = {};
+import { inventoryTableMock } from "@/src/mocks";
+import ActionDropdown from "../dropdown/actionDropdown";
+import { IoTrashOutline } from "react-icons/io5";
 
-function StockManager({}: Props) {
+function StockManager() {
+  // State hooks
   const [page, setPage] = useState(0);
-  const allInventories = useGetInventories(page + 1);
-  const products = allInventories?.data?.inventory;
-  // console.log(allProducts?.data?.products);
   const [filterOption, setFilterOption] = useState("All");
   const [searchKeyword, setSearchKeyword] = useState("");
   const [deletingInventory, setDeletingInventory] = useState(null);
-  const { deleteInventory } = useInventoryQueries();
   const [selected, setSelected] = useState<any | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
+
+  // Fetching inventory data
+  // const allInventories = useGetInventories(page + 1);
+  // const products = allInventories?.data?.inventory;
+  const { deleteInventory } = useInventoryQueries();
+
+  // Use mock data for testing
+  const products = inventoryTableMock;
+
+  // Filtering products based on filterOption and searchKeyword
   const filteredProducts = products?.filter((list: any) => {
-    // console.log(list);
     const matchesStatus =
       filterOption === "All" ||
       filterOption === "" ||
@@ -33,43 +44,46 @@ function StockManager({}: Props) {
 
     const matchesSearch =
       list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list?.order?.some((item: any) =>
-        item.item.toLowerCase().includes(searchKeyword.toLowerCase())
+      list?.order?.some((order: any) =>
+        order.item.toLowerCase().includes(searchKeyword.toLowerCase())
       );
 
     return matchesStatus && matchesSearch;
   });
 
-  const theader = [
+  // Table headers configuration
+  const header = [
     {
       Header: "Product",
       accessor: "product",
       Cell: (row: any) => (
-        <Image src={row?.image ?? foodIcon} width={40} height={40} alt="" />
+        <div className="p-4 rounded-md bg-white">
+          <Image
+            src={row?.image ?? "/images/shopping-bag.jpg"}
+            width={28}
+            height={28}
+            alt=""
+          />
+        </div>
       ),
     },
     {
       Header: "Product Name",
       accessor: "product_Name",
       Cell: (row: any) => (
-        <>
-          <p className=" font-[700] ">{row.name}</p>
-          <p className=" font-[300] ">{row.description}</p>
-        </>
+        <div className="space-y-2">
+          <p>{row.name}</p>
+          <p className="font-light min-w-52 text-wrap w-full">
+            {row.description}
+          </p>
+        </div>
       ),
     },
     {
-      Header: "Item Id",
+      Header: "Item ID",
       accessor: "id",
       Cell: (row: any) => (
-        <p className="truncate max-w-16 inline-block font-[400]">#{row._id}</p>
-      ),
-    },
-    {
-      Header: "Stock",
-      accessor: "stock",
-      Cell: (row: any) => (
-        <p className=" font-[400] ">{row.inventory} In Stock</p>
+        <p className="truncate max-w-16 inline-block">#{row._id}</p>
       ),
     },
     {
@@ -81,12 +95,22 @@ function StockManager({}: Props) {
         </p>
       ),
     },
+    {
+      Header: "Stock Quantity",
+      accessor: "stock",
+      Cell: (row: any) => <p>{row.inventory}</p>,
+    },
+    {
+      Header: "Reorder/Restock Level",
+      accessor: "reorder",
+      Cell: (row: any) => <p>#{row.reorder}</p>,
+    },
     { Header: "Unit Price", accessor: "price" },
     {
       Header: "Expected Revenue",
       accessor: "revenue",
       Cell: (row: any) => (
-        <p className=" font-[400]">#{row.expected_revenue}</p>
+        <p className="font-normal">#{row.expected_revenue}</p>
       ),
     },
     {
@@ -95,9 +119,9 @@ function StockManager({}: Props) {
       Cell: (row: any) => (
         <>
           {row.availability ? (
-            <p className=" text-[#008B4D] font-[400] ">In Stock</p>
+            <p className=" text-[#008B4D] font-normal ">In Stock</p>
           ) : (
-            <p className=" text-red-500 font-[400] ">Out of Stock</p>
+            <p className=" text-red-500 font-normal ">Out of Stock</p>
           )}{" "}
         </>
       ),
@@ -106,35 +130,57 @@ function StockManager({}: Props) {
       Header: "",
       accessor: "action",
       Cell: (row: any) => (
-        <div className="flex gap-4">
-          <button>
-            <FaPen />
-          </button>
-          <button
-            onClick={() => {
-              setDeletingInventory(row._id);
-              deleteInventory.mutate(row._id, {
-                onSettled: () => {
-                  setDeletingInventory(null);
-                },
-              });
-            }}
-          >
-            {deletingInventory === row._id && deleteInventory.isPending ? (
-              <Spinner size="w-6 h-6" color="text-[#E70000]" />
-            ) : (
-              <FaTrash color="#E70000" />
-            )}
-          </button>
-        </div>
+        <ActionDropdown
+          options={[
+            {
+              label: "Edit Product Item",
+              icon: <FaPen />,
+              onClick: () => {
+                // Handle edit action
+              },
+            },
+            {
+              label: row.availability ? "Deactivate" : "Activate",
+              icon: row.availability ? (
+                <TbHomeX className="text-red-500" />
+              ) : (
+                <TbHomeCheck className="text-mid-green" />
+              ),
+              onClick: () => {
+                // Handle activate/deactivate action
+              },
+            },
+            {
+              label: "Delete Product Item",
+              icon:
+                deletingInventory === row._id && deleteInventory.isPending ? (
+                  <Spinner size="size-6" color="text-red-500" />
+                ) : (
+                  <HiTrash className="text-red-500" />
+                ),
+              onClick: () => {
+                setDeletingInventory(row._id);
+                deleteInventory.mutate(row._id, {
+                  onSettled: () => {
+                    setDeletingInventory(null);
+                  },
+                });
+              },
+            },
+          ]}
+        />
       ),
     },
   ];
+
+  // Handle row selection in the table
   const handleRowSelect = (selectedRows: any[]) => {
-    // console.log('Selected rows:', selectedRows);
+    console.log("Selected rows:", selectedRows);
   };
+
   return (
     <div>
+      {/* Stock Manager Layout */}
       <StockMangerLayout
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}
@@ -145,23 +191,18 @@ function StockManager({}: Props) {
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
       >
-        <div>
-          <Table
-            headerClasses={"bg-transparent text-black"}
-            columns={theader}
-            data={filteredProducts}
-            selectableRows
-            handleRowSelect={handleRowSelect}
-            page={page}
-            setPage={setPage}
-            totalPages={
-              Math.ceil(
-                allInventories?.data?.meta?.total /
-                  allInventories?.data?.meta?.limit
-              ) ?? 0
-            }
-          />
-        </div>
+        {/* Inventory Table */}
+        <Table
+          headerClasses={"bg-transparent text-black"}
+          columns={header}
+          data={filteredProducts}
+          selectableRows
+          handleRowSelect={handleRowSelect}
+          page={page}
+          setPage={setPage}
+          totalPages={Math.ceil(products?.length / 10) ?? 0} // Use mock data for testing
+          // totalPages={Math.ceil(allInventories?.data?.meta?.total / allInventories?.data?.meta?.limit) ?? 0} // Uncomment for actual data
+        />
       </StockMangerLayout>
     </div>
   );
