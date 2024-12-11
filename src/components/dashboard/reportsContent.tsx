@@ -1,5 +1,4 @@
 "use client";
-
 import ReportLayout from "@/src/components/layouts/reportLayout";
 import {
   ReservationReports,
@@ -8,11 +7,10 @@ import {
 } from "@/src/components/statCards/reports";
 import { useState } from "react";
 
-type Props = {};
-
-function ReportContent({}: Props) {
+function ReportContent() {
   const [reportOption, setReportOption] = useState("Reservation Report");
   const reports = ["Reservation Report", "Revenue Report", "Staff Report"];
+
   const renderReport = () => {
     switch (reportOption) {
       case "Reservation Report":
@@ -25,6 +23,7 @@ function ReportContent({}: Props) {
         return null;
     }
   };
+
   return (
     <ReportLayout
       reportOption={reportOption}

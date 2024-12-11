@@ -12,9 +12,7 @@ import { StockMangerLayout } from "../layouts/stockManagerLayout";
 import useInventoryQueries, {
   useGetInventories,
 } from "@/src/hooks/dashboardQueries/inventoryQueries";
-import { inventoryTableMock } from "@/src/mocks";
 import ActionDropdown from "../dropdown/actionDropdown";
-import { IoTrashOutline } from "react-icons/io5";
 
 function StockManager() {
   // State hooks
@@ -26,12 +24,9 @@ function StockManager() {
   const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
 
   // Fetching inventory data
-  // const allInventories = useGetInventories(page + 1);
-  // const products = allInventories?.data?.inventory;
+  const allInventories = useGetInventories(page + 1);
+  const products = allInventories?.data?.inventory;
   const { deleteInventory } = useInventoryQueries();
-
-  // Use mock data for testing
-  const products = inventoryTableMock;
 
   // Filtering products based on filterOption and searchKeyword
   const filteredProducts = products?.filter((list: any) => {

@@ -1,33 +1,35 @@
 "use client";
-
 import { useState } from "react";
 import { GridLinesChart } from "../charts/lines/lines";
 import CustomPieChart from "../charts/pies/chart";
 import { PrimaryInput } from "../inputs/input";
 import Table from "../table/Table";
 
-type Props = {};
-
-export const ReservationReports = (props: Props) => {
+export const ReservationReports = () => {
   const [linkName, setLinkName] = useState("Confirmed");
   const chartType = ["Confirmed", "Awaited", "Cancelled", "Failed"];
+
   return (
     <div className="w-full">
-      <div className="w-full flex flex-col lg:flex-row justify-between gap-6">
-        <div className="flex flex-col p-4  flex-1 h-[381px] rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
-          <p className="text-[18px] lg:text-[25px] font-[500] leading-[25.6px] whitespace-nowrap text-[#6E4C31] font-manrope">
+      <div className="w-full flex flex-col md:flex-row justify-between gap-6">
+        <div className="flex flex-col p-7 flex-1 h-[380px] rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
+          <p className="text-lg md:text-2xl font-medium leading-[25.6px] text-[#6E4C31]">
             Total Reservation
           </p>
-          <CustomPieChart />
+          <div className="-mt-10 -ml-5">
+            <CustomPieChart />
+          </div>
         </div>
-        <div className="flex flex-col p-4 w-full h-[381px]  flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
-          <div className="flex flex-wrap gap-3  w-auto whitespace-nowrap">
+
+        <div className="flex flex-col p-4 w-full h-[380px] flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
+          {/* <div className="flex flex-wrap gap-3  w-auto whitespace-nowrap">
             {chartType?.map((chart: string, index) => (
               <button
-                className={`font-[500]  text-[16px] leading-[24px] ${
+                type="button"
+                className={`font-medium px-4 pb-3 rounded-[10px] shadow-sm text-base border-b  ${
                   linkName === chart
-                    ? "border-b-[1px] px-4 pb-[4px]  rounded-[10px]  shadow-sm border-[#008B4D] text-[#008B4D]"
-                    : ""
+                    ? "border-[#008B4D] text-[#008B4D]"
+                    : "border-transparent"
                 }`}
                 key={index}
                 onClick={() => setLinkName(chart)}
@@ -35,7 +37,7 @@ export const ReservationReports = (props: Props) => {
                 {chart}
               </button>
             ))}
-          </div>
+          </div> */}
 
           <GridLinesChart height={320} />
         </div>
@@ -54,7 +56,7 @@ export const ReservationReports = (props: Props) => {
   );
 };
 
-export const RevenueReports = (props: Props) => {
+export const RevenueReports = () => {
   const [linkName, setLinkName] = useState("Confirmed");
   const chartType = ["Confirmed", "Awaited", "Cancelled", "Failed"];
   return (
@@ -109,7 +111,7 @@ export const RevenueReports = (props: Props) => {
   );
 };
 
-export const StaffReports = (props: Props) => {
+export const StaffReports = () => {
   const [linkName, setLinkName] = useState("Prsenr");
   const chartType = ["Prsenr", "Absent", "Half Time", "On Leave"];
   return (
@@ -164,11 +166,7 @@ export const StaffReports = (props: Props) => {
   );
 };
 
-const ReportTable = ({
-
-}: {
-
-}) => {
+const ReportTable = ({}: {}) => {
   const handleRowSelect = (selectedRows: any[]) => {
     console.log("Selected rows:", selectedRows);
   };
@@ -181,7 +179,7 @@ const ReportTable = ({
         headerClasses={"bg-transparent  text-green"}
         headColumns={reservation_theader?.map((item) => (
           <Thead
-            className="text-[14px] leading-[21px] font-[500] text-[#008B4D]"
+            className="text-sm font-light text-[#008B4D]"
             key={item}
             text={item}
           />
@@ -241,13 +239,9 @@ const reservation_theader = [
     Header: "",
     accessor: "",
     Cell: (row: any) => (
-      <div className=" border-r-[1px] border-[#333]">
-        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
-          Reservation Id
-        </p>
-        <p className="text-[16px] font-[300] leading-[24px]">
-          {row.reservation__id}
-        </p>
+      <div className="border-r border-[#5E5E5E] pr-4 lg:pr-0">
+        <p className="text-sm text-[#008B4D] font-light">Reservation Id</p>
+        <p className="text-base font-light">{row.reservation__id}</p>
       </div>
     ),
   },
@@ -256,12 +250,8 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
-          Customer Name
-        </p>
-        <p className="text-[16px] font-[300] leading-[24px]">
-          {row.phoneNumber}
-        </p>
+        <p className="text-sm font-light text-[#008B4D]">Customer Name</p>
+        <p className="text-base font-light">{row.phoneNumber}</p>
       </div>
     ),
   },
@@ -270,12 +260,8 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
-          Phone Number
-        </p>
-        <p className="text-[16px] font-[300] leading-[24px]">
-          {row.customer_name}
-        </p>
+        <p className="text-sm font-light text-[#008B4D]">Phone Number</p>
+        <p className="text-base font-light">{row.customer_name}</p>
       </div>
     ),
   },
@@ -284,12 +270,8 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
-          Reservation date
-        </p>
-        <p className="text-[16px] font-[300] leading-[24px]">
-          {row.reservation_date}
-        </p>
+        <p className="text-sm font-light text-[#008B4D]">Reservation date</p>
+        <p className="text-base font-light">{row.reservation_date}</p>
       </div>
     ),
   },
@@ -298,10 +280,8 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
-          Check In
-        </p>
-        <p className="text-[16px] font-[300] leading-[24px]">{row.check_in}</p>
+        <p className="text-sm font-light text-[#008B4D]">Check In</p>
+        <p className="text-base font-light">{row.check_in}</p>
       </div>
     ),
   },
@@ -309,11 +289,9 @@ const reservation_theader = [
     Header: "",
     accessor: "",
     Cell: (row: any) => (
-      <div className=" border-r-[1px] border-[#333]">
-        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
-          Check Out
-        </p>
-        <p className="text-[16px] font-[300] leading-[24px]">{row.check_out}</p>
+      <div className="border-r border-[#5E5E5E] pr-4 lg:pr-0">
+        <p className="text-sm font-light text-[#008B4D]">Check Out</p>
+        <p className="text-base font-light">{row.check_out}</p>
       </div>
     ),
   },
@@ -322,14 +300,13 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D]">
-          Total
-        </p>
-        <p className="text-[16px] font-[300] leading-[24px]">{row.total}</p>
+        <p className="text-sm font-light text-[#008B4D]">Total</p>
+        <p className="text-base font-light">{row.total}</p>
       </div>
     ),
   },
 ];
+
 const reservation_ = [
   {
     reservation__id: "#123456",

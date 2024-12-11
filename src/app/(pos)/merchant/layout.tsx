@@ -19,17 +19,17 @@ export default function MerchantLayout({
 }>) {
   const router = useRouter();
   const auth: any = useAtomValue(authAtom);
-  // if (
-  //   !auth ||
-  //   !auth?.isAuthenticated ||
-  //   auth?.type?.toLowerCase() !== 'merchant'
-  // ) {
-  //   router.push('/sign-in/business');
-  //   notify('you have to be a merchant to access this page', {
-  //     type: 'error',
-  //   });
-  //   return null; // Return null if not authenticated
-  // }
+  if (
+    !auth ||
+    !auth?.isAuthenticated ||
+    auth?.type?.toLowerCase() !== "merchant"
+  ) {
+    router.push("/sign-in/business");
+    notify("you have to be a merchant to access this page", {
+      type: "error",
+    });
+    return null;
+  }
 
   return <article>{children}</article>;
 }

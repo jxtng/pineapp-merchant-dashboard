@@ -7,6 +7,7 @@ interface ButtonProps {
     | "transparent"
     | "violet"
     | "red"
+    | "fill-red"
     | "orange"
     | "black"
     | "light-green"
@@ -36,7 +37,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
     <button
       type={props.type ?? "button"}
       className={classNames(
-        className ?? "lg:h-[3.5rem] h-[3rem]",
+        className,
         width ?? "w-full",
         variant === "green"
           ? "bg-green text-white hover:enabled:bg-light-green border-none"
@@ -54,12 +55,14 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
           ? "border border-[#CD7F32] bg-black text-[#E70000]"
           : variant === "orange"
           ? "bg-[#F47A36] hover:enabled:bg-[#904c27]"
+          : variant === "fill-red"
+          ? "bg-[#E70000] text-white hover:enabled:bg-red-700 border-none"
           : "bg-light-green text-white hover:enabled:bg-green border-none",
         disabled ? "opacity-70 cursor-not-allowed" : "",
         rounded ? "rounded-full" : "rounded-lg",
         "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center flex-col text-center",
         padding ?? "px-10",
-        "transition-all"
+        "transition-all py-3.5"
       )}
       onClick={onClick}
       disabled={disabled}

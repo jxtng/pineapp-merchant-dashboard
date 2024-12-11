@@ -20,6 +20,7 @@ const StyledText = styled("text")(({ theme }) => ({
   textAnchor: "middle",
   dominantBaseline: "central",
   fontSize: 20,
+  fontWeight: 500,
 }));
 
 function PieCenterLabel({ children }: { children: React.ReactNode }) {
@@ -35,7 +36,7 @@ const customColors = ["#292C2D", "#CD7F32", "#A17D20", "#6E4C31"];
 
 export default function PieChartWithCenterLabel() {
   return (
-    <div className="flex flex-col w-full lg:flex-row items-start lg:items-center relative justify-start lg:justify-center">
+    <div className="flex flex-col w-full md:flex-row items-start md:items-center relative justify-start md:justify-center">
       <PieChart
         series={[{ data, innerRadius: 70, outerRadius: 120 }]}
         {...size}
@@ -45,7 +46,7 @@ export default function PieChartWithCenterLabel() {
         }}
         // sx={{m:-2}}
       >
-        <PieCenterLabel>Total 192</PieCenterLabel>
+        <PieCenterLabel>Total: 192</PieCenterLabel>
       </PieChart>
       <div className=" space-y-4 gap-x-4 ">
         {data.map((item, index) => (

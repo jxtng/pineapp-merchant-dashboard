@@ -27,12 +27,11 @@ export const InventoryCards = ({
 }) => {
   const setOpenSidebar = useSetAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
-  const { createNewInventory, updateInventory } = useInventoryQueries();
+  const { createNewInventory, updateInventory, allCategories } =
+    useInventoryQueries();
   const [toggle, setToggle] = useState(true);
   const [purchaseTaxToggle, setPurchaseTaxToggle] = useState(false);
   const [vatToggle, setVatToggle] = useState(false);
-
-  const allCategories = allCategoriesMock; // actually get this from useInventoryQueries
 
   const [selectedCategories, setSelectedCategories] = useState<
     Record<string, any>[]
@@ -207,10 +206,18 @@ export const InventoryCards = ({
           label="Product Category"
           placeholder="e.g. Electronics"
           options={
-            allCategories?.data.map((item) => ({
-              label: item.name,
-              value: item._id,
-            })) || []
+            allCategories?.data.map(
+              (item: {
+                _id: string;
+                name: string;
+                tax_percentage: number;
+                createdAt: string;
+                updatedAt: string;
+              }) => ({
+                label: item.name,
+                value: item._id,
+              })
+            ) || []
           }
           name="category"
           error={

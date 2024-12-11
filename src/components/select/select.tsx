@@ -18,6 +18,7 @@ type selectProp = {
   size?: "sm" | "md" | "lg";
   options: Record<string, any>[];
   [anyOtherProp: string]: any;
+  buttonClasses?: string;
 };
 
 const Select = ({
@@ -35,6 +36,7 @@ const Select = ({
   apiSearchTerm,
   setApiSearchTerm,
   isLoading,
+  buttonClasses,
   ...props
 }: selectProp) => {
   // State hooks
@@ -103,7 +105,7 @@ const Select = ({
       {label && (
         <small
           className={classNames(
-            "font-medium text-base",
+            "font-medium text-base whitespace-nowrap",
             labelVariant === "coloured" ? "text-green" : "text-text-black"
           )}
         >
@@ -122,7 +124,8 @@ const Select = ({
             ? "text-black"
             : variant === "coloured"
             ? "text-gray"
-            : "text-mid-green"
+            : "text-mid-green",
+          buttonClasses
         )}
         onClick={handleClick}
         type="button"
@@ -147,7 +150,7 @@ const Select = ({
       {/* Options dropdown */}
       {showOptions && (
         <div
-          className="absolute top-full right-0 mt-1 md:min-w-max w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-40 border border-gray/20"
+          className="absolute top-full right-0 mt-1 md:min-w-max w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-40 border border-gray/20 no-scrollbar"
           ref={dropdownRef}
         >
           {/* Search input */}

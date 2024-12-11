@@ -13,12 +13,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaAngleLeft } from "react-icons/fa6";
 import { IoIosMenu } from "react-icons/io";
+import { mockNotifications } from "@/src/mocks";
+import { useGetAllNotification } from "@/src/hooks/dashboardQueries/notificationQueries";
+
+interface Notification {
+  id: string;
+  date: string;
+  desc: string;
+  readStatus: string;
+  title: string;
+}
 
 const Header = () => {
   const auth: any = useAtomValue(authAtom);
   const [currentPage] = useAtom(currentPageAtom);
   const [routeName] = useAtom(routeNameAtom);
   const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
+
+  const { data: notifications, isLoading: loading } = useGetAllNotification();
+
+  const unreadCount: number =
+    !loading && Array.isArray(notifications)
+      ? notifications.filter(
+          (notification: Notification) => notification.readStatus === "unread"
+        ).length
+      : 0;
 
   return (
     <header
@@ -50,9 +69,10 @@ const Header = () => {
         {routeName !== "super" ? (
           <>
             <div className="relative">
-              <div className="absolute -top-0.5 -right-0.5 min-w-[0.65rem] h-[0.65rem] bg-[#008B4D] rounded-full text-[0.3713rem]  text-white grid place-items-center">
-                <span>01</span>
+              <div className="absolute -top-0.5 -right-0.5 min-w-2.5 h-2.5 bg-[#008B4D] rounded-full text-[5.95px] text-white grid place-content-center">
+                <span className="pt-px">{unreadCount}</span>
               </div>
+
               <Link
                 href={
                   routeName !== "admin"

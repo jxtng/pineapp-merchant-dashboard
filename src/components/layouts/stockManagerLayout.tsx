@@ -13,8 +13,8 @@ import {
 } from "../updateCards.tsx/inventoryCards";
 import SidebarOptions from "./sidebarOptions";
 import { DashboardCard } from "../statCards/dashboardCard";
-import { allCategoriesMock, inventorySummaryCardValues } from "@/src/mocks";
-// import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
+import { inventorySummaryCardValues } from "@/src/mocks";
+import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
 
 type HeaderProps = {
   setFilterOption: (option: any) => void;
@@ -51,8 +51,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
   const summaryCardValues = inventorySummaryCardValues;
 
   // Mock data for allCategories
-  const allCategories = allCategoriesMock;
-  // const { allCategories } = useInventoryQueries(); // original data
+  const { allCategories } = useInventoryQueries();
   const [categoryItem, setCategoryItem] = useState(allCategories);
 
   return (
@@ -120,8 +119,8 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                   setSelectedCategory(category);
                   setOpenSidebar(true);
                 }}
-                icon={category.icon}
-                desc={`${category.length} items`}
+                icon={category.icon || "/icons/pizza.svg"}
+                desc={`Tax Percent: ${category.tax_percentage}%`}
                 status={true}
                 name={category.name}
                 cat_id={category._id}
@@ -206,7 +205,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                 setSidebarTitle("Add New Category");
                 setOpenSidebar(true);
               }}
-              className="rounded-full bg-mid-green size-9 font-bold text-white ml-6 hover:bg-green transition-colors duration-300"
+              className="rounded-full bg-mid-green size-9 font-bold text-white ml-4 hover:bg-green transition-colors duration-300"
             >
               +
             </button>

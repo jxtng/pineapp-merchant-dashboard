@@ -88,9 +88,11 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
           sidebarLinks.find((item) => pathname.includes(item.href))?.page || "";
       }
 
-      setCurrentPage(pageName);
+      if (pageName && currentPage !== pageName) {
+        setCurrentPage(pageName);
+      }
     }
-  }, [pathname, sidebarLinks, setCurrentPage, routeName]);
+  }, [pathname, sidebarLinks, setCurrentPage, routeName, currentPage]);
 
   const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
   const setBusinessName = useSetAtom(businessNameAtom);
