@@ -72,6 +72,9 @@ const ImageUploader = ({
 
   const displayedImage = selectedImage || apiImage || defaultIcon;
   console.log({ isDisabled });
+  if (!displayedImage) {
+    console.error("No valid image provided");
+  }
   return (
     <div className="relative w-max h-auto text-center">
       <input
@@ -100,7 +103,7 @@ const ImageUploader = ({
           >
             {displayedImage ? (
               <Image
-                src={displayedImage}
+                src={displayedImage || 'default-business-image.png'}
                 layout="fill"
                 objectFit="cover"
                 alt="Uploaded Icon"
