@@ -63,15 +63,16 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         color ? color : 'bg-transparent'
       }  flex flex-col items-start font-manrope justify-between  p-4 ${
         styles ? styles : 'min-h-[140.03px] '
-      }   rounded-[7.4px] border-[0.74px] border-green`}
+      }   rounded-[7.4px] border-[0.81px] border-[#008B4D] `}
     >
       <div
         className={` ${
-          tagColor ? tagColor : 'text-green'
-        } font-medium text-[14.8px] leading-[20.22px]`}
+          tagColor ? tagColor : 'text-[#333333]'
+        } font-light text-xs leading-[20.22px] `}
       >
         {tag}
       </div>
+
       <div
         className={`font-manrope font-bold text-[23.68px] leading-[32.5px] mt-4 ${
           amountColor ? amountColor : 'text-text-black'
@@ -102,12 +103,12 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
       <div className="mt-auto font-manrope font-medium flex w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
         <p
           className={classNames(
-            dateColor,
-            uData && xLabels ? 'py-4' : 'pt-4',
+          
+            uData && label ? 'py-4 font-light' : 'pt-4',
             'text-text-black'
           )}
         >
-          {date}
+          {label}
         </p>
         {uData && xLabels && (
           <TinyBarChart barColor={barColor} uData={uData} xLabels={xLabels} />
@@ -117,16 +118,12 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         <Image
           className={classNames(
             amount <= 0 ? 'saturate-0' : '',
-            'flex h-auto w-auto flex-col absolute right-[10px] top-[30px] mt-4'
+            'flex h-auto w-auto flex-col absolute right-[10px] top-[30px]'
           )}
           alt="icon"
           src={icon}
         />
       )}
-      <div className="mt-2 font-medium text-[14px] text-[#333]">
-  {label}
-</div>
-
     </div>
   );
 };
