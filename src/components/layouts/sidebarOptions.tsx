@@ -1,49 +1,52 @@
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { Drawer } from '@mui/material';
-import { useAtom } from 'jotai';
-import { ReactNode, useEffect, useState } from 'react';
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { Drawer } from "@mui/material";
+import { useAtom } from "jotai";
+import { ReactNode, useEffect, useState } from "react";
 
 type Props = { children?: ReactNode; title?: string };
 
 function SidebarOptions({ children, title }: Props) {
-  const [opensideBar, setOpenSideBar] = useAtom(sidebarOptionAtom);
+  const [openSidebar, setOpenSidebar] = useAtom(sidebarOptionAtom);
   const [open, setOpen] = useState(false);
-  
+
   useEffect(() => {
-    if (opensideBar) {
+    if (openSidebar) {
       setTimeout(() => {
         setOpen(true);
       }, 500);
     }
-    if (!opensideBar && open) {
+
+    if (!openSidebar && open) {
       setTimeout(() => {
         setOpen(false);
       }, 500);
     }
-  }, [opensideBar, open]);
+  }, [openSidebar, open]);
 
   return (
     <Drawer
-      anchor={'right'}
-      open={opensideBar}
-      onClose={() => setOpenSideBar(!opensideBar)}
+      anchor={"right"}
+      open={openSidebar}
+      onClose={() => setOpenSidebar(!openSidebar)}
     >
-      <aside
-        className={` transition-transform duration-700 md:w-[500px] px-2 xxl:px-[1.6875rem] rounded-bl-[1.875rem] rounded-tl-[1.875rem] overflow-y-auto py-[20%] lg:py-10 xxl:py-20 flex flex-col  gap-4`}
-      >
-        <div className="flex flex-col items-center relative h-[100px]">
+      <aside className="relative transition-transform duration-700 w-full px-6 overflow-y-auto py-b flex flex-col gap-4">
+        <div className="flex flex-col items-center sticky top-0 left-0 w-full z-10 bg-white pt-5">
           <button
-            onClick={() => setOpenSideBar(!opensideBar)}
-            className="absolute md:top-0 -top-12 left-2 w-[35.66px] rounded-full items-center text-center h-[35.66px] bg-[#333333] text-white font-[500]"
+            type="button"
+            onClick={() => setOpenSidebar(!openSidebar)}
+            className="absolute top-4 left-2 rounded-full items-center text-center size-8 bg-black text-white"
           >
-            {opensideBar ? '>' : '<'}
+            {openSidebar ? ">" : "<"}
           </button>
-          <p className="text-[#333333] font-[500] text-[25px] leading-[28px] whitespace-nowrap text-center">
+
+          <p className="text-black font-semibold text-2xl whitespace-nowrap text-center">
             {title}
           </p>
-          <hr className="bg-[#333333] mt-5 h-[1px] w-full" />
+
+          <hr className="bg-black mt-6 h-px w-full" />
         </div>
-        {children}
+
+        <div className="pt-6">{children}</div>
       </aside>
     </Drawer>
   );

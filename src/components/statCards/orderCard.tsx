@@ -1,24 +1,25 @@
-import thumb from '@/src/assets/dashboardIcons/thumb.svg';
-import useInventoryQueries from '@/src/hooks/dashboardQueries/inventoryQueries';
-import useOrderQueries from '@/src/hooks/dashboardQueries/orderQueries';
-import { authAtom } from '@/src/store/authAtoms';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
+import thumb from "@/src/assets/dashboardIcons/thumb.svg";
+import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
+import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
+import { authAtom } from "@/src/store/authAtoms";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import {
   classNames,
   formatIsoDate,
   formattedDate,
   notify,
-} from '@/src/utils/function';
-import { useAtomValue, useSetAtom } from 'jotai';
-import Image from 'next/image';
-import { useState } from 'react';
-import { FaPen, FaTrash } from 'react-icons/fa';
-import ActionsStatusModal from '../modals/ActionStatusModal';
-import DeleteModal from '../modals/DeleteModal';
-import Spinner from '../spinner';
-import { stIcons } from '@/src/assets/icons';
-import useUserProfile from '@/src/hooks/dashboardQueries/useSettings';
-import usePayWithMonify from '@/src/hooks/usePayWithMonify';
+} from "@/src/utils/function";
+import { useAtomValue, useSetAtom } from "jotai";
+import Image from "next/image";
+import { useState } from "react";
+import { FaPen } from "react-icons/fa";
+import ActionsStatusModal from "../modals/ActionStatusModal";
+import DeleteModal from "../modals/DeleteModal";
+import Spinner from "../spinner";
+import { stIcons } from "@/src/assets/icons";
+import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
+import usePayWithMonify from "@/src/hooks/usePayWithMonify";
+import { HiTrash } from "react-icons/hi2";
 
 // "PENDING" | "PAID" | "READY" | "COMPLETED" | "CANCELED";
 type OrderItems = {
@@ -58,30 +59,32 @@ const OrderCard = (props: OrderCardProps) => {
         sub_total={props.sub_total}
         tax={props.tax}
       />
-      {props?.status?.toLowerCase() !== 'completed' && (
+      {props?.status?.toLowerCase() !== "completed" && (
         <div className="flex-grow gap-2 h-[180px] w-full flex flex-row items-center justify-between">
           <button
+            title="Delete"
             onClick={() => deleteOrder.mutate(props.order_id)}
             type="button"
             className="flex gap-2 items-center  border-[1px] border-[#E70000] lg:h-[3.5rem] h-[3rem] px-[30px] w-fit rounded-md"
           >
-            <FaTrash className="text-[#E70000]" />
+            <HiTrash className="text-[#E70000]" />
           </button>
           <button
+            title="Edit"
             type="button"
             className="flex gap-2 items-center border-[1px] border-[#F57939] lg:h-[3.5rem] h-[3rem] px-[30px] w-fit rounded-md"
           >
             <FaPen className="text-[#F57939]" />
           </button>
           <button
-            disabled={props.payment_status === 'COMPLETED'}
+            disabled={props.payment_status === "COMPLETED"}
             onClick={() => {
-              props.onSidebarOpen(<PayTicket orderItems={props} />, 'Payment');
+              props.onSidebarOpen(<PayTicket orderItems={props} />, "Payment");
             }}
             type="button"
             className="flex gap-2 items-center text-green border-[1px] border-green lg:h-[3.5rem] h-[3rem] px-[30px] w-full text-center justify-center rounded-md"
           >
-            {props.payment_status === 'COMPLETED' ? 'Paid' : 'Pay Bill'}
+            {props.payment_status === "COMPLETED" ? "Paid" : "Pay Bill"}
           </button>
         </div>
       )}
@@ -118,17 +121,17 @@ const CardHeader: React.FC<{
         </div>
         <div className="flex flex-col items-end justify-end">
           <div className="flex">
-            {' '}
+            {" "}
             <button
               onClick={() => {}}
               className={` w-max h-[28px] rounded-[5px] flex items-center justify-center text-center   ${
-                status === 'READY'
-                  ? 'bg-[#95F699]'
-                  : status === 'PENDING'
-                  ? 'bg-[#FFEDBE]'
-                  : status === 'CANCELED'
-                  ? 'bg-[#FFEDBE]'
-                  : 'bg-[#B2E8FF]'
+                status === "READY"
+                  ? "bg-[#95F699]"
+                  : status === "PENDING"
+                  ? "bg-[#FFEDBE]"
+                  : status === "CANCELED"
+                  ? "bg-[#FFEDBE]"
+                  : "bg-[#B2E8FF]"
               } text-[12px] font-[300] leading-[18px] p-2 whitespace-nowrap text-[#333333]`}
             >
               {status}
@@ -143,13 +146,13 @@ const CardHeader: React.FC<{
           <div className="flex flex-row items-center justify-center gap-3">
             <div
               className={`rounded-full ${
-                status === 'READY'
-                  ? 'bg-[#95F699]'
-                  : status === 'PENDING'
-                  ? 'bg-[#FFEDBE]'
-                  : status === 'CANCELED'
-                  ? 'bg-[#E70000]'
-                  : 'bg-[#B2E8FF]'
+                status === "READY"
+                  ? "bg-[#95F699]"
+                  : status === "PENDING"
+                  ? "bg-[#FFEDBE]"
+                  : status === "CANCELED"
+                  ? "bg-[#E70000]"
+                  : "bg-[#B2E8FF]"
               } w-[6px] h-[6px] `}
             />
             <p className="text-[12px] font-[300] leading-[18px] text-[#333333]">
@@ -175,15 +178,15 @@ const CardTable: React.FC<{
 }> = ({ items, tax, sub_total }) => {
   const tableData = [
     {
-      column2: 'Scrambled eggs with toast',
-      column3: 'Row 1 Col 3',
+      column2: "Scrambled eggs with toast",
+      column3: "Row 1 Col 3",
     },
-    { column2: 'Smoked Salmon Bagel', column3: 'Row 2 Col 3' },
-    { column2: 'Belgian Wlfles', column3: 'Row 3 Col 3' },
-    { column2: 'Classi Lemoniade', column3: 'Row 3 Col 3' },
+    { column2: "Smoked Salmon Bagel", column3: "Row 2 Col 3" },
+    { column2: "Belgian Wlfles", column3: "Row 3 Col 3" },
+    { column2: "Classi Lemoniade", column3: "Row 3 Col 3" },
   ];
 
-  const Thead = ['Qty', 'Items', 'Price'];
+  const Thead = ["Qty", "Items", "Price"];
   // console.log(items);
   return (
     <div className="flex flex-col w-full">
@@ -235,7 +238,7 @@ const CardTable: React.FC<{
 
 // New order Card
 
-export const NewCartegoryCard: React.FC<{
+export const NewCategoryCard: React.FC<{
   icon?: string;
   name?: string;
   desc?: string;
@@ -246,27 +249,30 @@ export const NewCartegoryCard: React.FC<{
   editClick?: () => void;
 }> = ({ icon, name, desc, status, editClick, onClick, cat_id, bg }) => {
   const { deleteCategory } = useInventoryQueries();
-  const setOpensideBar = useSetAtom(sidebarOptionAtom);
-  const [isOpen, setIsopen] = useState(false);
+  const setOpenSideBar = useSetAtom(sidebarOptionAtom);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div
       onClick={onClick}
-      className={`min-w-[48%] cursor-pointer md:min-w-[152px] h-[146px] border-[1px]  relative p-2 rounded-[10px] border-[#008B4D] ${
-        bg ?? 'transparent'
+      className={`w-40 h-36 cursor-pointer border relative p-2.5 rounded-[10px] border-mid-green ${
+        bg ?? "transparent"
       }`}
     >
       {cat_id && (
-        <div className="flex flex-row top-2 left-1 absolute items-start gap-2">
-          <button onClick={editClick}>
-            <FaPen className="text-[#333333] h-[22px] w-[22px]" />
+        <div className="flex flex-row top-4 left-4 absolute items-center gap-2">
+          <button type="button" title="Edit" onClick={editClick}>
+            <FaPen className="text-black size-3.5" />
           </button>
+
           <button
+            type="button"
+            title="Delete"
             onClick={() => {
-              setIsopen(true);
+              setIsOpen(true);
             }}
           >
-            <FaTrash className="text-[#E70000] h-[22px] w-[22px]" />
+            <HiTrash className="text-red-500 size-4" />
           </button>
         </div>
       )}
@@ -275,38 +281,39 @@ export const NewCartegoryCard: React.FC<{
         <Image
           src={icon}
           alt="icon"
-          height={44}
-          width={44}
-          className="absolute rounded-md top-3 right-2"
+          height={28}
+          width={28}
+          className="absolute rounded-md top-2.5 right-4"
         />
       )}
 
       <div className="w-full h-full justify-end flex flex-col items-start">
         <p
-          className={`text-[16px] font-[500] leading-[24px] ${
-            bg ? 'text-white' : 'text-[#333333]'
+          className={`text-base font-medium text-left ${
+            bg ? "text-white" : "text-black"
           }`}
         >
           {name}
         </p>
         <p
-          className={`text-[16px] font-[300]  leading-[24px] ${
-            bg ? 'text-white' : 'text-[#333333]'
+          className={`text-base font-light text-left ${
+            bg ? "text-white" : "text-black"
           }`}
         >
           {desc}
           {status && (
-            <span className="ml-4 text-[#E70000] font-[400] text-[8px] leading-[12px]">
+            <span className="ml-4 text-red-500 font-normal text-[0.5rem]">
               {status}
             </span>
           )}
         </p>
       </div>
+
       <DeleteModal
         isOpen={isOpen}
-        setIsOpen={setIsopen}
+        setIsOpen={setIsOpen}
         selected={{ name: name }}
-        handleClose={() => setIsopen(false)}
+        handleClose={() => setIsOpen(false)}
         handleDelete={() => deleteCategory.mutate(cat_id)}
         isLoading={deleteCategory?.isPending}
       />
@@ -314,13 +321,13 @@ export const NewCartegoryCard: React.FC<{
   );
 };
 
-export const CustomerCartegoryCard: React.FC<{
-  decrememt?: React.MouseEventHandler<HTMLButtonElement>;
+export const CustomerCategoryCard: React.FC<{
+  decrement?: React.MouseEventHandler<HTMLButtonElement>;
   increment?: React.MouseEventHandler<HTMLButtonElement>;
   name?: string;
   description?: string;
   value?: number;
-}> = ({ name, description, value, decrememt, increment }) => {
+}> = ({ name, description, value, decrement, increment }) => {
   return (
     <div className="min-w-[48%] md:min-w-[152px] justify-between flex flex-col h-[146px] bg-[#008B4D]/[4%] border-[1px]  p-2 rounded-[10px] border-[#F17B3A] ">
       <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
@@ -337,7 +344,7 @@ export const CustomerCartegoryCard: React.FC<{
       </div>
       <div className="flex w-full gap-3 justify-end items-center">
         <button
-          onClick={decrememt}
+          onClick={decrement}
           className="text-white flex justify-center rounded-full items-center text-center  h-[19px]  bg-black w-[19px]"
         >
           -
@@ -357,7 +364,7 @@ export const CustomerCartegoryCard: React.FC<{
 export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   selectedItems,
 }) => {
-  const theader = ['S/N', 'Items', 'QTY(pcs)', 'Price'];
+  const header = ["S/N", "Items", "QTY(pcs)", "Price"];
   const auth: any = useAtomValue(authAtom);
   const subtotal = selectedItems.reduce(
     (total, item) => total + item.price * item.qty,
@@ -451,7 +458,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
               onClick={addOrder}
               className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A]"
             >
-              {createOrder.isPending ? <Spinner /> : 'Start Processing Order'}
+              {createOrder.isPending ? <Spinner /> : "Start Processing Order"}
             </button>
           </div>
         </div>
@@ -473,7 +480,7 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
     <div className="items-start mt-[10px] bg-[white] p-2 rounded-[10px] flex justify-between">
       <div className="flex flex-row gap-3">
         <p className="text-white rounded-full w-8 h-8 justify-center bg-[#008B4D] p-2 text-center flex items-center text-[14px] font-[400] leading-[21px]">
-          {i !== undefined ? i + 1 : ''}
+          {i !== undefined ? i + 1 : ""}
         </p>
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
           {list.name}
@@ -491,28 +498,28 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
   );
 };
 const cardDetails = [
-  { name: 'Cash', icon: stIcons['debit']() },
-  { name: 'Debit Card', icon: stIcons['cash']() },
-  { name: 'Transfer', icon: stIcons['qrCpde']() },
+  { name: "Cash", icon: stIcons["debit"]() },
+  { name: "Debit Card", icon: stIcons["cash"]() },
+  { name: "Transfer", icon: stIcons["qrCode"]() },
 ];
 
 export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   const { user } = useUserProfile();
   const payWithMonify = usePayWithMonify();
-  const [paymentMethod, setPaymentMethod] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState("");
   const auth: any = useAtomValue(authAtom);
   const { payOrder } = useOrderQueries();
-  const setOpensideBar = useSetAtom(sidebarOptionAtom);
+  const setOpenSidebar = useSetAtom(sidebarOptionAtom);
 
   const payWithMonnify = (values: any) => {
     payWithMonify({
       amount: orderItems?.sub_total + orderItems?.tax,
-      currency: 'NGN',
+      currency: "NGN",
       reference: String(new Date().getTime()),
       customerFullName: orderItems?.customer_name,
       customerEmail: user?.data?.email ?? `${orderItems.order_id}@merchant.com`,
-      apiKey: 'MK_TEST_7WYUDA06P0',
-      contractCode: '4935116289',
+      apiKey: "MK_TEST_7WYUDA06P0",
+      contractCode: "4935116289",
       paymentDescription: `${
         orderItems?.sub_total + orderItems?.tax
       } paid for order #${orderItems.order_id}`,
@@ -525,16 +532,16 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
         } paid for order #${orderItems.order_id}`,
       },
       onComplete: (response: any) => {
-        if (response.status === 'FAILED') {
-          notify('Payment failed, please try again later', {
-            type: 'error',
+        if (response.status === "FAILED") {
+          notify("Payment failed, please try again later", {
+            type: "error",
             duration: 3000,
           });
         }
-        if (response.status === 'SUCCESS') {
+        if (response.status === "SUCCESS") {
           notify(
-            'Payment Sent successfully, Continue with your activities, comeback a little later to view your updated status',
-            { type: 'success', duration: 6000 }
+            "Payment Sent successfully, Continue with your activities, comeback a little later to view your updated status",
+            { type: "success", duration: 6000 }
           );
         }
       },
@@ -544,12 +551,12 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   const processPayOrder = () => {
     const values = {
       transaction_id: orderItems.order_id,
-      payment_method: paymentMethod === 'Cash' ? 'CASH' : 'CARD',
+      payment_method: paymentMethod === "Cash" ? "CASH" : "CARD",
     };
 
     try {
-      if (paymentMethod === 'Cash') {
-        payOrder.mutateAsync(values).then(() => setOpensideBar(false));
+      if (paymentMethod === "Cash") {
+        payOrder.mutateAsync(values).then(() => setOpenSidebar(false));
       } else {
         payWithMonnify(values);
       }
@@ -619,17 +626,17 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
                   <div
                     className={classNames(
                       item.name === paymentMethod
-                        ? 'text-green border-green'
-                        : 'text-[#5E5E5E]',
-                      'rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-green group-hover:text-green h-16 lg:h-[6.27rem] grid place-items-center'
+                        ? "text-green border-green"
+                        : "text-[#5E5E5E]",
+                      "rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-green group-hover:text-green h-16 lg:h-[6.27rem] grid place-items-center"
                     )}
                   >
                     {item.icon}
                   </div>
                   <p
                     className={classNames(
-                      item.name === paymentMethod ? 'text-green font-bold' : '',
-                      'text-center group-hover:text-green group-hover:font-bold'
+                      item.name === paymentMethod ? "text-green font-bold" : "",
+                      "text-center group-hover:text-green group-hover:font-bold"
                     )}
                   >
                     {item.name}

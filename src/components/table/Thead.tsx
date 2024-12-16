@@ -1,5 +1,5 @@
-import { classNames } from '@/src/utils/function';
-import { ReactNode } from 'react';
+import { type ReactNode } from "react";
+import { classNames } from "@/src/utils/function";
 
 const Thead = ({
   text,
@@ -14,11 +14,11 @@ const Thead = ({
     <th
       scope="col"
       className={classNames(
-        'text-left font-semibold py-4 px-3 text-sm first-of-type:pl-6  capitalize',
-        className ?? 'text-gray-900'
+        "text-left font-medium py-4 px-3 text-sm first-of-type:pl-6 capitalize text-black",
+        className ?? ""
       )}
     >
-      {text ?? children}
+      <div className="w-fit">{text ?? children}</div>
     </th>
   );
 };

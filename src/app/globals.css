@@ -16,10 +16,19 @@ body {
   color: rgb(var(--foreground-rgb));
 }
 
+img {
+  font-size: smaller;
+}
+
 input:-internal-autofill-selected {
   background-color: transparent !important;
   color: inherit !important;
   appearance: none;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  @apply accent-mid-green;
 }
 
 @layer utilities {
@@ -61,4 +70,9 @@ body::-webkit-scrollbar {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.MuiPaper-root {
+  width: 100%;
+  max-width: 500px;
 }

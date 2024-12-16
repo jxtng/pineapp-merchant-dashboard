@@ -34,6 +34,7 @@ interface CardProps {
   uData?: number[];
   isMoney?: boolean;
   xLabels?: string[];
+  label? : string | number
 }
 
 export const ChairmanStatCard: React.FC<CardProps> = ({
@@ -54,6 +55,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
   isMoney = true,
   tagSecondary,
   amountSecondary,
+  label
 }) => {
   return (
     <div
@@ -121,6 +123,10 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           src={icon}
         />
       )}
+      <div className="mt-2 font-medium text-[14px] text-[#333]">
+  {label}
+</div>
+
     </div>
   );
 };

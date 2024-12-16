@@ -1,17 +1,17 @@
-import { reservationCategorySchema } from '@/src/utils/schemas';
-import { Field, FieldProps, Form, Formik } from 'formik';
-import { PrimaryInput } from '../inputs/input';
-import { useReservationMutations } from '@/src/hooks/dashboardQueries/reservationQueries';
-import Spinner from '../spinner';
-import { PrimaryButton } from '../button/button';
-import { FaPen } from 'react-icons/fa';
-import Image from 'next/image';
-import thumb from '@/src/assets/dashboardIcons/thumb.svg';
-import { stIcons } from '@/src/assets/icons';
-import { addCommasToNumber, classNames } from '@/src/utils/function';
-import { useState } from 'react';
-import { BsCheck } from 'react-icons/bs';
-import { format } from 'date-fns';
+import { reservationCategorySchema } from "@/src/utils/schemas";
+import { Field, FieldProps, Form, Formik } from "formik";
+import { PrimaryInput } from "../inputs/input";
+import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservationQueries";
+import Spinner from "../spinner";
+import { PrimaryButton } from "../button/button";
+import { FaPen } from "react-icons/fa";
+import Image from "next/image";
+import thumb from "@/src/assets/dashboardIcons/thumb.svg";
+import { stIcons } from "@/src/assets/icons";
+import { addCommasToNumber, classNames } from "@/src/utils/function";
+import { useState } from "react";
+import { BsCheck } from "react-icons/bs";
+import { format } from "date-fns";
 
 export const ReservationCategoryCards = ({
   data,
@@ -20,12 +20,12 @@ export const ReservationCategoryCards = ({
 }: {
   data?: Record<string, any> | null;
   handleClose: () => void;
-  type: 'table' | 'room';
+  type: "table" | "room";
 }) => {
   const { createCategoryMutation } = useReservationMutations();
   const initialValues = {
-    name: data?.name ?? '',
-    columns: data?.columns ?? '',
+    name: data?.name ?? "",
+    columns: data?.columns ?? "",
     type: type,
   };
   const handleSubmit = async (values: any) => {
@@ -54,7 +54,7 @@ export const ReservationCategoryCards = ({
                     placeholder="Enter space name"
                     label="New Space Name"
                     {...field}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -65,7 +65,7 @@ export const ReservationCategoryCards = ({
                     label="Add number of Rows"
                     type="number"
                     {...field}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -85,9 +85,9 @@ export const ReservationCategoryCards = ({
                   {createCategoryMutation.isPending ? (
                     <Spinner />
                   ) : data ? (
-                    'Update'
+                    "Update"
                   ) : (
-                    'Save'
+                    "Save"
                   )}
                 </button>
               </div>
@@ -99,9 +99,9 @@ export const ReservationCategoryCards = ({
   );
 };
 const cardDetails = [
-  { name: 'Cash', icon: stIcons['debit']() },
-  { name: 'Debit Card', icon: stIcons['cash']() },
-  { name: 'Transfer', icon: stIcons['qrCpde']() },
+  { name: "Cash", icon: stIcons["debit"]() },
+  { name: "Debit Card", icon: stIcons["cash"]() },
+  { name: "Transfer", icon: stIcons["qrCode"]() },
 ];
 export const ReservationPreview = ({
   type,
@@ -119,7 +119,7 @@ export const ReservationPreview = ({
   handlePay: (x: string, y: number) => void;
 }) => {
   const [makePayment, setMakePayment] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState("");
   const tableOrRoomDetails = filterOption.reservables?.find(
     (item: any) => item.name === values.reserved_for_name
   );
@@ -161,7 +161,7 @@ export const ReservationPreview = ({
           </p>
         </div>
         {/* eee. LLL do YYYY */}
-        <p>{`${format(new Date(values.checkin_date), 'eee. LLL do, yyyy')}, ${
+        <p>{`${format(new Date(values.checkin_date), "eee. LLL do, yyyy")}, ${
           values.checkin_time
         }`}</p>
       </div>
@@ -212,9 +212,9 @@ export const ReservationPreview = ({
                     <div
                       className={classNames(
                         item.name === paymentMethod
-                          ? 'text-green border-green'
-                          : 'text-[#5E5E5E]',
-                        'rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-green group-hover:text-green h-16 lg:h-[6.27rem] grid place-items-center'
+                          ? "text-green border-green"
+                          : "text-[#5E5E5E]",
+                        "rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-green group-hover:text-green h-16 lg:h-[6.27rem] grid place-items-center"
                       )}
                     >
                       {item.icon}
@@ -222,9 +222,9 @@ export const ReservationPreview = ({
                     <p
                       className={classNames(
                         item.name === paymentMethod
-                          ? 'text-green font-bold'
-                          : '',
-                        'text-center group-hover:text-green group-hover:font-bold'
+                          ? "text-green font-bold"
+                          : "",
+                        "text-center group-hover:text-green group-hover:font-bold"
                       )}
                     >
                       {item.name}
@@ -243,7 +243,7 @@ export const ReservationPreview = ({
             }
             disabled={(makePayment && !paymentMethod) || isLoading}
           >
-            {makePayment ? 'Process Transaction' : 'Make Payment'}
+            {makePayment ? "Process Transaction" : "Make Payment"}
           </PrimaryButton>
         </div>
       </div>

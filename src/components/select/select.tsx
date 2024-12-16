@@ -1,12 +1,11 @@
-'use client';
-
-import filterIcon from '@/src/assets/dashboardIcons/filter.svg';
-import { useOnClickOutside } from '@/src/hooks/useClickoutside';
-import { classNames } from '@/src/utils/function';
-import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-import { FaAngleDown } from 'react-icons/fa6';
-import Spinner from '../spinner';
+"use client";
+import filterIcon from "@/src/assets/dashboardIcons/filter.svg";
+import { useOnClickOutside } from "@/src/hooks/useClickoutside";
+import { classNames } from "@/src/utils/function";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { RxCaretDown } from "react-icons/rx";
+import Spinner from "../spinner";
 
 type selectProp = {
   label?: string;
@@ -14,12 +13,14 @@ type selectProp = {
   searchable?: boolean;
   shouldFloat?: boolean;
   placeholder?: string;
-  variant?: 'plain' | 'coloured';
-  labelVariant?: 'plain' | 'coloured';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "plain" | "coloured";
+  labelVariant?: "plain" | "coloured";
+  size?: "sm" | "md" | "lg";
   options: Record<string, any>[];
   [anyOtherProp: string]: any;
+  buttonClasses?: string;
 };
+
 const Select = ({
   options,
   label,
@@ -35,20 +36,31 @@ const Select = ({
   apiSearchTerm,
   setApiSearchTerm,
   isLoading,
+  buttonClasses,
   ...props
 }: selectProp) => {
-  const [selected, setSelected] = useState('');
-  const [showOptions, setShowOptions] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  // State hooks
   const divRef = useRef<HTMLDivElement | null>(null);
-  const [searchTerm, setSearchTerm] = useState('');
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  const [selected, setSelected] = useState<string>("");
+  const [showOptions, setShowOptions] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState(options);
-  useOnClickOutside(dropdownRef, () => {
-    setShowOptions(false);
+
+  // Handle click outside dropdown
+  useOnClickOutside(dropdownRef, (event) => {
+    if (divRef.current && !divRef.current.contains(event.target as Node)) {
+      setShowOptions(false);
+    }
   });
+
+  // Handle button click to toggle options
   const handleClick = () => {
-    setShowOptions(!showOptions);
+    setShowOptions((prev) => !prev);
   };
+
+  // Handle option click
   const handleOptionClick = (option: Record<string, any>) => {
     setShowOptions(false);
     setSelected(option.label);
@@ -57,9 +69,10 @@ const Select = ({
     }
   };
 
+  // Effect to set selected value
   useEffect(() => {
     if (value) {
-      if (typeof value === 'string') {
+      if (typeof value === "string") {
         const selectedOption =
           options.find((option) => option.label === value) ||
           options.find((option) => option.value === value) ||
@@ -73,6 +86,7 @@ const Select = ({
     }
   }, [value, options]);
 
+  // Effect to filter options based on search term
   useEffect(() => {
     if (searchTerm) {
       const newOptions =
@@ -84,22 +98,34 @@ const Select = ({
       setData(options);
     }
   }, [searchTerm, options]);
+
   return (
-    <div ref={divRef} className="relative flex-1 text-Neutral-Ink">
+    <div ref={divRef} className="relative flex-1 space-y-4">
+      {/* Label */}
       {label && (
         <small
           className={classNames(
-            'text-[12px] leading-[18px] lg:text-[15px] lg:leading-[22.4px]',
-            labelVariant === 'coloured' ? 'text-green ' : 'text-text-black'
+            "font-medium text-base whitespace-nowrap",
+            labelVariant === "coloured" ? "text-green" : "text-text-black"
           )}
         >
           {label} {props.required && <sup className="text-[#DD2E44]">*</sup>}
         </small>
       )}
+
+      {/* Select button */}
       <button
         className={classNames(
-          variant === 'coloured' ? ' bg-input-green ' : 'border-gray ',
-          'relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left flex items-center gap-2 pr-7'
+          "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light",
+          variant === "coloured"
+            ? "bg-white border-gray py-4"
+            : "border-mid-green py-2.5",
+          selected
+            ? "text-black"
+            : variant === "coloured"
+            ? "text-gray"
+            : "text-mid-green",
+          buttonClasses
         )}
         onClick={handleClick}
         type="button"
@@ -107,29 +133,38 @@ const Select = ({
         disabled={props.disabled}
       >
         {props?.icon && <Image src={filterIcon} alt="filter" />}
-        {selected ? (
-          <span className="text-[#333333]">{selected}</span>
-        ) : (
-          <span>{placeholder ?? `Select ${name}`}</span>
-        )}
-        <FaAngleDown className="absolute right-2 top-1/2 -translate-y-1/2 text-[#10375C]" />
+
+        <span>{(selected || placeholder) ?? `Select ${name}`}</span>
+
+        <RxCaretDown
+          className={classNames(
+            "text-xl transition-transform transform ml-auto",
+            variant === "coloured" ? "text-gray" : "text-mid-green",
+            showOptions ? "rotate-180" : ""
+          )}
+        />
       </button>
+
       {props?.error && <small className="text-red-400">{props?.error}</small>}
+
+      {/* Options dropdown */}
       {showOptions && (
         <div
-          className="absolute top-full md:min-w-max w-full bg-white rounded-lg shadow-lg border border-gray mr-8 md:whitespace-nowrap z-50  overflow-auto max-h-[50vh]"
+          className="absolute top-full right-0 mt-1 md:min-w-max w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-40 border border-gray/20 no-scrollbar"
           ref={dropdownRef}
         >
+          {/* Search input */}
           {searchable && (
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
-              placeholder={`Type to search list`}
+              placeholder={`Search ${name}`}
               className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray my-2"
             />
           )}
+
           {apiSearch && (
             <input
               type="text"
@@ -140,6 +175,8 @@ const Select = ({
               className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray my-2"
             />
           )}
+
+          {/* Options list */}
           {isLoading ? (
             <Spinner />
           ) : (
@@ -149,7 +186,7 @@ const Select = ({
               ) : (
                 <div
                   key={index}
-                  className="px-4 py-2 overflow-auto cursor-pointer text-sm last:border-0 text-[#10375C] border-b border-[#10375C] "
+                  className="px-4 py-2.5 overflow-auto cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors"
                   onClick={() => handleOptionClick(option)}
                 >
                   {option.label}

@@ -269,7 +269,7 @@ export const stIcons = {
       />
     </svg>
   ),
-  qrCpde: () => (
+  qrCode: () => (
     <svg
       width="53"
       height="53"
@@ -280,7 +280,7 @@ export const stIcons = {
     >
       <mask
         id="mask0_1732_29393"
-        style={{ maskType: 'alpha' }}
+        style={{ maskType: "alpha" }}
         maskUnits="userSpaceOnUse"
         x="0"
         y="0"

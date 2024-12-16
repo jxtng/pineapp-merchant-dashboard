@@ -1,29 +1,33 @@
 "use client";
+
 import Table from "@/src/components/table/Table";
 import useInventoryQueries, {
   useGetInventories,
 } from "@/src/hooks/dashboardQueries/inventoryQueries";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { useSetAtom } from "jotai";
+
 import Image from "next/image";
 import { useState } from "react";
+import { useSetAtom } from "jotai";
 import { FaPen, FaTrash } from "react-icons/fa";
-import { StockMangerLayout } from "../layouts/stockManagerLayout";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+
 import DeleteModal from "../modals/DeleteModal";
-type Props = {};
-function Inventory({}: Props) {
+import { StockMangerLayout } from "../layouts/stockManagerLayout";
+
+function Inventory() {
+  const { deleteInventory } = useInventoryQueries();
+  const setOpenSideBar = useSetAtom(sidebarOptionAtom);
+
   const [page, setPage] = useState(0);
   const allInventories = useGetInventories(page + 1);
-  const { deleteInventory } = useInventoryQueries();
-  const products = allInventories?.data?.inventory;
   const [isOpen, setIsopen] = useState(false);
   const [selected, setSelected] = useState<any | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
-  const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const [filterOption, setFilterOption] = useState("All");
   const [searchKeyword, setSearchKeyword] = useState("");
 
-  // console.log(filterOption);
+  const products = allInventories?.data?.inventory;
+
   const filteredProducts = products?.filter((list: any) => {
     const matchesStatus =
       filterOption === "All" ||
@@ -42,7 +46,7 @@ function Inventory({}: Props) {
     return matchesStatus && matchesSearch;
   });
 
-  const theader = [
+  const header = [
     {
       Header: "Product",
       accessor: "image",
@@ -116,15 +120,18 @@ function Inventory({}: Props) {
       Cell: (row: any) => (
         <div className="flex gap-4">
           <button
+            type="button"
+            title="Edit"
             onClick={() => {
               setSelected(row);
-              setOpensideBar(true);
-              // console.log("Selected row:", row);
+              setOpenSideBar(true);
             }}
           >
             <FaPen />
           </button>
           <button
+            type="button"
+            title="Delete"
             onClick={() => {
               setSelected(row);
               setIsopen(true);
@@ -139,17 +146,19 @@ function Inventory({}: Props) {
   const handleRowSelect = (selectedRows: any[]) => {
     // console.log("Selected rows:", selectedRows);
   };
+
   const handleClose = () => {
     setSelected(null);
     setIsopen(false);
   };
-  // console.log(allProducts?.data.products);
+
   if (deleteInventory?.isSuccess) {
     deleteInventory.reset();
     setTimeout(() => {
       handleClose();
     }, 500);
   }
+
   return (
     <div>
       <StockMangerLayout
@@ -165,13 +174,14 @@ function Inventory({}: Props) {
         <div>
           <Table
             headerClasses={"bg-transparent text-black"}
-            columns={theader}
+            columns={header}
             data={filteredProducts}
             selectableRows
             handleRowSelect={handleRowSelect}
           />
         </div>
       </StockMangerLayout>
+
       <DeleteModal
         isOpen={isOpen}
         setIsOpen={setIsopen}

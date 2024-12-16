@@ -2,7 +2,16 @@ import { classNames } from "@/src/utils/function";
 import React from "react";
 
 interface ButtonProps {
-  variant?: "green" | "transparent" | "violet" | "red" | "orange" | "black";
+  variant?:
+    | "green"
+    | "transparent"
+    | "violet"
+    | "red"
+    | "fill-red"
+    | "orange"
+    | "black"
+    | "light-green"
+    | "mid-green";
   size?: "sm" | "md" | "lg";
   width?: string;
   disabled?: boolean;
@@ -28,12 +37,16 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
     <button
       type={props.type ?? "button"}
       className={classNames(
-        className ?? "lg:h-[3.5rem] h-[3rem]",
+        className,
         width ?? "w-full",
         variant === "green"
           ? "bg-green text-white hover:enabled:bg-light-green border-none"
+          : variant === "light-green"
+          ? "bg-light-green text-white hover:enabled:bg-green border-none"
+          : variant === "mid-green"
+          ? "bg-mid-green text-white hover:enabled:bg-green border-none"
           : variant === "transparent"
-          ? "bg-transparent text-green border border-light-green hover:enabled:bg-green hover:enabled:text-white"
+          ? "bg-transparent text-light-green border border-light-green hover:enabled:bg-green hover:enabled:text-white"
           : variant === "violet"
           ? "border border-[#1C6B33] bg-white text-[#712258]"
           : variant === "red"
@@ -42,12 +55,14 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
           ? "border border-[#CD7F32] bg-black text-[#E70000]"
           : variant === "orange"
           ? "bg-[#F47A36] hover:enabled:bg-[#904c27]"
+          : variant === "fill-red"
+          ? "bg-[#E70000] text-white hover:enabled:bg-red-700 border-none"
           : "bg-light-green text-white hover:enabled:bg-green border-none",
         disabled ? "opacity-70 cursor-not-allowed" : "",
-        rounded ? "rounded-full" : "rounded-[8px]",
-        " font-medium text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center  justify-center flex-col text-center ",
-        padding ?? "px-[40px]",
-        "transition-all"
+        rounded ? "rounded-full" : "rounded-lg",
+        "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center flex-col text-center",
+        padding ?? "px-10",
+        "transition-all py-3.5"
       )}
       onClick={onClick}
       disabled={disabled}

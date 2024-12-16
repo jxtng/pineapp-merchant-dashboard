@@ -1,18 +1,21 @@
 import squareIcon from "@/src/assets/4squareIcon.svg";
 import settingsIcon from "@/src/assets/dashboardIcons/settings2.svg";
-import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useAtom } from "jotai";
 import Image from "next/image";
 import { ReactNode, useState } from "react";
 import { PrimaryButton } from "../button/button";
 import Select from "../select/select";
-import { NewCartegoryCard } from "../statCards/orderCard";
+import { NewCategoryCard } from "../statCards/orderCard";
 import {
   InventoryCards,
   InventoryCategoryCards,
 } from "../updateCards.tsx/inventoryCards";
 import SidebarOptions from "./sidebarOptions";
+import { DashboardCard } from "../statCards/dashboardCard";
+import { inventorySummaryCardValues } from "@/src/mocks";
+import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
+
 type HeaderProps = {
   setFilterOption: (option: any) => void;
   setSearchKeyword: (keyword: string) => void;
@@ -33,66 +36,91 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 
   children,
   filterOption,
-  total,
+  total = "20, 234",
   selected,
   setSelected,
   selectedCategory,
   setSelectedCategory,
 }) => {
-  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  // State hooks for sidebar and category data
+  const [openSidebar, setOpenSidebar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
+
+  // Mock data for summary card values
+  const summaryCardValues = inventorySummaryCardValues;
+
+  // Mock data for allCategories
   const { allCategories } = useInventoryQueries();
-  const [categorieItems, setCategoryItem] = useState(allCategories);
-  // console.log(allCategories?.data);
+  const [categoryItem, setCategoryItem] = useState(allCategories);
+
   return (
-    <div className="w-full  font-manrope">
-      <div className="flex lg:flex-row flex-col my-3 w-full justify-between items-start whitespace-nowrap">
-        <p className="text-[18px] lg:text-[25px] flex gap-2 items-center leading-[37px] whitespace-nowrap font-[500]">
+    <div className="w-full font-poppins">
+      {/* Summary cards section */}
+      <div className="flex gap-7 items-center flex-wrap pt-6 pb-12">
+        {summaryCardValues.map((values, i) => (
+          <DashboardCard
+            key={i}
+            title={values.title}
+            value={values.value}
+            icon={values.icon}
+            cta={values.cta}
+          />
+        ))}
+      </div>
+
+      {/* Categories header and Add New Category button */}
+      <div className="flex gap-8 flex-wrap my-3 pb-4 w-full justify-between items-center whitespace-nowrap">
+        <p className="text-[18px] lg:text-2xl flex gap-4 items-center leading-[37px] whitespace-nowrap font-medium">
           Categories <Image src={settingsIcon} alt="" />
         </p>
 
-        <div className="w-full lg:w-fit">
+        <div className="w-fit">
           <PrimaryButton
             size="sm"
             onClick={() => {
               setSidebarChildren(<InventoryCategoryCards />);
               setSidebarTitle("Add New Category");
-              setOpensideBar(true);
+              setOpenSidebar(true);
             }}
-            variant="green"
+            variant="mid-green"
           >
             Add New Category
           </PrimaryButton>
         </div>
       </div>
-      <div className=" gap-2 overflow-auto no-scrollbar w-full items-start flex flex-wrap">
-        <button onClick={() => setFilterOption("All")}>
-          {" "}
-          <NewCartegoryCard
+
+      {/* Category cards section */}
+      <div className="gap-2 overflow-auto no-scrollbar w-full items-start flex flex-wrap">
+        <button
+          title="Category"
+          type="button"
+          onClick={() => setFilterOption("All")}
+        >
+          <NewCategoryCard
             icon={squareIcon}
-            desc={`${total} Items`}
+            desc={`${allCategories?.data?.length} categories`}
             status={true}
-            name="All"
-            bg="bg-[#008B4D]"
+            name="All category"
+            bg="bg-mid-green"
           />
         </button>
 
         {allCategories?.data?.map((category: any) => {
-          console.log(category);
-
           return (
             <button
+              type="button"
+              title="Open Category"
               key={category._id}
               onClick={() => setFilterOption(category.name)}
             >
-              <NewCartegoryCard
+              <NewCategoryCard
                 editClick={() => {
                   setSelectedCategory(category);
-                  setOpensideBar(true);
+                  setOpenSidebar(true);
                 }}
-                icon={category.icon}
-                desc={`${category.length} items`}
+                icon={category.icon || "/icons/pizza.svg"}
+                desc={`Tax Percent: ${category.tax_percentage}%`}
                 status={true}
                 name={category.name}
                 cat_id={category._id}
@@ -102,31 +130,34 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
         })}
       </div>
 
-      <div className="flex lg:flex-row flex-col my-8 w-full justify-between items-start whitespace-nowrap">
-        <div className="flex flex-row items-start text-[25px] font-poppins font-extrabold gap-2  ">
-          <p className="font-bold">Total Product</p>:
-          <p className="text-green mx-3">{total}</p>
+      {/* Total Product and Add New Inventory buttons */}
+      <div className="flex lg:flex-row flex-col my-8 pt-8 w-full justify-between items-start whitespace-nowrap gap-4">
+        <div className="flex flex-row items-start text-[25px] font-poppins font-extrabold gap-2">
+          <p className="font-medium uppercase">Total Product:</p>{" "}
+          <p className="text-mid-green font-extrabold">{total}</p>
         </div>
-        <div className="flex flex-row w-auto justify-end gap-3">
+
+        <div className="flex flex-row flex-wrap w-auto justify-end gap-3">
           <div className="w-full lg:w-fit">
             <PrimaryButton
               variant="transparent"
               // onClick={() => {
               //   setSidebarChildren(<InventoryCards />);
               //   setSidebarTitle("Add New Stock Items");
-              //   setOpensideBar(true);
+              //   setOpenSidebar(true);
               // }}
             >
               Upload Inventory
             </PrimaryButton>
           </div>
+
           <div className="w-full lg:w-fit">
             <PrimaryButton
-              variant="green"
+              variant="mid-green"
               onClick={() => {
                 setSidebarChildren(<InventoryCards />);
-                setSidebarTitle("Add New Inventory");
-                setOpensideBar(true);
+                setSidebarTitle("Add New Product Item");
+                setOpenSidebar(true);
               }}
             >
               Add New Inventory
@@ -134,25 +165,30 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Filter and search section */}
       <div className="flex  lg:mb-[40px]  w-full flex-col lg:flex-row items-center gap-6 justify-between ">
         <div className="flex flex-row w-full  whitespace-nowrap items-start justify-center">
-          <div className="flex flex-wrap w-full gap-3 items-center">
+          <div className="flex flex-wrap w-full items-center">
             <button
-              className={`font-[500] text-base capitalize ${
+              type="button"
+              className={`font-medium px-5 py-3.5 text-base capitalize border-b rounded-[10px] transition-colors duration-300 ${
                 filterOption === "All"
-                  ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]"
-                  : ""
+                  ? "border-mid-green text-mid-green bg-neutral-50"
+                  : "border-transparent"
               }`}
               onClick={() => setFilterOption("All")}
             >
               All
             </button>
+
             {allCategories?.data?.map((category: any) => (
               <button
-                className={`font-[500] text-base capitalize ${
+                type="button"
+                className={`font-medium px-5 py-3.5 text-base capitalize border-b rounded-[10px] transition-colors duration-300 ${
                   filterOption === category.name
-                    ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]"
-                    : ""
+                    ? "border-mid-green text-mid-green bg-neutral-50"
+                    : "border-transparent"
                 }`}
                 key={category._id}
                 onClick={() => setFilterOption(category.name)}
@@ -160,27 +196,32 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                 {category.name}
               </button>
             ))}
+
             <button
+              type="button"
+              title="Add New Category"
               onClick={() => {
                 setSidebarChildren(<InventoryCategoryCards />);
                 setSidebarTitle("Add New Category");
-                setOpensideBar(true);
+                setOpenSidebar(true);
               }}
-              className="rounded-full items-center block bg-green w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
+              className="rounded-full bg-mid-green size-9 font-bold text-white ml-4 hover:bg-green transition-colors duration-300"
             >
               +
             </button>
           </div>
         </div>
-        <div className="flex max-md:items-center gap-2 w-full">
+
+        <div className="flex max-md:items-center gap-2 w-full items-center">
           <div className="flex w-full gap-2 lg:gap-4">
             <input
-              placeholder="Search a name or Order"
+              placeholder="Search Inventory"
               type="search"
-              className="h-[52px] w-full px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
+              className="w-full px-4 py-2.5 rounded-[10px] border-mid-green/30 border bg-yellow/5 outline-none focus:border-mid-green"
               onChange={(e) => setSearchKeyword(e.target.value)}
             />
           </div>
+
           <div className="flex whitespace-nowrap flex-row gap-3">
             <div className="w-full lg:w-fit">
               <Select
@@ -188,8 +229,12 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                 value={filterOption}
                 placeholder="Filter By"
                 options={[
-                  { label: "InStock", value: true },
-                  { label: "Out of Stock", value: false },
+                  { label: "Available (In Stock)", value: "available" },
+                  { label: "Low Stock", value: "lowStock" },
+                  { label: "Out of Stock", value: "outOfStock" },
+                  { label: "Sort By Category", value: "category" },
+                  { label: "Sort By Quantity", value: "price" },
+                  { label: "Sort Alphabetically", value: "alphabetical" },
                 ]}
                 name="filter"
                 onSelect={(option: { label: string; value: boolean }) => {
@@ -200,7 +245,10 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
           </div>
         </div>
       </div>
+
       {children}
+
+      {/* Sidebar options for editing or adding categories and products */}
       <SidebarOptions
         title={
           selected

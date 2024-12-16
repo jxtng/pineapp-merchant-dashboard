@@ -1,37 +1,44 @@
 "use client";
 
-import {
-  useGetAllNotification,
-  useMarkAsRead,
-} from "@/src/hooks/dashboardQueries/notificationQueries";
 import { isEmpty } from "lodash";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Empty from "../Empty";
 import NotificationLayout from "../layouts/notificationLayout";
 import Spinner from "../spinner";
 import NotificationCard from "../statCards/notificationCard";
-type Props = {};
+import { useAtom } from "jotai";
+import { currentPageAtom } from "@/src/store/uiAtoms";
+import {
+  useGetAllNotification,
+  useMarkAsRead,
+} from "@/src/hooks/dashboardQueries/notificationQueries";
 
-function Notifications({}: Props) {
+function Notifications() {
   const {
     data: notifications,
     error,
     isLoading: loading,
   } = useGetAllNotification();
   const { mutate: markAsRead } = useMarkAsRead();
+
   const [filterOption, setFilterOption] = useState("all");
   const [searchKeyword, setSearchKeyword] = useState("");
-  console.log(notifications);
+  const [, setCurrentPage] = useAtom(currentPageAtom);
+
+  useEffect(() => {
+    setCurrentPage("Notifications");
+  }, []);
+
   const filteredNotifications = Array.isArray(notifications)
     ? notifications.filter((list: any) => {
         const matchesStatus =
           filterOption === "all" ||
           filterOption === "" ||
-          list.title === filterOption;
+          list.readStatus === filterOption;
 
         const matchesSearch =
           list?.desc?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-          list?.desc?.toLowerCase().includes(searchKeyword.toLowerCase());
+          list?.title?.toLowerCase().includes(searchKeyword.toLowerCase());
 
         return matchesStatus && matchesSearch;
       })
@@ -57,7 +64,7 @@ function Notifications({}: Props) {
             <Empty />
           </div>
         ) : (
-          filteredNotifications?.map(({ list, i }: any) => (
+          filteredNotifications?.map((list: any, i: number) => (
             <NotificationCard
               date={list.date}
               desc={list.desc}

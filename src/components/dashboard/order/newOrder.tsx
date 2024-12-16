@@ -1,37 +1,37 @@
-'use client';
-import { OrderLayout } from '@/src/components/layouts/orderLatout';
+"use client";
+import { OrderLayout } from "@/src/components/layouts/orderLatout";
 import {
-  CustomerCartegoryCard,
-  NewCartegoryCard,
+  CustomerCategoryCard,
+  NewCategoryCard,
   OrderTicket,
-} from '@/src/components/statCards/orderCard';
-import useProductQuesries from '@/src/hooks/dashboardQueries/productQueries';
-import dynamic from 'next/dynamic';
-import { useRef, useState } from 'react';
-import Modal from '../../modals/modal';
+} from "@/src/components/statCards/orderCard";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
+import dynamic from "next/dynamic";
+import { useRef, useState } from "react";
+import Modal from "../../modals/modal";
 
 type Props = {};
 const BarcodeScanner = dynamic(
-  () => import('@/src/components/BarcodeScanner'),
+  () => import("@/src/components/BarcodeScanner"),
   {
     ssr: false,
   }
 );
 function NewOrder({}: Props) {
   const scannerRef = useRef<{ stopCamera: () => void }>(null);
-  const [filterOption, setFilterOption] = useState('All');
+  const [filterOption, setFilterOption] = useState("All");
   const { singleMerchantProduct } = useProductQuesries();
   const [openScanner, setOpenScanner] = useState(false);
-  const [searchKeyword, setSearchKeyword] = useState('');
+  const [searchKeyword, setSearchKeyword] = useState("");
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
   const orderChoices = [
-    'All',
-    'Appetizer & Starter',
-    'Main Course',
-    'Side Dishes',
-    'Desert',
-    'Drinks',
-    'Beverages',
+    "All",
+    "Appetizer & Starter",
+    "Main Course",
+    "Side Dishes",
+    "Desert",
+    "Drinks",
+    "Beverages",
   ];
 
   console.log(selectedItems);
@@ -106,7 +106,7 @@ function NewOrder({}: Props) {
           <div className="w-full  ">
             <div className="w-full gap-3 flex  flex-wrap items-start ">
               {allProducts?.data?.products.map((items: any, i: number) => (
-                <NewCartegoryCard
+                <NewCategoryCard
                   key={i}
                   icon={items.image}
                   desc={items.description}
@@ -122,9 +122,9 @@ function NewOrder({}: Props) {
               </p>
               <div className="flex flex-wrap gap-3 items-start">
                 {allProducts?.data?.products.map((items: any, i: number) => (
-                  <CustomerCartegoryCard
+                  <CustomerCategoryCard
                     key={i}
-                    decrememt={() => handleItemDecrement(items)}
+                    decrement={() => handleItemDecrement(items)}
                     increment={() => handleItemClick(items)}
                     {...items}
                   />
