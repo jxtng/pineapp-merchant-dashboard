@@ -17,8 +17,7 @@ interface ImageUploaderProps {
   id?: string;
 }
 
-const CLOUDINARY_UPLOAD_PRESET =
-  process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+const CLOUDINARY_UPLOAD_PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
 const CLOUDINARY_CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
 const ImageUploader = ({
@@ -74,7 +73,6 @@ const ImageUploader = ({
     }
   };
 
-  // useEffect to display selectedImage as it changes
   useEffect(() => {
     console.log("selectedImage", selectedImage);
   }, [selectedImage]);
@@ -91,42 +89,39 @@ const ImageUploader = ({
         onChange={handleImageChange}
         disabled={isDisabled}
       />
-      <label htmlFor={id} className="cursor-pointer block">
-        <div
-          className={`relative overflow-hidden rounded-[0.625rem] ${
-            variant == "green"
-              ? "bg-[#D6ECE352] border-[0.5px] border-black/50"
-              : "bg-black/10"
-          } ${className}`}
-          style={{ width: `${width}px`, height: `${height}px` }}
-        >
-          {uploading && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50">
-              <Spinner />
-            </div>
-          )}
-          {displayedImage && !uploading ? (
-            <Image
-              src={displayedImage}
-              layout="fill"
-              objectFit="cover"
-              alt="Uploaded Icon"
-            />
-          ) : (
-            !uploading && (
-              <div className="absolute inset-0 flex flex-col items-center">
-                {variant === "green" ? (
-                  <>
-                    <div className="flex-1 flex items-center justify-center">
-                      {stIcons["upLoad"]()}
-                    </div>
-                    <span className="text-green">{placeholderText}</span>
-                  </>
-                ) : null}
-              </div>
-            )
-          )}
-        </div>
+      <label
+        htmlFor={id}
+        className={`cursor-pointer block ${isDisabled ? "opacity-50 pointer-events-none" : ""}`}
+        aria-disabled={isDisabled}
+      >
+        {uploading ? (
+          <Spinner />
+        ) : (
+          <div
+            className={`relative overflow-hidden ${
+              variant === "green"
+                ? "bg-[#D6ECE352] border-[0.5px] rounded-[0.625rem] border-black/50"
+                : "bg-gray-800"
+            } ${className}`}
+            style={{ width: `${width}px`, height: `${height}px` }}
+          >
+            {displayedImage ? (
+              <Image
+                src={displayedImage}
+                layout="fill"
+                objectFit="cover"
+                alt="Uploaded Icon"
+              />
+            ) : (
+              variant === "green" && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  {stIcons["upLoad"]()}
+                  <span className="text-green">{placeholderText}</span>
+                </div>
+              )
+            )}
+          </div>
+        )}
 
         {variant !== "green" && (
           <button

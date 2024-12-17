@@ -1,4 +1,6 @@
 import editIcon from "@/src/assets/dashboardIcons/editIcon.svg";
+import profileImage from "@/src/assets/dashboardIcons/profileImage.png";
+import businessProfileImage from "@/src/assets/dashboardIcons/businessProfileImage.png"; // Add this import
 import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
@@ -13,6 +15,8 @@ import ImageUploader from "../../imageUpload/imageUpload";
 import Spinner from "../../spinner";
 import Toggle from "../../toggle/toggle";
 import ColorWheelComponent from "../../wheel/colorWheel";
+import StaffLoginURL from "./staffLoginUrl";
+
 type Props = {};
 
 export default function Business({}: Props) {
@@ -78,30 +82,34 @@ export default function Business({}: Props) {
             <Form>
               <div className="my-4 w-full flex items-center justify-start gap-4 ">
                 <div className="relative w-fit">
-                  <Image
-                    src={editIcon}
-                    alt="profile icon"
-                    className="absolute bottom-[25px] z-30 right-[4px]"
-                  />
+                 
                   <ImageUploader
                     className="w-[141px] rounded-full h-[141px]"
                     apiImage=""
-                    defaultIcon={values?.image}
+                    /* defaultIcon={values?.image} */
+                    // defaultIcon={merchantDetails?.data?.image ?? profileImage}
+                    defaultIcon={merchantDetails?.data?.image ?? businessProfileImage} 
                     onBase64Change={(base64String: string) => {
+                      console.log("Business String", base64String)
                       setBase64Image(base64String);
                       setFieldValue("image", base64String);
                     }}
+                  isDisabled={false}
                   />
                 </div>
+                
 
                 <div>
                   <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
-                    {values?.name}
+                    {/* {values?.name} */}
+                    Ntachi Osi
                   </p>
                   <p className="font-[300] lg:text-base text-sm  leading-[25.6px] text-[#333333] ">
                     Edith business name
                   </p>
                 </div>
+              
+                 <StaffLoginURL />
               </div>
               <div className=" space-y-4">
                 <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
@@ -322,7 +330,7 @@ export default function Business({}: Props) {
                 <div className="flex gap-3 md:flex-row flex-col  items-center md:items-end w-fit h-auto">
                   <button
                     onClick={() => resetForm()}
-                    className="underline whitespace-nowrap"
+                    className="underline whitespace-nowrap pt-[20px] pb-[20px]"
                   >
                     Discard Changes
                   </button>
@@ -330,7 +338,8 @@ export default function Business({}: Props) {
                   <PrimaryButton
                     type="submit"
                     disabled={updateBusinessInfoMutation?.isPending}
-                    width="fit lg:h-[2.5rem] h-[2rem]"
+                    width=""
+                    className="pt-[20px] pb-[20px] pr-[50px] pl-[50px]"
                   >
                     {updateBusinessInfoMutation?.isPending ? (
                       <Spinner />

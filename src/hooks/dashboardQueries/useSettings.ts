@@ -72,6 +72,7 @@ export const useGetLogistics = (page: number = 1, query: string = '') => {
     queryKey: ['logistics'],
     queryFn: async () => {
       const response = await api.get('/logistics');
+      console.log('Api resonse', response.data)
       return response.data;
     },
     staleTime: 60 * 60 * 1000, // 1 hour
