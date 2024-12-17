@@ -50,7 +50,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
           : variant === "violet"
           ? "border border-[#1C6B33] bg-white text-[#712258]"
           : variant === "red"
-          ? "border border-[#CD7F32] bg-white text-[#E70000]"
+          ? "border border-[#CD7F32] bg-white text-[#E70000] hover:enabled:bg-red-500 hover:enabled:text-white"
           : variant === "black"
           ? "border border-[#CD7F32] bg-black text-[#E70000]"
           : variant === "orange"
