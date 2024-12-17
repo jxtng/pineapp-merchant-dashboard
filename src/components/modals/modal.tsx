@@ -1,8 +1,8 @@
-import { isModalOpenAtom } from '@/src/store/modal';
-import { classNames } from '@/src/utils/function';
-import { useAtom } from 'jotai';
-import { ReactNode } from 'react';
-import { FaX } from 'react-icons/fa6';
+import { isModalOpenAtom } from "@/src/store/modal";
+import { classNames } from "@/src/utils/function";
+import { useAtom } from "jotai";
+import { ReactNode } from "react";
+import { FaX } from "react-icons/fa6";
 
 // Custom hook for modal actions
 export const useModal = () => {
@@ -27,15 +27,17 @@ const Modal = ({ children, className, onClose, isOpen }: ModalProps) => {
       {onClose ? (
         <div
           className={classNames(
-            'relative px-4 max-md:max-w-[90vw]  md:px-8 w-full rounded-lg bg-[#FCFCFC] pb-4 pt-12',
-            className ?? 'max-w-[42.75rem]'
+            "relative px-4 max-md:max-w-[90vw]  md:px-8 w-full rounded-lg bg-[#FCFCFC] pb-4 pt-12",
+            className ?? "max-w-[42.75rem]"
           )}
         >
           <button
-            className="absolute top-2 right-4 border rounded-full h-10 w-10 flex items-center justify-center text-[#838384] hover:opacity-80 z-50"
+            type="button"
+            aria-label="Close Modal"
+            className="absolute top-6 right-6 border rounded-full p-1 flex items-center justify-center text-[#838384] hover:opacity-80 z-50"
             onClick={onClose}
           >
-            <FaX />
+            <FaX className="size-2.5" />
           </button>
           {children}
         </div>

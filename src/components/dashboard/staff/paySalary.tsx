@@ -1,12 +1,12 @@
-import Table from '@/src/components/table/Table';
+import Table from "@/src/components/table/Table";
 
-import Image from 'next/image';
-import Modal, { useModal } from '@/src/components/modals/modal';
-import SuccessBox from './SuccessBox';
-import { addCommasToNumber, isPaymentMonthGreater } from '@/src/utils/function';
-import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
-import { useState } from 'react';
-import Spinner from '../../spinner';
+import Image from "next/image";
+import Modal, { useModal } from "@/src/components/modals/modal";
+import SuccessBox from "./SuccessBox";
+import { addCommasToNumber, isPaymentMonthGreater } from "@/src/utils/function";
+import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
+import { useState } from "react";
+import Spinner from "../../spinner";
 
 const PaySalaryTable = ({
   data,
@@ -27,7 +27,7 @@ const PaySalaryTable = ({
   const [selected, setSelected] = useState<Record<string, any> | null>(null);
   const { payStaff } = useStaff();
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log('Selected rows:', selectedRows);
+    console.log("Selected rows:", selectedRows);
   };
   const handlePay = async (row: any) => {
     setSelected(row);
@@ -45,21 +45,21 @@ const PaySalaryTable = ({
 
   const handleClose = () => {
     closeModal();
-    setSuccessText('');
+    setSuccessText("");
     payStaff.reset();
   };
 
   const columns = [
     {
-      Header: 'ID',
-      accessor: '_id',
+      Header: "ID",
+      accessor: "_id",
       Cell: (row: any) => (
         <span className="truncate max-w-16 inline-block">#{row._id}</span>
       ),
     },
     {
-      Header: 'Name',
-      accessor: 'name',
+      Header: "Name",
+      accessor: "name",
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
           <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-[#333333] overflow-hidden">
@@ -79,20 +79,20 @@ const PaySalaryTable = ({
       ),
     },
     {
-      Header: 'Email',
-      accessor: 'user.email',
+      Header: "Email",
+      accessor: "user.email",
     },
     {
-      Header: 'Phone',
-      accessor: 'user.phone_number',
+      Header: "Phone",
+      accessor: "user.phone_number",
     },
     {
-      Header: 'Salary',
-      accessor: 'salary',
+      Header: "Salary",
+      accessor: "salary",
     },
     {
-      Header: 'Status',
-      accessor: 'status',
+      Header: "Status",
+      accessor: "status",
       Cell: (row: any) => {
         return (
           <div className="text-center">
@@ -102,6 +102,7 @@ const PaySalaryTable = ({
               <span className="text-[#008B4D]">Paid</span>
             ) : (
               <button
+                type="button"
                 onClick={() => handlePay(row)}
                 className="bg-[#008B4D] h-[1.9375rem] rounded text-white py-1 px-[1.625rem] w-full"
               >
@@ -116,7 +117,7 @@ const PaySalaryTable = ({
   return (
     <div>
       <Table
-        headerClasses={'bg-transparent text-black'}
+        headerClasses={"bg-transparent text-black"}
         columns={columns}
         data={data}
         selectableRows
