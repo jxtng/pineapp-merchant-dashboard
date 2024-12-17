@@ -1,11 +1,25 @@
+import { useState } from "react";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useAtom } from "jotai";
 import { PrimaryInput } from "../inputs/input";
+import SubscribeModal from "../dashboard/settings/subscribeModal";
 
-type Props = {};
+type Props = {
+  countryName: string; // Receive selected country name
+};
 
-function LogisticsSignupCard({}: Props) {
+function LogisticsSignupCard({ countryName }: Props) {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  
+  const handleSubscribe = () => {
+    setIsModalOpen(true); // Open the modal
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false); // Close the modal
+  };
+
   return (
     <div className="flex flex-col gap-2 space-y-3">
       <PrimaryInput
@@ -45,10 +59,19 @@ function LogisticsSignupCard({}: Props) {
         >
           Cancel
         </button>
-        <button className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
-          Save
+        <button 
+          onClick={handleSubscribe}
+           className="bg-[#008B4D] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
+          Subscribe
         </button>
       </div>
+
+      {/* Subscribe Modal */}
+      <SubscribeModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        countryName={countryName} 
+      />
     </div>
   );
 }

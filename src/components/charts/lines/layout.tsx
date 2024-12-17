@@ -31,12 +31,6 @@ function LineChartlayout({
         </div>
         <div className="flex flex-row lg:flex-nowrap flex-wrap gap-3">
           <PlainButton
-            active={activeGraph === 'monthly'}
-            onClick={() => (setActiveGraph ? setActiveGraph('monthly') : {})}
-          >
-            Monthly
-          </PlainButton>
-          <PlainButton
             active={activeGraph === 'daily'}
             onClick={() => (setActiveGraph ? setActiveGraph('daily') : {})}
           >
@@ -47,6 +41,18 @@ function LineChartlayout({
             onClick={() => (setActiveGraph ? setActiveGraph('weekly') : {})}
           >
             Weekly
+          </PlainButton>
+          <PlainButton
+            active={activeGraph === 'monthly'}
+            onClick={() => (setActiveGraph ? setActiveGraph('monthly') : {})}
+          >
+            Month
+          </PlainButton>
+          <PlainButton
+            active={activeGraph === 'yearly'}
+            onClick={() => (setActiveGraph ? setActiveGraph('yearly') : {})}
+          >
+            Year
           </PlainButton>
           <PrimaryButton variant="transparent">Download</PrimaryButton>
         </div>

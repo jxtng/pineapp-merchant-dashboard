@@ -21,7 +21,10 @@ export default function Logistics({}: Props) {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState<string>('');
   const logistics = useGetLogistics();
+
+  console.log('Fetched logistics data:', logistics?.data?.logistics);
   return (
     <div className="w-full flex-col">
       <div className="items-center space-y-3 justify-center w-full">
@@ -46,15 +49,15 @@ export default function Logistics({}: Props) {
         <div className="w-full my-5 grid md:grid-cols-2  lg:grid-cols-3 lg:gap-x-2 gap-y-4 lg:gap-y-10 justify-center items-center">
           {logistics.isPending ? (
             <Spinner />
-          ) : isEmpty(logistics?.data?.logistics) ? (
-            <div className="md:col-span-2  lg:col-span-3">
+          ) /* : isEmpty(logistics?.data?.logistics) ? (
+             <div className="md:col-span-2  lg:col-span-3">
               <Empty />
             </div>
-          ) : (
+          ) */: (
             cards?.map((card, i) => (
               <button
                 onClick={() => {
-                  setSidebarChildren(<LogisticsSignupCard />);
+                  setSidebarChildren(<LogisticsSignupCard countryName={card.countryName} />);
                   setSidebarTitle('Logistics Signup Details');
                   setOpensideBar(!opensideBar);
                 }}

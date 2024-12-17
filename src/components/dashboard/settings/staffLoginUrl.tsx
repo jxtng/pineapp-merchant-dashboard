@@ -1,5 +1,7 @@
 import { useState } from "react";
-import {FiCheck, FiCopy, FiX } from "react-icons/fi";
+import { FiCopy, FiX } from "react-icons/fi";
+import Image from "next/image"; // Import Next.js Image
+import successCheckImage from "@/src/assets/successCheckImage.png"
 
 type Props = {};
 
@@ -16,7 +18,7 @@ export default function StaffLoginURL({}: Props) {
   return (
     <div className="">
       <button
-        className="bg-[#008B4D] text-white py-2 px-4 rounded"
+        className="bg-[#008B4D] text-white pt-[20px] pb-[20px] pr-[50px] pl-[50px] text-[16px] rounded-[10px]"
         onClick={() => setIsModalOpen(true)}
       >
         Generate a URL for the mobile App Staff Login
@@ -30,11 +32,26 @@ export default function StaffLoginURL({}: Props) {
             >
               <FiX className="text-xl" />
             </button>
-            <div className="flex items-center justify-center w-12 h-12 bg-[#008B4D] rounded-full mx-auto mb-4">
-              <FiCheck className="text-white text-2xl" />
+            <div
+              className="mx-auto mb-4"
+              style={{
+                width: "268.77px",
+                height: "215.54px",
+                borderRadius: "1px 0px 0px 0px",
+                overflow: "hidden",
+              }}
+            >
+              <Image
+                src={successCheckImage}
+                alt="URL Generation"
+                layout="responsive" 
+                width={268.77} 
+                height={215.54} 
+                className="rounded-tl-[1px]" 
+              />
             </div>
             <p className="text-[#008B4D] font-bold text-lg mb-2">{URL}</p>
-            <p className="text-gray-600 text-sm mb-6">
+            <p className="text-gray-600 text-sm mb-6 text-center">
               The URL has been generated. Copy and share it with the mobile app
               staff to grant them access to the business via the app.
             </p>

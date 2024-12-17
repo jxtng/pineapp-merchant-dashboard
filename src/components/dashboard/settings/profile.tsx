@@ -143,7 +143,7 @@ function Profile({}: Props) {
                 <div className="flex gap-3 md:flex-row flex-col  items-center md:items-end w-fit h-auto">
                   <button
                     onClick={() => resetForm()}
-                    className="underline whitespace-nowrap"
+                    className="underline whitespace-nowrap pt-[20px] pb-[20px]"
                   >
                     Discard Changes
                   </button>
@@ -152,6 +152,7 @@ function Profile({}: Props) {
                     type="submit"
                     disabled={updateProfileMutation.isPending}
                     width="fit lg:h-[2.5rem] h-[2rem] "
+                    className="pt-[20px] pb-[20px] pr-[50px] pl-[50px]"
                   >
                     {updateProfileMutation.isPending ? (
                       <Spinner />
