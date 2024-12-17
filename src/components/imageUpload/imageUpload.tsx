@@ -17,7 +17,8 @@ interface ImageUploaderProps {
   id?: string;
 }
 
-const CLOUDINARY_UPLOAD_PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+const CLOUDINARY_UPLOAD_PRESET =
+  process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
 const CLOUDINARY_CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
 const ImageUploader = ({
@@ -91,8 +92,9 @@ const ImageUploader = ({
       />
       <label
         htmlFor={id}
-        className={`cursor-pointer block ${isDisabled ? "opacity-50 pointer-events-none" : ""}`}
-        aria-disabled={isDisabled}
+        className={`cursor-pointer block ${
+          isDisabled ? "opacity-50 pointer-events-none" : ""
+        }`}
       >
         {uploading ? (
           <Spinner />
@@ -126,7 +128,7 @@ const ImageUploader = ({
         {variant !== "green" && (
           <button
             type="button"
-            className="mt-4 text-black text-sm"
+            className="text-black text-sm"
             onClick={() => document.getElementById(id)?.click()}
           >
             <span className="underline hover:no-underline">Change Image</span>

@@ -1,6 +1,6 @@
-import { stIcons } from '@/src/assets/icons';
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
-import { BsThreeDotsVertical } from 'react-icons/bs';
+import { stIcons } from "@/src/assets/icons";
+import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import { BsThreeDotsVertical } from "react-icons/bs";
 
 export default function ActionsPopupModal({
   active,
@@ -12,26 +12,27 @@ export default function ActionsPopupModal({
   const options = [
     active
       ? {
-          icon: stIcons['dismiss'](),
-          label: 'Dismiss/Sack Staff',
-          name: 'dismiss',
+          icon: stIcons["dismiss"](),
+          label: "Dismiss/Sack Staff",
+          name: "dismiss",
         }
       : {
-          icon: stIcons['reactivate'](),
-          label: 'Reactivate Staff',
-          name: 'reactivate',
+          icon: stIcons["reactivate"](),
+          label: "Reactivate Staff",
+          name: "reactivate",
         },
     {
-      icon: stIcons['edit'](),
-      label: 'Edit Staff Profile',
-      name: 'edit',
+      icon: stIcons["edit"](),
+      label: "Edit Staff Profile",
+      name: "edit",
     },
     {
-      icon: stIcons['delete'](),
-      label: 'Delete Staff Profile',
-      name: 'delete',
+      icon: stIcons["delete"](),
+      label: "Delete Staff Profile",
+      name: "delete",
     },
   ];
+
   return (
     <Menu>
       <MenuButton className="h-[1.375rem] w-[1.375rem] text-[#B9C0D4]">
@@ -45,9 +46,9 @@ export default function ActionsPopupModal({
         {options?.map((option) => (
           <MenuItem
             key={option.name}
-            as={'button'}
+            as={"button"}
             className={
-              'flex gap-1 py-1 items-center text-sm border-b-[1.5px] border-[#008B4D17] w-full'
+              "flex gap-1 py-1 items-center text-sm border-b-[1.5px] border-[#008B4D17] w-full"
             }
             onClick={() => onClick(option.name)}
           >

@@ -58,9 +58,14 @@ const Header = () => {
 
       <h2 className="font-bold flex items-center gap-2 text-2xl">
         {routeName !== "super" && (
-          <div className="p-3 rounded-full bg-[#292C2D] text-white grid place-items-center text-xs">
+          <button
+            type="button"
+            aria-label="Go back"
+            onClick={() => window.history.back()}
+            className="p-3 rounded-full bg-[#292C2D] text-white grid place-items-center text-xs"
+          >
             <FaAngleLeft />
-          </div>
+          </button>
         )}
         {currentPage}
       </h2>
