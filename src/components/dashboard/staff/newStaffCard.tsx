@@ -1,15 +1,15 @@
-import { StaffQuerries } from '@/src/api/types';
-import uploadImageIcon from '@/src/assets/dashboardIcons/uploadImageIcon.svg';
-import { stIcons } from '@/src/assets/icons';
-import ImageUploader from '@/src/components/imageUpload/imageUpload';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import Select from '@/src/components/select/select';
-import Spinner from '@/src/components/spinner';
-import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
-import { useDataQueries } from '@/src/hooks/useDataQueries';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { findDifferences, formatData } from '@/src/utils/function';
-import { newStaffSchema } from '@/src/utils/schemas';
+import { StaffQuerries } from "@/src/api/types";
+import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
+import { stIcons } from "@/src/assets/icons";
+import ImageUploader from "@/src/components/imageUpload/imageUpload";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import Select from "@/src/components/select/select";
+import Spinner from "@/src/components/spinner";
+import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
+import { useDataQueries } from "@/src/hooks/useDataQueries";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { findDifferences, formatData } from "@/src/utils/function";
+import { newStaffSchema } from "@/src/utils/schemas";
 import {
   Field,
   FieldArray,
@@ -17,10 +17,11 @@ import {
   Form,
   FormikProvider,
   useFormik,
-} from 'formik';
-import { useAtom } from 'jotai';
-import { isEmpty } from 'lodash';
-import { useEffect, useState } from 'react';
+} from "formik";
+import { useAtom } from "jotai";
+import { isEmpty } from "lodash";
+import { useEffect, useState } from "react";
+
 const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
@@ -34,21 +35,21 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
       label: bank.name,
       value: bank.code,
     })) || [];
-  const roles = [{ label: 'Admin' }, { label: 'Staff' }];
+  const roles = [{ label: "Admin" }, { label: "Staff" }];
 
-  const initialValues: StaffQuerries['createStaff']['payload'] = {
-    name: data?.staff?.user?.name ?? '',
-    phone_number: data?.staff?.user?.phone_number ?? '',
-    email: data?.staff?.user?.email ?? '',
-    salary: data?.staff?.salary ?? 0,
-    details: data?.staff?.details ?? '',
-    role: data?.staff?.role ?? '',
-    shifts: data?.staff?.shifts ?? [{ day: '', start_time: '', end_time: '' }],
-    address: data?.staff?.user?.address ?? '',
-    image: data?.staff?.user?.image ?? '',
+  const initialValues: StaffQuerries["createStaff"]["payload"] = {
+    name: data?.staff?.user?.name ?? "",
+    phone_number: data?.staff?.user?.phone_number ?? "",
+    email: data?.staff?.user?.email ?? "",
+    salary: data?.staff?.salary ?? null,
+    details: data?.staff?.details ?? "",
+    role: data?.staff?.role ?? "",
+    shifts: data?.staff?.shifts ?? [{ day: "", start_time: "", end_time: "" }],
+    address: data?.staff?.user?.address ?? "",
+    image: data?.staff?.user?.image ?? "",
     account_details: data?.staff?.account_details ?? {
-      account_name: '',
-      account_number: '',
+      account_name: "",
+      account_number: "",
       bank: null,
     },
   };
@@ -61,17 +62,17 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
   });
 
   const shiftDate = [
-    { label: 'Monday' },
-    { label: 'Tuesday' },
-    { label: 'Wednesday' },
-    { label: 'Thursday' },
-    { label: 'Friday' },
-    { label: 'Saturday' },
-    { label: 'Sunday' },
+    { label: "Monday" },
+    { label: "Tuesday" },
+    { label: "Wednesday" },
+    { label: "Thursday" },
+    { label: "Friday" },
+    { label: "Saturday" },
+    { label: "Sunday" },
   ];
 
   const handleSubmit = async (
-    values: StaffQuerries['createStaff']['payload']
+    values: StaffQuerries["createStaff"]["payload"]
   ) => {
     if (data) {
       const updatePayload = formatData(findDifferences(values, initialValues));
@@ -126,7 +127,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
             }
           },
           onError: (error) => {
-            console.error('API error:', error);
+            console.error("API error:", error);
             formik.setFieldError(`account_details.account_name`, error.message);
           },
         }
@@ -140,13 +141,14 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
       .filter((day, index) => day && index !== currentIndex);
     return shiftDate.filter((option) => !selectedDays.includes(option.label));
   };
+
   return (
     <FormikProvider value={formik}>
       <Form className="flex flex-col gap-5 px-4">
-        <div className="flex flex-col gap-5 px-4">
+        <div className="flex flex-col gap-5 px-4 pb-8">
           <ImageUploader
             className="mb-4 w-[239px] rounded-lg h-[273px]"
-            apiImage={data?.staff?.user?.image ?? ''}
+            apiImage={data?.staff?.user?.image ?? ""}
             defaultIcon={uploadImageIcon}
             onBase64Change={handleBase64Change}
           />
@@ -154,73 +156,95 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
             {({ meta }: FieldProps) => (
               <PrimaryInput
                 name="name"
-                placeholder="Full name"
+                placeholder="e.g. John Doe"
                 label="Full Name"
                 variant="plain"
                 value={formik.values.name}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
+
+          <Field name="role">
+            {({ field, meta }: FieldProps) => {
+              return (
+                <Select
+                  options={roles}
+                  name="role"
+                  placeholder="e.g Staff"
+                  label="Role"
+                  variant="coloured"
+                  value={field.value}
+                  onSelect={(val: { label: string }) =>
+                    formik.setFieldValue(`role`, val.label)
+                  }
+                  error={meta.touched && meta.error ? meta.error : ""}
+                />
+              );
+            }}
+          </Field>
+
           <Field name="phone_number">
             {({ meta }: FieldProps) => (
               <PrimaryInput
                 name="phone_number"
-                placeholder="Enter Phone number "
-                label="Phone Number"
+                placeholder="e.g. 0801 234 5678"
+                label="Staff Phone Number"
                 variant="plain"
                 value={formik.values.phone_number}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
+
           <Field name="email">
             {({ meta }: FieldProps) => (
               <PrimaryInput
                 name="email"
-                placeholder="@email.com"
-                label="Email Address"
+                placeholder="e.g. hello@gmail.com"
+                label="Staff Email Address"
                 variant="plain"
                 value={formik.values.email}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
+
           <Field name="salary">
             {({ meta }: FieldProps) => (
               <PrimaryInput
                 name="salary"
-                placeholder="salary"
-                label="Salary"
+                placeholder="e.g. ₦500 000"
+                label="Salary Expectation"
                 suffix="NGN"
                 variant="plain"
                 value={formik.values.salary}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
+
           <Field name="account_details.account_number">
             {({ field, meta }: FieldProps) => (
               <PrimaryInput
-                placeholder="Enter Account number "
+                placeholder="e.g. 1234567890"
                 label="Account Number"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
 
           <div>
-            {' '}
             <Select
               onSelect={(option: { label: string; value: string }) => {
                 formik.setFieldValue(`account_details.bank.name`, option.label);
@@ -229,9 +253,10 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
               }}
               variant="coloured"
               type="text"
-              name={`account_details.bank`}
+              name="account_details.bank"
+              searchPlaceholder="Search Bank"
               label="Select Bank"
-              placeholder="Select Bank"
+              placeholder="e.g. GTBank"
               options={bankOptions || []}
               onBlur={formik.handleBlur}
               searchable={true}
@@ -241,77 +266,112 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
           <Field name="account_details.account_name">
             {({ field, meta }: FieldProps) => (
               <PrimaryInput
-                placeholder="Rainbow Ezeudo"
+                placeholder="e.g. John Doe"
                 label="Account Name"
                 variant="plain"
                 disabled
                 loading={bankDetails?.isPending}
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
+
           <div>
             <FieldArray name="shifts">
               {({ insert, remove, push }) => (
-                <div>
+                <div className="space-y-5">
                   {formik.values.shifts!.map((shift, index) => (
                     <div key={index} className="grid grid-cols-1 gap-5">
-                      <Field name={`shifts.${index}.day`}>
-                        {({ field, meta }: FieldProps) => {
-                          return (
-                            <Select
-                              options={getFilteredShiftDate(index)}
-                              name={`shifts.${index}.day`}
-                              placeholder="e.g Monday"
-                              label="Shift Day"
-                              variant="plain"
-                              value={field.value}
-                              onSelect={(val: { label: string }) =>
-                                formik.setFieldValue(
-                                  `shifts.${index}.day`,
-                                  val.label
-                                )
-                              }
-                              error={
-                                meta.touched && meta.error ? meta.error : ''
-                              }
-                            />
-                          );
-                        }}
-                      </Field>
+                      <div className="flex gap-5 items-center">
+                        <Field name={`shifts.${index}.day`}>
+                          {({ field, meta }: FieldProps) => {
+                            return (
+                              <Select
+                                options={getFilteredShiftDate(index)}
+                                name={`shifts.${index}.day`}
+                                placeholder="e.g Monday"
+                                label="Shift Start Day"
+                                variant="coloured"
+                                value={field.value}
+                                onSelect={(val: { label: string }) =>
+                                  formik.setFieldValue(
+                                    `shifts.${index}.day`,
+                                    val.label
+                                  )
+                                }
+                                error={
+                                  meta.touched && meta.error ? meta.error : ""
+                                }
+                              />
+                            );
+                          }}
+                        </Field>
 
-                      <div className="grid grid-cols-2 gap-5">
-                        <Field name={`shifts.${index}.start_time`}>
-                          {({ field, meta }: FieldProps) => (
-                            <PrimaryInput
-                              type="time"
-                              placeholder="00:00"
-                              label="Shift Start Timing"
-                              suffix={stIcons['clockIcon']()}
-                              variant="plain"
-                              {...field}
-                              error={
-                                meta.touched && meta.error ? meta.error : ''
-                              }
-                            />
-                          )}
+                        <Field name={`shifts.${index}.day`}>
+                          {({ field, meta }: FieldProps) => {
+                            return (
+                              <Select
+                                options={getFilteredShiftDate(index)}
+                                name={`shifts.${index}.day`}
+                                placeholder="e.g Sunday"
+                                label="Shift End Day"
+                                variant="coloured"
+                                value={field.value}
+                                onSelect={(val: { label: string }) =>
+                                  formik.setFieldValue(
+                                    `shifts.${index}.day`,
+                                    val.label
+                                  )
+                                }
+                                error={
+                                  meta.touched && meta.error ? meta.error : ""
+                                }
+                              />
+                            );
+                          }}
                         </Field>
-                        <Field name={`shifts.${index}.end_time`}>
-                          {({ field, meta }: FieldProps) => (
-                            <PrimaryInput
-                              type="time"
-                              placeholder="00:00"
-                              label="Shift End Timing"
-                              suffix={stIcons['clockIcon']()}
-                              variant="plain"
-                              {...field}
-                              error={
-                                meta.touched && meta.error ? meta.error : ''
-                              }
-                            />
-                          )}
-                        </Field>
+                      </div>
+
+                      <div className="flex gap-5 items-center">
+                        <div className="flex-1">
+                          <Field name={`shifts.${index}.start_time`}>
+                            {({ field, meta }: FieldProps) => (
+                              <PrimaryInput
+                                type="time"
+                                placeholder="00:00"
+                                label="Shift Start Timing"
+                                suffix={stIcons["clockIcon"]()}
+                                variant="plain"
+                                {...field}
+                                error={
+                                  meta.touched && meta.error ? meta.error : ""
+                                }
+                              />
+                            )}
+                          </Field>
+                        </div>
+
+                        <div className="flex-1">
+                          <Field name={`shifts.${index}.end_time`}>
+                            {({ field, meta }: FieldProps) => (
+                              <PrimaryInput
+                                type="time"
+                                placeholder="00:00"
+                                label="Shift End Timing"
+                                suffix={stIcons["clockIcon"]()}
+                                variant="plain"
+                                {...field}
+                                error={
+                                  meta.touched && meta.error ? meta.error : ""
+                                }
+                              />
+                            )}
+                          </Field>
+                        </div>
+                      </div>
+
+                      <div className="flex gap-5 items-center justify-between">
                         {formik.values.shifts!.length > 1 && (
                           <button
                             type="button"
@@ -321,23 +381,23 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                             Remove Shift
                           </button>
                         )}
+
                         {index === formik.values.shifts!.length - 1 && (
                           <>
-                            {' '}
                             <button
                               type="button"
                               onClick={() =>
                                 push({
-                                  day: '',
-                                  start_time: '',
-                                  end_time: '',
+                                  day: "",
+                                  start_time: "",
+                                  end_time: "",
                                 })
                               }
                               className="bg-blue-500 text-green py-2 px-4 rounded"
                             >
-                              Add Shift
+                              Add Another Shift
                             </button>
-                            {typeof formik.errors.shifts === 'string' ? (
+                            {typeof formik.errors.shifts === "string" ? (
                               <small className="text-red-400">
                                 {formik.errors.shifts}
                               </small>
@@ -351,35 +411,19 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
               )}
             </FieldArray>
           </div>
+
           <Field name="address">
             {({ field, meta }: FieldProps) => (
               <PrimaryInput
-                placeholder="Home Address"
+                placeholder="e.g. 123, John Doe Street"
                 label="Home Address"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
-          <Field name="role">
-            {({ field, meta }: FieldProps) => {
-              return (
-                <Select
-                  options={roles}
-                  name="role"
-                  placeholder="e.g Staff"
-                  label="Role"
-                  variant="plain"
-                  value={field.value}
-                  onSelect={(val: { label: string }) =>
-                    formik.setFieldValue(`role`, val.label)
-                  }
-                  error={meta.touched && meta.error ? meta.error : ''}
-                />
-              );
-            }}
-          </Field>
+
           <Field name="details">
             {({ field, meta }: FieldProps) => (
               <PrimaryInput
@@ -388,10 +432,11 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 placeholder="Additional Details"
                 label="Additional Details"
                 variant="plain"
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
+
           <div className="flex justify-end items-center gap-4 mt-[20px]">
             <button
               type="button"
@@ -400,10 +445,11 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 setOpensideBar(!opensideBar);
                 formik.resetForm();
               }}
-              className="text-black font-medium"
+              className="text-black font-medium underline underline-offset-2 hover:no-underline"
             >
               <span className="underline">Cancel</span>
             </button>
+
             <button
               type="submit"
               disabled={
@@ -411,14 +457,14 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 updateStaffDetails?.isPending ||
                 (data && isEmpty(findDifferences(formik.values, initialValues)))
               }
-              className="bg-[#F17B3A] w-fit px-[3.125rem] py-[1.25rem] rounded-[0.625rem] text-white text-base font-medium"
+              className="bg-mid-green w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-green transition-all duration-300"
             >
               {createStaff.isPending || updateStaffDetails?.isPending ? (
                 <Spinner />
               ) : data ? (
-                'Update'
+                "Update"
               ) : (
-                'Save'
+                "Save"
               )}
             </button>
           </div>

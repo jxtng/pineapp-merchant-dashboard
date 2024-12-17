@@ -19,6 +19,7 @@ type selectProp = {
   options: Record<string, any>[];
   [anyOtherProp: string]: any;
   buttonClasses?: string;
+  searchPlaceholder?: string;
 };
 
 const Select = ({
@@ -37,6 +38,7 @@ const Select = ({
   setApiSearchTerm,
   isLoading,
   buttonClasses,
+  searchPlaceholder,
   ...props
 }: selectProp) => {
   // State hooks
@@ -150,7 +152,7 @@ const Select = ({
       {/* Options dropdown */}
       {showOptions && (
         <div
-          className="absolute top-full right-0 mt-1 md:min-w-max w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-40 border border-gray/20 no-scrollbar"
+          className="absolute top-full right-0 mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray/20 no-scrollbar"
           ref={dropdownRef}
         >
           {/* Search input */}
@@ -160,8 +162,8 @@ const Select = ({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
-              placeholder={`Search ${name}`}
-              className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray my-2"
+              placeholder={searchPlaceholder ?? "Search list"}
+              className="py-2 px-2.5 border rounded-md w-[95%] block mx-auto border-gray my-2 outline-none focus:border-black"
             />
           )}
 
@@ -186,10 +188,11 @@ const Select = ({
               ) : (
                 <div
                   key={index}
-                  className="px-4 py-2.5 overflow-auto cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors"
+                  className="px-4 py-2.5 overflow-auto cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate capitalize"
                   onClick={() => handleOptionClick(option)}
+                  style={{ maxWidth: "100%" }}
                 >
-                  {option.label}
+                  {String(option.label).toLowerCase()}
                 </div>
               )
             )

@@ -29,6 +29,7 @@ const StaffContent = () => {
     <article>
       <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xxl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
         <button
+          type="button"
           className={classNames(
             activeView === "staffManagement"
               ? "bg-[#008B4D] text-white"
