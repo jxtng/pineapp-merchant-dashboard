@@ -12,9 +12,17 @@ import { useState } from "react";
 import Spinner from "../spinner";
 import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
+import { useRouter } from "next/navigation";
+
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
   const merchantName = useAtomValue(businessNameAtom);
+
+  const router = useRouter()
+
+  const handleGenerateAnalytics = () => {
+    router.push("/merchant/generateAnalytics");
+  }
 
   const { statsValues, data, isLoading } = useDashBoardQueries();
   return (
@@ -36,7 +44,9 @@ export default function DashboardContent() {
             <option value="last-month">Last Month</option>
           </select>
         </div>
-        <button className="border border-1px border-[#155127] text-[#155127] text-sm py-2 px-4 rounded-md  hover:bg-[#008B4D] hover:text-white transition duration-300">
+        <button className="border border-1px border-[#155127] text-[#155127] text-sm py-2 px-4 rounded-md  hover:bg-[#008B4D] hover:text-white transition duration-300"
+          onClick={handleGenerateAnalytics}
+        >
           Click to Generate AI Analytics
         </button>
       </div>
