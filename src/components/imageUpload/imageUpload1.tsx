@@ -125,9 +125,9 @@ const ImageUploader = ({
                   </>
                 ) : null}
               </div>
-            )
-          )}
-        </div>
+            )}
+          </div>
+        )}
 
         {variant !== "green" && (
           <button

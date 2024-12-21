@@ -53,9 +53,10 @@ export default function Logistics({}: Props) {
           ) : (
             cards?.map((card, i) => (
               <button
+                title={`View ${card.countryName} Details`}
                 onClick={() => {
-                  setSidebarChildren(<LogisticsSignupCard />);
-                  setSidebarTitle('Logistics Signup Details');
+                  setSidebarChildren(<LogisticsSignupCard countryName={card.countryName} />);
+                  setSidebarTitle(`Logistics Signup Details - ${card.countryName}`);
                   setOpensideBar(!opensideBar);
                 }}
                 key={i}
