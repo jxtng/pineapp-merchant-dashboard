@@ -23,18 +23,19 @@ const useDashBoardQueries = () => {
       return response.data;
     },
   });
+  // console.log(" check here ", data)
 
   const statsValues = [
     {
-      amount: data?.summary?.totalSales,
+      amount: data?.summary?.revenue,
       date: '20 June 2024',
       tag: 'Revenue Generated',
       uData: [2, 9, 3, 6, 3, 4, 2],
       xLabels: dayLabels,
-      label: 'VIEW REVENUE REPORT',
+      label: 'VIEW REVENUE REPOR',
     },
     {
-      amount: data?.summary?.averageOrderValue,
+      amount: data?.summary?.invoices_count,
       date: 'June 17th - June 23rd',
       tag: 'Total Invoices',
       uData: [2, 3, 4, 4, 3, 5, 2],
@@ -42,15 +43,15 @@ const useDashBoardQueries = () => {
       label: 'VIEW INVOICE TRANSACTION',
     },
     {
-      amount: data?.summary?.totalOrders,
+      amount: data?.summary?.outstanding_payments,
       date: 'June 2024',
-      tag: 'Oustanding Payments Card',
+      tag: 'Outstanding Payments Card',
       uData: [2, 3, 8, 4, 2, 5, 7],
       xLabels: dayLabels,
       label: 'PAY SALARY',
     },
     {
-      amount: data?.summary?.averageOrderValue,
+      amount: data?.summary?.taxes_due,
       date: 'June 17th - June 23rd',
       tag: 'Tax Due Summary Card',
       uData: [2, 3, 4, 4, 3, 5, 2],
@@ -58,7 +59,7 @@ const useDashBoardQueries = () => {
       label: 'PAY PURCHASE TAX',
     },
     {
-      amount: data?.summary?.totalOrders,
+      amount: data?.summary?.expenses,
       date: 'June 2024',
       tag: 'Total Expenses',
       uData: [2, 3, 8, 4, 2, 5, 7],

@@ -69,13 +69,23 @@ const SelectedItemModal = ({
             </table>
           </div>
           <div>
-            <div className="font-bold text-xl pt-5 lg:pt-10 space-y-5 xxl:space-y-10">
+            <div className="font-semibold text-lg pt-5 lg:pt-10 space-y-5 xxl:space-y-10">
               <h4 className="flex justify-between items-center gap-4">
                 Sub Total <span>₦11,800</span>
               </h4>
               <h4 className="flex justify-between items-center gap-4">
-                Commission Earned (5%) <span>₦590</span>
+                Purchase Tax (5%) <span>₦590</span>
               </h4>
+              <h4 className="flex justify-between items-center gap-4">
+                VAT <span>₦590</span>
+              </h4>
+              <hr className="border-t border-gray-300 my-4" /> {/* Line before Total */}
+              <h4 className="text-[#050404] flex justify-between items-center gap-4">
+                Total <span>₦12,980</span>
+              </h4>
+              {/* <h4 className="flex justify-between items-center gap-4">
+                Commission Earned (5%) <span>₦590</span>
+              </h4> */}
             </div>
           </div>
         </section>
