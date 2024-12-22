@@ -58,6 +58,7 @@ export default function DashboardContent() {
               key={i}
               color={"bg-[#1C6B330D]"}
               amount={values.amount}
+              //price={values.price}
               currency="₦"
               /* date={values.date} */
               icon={blackcard}
@@ -93,8 +94,11 @@ export default function DashboardContent() {
                   status="Available(In Stock)"
                   key={i}
                   amount={values?.amount}
+                  price={values?.price}
                   foodName={values?.foodName}
+                  name={values?.name}
                   quantity={values?.quantity}
+                  image={values.image}
                 />
               ))
             )}
@@ -110,8 +114,11 @@ export default function DashboardContent() {
                   status="Out of Stock"
                   key={i}
                   amount={values?.amount}
+                  price={values?.price}
                   foodName={values?.title}
+                  name={values?.name}
                   quantity={values?.quantity}
+                  image={values.image}
                 />
               ))
             )}
