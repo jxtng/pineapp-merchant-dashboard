@@ -1,5 +1,5 @@
 "use client";
-import GenerateAnalytics from "@/src/components/dashboard/generateAnalytics";
+import GenerateAnalytics from "@/src/components/dashboard/generativeAI/generateAnalytics";
 
 const generateAIAnalytics = () => {
   return (

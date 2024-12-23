@@ -1,0 +1,75 @@
+{
+    "businessInfo": {
+      "name": "Ntachi Osa Restaurant",
+      "industry": "Hospitality & Food Services",
+      "location": "Enugu, Nigeria",
+      "date": "20th December 2024"
+    },
+    "cards": [
+      {
+        "title": "Growth Predictions (Next 12 Months)",
+        "icon": "green-icon",
+        "details": [
+          {
+            "title": "Projected Revenue Growth",
+            "content": "8% increase expected with implementation of mitigants. Predicted monthly revenue: ₦2,700,000 – ₦2,900,000."
+          },
+          {
+            "title": "Customer Growth Rate",
+            "content": "Daily foot traffic could rise to 75-90 customers if targeted promotions are run."
+          }
+        ]
+      },
+      {
+        "title": "Risk Analysis",
+        "icon": "green-icon",
+        "details": [
+          {
+            "title": "Key Risks Identified",
+            "content": "Raw Material Price Hike: Likelihood: High | Impact: Significant. Recommendation: Secure long-term supplier contracts at current rates."
+          },
+          {
+            "title": "Customer Attrition",
+            "content": "Likelihood: Medium | Impact: Moderate. Recommendation: Introduce personalized loyalty rewards for top 20% of regular customers."
+          }
+        ]
+      },
+      {
+        "title": "Opportunities for Growth",
+        "icon": "green-icon",
+        "details": [
+          {
+            "title": "Increase Online Orders",
+            "content": "Invest in a mobile-friendly website or partner with food delivery platforms. Expected additional revenue: ₦500,000/month."
+          },
+          {
+            "title": "Leverage Social Media Marketing",
+            "content": "Target younger demographics with Instagram and TikTok campaigns. Collaborate with local influencers to boost brand visibility."
+          },
+          {
+            "title": "Menu Expansion",
+            "content": "Include more vegetarian options and signature local dishes. Potential revenue boost: ₦200,000/month."
+          }
+        ]
+      },
+      {
+        "title": "Actionable Mitigation Strategies",
+        "icon": "green-icon",
+        "details": [
+          {
+            "title": "Bulk Purchases",
+            "content": "Reduce cost per kg of rice, protein, and other staples by 15%."
+          },
+          {
+            "title": "Operational Efficiency",
+            "content": "Implement inventory tracking software to minimize waste."
+          },
+          {
+            "title": "Staff Training",
+            "content": "Improve customer service to enhance repeat patronage."
+          }
+        ]
+      }
+    ]
+  }
+  
