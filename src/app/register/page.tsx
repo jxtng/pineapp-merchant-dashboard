@@ -58,7 +58,7 @@ export default function Register() {
               : ''
           }
         />
-        {/* <PrimaryInput
+        <PrimaryInput
           name="businessCategory"
           labelVariant="coloured"
           varinat="plain"
@@ -85,7 +85,7 @@ export default function Register() {
             : ''
           }
 
-        /> */}
+        />
 
         <PrimaryInput
           name="password"
