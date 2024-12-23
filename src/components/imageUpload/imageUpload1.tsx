@@ -91,19 +91,15 @@ const ImageUploader = ({
         onChange={handleImageChange}
         disabled={isDisabled}
       />
-      <label
-        htmlFor={id}
-        className="cursor-pointer block"
-        aria-disabled={isDisabled}
-      >
+      <label htmlFor={id} className="cursor-pointer block">
         {uploading ? (
           <Spinner />
         ) : (
           <div
             className={`relative overflow-hidden ${
-              variant == 'green'
-                ? 'bg-[#D6ECE352] border-[0.5px] rounded-[0.625rem] border-black/50'
-                : 'bg-gray-800'
+              variant == "green"
+                ? "bg-[#D6ECE352] border-[0.5px] rounded-[0.625rem] border-black/50"
+                : "bg-gray-800"
             } ${className}`}
             style={{ width: `${width}px`, height: `${height}px` }}
           >
