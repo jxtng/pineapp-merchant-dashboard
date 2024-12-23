@@ -1,28 +1,35 @@
-import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
-import eInvoice from "@/src/assets/dashboardIcons/food-menu.svg";
-import hamburgerClose from "@/src/assets/dashboardIcons/hamburgerClose.svg";
-import hamburgerOpen from "@/src/assets/dashboardIcons/hamburgerOpen.svg";
-import logoImg2 from "@/src/assets/dashboardIcons/logo2.svg";
+import logoImg from "@/src/assets/logo.png";
 import logout from "@/src/assets/dashboardIcons/logout.svg";
+import eInvoice from "@/src/assets/dashboardIcons/food-menu.svg";
+import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
 import onBoarded from "@/src/assets/dashboardIcons/material-symbols.svg";
 import {
   default as consumption,
-  default as paye,
+  default as payee,
 } from "@/src/assets/dashboardIcons/wallet-fill.svg";
-import logoImg from "@/src/assets/logo.png";
-import { currentPageAtom } from "@/src/store/uiAtoms";
-import { classNames } from "@/src/utils/function";
+
+import {
+  businessNameAtom,
+  currentPageAtom,
+  routeNameAtom,
+} from "@/src/store/uiAtoms";
 import {
   adminSidebarLinksList,
   merchantSidebarLinksList,
 } from "@/src/utils/posRoutes";
-import { useAtom } from "jotai";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-
 import { sidebarAtom } from "@/src/store/uiAtoms";
+import { classNames } from "@/src/utils/function";
+
+import Link from "next/link";
+import Image from "next/image";
+import { useAtom, useSetAtom } from "jotai";
+import { IoIosClose } from "react-icons/io";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+
+import LogoutModal from "../modals/logoutModal";
+import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
+
 interface SidebarLink {
   title: string;
   href: string;
@@ -30,125 +37,189 @@ interface SidebarLink {
   icon: any;
   divider: boolean;
 }
-interface SidebaProps {
+
+interface SidebarProps {
   rangeNumber?: number | string;
 }
 
-const SideBar: React.FC<SidebaProps> = ({ rangeNumber }) => {
+const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
   const pathname = usePathname();
-  const [, setCurrentPage] = useAtom(currentPageAtom);
-  const [routeName, setRouteName] = useState<string>("");
+  const sideBarRef = useRef<HTMLDivElement | null>(null);
+  const [currentPage, setCurrentPage] = useAtom(currentPageAtom);
+  const [routeName, setRouteName] = useAtom<string>(routeNameAtom);
   const [sidebarLinks, setSidebarLinks] = useState<SidebarLink[]>([]);
+  const [isOpen, setIsOpen] = useState(false);
+  const { merchantDetails } = useMerchantProfile();
 
+  // Set route name and sidebar links based on the current path
   useEffect(() => {
     if (pathname) {
-      const route = pathname.startsWith("/") ? pathname.substring(1) : pathname;
+      const allPaths = pathname.split("/");
+      const route = allPaths.length > 1 ? allPaths[1] : allPaths[0];
+      const routeFixedName =
+        route === "admin"
+          ? "admin"
+          : route === "merchant"
+          ? "merchant"
+          : "super";
+      setRouteName(routeFixedName);
 
-      const routeFixedName = route.includes("admin")
-        ? setRouteName("admin")
-        : route.includes("merchant")
-        ? setRouteName("merchant")
-        : setRouteName("super");
-
-      const links = route.includes("admin")
+      const links = routeFixedName.includes("admin")
         ? adminSidebarLinksList
-        : route.includes("merchant")
+        : routeFixedName.includes("merchant")
         ? merchantSidebarLinksList
         : sidebarLinksList;
 
       setSidebarLinks(links);
     }
-  }, [pathname]);
+  }, [pathname, setRouteName]);
 
+  // Set the current page based on the path and route name
   useEffect(() => {
     if (pathname) {
-      const pageName =
-        sidebarLinks.find((item) => pathname.includes(item.href))?.page || "";
-      setCurrentPage(pageName);
-    }
-  }, [pathname, sidebarLinks, setCurrentPage]);
+      let pageName = "";
+      if (routeName === "admin" || routeName === "merchant") {
+        const allPaths = pathname.split("/");
+        const route = allPaths.length > 2 ? allPaths[2] : allPaths[1];
+        pageName =
+          sidebarLinks.find((item) => item.href.includes(route))?.page || "";
+      } else {
+        pageName =
+          sidebarLinks.find((item) => pathname.includes(item.href))?.page || "";
+      }
 
-  // state for sidebar open and close
-  const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
+      if (pageName && currentPage !== pageName) {
+        setCurrentPage(pageName);
+      }
+    }
+  }, [pathname, sidebarLinks, setCurrentPage, routeName, currentPage]);
+
+  const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
+  const setBusinessName = useSetAtom(businessNameAtom);
+  const handleLogout = async () => {};
+
+  // Set the business name from merchant details
+  useEffect(() => {
+    if (merchantDetails?.data?.merchant?.name)
+      setBusinessName(merchantDetails?.data?.merchant?.name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [merchantDetails?.data?.merchant?.name]);
+
   return (
-    <aside
-      className={`fixed z-20 
-      transition-transform duration-700  lg:translate-x-0
-      ${opensideBar ? "transform -translate-x-full" : "transform translate-x-0"}
-      top-0 h-screen w-min xxl:w-[10.6875rem] px-2 xxl:px-[1.6875rem] bg-green  ${
-        routeName === "admin" || routeName === "merchant"
-          ? "rounded-br-[0rem] rounded-tr-[0rem] "
-          : "rounded-br-[1.875rem] rounded-tr-[1.875rem] "
-      } text-white overflow-y-auto py-[20%] lg:py-10 xxl:py-20 flex flex-col justify-between gap-4`}
-    >
-      <button
-        onClick={() => setOpenSideBar(!opensideBar)}
-        className="absolute lg:hidden top-5 left-2"
+    <>
+      {/* Sidebar container */}
+      <aside
+        className={`fixed z-20 transition-transform duration-700 lg:translate-x-0 top-0 h-screen w-min px-2 bg-mid-green text-white overflow-y-auto py-5 flex flex-col justify-between gap-4 ${
+          openSideBar
+            ? "transform -translate-x-full"
+            : "transform translate-x-0"
+        } ${
+          routeName === "admin" || routeName === "merchant"
+            ? "rounded-br-none rounded-tr-none "
+            : "rounded-br-[30px] rounded-tr-[30px] "
+        }`}
+        ref={sideBarRef}
       >
-        <Image
-          alt="toggle"
-          className="h-[1.8575rem] w-[1.8575rem]"
-          src={opensideBar ? hamburgerOpen : hamburgerClose}
-        />
-      </button>
-      <div className="flex-1 max-h-[90vh] overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
-        <Image
-          className="flex h-auto w-auto max-w-[87px] mx-auto"
-          src={
-            routeName === "admin" || routeName === "merchant"
-              ? logoImg2
-              : logoImg
-          }
-          alt="Enugu SIRS"
-        />
-        <div className="space-y-0.5">
-          {sidebarLinks.map((link, index) => (
-            <div
-              key={link.title}
-              title={link.title}
-              className={classNames(
-                pathname === link.href ? "bg-light-green" : "",
-                "md:w-full py-3 xxl:py-4 text-center px-2 rounded-lg hover:bg-light-green/80"
-              )}
-              onClick={() => {}}
-            >
-              <Link href={link.href}>
-                <div className="flex items-center flex-col text-xs xxl:text-base">
+        {/* Close button for mobile view */}
+        <button
+          type="button"
+          title="Close Sidebar"
+          onClick={() => setOpenSideBar(!openSideBar)}
+          className="absolute left-1/2 lg:hidden top-5 -translate-x-1/2"
+        >
+          <IoIosClose className="size-8" />
+        </button>
+
+        {/* Sidebar content */}
+        <div className="flex-1 overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
+          {/* Sidebar links */}
+          <div className="space-y-2 pt-10 lg:pt-0">
+            {sidebarLinks
+              .filter((link) => link.title !== "Logout")
+              .map((link, index) => (
+                <div className="space-y-2" key={link.title}>
                   <div
-                    className={`rounded-full w-[1.8575rem] h-[1.8575rem] relative ${
-                      index !== sidebarLinks?.length - 1 && "bg-[#fff]"
-                    } w-auto h-auto p-2`}
-                  >
-                    {rangeNumber && (
-                      <div className="absolute top-0 left-[80%] rounded-full w-6 h-6 bg-red-500 items-center text-center text-[#fff]">
-                        {rangeNumber}
-                      </div>
+                    title={link.title}
+                    className={classNames(
+                      currentPage === link.page
+                        ? "bg-white/30"
+                        : "hover:bg-light-green/80",
+                      "md:w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300"
                     )}
-                    <Image
-                      src={link.icon}
-                      alt={link.title}
-                      className="w-auto h-auto"
-                    />
+                    onClick={() =>
+                      link.title === "Logout" ? setIsOpen(true) : {}
+                    }
+                  >
+                    <Link href={link.href}>
+                      <div className="flex items-center flex-col gap-1 text-xs xxl:text-sm">
+                        <div
+                          className={`rounded-full size-8 relative p-2 ${
+                            index !== sidebarLinks?.length - 1 && "bg-white"
+                          }`}
+                        >
+                          {rangeNumber && (
+                            <div className="absolute top-0 left-[80%] rounded-full w-6 h-6 bg-red-500 items-center text-center text-white">
+                              {rangeNumber}
+                            </div>
+                          )}
+                          <Image
+                            src={link.icon}
+                            alt={link.title}
+                            className="w-auto h-auto"
+                          />
+                        </div>
+
+                        <span className="hidden lg:block mt-0.5">
+                          {link.title}
+                        </span>
+                      </div>
+                    </Link>
                   </div>
-                  <span className="hidden lg:block mt-0.5">{link.title}</span>
+
+                  {link.divider && index !== sidebarLinks.length - 1 && (
+                    <div className="h-px w-2/3 mx-auto bg-white/20" />
+                  )}
                 </div>
-              </Link>
-              {link.divider && index !== sidebarLinks.length - 1 && (
-                <div className="h-[1px] mt-3 w-full bg-[#FFFFFF]" />
-              )}
+              ))}
+          </div>
+
+          <div className="space-y-3">
+            {/* Logout button */}
+            <div className="space-y-2">
+              <button
+                type="button"
+                title="Logout"
+                className="md:w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300 hover:bg-light-green/80"
+                onClick={() => setIsOpen(true)}
+              >
+                <div className="flex items-center flex-col gap-2 text-xs xxl:text-sm">
+                  <Image src={logout} alt="Logout" className="size-6" />
+                  <span className="hidden lg:block mt-0.5">Logout</span>
+                </div>
+              </button>
             </div>
-          ))}
+
+            {/* Footer text */}
+            <p className="uppercase text-center text-[0.625rem] hidden lg:block">
+              Powered By <br />
+              <span className="font-bold">PineAppTech</span>
+            </p>
+          </div>
         </div>
-        <p className="italic text-center text-xs md:text-sm max-w-[7.8125rem]">
-          Powered By PineAppTech All Right Reserved
-        </p>
-      </div>
-    </aside>
+      </aside>
+
+      {/* Logout modal */}
+      <LogoutModal
+        isOpen={isOpen}
+        closeModal={() => setIsOpen((prev) => !prev)}
+      />
+    </>
   );
 };
 
 export default SideBar;
 
+// List of sidebar links
 const sidebarLinksList: SidebarLink[] = [
   {
     title: "Dashboard",
@@ -158,31 +229,38 @@ const sidebarLinksList: SidebarLink[] = [
     divider: false,
   },
   {
-    title: "e-Invoice",
-    href: "#",
-    page: "e-Invoice",
+    title: "Merchant Category",
+    href: "/merchant-category",
+    page: "Merchant Category",
     icon: eInvoice,
     divider: false,
   },
   {
     title: "Onboarded Merchants",
-    href: "#",
+    href: "/onboarded-merchants",
     page: "Onboarded Merchants",
     icon: onBoarded,
     divider: false,
   },
   {
-    title: "Consumption Tax Wallet",
-    href: "#",
-    page: "Wallet",
+    title: "Purchase Tax Report",
+    href: "/purchase-tax",
+    page: "Report",
     icon: consumption,
     divider: false,
   },
   {
-    title: "PAYE Wallet",
-    href: "#",
-    page: "Wallet",
-    icon: paye,
+    title: "PAYEE Report",
+    href: "/paye-wallet",
+    page: "PAYE Report",
+    icon: payee,
+    divider: false,
+  },
+  {
+    title: "VAT Report",
+    href: "/vat-report",
+    page: "VAT Report",
+    icon: payee,
     divider: false,
   },
   { title: "Logout", href: "#", icon: logout, divider: false },

@@ -1,27 +1,159 @@
-import { ReactNode } from 'react';
+import type React from "react";
+import { useState } from "react";
+import TCell from "./TCell";
+import Thead from "./Thead";
+import Pagination from "./Pagination";
+import Spinner from "../spinner";
+import Empty from "../Empty";
+import { isEmpty } from "lodash";
 
-const Table = ({
-  headerClasses = 'bg-green text-white',
-  headColumns,
-  rows,
-}: {
+interface Column {
+  Header: string;
+  accessor: string;
+  Cell?: (row: any) => React.ReactNode;
+}
+
+interface TableProps {
+  columns: Column[];
+  data: any[];
+  selectableRows?: boolean;
+  handleRowSelect?: (selectedRows: any[]) => void;
+  tableClasses?: string;
   headerClasses?: string;
-  headColumns: ReactNode;
-  rows: ReactNode;
+  tbodyClasses?: string;
+  table_topMargin?: string;
+  totalPages?: number;
+  page?: number;
+  setPage?: (x: number) => void;
+  loading?: boolean;
+}
+
+const getNestedValue = (obj: any, path: string) => {
+  return path.split(".").reduce((value, key) => value?.[key], obj);
+};
+
+const Table: React.FC<TableProps> = ({
+  columns,
+  data,
+  selectableRows = false,
+  handleRowSelect,
+  tbodyClasses,
+  headerClasses = "bg-green text-white",
+  tableClasses,
+  table_topMargin,
+  totalPages = 0,
+  page = 0,
+  setPage,
+  loading,
 }) => {
+  const [selectedRows, setSelectedRows] = useState<number[]>([]);
+
+  const handleSelectRow = (index: number) => {
+    const isSelected = selectedRows.includes(index);
+    const updatedRows = isSelected
+      ? selectedRows.filter((rowIndex) => rowIndex !== index)
+      : [...selectedRows, index];
+
+    setSelectedRows(updatedRows);
+
+    if (handleRowSelect) {
+      handleRowSelect(updatedRows.map((i) => data[i]));
+    }
+  };
+
   return (
-    <div className="mt-8 w-full flow-root">
-      <div className="md:overflow-hidden overflow-scroll shadow ring-1 ring-black ring-opacity-5 sm:rounded-t-lg">
-        <table className="min-w-full divide-y divide-gray-300">
-          <thead className={headerClasses}>
-            <tr>{headColumns}</tr>
-          </thead>
-          <tbody className="divide-y divide-green/[44%] bg-white border border-green/[44%]">
-            {rows}
-          </tbody>
-        </table>
+    <>
+      <div className={`${table_topMargin ?? "mt-8 "} w-full flow-root`}>
+        <div className="overflow-auto no-scrollbar sm:rounded-t-lg">
+          <table className={`min-w-full ${tableClasses ?? ""}`}>
+            <thead className={`${headerClasses}`}>
+              <tr>
+                {selectableRows && (
+                  <Thead>
+                    <input
+                      aria-label="Select all rows"
+                      type="checkbox"
+                      onChange={(e) => {
+                        const allRowsSelected = e.target.checked;
+                        const allIndexes = allRowsSelected
+                          ? data?.map((_, index) => index)
+                          : [];
+                        setSelectedRows(allIndexes);
+                        if (handleRowSelect) {
+                          handleRowSelect(allIndexes?.map((i) => data[i]));
+                        }
+                      }}
+                    />
+                  </Thead>
+                )}
+
+                {columns?.map((column) => (
+                  <Thead key={column.accessor}>{column.Header}</Thead>
+                ))}
+              </tr>
+            </thead>
+
+            {loading ? (
+              <tbody>
+                <tr>
+                  <td colSpan={columns?.length}>
+                    <div className="w-full relative mx-auto py-40">
+                      <Spinner />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            ) : isEmpty(data) ? (
+              <tbody>
+                <tr>
+                  <td colSpan={columns?.length}>
+                    <Empty />
+                  </td>
+                </tr>
+              </tbody>
+            ) : (
+              <tbody className={`${tbodyClasses ?? "divide-y bg-white"}`}>
+                {data?.map((row, rowIndex) => (
+                  <tr
+                    key={rowIndex}
+                    className={`border-b ${
+                      rowIndex === 0
+                        ? "bg-mid-green/5 border-mid-green/40"
+                        : rowIndex % 2 === 0
+                        ? "bg-mid-green/5 border-yellow/40"
+                        : "mt-10 bg-yellow/5 border-mid-green/40"
+                    }`}
+                  >
+                    {selectableRows && (
+                      <TCell>
+                        <input
+                          type="checkbox"
+                          checked={selectedRows.includes(rowIndex)}
+                          onChange={() => handleSelectRow(rowIndex)}
+                          aria-label="Select this row"
+                        />
+                      </TCell>
+                    )}
+
+                    {columns?.map((column) => (
+                      <TCell key={column.accessor}>
+                        {column?.Cell
+                          ? column.Cell(row)
+                          : getNestedValue(row, column.accessor)}
+                      </TCell>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            )}
+          </table>
+        </div>
       </div>
-    </div>
+
+      {totalPages > 1 && ((data?.length >= 20 && page === 0) || page > 0) && (
+        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+      )}
+    </>
   );
 };
 

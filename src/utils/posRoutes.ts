@@ -1,138 +1,133 @@
-
-import booking from "@/src/assets/dashboardIcons/booking.svg"
-import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg"
-import fileFill from "@/src/assets/dashboardIcons/file.svg"
-import foodIcon from "@/src/assets/dashboardIcons/food-menu.svg"
-import invoice from "@/src/assets/dashboardIcons/invoice.svg"
-import logout from "@/src/assets/dashboardIcons/logout.svg"
-import peopleFill from "@/src/assets/dashboardIcons/people-fill.svg"
-import readyStock from "@/src/assets/dashboardIcons/ready-stock.svg"
-import settingsFill from "@/src/assets/dashboardIcons/settings.svg"
-import teaTime from "@/src/assets/dashboardIcons/tea-time.svg"
-
-
-
+import booking from "@/src/assets/dashboardIcons/booking.svg";
+import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
+import foodIcon from "@/src/assets/dashboardIcons/food-menu.svg";
+import invoice from "@/src/assets/dashboardIcons/invoice.svg";
+import logout from "@/src/assets/dashboardIcons/logout.svg";
+import peopleFill from "@/src/assets/dashboardIcons/people-fill.svg";
+import readyStock from "@/src/assets/dashboardIcons/ready-stock.svg";
+import settingsFill from "@/src/assets/dashboardIcons/settings.svg";
+import teaTime from "@/src/assets/dashboardIcons/tea-time.svg";
+import fileFill from "@/src/assets/dashboardIcons/file.svg";
 
 export const adminSidebarLinksList = [
-    {
-
+  {
     title: "Dashboard",
-    href: "/home",
+    href: "/admin",
     page: "Dashboard",
-        icon: HomeIcon,
-    divider:true,
+    icon: HomeIcon,
+    divider: true,
   },
   {
-    title: "Menu",
-    href: "#",
+    title: "Products",
+    href: "/admin/products",
     page: "Menu",
-      icon: foodIcon,
-    divider:true
+    icon: foodIcon,
+    divider: true,
   },
   {
-    title: "Order/Table",
-    href: "#",
-    page: "Onboarded Merchants",
-      icon: teaTime,
-    divider:true
+    title: "Pos Manager",
+    href: "/admin/order",
+    page: "Pos Manager",
+    icon: teaTime,
+    divider: true,
   },
   {
-    title: "Inventory",
-    href: "#",
+    title: "Inventory Manager",
+    href: "/admin/inventory",
     page: "Inventory",
-      icon: readyStock,
-    divider:true
+    icon: readyStock,
+    divider: true,
   },
   {
     title: "Reservation",
-    href: "#",
+    href: "/admin/reservation",
     page: "Reservation",
-      icon: booking,
-    divider:true
+    icon: booking,
+    divider: true,
   },
   {
     title: "Staff",
-      href: "#",
-    page: "Staff",
-      icon: peopleFill,
-    divider:true
-    },
-    {
+    href: "/admin/staff",
+    page: "Staff Management",
+    icon: peopleFill,
+    divider: true,
+  },
+  {
     title: "Report",
-    href: "#",
-        icon: fileFill,
-        page: "Report",
-    divider:true
-    }, {
+    href: "/admin/reports",
+    icon: fileFill,
+    page: "Report",
+    divider: true,
+  },
+  {
     title: "Settings",
-    href: "#",
-        icon: settingsFill,
-        page: "Settings",
-    divider:false
-    },
- {
+    href: "/admin/settings",
+    icon: settingsFill,
+    page: "Settings",
+    divider: false,
+  },
+  {
     title: "Logout",
     href: "#",
-     icon: logout,
-    divider:false
+    icon: logout,
+    divider: false,
   },
 ];
 
-
-export const merchantSidebarLinksList  = [
+export const merchantSidebarLinksList = [
   {
     title: "Dashboard",
-    href: "/home",
+    href: "/merchant",
     page: "Dashboard",
-        icon: HomeIcon,
-     divider:true
-    },
-   {
-    title: "Stock Manager",
-    href: "#",
-    page: "SStock Manager",
-      icon: foodIcon,
-     divider:true
+    icon: HomeIcon,
+    divider: true,
+  },
+  {
+    title: "Inventory",
+    href: "/merchant/stock",
+    page: "Inventory",
+    icon: foodIcon,
+    divider: true,
   },
   {
     title: "e-Invoice",
-    href: "#",
+    href: "/merchant/e-invoice",
     page: "e-Invoice",
-      icon: invoice,
-     divider:true
+    icon: invoice,
+    divider: true,
   },
   {
-    title: "Purchase Tax",
-    href: "#",
-    page: "Purchase Tax",
-      icon: readyStock,
-     divider:true
+    title: "Wallet & Payment",
+    href: "/merchant/purchase",
+    page: "Wallet and Payment",
+    icon: readyStock,
+    divider: true,
   },
   {
     title: "Staff",
-    href: "#",
+    href: "/merchant/staff",
     page: "Staff",
-      icon: peopleFill,
-     divider:true
+    icon: peopleFill,
+    divider: true,
   },
   {
-    title: "Report",
-    href: "#",
+    title: "Reports",
+    href: "/merchant/reports",
     page: "Report",
-      icon: fileFill,
-     divider:true
-    },
-   {
+    icon: fileFill,
+    divider: true,
+  },
+  {
     title: "Settings",
-    href: "#",
+    href: "/merchant/settings",
     page: "Settings",
-      icon: settingsFill,
-     divider:false
+    icon: settingsFill,
+    divider: false,
   },
   {
     title: "Logout",
     href: "#",
-      icon: logout,
-    divider:false
+    icon: logout,
+    divider: false,
   },
 ];

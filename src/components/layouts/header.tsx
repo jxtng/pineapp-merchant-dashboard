@@ -1,40 +1,112 @@
-import hamburgerClose from "@/src/assets/dashboardIcons/hamburgerClose.svg";
-import hamburgerOpen from "@/src/assets/dashboardIcons/hamburgerOpen.svg";
+import Avatar from "@/src/assets/avatar.png";
+import bell from "@/src/assets/bell.svg";
 import userAvatar from "@/src/assets/dashboardIcons/user.svg";
-import { currentPageAtom, sidebarAtom } from "@/src/store/uiAtoms";
-import { useAtom } from "jotai";
+import { authAtom } from "@/src/store/authAtoms";
+import {
+  currentPageAtom,
+  routeNameAtom,
+  sidebarAtom,
+} from "@/src/store/uiAtoms";
+import { classNames } from "@/src/utils/function";
+import { useAtom, useAtomValue } from "jotai";
 import Image from "next/image";
+import Link from "next/link";
+import { FaAngleLeft } from "react-icons/fa6";
+import { IoIosMenu } from "react-icons/io";
+import { mockNotifications } from "@/src/mocks";
+import { useGetAllNotification } from "@/src/hooks/dashboardQueries/notificationQueries";
+
+interface Notification {
+  id: string;
+  date: string;
+  desc: string;
+  readStatus: string;
+  title: string;
+}
+
 const Header = () => {
+  const auth: any = useAtomValue(authAtom);
   const [currentPage] = useAtom(currentPageAtom);
-  const [opensideBar, setOpenSideBar] = useAtom(sidebarAtom);
+  const [routeName] = useAtom(routeNameAtom);
+  const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
+
+  const { data: notifications, isLoading: loading } = useGetAllNotification();
+
+  const unreadCount: number =
+    !loading && Array.isArray(notifications)
+      ? notifications.filter(
+          (notification: Notification) => notification.readStatus === "unread"
+        ).length
+      : 0;
+
   return (
     <header
-      className={`fixed top-0 w-full h-[5rem] border-b border-[#00808066] bg-white z-10 ${
-        opensideBar
-          ? "pl-[3rem] pr-[0.rem]  "
-          : "pl-[6.25rem] pr-[0.5rem] md:pl-[7.5rem] "
-      }  lg:pl-[7.5rem] xxl:pl-[12rem] flex justify-between items-center lg:pr-[1.25rem]`}
+      className={classNames(
+        openSideBar ? "pl-16 pr-6" : "pl-24",
+        routeName === "super" ? "border-b border-[#00808066]" : "",
+        "fixed top-0 w-full bg-white/70 z-10 lg:pl-28 xxl:pl-32 flex justify-between items-center lg:pr-5 py-6 backdrop-blur-lg backdrop-filter"
+      )}
     >
       <button
-        onClick={() => setOpenSideBar(!opensideBar)}
-        className="absolute items-center lg:hidden top-6 left-2"
+        type="button"
+        title="open sidebar"
+        onClick={() => setOpenSideBar(!openSideBar)}
+        className="absolute items-center lg:hidden top-7 left-6"
       >
-        <Image
-          alt="toggle"
-          className="h-[1.8575rem] w-[1.8575rem]"
-          src={opensideBar ? hamburgerOpen : hamburgerClose}
-        />
+        <IoIosMenu className="size-7" />
       </button>
-      <h2 className="font-bold">{currentPage}</h2>
+
+      <h2 className="font-bold flex items-center gap-2 text-2xl">
+        {routeName !== "super" && (
+          <button
+            type="button"
+            aria-label="Go back"
+            onClick={() => window.history.back()}
+            className="p-3 rounded-full bg-[#292C2D] text-white grid place-items-center text-xs"
+          >
+            <FaAngleLeft />
+          </button>
+        )}
+        {currentPage}
+      </h2>
+
       <div className="flex items-center gap-2 font-medium">
-        <span className={`${opensideBar ? "block" : "hidden"}`}>
-          Edwin Amah
-        </span>
-        <div>
-          <div className="h-[2.5rem] w-[2.8906rem] rounded-full bg-[#F3FCFC] grid place-items-center">
-            <Image src={userAvatar} alt="user avatar" />
-          </div>
-        </div>
+        {routeName !== "super" ? (
+          <>
+            <div className="relative">
+              <div className="absolute -top-0.5 -right-0.5 min-w-2.5 h-2.5 bg-[#008B4D] rounded-full text-[5.95px] text-white grid place-content-center">
+                <span className="pt-px">{unreadCount}</span>
+              </div>
+
+              <Link
+                href={
+                  routeName !== "admin"
+                    ? "/merchant/notifications"
+                    : "/admin/notifications"
+                }
+              >
+                <Image src={bell} alt="notifications" />
+              </Link>
+            </div>
+
+            <span className="text-3xl text-black font-extralight">|</span>
+
+            <div>
+              <div className="h-[2.3219rem] w-[2.3219rem] rounded-full bg-[#F3FCFC] grid place-items-center">
+                <Image src={Avatar} alt="user avatar" />
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <span>{auth?.name}</span>
+            <div>
+              <div className="h-[2.5rem] w-[2.8906rem] rounded-full bg-[#F3FCFC] grid place-items-center">
+                <Image src={userAvatar} alt="user avatar" />
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </header>
   );

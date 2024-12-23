@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# PineApp Sales Tax Dashboard
+
+A comprehensive sales tax management dashboard built for merchants, admins, and super admins to handle tax-related operations and business management.
+
+## Overview
+
+### Technologies Used
+
+- **Framework & Language**:
+  - Next.js 14
+  - TypeScript
+
+- **Frontend Stack**:
+  - Tailwind CSS
+  - Material UI
+  - Headless UI
+  - React Icons
+
+- **State & Data Management**:
+  - Jotai
+  - React Query
+  - Axios
+
+- **Form Management**:
+  - Formik
+  - Yup
+
+- **Utilities**:
+  - Date-fns & Dayjs
+  - React Hot Toast
+  - React Datepicker
+  - JWT Decode
+
+### Folder Structure
+
+  ```plaintext
+  src/
+  ├── pos/                        # POS routes
+  │   ├── admin/                  # Admin dashboard routes
+  │   ├── merchant/               # Merchant dashboard routes
+  ├── super/                      # Super admin routes and dashboard items
+  ├── merchant/                   # Merchant dashboard routes
+  ├── forgot-password/            # Forgot password routes
+  │   ├── verify-otp/             # Verify OTP routes for merchants
+  │   ├── reset/                  # Merchant enter new password routes
+  │   ├── admin/                  # Admin forgot password routes
+  │   │   ├── verify-otp/         # Admin verify OTP routes
+  │   │   ├── reset/              # Admin enter new password routes
+  ├── sign-in/                    # Authentication routes
+  ├── layout.tsx                  # Root layout
+  └── page.tsx                    # Home page
+
+  components/                     # Reusable UI components
+
+  public/                         # Static assets and images
+  ```
 
 ## Getting Started
 
-First, run the development server:
+### Available Routes
+
+#### Authentication
+
+- `/register`: User registration
+- `/sign-in`: Default merchant sign-in
+- `/sign-in/merchant`: Merchant sign-in
+- `/sign-in/admin`: Admin sign-in
+- `/sign-in/super-admin`: Super Admin sign-in
+
+#### Dashboards
+
+- `/home`: Super Admin Dashboard
+- `/admin`: Admin Dashboard
+- `/merchant`: Merchant Dashboard
+
+### Local Setup
+
+#### Prerequisites
+
+- Node.js (v18 or later)
+- npm (v9 or later)
+
+#### Installation Steps
+
+1. Clone the repository
+
+   ```bash
+   git clone <repository-url>
+   cd <project-directory>
+   ```
+
+2. Install dependencies
+
+   ```bash
+   npm install
+   ```
+
+3. Configure environment
+   - Copy `.env.example` to `.env`
+   - Fill in required configuration values
+
+#### Running the Application
+
+##### Development Mode
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Runs at `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+##### Production Mode
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+```bash
+npm run build
+npm run start
+```

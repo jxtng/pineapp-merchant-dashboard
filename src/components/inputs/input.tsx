@@ -1,11 +1,15 @@
+"use client";
 import nigerianFlag from "@/src/assets/flag.png";
+import { classNames } from "@/src/utils/function";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { ReactNode, useState } from "react";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
+import Spinner from "../spinner";
+
 interface InputProps {
   label?: string;
-  variant?: "plain" | "coloured" | "otpCode";
-  labelVariant?: "plain" | "coloured";
+  variant?: "plain" | "coloured" | "otpCode" | "white";
+  labelVariant?: "plain" | "coloured" | "white";
   type?: string;
   size?: "sm" | "md" | "lg";
   placeholder?: string;
@@ -13,6 +17,10 @@ interface InputProps {
   value?: string | number;
   flag?: boolean;
   error?: string;
+  bg?: string;
+  disabled?: boolean;
+  suffix?: ReactNode;
+  options?: { label: string; value: string }[];
   [x: string]: any;
 }
 
@@ -26,63 +34,144 @@ export const PrimaryInput: React.FC<InputProps> = ({
   labelVariant,
   name,
   flag,
+  bg,
   error,
+  disabled,
+  suffix,
+  options,
+  loading,
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false);
-  const inputClasses = `
-border-[1px] rounded-[4px] w-full p-2 outline-none flex-1 h-[3rem] lg:h-[3.5rem]   relative flex gap-1
-${
-  variant === "plain"
-    ? " border-[#ADAFB5] text-gray border-gray bg-transparent"
-    : variant === "coloured"
-    ? " bg-green/[4%] border-[#DEE0E8] text-gray"
-    : variant === "otpCode"
-    ? "border-dark-gray  text-gray "
-    : ""
-}
- `;
-  const labelClasses = `
-    ${labelVariant === "coloured" ? "text-green" : "text-text-black"}
-    lg:text-[15px] font-400 text-[12px] leading-[15px] lg:leading-[22.4px]
-    `;
+  const [isFocused, setIsFocused] = useState(false);
+
+  const inputClasses = classNames(
+    bg ?? "transparent",
+    variant === "plain"
+      ? `border-[#ADAFB5] text-gray border-gray bg-transparent ${
+          isFocused ? "border-primary-black" : ""
+        }`
+      : variant === "white"
+      ? `border-transparent text-gray border-gray bg-white ${
+          isFocused ? "border-[#e6e6e6]" : ""
+        }`
+      : variant === "coloured"
+      ? `bg-green/[4%] border-[#DEE0E8] text-gray ${
+          isFocused ? "border-[#b3b5bd]" : ""
+        }`
+      : variant === "otpCode"
+      ? `border-dark-gray text-gray ${isFocused ? "border-[#666]" : ""}`
+      : `border-black/30 ${isFocused ? "border-black/80" : ""}`,
+    disabled ? "cursor-not-allowed" : "",
+    "border rounded-[10px] w-full py-2 px-4 outline-none flex-1 min-h-12 lg:min-h-14 relative flex gap-2 transition-all"
+  );
+
+  const labelClasses = `font-medium text-base
+    ${
+      labelVariant === "coloured"
+        ? "text-green"
+        : labelVariant === "white"
+        ? "text-white"
+        : "text-black"
+    }`;
+
   return (
-    <div className="flex flex-col gap-[2px]">
+    <div className="flex flex-col gap-2">
       {label && (
         <label className={labelClasses} htmlFor={name}>
           {label}
         </label>
       )}
-      <div className={inputClasses}>
-        {flag && (
-          <span className=" inline-flex items-center px-2 py-1 text-xs font-medium leading-5 text-gray-500 bg-gray-200 rounded-full gap-2 mr-2">
-            <Image
-              className="flex h-auto w-auto"
-              src={nigerianFlag}
-              alt="Enugu SIRS"
+
+      {loading ? (
+        <Spinner />
+      ) : (
+        <div
+          className={inputClasses}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+        >
+          {suffix && (
+            <span className="grid place-items-center text-base font-light leading-5 text-primary-black mr-[1.3125rem]">
+              {suffix}
+            </span>
+          )}
+
+          {flag && (
+            <span
+              className={`inline-flex items-center text-base font-medium leading-5 ${
+                isFocused || value ? "text-primary-black" : "text-gray-500"
+              } bg-gray-200 rounded-full gap-2 pr-4`}
+            >
+              <Image
+                className="flex h-auto w-7"
+                src={nigerianFlag}
+                alt="Nigerian Flag"
+              />
+              +234
+            </span>
+          )}
+
+          {type === "textarea" ? (
+            <textarea
+              name={name}
+              id={name}
+              placeholder={placeholder}
+              value={value}
+              className="bg-transparent w-full h-auto outline-none text-primary-black"
+              {...props}
             />
-            +234
-          </span>
-        )}
-        <input
-          type={showPassword ? "text" : type}
-          name={name}
-          id={name}
-          placeholder={placeholder}
-          value={value}
-          className="bg-transparent w-full h-auto outline-none text-[#333333]"
-          {...props}
-        />
-        {type === "password" && (
-          <div
-            onClick={() => setShowPassword(!showPassword)}
-            className="inline-flex items-center px-1.5 py-1 cursor-pointer"
-          >
-            {showPassword ? <BsEye /> : <BsEyeSlash />}
-          </div>
-        )}
-      </div>
-      {error && <small className="text-red-400">{error}</small>}
+          ) : type === "select" && options ? (
+            <select
+              name={name}
+              id={name}
+              value={value}
+              className="bg-transparent w-full h-auto outline-none text-[#333333]"
+              {...props}
+            >
+              <option value="" disabled>
+                {placeholder}
+              </option>
+
+              {options.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input
+              type={showPassword ? "text" : type}
+              name={name}
+              disabled={disabled}
+              id={name}
+              placeholder={placeholder}
+              value={value}
+              className="bg-transparent w-full h-auto outline-none text-primary-black"
+              {...props}
+            />
+          )}
+
+          {type === "password" && (
+            <div
+              onClick={() => setShowPassword(!showPassword)}
+              className={`inline-flex items-center px-1.5 py-1 cursor-pointer ${
+                isFocused ? "text-[#333]" : "text-[#666]"
+              }`}
+            >
+              {showPassword ? <BsEye /> : <BsEyeSlash />}
+            </div>
+          )}
+        </div>
+      )}
+
+      {error && (
+        <small
+          className={variant === "white" ? "text-red-700" : "text-red-400"}
+        >
+          {error}
+        </small>
+      )}
     </div>
   );
 };

@@ -1,0 +1,273 @@
+import { BankData } from '../utils/formData';
+
+export type RegisterPayload = {
+  merchant_category?: string;
+  phone_number: string;
+  password: string;
+  confirmPassword: string;
+  email: string;
+};
+export type LoginPayload = {
+  phone_number: string;
+  password: string;
+};
+export type resPayload = {
+  message: string;
+};
+export type LoginResponse = {
+  message: string;
+  data: {
+    token: string;
+  };
+};
+export type StaffUserPayloadData = {
+  name?: string;
+  address?: string;
+  image?: string;
+  email?: string;
+  phone_number?: string;
+};
+export type FormatedUpdateStaffPayload = {
+  user?: StaffUserPayloadData;
+  role?: string;
+  salary?: number;
+  shifts?: any[];
+  details?: string;
+};
+export type OnBoardingResponse = {
+  message: string;
+  data: {};
+};
+
+export type StaffQuerries = {
+  createStaff: {
+    payload: {
+      phone_number?: string;
+      image?: string;
+      address?: string;
+      name?: string;
+      email?: string;
+      salary?: number;
+      details?: string;
+      role?: string;
+      shifts?: {
+        day: string;
+        start_time: string;
+        end_time: string;
+      }[];
+      account_details?: BankData;
+    };
+
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+  staffShift: {
+    payload: {
+      shiftId: string;
+      shiftRecord: {
+        day: string;
+        start_time: string;
+        end_time: string;
+      }[];
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+  payStaff: {
+    payload: {
+      staffId: string;
+      salary: string;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+  updateStaffSalary: {
+    payload: {
+      staffId: string;
+      salary: string;
+    };
+    response: { success: boolean; message: string; data: any };
+  };
+  staffActiveStatus: {
+    payload: { staffId: string; isActive: boolean };
+    response: { success: boolean; message: string; data: any };
+  };
+  staffLeaveStatus: {
+    payload: { staffId: string; isOnLeave: boolean };
+    response: { success: boolean; message: string; data: any };
+  };
+  recordStaffAttendance: {
+    payload: { staffId: string; status: string };
+    response: { success: boolean; message: string; data: any };
+  };
+};
+
+export type MerchantProductQueries = {
+  product: {
+    payload: {
+      id?: string;
+      name: string;
+      description: string;
+      merchant: string;
+      inventory: number;
+      category: string[];
+      price: number;
+      image: string;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+  category: {
+    payload: {
+      tax_category_id: string;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+};
+
+export type InventoryQueryTypes = {
+  inventory: {
+    payload: {
+      id?: string;
+      image: string;
+      name: string;
+      category: string[];
+      price: number;
+      availability: boolean;
+      rating: number;
+      expected_revenue: number;
+      inventory: number;
+      description: string;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+
+  inventoryCategory: {
+    payload: {
+      id?: string;
+      name: string;
+      icon: any;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+};
+
+export type OrderQueryTypes = {
+  order: {
+    payload: {
+      customer_name: string;
+      items: [];
+      sub_total: number;
+      tax: number;
+      discount: number;
+      tax_percent: number;
+      total: number;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+};
+
+export type ProductQueryTypes = {
+  product: {
+    payload: {
+      name: string;
+      description: string;
+      merchant: string;
+      inventory: number;
+      stock_available: number;
+      price: number;
+      image: string;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+};
+
+export type MechantCategoryTypes = {
+  payload: {
+    name: string;
+    tax_percentage: number;
+    id?: number;
+  };
+  response: {
+    success: boolean;
+    message: string;
+    data: any;
+  };
+};
+
+export type ReservationQueryTypes = {
+  reservation: {
+    payload: {
+      reserved_for: 'table' | 'room';
+      reserved_for_name: string;
+      reservable: string;
+      start_time: string;
+      end_time: string;
+      status: string;
+      expected_number_of_guests: number;
+      third_party_contact: {
+        name: string;
+        phone_number: string;
+      };
+      customer_details: {
+        title: string;
+        full_name: string;
+        id_type: string;
+        id_number: string;
+        phone_number: string;
+        email_address: string;
+      };
+      other_details: string;
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+
+  reservationCategory: {
+    payload: {
+      name: string;
+      columns: number;
+      type: 'room' | 'table';
+    };
+    response: {
+      success: boolean;
+      message: string;
+      data: any;
+    };
+  };
+};

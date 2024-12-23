@@ -1,0 +1,180 @@
+import api from "@/src/api/axios";
+import { APIEndpoints } from "@/src/api/endpoints";
+import { MerchantProductQueries } from "@/src/api/types";
+import { authAtom } from "@/src/store/authAtoms";
+import { notify } from "@/src/utils/function";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAtomValue } from "jotai";
+
+import React from "react";
+function useProductQuesries() {
+  const [product_id, setProduct_id] = React.useState("");
+  const queryClient = useQueryClient();
+  const auth: any = useAtomValue(authAtom);
+
+  const allProducts = useQuery({
+    queryKey: ["allProducts"],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.products.GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT(
+          auth?.merchant
+        )
+      );
+      return response.data;
+    },
+  });
+
+  const singleMerchantProduct = useMutation({
+    mutationFn: async (_id: string) => {
+      const response = await api.get(
+        APIEndpoints.products.GET_SINGLE_MERCHANT_PRODUCT({
+          merchant_id: auth?.merchant,
+          product_id: _id,
+        })
+      );
+      return response.data;
+    },
+  });
+
+  const createNewProduct = useMutation({
+    mutationFn: async (
+      credentials: MerchantProductQueries["product"]["payload"]
+    ) => {
+      const response = await api.post<
+        MerchantProductQueries["product"]["response"]
+      >(APIEndpoints.products.CREATE_NEW_PRODUCTS(auth?.merchant), credentials);
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: (data: MerchantProductQueries["product"]["response"]) => {
+      notify(data.message, { type: "success" });
+      invalidateQueries();
+    },
+  });
+
+  const updateProduct = useMutation({
+    mutationFn: async ({
+      id,
+      ...credentials
+    }: MerchantProductQueries["product"]["payload"]) => {
+      const response = await api.put<
+        MerchantProductQueries["product"]["response"]
+      >(
+        APIEndpoints.products.UPDATE_PRODUCT_OF_A_MERCHANT(
+          auth?.merchant,
+          id as string
+        ),
+        credentials
+      );
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: (data: MerchantProductQueries["product"]["response"]) => {
+      notify("Product updated Successfully", { type: "success" });
+      invalidateQueries();
+    },
+  });
+
+  const deleteProduct = useMutation({
+    mutationFn: async (product_id: string) => {
+      const response = await api.delete(
+        APIEndpoints.products.DELETE_SINGLE_MERCHANT_PRODUCT({
+          merchant_id: auth?.merchant,
+          product_id,
+        })
+      );
+      return response.data;
+    },
+    onError: (error) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: () => {
+      invalidateQueries();
+      notify("Product deleted successfully", { type: "success" });
+    },
+  });
+
+  const newProductCategory = useMutation({
+    mutationFn: async (
+      credentials: MerchantProductQueries["category"]["payload"]
+    ) => {
+      const response = await api.post<
+        MerchantProductQueries["category"]["response"]
+      >(APIEndpoints.products.CREATE_CATEGORY(auth?.merchant), credentials);
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: (data: MerchantProductQueries["category"]["response"]) => {
+      notify("Category added successfully", { type: "success" });
+      invalidateQueries();
+    },
+  });
+  const deleteCategory = useMutation({
+    mutationFn: async (cat_id: string) => {
+      const response = await api.delete(
+        APIEndpoints.products.DELETE_CATEGORY({
+          cat_id,
+        })
+      );
+      return response.data;
+    },
+    onError: (error) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: () => {
+      invalidateQueries();
+      notify("Product deleted successfully", { type: "success" });
+    },
+  });
+  const categories = useQuery({
+    queryKey: ["allCategories", auth?.merchant],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.products.CATEGORY(auth?.merchant)
+      );
+      return response.data;
+    },
+  });
+
+  const invalidateQueries = () => {
+    const queryKeysToInvalidate = [
+      ["allProducts"],
+      ["singleMerchantProduct", auth?.merchant],
+      ["allCategories", auth?.merchant],
+    ];
+    queryKeysToInvalidate.forEach((key) => {
+      queryClient.invalidateQueries({ queryKey: key });
+    });
+  };
+  return {
+    allProducts,
+    singleMerchantProduct,
+    createNewProduct,
+    updateProduct,
+    categories,
+    deleteProduct,
+    deleteCategory,
+    newProductCategory,
+    setProduct_id,
+  };
+}
+
+export default useProductQuesries;
+
+export const useGetUniversalCategories = () => {
+  return useQuery({
+    queryKey: ["universalCategories"],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.products.UNIVERSAL_CATEGORIES
+      );
+      return response.data;
+    },
+  });
+};

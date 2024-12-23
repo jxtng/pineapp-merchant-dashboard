@@ -1,17 +1,15 @@
-"use client";
-import DashBoardLayout from "@/src/components/layouts/DashBoardLayout";
-import React from "react";
+'use client';
+import DashBoardLayout from '@/src/components/layouts/DashBoardLayout';
+import React from 'react';
 
-export default function RootLayout({
+export default function PosLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>
-        <DashBoardLayout>{children}</DashBoardLayout>
-      </body>
-    </html>
+    <main>
+      <DashBoardLayout>{children}</DashBoardLayout>
+    </main>
   );
 }

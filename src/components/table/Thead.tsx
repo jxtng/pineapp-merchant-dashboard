@@ -1,10 +1,24 @@
-const Thead = ({ text }: { text: string }) => {
+import { type ReactNode } from "react";
+import { classNames } from "@/src/utils/function";
+
+const Thead = ({
+  text,
+  className,
+  children,
+}: {
+  text?: string;
+  className?: string;
+  children?: ReactNode;
+}) => {
   return (
     <th
       scope="col"
-      className="py-3.5 px-3 text-left first-of-type:pl-6 text-sm font-semibold text-gray-900 capitalize"
+      className={classNames(
+        "text-left font-medium py-4 px-3 text-sm first-of-type:pl-6 capitalize text-black",
+        className ?? ""
+      )}
     >
-      {text}
+      <div className="w-fit">{text ?? children}</div>
     </th>
   );
 };

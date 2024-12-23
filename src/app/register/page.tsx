@@ -3,86 +3,89 @@
 import { PrimaryButton } from '@/src/components/button/button';
 import { PrimaryInput } from '@/src/components/inputs/input';
 import AuthLayout from '@/src/components/layouts/authLayout';
-import Select from '@/src/components/select/select';
-import { registerNumber } from '@/src/store/uiAtoms';
-import { merchantCategories } from '@/src/utils/mockdata';
-import { useFormik } from 'formik';
-import { useAtom } from 'jotai';
-import { useRouter } from 'next/navigation';
-import { FormEvent, useState } from 'react';
-import * as Yup from 'yup';
+import Spinner from '@/src/components/spinner';
+import useAuth from '@/src/hooks/auth/useAuth';
+import { useRouter } from 'next/navigation'; 
 
-const validationSchema = Yup.object().shape({
-  merchant_category: Yup.object().required('Please Select a category'),
-  phone_number: Yup.string()
-    .required()
-    .matches(/^[0-9]+$/, 'Must be only digits')
-    .min(9, 'Must be exactly 9 digits')
-    .max(9, 'Must be exactly 9 digits')
-    .required('Phone Number is required'),
-  password: Yup.string().required('Password is required'),
-  confirm_password: Yup.string()
-    .oneOf([Yup.ref('password')], 'Passwords must match')
-    .required('Please confirm your password'),
-});
 export default function Register() {
-  const [, setPhoneNumber] = useAtom(registerNumber);
+  const { registerForm, registerMutation } = useAuth();
   const router = useRouter();
-  const formik = useFormik({
-    initialValues: {
-      merchant_category: '',
-      phone_number: '',
-      password: '',
-      confirm_password: '',
-    },
-    validationSchema: validationSchema,
-    onSubmit: (values) => {
-      // TODO: Implement form submission logic
-      setPhoneNumber(values.phone_number);
-      router.push('/verify');
-    },
-  });
 
   return (
     <AuthLayout>
-      <form onSubmit={formik.handleSubmit} className="flex-col flex gap-3 mb-6">
+      <form
+        onSubmit={registerForm.handleSubmit}
+        className="flex-col flex gap-3 mb-4"
+      >
         <PrimaryInput
           name="phone_number"
           labelVariant="coloured"
           variant="plain"
           size="lg"
           label="Phone Number"
-          value={formik.values.phone_number}
+          type="string"
+          maxLength="11"
+          placeholder="9012345678"
+          value={registerForm.values.phone_number}
           min={9}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
+          onChange={registerForm.handleChange}
+          onBlur={registerForm.handleBlur}
           flag
           required={true}
           error={
-            formik.touched.phone_number && !!formik.errors.phone_number
-              ? formik.errors.phone_number
+            registerForm.touched.phone_number &&
+            !!registerForm.errors.phone_number
+              ? registerForm.errors.phone_number
               : ''
           }
         />
-        <Select
-          name="merchant_category"
+        <PrimaryInput
+          name="email"
           labelVariant="coloured"
           variant="plain"
           size="lg"
-          value={formik.values.merchant_category}
-          onSelect={(val: any) =>
-            formik.setFieldValue('merchant_category', val)
-          }
-          options={merchantCategories}
-          placeholder="Choose Business Category"
-          label="Merchant Category"
+          label="Email"
+          type="email"
+          // maxLength="11"
+          placeholder="example@mailcom"
+          value={registerForm.values.email}
+          onChange={registerForm.handleChange}
+          onBlur={registerForm.handleBlur}
+          required={true}
           error={
-            formik.touched.merchant_category &&
-            !!formik.errors.merchant_category
-              ? formik.errors.merchant_category
+            registerForm.touched.email && !!registerForm.errors.email
+              ? registerForm.errors.email
               : ''
           }
         />
+        {/* <PrimaryInput
+          name="businessCategory"
+          labelVariant="coloured"
+          varinat="plain"
+          size="lg"
+          label="Business Category"
+          placeholder='Choose Business Category'
+          type="select"
+          value={registerForm.values.businessCategory}
+          onChange={registerForm.handleChange}
+          onBlur={registerForm.handleBlur}
+          options={[
+            { label: 'Resturant', value: 'Restaurant' },
+            { label: 'Clubs', value: 'Clubs' },
+            { label: 'Hotels', value: 'Hotels' },
+            { label: 'Supermarket', value: 'Supermarket' },
+            { label: 'Entertainment Garden', value: 'Entertainment Garden' },
+            { label: 'Pharmacy', value: 'Pharmacy'},
+          ]}
+          required={true}
+          error={
+            registerForm.touched.businessCategory &&
+            !!registerForm.errors.businessCategory
+            ? registerForm.errors.businessCategory
+            : ''
+          }
+
+        /> */}
 
         <PrimaryInput
           name="password"
@@ -91,36 +94,52 @@ export default function Register() {
           size="lg"
           type="password"
           label="Password"
-          value={formik.values.password}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
+          value={registerForm.values.password}
+          onChange={registerForm.handleChange}
+          onBlur={registerForm.handleBlur}
           error={
-            formik.touched.password && !!formik.errors.password
-              ? formik.errors.password
+            registerForm.touched.password && !!registerForm.errors.password
+              ? registerForm.errors.password
               : ''
           }
         />
 
         <PrimaryInput
-          name="confirm_password"
+          name="confirmPassword"
           labelVariant="coloured"
           variant="plain"
           size="lg"
           type="password"
-          label="Password"
-          value={formik.values.confirm_password}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
+          label="Confirm Password"
+          value={registerForm.values.confirmPassword}
+          onChange={registerForm.handleChange}
+          onBlur={registerForm.handleBlur}
           error={
-            formik.touched.confirm_password && !!formik.errors.confirm_password
-              ? formik.errors.confirm_password
+            registerForm.touched.confirmPassword &&
+            !!registerForm.errors.confirmPassword
+              ? registerForm.errors.confirmPassword
               : ''
           }
         />
-        <PrimaryButton type="submit" variant="green" size="sm">
-          Register
+        <PrimaryButton
+          disabled={!registerForm.isValid || registerForm.isSubmitting}
+          type="submit"
+          variant="green"
+          onClick={() => console.log('yes')}
+          size="sm"
+        >
+          {registerMutation.isPending ? <Spinner /> : 'Register'}
         </PrimaryButton>
       </form>
+      <div className="mt-4 text-center mb-4">
+        <span>Already have an account? </span>
+        <button
+          className="text-green-600 hover:underline"
+          onClick={() => router.push('/sign-in/business')}
+        >
+          Login
+        </button>
+      </div>
     </AuthLayout>
   );
 }

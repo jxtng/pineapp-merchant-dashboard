@@ -1,0 +1,131 @@
+import * as Yup from "yup";
+
+export const registerFormSchema = Yup.object().shape({
+  phone_number: Yup.string()
+    .required()
+    .matches(/^[0-9]+$/, "Must be only digits")
+    .min(11, "Must be exactly 11 digits")
+    .max(11, "Must be exactly 11 digits")
+    .required("Phone Number is required"),
+  password: Yup.string().required("Password is required"),
+  confirmPassword: Yup.string()
+    .oneOf([Yup.ref("password")], "Passwords must match")
+    .required("Please confirm your password"),
+  email: Yup.string()
+    .email("Invalid email address")
+    .required("Email is required"),
+  businessCategory: Yup.string().required("Business category is required"),
+});
+
+export const resetFormSchema = Yup.object().shape({
+  password: Yup.string().required("Password is required"),
+  confirmPassword: Yup.string()
+    .oneOf([Yup.ref("password")], "Passwords must match")
+    .required("Please confirm your password"),
+});
+
+export const loginFormSchema = Yup.object().shape({
+  phone_number: Yup.string()
+    .required()
+    .matches(/^[0-9]+$/, "Must be only digits")
+    .min(10, "Must be exactly 10 digits")
+    .max(11, "Must be exactly 10 digits")
+    .required("Phone Number is required"),
+  password: Yup.string().required("Password is required"),
+});
+
+export const forgotPasswordFormSchema = Yup.object().shape({
+  email: Yup.string().email().required("Email is required"),
+});
+
+export const forgotPasswordPhoneFormSchema = Yup.object().shape({
+  phone_number: Yup.string()
+    .matches(/^[0-9]{10,11}$/, "Phone number is not valid")
+    .required("Phone number is required"),
+});
+
+export const newStaffSchema = Yup.object().shape({
+  name: Yup.string().required("Staff name is required"),
+  phone_number: Yup.string()
+    .required("Phone number is required")
+    .matches(/^[0-9]+$/, "Phone number is not valid"),
+  email: Yup.string()
+    .email("Invalid email address")
+    .required("Email is required"),
+  salary: Yup.number()
+    .min(10000, "Salary must be a number greater than 10,000")
+    .required("Salary is required"),
+  details: Yup.string(),
+  shifts: Yup.array()
+    .of(
+      Yup.object().shape({
+        day: Yup.string().required("Shift day is required"),
+        start_time: Yup.string().required("Start time is required"),
+        end_time: Yup.string().required("Close time is required"),
+      })
+    )
+    .required("Must have shift")
+    .min(1, "Minimum of 1 shifts required"),
+  address: Yup.string().required("Home address is required"),
+  image: Yup.string(),
+  role: Yup.string().required("Role is required"),
+  account_details: Yup.object()
+    .shape({
+      account_name: Yup.string(),
+      account_number: Yup.string()
+        // .required("Account number is required")
+        .matches(/^[0-9]+$/, "Account number is not valid"),
+      bank: Yup.object()
+        .shape({
+          name: Yup.string(),
+          code: Yup.string(),
+        })
+        .nullable(),
+      // .required("This field is required."),
+    })
+    .required("Must have account details"),
+});
+
+export const merchantCategorySchema = Yup.object().shape({
+  name: Yup.string().required("category name is required"),
+  tax_percentage: Yup.string().required("tax percentage is required"),
+});
+
+export const reservationCategorySchema = Yup.object().shape({
+  name: Yup.string().required("category name is required"),
+  columns: Yup.number()
+    .min(1, "cannot be less than 1")
+    .required("This field is required"),
+});
+
+export const newReservationSchema = Yup.object().shape({
+  reserved_for: Yup.string().required("Field is required"),
+  reserved_for_name: Yup.string().required("Field is required"),
+  reservable: Yup.string().required("Field is required"),
+  checkin_date: Yup.string().required("Field is required"),
+  checkin_time: Yup.string().required("Field is required"),
+  checkout_date: Yup.string().required("Field is required"),
+  checkout_time: Yup.string().required("Field is required"),
+  expected_number_of_guests: Yup.number().required("Field is required"),
+  third_party_contact: Yup.object().shape({
+    name: Yup.string(),
+    phone_number: Yup.string(),
+  }),
+  customer_details: Yup.object()
+    .shape({
+      title: Yup.string().required("Field is required"),
+      full_name: Yup.string().required("Field is required"),
+      id_type: Yup.string().required("Field is required"),
+      id_number: Yup.string().required("Field is required"),
+      phone_number: Yup.string().required("Field is required"),
+      email_address: Yup.string().required("Field is required"),
+    })
+    .required(),
+  other_details: Yup.string(),
+});
+
+export const reservableSchema = Yup.object().shape({
+  name: Yup.string().required("Field is required"),
+  price: Yup.number().required("Field is required"),
+  capacity: Yup.number().required("Field is required"),
+});
