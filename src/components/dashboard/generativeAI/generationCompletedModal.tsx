@@ -20,7 +20,7 @@ const GenerationCompletedModal: FC<GenerationCompletedModalProps> = ({ isOpen, o
 
     const handleProceedToResults = () => {
         // Navigate to the Analytics History page
-        router.push("/merchant/generateAnalytics/newPredictionResults");
+        router.push("/merchant/generateAnalytics/predictionResults");
         onClose(); // Close the modal after redirection
     }
 
