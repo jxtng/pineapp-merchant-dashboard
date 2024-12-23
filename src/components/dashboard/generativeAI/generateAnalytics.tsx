@@ -37,18 +37,18 @@ export default function GenerateAnalytics() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 py-8 px-4">
-      <div className="max-w-5xl mx-auto bg-white shadow-md rounded-lg p-6">
-        <h1 className="text-2xl font-semibold text-gray-800 mb-6 font-manrope">
+    <div className="min-h-screen text-[#333333] bg-gray-100 py-8 px-4">
+      <div className="max-w-5xl mx-auto bg-white shadow-md p-6">
+        <h1 className="text-2xl text-center font-semibold text-[#333333] mb-6 font-manrope">
           Input Business Data for AI Analytics
         </h1>
-        <p className="text-gray-600 mb-4">
+        <p className="text-center italic text-[#008B4D] mb-4">
           Provide the following data points for accurate predictions and solutions tailored to your business
         </p>
 
         {/* Financial Data Section */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-gray-700 mb-4 font-poppins">
+          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
             1. Financial Data Section:
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
@@ -89,7 +89,7 @@ export default function GenerateAnalytics() {
 
         {/* Revenue Details */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-gray-700 mb-4 font-poppins">
+          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
             2. Revenue Details:
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
@@ -141,7 +141,7 @@ export default function GenerateAnalytics() {
 
         {/* Business Performance Metrics */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-gray-700 mb-4 font-poppins">
+          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
             3. Business Performance Metrics:
           </h2>
           <div className="grid md:grid-cols-3 gap-4">
@@ -200,7 +200,7 @@ export default function GenerateAnalytics() {
 
         {/* Potential Risks */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-gray-700 mb-4 font-poppins">
+          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
             4. Potential Risks:
           </h2>
           <select className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2">
@@ -217,7 +217,7 @@ export default function GenerateAnalytics() {
 
         {/* Mitigants */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-gray-700 mb-4 font-poppins">
+          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
             5. Mitigants:
           </h2>
           <select className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2">
