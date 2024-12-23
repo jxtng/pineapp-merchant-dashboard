@@ -48,7 +48,7 @@ export const DashboardCard = (props: DashboardCardProps) => {
               <p className="text-xs capitalize">Status: {status}</p>
             </div>
           )}
-          <p className="text-[0.45rem] uppercase pb-1.5">{cta}</p>
+          <p className="text-[0.5rem] uppercase pb-1.5">{cta}</p>
         </div>
         <SmallGraph
           className={classNames(
