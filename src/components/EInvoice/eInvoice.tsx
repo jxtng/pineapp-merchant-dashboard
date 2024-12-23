@@ -29,16 +29,20 @@ const EInvoice = ({ role }: { role: string }) => {
 
   const stats = [
     {
-      amount: invoiceSummary?.data?.summary?.totalSales,
-      tag: 'This Month Total e-Invoice',
+      amount: invoiceSummary?.data?.summary?.totalSales,  
+      tag: 'Total Number of Invoices Generated',
     },
     {
       amount: invoiceSummary?.data?.summary?.totalOrders,
-      tag: 'Last Month Total e-Invoice',
+      tag: 'This Month Total e-Invoice Revenue',
     },
     {
       amount: invoiceSummary?.data?.summary?.averageOrderValue,
-      tag: 'This Year Total e-Invoice',
+      tag: 'Last Month Total e-Invoice Revenue',
+    },
+    {
+      amount: invoiceSummary?.data?.summary?.averageOrderValue,
+      tag: 'This Year Total e-Invoice Revenue',
     },
   ];
 
@@ -98,7 +102,7 @@ const EInvoice = ({ role }: { role: string }) => {
   return (
     <>
       <article className="space-y-10 xxl:space-y-[3.75rem]">
-        <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {stats.map((stat, i) => (
             <ChairmanStatCard
               key={i}
