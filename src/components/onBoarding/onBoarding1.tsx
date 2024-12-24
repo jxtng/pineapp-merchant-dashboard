@@ -66,7 +66,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   }, [values.tin, isPopulated]);
 
   return (
-    <div className=" ">
+    <div className=" my-8">
       <p className="text-[#D0342C] text-center my-2 lg:my-4 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-bold">
         To ensure a smooth onboarding experience and avoid any penalties, please
         complete the entire onboarding process once you start. If needed, you
