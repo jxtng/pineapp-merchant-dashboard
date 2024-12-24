@@ -1,11 +1,8 @@
 "use client";
 
-import blackdollar from "@/src/assets/dashboardIcons/black-dollar.svg";
-import blackcard from "@/src/assets/dashboardIcons/black-card.svg";
 import LineChartlayout from "@/src/components/charts/lines/layout";
 import { GridLinesChart } from "@/src/components/charts/lines/lines";
 import DishLayout from "@/src/components/layouts/dishLayout";
-import { ChairmanStatCard } from "@/src/components/statCards/card";
 import { DishCard } from "@/src/components/statCards/dishCard";
 import useDashBoardQueries from "@/src/hooks/dashboardQueries/dashBoardQueries";
 import { useState } from "react";
@@ -13,6 +10,7 @@ import Spinner from "../spinner";
 import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
 import { useRouter } from "next/navigation";
+import { DashboardCard } from "../statCards/dashboardCard";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
@@ -27,16 +25,13 @@ export default function DashboardContent() {
   const { statsValues, data, isLoading } = useDashBoardQueries();
   return (
     <>
-      <h1 className="text-[25px] text-[#333333]font-[500] text-start leading-[37.5px] mb-6">
-        {/* Hi! welcome to {merchantName} */}
-      </h1>
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center space-x-2 w-[263px] h-[52px]">
           <select
             title="Select Date"
             id="date-select"
             defaultValue="today"
-            className="border pr-32 border-[#008B4D] text-[#008B4D] rounded-md px-3 py-2 text-sm bg-white hover:bg-[#F6FFF9] transition duration-300"
+            className="border pr-32 border-[#008B4D] text-[#008B4D] rounded-md px-3 py-2 text-sm bg-white hover:bg-[#F6FFF9] transition duration-300 cursor-pointer outline-none"
           >
             <option value="today">Today</option>
             <option value="yesterday">Yesterday</option>
@@ -50,11 +45,12 @@ export default function DashboardContent() {
           Click to Generate AI Analytics
         </button>
       </div>
+
       <article className="flex-col flex gap-3">
-        <section className="sm:grid-cols-2 lg:grid-cols-5 lg:grid-flow-col lg:grid-cols-fr gap-4 flex-wrap grid">
+        <section className="flex gap-4 flex-wrap">
           {/* stat card view */}
           {statsValues.map((values, i) => (
-            <ChairmanStatCard
+            <DashboardCard
               key={i}
               color={"bg-[#1C6B330D]"}
               amount={values.amount}
@@ -73,17 +69,18 @@ export default function DashboardContent() {
             />
           ))}
         </section>
-        {/* Search input */}
+
         {/* Universal Search */}
-        <div className="mt-6">
+        <div className="mt-8">
           <input
             type="text"
             placeholder="Universal search to quickly access products, orders, or staff details"
             className="w-full border border-[#008B4D80] bg-[#FFFFF0] rounded-md px-4 py-4 text-sm focus:outline-none transition duration-300"
           />
         </div>
-        <section className="grid grid-cols-1 my-3 md:grid-cols-2  gap-4">
-          <DishLayout text="See All" title="Popular Items/products" >
+
+        <section className="grid grid-cols-1 my-6 md:grid-cols-2  gap-4">
+          <DishLayout text="See All" title="Popular Items/products">
             {isLoading ? (
               <Spinner />
             ) : data?.latest?.length <= 0 ? (
@@ -91,7 +88,7 @@ export default function DashboardContent() {
             ) : (
               data?.latest?.map((values: Record<string, any>, i: number) => (
                 <DishCard
-                  status="Available(In Stock)"
+                  status="Available (In Stock)"
                   key={i}
                   amount={values?.amount}
                   price={values?.price}
@@ -103,6 +100,7 @@ export default function DashboardContent() {
               ))
             )}
           </DishLayout>
+
           <DishLayout text="See All" title="Out of Stock Product Items">
             {isLoading ? (
               <Spinner />
@@ -124,6 +122,7 @@ export default function DashboardContent() {
             )}
           </DishLayout>
         </section>
+
         <section>
           <LineChartlayout
             activeGraph={activeGraph}
@@ -133,6 +132,7 @@ export default function DashboardContent() {
               data={data?.overview}
               activeGraph={activeGraph}
               isLoading={isLoading}
+              height={300}
             />
           </LineChartlayout>
         </section>

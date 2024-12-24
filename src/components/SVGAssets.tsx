@@ -20,7 +20,7 @@ export const SmallGraph = (props: SVGProps) => (
           width="4.69577"
           height="46.4029"
           rx="2.20061"
-          fill="#333333"
+          fill="currentColor"
         />
         <rect
           x="16.4941"
@@ -28,7 +28,7 @@ export const SmallGraph = (props: SVGProps) => (
           width="4.69577"
           height="46.4029"
           rx="2.20061"
-          fill="#333333"
+          fill="currentColor"
         />
         <rect
           x="32.1465"
@@ -36,7 +36,7 @@ export const SmallGraph = (props: SVGProps) => (
           width="4.69577"
           height="46.4029"
           rx="2.20061"
-          fill="#333333"
+          fill="currentColor"
         />
         <rect
           x="47.8008"
@@ -44,7 +44,7 @@ export const SmallGraph = (props: SVGProps) => (
           width="4.69577"
           height="46.4029"
           rx="2.20061"
-          fill="#333333"
+          fill="currentColor"
         />
         <rect
           x="63.4531"
@@ -52,7 +52,7 @@ export const SmallGraph = (props: SVGProps) => (
           width="4.69578"
           height="46.4029"
           rx="2.20061"
-          fill="#333333"
+          fill="currentColor"
         />
         <rect
           x="79.1055"
@@ -60,7 +60,7 @@ export const SmallGraph = (props: SVGProps) => (
           width="4.69578"
           height="46.4029"
           rx="2.20061"
-          fill="#333333"
+          fill="currentColor"
         />
         <rect
           x="94.7578"
@@ -68,7 +68,7 @@ export const SmallGraph = (props: SVGProps) => (
           width="4.69577"
           height="46.4029"
           rx="2.20061"
-          fill="#333333"
+          fill="currentColor"
         />
         <rect
           x="110.346"
@@ -76,7 +76,7 @@ export const SmallGraph = (props: SVGProps) => (
           width="4.76099"
           height="56.6657"
           rx="2.20061"
-          fill="#333333"
+          fill="currentColor"
         />
       </g>
     </g>

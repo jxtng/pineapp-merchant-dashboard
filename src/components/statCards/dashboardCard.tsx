@@ -1,31 +1,60 @@
 import Image from "next/image";
 import { SmallGraph } from "../SVGAssets";
+import { type ReactNode } from "react";
+import { classNames } from "@/src/utils/function";
 
 interface DashboardCardProps {
   title: string;
   value: string | number;
-  icon: string;
-  cta: string;
+  icon?: string;
+  cta: string | ReactNode;
+  graphColor?: "green" | "black";
+  status?: "pending" | "paid";
 }
 
 export const DashboardCard = (props: DashboardCardProps) => {
-  const { title, value, icon, cta } = props;
+  const { title, value, icon, cta, graphColor, status } = props;
 
   return (
-    <div className="rounded-lg p-4 pb-0 border border-light-green max-w-72 w-full bg-light-green/5 text-[#333333] space-y-5">
+    <div className="rounded-lg p-4 pb-0 border border-light-green max-w-96 w-full bg-light-green/5 text-[#333333] space-y-5 flex flex-col">
       <div className="flex items-start justify-between">
-        <div className="space-y-1">
-          <p className="text-xs font-light">{title}</p>
-          <p className="text-lg font-medium">{value}</p>
+        <div className="space-y-4">
+          <p className="text-sm">{title}</p>
+          <p className="text-xl font-semibold">{value}</p>
         </div>
-        <div className="bg-[#292C2D] size-7 content-center rounded-full">
-          <Image src={icon} alt="" width={16} height={16} className="mx-auto" />
-        </div>
+        {icon && (
+          <div className="bg-[#292C2D] size-7 content-center rounded-full">
+            <Image
+              src={icon}
+              alt=""
+              width={16}
+              height={16}
+              className="mx-auto"
+            />
+          </div>
+        )}
       </div>
 
-      <div className="flex items-end justify-between">
-        <p className="text-[0.45rem] uppercase pb-1.5">{cta}</p>
-        <SmallGraph />
+      <div className="flex items-end justify-between flex-grow">
+        <div className="space-y-4">
+          {status && (
+            <div className="flex items-center space-x-2">
+              <span
+                className={classNames(
+                  "inline-block w-1.5 h-1.5 rounded-full",
+                  status === "pending" ? "bg-orange" : "bg-light-green"
+                )}
+              ></span>
+              <p className="text-xs capitalize">Status: {status}</p>
+            </div>
+          )}
+          <p className="text-[0.5rem] uppercase pb-1.5">{cta}</p>
+        </div>
+        <SmallGraph
+          className={classNames(
+            graphColor === "green" ? "text-light-green" : "text-black"
+          )}
+        />
       </div>
     </div>
   );

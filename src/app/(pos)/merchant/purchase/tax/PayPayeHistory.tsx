@@ -1,0 +1,143 @@
+"use client";
+import Empty from "@/src/components/Empty";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import Select from "@/src/components/select/select";
+import Spinner from "@/src/components/spinner";
+import PurchaseTaxCard from "@/src/components/statCards/purchaseTaxCard";
+import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
+import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
+import { useGetMerchantTax } from "@/src/hooks/dashboardQueries/useMerchantTax";
+import useDebounce from "@/src/hooks/useDebounce";
+import usePayWithMonify from "@/src/hooks/usePayWithMonify";
+import { addCommasToNumber, notify } from "@/src/utils/function";
+import dayjs from "dayjs";
+import { isEmpty } from "lodash";
+import Link from "next/link";
+import { useState } from "react";
+
+export function PayPayeHistory() {
+  const { data: merchantDetails, isLoading: isLoadingDetails } =
+    useGetMerchantDetails();
+  const [page, setPage] = useState(0);
+  const [inputValue, setInputValue] = useState("");
+  const debouncedInputValue = useDebounce(inputValue, 700);
+  const { data, isLoading } = useGetMerchantTax(page, debouncedInputValue);
+  const payWithMonify = usePayWithMonify();
+
+  const { data: accounts, isLoading: isLoadingAccounts } =
+    useGetAccountByReference(merchantDetails?.merchant?.account_reference);
+
+  const handlePay = (item: any) => {
+    if (accounts?.account?.balance >= item.amount) {
+      payWithMonify({
+        amount: item.amount,
+        currency: "NGN",
+        reference: String(new Date().getTime()),
+        customerFullName: merchantDetails?.merchant?.name,
+        customerEmail:
+          merchantDetails?.merchant?.business_email ??
+          `${item._id}@merchant.com`,
+        apiKey: "MK_TEST_7WYUDA06P0",
+        contractCode: "4935116289",
+        paymentDescription: `${item?.sub_total + item?.tax} paid for tax #${
+          item._id
+        }`,
+        metadata: {
+          tax_id: item._id,
+          merchant_id: item?.merchant,
+          payment_description: `${item?.sub_total + item?.tax} paid for tax #${
+            item._id
+          }`,
+        },
+        incomeSplitConfig: [
+          {
+            subAccountCode: "MFY_SUB_093287968902",
+            feePercentage: 95,
+            splitAmount: 0.95 * item.amount,
+            feeBearer: true,
+          },
+          {
+            subAccountCode: "MFY_SUB_269665872920",
+            feePercentage: 5,
+            splitAmount: 0.05 * item.amount,
+            feeBearer: true,
+          },
+        ],
+        onComplete: (response: any) => {
+          if (response.status === "FAILED") {
+            notify("Payment failed, please try again later", {
+              type: "error",
+              duration: 3000,
+            });
+          }
+          if (response.status === "SUCCESS") {
+            notify(
+              "Payment Sent successfully, Continue with your activities, comeback a little later to view your updated status",
+              { type: "success", duration: 6000 }
+            );
+          }
+        },
+      });
+    }
+  };
+
+  return (
+    <div>
+      <div className="flex items-center w-full flex-col sm:flex-row gap-8 mb-10">
+        <div className="flex-grow">
+          <PrimaryInput
+            name="search"
+            type="search"
+            size="sm"
+            placeholder="Search Purchase Tax"
+            bg="bg-[#FFFFF0]"
+            value={inputValue}
+            onChange={(e: any) => setInputValue(e.target.value)}
+          />
+        </div>
+        <div className="w-full md:max-w-64">
+          <Select
+            variant="plain"
+            placeholder="Filter by"
+            options={[
+              { label: "Today", value: "today" },
+              { label: "Yesterday", value: "yesterday" },
+              { label: "Last week", value: "last-week" },
+              { label: "Last month", value: "last-month" },
+            ]}
+            name="filter"
+            buttonClasses="!py-3.5 "
+          />
+        </div>
+        <Link
+          href="/merchant/purchase/history"
+          className="text-mid-green underline underline-offset-1 hover:no-underline transition-colors"
+        >
+          View PAYE History
+        </Link>
+      </div>
+
+      {isLoading || isLoadingAccounts || isLoadingDetails ? (
+        <div className="py-6">
+          <Spinner />
+        </div>
+      ) : isEmpty(data?.tax) ? (
+        <div className="py-6">
+          <Empty />
+        </div>
+      ) : (
+        data?.tax?.map((list: any) => (
+          <PurchaseTaxCard
+            isPaid={list.status === "PAID"}
+            date={list.date}
+            text2={`₦${addCommasToNumber(list.amount)}`}
+            text={`${dayjs(list.date).format("MMMM YYYY:")} Purchase Tax`}
+            key={list._id}
+            callback={() => (isLoadingAccounts ? handlePay(list) : null)}
+            cta="Pay PAYE"
+          />
+        ))
+      )}
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import { classNames } from '@/src/utils/function';
+import { classNames } from "@/src/utils/function";
 
 type Props = {
   legendColor: string;
@@ -7,17 +7,17 @@ type Props = {
 };
 const LegendItem = ({ legendColor, text, className }: Props) => {
   return (
-    <div className="flex gap-2.5 items-center flex-1">
+    <div className="flex gap-2.5 items-center">
       <div
         className={classNames(
-          legendColor ?? 'bg-green',
-          'w-[28.18px] h-[10.7px] rounded-[100.66px]'
+          legendColor ?? "bg-green",
+          "w-[28.18px] h-[10.7px] rounded-full"
         )}
       />
       <p
         className={classNames(
           className ??
-            'text-[16.11px] leading-[24.3px] font-[300] text-[#333333]'
+            "text-[16.11px] leading-[24.3px] font-[300] text-[#333333]"
         )}
       >
         {text}

@@ -1,23 +1,23 @@
-import { useDataQueries } from '@/src/hooks/useDataQueries';
-import { addCommasToNumber, classNames, notify } from '@/src/utils/function';
-import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
-import Image from 'next/image';
-import React, { useEffect } from 'react';
-import { PrimaryButton } from '../button/button';
-import TinyBarChart from '../charts/bars/charts';
-import { PrimaryInput } from '../inputs/input';
-import Modal, { useModal } from '../modals/modal';
-import Select from '../select/select';
-import { useGetMerchantDetails } from '@/src/hooks/dashboardQueries/useMerchant';
-import Spinner from '../spinner';
+import { useDataQueries } from "@/src/hooks/useDataQueries";
+import { addCommasToNumber, classNames, notify } from "@/src/utils/function";
+import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
+import Image from "next/image";
+import React, { useEffect } from "react";
+import { PrimaryButton } from "../button/button";
+import TinyBarChart from "../charts/bars/charts";
+import { PrimaryInput } from "../inputs/input";
+import Modal, { useModal } from "../modals/modal";
+import Select from "../select/select";
+import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
+import Spinner from "../spinner";
 import {
   useAccountsMutations,
   useGetAccountByReference,
-} from '@/src/hooks/dashboardQueries/useAccounts';
-import { useRouter } from 'next/navigation';
+} from "@/src/hooks/dashboardQueries/useAccounts";
+import { useRouter } from "next/navigation";
 
 interface CardProps {
-  variant?: 'chairman' | 'admin' | 'merchant';
+  variant?: "chairman" | "admin" | "merchant";
   styles?: string;
   tag?: string | number;
   tagSecondary?: string;
@@ -35,7 +35,7 @@ interface CardProps {
   uData?: number[];
   isMoney?: boolean;
   xLabels?: string[];
-  label? : string | number
+  label?: string | number;
 }
 
 export const ChairmanStatCard: React.FC<CardProps> = ({
@@ -56,19 +56,19 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
   isMoney = true,
   tagSecondary,
   amountSecondary,
-  label
+  label,
 }) => {
   return (
     <div
       className={`w-full relative ${
-        color ? color : 'bg-transparent'
+        color ? color : "bg-transparent"
       }  flex flex-col items-start font-manrope justify-between  p-4 ${
-        styles ? styles : 'min-h-[140.03px] '
+        styles ? styles : "min-h-[140.03px] "
       }   rounded-[7.4px] border-[0.81px] border-[#008B4D] `}
     >
       <div
         className={` ${
-          tagColor ? tagColor : 'text-[#333333]'
+          tagColor ? tagColor : "text-[#333333]"
         } font-light text-xs leading-[20.22px] `}
       >
         {tag}
@@ -76,7 +76,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
 
       <div
         className={`font-manrope font-bold text-[23.68px] leading-[32.5px] mt-4 ${
-          amountColor ? amountColor : 'text-text-black'
+          amountColor ? amountColor : "text-text-black"
         }`}
       >
         {isMoney && currency} {addCommasToNumber(amount)}
@@ -85,7 +85,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         <>
           <div
             className={` ${
-              tagColor ? tagColor : 'text-green'
+              tagColor ? tagColor : "text-green"
             } font-medium text-[14.8px] leading-[20.22px]`}
           >
             {tagSecondary}
@@ -93,7 +93,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           {amountSecondary && (
             <div
               className={`font-manrope font-bold text-[23.68px] leading-[32.5px] ${
-                amountColor ? amountColor : 'text-text-black'
+                amountColor ? amountColor : "text-text-black"
               }`}
             >
               {isMoney && currency} {addCommasToNumber(amountSecondary)}
@@ -104,9 +104,8 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
       <div className="mt-auto font-manrope font-medium flex w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
         <p
           className={classNames(
-          
-            uData && label ? 'py-4 font-light' : 'pt-4',
-            'text-text-black'
+            uData && label ? "py-4 font-light" : "pt-4",
+            "text-text-black"
           )}
         >
           {label}
@@ -118,8 +117,8 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
       {icon && (
         <Image
           className={classNames(
-            amount <= 0 ? 'saturate-0' : '',
-            'flex h-auto w-auto flex-col absolute right-[10px] top-[30px]'
+            amount <= 0 ? "saturate-0" : "",
+            "flex h-auto w-auto flex-col absolute right-[10px] top-[30px]"
           )}
           alt="icon"
           src={icon}
@@ -129,7 +128,11 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
   );
 };
 
-export const TaxAction = () => {
+export const TaxAction = ({
+  type,
+}: {
+  type: "walletOverview" | "fundWallet";
+}) => {
   const router = useRouter();
   const { isOpen, openModal, closeModal } = useModal();
   const { data: merchantDetails, isLoading: isLoadingDetails } =
@@ -141,88 +144,80 @@ export const TaxAction = () => {
   return isLoading || isLoadingDetails ? (
     <Spinner />
   ) : (
-    <div>
+    <>
       <div className="lg:flex fex-col gap-8 items-start w-full">
-        <div className="flex flex-col flex-1 gap-8 p-3 lg:p-6">
-          <div>
-            <p className="text-3xl font-medium font-manrope">
-              Welcome Business Owner 👌🏼
-            </p>
-            <p className="text-sm font-normal font-manrope">
-              Easily view your business revenue by selecting a specific date or
-              month. You can also manage staff salary payments and handle
-              purchase taxes directly from the Wallet and Payment section.
-            </p>
-          </div>
-          <div
-            className={`w-full relative flex-col gap-5 bg-transparent  items-start font-manrope justify-between  p-4 min-h-[140.03px] rounded-[7.4px] border-[0.74px] border-green`}
-          >
-            <div className=" text-black ">
-              <p className="font-manrope text-sm font-normal ">
-                Total Revenue Generated
+        {type === "walletOverview" && (
+          <div className="flex flex-col flex-1 gap-8">
+            <div className="space-y-4">
+              <p className="text-3xl font-semibold font-manrope">
+                Welcome Business Owner 👌🏼
               </p>
-              <p className="text-3xl font-bold">
-                ₦ {addCommasToNumber(data?.account?.balance)}
+              <p className="text-sm font-normal font-poppins text-neutral-500">
+                Today, effortlessly view your business revenue by selecting a
+                specific date or month. You can also manage staff salary
+                payments and handle purchase taxes directly from the Wallet and
+                Payment section.
               </p>
             </div>
 
-            <div className="flex justify-between gap-6 w-full items-center">
-              <PrimaryButton
-                onClick={() => router.push('purchase/details')}
-                variant="transparent"
-                className="font-medium mx-12 my-3 text-green lg:h-[3.5rem] h-[3rem] text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center border=white border-[1px]"
-              >
-                View Details →
-              </PrimaryButton>
+            <div className="w-full relative flex-col gap-5 bg-transparent items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-mid-green space-y-8">
+              <div className="text-black space-y-2">
+                <p className="font-manrope text-sm font-normal">
+                  Total Revenue Generated
+                </p>
+                <p className="text-3xl font-bold">
+                  ₦ {addCommasToNumber(data?.account?.balance)}
+                </p>
+              </div>
+
+              <div className="max-w-full w-[26.25rem] mx-auto">
+                <PrimaryButton
+                  onClick={() => router.push("purchase/details")}
+                  variant="transparent"
+                >
+                  View Invoice Details →
+                </PrimaryButton>
+              </div>
             </div>
           </div>
-          <PrimaryButton
-            onClick={() => router.push('purchase/tax')}
-            variant="transparent"
-          >
-            Pay Purchase tax
-          </PrimaryButton>
-        </div>
-        <div className="flex flex-col flex-1 gap-8 p-3 lg:p-6">
-          <div>
-            <p className="text-3xl font-medium font-manrope">Fund Wallet 👌🏼</p>
-            <p className="text-sm font-normal font-manrope">
-              Fund your Pine Business Grow Wallet and easily make your business
-              purchase tax fee and also make staff salary from this wallet
-            </p>
-          </div>
-          <div
-            className={`w-full relative flex-col gap-5 bg-green  flex items-start font-manrope justify-between  p-4 min-h-[140.03px] rounded-[7.4px] border-[0.74px] border-green`}
-          >
-            <div className=" text-white ">
-              <p className="font-manrope text-sm font-normal ">
-                Wallet Balance
+        )}
+
+        {type === "fundWallet" && (
+          <div className="flex flex-col flex-1 gap-8">
+            <div className="space-y-4">
+              <p className="text-3xl font-semibold font-manrope">
+                Fund Wallet 👌🏼
               </p>
-              <p className="text-3xl font-bold">
-                ₦ {addCommasToNumber(data?.account?.balance)}
+              <p className="text-sm font-normal font-poppins text-neutral-500">
+                Fund your Pine Business Grow Wallet and easily make your
+                business purchase tax fee and also make staff salary from this
+                wallet.
               </p>
             </div>
 
-            <div className="lg:flex flex-col justify-between gap-2 lg:gap-6 w-full items-center">
-              <PrimaryButton
-                variant="transparent"
-                className="font-medium text-white lg:h-[3.5rem] h-[3rem] text-sm md:text-base whitespace-nowrap  lg:text-lg rounded-[8px] flex font-manrope items-center px-[40px] justify-center flex-col text-center border=white border-[1px]"
-              >
-                Withdraw funds →
-              </PrimaryButton>
-              <PrimaryButton className="lg:h-[3.5rem] h-[3rem] shadow-2xl bg-[#155127]">
-                Fund Wallet →
-              </PrimaryButton>
+            <div className="w-full relative flex-col gap-5 bg-gradient-to-br from-green via-green to-mid-green  flex items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-green">
+              <div className=" text-white">
+                <p className="font-manrope text-sm font-normal ">
+                  Wallet Balance
+                </p>
+                <p className="text-3xl font-bold">
+                  ₦ {addCommasToNumber(data?.account?.balance)}
+                </p>
+              </div>
+
+              <div className="max-w-full w-[26.25rem] mx-auto">
+                <PrimaryButton
+                  variant="transparent"
+                  className="border-white text-white"
+                >
+                  Fund Wallet →
+                </PrimaryButton>
+              </div>
             </div>
           </div>
-          <PrimaryButton
-            variant="transparent"
-            onClick={() => router.push('staff/pay-salary')}
-          >
-            Pay Staff Salary
-          </PrimaryButton>
-        </div>
+        )}
       </div>
+
       {isOpen && (
         <Modal isOpen={isOpen}>
           <PayCard
@@ -232,7 +227,7 @@ export const TaxAction = () => {
           />
         </Modal>
       )}
-    </div>
+    </>
   );
 };
 
@@ -247,18 +242,18 @@ const PayCard = ({
 }) => {
   const { intitateTransfer } = useAccountsMutations();
   const options = [
-    { label: 'January', value: 'January' },
-    { label: 'Feburary', value: 'Feburary' },
-    { label: 'March', value: 'March' },
-    { label: 'April', value: 'April' },
-    { label: 'May', value: 'May' },
-    { label: 'June', value: 'June' },
-    { label: 'July', value: 'July' },
-    { label: 'August', value: 'August' },
-    { label: 'September', value: 'September' },
-    { label: 'October', value: 'October' },
-    { label: 'November', value: 'November' },
-    { label: 'December', value: 'December' },
+    { label: "January", value: "January" },
+    { label: "Feburary", value: "Feburary" },
+    { label: "March", value: "March" },
+    { label: "April", value: "April" },
+    { label: "May", value: "May" },
+    { label: "June", value: "June" },
+    { label: "July", value: "July" },
+    { label: "August", value: "August" },
+    { label: "September", value: "September" },
+    { label: "October", value: "October" },
+    { label: "November", value: "November" },
+    { label: "December", value: "December" },
   ];
   const { bankList, bankDetails } = useDataQueries();
   const bankOptions =
@@ -268,18 +263,18 @@ const PayCard = ({
     })) || [];
   const initialValues = {
     account_details: {
-      account_name: '',
-      account_number: '',
+      account_name: "",
+      account_number: "",
       bank: {
-        code: '',
-        name: '',
+        code: "",
+        name: "",
       },
     },
     amount: 0,
   };
   const formik = useFormik({
     initialValues,
-    validationSchema: '',
+    validationSchema: "",
     onSubmit: (values) => {
       const amount = 0;
       if (amount > 100) {
@@ -287,11 +282,11 @@ const PayCard = ({
           from: account?.account_reference,
           bank_code: values?.account_details?.bank?.code,
           account_number: values?.account_details?.account_number,
-          amount: Number(values?.amount?.toString()?.replace(/,/g, '')),
+          amount: Number(values?.amount?.toString()?.replace(/,/g, "")),
           reference: account?.account_reference,
         });
       } else {
-        notify('Amount should be greater than 100', { type: 'error' });
+        notify("Amount should be greater than 100", { type: "error" });
       }
     },
   });
@@ -324,7 +319,7 @@ const PayCard = ({
             }
           },
           onError: (error) => {
-            console.error('API error:', error);
+            console.error("API error:", error);
             formik.setFieldError(`account_details.account_name`, error.message);
           },
         }
@@ -339,7 +334,7 @@ const PayCard = ({
           onClick={() => closeModal()}
           className="w-[35.66px] hidden lg:block rounded-full items-center text-center text-md h-[35.66px] bg-[#333333] text-white font-[500]"
         >
-          {!isOpen ? '>' : '<'}
+          {!isOpen ? ">" : "<"}
         </button>
         <button
           onClick={() => closeModal()}
@@ -392,12 +387,12 @@ const PayCard = ({
                 label="Account Number"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
           <div className="flex w-fit border-green rounded-lg text-green border-[2px] p-4 font-normal text-sm font-manrope">
-            Recipient Name: {formik.values.account_details.account_name ?? ''}
+            Recipient Name: {formik.values.account_details.account_name ?? ""}
           </div>
           <Field name="amount">
             {({ meta }: FieldProps) => (
@@ -410,7 +405,7 @@ const PayCard = ({
                 value={formik.values.amount}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>

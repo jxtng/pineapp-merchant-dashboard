@@ -1,5 +1,5 @@
 import foodImage from "@/src/assets/dashboardIcons/foodImage.png";
-import bagImage from "@/src/assets/dashboardIcons/bagImage.svg"
+import bagImage from "@/src/assets/dashboardIcons/bagImage.svg";
 import Image from "next/image";
 import React from "react";
 interface CardProps {
@@ -13,6 +13,7 @@ interface CardProps {
   status?: string;
   color?: string;
   statusColor?: string;
+  description?: string;
 }
 
 export const DishCard: React.FC<CardProps> = ({
@@ -25,10 +26,14 @@ export const DishCard: React.FC<CardProps> = ({
   name,
   status,
   color,
-  quantity,
+  description,
 }) => {
-
-  const statusColor = status === "Out of Stock" ? "#D20606" : status === "Low Cost" ? "#FF7043" : "#008B4D";
+  const statusColor =
+    status === "Out of Stock"
+      ? "#D20606"
+      : status === "Low Cost"
+      ? "#FF7043"
+      : "#008B4D";
   return (
     <div
       className={`flex font-manrope my-4  p-[6px] rounded-md  ${
@@ -52,7 +57,7 @@ export const DishCard: React.FC<CardProps> = ({
         </div>
       </div>
       <div className="flex flex-col flex-1 w-full items-end justify-center">
-         <p
+        <p
           className="text-[16px] text-end leading-[24px] font-[400]"
           style={{ color: statusColor }}
         >
