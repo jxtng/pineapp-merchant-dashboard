@@ -17,6 +17,7 @@ const AnalyticsHistoryPage = () => {
   const [searchQuery, setSearchQuery] = useState<string>(""); 
   const [filter, setFilter] = useState<string>("All");
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state
   const router = useRouter();
 
   // Simulating API data with dummy data for now
@@ -63,6 +64,7 @@ const AnalyticsHistoryPage = () => {
     // Simulating a delay of fetching data from an API
     const timer = setTimeout(() => {
       setResults(fetchResults()); // Set data after the API call (dummy data for now)
+      setIsLoading(false); // Data fetching is complete
     }, 1000); // Simulate 1-second delay
 
     return () => clearTimeout(timer); // Cleanup timeout if the component is unmounted
@@ -158,10 +160,23 @@ const AnalyticsHistoryPage = () => {
           </div>
         </div>
 
+        {/* Loading State */}
+        {isLoading && (
+          <div className="text-center text-gray-500">Loading results...</div>
+        )}
+
         {/* Results Table */}
         <div className="overflow-x-auto">
           <div className="space-y-4">
-            {filteredResults.length > 0 ? (
+            {!isLoading && filteredResults.length === 0 ? (
+              <div className="text-center text-red-500">
+                <p>No AI Prediction Results Found</p>
+                <p>
+                  It seems there are no AI prediction results available at the
+                  moment.
+                </p>
+              </div>
+            ) : (
               filteredResults.map((result: Result, index: number) => (
                 <div
                   key={result.id}
@@ -196,14 +211,6 @@ const AnalyticsHistoryPage = () => {
                   </div>
                 </div>
               ))
-            ) : (
-              <div className="text-center text-red-500">
-                <p>No AI Prediction Results Found</p>
-                <p>
-                  It seems there are no AI prediction results available at the
-                  moment.
-                </p>
-              </div>
             )}
           </div>
         </div>

@@ -11,6 +11,7 @@ import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
 import { useRouter } from "next/navigation";
 import { DashboardCard } from "../statCards/dashboardCard";
+import { ChairmanStatCard } from "../statCards/card";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
@@ -47,17 +48,17 @@ export default function DashboardContent() {
       </div>
 
       <article className="flex-col flex gap-3">
-        <section className="flex gap-4 flex-wrap">
+        <section className="sm:grid-cols-2 lg:grid-cols-5 lg:grid-flow-col lg:grid-cols-fr gap-4 flex-wrap grid">
           {/* stat card view */}
           {statsValues.map((values, i) => (
-            <DashboardCard
+            <ChairmanStatCard
               key={i}
               color={"bg-[#1C6B330D]"}
               amount={values.amount}
               //price={values.price}
               currency="₦"
               /* date={values.date} */
-              icon={blackcard}
+             // icon={blackcard}
               uData={values.uData}
               tag={values.tag}
               xLabels={values.xLabels}
