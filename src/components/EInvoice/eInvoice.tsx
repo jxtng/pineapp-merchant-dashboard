@@ -24,7 +24,7 @@ const EInvoice = ({ role }: { role: string }) => {
   const debouncedInputValue = useDebounce(inputValue, 700);
   const [selected, setSelected] = useState<any>(null);
   const [viewMode, setViewMode] = useState<'card' | 'table'>('card'); // State for toggling views
-  const { data, isLoading } = useGetInvoices(page + 1, debouncedInputValue);
+  const { data, isLoading, error } = useGetInvoices(page + 1, debouncedInputValue);
   const invoiceSummary = useGetInvoiceSummary();
 
   const stats = [
@@ -53,51 +53,21 @@ const EInvoice = ({ role }: { role: string }) => {
 
   const totalPages = Math.ceil(data?.meta?.total / 20);
 
-  // Sample data (if needed for testing or if API data is unavailable)
-  const sampleInvoices = [
-    {
-      customerName: 'Alex Ikwere',
-      invoiceDate: '23-11-2024',
-      totalSum: '₦55,000',
-      paymentStatus: 'Payment Confirmed',
-      paymentMethod: 'Transfer',
-      invoiceSource: 'Staff ID: Nta023',
-      invoiceId: 'EF13425698790',
-      invoiceType: 'Product',
-    },
-    {
-      customerName: 'John Doe',
-      invoiceDate: '12-11-2024',
-      totalSum: '₦25,000',
-      paymentStatus: 'Payment Pending',
-      paymentMethod: 'Cash',
-      invoiceSource: 'Staff ID: Nta024',
-      invoiceId: 'EF13425698791',
-      invoiceType: 'Reservation',
-    },
-    {
-      customerName: 'Alex Ikwere',
-      invoiceDate: '23-11-2024',
-      totalSum: '₦55,000',
-      paymentStatus: 'Payment Confirmed',
-      paymentMethod: 'POS',
-      invoiceSource: 'Staff ID: Nta023',
-      invoiceId: 'EF13425698790',
-      invoiceType: 'Product',
-    },
-    {
-      customerName: 'John Doe',
-      invoiceDate: '12-11-2024',
-      totalSum: '₦25,000',
-      paymentStatus: 'Payment Pending',
-      paymentMethod: 'Transfer',
-      invoiceSource: 'Staff ID: Nta024',
-      invoiceId: 'EF13425698791',
-      invoiceType: 'Reservation',
-    },
-  ];
-
-  const invoices = data?.orders || sampleInvoices;
+  // Map the API data to a format suitable for rendering
+  const invoices = data?.orders?.map((order: any) => ({
+    customerName: order.customer_name,
+    invoiceDate: formatTimestamp(order.date),
+    totalSum: `₦${order.total.toLocaleString()}`,
+    paymentStatus: order.payment_status,
+    paymentMethod: order.payment_method,
+    invoiceSource: `${order.reference}`,
+    invoiceId: order._id,
+    invoiceType: 'Order', 
+    subTotal: order.sub_total,  
+    tax: order.tax,            
+    vat: order.vat, 
+    transactionId : order. transaction_id,           
+  })) || [];
 
   return (
     <>
@@ -131,32 +101,33 @@ const EInvoice = ({ role }: { role: string }) => {
               disabled={data?.meta?.total === 0}
             />
 
-<div className="absolute right-2 top-2 flex items-center gap-1">
-  <img
-    src={invoiceCardIcon.src}
-    alt="Card View"
-    className={`cursor-pointer w-5 h-[40px] ${
-      viewMode === 'card' ? 'text-[#008B4D]' : 'text-gray-300'
-    }`}
-    onClick={() => setViewMode('card')}
-    style={{
-      filter: viewMode === 'card' ? 'brightness(0) saturate(100%) invert(24%) sepia(92%) saturate(553%) hue-rotate(88deg) brightness(87%) contrast(85%)' : 'grayscale(100%)',
-    }}
-  />
-  <img
-    src={invoiceTableIcon.src}
-    alt="Table View"
-    className={`cursor-pointer w-5 h-[40px] ${
-      viewMode === 'table' ? 'text-[#008B4D]' : 'text-gray-300'
-    }`}
-    onClick={() => setViewMode('table')}
-    style={{
-      filter: viewMode === 'table' ? 'none' : 'grayscale(100%)',
-    }}
-  />
-</div>
-
-
+            <div className="absolute right-2 top-2 flex items-center gap-1">
+              <img
+                src={invoiceCardIcon.src}
+                alt="Card View"
+                className={`cursor-pointer w-5 h-[40px] ${
+                  viewMode === 'card' ? 'text-[#008B4D]' : 'text-gray-300'
+                }`}
+                onClick={() => setViewMode('card')}
+                style={{
+                  filter:
+                    viewMode === 'card'
+                      ? 'brightness(0) saturate(100%) invert(24%) sepia(92%) saturate(553%) hue-rotate(88deg) brightness(87%) contrast(85%)'
+                      : 'grayscale(100%)',
+                }}
+              />
+              <img
+                src={invoiceTableIcon.src}
+                alt="Table View"
+                className={`cursor-pointer w-5 h-[40px] ${
+                  viewMode === 'table' ? 'text-[#008B4D]' : 'text-gray-300'
+                }`}
+                onClick={() => setViewMode('table')}
+                style={{
+                  filter: viewMode === 'table' ? 'none' : 'grayscale(100%)',
+                }}
+              />
+            </div>
           </div>
 
           <div className="flex max-md:w-full gap-4">
@@ -175,6 +146,10 @@ const EInvoice = ({ role }: { role: string }) => {
           <div className="my-4 w-full grid place-items-center">
             <Spinner />
           </div>
+        ) : error ? (
+          <div className="my-4 w-full grid place-items-center">
+            <p>Error fetching invoices: {error.message}</p>
+          </div>
         ) : invoices.length === 0 ? (
           <Empty />
         ) : (
@@ -184,14 +159,14 @@ const EInvoice = ({ role }: { role: string }) => {
                 {invoices.map((order: Record<string, any>) => (
                   <InvoiceCard
                     onClick={() => handleOpenDetails(order)}
-                    key={order.id || order.invoiceId}
+                    key={order.invoiceId}
                     role={role}
                     data={order}
                   />
                 ))}
               </section>
             ) : (
-              <InvoiceTable invoices={sampleInvoices} />
+              <InvoiceTable invoices={invoices} /> 
             )}
           </>
         )}
@@ -204,6 +179,8 @@ const EInvoice = ({ role }: { role: string }) => {
       <Modal isOpen={isOpen} onClose={closeModal}>
         <SelectedItemModal selected={selected} hideTitle />
       </Modal>
+
+      
     </>
   );
 };
