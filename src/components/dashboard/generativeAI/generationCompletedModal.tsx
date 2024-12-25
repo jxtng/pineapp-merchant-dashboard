@@ -13,16 +13,20 @@ interface GenerationCompletedModalProps {
   onClose: () => void;
 }
 
-const GenerationCompletedModal: FC<GenerationCompletedModalProps> = ({ isOpen, onClose, completionImagePath }) => {
+const GenerationCompletedModal: FC<GenerationCompletedModalProps> = ({
+  isOpen,
+  onClose,
+  completionImagePath,
+}) => {
   const router = useRouter(); // Using  useRouter for navigation
-  
-    if (!isOpen) return null;
 
-    const handleProceedToResults = () => {
-        // Navigate to the Analytics History page
-        router.push("/merchant/generateAnalytics/predictionResults");
-        onClose(); // Close the modal after redirection
-    }
+  if (!isOpen) return null;
+
+  const handleProceedToResults = () => {
+    // Navigate to the Analytics History page
+    router.push("/merchant/generateAnalytics/PredictionResults");
+    onClose(); // Close the modal after redirection
+  };
 
   return (
     <div className="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50">
@@ -52,7 +56,8 @@ const GenerationCompletedModal: FC<GenerationCompletedModalProps> = ({ isOpen, o
           Your AI predictions are ready.
         </p>
         <p className="text-sm text-gray-600 mb-4">
-             Click the "Proceed to View Results" button to access the detailed insights.
+          Click the "Proceed to View Results" button to access the detailed
+          insights.
         </p>
 
         {/* Proceed Button */}
