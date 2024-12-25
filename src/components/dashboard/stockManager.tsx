@@ -36,8 +36,9 @@ function StockManager() {
       filterOption === "All" ||
       filterOption === "" ||
       (filterOption === "available" && list.availability) ||
-      (filterOption === "lowStock" && list.inventory <= list.reorder) ||
-      (filterOption === "outOfStock" && !list.availability);
+      (filterOption === "lowStock" && list.inventory <= 10) ||
+      (filterOption === "outOfStock" && !list.availability) ||
+      list.category.some((cat: any) => cat.name === filterOption);
 
     const matchesSearch =
       list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
@@ -160,13 +161,10 @@ function StockManager() {
               onClick: () => {
                 setInventory_id(row._id);
 
-                console.log(row);
-
                 const updatedInventory = {
                   ...row,
                   id: row._id,
-                  category:
-                    row.category.length > 0 ? row.category : ["Technology"],
+                  category: row.category.map((cat: any) => cat._id),
                   availability: !row.availability,
                 };
 

@@ -107,7 +107,8 @@ export const APIEndpoints = {
       merchant_id: string;
       inventory_id: string;
     }) => `/merchants/${merchant_id}/inventory/${inventory_id}`,
-    CATEGORY: "/merchants/category",
+    CATEGORY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/inventory/category`,
     CREATE_CATEGORY: (merchant_id: string) =>
       `/merchants/${merchant_id}/inventory/category`,
     UPDATE_CATEGORY: (merchant_id: string, cat_id: string) =>

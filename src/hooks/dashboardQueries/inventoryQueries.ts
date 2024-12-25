@@ -132,9 +132,11 @@ function useInventoryQueries() {
   });
 
   const allCategories = useQuery({
-    queryKey: ["allCategories"],
+    queryKey: ["allCategories", auth?.merchant],
     queryFn: async () => {
-      const response = await api.get(APIEndpoints.inventory.CATEGORY);
+      const response = await api.get(
+        APIEndpoints.inventory.CATEGORY(auth?.merchant)
+      );
       return response.data;
     },
     select: (data) => {

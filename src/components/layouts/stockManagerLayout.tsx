@@ -13,7 +13,9 @@ import {
 } from "../updateCards.tsx/inventoryCards";
 import SidebarOptions from "./sidebarOptions";
 import { DashboardCard } from "../statCards/dashboardCard";
-import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
+import useInventoryQueries, {
+  useGetInventories,
+} from "@/src/hooks/dashboardQueries/inventoryQueries";
 
 type HeaderProps = {
   setFilterOption: (option: any) => void;
@@ -35,7 +37,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 
   children,
   filterOption,
-  total = "20, 234",
+  total,
   selected,
   setSelected,
   selectedCategory,
@@ -48,6 +50,15 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 
   const { allCategories, inventorySummary } = useInventoryQueries();
   const [categoryItem, setCategoryItem] = useState(allCategories);
+
+  const allInventories = useGetInventories(1);
+  const products = allInventories?.data?.inventory;
+
+  const calculateItemsInCategory = (categoryName: string) => {
+    return products?.filter((product: any) =>
+      product.category.some((cat: any) => cat.name === categoryName)
+    ).length;
+  };
 
   const summaryCardValues = [
     {
@@ -134,6 +145,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
         </button>
 
         {allCategories?.data?.map((category: any) => {
+          const itemCount = calculateItemsInCategory(category.name);
           return (
             <button
               type="button"
@@ -143,11 +155,11 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             >
               <NewCategoryCard
                 editClick={() => {
-                  setSelectedCategory(category);
+                  setSelectedCategory(category.name);
                   setOpenSidebar(true);
                 }}
                 icon={category.icon || "/icons/pizza.svg"}
-                desc={`Tax Percent: ${category.tax_percentage}%`}
+                desc={`Total Items: ${itemCount}`}
                 status={true}
                 name={category.name}
                 cat_id={category._id}
