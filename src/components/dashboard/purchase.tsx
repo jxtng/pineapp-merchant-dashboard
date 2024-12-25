@@ -50,7 +50,7 @@ function Purchase() {
                 values.status === "pending" && (
                   <button
                     type="button"
-                    className="flex items-center gap-1 bg-light-green/10 rounded-md py-1.5 px-10 text-xs"
+                    className="flex items-center gap-1 bg-light-green/10 rounded-md py-1.5 px-5 md:px-10 text-xs whitespace-nowrap"
                   >
                     <PiHandCoinsFill className="text-mid-green" />
                     Pay Now

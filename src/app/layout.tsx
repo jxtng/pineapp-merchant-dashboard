@@ -18,9 +18,22 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "PineApp Sales Tax Dashboard",
+  title: "Pine Business Grow Dashboard",
   description:
-    "A comprehensive sales tax management dashboard built for merchants, admins, and super admins to handle tax-related operations and business management.",
+    "The Pine Business Grow application is a multi Ui interphasing B2B and B2C Consumer Business Growth enterprise SAAS application. It is focused on solving very real, very relatable consumer business gaps in service delivery, HR, logistics, e-commerce, account management, Staff management, Tax management and remittance.",
+  openGraph: {
+    title: "Pine Business Grow Dashboard",
+    description:
+      "The Pine Business Grow application is a multi Ui interphasing B2B and B2C Consumer Business Growth enterprise SAAS application. It is focused on solving very real, very relatable consumer business gaps in service delivery, HR, logistics, e-commerce, account management, Staff management, Tax management and remittance.",
+    url: "https://pinebusinessgrow.com",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pine Business Grow Dashboard",
+    description:
+      "The Pine Business Grow application is a multi Ui interphasing B2B and B2C Consumer Business Growth enterprise SAAS application. It is focused on solving very real, very relatable consumer business gaps in service delivery, HR, logistics, e-commerce, account management, Staff management, Tax management and remittance.",
+  },
 };
 
 const Providers = dynamic(

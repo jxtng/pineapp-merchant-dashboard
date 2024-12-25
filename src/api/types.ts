@@ -39,25 +39,32 @@ export type OnBoardingResponse = {
   data: {};
 };
 
-export type StaffQuerries = {
+export interface StaffQuerries {
   createStaff: {
     payload: {
-      phone_number?: string;
-      image?: string;
-      address?: string;
-      name?: string;
-      email?: string;
-      salary?: number;
-      details?: string;
-      role?: string;
-      shifts?: {
+      phone_number: string;
+      address: string;
+      name: string;
+      email: string;
+      salary: number;
+      details: string;
+      image: string;
+      image_key: string;
+      shifts: Array<{
         day: string;
         start_time: string;
         end_time: string;
-      }[];
-      account_details?: BankData;
+      }>;
+      role: string;
+      account_details: {
+        account_name: string;
+        bank: {
+          name: string;
+          code: string;
+        };
+        account_number: string;
+      };
     };
-
     response: {
       success: boolean;
       message: string;
@@ -109,7 +116,7 @@ export type StaffQuerries = {
     payload: { staffId: string; status: string };
     response: { success: boolean; message: string; data: any };
   };
-};
+}
 
 export type MerchantProductQueries = {
   product: {

@@ -35,7 +35,7 @@ export const DashboardCard = (props: DashboardCardProps) => {
         )}
       </div>
 
-      <div className="flex items-end justify-between flex-grow">
+      <div className="flex items-end justify-between flex-grow gap-2">
         <div className="space-y-4">
           {status && (
             <div className="flex items-center space-x-2">

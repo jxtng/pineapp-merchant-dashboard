@@ -21,10 +21,14 @@ const StaffDetails = () => {
   const pathname = usePathname();
   const setOpenSidebar = useSetAtom(sidebarOptionAtom);
   const { isOpen, closeModal, openModal } = useModal();
+
+  const { staffActiveStatus } = useStaff();
   const {
     singleStaff: { data, isError, isLoading, error },
   } = useSingleStaff(params?.staffId as string);
+
   const { deleteStaff } = useStaff();
+
   if (deleteStaff?.isSuccess) {
     closeModal();
     const path = pathname.split(params?.staffId as string);
@@ -74,8 +78,14 @@ const StaffDetails = () => {
               <PrimaryButton
                 className="border-t-0 border-x-0 shadow-sm"
                 variant="transparent"
+                onClick={() => {
+                  staffActiveStatus?.mutateAsync({
+                    staffId: params?.staffId as string,
+                    isActive: !data?.staff?.is_active,
+                  });
+                }}
               >
-                Dismiss Staff
+                {data?.staff?.is_active ? "Dismiss Staff" : "Reactivate Staff"}
               </PrimaryButton>
             </div>
           </div>

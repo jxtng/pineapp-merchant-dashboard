@@ -18,7 +18,6 @@ interface CardProps {
 
 export const DishCard: React.FC<CardProps> = ({
   icon,
-  /*   statusColor, */
   image,
   amount,
   price,
@@ -71,9 +70,7 @@ export const DishCard: React.FC<CardProps> = ({
           {status}
         </p>
         <p className="text-[14px] text-[#6E4C31] text-end leading-[21px] font-[400]">
-          {/* unit Price: #{amount} */}
           Unit Price: #{price}
-          {/* // unit Price: #55 */}
         </p>
       </div>
     </div>
