@@ -24,6 +24,7 @@ export default function DashboardContent() {
   }
 
   const { statsValues, data, isLoading } = useDashBoardQueries();
+
   return (
     <>
       <div className="flex justify-between items-center mb-6">
@@ -72,16 +73,16 @@ export default function DashboardContent() {
         </section>
 
         {/* Universal Search */}
-        <div className="mt-8">
+        {/* <div className="mt-8">
           <input
             type="text"
             placeholder="Universal search to quickly access products, orders, or staff details"
             className="w-full border border-[#008B4D80] bg-[#FFFFF0] rounded-md px-4 py-4 text-sm focus:outline-none transition duration-300"
           />
-        </div>
+        </div> */}
 
         <section className="grid grid-cols-1 my-6 md:grid-cols-2  gap-4">
-          <DishLayout text="See All" title="Popular Items/products">
+          <DishLayout text="" title="Latest Products">
             {isLoading ? (
               <Spinner />
             ) : data?.latest?.length <= 0 ? (
@@ -89,7 +90,13 @@ export default function DashboardContent() {
             ) : (
               data?.latest?.map((values: Record<string, any>, i: number) => (
                 <DishCard
-                  status="Available (In Stock)"
+                  status={
+                    values?.availability && (values?.inventory ?? 0) > 10
+                      ? "Available"
+                      : (values?.inventory ?? 0) > 0
+                      ? "Low Stock"
+                      : "Out of Stock"
+                  }
                   key={i}
                   amount={values?.amount}
                   price={values?.price}
@@ -102,7 +109,7 @@ export default function DashboardContent() {
             )}
           </DishLayout>
 
-          <DishLayout text="See All" title="Out of Stock Product Items">
+          <DishLayout text="" title="Trending Products">
             {isLoading ? (
               <Spinner />
             ) : data?.trending?.length <= 0 ? (
@@ -110,7 +117,13 @@ export default function DashboardContent() {
             ) : (
               data?.trending?.map((values: Record<string, any>, i: number) => (
                 <DishCard
-                  status="Out of Stock"
+                  status={
+                    values?.availability && (values?.inventory ?? 0) > 10
+                      ? "Available"
+                      : (values?.inventory ?? 0) > 0
+                      ? "Low Stock"
+                      : "Out of Stock"
+                  }
                   key={i}
                   amount={values?.amount}
                   price={values?.price}

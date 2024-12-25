@@ -130,7 +130,7 @@ const AuthLayout = ({
                   </span>
                 ) : (
                   <Image
-                    className="flex"
+                    className="flex max-w-60 w-auto object-contain"
                     src={role === "super" ? esirsLogo : logo}
                     alt={role === "super" ? "ESIRS" : "Pine Business Grow"}
                   />

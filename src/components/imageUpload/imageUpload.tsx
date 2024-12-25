@@ -8,7 +8,7 @@ interface ImageUploaderProps {
   apiImage?: string;
   className?: string;
   defaultIcon?: string;
-  onBase64Change?: (base64String: string) => void;
+  onBase64Change?: (base64String: string, publicId: string) => void;
   variant?: "black" | "green";
   placeholderText?: string;
   width?: number;
@@ -61,22 +61,19 @@ const ImageUploader = ({
         const res = await response.json();
 
         const imageUrl = res.secure_url ? `${res.secure_url}?q=100` : null;
+        const publicId = res.public_id;
 
-        if (onBase64Change && imageUrl) {
-          onBase64Change(imageUrl);
+        if (onBase64Change && imageUrl && publicId) {
+          onBase64Change(imageUrl, publicId);
         }
       } catch (error) {
         console.error("Error uploading image to Cloudinary: ", error);
-        toast.error("Error uploading image. Please try again.");
+        toast.error("Error uploading image. Please try again later.");
       } finally {
         setUploading(false);
       }
     }
   };
-
-  useEffect(() => {
-    console.log("selectedImage", selectedImage);
-  }, [selectedImage]);
 
   const displayedImage = selectedImage || apiImage || defaultIcon;
 
@@ -97,7 +94,9 @@ const ImageUploader = ({
         }`}
       >
         {uploading ? (
-          <Spinner />
+          <div className="size-60 content-center">
+            <Spinner />
+          </div>
         ) : (
           <div
             className={`relative overflow-hidden ${
@@ -111,7 +110,7 @@ const ImageUploader = ({
               <Image
                 src={displayedImage}
                 layout="fill"
-                objectFit="cover"
+                objectFit="contain"
                 alt="Uploaded Icon"
               />
             ) : (

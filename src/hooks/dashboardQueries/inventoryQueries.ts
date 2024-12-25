@@ -24,6 +24,7 @@ function useInventoryQueries() {
       return response.data;
     },
   });
+
   const createNewInventory = useMutation({
     mutationFn: async (
       credentials: InventoryQueryTypes["inventory"]["payload"]
@@ -44,6 +45,7 @@ function useInventoryQueries() {
       invalidateQueries();
     },
   });
+
   const updateInventory = useMutation({
     mutationFn: async ({
       id,
@@ -87,6 +89,7 @@ function useInventoryQueries() {
       notify("inventory deleted successfully", { type: "success" });
     },
   });
+
   const deleteCategory = useMutation({
     mutationFn: async (cat_id: string) => {
       const response = await api.delete(
@@ -105,6 +108,7 @@ function useInventoryQueries() {
       notify("inventory deleted successfully", { type: "success" });
     },
   });
+
   const updateCategory = useMutation({
     mutationFn: async ({
       id,
@@ -140,29 +144,10 @@ function useInventoryQueries() {
           label: item.name,
         }));
       }
-      return []; // Return an empty array if there are no categories
+      return [];
     },
   });
 
-  // const allCategories = useQuery({
-  //   queryKey: ["allCategories"],
-  //   queryFn: async () => {
-  //     const response = await api.get(
-  //       APIEndpoints.inventory.CATEGORY(auth?.merchant)
-  //     );
-  //     return response.data;
-  //   },
-  //   select: (data) => {
-  //     if (data.categories) {
-  //       return (
-  //         data?.categories?.map((item: any) => ({
-  //           ...item,
-  //           label: item.name,
-  //         })) || []
-  //       );
-  //     }
-  //   },
-  // });
   const createCategory = useMutation({
     mutationFn: async (
       credentials: InventoryQueryTypes["inventoryCategory"]["payload"]
@@ -182,6 +167,16 @@ function useInventoryQueries() {
     },
   });
 
+  const inventorySummary = useQuery({
+    queryKey: ["inventorySummary", auth?.merchant],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.inventory.GET_INVENTORY_SUMMARY(auth?.merchant)
+      );
+      return response.data;
+    },
+  });
+
   const invalidateQueries = () => {
     const queryKeysToInvalidate = [
       ["allInventories"],
@@ -192,6 +187,7 @@ function useInventoryQueries() {
       queryClient.invalidateQueries({ queryKey: key });
     });
   };
+
   return {
     singleInventory,
     createNewInventory,
@@ -202,6 +198,7 @@ function useInventoryQueries() {
     createCategory,
     updateCategory,
     setInventory_id,
+    inventorySummary,
   };
 }
 
@@ -225,7 +222,6 @@ export const useGetInventories = (page: number = 1, query: string = "") => {
           params,
         }
       );
-      console.log({ response });
       return response.data;
     },
   });

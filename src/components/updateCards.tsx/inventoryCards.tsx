@@ -17,6 +17,7 @@ import Select from "../select/select";
 import Spinner from "../spinner";
 import Toggle from "../toggle/toggle";
 import { allCategoriesMock } from "@/src/mocks/allCategoriesMock";
+import toast from "react-hot-toast";
 
 export const InventoryCards = ({
   data,
@@ -29,7 +30,6 @@ export const InventoryCards = ({
   const [base64Image, setBase64Image] = useState<string | null>(null);
   const { createNewInventory, updateInventory, allCategories } =
     useInventoryQueries();
-  const [toggle, setToggle] = useState(true);
   const [purchaseTaxToggle, setPurchaseTaxToggle] = useState(false);
   const [vatToggle, setVatToggle] = useState(false);
 
@@ -38,7 +38,7 @@ export const InventoryCards = ({
   >(data ? data?.category : []);
 
   const handleNameToggleChange = () => {
-    setToggle(!toggle);
+    formik.setFieldValue("perishable", !formik.values.perishable);
   };
 
   const handlePurchaseTaxToggleChange = () => {
@@ -54,8 +54,7 @@ export const InventoryCards = ({
   const formik = useFormik({
     initialValues: {
       name: data?.name ?? "",
-      category: data?.category ?? [],
-      item_id: data?.item_id ?? "",
+      category: data?.category ?? [""],
       expected_revenue: data?.expected_revenue ?? "",
       description: data?.description ?? "",
       availability: data?.availability ?? false,
@@ -63,6 +62,7 @@ export const InventoryCards = ({
       image: data?.image ?? "",
       inventory: data?.inventory ?? "",
       cost_price: data?.cost_price ?? "",
+      perishable: data?.perishable ?? false,
     },
 
     validationSchema: inventoryValidationSchema,
@@ -72,7 +72,7 @@ export const InventoryCards = ({
     },
   });
 
-  const handleBase64Change = (base64String: string) => {
+  const handleBase64Change = (base64String: string, publicId: string) => {
     setBase64Image(base64String);
     formik.setFieldValue("image", base64String);
   };
@@ -167,21 +167,6 @@ export const InventoryCards = ({
       />
 
       <PrimaryInput
-        name="item_id"
-        placeholder="Automatically generated"
-        disabled
-        label="Item ID"
-        value={formik.values.item_id}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
-        error={
-          formik.touched.item_id && formik.errors.item_id
-            ? (formik.errors.item_id as string)
-            : undefined
-        }
-      />
-
-      <PrimaryInput
         name="inventory"
         placeholder="e.g. 100 Cartons"
         type="number"
@@ -199,10 +184,13 @@ export const InventoryCards = ({
       <div className="space-y-2">
         <Select
           onSelect={(option: { label: string; value: string }) => {
-            handleCategoriesChange(option);
+            formik.setFieldValue(
+              "category",
+              option.value === "all" ? [] : [option.value]
+            );
           }}
           variant="coloured"
-          value={selectedCategories.length > 0 ? selectedCategories[0]._id : ""}
+          value={formik.values.category[0] || "all"}
           label="Product Category"
           placeholder="e.g. Electronics"
           options={
@@ -284,8 +272,8 @@ export const InventoryCards = ({
               type="radio"
               name="perishable"
               value="true"
-              checked={toggle}
-              onChange={() => setToggle(true)}
+              checked={formik.values.perishable}
+              onChange={() => formik.setFieldValue("perishable", true)}
             />
             Yes
           </label>
@@ -295,8 +283,8 @@ export const InventoryCards = ({
               type="radio"
               name="perishable"
               value="false"
-              checked={!toggle}
-              onChange={() => setToggle(false)}
+              checked={!formik.values.perishable}
+              onChange={() => formik.setFieldValue("perishable", false)}
             />
             No
           </label>
@@ -421,7 +409,7 @@ export const InventoryCategoryCards = ({
 
       <div className="space-y-6">
         <PrimaryInput
-          name="category"
+          name="name"
           placeholder="Enter category name"
           label="Category Name"
           value={formik.values.name}
@@ -434,7 +422,7 @@ export const InventoryCategoryCards = ({
           }
         />
 
-        <PrimaryInput
+        {/* <PrimaryInput
           name="number_of_items"
           placeholder="Enter number of items"
           label="Number of Items"
@@ -446,7 +434,7 @@ export const InventoryCategoryCards = ({
               ? (formik.errors.name as string)
               : undefined
           }
-        />
+        /> */}
       </div>
 
       <div className="flex justify-end items-center gap-6 mt-10">

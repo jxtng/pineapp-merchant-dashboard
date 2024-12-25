@@ -16,7 +16,7 @@ const DishLayout: React.FC<DishLayoutProps> = ({
   text,
 }) => {
   return (
-    <div className="p-4 w-full border-[0.5px] font-manrope border-mid-green bg-white rounded-md">
+    <div className="px-7 py-2 w-full border-[0.5px] font-manrope border-mid-green bg-white rounded-md">
       <div className="flex flex-row items-start justify-between my-4">
         <p
           className={`text-2xl ${

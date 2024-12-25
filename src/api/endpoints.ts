@@ -97,6 +97,8 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/inventory`,
     UPDATE_INVENTORY_ITEM: (merchant_id: string, inventory_id: string) =>
       `/merchants/${merchant_id}/inventory/${inventory_id}`,
+    GET_INVENTORY_SUMMARY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/inventory/summary`,
 
     DELETE_INVENTORY_ITEM: ({
       merchant_id,
