@@ -9,11 +9,19 @@ import { useState } from "react";
 import Spinner from "../spinner";
 import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
+import { useRouter } from "next/navigation";
 import { DashboardCard } from "../statCards/dashboardCard";
+import { ChairmanStatCard } from "../statCards/card";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
   const merchantName = useAtomValue(businessNameAtom);
+
+  const router = useRouter()
+
+  const handleGenerateAnalytics = () => {
+    router.push("/merchant/generateAnalytics");
+  }
 
   const { statsValues, data, isLoading } = useDashBoardQueries();
   return (
@@ -32,25 +40,33 @@ export default function DashboardContent() {
             <option value="last-month">Last Month</option>
           </select>
         </div>
-
-        <button
-          type="button"
-          className="border border-1px border-[#155127] text-[#155127] text-sm py-2 px-4 rounded-md  hover:bg-[#008B4D] hover:text-white transition duration-300"
+        <button className="border border-1px border-[#155127] text-[#155127] text-sm py-2 px-4 rounded-md  hover:bg-[#008B4D] hover:text-white transition duration-300"
+          onClick={handleGenerateAnalytics}
         >
           Click to Generate AI Analytics
         </button>
       </div>
 
       <article className="flex-col flex gap-3">
-        <section className="flex gap-4 flex-wrap">
+        <section className="sm:grid-cols-2 lg:grid-cols-5 lg:grid-flow-col lg:grid-cols-fr gap-4 flex-wrap grid">
           {/* stat card view */}
           {statsValues.map((values, i) => (
-            <DashboardCard
+            <ChairmanStatCard
               key={i}
-              title={values.tag}
-              value={`₦${values.amount || 0}`}
-              icon="/icons/cash-icon.svg"
-              cta={values.label}
+              color={"bg-[#1C6B330D]"}
+              amount={values.amount}
+              //price={values.price}
+              currency="₦"
+              /* date={values.date} */
+             // icon={blackcard}
+              uData={values.uData}
+              tag={values.tag}
+              xLabels={values.xLabels}
+              tagColor="text-green"
+              amountColor="text-[#333333]"
+              dateColor="text-[#fff]"
+              label={values.label}
+              barColor="bg-[#333333]"
             />
           ))}
         </section>
@@ -75,9 +91,12 @@ export default function DashboardContent() {
                 <DishCard
                   status="Available (In Stock)"
                   key={i}
-                  amount={values?.cost_price}
-                  foodName={values?.name}
-                  description={values?.description}
+                  amount={values?.amount}
+                  price={values?.price}
+                  foodName={values?.foodName}
+                  name={values?.name}
+                  quantity={values?.quantity}
+                  image={values.image}
                 />
               ))
             )}
@@ -93,9 +112,12 @@ export default function DashboardContent() {
                 <DishCard
                   status="Out of Stock"
                   key={i}
-                  amount={values?.cost_price}
-                  foodName={values?.name}
-                  description={values?.description}
+                  amount={values?.amount}
+                  price={values?.price}
+                  foodName={values?.title}
+                  name={values?.name}
+                  quantity={values?.quantity}
+                  image={values.image}
                 />
               ))
             )}

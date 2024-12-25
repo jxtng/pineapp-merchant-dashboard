@@ -5,10 +5,10 @@ import { PrimaryInput } from "../inputs/input";
 import SubscribeModal from "../dashboard/settings/subscribeModal";
 
 type Props = {
-  countryName: string; // Receive selected country name
+  companyName: string; // Receive selected country name
 };
 
-function LogisticsSignupCard({ countryName }: Props) {
+function LogisticsSignupCard({ companyName }: Props) {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [isModalOpen, setIsModalOpen] = useState(false);
   
@@ -70,7 +70,7 @@ function LogisticsSignupCard({ countryName }: Props) {
       <SubscribeModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        countryName={countryName} 
+        companyName={companyName} 
       />
     </div>
   );

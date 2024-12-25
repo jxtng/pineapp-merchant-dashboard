@@ -23,6 +23,7 @@ const useDashBoardQueries = () => {
       return response.data;
     },
   });
+  // console.log(" check here ", data)
 
   const statsValues = [
     {
@@ -43,8 +44,8 @@ const useDashBoardQueries = () => {
     },
     {
       amount: data?.summary?.outstanding_payments,
-      date: "June 2024",
-      tag: "Oustanding Payments Card",
+      date: 'June 2024',
+      tag: 'Outstanding Payments Card',
       uData: [2, 3, 8, 4, 2, 5, 7],
       xLabels: dayLabels,
       label: "PAY SALARY",

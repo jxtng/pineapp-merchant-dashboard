@@ -22,6 +22,7 @@ interface CardProps {
   tag?: string | number;
   tagSecondary?: string;
   amount?: number;
+  price?: number;
   amountSecondary?: number;
   date?: string | number;
   currency?: string;

@@ -66,7 +66,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   }, [values.tin, isPopulated]);
 
   return (
-    <div className=" ">
+    <div className=" my-8">
       <p className="text-[#D0342C] text-center my-2 lg:my-4 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-bold">
         To ensure a smooth onboarding experience and avoid any penalties, please
         complete the entire onboarding process once you start. If needed, you
@@ -195,7 +195,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             type="number"
             value={values.phone_number}
             disabled={!values.cac}
-            label="Phone Number"
+            label="Personal Phone Number"
             placeholder="Enter Phone Number"
             name="phone_number"
             onChange={handleChange}
@@ -204,6 +204,25 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           {touched.phone_number && errors.phone_number && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
               {errors.phone_number}
+            </div>
+          )}
+        </div>
+         <div className="w-full flex-col flex">
+          <PrimaryInput
+            size="lg"
+            variant="coloured"
+            type="text/number"
+            value={values.business_email}
+            disabled={!values.cac}
+            label="Business Email Address"
+            placeholder="Enter Business Email Address"
+            name="business_email"
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.business_email && errors.business_email && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.business_email}
             </div>
           )}
         </div>
