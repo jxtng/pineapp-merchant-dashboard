@@ -1,8 +1,5 @@
 import { FC, useState } from 'react';
 import { MdOutlineReceipt } from 'react-icons/md';
-import Modal, { useModal } from '../modals/modal';
-import SelectedItemModal from '../modals/SelectedItemModal';
-
 interface Invoice {
   customerName: string;
   invoiceDate: string;
@@ -16,16 +13,10 @@ interface Invoice {
 
 interface InvoiceTableProps {
   invoices: Invoice[];
+  onRowClick: (invoice: Invoice) => void
 }
 
-const InvoiceTable: FC<InvoiceTableProps> = ({ invoices }) => {
-  const { isOpen, openModal, closeModal } = useModal();
-  const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
-
-  const handleRowClick = (invoice: Invoice) => {
-    setSelectedInvoice(invoice);
-    openModal();
-  };
+const InvoiceTable: FC<InvoiceTableProps> = ({ invoices, onRowClick }) => {
 
   return (
     <>
@@ -52,18 +43,21 @@ const InvoiceTable: FC<InvoiceTableProps> = ({ invoices }) => {
               <tr
                 key={invoice.invoiceId}
                 className={`text-sm text-gray-700 ${index % 2 === 0 ? 'bg-[#E6F7EF]' : 'bg-[#FFF7F5]'}`}
-                onClick={() => handleRowClick(invoice)}
               >
                 <td className="px-4 py-3 text-center align-middle">
                   <input type="checkbox" />
                 </td>
-                <td className="px-4 py-3 text-center align-middle">
+                <td className="flex flex-col items-center justify-center px-4 py-3 text-center align-middle">
                   <button
                     className="flex items-center justify-center w-8 h-8 bg-[#E6F7EF] text-green-500 rounded-md hover:bg-green-100"
                     title="Click to view"
                   >
-                    <MdOutlineReceipt size={20} />
+                    <MdOutlineReceipt size={20}
+                      key={invoice.invoiceId}
+                      onClick={() => onRowClick(invoice)}
+                    />
                   </button>
+                  <span className="text-[8px] text-gray-500">Click to View</span>
                 </td>
                 <td className="px-4 py-3 align-middle">{invoice.customerName}</td>
                 <td className="px-4 py-3 align-middle">{invoice.invoiceDate}</td>
@@ -90,12 +84,6 @@ const InvoiceTable: FC<InvoiceTableProps> = ({ invoices }) => {
           </tbody>
         </table>
       </div>
-
-      {selectedInvoice && (
-        <Modal isOpen={isOpen} onClose={closeModal}>
-          <SelectedItemModal selected={selectedInvoice} hideTitle />
-        </Modal>
-      )}
     </>
   );
 };

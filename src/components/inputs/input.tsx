@@ -48,12 +48,12 @@ export const PrimaryInput: React.FC<InputProps> = ({
   const inputClasses = classNames(
     bg ?? "transparent",
     variant === "plain"
-      ? `border-[#ADAFB5] text-gray border-gray bg-transparent ${
-          isFocused ? "border-primary-black" : ""
+      ? `border-[#008B4D42] text-gray bg-transparent ${
+          isFocused ? "border-[#008B4D42] " : ""
         }`
       : variant === "white"
       ? `border-transparent text-gray border-gray bg-white ${
-          isFocused ? "border-[#e6e6e6]" : ""
+          isFocused ? "border-[##008B4D42]" : ""
         }`
       : variant === "coloured"
       ? `bg-green/[4%] border-[#DEE0E8] text-gray ${

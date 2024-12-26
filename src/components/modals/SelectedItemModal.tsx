@@ -87,7 +87,7 @@ const SelectedItemModal = ({
               </h4>
               <hr className="border-t border-gray-300 my-4" />
               <h4 className="text-[#050404] flex justify-between items-center gap-4">
-                Total <span>₦{addCommasToNumber(selected.totalSum)}</span>
+                Total <span>{addCommasToNumber(selected.totalSum)}</span>
               </h4>
             </div>
           </div>
