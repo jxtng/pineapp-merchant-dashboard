@@ -1,7 +1,11 @@
-import { ReactNode } from "react";
+import { ReactNode, useRef, useState } from "react";
+import { toPng } from "html-to-image";
 import { PlainButton, PrimaryButton } from "../../button/button";
 import { classNames } from "@/src/utils/function";
 import LegendItem from "./LegendItem";
+import toast from "react-hot-toast";
+import { useAtomValue } from "jotai";
+import { businessNameAtom } from "@/src/store/uiAtoms";
 
 type Props = {
   children?: ReactNode;
@@ -18,6 +22,33 @@ function LineChartlayout({
   activeGraph,
   setActiveGraph,
 }: Props) {
+  const chartRef = useRef<HTMLDivElement>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const businessName = useAtomValue(businessNameAtom);
+
+  const handleDownload = () => {
+    if (chartRef.current === null) {
+      return;
+    }
+
+    setIsLoading(true);
+    toPng(chartRef.current)
+      .then((dataUrl) => {
+        const link = document.createElement("a");
+        link.download = "chart.png";
+        link.href = dataUrl;
+        link.click();
+        toast.success("Your download should start now!");
+      })
+      .catch((err) => {
+        console.error("Failed to download image", err);
+        toast.error("Failed to download image");
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
   return (
     <div
       className={classNames(
@@ -55,7 +86,13 @@ function LineChartlayout({
           >
             Year
           </PlainButton>
-          <PrimaryButton variant="transparent">Download</PrimaryButton>
+          <PrimaryButton
+            variant="transparent"
+            onClick={handleDownload}
+            disabled={isLoading}
+          >
+            {isLoading ? "Downloading..." : "Download"}
+          </PrimaryButton>
         </div>
       </div>
 
@@ -66,7 +103,22 @@ function LineChartlayout({
         </div>
       )}
 
-      <div>{children}</div>
+      {children}
+
+      <div className="absolute left-[-9999px] top-[-9999px]">
+        <div ref={chartRef}>
+          <div className="space-y-4 bg-white p-10 min-w-[1440px]">
+            <p className="text-2xl font-medium">Overview for {businessName}</p>
+            {legends ?? (
+              <div className="flex gap-4 flex-row">
+                <LegendItem legendColor="bg-[#137C43]" text="Sales" />
+                <LegendItem legendColor="bg-[#756DCB]" text="Revenue" />
+              </div>
+            )}
+            {children}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
