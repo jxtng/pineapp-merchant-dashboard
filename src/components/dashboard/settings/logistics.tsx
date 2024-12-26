@@ -57,7 +57,7 @@ export default function Logistics({}: Props) {
             cards?.map((card, i) => (
               <button
                 onClick={() => {
-                  setSidebarChildren(<LogisticsSignupCard countryName={card.countryName} />);
+                  setSidebarChildren(<LogisticsSignupCard companyName={card.companyName} />);
                   setSidebarTitle('Logistics Signup Details');
                   setOpensideBar(!opensideBar);
                 }}
@@ -67,7 +67,7 @@ export default function Logistics({}: Props) {
                 <LogisticsCard
                   location={card.location}
                   logo={card.logo}
-                  country={card.countryName}
+                  country={card.companyName}
                 />
               </button>
             ))
@@ -81,42 +81,42 @@ export default function Logistics({}: Props) {
 
 const cards = [
   {
-    countryName: 'Ogwugo!',
+    companyName: 'Ogwugo!',
     location: 'Agbani Road',
     logo: logistics1,
   },
   {
-    countryName: 'United Parcel Service',
+    companyName: 'United Parcel Service',
     location: 'Agbani Road',
     logo: logistics2,
   },
   {
-    countryName: 'United Parcel Service',
+    companyName: 'United Parcel Service',
     location: 'Agbani Road',
     logo: logistics4,
   },
   {
-    countryName: 'United Parcel Service',
+    companyName: 'United Parcel Service',
     location: 'Agbani Road',
     logo: logistics3,
   },
   {
-    countryName: 'United Parcel Service',
+    companyName: 'United Parcel Service',
     location: 'Agbani Road',
     logo: logistics2,
   },
   {
-    countryName: 'United Parcel Service',
+    companyName: 'United Parcel Service',
     location: 'Agbani Road',
     logo: logistics2,
   },
   {
-    countryName: 'United Parcel Service',
+    companyName: 'United Parcel Service',
     location: 'Agbani Road',
     logo: logistics4,
   },
   {
-    countryName: 'United Parcel Service',
+    companyName: 'United Parcel Service',
     location: 'Agbani Road',
     logo: logistics3,
   },

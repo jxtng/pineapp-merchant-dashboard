@@ -150,7 +150,7 @@ const Table: React.FC<TableProps> = ({
         </div>
       </div>
 
-      {totalPages > 1 && ((data?.length >= 20 && page === 0) || page > 0) && (
+      {data?.length > 0 && (
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       )}
     </>

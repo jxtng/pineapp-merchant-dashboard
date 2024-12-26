@@ -13,6 +13,7 @@ import useInventoryQueries, {
   useGetInventories,
 } from "@/src/hooks/dashboardQueries/inventoryQueries";
 import ActionDropdown from "../dropdown/actionDropdown";
+import toast from "react-hot-toast";
 
 function StockManager() {
   // State hooks
@@ -26,16 +27,18 @@ function StockManager() {
   // Fetching inventory data
   const allInventories = useGetInventories(page + 1);
   const products = allInventories?.data?.inventory;
-  const { deleteInventory } = useInventoryQueries();
+  const { deleteInventory, updateInventory, setInventory_id } =
+    useInventoryQueries();
 
   // Filtering products based on filterOption and searchKeyword
   const filteredProducts = products?.filter((list: any) => {
     const matchesStatus =
       filterOption === "All" ||
       filterOption === "" ||
-      list?.category?.some(
-        (cat: any) => cat.name.toLowerCase() === filterOption.toLowerCase()
-      );
+      (filterOption === "available" && list.availability) ||
+      (filterOption === "lowStock" && list.inventory <= 10) ||
+      (filterOption === "outOfStock" && !list.availability) ||
+      list.category.some((cat: any) => cat.name === filterOption);
 
     const matchesSearch =
       list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
@@ -54,7 +57,11 @@ function StockManager() {
       Cell: (row: any) => (
         <div className="p-4 rounded-md bg-white">
           <Image
-            src={row?.image ?? "/images/shopping-bag.jpg"}
+            src={
+              row?.image && row.image !== ""
+                ? row.image
+                : "/images/shopping-bag.png"
+            }
             width={28}
             height={28}
             alt=""
@@ -86,7 +93,9 @@ function StockManager() {
       accessor: "category",
       Cell: (row: any) => (
         <p className="truncate max-w-[15rem]">
-          {row?.category?.map((item: any) => item.name)?.join(", ")}
+          {row?.category?.length > 0
+            ? row.category.map((item: any) => item.name).join(", ")
+            : "None"}
         </p>
       ),
     },
@@ -113,11 +122,19 @@ function StockManager() {
       accessor: "availability",
       Cell: (row: any) => (
         <>
-          {row.availability ? (
-            <p className=" text-[#008B4D] font-normal ">In Stock</p>
+          {row.inventory === 0 ? (
+            <p className="text-red-500 font-normal">Out of Stock</p>
+          ) : row.inventory < 10 ? (
+            <p className="text-[#FF7043] font-normal">Low Stock</p>
           ) : (
-            <p className=" text-red-500 font-normal ">Out of Stock</p>
-          )}{" "}
+            <p
+              className={`font-normal ${
+                row.availability ? "text-[#008B4D]" : "text-red-500"
+              }`}
+            >
+              {row.availability ? "In Stock" : "Out of Stock"}
+            </p>
+          )}
         </>
       ),
     },
@@ -127,13 +144,13 @@ function StockManager() {
       Cell: (row: any) => (
         <ActionDropdown
           options={[
-            {
-              label: "Edit Product Item",
-              icon: <FaPen />,
-              onClick: () => {
-                // Handle edit action
-              },
-            },
+            // {
+            //   label: "Edit Product Item",
+            //   icon: <FaPen />,
+            //   onClick: () => {
+            //     setSelected(row);
+            //   },
+            // },
             {
               label: row.availability ? "Deactivate" : "Activate",
               icon: row.availability ? (
@@ -142,7 +159,20 @@ function StockManager() {
                 <TbHomeCheck className="text-mid-green" />
               ),
               onClick: () => {
-                // Handle activate/deactivate action
+                setInventory_id(row._id);
+
+                const updatedInventory = {
+                  ...row,
+                  id: row._id,
+                  category: row.category.map((cat: any) => cat._id),
+                  availability: !row.availability,
+                };
+
+                updateInventory.mutate(updatedInventory, {
+                  onSuccess: () => {
+                    toast.success("Product item updated successfully");
+                  },
+                });
               },
             },
             {
@@ -175,7 +205,6 @@ function StockManager() {
 
   return (
     <div>
-      {/* Stock Manager Layout */}
       <StockMangerLayout
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}
@@ -195,8 +224,12 @@ function StockManager() {
           handleRowSelect={handleRowSelect}
           page={page}
           setPage={setPage}
-          totalPages={Math.ceil(products?.length / 10) ?? 0} // Use mock data for testing
-          // totalPages={Math.ceil(allInventories?.data?.meta?.total / allInventories?.data?.meta?.limit) ?? 0} // Uncomment for actual data
+          totalPages={
+            Math.ceil(
+              allInventories?.data?.meta?.total /
+                allInventories?.data?.meta?.limit
+            ) ?? 0
+          }
         />
       </StockMangerLayout>
     </div>

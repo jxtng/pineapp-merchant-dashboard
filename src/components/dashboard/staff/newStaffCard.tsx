@@ -41,16 +41,20 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
     name: data?.staff?.user?.name ?? "",
     phone_number: data?.staff?.user?.phone_number ?? "",
     email: data?.staff?.user?.email ?? "",
-    salary: data?.staff?.salary ?? null,
+    salary: data?.staff?.salary ?? 1,
     details: data?.staff?.details ?? "",
     role: data?.staff?.role ?? "",
     shifts: data?.staff?.shifts ?? [{ day: "", start_time: "", end_time: "" }],
     address: data?.staff?.user?.address ?? "",
     image: data?.staff?.user?.image ?? "",
+    image_key: data?.staff?.user?.image_key ?? "",
     account_details: data?.staff?.account_details ?? {
       account_name: "",
       account_number: "",
-      bank: null,
+      bank: {
+        name: "",
+        code: "",
+      },
     },
   };
   const formik = useFormik({
@@ -87,9 +91,12 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
         image: base64Image as string,
         salary: Number(values.salary),
       };
-      // console.log({ newData });
-      // Uncomment this part when you're done so that you can create new staff
-      createStaff.mutate(newData);
+      createStaff.mutate(newData, {
+        onSuccess: () => {
+          setOpensideBar(false);
+          formik.resetForm();
+        },
+      });
     }
   };
 
@@ -133,6 +140,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
         }
       );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formik.values.account_details]);
 
   const getFilteredShiftDate = (currentIndex: number) => {
@@ -308,7 +316,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                           }}
                         </Field>
 
-                        <Field name={`shifts.${index}.day`}>
+                        {/* <Field name={`shifts.${index}.day`}>
                           {({ field, meta }: FieldProps) => {
                             return (
                               <Select
@@ -330,7 +338,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                               />
                             );
                           }}
-                        </Field>
+                        </Field> */}
                       </div>
 
                       <div className="flex gap-5 items-center">
@@ -340,7 +348,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                               <PrimaryInput
                                 type="time"
                                 placeholder="00:00"
-                                label="Shift Start Timing"
+                                label="Shift Start Time"
                                 suffix={stIcons["clockIcon"]()}
                                 variant="plain"
                                 {...field}
@@ -358,7 +366,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                               <PrimaryInput
                                 type="time"
                                 placeholder="00:00"
-                                label="Shift End Timing"
+                                label="Shift End Time"
                                 suffix={stIcons["clockIcon"]()}
                                 variant="plain"
                                 {...field}

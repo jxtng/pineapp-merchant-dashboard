@@ -6,13 +6,13 @@ import successCheckImage from "@/src/assets/successCheckImage.png"
 type Props = {
   isOpen: boolean;
   onClose: () => void;
-  countryName: string;
+  companyName: string;
 };
 
 export default function SubscribeModal({
   isOpen,
   onClose,
-  countryName,
+  companyName,
 }: Props) {
   if (!isOpen) return null;
 
@@ -57,7 +57,7 @@ export default function SubscribeModal({
 
         {/* Country Name with Logistics */}
         <p className="text-gray-600 text-sm text-[#008B4D]">
-          Contact {countryName} Logistics!
+          Contact {companyName} Logistics!
         </p>
       </div>
     </div>
@@ -87,7 +87,7 @@ export function ParentComponent({}: ParentProps) {
       <SubscribeModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        countryName="Nigeria" // Pass the country name here
+        companyName="Nigeria" // Pass the country name here
       />
     </div>
   );

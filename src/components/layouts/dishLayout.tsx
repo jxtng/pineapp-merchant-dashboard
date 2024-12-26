@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode } from "react";
 
 interface DishLayoutProps {
   children?: ReactNode;
@@ -16,23 +16,25 @@ const DishLayout: React.FC<DishLayoutProps> = ({
   text,
 }) => {
   return (
-    <div className="p-4 w-full border-[0.5px] font-manrope border-r-[#3D4142] border-r-[12px] border-[#008B4D] bg-[#fff] rounded-md">
+    <div className="px-7 py-2 w-full border-[0.5px] font-manrope border-mid-green bg-white rounded-md">
       <div className="flex flex-row items-start justify-between my-4">
         <p
-          className={`text-[25px] ${
-            textColor ?? 'text-[#333333]'
-          } font-[500] text-start leading-[37.5px]`}
+          className={`text-2xl ${
+            textColor ?? "text-black"
+          } font-medium text-start`}
         >
           {title}
         </p>
         <button
-          className={`font-[400] justify-end flex flex-col text-[16px] decoration-[#008B4D] leeading-[21px] ${
-            buttonColor ?? 'text-[#008B4D]'
+          type="button"
+          className={`font-normal justify-end flex flex-col text-base decoration-mid-green ${
+            buttonColor ?? "text-mid-green"
           } text-end`}
         >
           {text}
         </button>
       </div>
+
       <div className="w-full">{children}</div>
     </div>
   );

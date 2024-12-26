@@ -11,6 +11,7 @@ const InvoiceCard = ({
   data: Record<string, any>;
   onClick?: () => void;
 }) => {
+
   return (
     <div
       onClick={() => (onClick ? onClick() : null)}
@@ -24,10 +25,10 @@ const InvoiceCard = ({
         )}
       >
         <span className="font-semibold truncate">
-          EF13425698790 - {data?.name}
+          {data?.invoiceId} - <span className='font-light'>{data?.customerName}</span>
         </span>
-        <span className="text-sm font-medium">C-TTIN - {data?.tin}</span>
-        <span className="text-xs">19th June 2024</span>
+        {/* <span className="text-sm font-medium font-light">C-TTIN - {data?.invoiceSource}</span> */}
+        <span className="text-xs font-light py-2">{data?.invoiceDate}</span> 
       </div>
     </div>
   );

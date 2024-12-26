@@ -1,11 +1,11 @@
-import Table from '@/src/components/table/Table';
-import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
-import { classNames } from '@/src/utils/function';
-import Image from 'next/image';
-import { FaPen } from 'react-icons/fa';
-import Spinner from '../../spinner';
-import { isEmpty } from 'lodash';
-import { useState } from 'react';
+import Table from "@/src/components/table/Table";
+import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
+import { classNames } from "@/src/utils/function";
+import Image from "next/image";
+import { FaPen, FaSave } from "react-icons/fa";
+import Spinner from "../../spinner";
+import { isEmpty } from "lodash";
+import { useState } from "react";
 
 const AttendanceView = ({
   allStaff,
@@ -17,39 +17,51 @@ const AttendanceView = ({
   setPage: (x: number) => void;
 }) => {
   const [selected, setSelected] = useState<Record<string, any> | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [newStatus, setNewStatus] = useState<string>("");
 
   const { staffLeaveStatus, recordStaffAttendance } = useStaff();
   const { data, isLoading, isFetching } = allStaff;
 
   const handleRowSelect = (selectedRows: any[]) => {
-    console.log('Selected rows:', selectedRows);
+    console.log("Selected rows:", selectedRows);
   };
   const handleClick = (row: any, status: string) => {
     setSelected(row);
-    if (status === 'absent' || status === 'present' || status === 'late')
+    if (status === "absent" || status === "present" || status === "late")
       recordStaffAttendance.mutateAsync({
         staffId: row._id,
         status: status.toLocaleUpperCase(),
       });
 
-    if (status === 'leave')
+    if (status === "leave")
       staffLeaveStatus.mutateAsync({
         staffId: row._id,
         isOnLeave: !row.is_on_Leave,
       });
   };
 
+  const handleEditClick = (row: any) => {
+    setEditing(row._id);
+    setNewStatus(row.attendance?.status?.toLocaleLowerCase() || "");
+  };
+
+  const handleSaveClick = (row: any) => {
+    handleClick(row, newStatus);
+    setEditing(null);
+  };
+
   const columns = [
     {
-      Header: 'ID',
-      accessor: 'id',
+      Header: "ID",
+      accessor: "id",
       Cell: (row: any) => (
         <span className="block max-w-[100px] truncate">#{row._id}</span>
       ),
     },
     {
-      Header: 'Name',
-      accessor: 'name',
+      Header: "Name",
+      accessor: "name",
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
           <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-[#333333] overflow-hidden">
@@ -69,22 +81,22 @@ const AttendanceView = ({
       ),
     },
     {
-      Header: 'Trainings',
-      accessor: 'schedule',
+      Header: "Trainings",
+      accessor: "schedule",
     },
     {
-      Header: 'Status',
-      accessor: 'status',
+      Header: "Status",
+      accessor: "status",
       Cell: (row: any) => {
         const today = new Date(); // Gets the current date
         today.setHours(0, 0, 0, 0);
 
         const attendanceStatus = row?.is_on_Leave
-          ? 'on leave'
+          ? "on leave"
           : !isEmpty(row.attendance) &&
             new Date(row.attendance?.date) > new Date(today)
           ? row?.attendance?.status?.toLocaleLowerCase()
-          : '';
+          : "";
 
         return (
           <div className="flex justify-end gap-2.5 font-poppins font-medium">
@@ -92,21 +104,51 @@ const AttendanceView = ({
             (recordStaffAttendance.isPending || staffLeaveStatus.isPending) ? (
               <Spinner />
             ) : attendanceStatus ? (
-              <button
-                className={classNames(
-                  attendanceStatus === 'present'
-                    ? 'bg-[#008B4D]'
-                    : attendanceStatus === 'absent'
-                    ? 'bg-[#E70000]'
-                    : attendanceStatus === 'late'
-                    ? 'bg-yellowOrange'
-                    : 'bg-[#292C2D]',
-                  'text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]'
-                )}
-              >
-                <span className="capitalize">{attendanceStatus}</span>
-                <FaPen />
-              </button>
+              editing === row._id ? (
+                <>
+                  <select
+                    title="Status"
+                    value={newStatus}
+                    onChange={(e) => setNewStatus(e.target.value)}
+                    className="text-xs py-2.5 px-[1.3125rem] rounded-[0.4675rem] capitalize cursor-pointer"
+                  >
+                    {statuses.map((status) => (
+                      <option
+                        key={status}
+                        value={status}
+                        className="capitalize cursor-pointer"
+                      >
+                        {status}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    title="Save"
+                    onClick={() => handleSaveClick(row)}
+                    className="bg-[#008B4D] text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
+                  >
+                    <FaSave />
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={() => handleEditClick(row)}
+                  className={classNames(
+                    attendanceStatus === "present"
+                      ? "bg-[#008B4D]"
+                      : attendanceStatus === "absent"
+                      ? "bg-[#E70000]"
+                      : attendanceStatus === "late"
+                      ? "bg-yellowOrange"
+                      : "bg-[#292C2D]",
+                    "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
+                  )}
+                >
+                  <span className="capitalize">{attendanceStatus}</span>
+                  <FaPen />
+                </button>
+              )
             ) : (
               <>
                 {statuses.map((item) => (
@@ -114,14 +156,14 @@ const AttendanceView = ({
                     key={item}
                     onClick={() => handleClick(row, item)}
                     className={classNames(
-                      item === 'present'
-                        ? 'bg-[#008B4D]'
-                        : item === 'absent'
-                        ? 'bg-[#E70000]'
-                        : item === 'late'
-                        ? 'bg-yellowOrange'
-                        : 'bg-[#292C2D]',
-                      'text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]'
+                      item === "present"
+                        ? "bg-[#008B4D]"
+                        : item === "absent"
+                        ? "bg-[#E70000]"
+                        : item === "late"
+                        ? "bg-yellowOrange"
+                        : "bg-[#292C2D]",
+                      "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
                     )}
                   >
                     <span className="capitalize">{item}</span>
@@ -137,7 +179,7 @@ const AttendanceView = ({
   return (
     <div>
       <Table
-        headerClasses={'bg-transparent text-black'}
+        headerClasses={"bg-transparent text-black"}
         columns={columns}
         data={data?.staffs}
         selectableRows
@@ -156,4 +198,4 @@ const AttendanceView = ({
 };
 
 export default AttendanceView;
-const statuses = ['present', 'absent', 'late', 'leave'];
+const statuses = ["present", "absent", "late", "leave"];

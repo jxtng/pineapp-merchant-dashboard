@@ -1,11 +1,19 @@
-import Image from "next/image";
-import EmptyImg from "@/src/assets/empty.png";
+import { EmptyRecordIcon } from "./SVGAssets";
 
-const Empty = () => {
+interface EmptyProps {
+  title?: string;
+  description?: string;
+}
+
+const Empty = ({
+  title = "No records found",
+  description = "There are no records to display at the moment.",
+}: EmptyProps) => {
   return (
-    <div className="text-center space-y-5 w-full relative mx-auto py-20 bg-yellow/5">
-      <Image src={EmptyImg} alt="EMpty icon" className="mx-auto size-20" />
-      <p>No records found</p>
+    <div className="text-center space-y-2 w-full relative mx-auto py-20 bg-white">
+      <EmptyRecordIcon className="mx-auto size-60 max-w-full" />
+      <p className="text-md font-semibold">{title}</p>
+      <p className="text-sm text-mid-green font-normal">{description}</p>
     </div>
   );
 };

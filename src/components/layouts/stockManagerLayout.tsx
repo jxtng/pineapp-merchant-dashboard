@@ -13,8 +13,9 @@ import {
 } from "../updateCards.tsx/inventoryCards";
 import SidebarOptions from "./sidebarOptions";
 import { DashboardCard } from "../statCards/dashboardCard";
-import { inventorySummaryCardValues } from "@/src/mocks";
-import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
+import useInventoryQueries, {
+  useGetInventories,
+} from "@/src/hooks/dashboardQueries/inventoryQueries";
 
 type HeaderProps = {
   setFilterOption: (option: any) => void;
@@ -36,7 +37,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 
   children,
   filterOption,
-  total = "20, 234",
+  total,
   selected,
   setSelected,
   selectedCategory,
@@ -47,26 +48,63 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
 
-  // Mock data for summary card values
-  const summaryCardValues = inventorySummaryCardValues;
-
-  // Mock data for allCategories
-  const { allCategories } = useInventoryQueries();
+  const { allCategories, inventorySummary } = useInventoryQueries();
   const [categoryItem, setCategoryItem] = useState(allCategories);
+
+  const allInventories = useGetInventories(1);
+  const products = allInventories?.data?.inventory;
+
+  const calculateItemsInCategory = (categoryName: string) => {
+    return products?.filter((product: any) =>
+      product.category.some((cat: any) => cat.name === categoryName)
+    ).length;
+  };
+
+  const summaryCardValues = [
+    {
+      title: "In Stock",
+      value: inventorySummary.data?.summary?.in_stock || 0,
+      icon: "/icons/dinner-table-icon.svg",
+      cta: "View Details",
+    },
+    {
+      title: "Low Stock",
+      value: inventorySummary.data?.summary?.low_stock || 0,
+      icon: "/icons/dinner-table-icon.svg",
+      cta: "View Details",
+    },
+    {
+      title: "No Stock",
+      value: inventorySummary.data?.summary?.no_stock || 0,
+      icon: "/icons/dinner-table-icon.svg",
+      cta: "View Details",
+    },
+    {
+      title: "Inventory Value",
+      value: inventorySummary.data?.summary?.inventory_value || 0,
+      icon: "/icons/cash-icon.svg",
+      cta: "View Details",
+    },
+  ];
 
   return (
     <div className="w-full font-poppins">
       {/* Summary cards section */}
       <div className="flex gap-7 items-center flex-wrap pt-6 pb-12">
-        {summaryCardValues.map((values, i) => (
-          <DashboardCard
-            key={i}
-            title={values.title}
-            value={values.value}
-            icon={values.icon}
-            cta={values.cta}
-          />
-        ))}
+        {summaryCardValues.map(
+          (
+            values: { title: string; value: number; icon: string; cta: string },
+            i: number
+          ) => (
+            <DashboardCard
+              key={i}
+              title={values.title}
+              value={values.value}
+              icon={values.icon}
+              cta={values.cta}
+            />
+          )
+        )}
       </div>
 
       {/* Categories header and Add New Category button */}
@@ -107,6 +145,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
         </button>
 
         {allCategories?.data?.map((category: any) => {
+          const itemCount = calculateItemsInCategory(category.name);
           return (
             <button
               type="button"
@@ -116,11 +155,11 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             >
               <NewCategoryCard
                 editClick={() => {
-                  setSelectedCategory(category);
+                  setSelectedCategory(category.name);
                   setOpenSidebar(true);
                 }}
                 icon={category.icon || "/icons/pizza.svg"}
-                desc={`Tax Percent: ${category.tax_percentage}%`}
+                desc={`Total Items: ${itemCount}`}
                 status={true}
                 name={category.name}
                 cat_id={category._id}
@@ -139,16 +178,16 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 
         <div className="flex flex-row flex-wrap w-auto justify-end gap-3">
           <div className="w-full lg:w-fit">
-            <PrimaryButton
+            {/* <PrimaryButton
               variant="transparent"
-              // onClick={() => {
-              //   setSidebarChildren(<InventoryCards />);
-              //   setSidebarTitle("Add New Stock Items");
-              //   setOpenSidebar(true);
-              // }}
+              onClick={() => {
+                setSidebarChildren(<InventoryCards />);
+                setSidebarTitle("Add New Stock Items");
+                setOpenSidebar(true);
+              }}
             >
               Upload Inventory
-            </PrimaryButton>
+            </PrimaryButton> */}
           </div>
 
           <div className="w-full lg:w-fit">
@@ -169,7 +208,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
       {/* Filter and search section */}
       <div className="flex  lg:mb-[40px]  w-full flex-col lg:flex-row items-center gap-6 justify-between ">
         <div className="flex flex-row w-full  whitespace-nowrap items-start justify-center">
-          <div className="flex flex-wrap w-full items-center">
+          <div className="flex flex-wrap w-full items-center gap-y-4">
             <button
               type="button"
               className={`font-medium px-5 py-3.5 text-base capitalize border-b rounded-[10px] transition-colors duration-300 ${
@@ -232,12 +271,9 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                   { label: "Available (In Stock)", value: "available" },
                   { label: "Low Stock", value: "lowStock" },
                   { label: "Out of Stock", value: "outOfStock" },
-                  { label: "Sort By Category", value: "category" },
-                  { label: "Sort By Quantity", value: "price" },
-                  { label: "Sort Alphabetically", value: "alphabetical" },
                 ]}
                 name="filter"
-                onSelect={(option: { label: string; value: boolean }) => {
+                onSelect={(option: { label: string; value: string }) => {
                   setFilterOption(option.value);
                 }}
               />

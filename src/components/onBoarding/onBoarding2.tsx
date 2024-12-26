@@ -85,7 +85,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
   }, [values.account_details, setFieldValue, setFieldError, bankFetchedArray]);
 
   return (
-    <div className="flex font-manrope flex-col justify-start items-start w-full h-auto overflow-y-auto no-scrollbar">
+    <div className="flex my-4 font-manrope flex-col justify-start items-start w-full h-auto overflow-y-auto no-scrollbar">
       <div className="flex p-3 flex-col h-full items-start justify-start w-full  ">
         <p className="w-full text-start items-start my-3 font-manrope font-bold text-[#050404] text-[20px] leading-[27.31px]">
           Business Account Details
@@ -96,21 +96,21 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               {values.account_details.map((bank, index) => (
                 <div key={index} className="grid w-full lg:grid-cols-2 gap-3">
                   <div className="w-full flex-col flex">
-                    {/* <PrimaryInput
+                    <PrimaryInput
                       size="lg"
                       type="text"
                       value={bank?.account_name}
-                      disabled={true}
+                      disabled={false}
                       variant="coloured"
                       label="Account Name"
                       placeholder="Enter Account Name"
                       name={`account_details.${index}.account_name`}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                    /> */}
+                    />
                     {bank.account_name && (
                       <p className="text-xl font-semibold mt-5">
-                        {bank.account_name}
+                        {/* {bank.account_name} */}
                       </p>
                     )}
                     {bankDetails?.isPending && <Spinner />}

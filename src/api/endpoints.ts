@@ -97,6 +97,8 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/inventory`,
     UPDATE_INVENTORY_ITEM: (merchant_id: string, inventory_id: string) =>
       `/merchants/${merchant_id}/inventory/${inventory_id}`,
+    GET_INVENTORY_SUMMARY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/inventory/summary`,
 
     DELETE_INVENTORY_ITEM: ({
       merchant_id,
@@ -105,7 +107,8 @@ export const APIEndpoints = {
       merchant_id: string;
       inventory_id: string;
     }) => `/merchants/${merchant_id}/inventory/${inventory_id}`,
-    CATEGORY: "/merchants/category",
+    CATEGORY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/inventory/category`,
     CREATE_CATEGORY: (merchant_id: string) =>
       `/merchants/${merchant_id}/inventory/category`,
     UPDATE_CATEGORY: (merchant_id: string, cat_id: string) =>

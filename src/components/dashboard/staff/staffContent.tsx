@@ -56,7 +56,7 @@ const StaffContent = () => {
 
       <section>
         <div className="flex max-md:flex-col md:items-center md:justify-between gap-8 mt-10">
-          <div className="flex max-md:flex-col flex-1 md:items-center">
+          <div className="flex max-md:flex-col flex-1 md:items-center justify-between">
             <p className="text-[1.5625rem] flex gap-2 items-center leading-[37px] whitespace-nowrap font-semibold mr-4">
               Total Staffs:{" "}
               <span className="font-extrabold text-green">
@@ -77,10 +77,7 @@ const StaffContent = () => {
           </div>
 
           <div
-            className={classNames(
-              activeView === "staffManagement" ? "max-w-[34.125rem]" : "",
-              "flex items-center gap-3 flex-1 "
-            )}
+            className={classNames("flex items-center gap-3 flex-1 justify-end")}
           >
             {activeView === "staffManagement" && (
               <PrimaryButton
@@ -90,8 +87,9 @@ const StaffContent = () => {
               >
                 Pay Salary
               </PrimaryButton>
-            )}{" "}
-            {activeView === "staffAttendance" && (
+            )}
+
+            {/* {activeView === "staffAttendance" && (
               <div className="w-full flex justify-end">
                 <PrimaryDatePicker
                   className="relative h-12 whitespace-nowrap font-poppins"
@@ -99,9 +97,10 @@ const StaffContent = () => {
                   setSelected={setDate}
                 />
               </div>
-            )}
+            )} */}
+
             <PrimaryButton
-              className="h-12 whitespace-nowrap"
+              className="h-12 whitespace-nowrap max-w-60"
               onClick={() => setOpensideBar(true)}
             >
               Add New Staff

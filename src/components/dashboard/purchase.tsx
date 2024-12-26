@@ -1,6 +1,6 @@
 "use client";
 
-import downloadICon from "@/src/assets/dashboardIcons/download-circle.svg";
+import { PiHandCoinsFill } from "react-icons/pi";
 import foodIcon from "@/src/assets/dashboardIcons/food.svg";
 import { useGetInvoices } from "@/src/hooks/dashboardQueries/invoiceQueries";
 import { useGetMerchantTaxSummary } from "@/src/hooks/dashboardQueries/useMerchantTax";
@@ -14,59 +14,82 @@ import Select from "../select/select";
 import { ChairmanStatCard, TaxAction } from "../statCards/card";
 import Pagination from "../table/Pagination";
 import Table from "../table/Table";
-type Props = {};
+import { DashboardCard } from "../statCards/dashboardCard";
 
-function Purchase({}: Props) {
+function Purchase() {
   const { purchaseCardData, taxSummary } = useGetMerchantTaxSummary();
 
   return (
-    <article className="flex-col flex gap-3 w-full">
-      <TaxAction />
-      <section className="sm:grid-cols-2 w-full   lg:grid-cols-2 gap-8 flex-wrap grid">
+    <article className="flex-col flex gap-6 w-full">
+      <div className="w-full md:max-w-64">
+        <Select
+          variant="plain"
+          placeholder="Today"
+          options={[
+            { label: "Today", value: "today" },
+            { label: "Yesterday", value: "yesterday" },
+            { label: "Last week", value: "last week" },
+            { label: "Last month", value: "last month" },
+          ]}
+          name="filter"
+          buttonClasses="!py-3.5"
+        />
+      </div>
+
+      <TaxAction type="walletOverview" />
+
+      <section className="flex gap-8 flex-wrap">
         {/* stat card view */}
         {purchaseCardData.map((values, i) => {
-          // console.log(values);
           return (
-            <ChairmanStatCard
-              barColor="green"
+            <DashboardCard
+              title={values.tag}
+              value={values.amount}
               key={i}
-              color="bg-[#1C6B33]/[5%]"
-              amount={values.amount}
-              currency=""
-              date={values.date}
-              icon={downloadICon}
-              styles="w-full h-[180px]"
-              uData={values.uData}
-              tag={values.tag}
-              xLabels={values.xLabels}
-              tagColor="text-[#008B4D]"
-              amountColor="text-[#000000]"
-              dateColor="text-[#fff]"
+              cta={
+                values.status === "pending" && (
+                  <button
+                    type="button"
+                    className="flex items-center gap-1 bg-light-green/10 rounded-md py-1.5 px-5 md:px-10 text-xs whitespace-nowrap"
+                  >
+                    <PiHandCoinsFill className="text-mid-green" />
+                    Pay Now
+                  </button>
+                )
+              }
+              graphColor="green"
+              status={values.status as "pending" | "paid"}
             />
           );
         })}
-
-        {/* stat card view */}
       </section>
-      <section className="flex-col flex gap-12">
-        <div className="flex  w-full  justify-between items-start">
-          <p className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]">
-            Purchase Tax History
-          </p>
+
+      <section className="space-y-6 mt-10 text-lg font-medium">
+        <div className="flex w-full justify-between items-start">
+          <p className="">Purchase Tax Transaction History</p>
           <Link
             href="/merchant/purchase/history"
-            className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]"
+            className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
           >
             View All
           </Link>
-        </div>{" "}
+        </div>
+
+        <div className="flex w-full justify-between items-start">
+          <p className="">VAT Transaction History</p>
+          <Link
+            href="/merchant/purchase/history"
+            className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
+          >
+            View All
+          </Link>
+        </div>
+
         <div className="flex  w-full  justify-between items-start">
-          <p className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]">
-            Staff Salary
-          </p>
+          <p className="">PAYE History</p>
           <Link
             href="/merchant/purchase/staff"
-            className=" underline text-[25px] leading-[37.5px] font-medium text-[#008B4D]"
+            className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
           >
             View All
           </Link>

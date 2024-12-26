@@ -2,7 +2,6 @@
 import { addCommasToNumber, classNames } from "@/src/utils/function";
 import { useState } from "react";
 import { PrimaryButton } from "@/src/components/button/button";
-
 import { useModal } from "@/src/components/modals/modal";
 import { FaAngleDown } from "react-icons/fa6";
 import PaySalaryTable from "@/src/components/dashboard/staff/paySalary";
@@ -15,6 +14,7 @@ const SalaryPaymentContent = () => {
   const [page, setPage] = useState<number>(0);
   const [successText, setSuccessText] = useState("");
   const [inputValue, setInputValue] = useState("");
+  const [filter, setFilter] = useState<string>("all");
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { data, isLoading, isFetching } = useGetStaff(
     page + 1,
@@ -51,6 +51,19 @@ const SalaryPaymentContent = () => {
     }
   };
 
+  const filteredData = data?.staffs.filter((staff: any) => {
+    if (filter === "all") return true;
+    if (filter === "paid") return staff.payments !== null;
+    if (filter === "unpaid") return staff.payments === null;
+  });
+
+  const totalSalaryPayout = data?.staffs.reduce((acc: number, staff: any) => {
+    if (staff.payments !== null) {
+      return acc + staff.salary;
+    }
+    return acc;
+  }, 0);
+
   return (
     <article>
       <section>
@@ -58,10 +71,10 @@ const SalaryPaymentContent = () => {
           <h2 className="text-[#333333] font-medium font-poppins text-[1.5625rem] leading-[2.3438rem]">
             Pay Salary
           </h2>
-          <div className="relative text-[0.8594rem] leading-[20.62px] w-max border border-[#008B4D] flex items-center h-[2.0625rem] px-[1.1894rem] text-[#008B4D] rounded-[0.4012rem] mt-4 font-medium font-poppins">
+          {/* <div className="relative text-[0.8594rem] leading-[20.62px] w-max border border-[#008B4D] flex items-center h-[2.0625rem] px-[1.1894rem] text-[#008B4D] rounded-[0.4012rem] mt-4 font-medium font-poppins">
             <span className="pr-6">Month</span>
             <FaAngleDown className="absolute right-2 top-1/2 -translate-y-1/2" />
-          </div>
+          </div> */}
         </div>
 
         <div className="flex max-md:flex-col md:items-center md:justify-between gap-8 mt-10">
@@ -78,7 +91,9 @@ const SalaryPaymentContent = () => {
 
               <span className="text-lg font-semibold mr-4">
                 Total Salary Payout:
-                <span className="font-extrabold text-mid-green">#500,000</span>
+                <span className="font-extrabold text-mid-green">
+                  ₦{addCommasToNumber(totalSalaryPayout)}
+                </span>
               </span>
             </div>
           </div>
@@ -103,22 +118,26 @@ const SalaryPaymentContent = () => {
 
           <div className="flex-shrink-0">
             <Select
-              name="merchant"
+              name="filter"
               placeholder="Filter By"
               variant="plain"
               options={[
-                { label: "Active", value: "active" },
-                { label: "Deactivated", value: "deactivated" },
+                { label: "All", value: "all" },
+                { label: "Paid", value: "paid" },
+                { label: "Unpaid", value: "unpaid" },
               ]}
+              onSelect={(option: { label: string; value: string }) =>
+                setFilter(option.value)
+              }
             />
           </div>
 
-          <button
+          {/* <button
             type="button"
             className="underline text-mid-green underline-offset-2 font-medium whitespace-nowrap"
           >
             View Staff Salary History
-          </button>
+          </button> */}
         </div>
 
         {isLoading ? (
@@ -127,7 +146,7 @@ const SalaryPaymentContent = () => {
           </div>
         ) : (
           <PaySalaryTable
-            data={data?.staffs || []}
+            data={filteredData || []}
             successText={successText}
             setSuccessText={setSuccessText}
             page={page}
