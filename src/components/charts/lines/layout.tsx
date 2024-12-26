@@ -14,7 +14,7 @@ type Props = {
   legends?: ReactNode;
   activeGraph?: string;
   setActiveGraph?: (x: string) => void;
-  data: Record<string, any>;
+  data?: Record<string, any>;
 };
 
 type RadioButtonProps = {
@@ -46,32 +46,28 @@ function LineChartlayout({
     "png"
   );
 
-  const handleDownload = () => {
-    if (chartRef.current === null) {
-      return;
-    }
-
-    setIsLoading(true);
-    toPng(chartRef.current)
-      .then((dataUrl) => {
-        const link = document.createElement("a");
-        link.download = "chart.png";
-        link.href = dataUrl;
-        link.click();
-        toast.success("Your download should start now!");
-      })
-      .catch((err) => {
-        console.error("Failed to download image", err);
-        toast.error("Failed to download image");
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
-  };
-
-  const handleDownloadData = (format: "json" | "csv" | "png") => {
+  const handleDownload = (format: "json" | "csv" | "png") => {
     if (format === "png") {
-      handleDownload();
+      if (chartRef.current === null) {
+        return;
+      }
+
+      setIsLoading(true);
+      toPng(chartRef.current)
+        .then((dataUrl) => {
+          const link = document.createElement("a");
+          link.download = "chart.png";
+          link.href = dataUrl;
+          link.click();
+          toast.success("Your download should start now!");
+        })
+        .catch((err) => {
+          console.error("Failed to download image", err);
+          toast.error("Failed to download image");
+        })
+        .finally(() => {
+          setIsLoading(false);
+        });
       return;
     }
 
@@ -144,32 +140,34 @@ function LineChartlayout({
           </PlainButton>
           <PrimaryButton
             variant="transparent"
-            onClick={() => handleDownloadData(downloadFormat)}
+            onClick={() => handleDownload(downloadFormat)}
             disabled={isLoading}
           >
             {isLoading ? "Downloading..." : "Download"}
           </PrimaryButton>
 
-          <div className="flex items-center gap-2">
-            <RadioButton
-              value="png"
-              checked={downloadFormat === "png"}
-              onChange={() => setDownloadFormat("png")}
-              label="PNG"
-            />
-            <RadioButton
-              value="json"
-              checked={downloadFormat === "json"}
-              onChange={() => setDownloadFormat("json")}
-              label="JSON"
-            />
-            <RadioButton
-              value="csv"
-              checked={downloadFormat === "csv"}
-              onChange={() => setDownloadFormat("csv")}
-              label="CSV"
-            />
-          </div>
+          {data && (
+            <div className="flex items-center gap-2">
+              <RadioButton
+                value="png"
+                checked={downloadFormat === "png"}
+                onChange={() => setDownloadFormat("png")}
+                label="PNG"
+              />
+              <RadioButton
+                value="json"
+                checked={downloadFormat === "json"}
+                onChange={() => setDownloadFormat("json")}
+                label="JSON"
+              />
+              <RadioButton
+                value="csv"
+                checked={downloadFormat === "csv"}
+                onChange={() => setDownloadFormat("csv")}
+                label="CSV"
+              />
+            </div>
+          )}
         </div>
       </div>
 
@@ -182,22 +180,24 @@ function LineChartlayout({
 
       {children}
 
-      <div className="absolute left-[-9999px] top-[-9999px]">
-        <div ref={chartRef}>
-          <div className="space-y-4 bg-white p-10 min-w-[1440px]">
-            <p className="text-2xl font-medium capitalize">
-              {activeGraph} Overview for {businessName}
-            </p>
-            {legends ?? (
-              <div className="flex gap-4 flex-row">
-                <LegendItem legendColor="bg-[#137C43]" text="Sales" />
-                <LegendItem legendColor="bg-[#756DCB]" text="Revenue" />
-              </div>
-            )}
-            {children}
+      {downloadFormat === "png" && (
+        <div className="absolute left-[-9999px] top-[-9999px]">
+          <div ref={chartRef}>
+            <div className="space-y-4 bg-white p-10 min-w-[1440px]">
+              <p className="text-2xl font-medium capitalize">
+                {activeGraph} Overview for {businessName}
+              </p>
+              {legends ?? (
+                <div className="flex gap-4 flex-row">
+                  <LegendItem legendColor="bg-[#137C43]" text="Sales" />
+                  <LegendItem legendColor="bg-[#756DCB]" text="Revenue" />
+                </div>
+              )}
+              {children}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
