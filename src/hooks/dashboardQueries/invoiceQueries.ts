@@ -36,7 +36,6 @@ export const useGetInvoiceSummary = () => {
         APIEndpoints.order.GET_INVOICE_SUMMARY(auth?.merchant)
       );
       return response.data;
-
     },
     placeholderData: keepPreviousData,
   });
