@@ -11,7 +11,6 @@ import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
 import { useRouter } from "next/navigation";
 import { DashboardCard } from "../statCards/dashboardCard";
-import { ChairmanStatCard } from "../statCards/card";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
@@ -128,6 +127,7 @@ export default function DashboardContent() {
           <LineChartlayout
             activeGraph={activeGraph}
             setActiveGraph={setActiveGraph}
+            data={data?.overview}
           >
             <GridLinesChart
               data={data?.overview}

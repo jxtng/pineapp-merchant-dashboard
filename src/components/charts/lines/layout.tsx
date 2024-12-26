@@ -6,6 +6,7 @@ import LegendItem from "./LegendItem";
 import toast from "react-hot-toast";
 import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
+import { saveAs } from "file-saver";
 
 type Props = {
   children?: ReactNode;
@@ -13,7 +14,22 @@ type Props = {
   legends?: ReactNode;
   activeGraph?: string;
   setActiveGraph?: (x: string) => void;
+  data: Record<string, any>;
 };
+
+type RadioButtonProps = {
+  value: "json" | "csv" | "png";
+  checked: boolean;
+  onChange: () => void;
+  label: string;
+};
+
+const RadioButton = ({ value, checked, onChange, label }: RadioButtonProps) => (
+  <label className="flex items-center gap-1 text-sm cursor-pointer">
+    <input type="radio" value={value} checked={checked} onChange={onChange} />
+    {label}
+  </label>
+);
 
 function LineChartlayout({
   children,
@@ -21,10 +37,14 @@ function LineChartlayout({
   legends,
   activeGraph,
   setActiveGraph,
+  data,
 }: Props) {
   const chartRef = useRef<HTMLDivElement>(null);
   const [isLoading, setIsLoading] = useState(false);
   const businessName = useAtomValue(businessNameAtom);
+  const [downloadFormat, setDownloadFormat] = useState<"json" | "csv" | "png">(
+    "png"
+  );
 
   const handleDownload = () => {
     if (chartRef.current === null) {
@@ -47,6 +67,42 @@ function LineChartlayout({
       .finally(() => {
         setIsLoading(false);
       });
+  };
+
+  const handleDownloadData = (format: "json" | "csv" | "png") => {
+    if (format === "png") {
+      handleDownload();
+      return;
+    }
+
+    if (!data || !activeGraph || !data[activeGraph]) return;
+
+    const chartData = {
+      sales: data[activeGraph]?.sales || Array(12).fill(0),
+      revenue: data[activeGraph]?.revenue || Array(12).fill(0),
+    };
+
+    let fileContent;
+    let fileType;
+    let fileName;
+
+    if (format === "json") {
+      fileContent = JSON.stringify(chartData, null, 2);
+      fileType = "application/json";
+      fileName = "chart-data.json";
+    } else {
+      const csvRows = [
+        ["Type", "Value"],
+        ...chartData.sales.map((value: number) => ["Sales", value]),
+        ...chartData.revenue.map((value: number) => ["Revenue", value]),
+      ];
+      fileContent = csvRows.map((row) => row.join(",")).join("\n");
+      fileType = "text/csv";
+      fileName = "chart-data.csv";
+    }
+
+    const blob = new Blob([fileContent], { type: fileType });
+    saveAs(blob, fileName);
   };
 
   return (
@@ -88,11 +144,32 @@ function LineChartlayout({
           </PlainButton>
           <PrimaryButton
             variant="transparent"
-            onClick={handleDownload}
+            onClick={() => handleDownloadData(downloadFormat)}
             disabled={isLoading}
           >
             {isLoading ? "Downloading..." : "Download"}
           </PrimaryButton>
+
+          <div className="flex items-center gap-2">
+            <RadioButton
+              value="png"
+              checked={downloadFormat === "png"}
+              onChange={() => setDownloadFormat("png")}
+              label="PNG"
+            />
+            <RadioButton
+              value="json"
+              checked={downloadFormat === "json"}
+              onChange={() => setDownloadFormat("json")}
+              label="JSON"
+            />
+            <RadioButton
+              value="csv"
+              checked={downloadFormat === "csv"}
+              onChange={() => setDownloadFormat("csv")}
+              label="CSV"
+            />
+          </div>
         </div>
       </div>
 
@@ -108,7 +185,9 @@ function LineChartlayout({
       <div className="absolute left-[-9999px] top-[-9999px]">
         <div ref={chartRef}>
           <div className="space-y-4 bg-white p-10 min-w-[1440px]">
-            <p className="text-2xl font-medium">Overview for {businessName}</p>
+            <p className="text-2xl font-medium capitalize">
+              {activeGraph} Overview for {businessName}
+            </p>
             {legends ?? (
               <div className="flex gap-4 flex-row">
                 <LegendItem legendColor="bg-[#137C43]" text="Sales" />
