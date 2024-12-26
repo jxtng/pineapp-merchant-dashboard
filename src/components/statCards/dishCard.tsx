@@ -3,25 +3,17 @@ import bagImage from "@/src/assets/dashboardIcons/bagImage.svg";
 import Image from "next/image";
 import React from "react";
 interface CardProps {
-  icon?: string;
   image?: string;
-  quantity?: string | number;
-  amount?: string | number;
   price?: string | number;
-  foodName?: string;
   name?: string;
   status?: "Out of Stock" | "Low Stock" | "Available";
   color?: string;
-  statusColor?: string;
   description?: string;
 }
 
 export const DishCard: React.FC<CardProps> = ({
-  icon,
   image,
-  amount,
   price,
-  foodName,
   name,
   status,
   color,
@@ -55,10 +47,9 @@ export const DishCard: React.FC<CardProps> = ({
         <div className="flex flex-col justify-center text-[#333333] w-full items-start">
           <p className="text-[16px] leading-[24px] text-[#333333] font-[500]">
             {name}
-          </p>{" "}
-          {/* Static Product */}
-          <p className="text-[14px] leading-[21px] text-[#333333] justify-end items-start font-[400]">
-            serving size: single unit per/person
+          </p>
+          <p className="text-[14px] leading-[21px] text-[#333333] justify-end items-start font-[400] capitalize">
+            {description}
           </p>
         </div>
       </div>

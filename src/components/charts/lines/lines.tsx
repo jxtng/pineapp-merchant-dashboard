@@ -1,7 +1,7 @@
-import { dayLabels } from '@/src/hooks/dashboardQueries/dashBoardQueries';
-import { useDrawingArea } from '@mui/x-charts';
-import { LineChart } from '@mui/x-charts/LineChart';
-import Spinner from '../../spinner';
+import { dayLabels } from "@/src/hooks/dashboardQueries/dashBoardQueries";
+import { useDrawingArea } from "@mui/x-charts";
+import { LineChart } from "@mui/x-charts/LineChart";
+import Spinner from "../../spinner";
 
 export function GridLinesChart({
   height,
@@ -14,44 +14,54 @@ export function GridLinesChart({
   data?: Record<string, any>;
   isLoading?: boolean;
 }) {
-  const defaultSales = [6, 8.5, 4, 8.5, 7.5, 10, 8, 9.5, 7, 8, 9, 6];
-  const defaultRevenue = [3, 4.5, 2, 3.5, 5.5, 9, 6, 8, 4, 5, 7, 3];
+  const defaultSales = Array(12).fill(0);
+  const defaultRevenue = Array(12).fill(0);
 
   // Get appropriate series data based on the activeGraph
   let series1 =
-    activeGraph === 'daily' && data?.daily?.sales
+    activeGraph === "daily" && data?.daily?.sales
       ? data?.daily?.sales
-      : activeGraph === 'weekly' && data?.weekly?.sales
+      : activeGraph === "weekly" && data?.weekly?.sales
       ? data?.weekly?.sales
-      : activeGraph === 'monthly' && data?.monthly?.sales
+      : activeGraph === "monthly" && data?.monthly?.sales
       ? data?.monthly?.sales
-      : activeGraph === 'yearly' && data?.yearly?.sales
+      : activeGraph === "yearly" && data?.yearly?.sales
       ? data?.yearly?.sales
       : defaultSales;
 
   let series2 =
-    activeGraph === 'daily' && data?.daily?.revenue
+    activeGraph === "daily" && data?.daily?.revenue
       ? data?.daily?.revenue
-      : activeGraph === 'weekly' && data?.weekly?.revenue
+      : activeGraph === "weekly" && data?.weekly?.revenue
       ? data?.weekly?.revenue
-      : activeGraph === 'monthly' && data?.monthly?.revenue
+      : activeGraph === "monthly" && data?.monthly?.revenue
       ? data?.monthly?.revenue
-      : activeGraph === 'yearly' && data?.yearly?.revenue
+      : activeGraph === "yearly" && data?.yearly?.revenue
       ? data?.yearly?.revenue
       : defaultRevenue;
 
   // Define xLabels
   let xLabels: string[] =
-    activeGraph === 'daily'
+    activeGraph === "daily"
       ? dayLabels.slice(0, series1.length)
-      : activeGraph === 'weekly'
-      ? ['Week 1', 'Week 2', 'Week 3', 'Week 4']
-      : activeGraph === 'monthly'
+      : activeGraph === "weekly"
+      ? ["Week 1", "Week 2", "Week 3", "Week 4"]
+      : activeGraph === "monthly"
       ? Array.from({ length: 12 }, (_, i) => `Month ${i + 1}`) // Monthly graph needs 12 xLabels
-      : activeGraph === 'yearly'
+      : activeGraph === "yearly"
       ? [
-          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
         ]
       : [];
 
@@ -76,19 +86,19 @@ export function GridLinesChart({
       xAxis={[
         {
           data: xLabels,
-          scaleType: activeGraph === 'yearly' ? 'band' : 'band',
+          scaleType: activeGraph === "yearly" ? "band" : "band",
         },
       ]}
       series={[
-        { data: series1, label: 'Sales', color: '#137C43', area: true },
-        { data: series2, label: 'Revenue', color: '#756DCB' },
+        { data: series1, label: "Sales", color: "#137C43", area: true },
+        { data: series2, label: "Revenue", color: "#756DCB" },
       ]}
       height={height ?? 500}
       margin={{ left: 30, right: 30, top: 30, bottom: 50 }}
       grid={{ vertical: false, horizontal: true }}
       sx={{
-        '.css-wpoyc1-MuiAreaElement-root': {
-          fill: 'url(#paint0_linear_45_2)',
+        ".css-wpoyc1-MuiAreaElement-root": {
+          fill: "url(#paint0_linear_45_2)",
         },
       }}
     >
