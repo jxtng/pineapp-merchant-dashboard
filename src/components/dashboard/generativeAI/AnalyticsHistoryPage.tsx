@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { FiMessageSquare, FiSearch } from "react-icons/fi"; // Importing icons
 import { FaChevronDown } from "react-icons/fa"; // Dropdown arrow icon
 import { useRouter } from "next/navigation"; // To navigate to the View Result page
+import aiMessageIcon from "@/src/assets/dashboardIcons/aiMessageIcon.png";
+import noResult from "@/src/assets/dashboardIcons/aiNoResult.svg";
+import Image from "next/image";
 
 // Type for the result
 interface Result {
@@ -94,14 +97,14 @@ const AnalyticsHistoryPage = () => {
   };
 
   return (
-    <div className="flex flex-col items-center min-h-screen bg-gray-100 p-6">
-      <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-6xl">
+    <div className="flex flex-col items-center w-full min-h-screen bg-gray-100 p-6">
+      <div className="bg-white p-8 w-full">
         <div className="flex justify-start mb-6">
           <button
             onClick={() => setActiveTab("New")}
             className={`py-2 px-6 rounded-l-md ${
-              activeTab === "New" ? "bg-mid-green text-white" : "text-dark-gray"
-            } hover:bg-mid-green hover:text-white transition duration-300`}
+              activeTab === "New" ? "text-[#008B4D] border-b border-[#008B4D] rounded-md pt-[14.09px] pb-[14.09px] pr-[22.14px] pl-[22.14px]" : "text-[#333333]"
+            }  transition duration-300 hover:text-[#008B4D] `}
           >
             New
           </button>
@@ -109,9 +112,9 @@ const AnalyticsHistoryPage = () => {
             onClick={() => setActiveTab("All AI Predictions")}
             className={`py-2 px-6 rounded-r-md ${
               activeTab === "All AI Predictions"
-                ? "bg-mid-green text-white"
-                : "text-dark-gray"
-            } hover:bg-mid-green hover:text-white transition duration-300`}
+                ? "text-[#008B4D] border-b border-[#008B4D] rounded-md pt-[14.09px] pb-[14.09px] pr-[22.14px] pl-[22.14px]"
+                : "text-[#333333]"
+            } transition duration-300 hover:text-[#008B4D] `}
           >
             All AI Predictions
           </button>
@@ -119,8 +122,8 @@ const AnalyticsHistoryPage = () => {
 
         {/* Search and Filter */}
         <div className="flex items-center mb-6 space-x-4">
-          <div className="flex flex-grow items-center border border-[#008B4D] bg-[#FFFFF0] rounded-md px-4 py-2">
-            <FiSearch className="text-gray-500 mr-2" />
+          <div className="flex flex-grow items-center h-[52px] border border-[#008B4D3D]  bg-[#FFFFF0] rounded-md px-4 py-2">
+            <FiSearch className="text-gray-500 mr-2 " />
             <input
               type="text"
               placeholder="Search AI Predictions..."
@@ -130,18 +133,18 @@ const AnalyticsHistoryPage = () => {
             />
           </div>
 
-          <div className="relative">
+          <div className="relative flex flex-between">
             <button
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center border border-[#008B4D] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
+              className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
             >
               {filter} <FaChevronDown className="ml-2 text-gray-500" />
             </button>
             {isDropdownOpen && (
               <div
-                className="absolute top-12 left-0 bg-white border border-[#008B4D] rounded-md shadow-md w-40 z-10"
+                className="absolute top-12 left-0 bg-white text-[#008B4D] border border-[#008B4D3D] rounded-md shadow-md w-40 z-10"
               >
-                <ul className="py-2 text-gray-700">
+                <ul className=" py-2 text-[#008B4D]">
                   {["All", "Today", "Week", "Month"].map((option) => (
                     <li
                       key={option}
@@ -149,7 +152,7 @@ const AnalyticsHistoryPage = () => {
                         setFilter(option);
                         setIsDropdownOpen(false);
                       }}
-                      className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                      className="px-4 py-2 hover:bg-gray-100 text-[#008B4D] cursor-pointer"
                     >
                       {option}
                     </li>
@@ -159,52 +162,50 @@ const AnalyticsHistoryPage = () => {
             )}
           </div>
         </div>
-
         {/* Loading State */}
         {isLoading && (
           <div className="text-center text-gray-500">Loading results...</div>
         )}
-
         {/* Results Table */}
         <div className="overflow-x-auto">
           <div className="space-y-4">
             {!isLoading && filteredResults.length === 0 ? (
               <div className="text-center text-red-500">
-                <p>No AI Prediction Results Found</p>
-                <p>
-                  It seems there are no AI prediction results available at the
-                  moment.
+                <Image src={noResult} alt="no result" />
+                <h1 className="text-[#050404] text-[24.63px]">No AI Prediction Results Found</h1>
+                <p className="text-[#008B4D] text-[18.47px]">
+                  It seems there are no AI prediction results available at the moment.Start a new analysis to generate predictions.
                 </p>
               </div>
             ) : (
               filteredResults.map((result: Result, index: number) => (
                 <div
                   key={result.id}
-                  className={`flex items-center p-4 ${
+                  className={`flex items-center p-4 h-[91px] border-b border-[#5E5E5E] ${
                     index % 2 === 0 ? "bg-white" : "bg-gray-100"
-                  } hover:bg-gray-200 transition-colors rounded-md`}
+                  } hover:bg-gray-200 transition-colors`}
                 >
-                  <div className="flex-shrink-0 text-mid-green text-2xl">
+                  {/* <div className="flex-shrink-0 text-mid-green text-2xl bg-[#F99C321A] pt-[13px] pb-[13px] pr-[27px] pl-[27px] rounded-[5px]">
                     <FiMessageSquare />
+                  </div> */}
+                  <div className="flex-shrink-0 text-mid-green text-2xl bg-[#F99C321A] pt-[13px] pb-[13px] pr-[27px] pl-[27px] rounded-[5px]">
+                   <Image src={aiMessageIcon} alt="AI Message Icon" width={24} height={24} />
                   </div>
-
                   <div className="flex flex-col ml-4 flex-grow">
-                    <span className="font-semibold text-black">
+                    <span className="font-semibold text-[#292C2D] text-[16px] sm:text-sm">
                       {result.title}
                     </span>
-                    <span className="text-sm text-gray">
+                    <span className="text-[#292C2D] text-[16px] font-light">
                       {result.description}
                     </span>
                   </div>
-
-                  <div className="text-dark-gray text-sm mr-6">
+                  <div className="text-[#333333] text-[16px] mr-6">
                     {result.date}
                   </div>
-
                   <div>
                     <button
                       onClick={handleViewResult}
-                      className="border border-mid-green text-mid-green py-2 px-6 rounded-md hover:bg-mid-green hover:text-white transition duration-300"
+                      className="border border-[#008B4D] text-[#008B4D] h-[52.18px] pr-[22.14px] pl-[22.14px] font-semibold py-2 px-6 rounded-md hover:bg-mid-green hover:text-white transition duration-300"
                     >
                       View Result
                     </button>

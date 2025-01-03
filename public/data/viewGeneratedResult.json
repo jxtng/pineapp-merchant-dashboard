@@ -1,75 +1,94 @@
 {
-    "businessInfo": {
-      "name": "Ntachi Osa Restaurant",
-      "industry": "Hospitality & Food Services",
-      "location": "Enugu, Nigeria",
-      "date": "20th December 2024"
+  "businessInfo": {
+    "name": "Ntachi Osa Restaurant",
+    "industry": "Hospitality & Food Services",
+    "location": "Enugu, Nigeria",
+    "date": "20th December 2024"
+  },
+  "cards": [
+    {
+      "title": "1. Growth Predictions (Next 12 Months)",
+      "icon": "/icons/aiCardIcon.svg",
+      "details": [
+        {
+          "title": "Projected Revenue Growth",
+          "content": "8% increase expected with implementation of mitigants. Predicted monthly revenue: ₦2,700,000 – ₦2,900,000."
+        },
+        {
+          "title": "Customer Growth Rate",
+          "content": "Daily foot traffic could rise to 75-90 customers if targeted promotions are run."
+        }
+      ]
     },
-    "cards": [
-      {
-        "title": "Growth Predictions (Next 12 Months)",
-        "icon": "green-icon",
-        "details": [
-          {
-            "title": "Projected Revenue Growth",
-            "content": "8% increase expected with implementation of mitigants. Predicted monthly revenue: ₦2,700,000 – ₦2,900,000."
-          },
-          {
-            "title": "Customer Growth Rate",
-            "content": "Daily foot traffic could rise to 75-90 customers if targeted promotions are run."
-          }
-        ]
-      },
-      {
-        "title": "Risk Analysis",
-        "icon": "green-icon",
-        "details": [
-          {
-            "title": "Key Risks Identified",
-            "content": "Raw Material Price Hike: Likelihood: High | Impact: Significant. Recommendation: Secure long-term supplier contracts at current rates."
-          },
-          {
-            "title": "Customer Attrition",
-            "content": "Likelihood: Medium | Impact: Moderate. Recommendation: Introduce personalized loyalty rewards for top 20% of regular customers."
-          }
-        ]
-      },
-      {
-        "title": "Opportunities for Growth",
-        "icon": "green-icon",
-        "details": [
-          {
-            "title": "Increase Online Orders",
-            "content": "Invest in a mobile-friendly website or partner with food delivery platforms. Expected additional revenue: ₦500,000/month."
-          },
-          {
-            "title": "Leverage Social Media Marketing",
-            "content": "Target younger demographics with Instagram and TikTok campaigns. Collaborate with local influencers to boost brand visibility."
-          },
-          {
-            "title": "Menu Expansion",
-            "content": "Include more vegetarian options and signature local dishes. Potential revenue boost: ₦200,000/month."
-          }
-        ]
-      },
-      {
-        "title": "Actionable Mitigation Strategies",
-        "icon": "green-icon",
-        "details": [
-          {
-            "title": "Bulk Purchases",
-            "content": "Reduce cost per kg of rice, protein, and other staples by 15%."
-          },
-          {
-            "title": "Operational Efficiency",
-            "content": "Implement inventory tracking software to minimize waste."
-          },
-          {
-            "title": "Staff Training",
-            "content": "Improve customer service to enhance repeat patronage."
-          }
-        ]
-      }
-    ]
+    {
+      "title": "2. Risk Analysis",
+      "icon": "/icons/aiCardIcon.svg",
+      "details": [
+        {
+          "title": "Key Risks Identified",
+          "content": "Raw Material Price Hike: Likelihood: High | Impact: Significant. Recommendation: Secure long-term supplier contracts at current rates."
+        },
+        {
+          "title": "Customer Attrition",
+          "content": "Likelihood: Medium | Impact: Moderate. Recommendation: Introduce personalized loyalty rewards for top 20% of regular customers."
+        }
+      ]
+    },
+    {
+      "title": "3. Opportunities for Growth",
+      "icon": "/icons/aiCardIcon.svg",
+      "details": [
+        {
+          "title": "Increase Online Orders",
+          "content": "Invest in a mobile-friendly website or partner with food delivery platforms. Expected additional revenue: ₦500,000/month."
+        },
+        {
+          "title": "Leverage Social Media Marketing",
+          "content": "Target younger demographics with Instagram and TikTok campaigns. Collaborate with local influencers to boost brand visibility."
+        },
+        {
+          "title": "Menu Expansion",
+          "content": "Include more vegetarian options and signature local dishes. Potential revenue boost: ₦200,000/month."
+        }
+      ]
+    },
+    {
+      "title": "4. Actionable Mitigation Strategies",
+      "icon": "/icons/aiCardIcon.svg",
+      "details": [
+        {
+          "title": "Bulk Purchases",
+          "content": "Reduce cost per kg of rice, protein, and other staples by 15%."
+        },
+        {
+          "title": "Operational Efficiency",
+          "content": "Implement inventory tracking software to minimize waste."
+        },
+        {
+          "title": "Staff Training",
+          "content": "Improve customer service to enhance repeat patronage."
+        }
+      ]
+    }
+  ],
+  "kpis": [
+    {
+      "title": "Revenue Trend",
+      "content": "Current: ₦2,500,000 | Projected: ₦3,200,000 (After recommendations)",
+      "graphType": "lineGraph"
+    },
+    {
+      "title": "Customer Retention Rate",
+      "content": "Current: 70% | Target: 85% within 6 months",
+      "graphType": "barGraph"
+    },
+    {
+      "title": "Profit Margin",
+      "content": "Current: 18% | Target: 25% by reducing costs and increasing high-margin sales",
+       "graphType": "pieChart"
+    }
+  ],
+  "aiBotSummary": {
+    "comment": "Based on the Analytics above, this merchant should be classified as Tier 1 Business Class. Clearly this business will grow by 52.6% over the next 6 months considering all the environmental and generative variables."
   }
-  
+}

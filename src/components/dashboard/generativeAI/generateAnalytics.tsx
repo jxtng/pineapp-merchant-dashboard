@@ -1,3 +1,4 @@
+
 "use client";
 
 import { ChangeEvent, useState } from "react";
@@ -5,6 +6,8 @@ import Modal from "./analyticsLoadingModal";
 import GenerationCompletedModal from "./generationCompletedModal";
 import analysisLoadingIcon from '@/src/assets/dashboardIcons/analyticsIconLoading.svg';
 import successCheckImage from '@/src/assets/dashboardIcons/successCheckImage.svg';
+import uploadIcon from "@/src/assets/dashboardIcons/uploadIcon.png";
+import Image from 'next/image'
 
 export default function GenerateAnalytics() {
   const [uploadedFiles, setUploadedFiles] = useState<{
@@ -38,46 +41,65 @@ export default function GenerateAnalytics() {
 
   return (
     <div className="min-h-screen text-[#333333] bg-gray-100 py-8 px-4">
-      <div className="max-w-5xl mx-auto bg-white shadow-md p-6">
+      <div className="w-full mx-auto bg-white p-6">
         <h1 className="text-2xl text-center font-semibold text-[#333333] mb-6 font-manrope">
           Input Business Data for AI Analytics
         </h1>
-        <p className="text-center italic text-[#008B4D] mb-4">
+        <p className="text-center lg:text-[20px] sm:text-md italic text-[#008B4D] mb-4">
           Provide the following data points for accurate predictions and solutions tailored to your business
         </p>
 
         {/* Financial Data Section */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
+          <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             1. Financial Data Section:
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-600 mb-2">
-                Upload your Profit & Loss statement (PDF, Excel, or CSV):
-              </label>
-              <input
-                type="file"
-                accept=".pdf,.csv,.xlsx"
-                className="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:border file:border-[#00000080] file:rounded file:text-sm file:font-semibold file:bg-input-green file:text-green-700 hover:file:bg-green-100"
-                onChange={(e) => handleFileUpload(e, "profitLoss")}
-              />
-              {uploadedFiles.profitLoss && (
-                <p className="text-sm text-green-600 mt-2">
-                  Uploaded: {uploadedFiles.profitLoss}
-                </p>
-              )}
+          <div className="relative">
+            <label className="block text-sm font-medium text-gray-600 mb-2">
+               Upload your P&L statement
+            </label>
+          <div className="relative w-full h-[65px] flex justify-between items-center gap-0 border-[0.5px] border-[#00000080] rounded-md opacity-100 text-[#333333]" style={{ opacity: 0.32 }}>
+          <input
+            type="file"
+            accept=".pdf,.csv,.xlsx"
+            className="absolute top-0 left-0 w-full h-full opacity-0 z-10 cursor-pointer"
+            onChange={(e) => handleFileUpload(e, "profitLoss")}
+          />
+          <div className="pl-4 text-[#333333] lg:text-[14px] sm:text-[12px] font-medium text-sm italic" style={{ opacity: 0.32 }}>
+             Upload your Profit & Loss statement 
+           </div>
+           <div className="flex items-center justify-center w-[65px] h-full bg-green-100 rounded-tl-[10px]">
+           {/* Upload icon */}
+            <Image src={uploadIcon} alt="upload" width={15} height={15} />
             </div>
-            <div>
+          </div>
+          {uploadedFiles.profitLoss && (
+           <p className="text-sm text-green-600 mt-2">
+             Uploaded: {uploadedFiles.profitLoss}
+              </p>
+             )}
+            </div>
+
+            <div className="relative">
               <label className="block text-sm font-medium text-gray-600 mb-2">
                 Upload your balance sheet (PDF, Excel, or CSV):
               </label>
-              <input
-                type="file"
-                accept=".pdf,.csv,.xlsx"
-                className="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:border file:border-[#00000080] file:rounded file:text-sm file:font-semibold file:bg-input-green file:text-green-700 hover:file:bg-green-100"
-                onChange={(e) => handleFileUpload(e, "balanceSheet")}
-              />
+              <div className="relative w-full h-[65px] flex justify-between items-center gap-0 border-[0.5px] border-[#00000080] rounded-md opacity-100 text-[#333333]" style={{ opacity: 0.32 }}>
+                <input
+                  type="file"
+                  accept=".pdf,.csv,.xlsx"
+                   className="absolute top-0 left-0 w-full h-full opacity-0 z-10 cursor-pointer"
+                   onChange={(e) => handleFileUpload(e, "balanceSheet")}
+                />
+                <div className="pl-4 text-[#333333] lg:text-[14px] sm:text-[12px] font-medium text-sm italic" style={{ opacity: 0.32 }}>
+                  Upload your balance sheet
+                </div>
+                <div className="flex items-center justify-center w-[65px] h-full bg-green-100 rounded-tl-[10px]">
+                 {/* Upload icon */}
+                <Image src={uploadIcon} alt="upload" width={15} height={15} />
+             </div>
+              </div>
               {uploadedFiles.balanceSheet && (
                 <p className="text-sm text-green-600 mt-2">
                   Uploaded: {uploadedFiles.balanceSheet}
@@ -89,16 +111,16 @@ export default function GenerateAnalytics() {
 
         {/* Revenue Details */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
+          <h2 className="lg:text-[20px] sm:text-md  font-semibold text-[#008B4D] mb-4 font-poppins">
             2. Revenue Details:
           </h2>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-2 gap-4 mb-2">
             <div>
               <label className="block text-sm font-medium text-gray-600 mb-2">
                 Monthly Revenue Turnover:
               </label>
-              <select className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2">
-                <option value="">Select Month</option>
+              <select className=" w-full h-[65px] border border-[#00000080] border-[0.5px] rounded-md text-sm px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }}>
+                <option value="" className="italic font-medium text-[#333333] lg:text-[14px] sm:text-[12px]" style={{ opacity: 0.32 }}>Select Month</option>
                 <option value="january">January</option>
                 <option value="february">February</option>
                 <option value="march">March</option>
@@ -111,18 +133,18 @@ export default function GenerateAnalytics() {
               </label>
               <input
                 type="number"
-                placeholder="e.g., 50000"
-                className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2"
+                placeholder="e.g., #60,000,000"
+                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }}
               />
             </div>
           </div>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-2 gap-4 mb-2">
             <div>
               <label className="block text-sm font-medium text-gray-600 mb-2">
                 Customer Turnover Rate:
               </label>
-              <select className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2">
-                <option value="">Select Customer Turnover</option>
+              <select className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }} >
+                <option value="italic font-medium text-[#333333] text-sm" style={{ opacity: 0.32 }}>Select Customer Turnover</option>
                 <option value="january">High</option>
                 <option value="february">Medium</option>
                 <option value="march">Low</option>
@@ -130,10 +152,10 @@ export default function GenerateAnalytics() {
             </div>
             <div>
               <button
-                className="mt-4 text-sm text-green-700 hover:underline"
-                onClick={() => alert("Add another month clicked!")}
+                className="mt-4 text-[16px] pt-[8px] pb-[8px] pr-[16px] pl-[16px]  font-semibold border-b border-[#008B4D] rounded-md"
+                onClick={() => alert("Add Another Month!")}
               >
-                + Add Another Month
+                <span className="text-[25px] text-[#333333] pr-4" style={{ opacity: 0.32 }}>+</span> <span className="text-[#008B4D]">Add Another Month</span>
               </button>
             </div>
           </div>
@@ -141,10 +163,10 @@ export default function GenerateAnalytics() {
 
         {/* Business Performance Metrics */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
+          <h2 className="lg:text-[20px] sm:text-md  font-semibold text-[#008B4D] mb-4 font-poppins">
             3. Business Performance Metrics:
           </h2>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-600 mb-2">
                 Growth Rate Over the Last 3 Years (%):
@@ -152,7 +174,7 @@ export default function GenerateAnalytics() {
               <input
                 type="number"
                 placeholder="e.g., 15"
-                className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2"
+                className="block w-full h-[65px] italic border border-[#00000080] rounded-md lg:text-[14px] md:text-[14px] sm:text-[12px] px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }}
               />
             </div>
             <div>
@@ -162,7 +184,7 @@ export default function GenerateAnalytics() {
               <input
                 type="number"
                 placeholder="e.g., 10000"
-                className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2"
+                className="block w-full h-[65px] italic border border-[#00000080] rounded-md lg:text-[14px] md:text-[14px] sm:text-[12px] px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }}
               />
             </div>
             <div>
@@ -172,7 +194,7 @@ export default function GenerateAnalytics() {
               <input
                 type="number"
                 placeholder="e.g., 25"
-                className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2"
+                className="block w-full h-[65px] italic border border-[#00000080] rounded-md lg:text-[14px] md:text-[14px] sm:text-[12px] px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }}
               />
             </div>
             <div>
@@ -182,7 +204,7 @@ export default function GenerateAnalytics() {
               <input
                 type="number"
                 placeholder="e.g., 35000"
-                className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2"
+                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] md:text-[14px] sm:text-[12px] px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }}
               />
             </div>
             <div>
@@ -192,7 +214,7 @@ export default function GenerateAnalytics() {
               <input
                 type="number"
                 placeholder="e.g., 500000 customers"
-                className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2"
+                className="block w-full h-[65px]  border border-[#00000080] rounded-md lg:text-[14px] md:text-[14px] sm:text-[12px] px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }}
               />
             </div>
           </div>
@@ -200,10 +222,15 @@ export default function GenerateAnalytics() {
 
         {/* Potential Risks */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
+          <h2 className="lg:text-[20px] sm:text-md  font-semibold text-[#008B4D] mb-4 font-poppins">
             4. Potential Risks:
           </h2>
-          <select className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2">
+          <label className="block text-sm font-medium text-gray-600 mb-2">
+            Select common business risks:
+          </label>
+          <div className="grid md:grid-cols-2 gap-4 mb-2">
+            <div>
+          <select className="block w-full h-[65px] border border-[#00000080] rounded-md text-sm px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }}>
             <option value="">Select common business risks</option>
             <option value="competition">Describe any other risks specific to your business operations</option>
             <option value="market">Economic downturns (Market & Economic Risks)</option>
@@ -213,14 +240,30 @@ export default function GenerateAnalytics() {
             <option value="compliance">Intense market competition (Competitive Risks)</option>
             <option value="market">Natural disasters (e.g., floods, fires) (Environmental Risks)</option>
           </select>
+          </div>
+          <div>
+            <button
+                className=" text-[16px] pt-[8px] pb-[8px] pr-[16px] pl-[16px]  font-semibold border-b-[1.5px] border-[#008B4D] rounded-md"
+                onClick={() => alert("Add Another Potential Risk!")}
+              >
+                <span className="text-[25px] text-[#333333] pr-4" style={{ opacity: 0.32 }}>+</span> <span className="text-[#008B4D]">Add Another Potential Risk</span>
+            </button>
+          </div>
+
+        </div>
         </section>
 
         {/* Mitigants */}
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-[#008B4D] mb-4 font-poppins">
+          <h2 className="lg:text-[20px] sm:text-md  font-semibold text-[#008B4D] mb-4 font-poppins">
             5. Mitigants:
           </h2>
-          <select className="block w-full border border-[#00000080] rounded-md text-sm px-3 py-2">
+          <label className="block text-sm font-medium text-gray-600 mb-2">
+             Select predefined solutions:
+          </label>
+          <div className="grid md:grid-cols-2 gap-4 mb-2">
+          <div>
+          <select className="block w-full h-[65px] border border-[#00000080] rounded-md text-sm px-3 py-2 text-[#333333]" style={{ opacity: 0.32 }}>
             <option value="">Select predefined solutions</option>
             <option value="diversification">Describe any other solutions or strategies specific to your business</option>
             <option value="automation">Increased marketing and promotions (Customer Growth)</option>
@@ -232,12 +275,22 @@ export default function GenerateAnalytics() {
             <option value="automation">Establishing a contingency fund or insurance plan (Risk Preparedness)</option>
             <option value="training">Enhancing customer loyalty programs (Customer Retention)</option>
           </select>
+          </div>
+          <div>
+          <button
+                className=" text-[16px] pt-[8px] pb-[8px] pr-[16px] pl-[16px]  font-semibold border-b border-[#008B4D] rounded-md"
+                onClick={() => alert("Add Another Mitigant")}
+              >
+                <span className="text-[25px] text-[#333333] pr-4" style={{ opacity: 0.32 }}>+</span> <span className="text-[#008B4D]">Add Another Potential Risk</span>
+            </button>
+          </div>
+          </div>
         </section>
 
         {/* Generate Analytics */}
-        <div className="flex justify-center">
+        <div className="flex justify-center mt-[100px]">
           <button
-            className="bg-mid-green text-white text-sm py-2 px-12 rounded-md hover:bg-light-green transition duration-300"
+            className="w-full h-[60px] bg-[#716D6D] pt-[20px] pb-[20px] pr-[50px] pl-[50px] text-white text-lg md:text-md py-2 px-12 rounded-md transition duration-300"
             onClick={handleGenerateAnalytics}
           >
             Generate Analytics
