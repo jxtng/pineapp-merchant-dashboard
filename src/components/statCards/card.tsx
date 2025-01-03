@@ -172,7 +172,7 @@ export const TaxAction = ({
 
               <div className="max-w-full w-[26.25rem] mx-auto">
                 <PrimaryButton
-                  onClick={() => router.push("purchase/details")}
+                  onClick={() => router.push("purchase/history")}
                   variant="transparent"
                 >
                   View Invoice Details →

@@ -1,6 +1,13 @@
 import outArrow from "@/src/assets/dashboardIcons/outArrow.svg";
+import { classNames } from "@/src/utils/function";
 import Image from "next/image";
-type Props = { text?: string; text2?: string; date?: string; time?: string };
+type Props = {
+  text?: string;
+  text2?: string;
+  date?: string;
+  time?: string;
+  status?: string;
+};
 
 function PurchaseHistoryCard(props: Props) {
   return (
@@ -9,9 +16,20 @@ function PurchaseHistoryCard(props: Props) {
         <div className="md:w-16 items-center justify-center flex md:h-16 rounded-md bg-mid-green/[10%]">
           <Image src={outArrow} alt="" />
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-1">
           <p className=" font-[400] text-[#333333]">{props.text}</p>
-          <p className="text-base font-normal text-[#333333]">{props.text2}</p>
+
+          <p className="text-base font-normal text-[#333333]">
+            {props.text2} •{" "}
+            <span
+              className={classNames(
+                "capitalize",
+                props.status === "PAID" ? "text-green" : "text-red-600"
+              )}
+            >
+              {props.status?.toLocaleLowerCase()}
+            </span>
+          </p>
         </div>
       </div>
 

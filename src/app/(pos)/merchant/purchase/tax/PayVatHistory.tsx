@@ -6,7 +6,10 @@ import Spinner from "@/src/components/spinner";
 import PurchaseTaxCard from "@/src/components/statCards/purchaseTaxCard";
 import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
 import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
-import { useGetMerchantTax } from "@/src/hooks/dashboardQueries/useMerchantTax";
+import {
+  useGetMerchantTax,
+  useListMerchantTaxes,
+} from "@/src/hooks/dashboardQueries/useMerchantTax";
 import useDebounce from "@/src/hooks/useDebounce";
 import usePayWithMonify from "@/src/hooks/usePayWithMonify";
 import { addCommasToNumber, notify } from "@/src/utils/function";
@@ -21,7 +24,11 @@ export function PayVatHistory() {
   const [page, setPage] = useState(0);
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
-  const { data, isLoading } = useGetMerchantTax(page, debouncedInputValue);
+  const { data, isLoading } = useListMerchantTaxes(
+    "VAT",
+    page,
+    debouncedInputValue
+  );
   const payWithMonify = usePayWithMonify();
   // const { payTax } = useMerchantTaxMutations();
 
@@ -105,7 +112,7 @@ export function PayVatHistory() {
             name="search"
             type="search"
             size="sm"
-            placeholder="Search Purchase Tax"
+            placeholder="Search VAT"
             bg="bg-[#FFFFF0]"
             value={inputValue}
             onChange={(e: any) => setInputValue(e.target.value)}
@@ -126,7 +133,7 @@ export function PayVatHistory() {
           />
         </div>
         <Link
-          href="/merchant/purchase/history"
+          href="/merchant/purchase/vat-history"
           className="text-mid-green underline underline-offset-1 hover:no-underline transition-colors"
         >
           View VAT History

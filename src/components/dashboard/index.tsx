@@ -49,7 +49,7 @@ export default function DashboardContent() {
       </div>
 
       <article className="flex-col flex gap-3">
-        <section className="sm:grid-cols-2 lg:grid-cols-5 lg:grid-flow-col lg:grid-cols-fr gap-4 flex-wrap grid">
+        <section className="flex gap-8 flex-wrap">
           {/* stat card view */}
           {statsValues.map((values, i) => (
             <DashboardCard

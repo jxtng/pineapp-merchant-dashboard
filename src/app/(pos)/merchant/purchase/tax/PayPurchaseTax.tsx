@@ -6,7 +6,10 @@ import Spinner from "@/src/components/spinner";
 import PurchaseTaxCard from "@/src/components/statCards/purchaseTaxCard";
 import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
 import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
-import { useGetMerchantTax } from "@/src/hooks/dashboardQueries/useMerchantTax";
+import {
+  useGetMerchantTax,
+  useListMerchantTaxes,
+} from "@/src/hooks/dashboardQueries/useMerchantTax";
 import useDebounce from "@/src/hooks/useDebounce";
 import usePayWithMonify from "@/src/hooks/usePayWithMonify";
 import { addCommasToNumber, notify } from "@/src/utils/function";
@@ -15,13 +18,18 @@ import { isEmpty } from "lodash";
 import Link from "next/link";
 import { useState } from "react";
 
-export function PurchaseTaxHistory() {
+export function PayPurchaseTax() {
   const { data: merchantDetails, isLoading: isLoadingDetails } =
     useGetMerchantDetails();
   const [page, setPage] = useState(0);
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
-  const { data, isLoading } = useGetMerchantTax(page, debouncedInputValue);
+  const { data, isLoading } = useListMerchantTaxes(
+    "Purchase Tax",
+    page,
+    debouncedInputValue
+  );
+
   const payWithMonify = usePayWithMonify();
 
   const { data: accounts, isLoading: isLoadingAccounts } =
@@ -110,7 +118,7 @@ export function PurchaseTaxHistory() {
           />
         </div>
         <Link
-          href="/merchant/purchase/history"
+          href="/merchant/purchase/purchase-tax-history"
           className="text-mid-green underline underline-offset-1 hover:no-underline transition-colors"
         >
           View Purchase Tax History

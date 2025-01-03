@@ -6,9 +6,15 @@ import Spinner from "@/src/components/spinner";
 import useAuth from "@/src/hooks/auth/useAuth";
 import Link from "next/link";
 import SignIn from "../SignIn";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAtomValue } from "jotai";
+import { authAtom } from "@/src/store/authAtoms";
 
 export default function Page({ params }: { params: { slug: string } }) {
   const { loginForm, loginMutation } = useAuth();
+  const router = useRouter();
+  const auth: any = useAtomValue(authAtom);
 
   const slug = params.slug;
   type AllowedRoles = "super" | "admin" | "merchant";
@@ -17,6 +23,20 @@ export default function Page({ params }: { params: { slug: string } }) {
     ["super", "admin", "merchant"].includes(role);
 
   const role = isValidRole(slug?.[0]) ? slug[0] : "merchant";
+
+  useEffect(() => {
+    if (auth?.isAuthenticated) {
+      const role = auth?.type?.toLowerCase();
+
+      if (role === "super") {
+        router.push("/home");
+      } else if (role === "admin") {
+        router.push("/admin");
+      } else if (role === "merchant") {
+        router.push("/merchant");
+      }
+    }
+  }, [auth, router]);
 
   return (
     <AuthLayout

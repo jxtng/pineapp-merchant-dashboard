@@ -59,6 +59,7 @@ function Purchase() {
               }
               graphColor="green"
               status={values.status as "pending" | "paid"}
+              maxWidth="572px"
             />
           );
         })}
@@ -68,7 +69,7 @@ function Purchase() {
         <div className="flex w-full justify-between items-start">
           <p className="">Purchase Tax Transaction History</p>
           <Link
-            href="/merchant/purchase/history"
+            href="/merchant/purchase/purchase-tax-history"
             className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
           >
             View All
@@ -78,7 +79,7 @@ function Purchase() {
         <div className="flex w-full justify-between items-start">
           <p className="">VAT Transaction History</p>
           <Link
-            href="/merchant/purchase/history"
+            href="/merchant/purchase/vat-history"
             className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
           >
             View All

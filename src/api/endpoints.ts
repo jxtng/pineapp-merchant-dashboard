@@ -26,6 +26,8 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/tax/${tax_id}`,
     PAY_TAX: (merchant_id: string, tax_id: string) =>
       `/merchants/${merchant_id}/tax/${tax_id}/pay`,
+    MERCHANT_TAX_TYPE: (merchant_id: string) =>
+      `/merchants/${merchant_id}/tax/types`,
   },
 
   dashBoard: {

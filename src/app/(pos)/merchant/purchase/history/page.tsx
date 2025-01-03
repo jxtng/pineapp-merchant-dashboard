@@ -3,7 +3,7 @@ import Empty from "@/src/components/Empty";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import Spinner from "@/src/components/spinner";
 import PurchaseHistoryCard from "@/src/components/statCards/purchaseHistoryCard";
-import { useGetMerchantTax } from "@/src/hooks/dashboardQueries/useMerchantTax";
+import { useListMerchantTaxes } from "@/src/hooks/dashboardQueries/useMerchantTax";
 import useDebounce from "@/src/hooks/useDebounce";
 import { currentPageAtom } from "@/src/store/uiAtoms";
 import { addCommasToNumber } from "@/src/utils/function";
@@ -13,14 +13,19 @@ import { isEmpty } from "lodash";
 import { useEffect, useState } from "react";
 
 function PurchaseHistory({ search = true }: { search: boolean }) {
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(1);
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
-  const { data, isLoading } = useGetMerchantTax(page, debouncedInputValue);
+  const { data, isLoading } = useListMerchantTaxes(
+    undefined,
+    page,
+    debouncedInputValue
+  );
   const [, setCurrentPage] = useAtom(currentPageAtom);
 
   useEffect(() => {
     setCurrentPage("Purchase Tax History");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -57,6 +62,7 @@ function PurchaseHistory({ search = true }: { search: boolean }) {
             )} Purchase Tax`}
             time={dayjs(list.date).format("hh:mm a")}
             key={list._id}
+            status={list.status}
           />
         ))
       )}

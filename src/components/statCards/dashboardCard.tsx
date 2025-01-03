@@ -10,13 +10,25 @@ interface DashboardCardProps {
   cta: string | ReactNode;
   graphColor?: "green" | "black";
   status?: "pending" | "paid";
+  maxWidth?: string;
 }
 
 export const DashboardCard = (props: DashboardCardProps) => {
-  const { title, value, icon, cta, graphColor, status } = props;
+  const {
+    title,
+    value,
+    icon,
+    cta,
+    graphColor,
+    status,
+    maxWidth = "320px",
+  } = props;
 
   return (
-    <div className="rounded-lg p-4 pb-0 border border-light-green max-w-72 w-full bg-light-green/5 text-[#333333] space-y-5 flex flex-col">
+    <div
+      className="rounded-lg p-4 pb-0 border border-light-green w-full bg-light-green/5 text-[#333333] space-y-5 flex flex-col"
+      style={{ maxWidth }}
+    >
       <div className="flex items-start justify-between">
         <div className="space-y-4">
           <p className="text-sm">{title}</p>
@@ -52,7 +64,8 @@ export const DashboardCard = (props: DashboardCardProps) => {
         </div>
         <SmallGraph
           className={classNames(
-            graphColor === "green" ? "text-light-green" : "text-black"
+            graphColor === "green" ? "text-light-green" : "text-black",
+            "flex-shrink-0"
           )}
         />
       </div>

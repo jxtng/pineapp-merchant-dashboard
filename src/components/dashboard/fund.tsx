@@ -14,7 +14,7 @@ import Select from "../select/select";
 import { ChairmanStatCard, TaxAction } from "../statCards/card";
 import Pagination from "../table/Pagination";
 import Table from "../table/Table";
-import PurchaseHistory from "@/src/app/(pos)/merchant/purchase/history/page";
+import Empty from "../Empty";
 
 function FundWallet() {
   const { purchaseCardData, taxSummary } = useGetMerchantTaxSummary();
@@ -50,7 +50,7 @@ function FundWallet() {
         </div>
       </section>
 
-      <PurchaseHistory/>
+      <Empty />
     </article>
   );
 }

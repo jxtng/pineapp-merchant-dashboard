@@ -3,7 +3,7 @@ import { type ReactNode, useState } from "react";
 
 import Purchase from "@/src/components/dashboard/purchase";
 import FundWallet from "@/src/components/dashboard/fund";
-import { PurchaseTaxHistory, PayVatHistory, PayPayeHistory } from "./tax";
+import { PayPurchaseTax, PayVatHistory, PayPayeHistory } from "./tax";
 
 const TabButton = ({
   isActive,
@@ -77,7 +77,7 @@ export default function Page() {
 
       {activeTab === "general-overview" && <Purchase />}
       {activeTab === "fund-wallet" && <FundWallet />}
-      {activeTab === "pay-purchase-tax" && <PurchaseTaxHistory />}
+      {activeTab === "pay-purchase-tax" && <PayPurchaseTax />}
       {activeTab === "pay-vat" && <PayVatHistory />}
       {activeTab === "pay-paye" && <PayPayeHistory />}
     </>
