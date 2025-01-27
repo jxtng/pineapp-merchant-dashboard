@@ -90,7 +90,7 @@ export default function GenerateAnalytics() {
             {/* P&L File Upload */}
             <div className="relative">
               <label className="block text-sm font-medium text-gray-600 mb-2">
-                Upload your P&L statement
+                (Optional)Upload your P&L statement
               </label>
               <div className="relative w-full h-[65px] flex justify-between items-center gap-0 border-[0.5px] border-[#00000080] rounded-md opacity-100 text-[#333333]" style={{ opacity: 0.32 }}>
                 <input
