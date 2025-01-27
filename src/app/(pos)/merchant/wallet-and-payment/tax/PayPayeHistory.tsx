@@ -25,7 +25,7 @@ export function PayPayeHistory() {
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { data, isLoading } = useListMerchantTaxes(
-    "Purchase Tax",
+    "PAYE Tax",
     page,
     debouncedInputValue
   );

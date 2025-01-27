@@ -19,7 +19,7 @@ const useGetMerchantTaxType = () => {
 };
 
 export const useListMerchantTaxes = (
-  taxType?: "VAT" | "Purchase Tax",
+  taxType?: "VAT" | "Purchase Tax" | "PAYE Tax",
   page = 1,
   limit = "10"
 ) => {
