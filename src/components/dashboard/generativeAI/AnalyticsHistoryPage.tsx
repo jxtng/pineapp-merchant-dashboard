@@ -50,7 +50,7 @@ const AnalyticsHistoryPage = () => {
   // Navigate to the view result page
   const handleViewResult = (id: string) => {
     //router.push(`/merchant/generateAnalytics/viewResultPage`);
-     router.push(`/merchant/generateAnalytics/viewResultPage/page.ts`);
+     router.push(`/merchant/generateAnalytics/viewResultPage/${id}`);
   
     };
 
