@@ -116,7 +116,7 @@ export default function GenerateAnalytics() {
             {/* Balance Sheet File Upload */}
             <div className="relative">
               <label className="block text-sm font-medium text-gray-600 mb-2">
-                Upload your balance sheet (PDF, Excel, or CSV):
+                (Optional)Upload your balance sheet (PDF, Excel, or CSV):
               </label>
               <div className="relative w-full h-[65px] flex justify-between items-center gap-0 border-[0.5px] border-[#00000080] rounded-md opacity-100 text-[#333333]" style={{ opacity: 0.32 }}>
                 <input
@@ -126,7 +126,7 @@ export default function GenerateAnalytics() {
                   onChange={(e) => handleFileUpload(e, "balanceSheet")}
                 />
                 <div className="pl-4 text-[#333333] lg:text-[14px] sm:text-[12px] font-medium text-sm italic" style={{ opacity: 0.32 }}>
-                  Upload your balance sheet
+                  (Optional)Upload your balance sheet
                 </div>
                 <div className="flex items-center justify-center w-[65px] h-full bg-green-100 rounded-tl-[10px]">
                   <Image src={uploadIcon} alt="upload" width={15} height={15} />
