@@ -191,8 +191,8 @@ export const APIEndpoints = {
 
   analytics: {
     GET_AI_ANALYTICS: (analysis_id: string) =>
-      `/ai-analytics/${analysis_id}`,  // Add the endpoint for fetching AI analytics by analysis_id
-    GET_ALL_AI_ANALYTICS: `/ai-analytics/`,  // New endpoint for fetching all AI analytics
+      `/ai-analytics/${analysis_id}`,  
+    GET_ALL_AI_ANALYTICS: `/ai-analytics/`,  
     CREATE_AI_ANALYTICS: `/ai-analytics/`
   },
 
