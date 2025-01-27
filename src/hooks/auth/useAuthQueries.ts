@@ -22,6 +22,16 @@ const useAuthQueries = () => {
   const setAuth = useSetAtom(authAtom);
   const setToken = useSetAtom(registerToken);
   const router = useRouter();
+
+  // Add helper function to determine cookie domain
+  const getCookieDomain = () => {
+    const isLocalhost = window.location.hostname === "localhost";
+    if (isLocalhost) {
+      return "localhost";
+    }
+    return ".pinebusinessgrow.com"; // dot allows sharing across subdomains
+  };
+
   const registerMutation = useMutation({
     mutationFn: async (
       credentials: RegisterPayload
@@ -67,7 +77,16 @@ const useAuthQueries = () => {
     },
     onSuccess: (data) => {
       notify(data.message, { type: "success" });
-      Cookies.set("token", data.data.token);
+
+      // Set cookie with appropriate domain
+      const cookieOptions = {
+        domain: getCookieDomain(),
+        secure: !window.location.hostname.includes("localhost"),
+        sameSite: "strict" as const,
+      };
+
+      Cookies.set("token", data.data.token, cookieOptions);
+
       const decodedToken: any = getDecodedJwtToken(data.data.token);
 
       setAuth({ ...decodedToken, isAuthenticated: true });
