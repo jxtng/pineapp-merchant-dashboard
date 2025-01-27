@@ -36,8 +36,10 @@ function StockManager() {
       filterOption === "All" ||
       filterOption === "" ||
       (filterOption === "available" && list.availability) ||
-      (filterOption === "lowStock" && list.inventory <= 10) ||
-      (filterOption === "outOfStock" && !list.availability) ||
+      (filterOption === "lowStock" &&
+        list.inventory <= 10 &&
+        list.inventory > 0) ||
+      (filterOption === "outOfStock" && list.inventory === 0) ||
       list.category.some((cat: any) => cat.name === filterOption);
 
     const matchesSearch =
@@ -132,7 +134,7 @@ function StockManager() {
                 row.availability ? "text-[#008B4D]" : "text-red-500"
               }`}
             >
-              {row.availability ? "In Stock" : "Out of Stock"}
+              {row.availability ? "In Stock" : "Unavailable"}
             </p>
           )}
         </>

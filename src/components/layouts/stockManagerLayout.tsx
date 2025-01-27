@@ -268,11 +268,13 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                 value={filterOption}
                 placeholder="Filter By"
                 options={[
-                  { label: "Available (In Stock)", value: "available" },
+                  { label: "All", value: "All" },
+                  { label: "In Stock", value: "available" },
                   { label: "Low Stock", value: "lowStock" },
                   { label: "Out of Stock", value: "outOfStock" },
                 ]}
                 name="filter"
+                buttonClasses="min-w-[175px]"
                 onSelect={(option: { label: string; value: string }) => {
                   setFilterOption(option.value);
                 }}
