@@ -12,6 +12,7 @@ interface Result {
   createdAt: string;
 }
 
+let storedId: string | null = null; // Store the selected ID here
 
 export const setSelectedId = (id: string) => {
   storedId = id;

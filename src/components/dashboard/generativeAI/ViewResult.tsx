@@ -152,8 +152,8 @@ const ViewResultPageComponent = () => {
             </div>
           ))}
         </div>
-        <KPIsSection />
-        <AIBotSummary />
+        {/* <KPIsSection />
+        <AIBotSummary /> */}
       </div>
     </>
   );
