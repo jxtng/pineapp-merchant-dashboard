@@ -130,8 +130,9 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
 
 export const TaxAction = ({
   type,
+  onButtonClick,
 }: {
-  type: "walletOverview" | "fundWallet";
+  onButtonClick: () => void;
 }) => {
   const router = useRouter();
   const { isOpen, openModal, closeModal } = useModal();
@@ -146,76 +147,41 @@ export const TaxAction = ({
   ) : (
     <>
       <div className="lg:flex fex-col gap-8 items-start w-full">
-        {type === "walletOverview" && (
-          <div className="flex flex-col flex-1 gap-8">
-            <div className="space-y-4">
-              <p className="text-3xl font-semibold font-manrope">
-                Welcome Business Owner 👌🏼
+        <div className="flex flex-col flex-1 gap-8">
+          <div className="space-y-4">
+            <p className="text-3xl font-semibold font-manrope">
+              Welcome to Pine Business Grow Wallet
+            </p>
+            <p className="text-sm font-normal font-poppins text-neutral-500">
+              Today, effortlessly view your business revenue by selecting a
+              specific date or month. You can also manage staff salary payments
+              and handle purchase taxes directly from the Wallet and Payment
+              section.
+            </p>
+          </div>
+
+          <div className="w-full relative flex-col gap-5 bg-transparent items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-mid-green space-y-8">
+            <div className="text-black space-y-2">
+              <p className="font-manrope text-sm font-normal">
+                Total Revenue Generated
               </p>
-              <p className="text-sm font-normal font-poppins text-neutral-500">
-                Today, effortlessly view your business revenue by selecting a
-                specific date or month. You can also manage staff salary
-                payments and handle purchase taxes directly from the Wallet and
-                Payment section.
+              <p className="text-3xl font-bold">
+                ₦ {addCommasToNumber(data?.account?.balance)}
               </p>
             </div>
 
-            <div className="w-full relative flex-col gap-5 bg-transparent items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-mid-green space-y-8">
-              <div className="text-black space-y-2">
-                <p className="font-manrope text-sm font-normal">
-                  Total Revenue Generated
-                </p>
-                <p className="text-3xl font-bold">
-                  ₦ {addCommasToNumber(data?.account?.balance)}
-                </p>
-              </div>
-
-              <div className="max-w-full w-[26.25rem] mx-auto">
-                <PrimaryButton
-                  onClick={() => router.push("purchase/history")}
-                  variant="transparent"
-                >
-                  View Invoice Details →
-                </PrimaryButton>
-              </div>
+            <div className="max-w-full w-[26.25rem] mx-auto">
+              <PrimaryButton
+                onClick={() =>
+                  router.push("/merchant/wallet-and-payment/history")
+                }
+                variant="transparent"
+              >
+                View Invoice Details →
+              </PrimaryButton>
             </div>
           </div>
-        )}
-
-        {type === "fundWallet" && (
-          <div className="flex flex-col flex-1 gap-8">
-            <div className="space-y-4">
-              <p className="text-3xl font-semibold font-manrope">
-                Fund Wallet 👌🏼
-              </p>
-              <p className="text-sm font-normal font-poppins text-neutral-500">
-                Fund your Pine Business Grow Wallet and easily make your
-                business purchase tax fee and also make staff salary from this
-                wallet.
-              </p>
-            </div>
-
-            <div className="w-full relative flex-col gap-5 bg-gradient-to-br from-green via-green to-mid-green  flex items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-green">
-              <div className=" text-white">
-                <p className="font-manrope text-sm font-normal ">
-                  Wallet Balance
-                </p>
-                <p className="text-3xl font-bold">
-                  ₦ {addCommasToNumber(data?.account?.balance)}
-                </p>
-              </div>
-
-              <div className="max-w-full w-[26.25rem] mx-auto">
-                <PrimaryButton
-                  variant="transparent"
-                  className="border-white text-white"
-                >
-                  Fund Wallet →
-                </PrimaryButton>
-              </div>
-            </div>
-          </div>
-        )}
+        </div>
       </div>
 
       {isOpen && (

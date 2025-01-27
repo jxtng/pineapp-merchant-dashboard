@@ -17,7 +17,7 @@ interface Result {
 const AnalyticsHistoryPage = () => {
   const [activeTab, setActiveTab] = useState<string>("New");
   const [results, setResults] = useState<Result[]>([]);
-  const [searchQuery, setSearchQuery] = useState<string>(""); 
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [filter, setFilter] = useState<string>("All");
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state
@@ -93,7 +93,7 @@ const AnalyticsHistoryPage = () => {
 
   // Navigate to the view result page
   const handleViewResult = () => {
-    router.push(`/merchant/generateAnalytics/viewResultPage`); // No specific ID for now
+    router.push(`/merchant/generate-analytics/viewResultPage`); // No specific ID for now
   };
 
   return (
@@ -103,7 +103,9 @@ const AnalyticsHistoryPage = () => {
           <button
             onClick={() => setActiveTab("New")}
             className={`py-2 px-6 rounded-l-md ${
-              activeTab === "New" ? "text-[#008B4D] border-b border-[#008B4D] rounded-md pt-[14.09px] pb-[14.09px] pr-[22.14px] pl-[22.14px]" : "text-[#333333]"
+              activeTab === "New"
+                ? "text-[#008B4D] border-b border-[#008B4D] rounded-md pt-[14.09px] pb-[14.09px] pr-[22.14px] pl-[22.14px]"
+                : "text-[#333333]"
             }  transition duration-300 hover:text-[#008B4D] `}
           >
             New
@@ -141,9 +143,7 @@ const AnalyticsHistoryPage = () => {
               {filter} <FaChevronDown className="ml-2 text-gray-500" />
             </button>
             {isDropdownOpen && (
-              <div
-                className="absolute top-12 left-0 bg-white text-[#008B4D] border border-[#008B4D3D] rounded-md shadow-md w-40 z-10"
-              >
+              <div className="absolute top-12 left-0 bg-white text-[#008B4D] border border-[#008B4D3D] rounded-md shadow-md w-40 z-10">
                 <ul className=" py-2 text-[#008B4D]">
                   {["All", "Today", "Week", "Month"].map((option) => (
                     <li
@@ -172,9 +172,12 @@ const AnalyticsHistoryPage = () => {
             {!isLoading && filteredResults.length === 0 ? (
               <div className="text-center text-red-500">
                 <Image src={noResult} alt="no result" />
-                <h1 className="text-[#050404] text-[24.63px]">No AI Prediction Results Found</h1>
+                <h1 className="text-[#050404] text-[24.63px]">
+                  No AI Prediction Results Found
+                </h1>
                 <p className="text-[#008B4D] text-[18.47px]">
-                  It seems there are no AI prediction results available at the moment.Start a new analysis to generate predictions.
+                  It seems there are no AI prediction results available at the
+                  moment.Start a new analysis to generate predictions.
                 </p>
               </div>
             ) : (
@@ -189,7 +192,12 @@ const AnalyticsHistoryPage = () => {
                     <FiMessageSquare />
                   </div> */}
                   <div className="flex-shrink-0 text-mid-green text-2xl bg-[#F99C321A] pt-[13px] pb-[13px] pr-[27px] pl-[27px] rounded-[5px]">
-                   <Image src={aiMessageIcon} alt="AI Message Icon" width={24} height={24} />
+                    <Image
+                      src={aiMessageIcon}
+                      alt="AI Message Icon"
+                      width={24}
+                      height={24}
+                    />
                   </div>
                   <div className="flex flex-col ml-4 flex-grow">
                     <span className="font-semibold text-[#292C2D] text-[16px] sm:text-sm">

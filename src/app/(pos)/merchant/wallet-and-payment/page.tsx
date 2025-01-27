@@ -1,9 +1,9 @@
 "use client";
 import { type ReactNode, useState } from "react";
 
-import Purchase from "@/src/components/dashboard/purchase";
-import FundWallet from "@/src/components/dashboard/fund";
+import FundWallet from "@/src/components/dashboard/fundWallet";
 import { PayPurchaseTax, PayVatHistory, PayPayeHistory } from "./tax";
+import WalletOverview from "@/src/components/dashboard/walletOverview";
 
 const TabButton = ({
   isActive,
@@ -75,7 +75,7 @@ export default function Page() {
         </TabButton>
       </div>
 
-      {activeTab === "general-overview" && <Purchase />}
+      {activeTab === "general-overview" && <WalletOverview />}
       {activeTab === "fund-wallet" && <FundWallet />}
       {activeTab === "pay-purchase-tax" && <PayPurchaseTax />}
       {activeTab === "pay-vat" && <PayVatHistory />}

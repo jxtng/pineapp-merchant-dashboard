@@ -11,17 +11,17 @@ import Link from "next/link";
 import { ChangeEvent, useState } from "react";
 import { PrimaryInput } from "../inputs/input";
 import Select from "../select/select";
-import { ChairmanStatCard, TaxAction } from "../statCards/card";
+import { TaxAction } from "../statCards/card";
 import Pagination from "../table/Pagination";
 import Table from "../table/Table";
 import { DashboardCard } from "../statCards/dashboardCard";
 
-function Purchase() {
+function WalletOverview() {
   const { purchaseCardData, taxSummary } = useGetMerchantTaxSummary();
 
   return (
     <article className="flex-col flex gap-6 w-full">
-      <div className="w-full md:max-w-64">
+      {/* <div className="w-full md:max-w-64">
         <Select
           variant="plain"
           placeholder="Today"
@@ -34,9 +34,9 @@ function Purchase() {
           name="filter"
           buttonClasses="!py-3.5"
         />
-      </div>
+      </div> */}
 
-      <TaxAction type="walletOverview" />
+      <TaxAction />
 
       <section className="flex gap-8 flex-wrap">
         {/* stat card view */}
@@ -69,7 +69,7 @@ function Purchase() {
         <div className="flex w-full justify-between items-start">
           <p className="">Purchase Tax Transaction History</p>
           <Link
-            href="/merchant/purchase/purchase-tax-history"
+            href="/merchant/wallet-and-payment/purchase-tax-history"
             className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
           >
             View All
@@ -79,7 +79,7 @@ function Purchase() {
         <div className="flex w-full justify-between items-start">
           <p className="">VAT Transaction History</p>
           <Link
-            href="/merchant/purchase/vat-history"
+            href="/merchant/wallet-and-payment/vat-history"
             className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
           >
             View All
@@ -89,7 +89,7 @@ function Purchase() {
         <div className="flex  w-full  justify-between items-start">
           <p className="">PAYE History</p>
           <Link
-            href="/merchant/purchase/staff"
+            href="/merchant/wallet-and-payment/staff"
             className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
           >
             View All
@@ -100,7 +100,7 @@ function Purchase() {
   );
 }
 
-export default Purchase;
+export default WalletOverview;
 
 export const PurchaseDetails = () => {
   const [value, setValue] = useState({
