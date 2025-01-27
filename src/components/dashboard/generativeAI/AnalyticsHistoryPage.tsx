@@ -12,6 +12,13 @@ interface Result {
   createdAt: string;
 }
 
+
+export const setSelectedId = (id: string) => {
+  storedId = id;
+};
+
+export const getSelectedId = () => storedId;
+
 const AnalyticsHistoryPage = () => {
   const [activeTab, setActiveTab] = useState<string>("New");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -30,16 +37,15 @@ const AnalyticsHistoryPage = () => {
     ? formattedResults.filter((result: Result) => {
         const matchesSearch = result.id.includes(searchQuery);
         const matchesTabFilter =
-          activeTab === "New"
-            ? result.createdAt === today 
-            : true; 
+          activeTab === "New" ? result.createdAt === today : true;
 
         return matchesSearch && matchesTabFilter;
       })
     : [];
 
   const handleViewResult = (id: string) => {
-    router.push(`/merchant/generateAnalytics/viewResultPage/${id}`);
+    setSelectedId(id); // Store the selected ID for later use
+    router.push(`/merchant/generateAnalytics/viewResultPage`); // Navigate without appending the ID
   };
 
   return (
@@ -80,9 +86,7 @@ const AnalyticsHistoryPage = () => {
           </div>
           {activeTab !== "New" && (
             <div className="relative flex flex-between">
-              <button
-                className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
-              >
+              <button className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300">
                 All
               </button>
             </div>

@@ -1,48 +1,28 @@
 "use client";
-import { useEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation"; // For dynamic route handling and search params
+
+import { AwaitedReactNode, JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { AiAnalyticsResponse, AiAnalyticsQueryTypes } from "@/src/api/types";
 import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
+import { getSelectedId } from "./AnalyticsHistoryPage"; // Import the function
 import KPIsSection from "./KPIsSection";
 import AIBotSummary from "./AIBotSumarry";
 
-interface BusinessInfo {
-  name: string;
-  industry: string;
-  location: string;
-  date: string;
-}
-
-// Type for card detail
-interface CardDetail {
-  title: string;
-  content: string;
-}
-interface Card {
-  title: string;
-  icon: string;
-  details: CardDetail[];
-}
-
 const ViewResultPageComponent = () => {
-  const searchParams = useSearchParams(); 
   const router = useRouter();
-  const id = searchParams.get("id"); 
-
+  const id = getSelectedId(); // Retrieve the stored ID
   const { getAiAnalytics, setAnalysis_id } = useAiAnalyticsQueries();
 
   console.log("RETRIEVED ID:", id);
 
-  // Set the analysis ID once the `id` is available
   useEffect(() => {
     if (id) {
-      setAnalysis_id(id); // Ensure ID is treated as a string
+      setAnalysis_id(id);
     }
   }, [id, setAnalysis_id]);
 
-  // Fetch analytics data
   const { data, isLoading, error } = getAiAnalytics;
 
-  // Loading state
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
@@ -67,92 +47,108 @@ const ViewResultPageComponent = () => {
     );
   }
 
-  const businessInfo: BusinessInfo = {
-    name: data.merchant.name,
-    industry: data.merchant.category.name,
-    location: data.merchant.address,
-    date: new Date(data.createdAt).toLocaleDateString("en-US"),
-  };
-
-  const cards: Card[] = [
-    {
-      title: "Growth Predictions",
-      icon: "path/to/icon",
-      details: [
-        { title: "Projected Growth", content: data.prediction.growth_predictions.projected_growth },
-        { title: "Revenue Range", content: data.prediction.growth_predictions.revenue_range },
-      ],
-    },
-    {
-      title: "Customer Metrics",
-      icon: "path/to/icon", 
-      details: [
-        {
-          title: "Daily Churn",
-          content: data.prediction.growth_predictions.customer_metrics.daily_churn.toString(),
-        },
-        {
-          title: "Improvement Target",
-          content: data.prediction.growth_predictions.customer_metrics.improvement_target,
-        },
-      ],
-    },
-  ];
-
-  // Back navigation
-  const handleClick = () => {
-    router.back();
-  };
+  const { merchant, prediction, createdAt } = data.analysis;
 
   return (
     <>
       <span
         className="flex-start text-[#D0342C] lg:text-xl md:text-md sm:text-sm w-[91px] cursor-pointer transition-all duration-300 transform hover:scale-105"
-        onClick={handleClick}
+        onClick={() => router.back()}
       >
-        &lt; back
+        &lt; Back
       </span>
       <div className="w-full flex flex-col items-center min-h-screen bg-[#EDFEF60D] p-6">
         <div className="p-8 w-full max-w-6xl">
           <h1 className="font-[500] text-[24px] leading-[36px] tracking-[-0.005em] text-center">
-            AI-Powered Business Insights for {businessInfo.name}
+            AI-Powered Business Insights for {merchant.name}
           </h1>
           <p className="font-[500] text-[16px] italic leading-[24px] text-center text-gray-600 mt-4">
-            Date: {businessInfo.date}
+            Date: {new Date(createdAt).toLocaleDateString()}
           </p>
         </div>
+
+        {/* Business Details Section */}
         <div className="bg-[#FCFCFC] mt-6 p-8 rounded-lg w-full max-w-6xl border border-[#008B4D21]">
           <div className="space-y-4">
             <p className="text-lg border border-[#008B4D21] bg-[#FFFFFF33] rounded-[100px] pt-[18px] pb-[18px] pr-[24px] pl-[24px]">
-              Business Name: {businessInfo.name}
+              Business Name: {merchant.name}
             </p>
             <p className="text-lg border border-[#008B4D21] bg-[#FFFFFF33] rounded-[100px] pt-[18px] pb-[18px] pr-[24px] pl-[24px]">
-              Industry: {businessInfo.industry}
+              Industry: {merchant.category.name}
             </p>
             <p className="text-lg border border-[#008B4D21] bg-[#FFFFFF33] rounded-[100px] pt-[18px] pb-[18px] pr-[24px] pl-[24px]">
-              Location: {businessInfo.location}
+              Location: {merchant.address}
             </p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-[30px] mt-10 w-full mx-auto">
-          {cards.map((card, index) => (
-            <div key={index} className="bg-[#FCFCFC] border border-[#008B4D3D] p-6 rounded-md">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="text-xl font-semibold">{card.title}</h3>
-                <h3 className="rounded-full bg-[#008B4D] h-[36px] w-[36px] flex justify-center items-center">
-                  <img src={card.icon} alt="Card Icon" className="w-6 h-6" />
-                </h3>
-              </div>
-              <div className="space-y-4">
-                {card.details.map((detail, idx) => (
-                  <div key={idx}>
-                    <p className="text-lg font-semibold">{detail.title}</p>
-                    <ul className="list-disc pl-5">
-                      <li>{detail.content}</li>
-                    </ul>
-                  </div>
+          <div className="bg-[#FCFCFC] border border-[#008B4D3D] p-6 rounded-md">
+            <h3 className="text-xl font-semibold">Customer Retention</h3>
+            <ul className="list-disc pl-5">
+              <li>Current: {prediction.kpi_metrics.customer_retention.current}</li>
+              <li>Target: {prediction.kpi_metrics.customer_retention.target}</li>
+            </ul>
+          </div>
+
+          <div className="bg-[#FCFCFC] border border-[#008B4D3D] p-6 rounded-md">
+            <h3 className="text-xl font-semibold">Profit Margin</h3>
+            <ul className="list-disc pl-5">
+              <li>Current: {prediction.kpi_metrics.profit_margin.current}</li>
+              <li>Target: {prediction.kpi_metrics.profit_margin.target}</li>
+            </ul>
+          </div>
+
+          <div className="bg-[#FCFCFC] border border-[#008B4D3D] p-6 rounded-md">
+            <h3 className="text-xl font-semibold">Revenue</h3>
+            <ul className="list-disc pl-5">
+              <li>Current: {prediction.kpi_metrics.revenue.current}</li>
+              <li>Projected: {prediction.kpi_metrics.revenue.projected}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="bg-[#FCFCFC] mt-10 p-8 rounded-lg w-full max-w-6xl border border-[#008B4D21]">
+          <h2 className="text-xl font-semibold mb-4">Growth Predictions</h2>
+          <p>Projected Growth: {prediction.growth_predictions.projected_growth}</p>
+          <p>Revenue Range: {prediction.growth_predictions.revenue_range}</p>
+          <p>Daily Churn: {prediction.growth_predictions.customer_metrics.daily_churn}</p>
+          <p>
+            Improvement Target: {prediction.growth_predictions.customer_metrics.improvement_target}
+          </p>
+        </div>
+
+        <div className="bg-[#FCFCFC] mt-10 p-8 rounded-lg w-full max-w-6xl border border-[#008B4D21]">
+          <h2 className="text-xl font-semibold mb-4">Opportunities</h2>
+          {prediction.opportunities.map((opportunity: { category: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; initiatives: any[]; }, index: Key | null | undefined) => (
+            <div key={index} className="mb-6">
+              <h3 className="text-lg font-medium">{opportunity.category}</h3>
+              <ul className="list-disc pl-5">
+                {opportunity.initiatives.map((initiative, idx) => (
+                  <li key={idx}>{initiative}</li>
                 ))}
-              </div>
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="bg-[#FCFCFC] mt-10 p-8 rounded-lg w-full max-w-6xl border border-[#008B4D21]">
+          <h2 className="text-xl font-semibold mb-4">Mitigation Strategies</h2>
+          <ul className="list-disc pl-5">
+            {prediction.mitigation_strategies.map((strategy: { strategy: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; description: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; }, index: Key | null | undefined) => (
+              <li key={index}>
+                <span className="font-medium">{strategy.strategy}:</span> {strategy.description}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="bg-[#FCFCFC] mt-10 p-8 rounded-lg w-full max-w-6xl border border-[#008B4D21]">
+          <h2 className="text-xl font-semibold mb-4">Risk Analysis</h2>
+          {prediction.risk_analysis.map((risk: { risk: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; impact: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; likelihood: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; recommendation: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; }, index: Key | null | undefined) => (
+            <div key={index} className="mb-4">
+              <p className="font-medium">Risk: {risk.risk}</p>
+              <p>Impact: {risk.impact}</p>
+              <p>Likelihood: {risk.likelihood}</p>
+              <p>Recommendation: {risk.recommendation}</p>
             </div>
           ))}
         </div>

@@ -377,6 +377,64 @@ export type AiAnalyticsQueryTypes = {
   };
 };
 
+export interface AiAnalyticsResponse {
+  message: string;
+  data: {
+    analysis: {
+      _id: string;
+      merchant: {
+        _id: string;
+        name: string;
+        category: {
+          _id: string;
+          name: string;
+        };
+        address: string;
+      };
+      prediction: {
+        growth_predictions: {
+          customer_metrics: {
+            daily_churn: number;
+            improvement_target: string;
+          };
+          projected_growth: string;
+          revenue_range: string;
+        };
+        kpi_metrics: {
+          customer_retention: {
+            current: string;
+            target: string;
+          };
+          profit_margin: {
+            current: string;
+            target: string;
+          };
+          revenue: {
+            current: string;
+            projected: string;
+          };
+        };
+        mitigation_strategies: {
+          description: string;
+          strategy: string;
+        }[];
+        opportunities: {
+          category: string;
+          initiatives: string[];
+        }[];
+        risk_analysis: {
+          risk: string;
+          impact: string;
+          likelihood: string;
+          recommendation: string;
+        }[];
+      };
+      createdAt: string;
+    };
+  };
+}
+
+
 
 // export type AiAnalyticsQueryTypes = {
 //   analytics: {
