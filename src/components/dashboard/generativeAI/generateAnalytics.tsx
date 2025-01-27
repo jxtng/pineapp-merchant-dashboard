@@ -53,13 +53,10 @@ export default function GenerateAnalytics() {
     setUploadedFiles((prev) => ({ ...prev, [type]: file?.name || null }));
   };
 
-  // Handle form submission
   const handleGenerateAnalytics = async () => {
     setIsModalOpen(true);
-
-    // Gather form data
     const requestData = {
-      pl_statement: uploadedFiles.profitLoss || "", // If file is uploaded, send the file name/path or URL
+      pl_statement: uploadedFiles.profitLoss || "", 
       balance_sheet: uploadedFiles.balanceSheet || "",
       monthly_revenue: monthlyRevenue,
       growth_rate: growthRate,
@@ -72,13 +69,11 @@ export default function GenerateAnalytics() {
     };
 
     try {
-      // Send POST request to the backend
-      await updateAnalytics.mutateAsync(requestData); // Assuming this triggers the API call
-      setIsModalOpen(false);
-      setIsGenerationCompletedModalOpen(true); // Show success modal after completion
+      await updateAnalytics.mutateAsync(requestData);
+      setIsGenerationCompletedModalOpen(true); 
     } catch (error) {
       console.error("Error generating analytics:", error);
-      setIsModalOpen(false); // Close loading modal
+      setIsModalOpen(false); 
     }
   };
 
@@ -92,14 +87,11 @@ export default function GenerateAnalytics() {
           Provide the following data points for accurate predictions and
           solutions tailored to your business
         </p>
-
-        {/* Financial Data Section */}
         <section className="mb-6">
           <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             1. Financial Data Section:
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
-            {/* P&L File Upload */}
             <div className="relative">
               <label
                 htmlFor="plStatement"
@@ -134,8 +126,6 @@ export default function GenerateAnalytics() {
                 </p>
               )}
             </div>
-
-            {/* Balance Sheet Upload */}
             <div className="relative">
               <label
                 htmlFor="balanceSheet"
@@ -172,8 +162,6 @@ export default function GenerateAnalytics() {
             </div>
           </div>
         </section>
-
-        {/* Revenue Details */}
         <section className="mb-6">
           <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             2. Revenue Details:
@@ -190,7 +178,7 @@ export default function GenerateAnalytics() {
                 id="monthlyRevenue"
                 type="number"
                 placeholder="e.g., #60,000,000"
-                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] "
                 onChange={(e) => {
                   setMonthlyRevenue((prev) =>
                     prev.map((item) =>
@@ -214,7 +202,7 @@ export default function GenerateAnalytics() {
                 id="turnoverRate"
                 type="number"
                 placeholder="e.g., 10%"
-                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]"
                 onChange={(e) => {
                   setMonthlyRevenue((prev) =>
                     prev.map((item) =>
@@ -232,8 +220,6 @@ export default function GenerateAnalytics() {
             </div>
           </div>
         </section>
-
-        {/* Growth Rate */}
         <section className="mb-6">
           <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             3. Growth Rate:
@@ -250,7 +236,7 @@ export default function GenerateAnalytics() {
                 id="growthRateValue"
                 type="number"
                 placeholder="e.g., 5%"
-                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]"
                 onChange={(e) =>
                   setGrowthRate({
                     ...growthRate,
@@ -271,7 +257,7 @@ export default function GenerateAnalytics() {
                 id="growthRateDuration"
                 type="number"
                 placeholder="e.g., 12 months"
-                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+                className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]"
                 onChange={(e) =>
                   setGrowthRate({
                     ...growthRate,
@@ -284,7 +270,6 @@ export default function GenerateAnalytics() {
           </div>
         </section>
 
-        {/* Monthly Expenses */}
         <section className="mb-6">
           <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             4. Monthly Expenses:
@@ -300,7 +285,7 @@ export default function GenerateAnalytics() {
               id="monthlyExpensesValue"
               type="number"
               placeholder="e.g., #25,000,000"
-              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]"
               onChange={(e) =>
                 setMonthlyExpenses({
                   ...monthlyExpenses,
@@ -311,8 +296,6 @@ export default function GenerateAnalytics() {
             />
           </div>
         </section>
-
-        {/* Customer Acquisition Cost */}
         <section className="mb-6">
           <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             5. Customer Acquisition Cost:
@@ -328,7 +311,7 @@ export default function GenerateAnalytics() {
               id="customerAcquisitionCost"
               type="number"
               placeholder="e.g., #500,000"
-              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]"
               onChange={(e) =>
                 setCustomerAcquisitionCost({
                   ...customerAcquisitionCost,
@@ -340,7 +323,6 @@ export default function GenerateAnalytics() {
           </div>
         </section>
 
-        {/* Customer Lifetime Value */}
         <section className="mb-6">
           <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             6. Customer Lifetime Value:
@@ -356,7 +338,7 @@ export default function GenerateAnalytics() {
               id="customerLifetimeValue"
               type="number"
               placeholder="e.g., #2,000,000"
-              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]"
               onChange={(e) =>
                 setCustomerLifetimeValue({
                   ...customerLifetimeValue,
@@ -368,7 +350,6 @@ export default function GenerateAnalytics() {
           </div>
         </section>
 
-        {/* Market Size */}
         <section className="mb-6">
           <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             7. Market Size:
@@ -384,14 +365,12 @@ export default function GenerateAnalytics() {
               id="marketSize"
               type="number"
               placeholder="e.g., 100 million USD"
-              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]"
               onChange={(e) => setMarketSize(parseInt(e.target.value))}
               aria-label="Market Size"
             />
           </div>
         </section>
-
-        {/* Potential Risks */}
         <section className="mb-6">
           <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             8. Potential Risks:
@@ -405,15 +384,13 @@ export default function GenerateAnalytics() {
             </label>
             <textarea
               id="potentialRisks"
-              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]"
               onChange={(e) => setPotentialRisks([e.target.value])}
               placeholder="List any potential risks here"
               aria-label="Potential Risks"
             />
           </div>
         </section>
-
-        {/* Potential Mitigants */}
         <section className="mb-6">
           <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
             9. Potential Mitigants:
@@ -427,30 +404,24 @@ export default function GenerateAnalytics() {
             </label>
             <textarea
               id="potentialMitigants"
-              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333] opacity-30"
+              className="block w-full h-[65px] border border-[#00000080] rounded-md lg:text-[14px] sm:text-[12px] italic px-3 py-2 text-[#333333]"
               onChange={(e) => setPotentialMitigants([e.target.value])}
               placeholder="List any potential mitigants here"
               aria-label="Potential Mitigants"
             />
           </div>
         </section>
-
-        {/* Generate Analytics Button */}
         <div className="mt-10">
           <PrimaryButton onClick={handleGenerateAnalytics}>
             Generate Analytics
           </PrimaryButton>
         </div>
       </div>
-
-      {/* Modal Integration */}
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         iconPath={analysisLoadingIcon}
       />
-
-      {/* Generation Completed Modal */}
       <GenerationCompletedModal
         isOpen={isGenerationCompletedModalOpen}
         onClose={() => setIsGenerationCompletedModalOpen(false)} // Close the modal

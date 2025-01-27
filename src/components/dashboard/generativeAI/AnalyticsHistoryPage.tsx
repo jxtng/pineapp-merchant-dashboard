@@ -1,6 +1,6 @@
+"use client";
 import { useState } from "react";
 import { FiSearch } from "react-icons/fi";
-import { FaChevronDown } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
@@ -15,44 +15,32 @@ interface Result {
 const AnalyticsHistoryPage = () => {
   const [activeTab, setActiveTab] = useState<string>("New");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [filter, setFilter] = useState<string>("All");
-  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const router = useRouter();
 
   const { getAllAiAnalytics } = useAiAnalyticsQueries();
   const isResultsLoading = getAllAiAnalytics.isLoading;
   const results = getAllAiAnalytics.data?.analyses || [];
-
-  // Format today's date for filtering
   const today = new Date().toLocaleDateString("en-US");
-
-  // Format the API data for the UI
   const formattedResults = results.map((analysis: any) => ({
     id: analysis._id,
     createdAt: new Date(analysis.createdAt).toLocaleDateString("en-US"),
   }));
 
-  // Filter the results based on search and filter options
   const filteredResults = Array.isArray(formattedResults)
     ? formattedResults.filter((result: Result) => {
         const matchesSearch = result.id.includes(searchQuery);
+        const matchesTabFilter =
+          activeTab === "New"
+            ? result.createdAt === today 
+            : true; 
 
-        const matchesFilter = (() => {
-          if (filter === "All") return true;
-          if (filter === "Today") return result.createdAt === today;
-          return false;
-        })();
-
-        return matchesSearch && matchesFilter;
+        return matchesSearch && matchesTabFilter;
       })
     : [];
 
-  // Navigate to the view result page
   const handleViewResult = (id: string) => {
-    //router.push(`/merchant/generateAnalytics/viewResultPage`);
-     router.push(`/merchant/generateAnalytics/viewResultPage/${id}`);
-  
-    };
+    router.push(`/merchant/generateAnalytics/viewResultPage/${id}`);
+  };
 
   return (
     <div className="flex flex-col items-center w-full min-h-screen bg-gray-100 p-6">
@@ -79,8 +67,6 @@ const AnalyticsHistoryPage = () => {
             All AI Predictions
           </button>
         </div>
-
-        {/* Search and Filter */}
         <div className="flex items-center mb-6 space-x-4">
           <div className="flex flex-grow items-center h-[52px] border border-[#008B4D3D] bg-[#FFFFF0] rounded-md px-4 py-2">
             <FiSearch className="text-gray-500 mr-2" />
@@ -92,41 +78,21 @@ const AnalyticsHistoryPage = () => {
               className="flex-grow bg-transparent outline-none text-gray-700"
             />
           </div>
-
-          <div className="relative flex flex-between">
-            <button
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
-            >
-              {filter} <FaChevronDown className="ml-2 text-gray-500" />
-            </button>
-            {isDropdownOpen && (
-              <div className="absolute top-12 left-0 bg-white text-[#008B4D] border border-[#008B4D3D] rounded-md shadow-md w-40 z-10">
-                <ul className="py-2 text-[#008B4D]">
-                  {["All", "Today"].map((option) => (
-                    <li
-                      key={option}
-                      onClick={() => {
-                        setFilter(option);
-                        setIsDropdownOpen(false);
-                      }}
-                      className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                    >
-                      {option}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+          {activeTab !== "New" && (
+            <div className="relative flex flex-between">
+              <button
+                className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
+              >
+                All
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Loading State */}
         {isResultsLoading && (
           <div className="text-center text-gray-500">Loading results...</div>
         )}
 
-        {/* Results Table */}
         <div className="overflow-x-auto">
           <div className="space-y-4">
             {!isResultsLoading && filteredResults?.length === 0 ? (

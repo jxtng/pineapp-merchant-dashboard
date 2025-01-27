@@ -1,10 +1,10 @@
+"use client";
 import { useEffect } from "react";
-import { useRouter } from "next/router";
-import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries"; // Adjust the import as needed
-import KPIsSection from './KPIsSection'; // Adjust path accordingly
+import { useSearchParams, useRouter } from "next/navigation"; // For dynamic route handling and search params
+import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
+import KPIsSection from "./KPIsSection";
 import AIBotSummary from "./AIBotSumarry";
 
-// Type for business info
 interface BusinessInfo {
   name: string;
   industry: string;
@@ -17,34 +17,32 @@ interface CardDetail {
   title: string;
   content: string;
 }
-
-// Type for card data
 interface Card {
   title: string;
   icon: string;
   details: CardDetail[];
 }
 
-const handleClick = () => {
-  window.history.back();
-}
-
 const ViewResultPageComponent = () => {
+  const searchParams = useSearchParams(); 
   const router = useRouter();
-  const { id } = router.query; // Retrieve the 'id' from the URL parameters
-  const { getAiAnalytics, setAnalysis_id } = useAiAnalyticsQueries(); // Use the hook
+  const id = searchParams.get("id"); 
 
+  const { getAiAnalytics, setAnalysis_id } = useAiAnalyticsQueries();
+
+  console.log("RETRIEVED ID:", id);
+
+  // Set the analysis ID once the `id` is available
   useEffect(() => {
     if (id) {
-      // Set the analysis_id when the URL ID changes
-      setAnalysis_id(id as string); // Cast to string
+      setAnalysis_id(id); // Ensure ID is treated as a string
     }
   }, [id, setAnalysis_id]);
 
-  // Destructure the fetched data from `getAiAnalytics`
+  // Fetch analytics data
   const { data, isLoading, error } = getAiAnalytics;
 
-  // Handle loading state
+  // Loading state
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
@@ -53,7 +51,6 @@ const ViewResultPageComponent = () => {
     );
   }
 
-  // Handle error state
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
@@ -62,7 +59,6 @@ const ViewResultPageComponent = () => {
     );
   }
 
-  // Ensure data exists before proceeding
   if (!data) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
@@ -71,7 +67,6 @@ const ViewResultPageComponent = () => {
     );
   }
 
-  // Assuming `data` contains the response structure as expected
   const businessInfo: BusinessInfo = {
     name: data.merchant.name,
     industry: data.merchant.category.name,
@@ -82,7 +77,7 @@ const ViewResultPageComponent = () => {
   const cards: Card[] = [
     {
       title: "Growth Predictions",
-      icon: "path/to/icon", // Adjust as needed
+      icon: "path/to/icon",
       details: [
         { title: "Projected Growth", content: data.prediction.growth_predictions.projected_growth },
         { title: "Revenue Range", content: data.prediction.growth_predictions.revenue_range },
@@ -90,14 +85,24 @@ const ViewResultPageComponent = () => {
     },
     {
       title: "Customer Metrics",
-      icon: "path/to/icon", // Adjust as needed
+      icon: "path/to/icon", 
       details: [
-        { title: "Daily Churn", content: data.prediction.growth_predictions.customer_metrics.daily_churn.toString() },
-        { title: "Improvement Target", content: data.prediction.growth_predictions.customer_metrics.improvement_target },
+        {
+          title: "Daily Churn",
+          content: data.prediction.growth_predictions.customer_metrics.daily_churn.toString(),
+        },
+        {
+          title: "Improvement Target",
+          content: data.prediction.growth_predictions.customer_metrics.improvement_target,
+        },
       ],
     },
-    // Add other cards as needed
   ];
+
+  // Back navigation
+  const handleClick = () => {
+    router.back();
+  };
 
   return (
     <>
@@ -107,9 +112,7 @@ const ViewResultPageComponent = () => {
       >
         &lt; back
       </span>
-
       <div className="w-full flex flex-col items-center min-h-screen bg-[#EDFEF60D] p-6">
-        {/* Title Section */}
         <div className="p-8 w-full max-w-6xl">
           <h1 className="font-[500] text-[24px] leading-[36px] tracking-[-0.005em] text-center">
             AI-Powered Business Insights for {businessInfo.name}
@@ -118,8 +121,6 @@ const ViewResultPageComponent = () => {
             Date: {businessInfo.date}
           </p>
         </div>
-
-        {/* Business Details Section */}
         <div className="bg-[#FCFCFC] mt-6 p-8 rounded-lg w-full max-w-6xl border border-[#008B4D21]">
           <div className="space-y-4">
             <p className="text-lg border border-[#008B4D21] bg-[#FFFFFF33] rounded-[100px] pt-[18px] pb-[18px] pr-[24px] pl-[24px]">
@@ -133,20 +134,15 @@ const ViewResultPageComponent = () => {
             </p>
           </div>
         </div>
-
-        {/* Card Section */}
         <div className="grid grid-cols-2 gap-[30px] mt-10 w-full mx-auto">
           {cards.map((card, index) => (
             <div key={index} className="bg-[#FCFCFC] border border-[#008B4D3D] p-6 rounded-md">
-              {/* Card Title */}
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-xl font-semibold">{card.title}</h3>
                 <h3 className="rounded-full bg-[#008B4D] h-[36px] w-[36px] flex justify-center items-center">
                   <img src={card.icon} alt="Card Icon" className="w-6 h-6" />
                 </h3>
               </div>
-
-              {/* Card Details */}
               <div className="space-y-4">
                 {card.details.map((detail, idx) => (
                   <div key={idx}>

@@ -12,7 +12,7 @@ function useAiAnalyticsQueries() {
   const [analysis_id, setAnalysis_id] = React.useState("");
   const queryClient = useQueryClient();
 
-  // Fetch a specific analytics data using a query
+  // Fetch by id
   const getAiAnalytics = useQuery({
     queryKey: ["aiAnalytics", auth?.merchant, analysis_id],
     queryFn: async () => {
@@ -23,9 +23,9 @@ function useAiAnalyticsQueries() {
         console.log("GET_AI_ANALYTICS Response:", response.data); // Log the response here
         return response.data;
       }
-      return null; // Handle the case where analysis_id is not set
+      return null; 
     },
-    enabled: !!analysis_id, // Only fetch when analysis_id is set
+    enabled: !!analysis_id, 
   });
 
   // Fetch all AI analytics using the new endpoint
@@ -36,7 +36,7 @@ function useAiAnalyticsQueries() {
       console.log("All AI Analytics Response:", response.data);
       return response.data;
     },
-    enabled: !analysis_id, // Only fetch all analytics if no specific analysis_id is set
+    enabled: !analysis_id, 
   });
 
   // Trigger a mutation for creating or updating analytics data
@@ -44,7 +44,6 @@ function useAiAnalyticsQueries() {
     mutationFn: async (
       credentials: AiAnalyticsQueryTypes["analytics"]["payload"]
     ) => {
-      // Handle optional fields by checking if they exist before sending
       const requestData = {
         ...credentials,
         pl_statement: credentials.pl_statement || undefined,  // Optional field
@@ -53,7 +52,7 @@ function useAiAnalyticsQueries() {
 
       const response = await api.post<AiAnalyticsQueryTypes["analytics"]["response"]>(
         APIEndpoints.analytics.GET_AI_ANALYTICS(analysis_id),
-        requestData // Send the filtered data
+        requestData
       );
       return response.data;
     },
@@ -71,7 +70,6 @@ function useAiAnalyticsQueries() {
     mutationFn: async (
       credentials: AiAnalyticsQueryTypes["analytics"]["payload"]
     ) => {
-      // Handle optional fields by checking if they exist before sending
       const requestData = {
         ...credentials,
         pl_statement: credentials.pl_statement || undefined,  // Optional field
@@ -80,7 +78,7 @@ function useAiAnalyticsQueries() {
 
       const response = await api.post<AiAnalyticsQueryTypes["analytics"]["response"]>(
         APIEndpoints.analytics.CREATE_AI_ANALYTICS,
-        requestData // Send the filtered data
+        requestData 
       );
       return response.data;
     },
@@ -89,15 +87,14 @@ function useAiAnalyticsQueries() {
     },
     onSuccess: (data: AiAnalyticsQueryTypes["analytics"]["response"]) => {
       notify("Analytics created successfully!", { type: "success" });
-      invalidateQueries(); // Invalidate any queries that might be affected by the new analytics
+      invalidateQueries(); 
     },
   });
 
-  // Invalidate the queries when an update or creation is successful
   const invalidateQueries = () => {
     const queryKeysToInvalidate = [
-      ["aiAnalytics", auth?.merchant, analysis_id], // Specific analytics query
-      ["aiAnalytics", auth?.merchant], // All analytics query
+      ["aiAnalytics", auth?.merchant, analysis_id], 
+      ["aiAnalytics", auth?.merchant], 
     ];
     queryKeysToInvalidate.forEach((key) => {
       queryClient.invalidateQueries({ queryKey: key });
@@ -106,9 +103,9 @@ function useAiAnalyticsQueries() {
 
   return {
     getAiAnalytics,
-    getAllAiAnalytics,  // Return the query for fetching all analytics
+    getAllAiAnalytics,
     updateAnalytics,
-    createAnalytics, // Return the new POST mutation
+    createAnalytics, 
     setAnalysis_id,
   };
 }
