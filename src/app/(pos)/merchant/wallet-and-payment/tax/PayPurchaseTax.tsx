@@ -146,7 +146,7 @@ export function PayPurchaseTax() {
             isPaid={list.status === "PAID"}
             date={list.date}
             text2={`₦${addCommasToNumber(list.amount)}`}
-            text={`${dayjs(list.date).format("MMMM YYYY:")} Purchase Tax`}
+            text={`${dayjs(list.date).format("MMMM YYYY:")} ${list.name}`}
             key={list._id}
             callback={() => handlePay(list)}
             cta="Pay Purchase Tax"

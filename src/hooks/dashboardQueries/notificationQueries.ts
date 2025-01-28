@@ -8,7 +8,7 @@ export const useGetAllNotification = () => {
     queryKey: ["allNotification"],
     queryFn: async () => {
       const response = await api.get(
-        APIEndpoints.notification.ALL_NOTIFICATION
+        `${APIEndpoints.notification.ALL_NOTIFICATION}?destination=MERCHANT`
       );
       return response.data;
     },

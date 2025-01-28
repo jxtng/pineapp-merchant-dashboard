@@ -25,7 +25,7 @@ export function PayPayeHistory() {
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { data, isLoading } = useListMerchantTaxes(
-    "Purchase Tax",
+    "PAYE Tax",
     page,
     debouncedInputValue
   );
@@ -146,7 +146,7 @@ export function PayPayeHistory() {
             isPaid={list.status === "PAID"}
             date={list.date}
             text2={`₦${addCommasToNumber(list.amount)}`}
-            text={`${dayjs(list.date).format("MMMM YYYY:")} Purchase Tax`}
+            text={`${dayjs(list.date).format("MMMM YYYY:")} ${list.name}`}
             key={list._id}
             callback={() => (isLoadingAccounts ? handlePay(list) : null)}
             cta="Pay PAYE"

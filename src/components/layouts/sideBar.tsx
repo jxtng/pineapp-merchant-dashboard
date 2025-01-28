@@ -132,6 +132,25 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
 
         {/* Sidebar content */}
         <div className="flex-1 overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
+          {(routeName === "admin" || routeName === "merchant") &&
+          !merchantDetails?.data?.merchant?.image ? (
+            <div className="font-bold text-center py-4s">
+              {merchantDetails?.data?.merchant?.name}
+            </div>
+          ) : (
+            <Image
+              className="flex h-auto w-auto max-w-[87px] mx-auto rounded-full"
+              width={87}
+              height={87}
+              src={
+                routeName === "admin" || routeName === "merchant"
+                  ? merchantDetails?.data?.merchant?.image ?? ""
+                  : logoImg
+              }
+              alt=""
+            />
+          )}
+
           {/* Sidebar links */}
           <div className="space-y-2 pt-10 lg:pt-0">
             {sidebarLinks

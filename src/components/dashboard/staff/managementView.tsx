@@ -81,7 +81,19 @@ const ManagementView = ({
     {
       Header: "Salary",
       accessor: "salary",
-      Cell: (row: any) => <span>₦{row?.salary}</span>,
+      Cell: (row: any) => {
+        const totalSalary =
+          row?.salary?.basic +
+          (row?.salary?.allowances?.reduce(
+            (acc: number, curr: any) => acc + curr.amount,
+            0
+          ) || 0) -
+          (row?.salary?.deductions?.reduce(
+            (acc: number, curr: any) => acc + curr.amount,
+            0
+          ) || 0);
+        return <span>₦{totalSalary?.toLocaleString() || 0}</span>;
+      },
     },
     {
       Header: "Schedule",
