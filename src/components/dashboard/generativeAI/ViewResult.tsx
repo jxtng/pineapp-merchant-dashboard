@@ -6,6 +6,7 @@ import { AiAnalyticsResponse, AiAnalyticsQueryTypes } from "@/src/api/types";
 import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
 import { getSelectedId } from "./AnalyticsHistoryPage"; 
 import { AiOutlineUsergroupAdd, AiOutlineAreaChart, AiOutlineDollarCircle, AiOutlineRise, AiOutlineSafety, AiOutlineAppstoreAdd, AiOutlineThunderbolt } from "react-icons/ai"; 
+import { motion } from "framer-motion";
 import KPIsSection from "./KPIsSection";
 import AIBotSummary from "./AIBotSumarry";
 
@@ -68,19 +69,25 @@ const ViewResultPageComponent = () => {
           </p>
         </div>
 
-        <div className="bg-[#FCFCFC] mt-6 p-8 rounded-lg w-full max-w-6xl border border-[#008B4D21]">
+        <motion.div 
+          className="bg-[#FCFCFC] mt-6 p-8 rounded-lg w-full max-w-6xl border border-[#008B4D21]"
+          initial={{ opacity: 0, y: 30 }} 
+          animate={{ opacity: 1, y: 0 }} 
+          transition={{ duration: 0.6 }}
+        >
           <div className="space-y-4">
             <p className="text-lg border border-[#008B4D21] bg-[#FFFFFF33] rounded-[100px] pt-[18px] pb-[18px] pr-[24px] pl-[24px]">
-              Business Name: {merchant.name}
+              Business Name: Techie's Treaties
             </p>
             <p className="text-lg border border-[#008B4D21] bg-[#FFFFFF33] rounded-[100px] pt-[18px] pb-[18px] pr-[24px] pl-[24px]">
-              Industry: {merchant.category.name}
+              Industry: Restaurant
             </p>
             <p className="text-lg border border-[#008B4D21] bg-[#FFFFFF33] rounded-[100px] pt-[18px] pb-[18px] pr-[24px] pl-[24px]">
-              Location: {merchant.address}
+              Location: Marvis Enterprises
             </p>
           </div>
-        </div>
+        </motion.div>
+
         <div className="grid grid-cols-2 gap-[30px] mt-10 w-full mx-auto">
           <div className="bg-[#FCFCFC] border border-[#008B4D3D] p-6 rounded-md transition-transform transform hover:scale-105 hover:shadow-lg">
             <h3 className="text-xl font-semibold flex items-center">
