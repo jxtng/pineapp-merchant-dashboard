@@ -12,19 +12,19 @@ import { useAtom } from "jotai";
 import { isEmpty } from "lodash";
 import { useEffect, useState } from "react";
 
-function PurchaseHistory({ search = true }: { search: boolean }) {
+function VatHistory({ search = true }: { search: boolean }) {
   const [page, setPage] = useState(1);
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { data, isLoading } = useListMerchantTaxes(
-    undefined,
+    "VAT",
     page,
     debouncedInputValue
   );
   const [, setCurrentPage] = useAtom(currentPageAtom);
 
   useEffect(() => {
-    setCurrentPage("Purchase Tax History");
+    setCurrentPage("VAT History");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -57,9 +57,7 @@ function PurchaseHistory({ search = true }: { search: boolean }) {
           <PurchaseHistoryCard
             date={list.date}
             text2={`₦${addCommasToNumber(list.amount)}`}
-            text={`${list.name} - ${dayjs(list.date).format(
-              "MMMM DD, YYYY "
-            )} Purchase Tax`}
+            text={`${list.name} - ${dayjs(list.date).format("MMMM DD, YYYY ")}`}
             time={dayjs(list.date).format("hh:mm a")}
             key={list._id}
             status={list.status}
@@ -71,5 +69,5 @@ function PurchaseHistory({ search = true }: { search: boolean }) {
 }
 
 export default function Page() {
-  return <PurchaseHistory search={true} />;
+  return <VatHistory search={true} />;
 }
