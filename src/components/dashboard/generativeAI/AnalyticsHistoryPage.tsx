@@ -12,7 +12,7 @@ interface Result {
   createdAt: string;
 }
 
-let storedId: string | null = null; // Store the selected ID here
+let storedId: string | null = null; 
 
 export const setSelectedId = (id: string) => {
   storedId = id;
@@ -45,8 +45,8 @@ const AnalyticsHistoryPage = () => {
     : [];
 
   const handleViewResult = (id: string) => {
-    setSelectedId(id); // Store the selected ID for later use
-    router.push(`/merchant/generateAnalytics/viewResultPage`); // Navigate without appending the ID
+    setSelectedId(id); 
+    router.push(`/merchant/generateAnalytics/viewResultPage`); 
   };
 
   return (

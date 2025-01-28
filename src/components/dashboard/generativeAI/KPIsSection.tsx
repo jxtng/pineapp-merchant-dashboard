@@ -1,68 +1,130 @@
-// pages/kpis.tsx
-import React, { useState, useEffect } from "react";
-import { LineGraph, BarGraph, PieChart } from "./KPIsGraph"; // Updated import
+import React, { useEffect, useState } from "react";
+import { LineGraph, BarGraph, PieChart } from "./KPIsGraph";
+import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
+
+interface GraphData {
+  labels: string[];
+  values: number[];
+}
 
 interface KPIItem {
   title: string;
   content: string;
-  graphType?: string;
+  graphType: string;
+  data: GraphData;
+  current: string;
+  target?: string;
+  projected?: string;
 }
 
-interface JSONData {
-  kpis: KPIItem[];
+interface KPIsSectionProps {
+  validId: string | null;
 }
 
-// Render graph dynamically based on graphType
-const renderGraph = (graphType: string | undefined) => {
+const renderGraph = (graphType: string, kpiData: KPIItem) => {
   switch (graphType) {
     case "lineGraph":
-      return <LineGraph />;
+      return <LineGraph current={kpiData.current} projected={kpiData.projected || ""} />;
     case "barGraph":
-      return <BarGraph />;
+      return <BarGraph current={kpiData.current} target={kpiData.target || ""} />;
     case "pieChart":
-      return <PieChart />;
+      return <PieChart current={kpiData.current} target={kpiData.target || ""} />;
     default:
-      return <div>No Graph</div>;
+      return <div>No Graph Available</div>;
   }
 };
 
-const KPIsSection: React.FC = () => {
-  const [jsonData, setJsonData] = useState<JSONData | null>(null);
+const KPIsSection: React.FC<KPIsSectionProps> = ({ validId }) => {
+  const [kpis, setKpis] = useState<KPIItem[] | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const { getAiAnalytics, setAnalysis_id } = useAiAnalyticsQueries();
 
   useEffect(() => {
-    // Fetch data from the JSON file or API endpoint
-    fetch("/data/viewGeneratedResult.json") // Adjust path as necessary
-      .then((response) => response.json())
-      .then((data) => {
-        setJsonData(data); // Set the fetched data in the state
-      })
-      .catch((error) => {
-        console.error("Error fetching data:", error);
-      });
-  }, []);
+    if (validId) {
+      setAnalysis_id(validId);
+    }
+  }, [validId, setAnalysis_id]);
 
-  if (!jsonData) {
-    return <div>Loading...</div>;
+  useEffect(() => {
+    if (kpis || !validId) return;
+
+    const fetchKpis = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const { data } = await getAiAnalytics.refetch();
+        const { prediction } = data.analysis;
+
+        const kpisData: KPIItem[] = [
+          {
+            title: "Revenue",
+            content: `Current: ${prediction.kpi_metrics.revenue.current}, Projected: ${prediction.kpi_metrics.revenue.projected}`,
+            graphType: "lineGraph",
+            current: prediction.kpi_metrics.revenue.current,
+            projected: prediction.kpi_metrics.revenue.projected,
+            data: {
+              labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+              values: [1000000, 1100000, 1200000, 1300000, 1400000],
+            },
+          },
+          {
+            title: "Profit Margin",
+            content: `Current: ${prediction.kpi_metrics.profit_margin.current}, Target: ${prediction.kpi_metrics.profit_margin.target}`,
+            graphType: "barGraph",
+            current: prediction.kpi_metrics.profit_margin.current,
+            target: prediction.kpi_metrics.profit_margin.target,
+            data: {
+              labels: ["Q1", "Q2", "Q3", "Q4"],
+              values: [10, 15, 20, 25],
+            },
+          },
+          {
+            title: "Customer Retention",
+            content: `Current: ${prediction.kpi_metrics.customer_retention.current}, Target: ${prediction.kpi_metrics.customer_retention.target}`,
+            graphType: "pieChart",
+            current: prediction.kpi_metrics.customer_retention.current,
+            target: prediction.kpi_metrics.customer_retention.target,
+            data: {
+              labels: ["Retention", "Churn"],
+              values: [75, 25],
+            },
+          },
+        ];
+
+        setKpis(kpisData);
+      } catch (error) {
+        console.error("Error fetching KPIs:", error);
+        setError("Error fetching KPIs. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchKpis();
+  }, [validId, kpis]);
+
+  if (loading) {
+    return <div>Loading KPIs...</div>;
   }
 
-  const { kpis } = jsonData;
+  if (error) {
+    return <div>{error}</div>;
+  }
+
+  if (!kpis) {
+    return <div>No KPIs available.</div>;
+  }
 
   return (
-    <div className="w-full max-w-6xl mx-auto p-8 bg-[#FCFCFC] mt-10 rounded-lg border border-[#008B4D3D]">
-      {/* Header */}
-      <div className="flex justify-between items-center mb-8">
-        <h2 className="text-2xl font-semibold">Key Performance Indicators (KPIs)</h2>
-        <div className="h-[36px] w-[36px] flex justify-center items-center bg-[#008B4D] rounded-full">
-          <img src="/icons/aiCardIcon.svg" alt="Icon" />
-        </div>
-      </div>
-
-      {/* Render KPI Items */}
+    <div>
       {kpis.map((kpi, index) => (
-        <div key={index} className="flex flex-col items-start border-t border-[#008B4D21] pt-6">
-          <h3 className="text-xl font-semibold mb-2">{kpi.title}</h3>
-          <p className="text-lg mb-4">{kpi.content}</p>
-          <div className="w-full">{renderGraph(kpi.graphType)}</div>
+        <div key={index}>
+          <h3>{kpi.title}</h3>
+          <p>{kpi.content}</p>
+          {renderGraph(kpi.graphType, kpi)}
         </div>
       ))}
     </div>

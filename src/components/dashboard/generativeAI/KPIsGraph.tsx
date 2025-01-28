@@ -1,5 +1,4 @@
-// components/KPIsGraph.tsx
-import React from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Line } from "react-chartjs-2";
 import { Bar } from "react-chartjs-2";
 import { Pie } from "react-chartjs-2";
@@ -16,7 +15,6 @@ import {
   ArcElement,
 } from "chart.js";
 
-// Register required Chart.js components
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -29,17 +27,46 @@ ChartJS.register(
   Legend
 );
 
-// Line Graph Component
-export const LineGraph: React.FC = () => {
+const useOnScreen = (ref: React.RefObject<HTMLDivElement>, threshold = 0.1) => {
+  const [isIntersecting, setIntersecting] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIntersecting(entry.isIntersecting);
+      },
+      { threshold }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+
+    return () => observer.disconnect();
+  }, [ref, threshold]);
+
+  return isIntersecting;
+};
+
+export const LineGraph: React.FC<{ current: string; projected: string }> = ({
+  current,
+  projected,
+}) => {
+  const chartRef = useRef<HTMLDivElement>(null);
+  const isOnScreen = useOnScreen(chartRef);
+
   const data = {
-    labels: ["January", "February", "March", "April", "May"],
+    labels: ["Current", "Projected"],
     datasets: [
       {
         label: "Revenue Trend",
-        data: [2500000, 2600000, 2700000, 2800000, 3200000],
+        data: [
+          parseFloat(current.replace(/[^\d.]/g, "")),
+          parseFloat(projected.replace(/[^\d.]/g, "")),
+        ],
         borderColor: "rgba(75, 192, 192, 1)",
-        backgroundColor: "rgba(75, 192, 192, 0.2)",
+        backgroundColor: "rgba(75, 192, 192, 0.4)",
         tension: 0.4,
+        pointRadius: 6,
+        pointHoverRadius: 12,
       },
     ],
   };
@@ -52,112 +79,39 @@ export const LineGraph: React.FC = () => {
       },
       title: {
         display: true,
-        text: "Projected Growth Rate: (Line graph over the next 12 months).",
+        text: "Projected Revenue Growth",
+        font: {
+          size: 24,
+        },
+      },
+      tooltip: {
+        callbacks: {
+          label: (context: any) =>
+            ` ${context.label}: $${context.raw.toLocaleString()}`,
+        },
       },
     },
-  };
-
-  return <Line data={data} options={options} />;
-};
-
-// Bar Graph Component
-export const BarGraph: React.FC = () => {
-  const data = {
-    labels: [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December",
-    ],
-    datasets: [
-      {
-        label: "Monthly Revenue Targets (₦)",
-        data: [
-          2700000, 2800000, 2900000, 3000000, 3100000, 3200000, 3300000, 3400000,
-          3500000, 3600000, 3700000, 3800000,
-        ],
-        backgroundColor: "#7B61FF",
-        borderWidth: 1,
-        barPercentage: 0.2, 
-        categoryPercentage: 0.6,
-      },
-    ],
-  };
-
-  const options = {
-    responsive: true,
-    plugins: {
-      legend: {
-        position: "top" as const,
-      },
-      title: {
-        display: true,
-        text: "Revenue Trends: (Bar graph comparing past and predicted revenue).",
-      },
+    animation: {
+      duration: 2000,
+      easing: "easeInOutQuart",
+    },
+    hover: {
+      mode: "index",
+      animationDuration: 800,
     },
     scales: {
       x: {
         ticks: {
-          autoSkip: false, 
+          font: {
+            size: 16,
+          },
         },
       },
       y: {
         beginAtZero: true,
-      },
-    },
-  };
-
-  return <Bar data={data} options={options} />;
-};
-
-// Pie Chart Component
-export const PieChart: React.FC = () => {
-  const data = {
-    labels: [
-      "Revenue Total Income (₦53k)",
-      "Cost of Goods Sold (₦5.5k)",
-      "Operating Expenses (₦2.3k)",
-      "Net Profit (₦19.2k)",
-    ],
-    datasets: [
-      {
-        label: "Financial Breakdown",
-        data: [53000, 5500, 2300, 19200], 
-        backgroundColor: [
-          "#FFD200", 
-          "#F68D2B", 
-          "#344BFD", 
-          "#F4A79D", 
-        ],
-        hoverOffset: 4,
-        borderWidth: 2, 
-      },
-    ],
-  };
-
-  const options = {
-    responsive: true,
-    maintainAspectRatio: false, 
-    plugins: {
-      legend: {
-        position: "top" as const,
-      },
-      title: {
-        display: true,
-        text: "Profit Margins: (Pie chart).",
-      },
-      tooltip: {
-        callbacks: {
-          label: function (tooltipItem: any) {
-            return `${tooltipItem.label}: ₦${tooltipItem.raw}`; 
+        ticks: {
+          font: {
+            size: 16,
           },
         },
       },
@@ -165,18 +119,162 @@ export const PieChart: React.FC = () => {
   };
 
   return (
+    <div ref={chartRef} style={{ width: "800px", height: "500px", margin: "0 auto" }}>
+      {isOnScreen && <Line data={data} />}
+    </div>
+  );
+};
+
+export const BarGraph: React.FC<{ current: string; target: string }> = ({
+  current,
+  target,
+}) => {
+  const chartRef = useRef<HTMLDivElement>(null);
+  const isOnScreen = useOnScreen(chartRef);
+
+  const data = {
+    labels: ["Current", "Target"],
+    datasets: [
+      {
+        label: "Profit Margin",
+        data: [
+          parseFloat(current.replace(/[^\d.]/g, "")),
+          parseFloat(target.replace(/[^\d.]/g, "")),
+        ],
+        backgroundColor: "#7B61FF",
+        hoverBackgroundColor: "#A482FF",
+        borderWidth: 1,
+        barPercentage: 0.4,
+        categoryPercentage: 0.8,
+      },
+    ],
+  };
+
+  const options = {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: "top" as const,
+      },
+      title: {
+        display: true,
+        text: "Profit Margin Comparison",
+        font: {
+          size: 24,
+        },
+      },
+      tooltip: {
+        callbacks: {
+          label: (context: any) =>
+            ` ${context.label}: ${context.raw.toLocaleString()}%`,
+        },
+      },
+    },
+    animation: {
+      duration: 2500,
+      easing: "easeOutCubic",
+    },
+    hover: {
+      animationDuration: 1200,
+    },
+    scales: {
+      x: {
+        ticks: {
+          font: {
+            size: 16,
+          },
+        },
+      },
+      y: {
+        beginAtZero: true,
+        ticks: {
+          font: {
+            size: 16,
+          },
+        },
+      },
+    },
+  };
+
+  return (
+    <div ref={chartRef} style={{ width: "800px", height: "500px", margin: "0 auto" }}>
+      {isOnScreen && <Bar data={data} />}
+    </div>
+  );
+};
+
+export const PieChart: React.FC<{ current: string; target: string }> = ({
+  current,
+  target,
+}) => {
+  const chartRef = useRef<HTMLDivElement>(null);
+  const isOnScreen = useOnScreen(chartRef);
+
+  const data = {
+    labels: [`Current: ${current}`, `Target: ${target}`],
+    datasets: [
+      {
+        label: "Customer Retention",
+        data: [
+          parseFloat(current.replace(/[^\d.]/g, "")),
+          parseFloat(target.replace(/[^\d.]/g, "")),
+        ],
+        backgroundColor: ["#FFD200", "#F68D2B"],
+        hoverBackgroundColor: ["#FFE666", "#FFA055"],
+        hoverOffset: 20,
+        borderWidth: 2,
+      },
+    ],
+  };
+
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "top" as const,
+      },
+      title: {
+        display: true,
+        text: "Customer Retention Breakdown",
+        font: {
+          size: 24,
+        },
+      },
+      tooltip: {
+        callbacks: {
+          label: (tooltipItem: any) =>
+            ` ${tooltipItem.label}: ${tooltipItem.raw}%`,
+        },
+      },
+    },
+    animation: {
+      duration: 3000,
+      easing: "easeInOutQuad",
+      animateRotate: true,
+    },
+    hover: {
+      mode: "dataset",
+      animationDuration: 1500,
+    },
+  };
+
+  return (
     <div
+      ref={chartRef}
       style={{
         display: "flex",
-        justifyContent: "center", 
+        justifyContent: "center",
         alignItems: "center",
-        height: "100%", 
+        height: "100%",
         width: "100%",
       }}
     >
-      <div style={{ width: "500px", height: "500px" }}>
-        <Pie data={data} options={options} />
-      </div>
+      {isOnScreen && (
+        <div style={{ width: "600px", height: "600px" }}>
+          <Pie data={data} />
+        </div>
+      )}
     </div>
   );
 };

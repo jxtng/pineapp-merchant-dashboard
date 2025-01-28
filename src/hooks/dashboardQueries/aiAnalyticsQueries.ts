@@ -20,7 +20,7 @@ function useAiAnalyticsQueries() {
         const response = await api.get(
           APIEndpoints.analytics.GET_AI_ANALYTICS(analysis_id)
         );
-        console.log("GET_AI_ANALYTICS Response:", response.data); // Log the response here
+        console.log("GET_AI_ANALYTICS Response:", response.data); 
         return response.data;
       }
       return null; 
@@ -28,7 +28,6 @@ function useAiAnalyticsQueries() {
     enabled: !!analysis_id, 
   });
 
-  // Fetch all AI analytics using the new endpoint
   const getAllAiAnalytics = useQuery({
     queryKey: ["aiAnalytics", auth?.merchant],
     queryFn: async () => {
@@ -39,7 +38,6 @@ function useAiAnalyticsQueries() {
     enabled: !analysis_id, 
   });
 
-  // Trigger a mutation for creating or updating analytics data
   const updateAnalytics = useMutation({
     mutationFn: async (
       credentials: AiAnalyticsQueryTypes["analytics"]["payload"]
