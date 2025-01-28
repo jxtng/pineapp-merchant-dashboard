@@ -19,7 +19,7 @@ export default function DashboardContent() {
   const router = useRouter();
 
   const handleGenerateAnalytics = () => {
-    router.push("/merchant/generateAnalytics");
+    router.push("/merchant/generate-analytics");
   };
 
   const { statsValues, data, isLoading } = useDashBoardQueries();

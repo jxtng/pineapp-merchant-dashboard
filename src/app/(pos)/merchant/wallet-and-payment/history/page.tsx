@@ -17,14 +17,14 @@ function PurchaseHistory({ search = true }: { search: boolean }) {
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { data, isLoading } = useListMerchantTaxes(
-    "VAT",
+    undefined,
     page,
     debouncedInputValue
   );
   const [, setCurrentPage] = useAtom(currentPageAtom);
 
   useEffect(() => {
-    setCurrentPage("VAT History");
+    setCurrentPage("Purchase Tax History");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -57,9 +57,7 @@ function PurchaseHistory({ search = true }: { search: boolean }) {
           <PurchaseHistoryCard
             date={list.date}
             text2={`₦${addCommasToNumber(list.amount)}`}
-            text={`${list.name} - ${dayjs(list.date).format(
-              "MMMM DD, YYYY "
-            )} Purchase Tax`}
+            text={`${list.name} - ${dayjs(list.date).format("MMMM DD, YYYY ")}`}
             time={dayjs(list.date).format("hh:mm a")}
             key={list._id}
             status={list.status}

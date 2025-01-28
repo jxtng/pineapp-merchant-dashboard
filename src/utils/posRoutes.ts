@@ -84,7 +84,7 @@ export const merchantSidebarLinksList = [
   },
   {
     title: "Inventory",
-    href: "/merchant/stock",
+    href: "/merchant/inventory",
     page: "Inventory",
     icon: foodIcon,
     divider: true,
@@ -98,7 +98,7 @@ export const merchantSidebarLinksList = [
   },
   {
     title: "Wallet & Payment",
-    href: "/merchant/purchase",
+    href: "/merchant/wallet-and-payment",
     page: "Wallet and Payment",
     icon: readyStock,
     divider: true,

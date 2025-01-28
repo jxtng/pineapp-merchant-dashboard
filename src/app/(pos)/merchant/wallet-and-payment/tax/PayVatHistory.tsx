@@ -29,79 +29,87 @@ export function PayVatHistory() {
     page,
     debouncedInputValue
   );
-  const payWithMonify = usePayWithMonify();
   // const { payTax } = useMerchantTaxMutations();
 
   const { data: accounts, isLoading: isLoadingAccounts } =
     useGetAccountByReference(merchantDetails?.merchant?.account_reference);
 
+  const payWithMonify = usePayWithMonify();
+
+  const MONNIFY_API_KEY = process.env.NEXT_PUBLIC_MONNIFY_API_KEY,
+    MONNIFY_CONTRACT_CODE = process.env.NEXT_PUBLIC_MONNIFY_CONTRACT_CODE,
+    MONNIFY_SUB_ACCOUNT_CODE_1 =
+      process.env.NEXT_PUBLIC_MONNIFY_SUB_ACCOUNT_CODE_1,
+    MONNIFY_SUB_ACCOUNT_CODE_2 =
+      process.env.NEXT_PUBLIC_MONNIFY_SUB_ACCOUNT_CODE_2;
+
   const handlePay = (item: any) => {
-    if (accounts?.account?.balance >= item.amount) {
-      payWithMonify({
-        amount: item.amount,
-        currency: "NGN",
-        reference: String(new Date().getTime()),
-        customerFullName: merchantDetails?.merchant?.name,
-        customerEmail:
-          merchantDetails?.merchant?.business_email ??
-          `${item._id}@merchant.com`,
-        apiKey: "MK_TEST_7WYUDA06P0",
-        contractCode: "4935116289",
-        paymentDescription: `${item?.sub_total + item?.tax} paid for tax #${
+    // if (accounts?.account?.balance >= item.amount) {
+    payWithMonify({
+      amount: item.amount,
+      currency: "NGN",
+      reference: String(new Date().getTime()),
+      customerFullName: merchantDetails?.merchant?.name,
+      customerEmail:
+        merchantDetails?.merchant?.business_email ?? `${item._id}@merchant.com`,
+      apiKey: MONNIFY_API_KEY,
+      contractCode: MONNIFY_CONTRACT_CODE,
+      paymentDescription: `${item?.sub_total + item?.tax} paid for tax #${
+        item._id
+      }`,
+      metadata: {
+        tax_id: item._id,
+        merchant_id: item?.merchant,
+        payment_description: `${item?.sub_total + item?.tax} paid for tax #${
           item._id
         }`,
-        metadata: {
-          tax_id: item._id,
-          merchant_id: item?.merchant,
-          payment_description: `${item?.sub_total + item?.tax} paid for tax #${
-            item._id
-          }`,
+      },
+      incomeSplitConfig: [
+        {
+          subAccountCode: MONNIFY_SUB_ACCOUNT_CODE_1,
+          feePercentage: 95,
+          splitAmount: 0.95 * item.amount,
+          feeBearer: true,
         },
-        incomeSplitConfig: [
-          {
-            subAccountCode: "MFY_SUB_093287968902",
-            feePercentage: 95,
-            splitAmount: 0.95 * item.amount,
-            feeBearer: true,
-          },
-          {
-            subAccountCode: "MFY_SUB_269665872920",
-            feePercentage: 5,
-            splitAmount: 0.05 * item.amount,
-            feeBearer: true,
-          },
-        ],
-        onComplete: (response: any) => {
-          if (response.status === "FAILED") {
-            notify("Payment failed, please try again later", {
-              type: "error",
-              duration: 3000,
-            });
-          }
-          if (response.status === "SUCCESS") {
-            notify(
-              "Payment Sent successfully, Continue with your activities, comeback a little later to view your updated status",
-              { type: "success", duration: 6000 }
-            );
-          }
+        {
+          subAccountCode: MONNIFY_SUB_ACCOUNT_CODE_2,
+          feePercentage: 5,
+          splitAmount: 0.05 * item.amount,
+          feeBearer: true,
         },
-      });
-    } else {
-      // payTax
-      //   .mutateAsync({ tax_id: item._id })
-      //   .then(() =>
-      //     notify(
-      //       notify('Payment Sent successfully', {
-      //         type: 'success',
-      //         duration: 5000,
-      //       })
-      //     )
-      //   )
-      //   .catch((error) => {
-      //     console.log({ error });
-      //     notify(error?.message, { type: 'error', duration: 3000 });
-      //   });
-    }
+      ],
+      onComplete: (response: any) => {
+        if (response.status === "FAILED") {
+          notify("Payment failed, please try again later", {
+            type: "error",
+            duration: 3000,
+          });
+        }
+        if (response.status === "SUCCESS") {
+          notify("Payment successful. Status will update shortly", {
+            type: "success",
+            duration: 6000,
+          });
+        }
+      },
+      onClose: () => {},
+    });
+    // } else {
+    // payTax
+    //   .mutateAsync({ tax_id: item._id })
+    //   .then(() =>
+    //     notify(
+    //       notify('Payment Sent successfully', {
+    //         type: 'success',
+    //         duration: 5000,
+    //       })
+    //     )
+    //   )
+    //   .catch((error) => {
+    //     console.log({ error });
+    //     notify(error?.message, { type: 'error', duration: 3000 });
+    //   });
+    // }
   };
 
   return (
@@ -133,7 +141,7 @@ export function PayVatHistory() {
           />
         </div>
         <Link
-          href="/merchant/purchase/vat-history"
+          href="/merchant/wallet-and-payment/vat-history"
           className="text-mid-green underline underline-offset-1 hover:no-underline transition-colors"
         >
           View VAT History
