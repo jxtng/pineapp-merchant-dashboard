@@ -46,7 +46,7 @@ const AnalyticsHistoryPage = () => {
 
   const handleViewResult = (id: string) => {
     setSelectedId(id); 
-    router.push(`/merchant/generateAnalytics/viewResultPage`); 
+    router.push(`/merchant/generate-analytics/viewResultPage`); 
   };
 
   return (
