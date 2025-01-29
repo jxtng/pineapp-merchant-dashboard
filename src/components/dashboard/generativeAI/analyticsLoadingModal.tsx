@@ -3,11 +3,10 @@
 import { FC } from "react";
 import Image from "next/image";
 
-// Props to control modal visibility
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
-  iconPath: string; // Path to the image icon
+  iconPath: string; 
 }
 
 const Modal: FC<ModalProps> = ({ isOpen, onClose, iconPath }) => {
@@ -16,15 +15,12 @@ const Modal: FC<ModalProps> = ({ isOpen, onClose, iconPath }) => {
   return (
     <div className="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg shadow-md p-6 w-150 text-center relative">
-        {/* Close button */}
         <button
           className="absolute top-2 right-2 text-gray-500 hover:text-gray-800"
           onClick={onClose}
         >
           ✕
         </button>
-
-        {/* Image Icon */}
         <Image
           src={iconPath}
           alt="Loading Icon"
@@ -32,8 +28,6 @@ const Modal: FC<ModalProps> = ({ isOpen, onClose, iconPath }) => {
           height={128}
           className="mx-auto mb-4"
         />
-
-        {/* Modal Content */}
         <h3 className="text-lg font-semibold text-gray-800 mb-2">
           Analyzing data and generating insights...
         </h3>
