@@ -43,7 +43,6 @@
     "react-paginate": "^8.2.0",
     "react-tailwindcss-datepicker": "^1.6.6",
     "styled-components": "^6.1.12",
-    "swr": "^2.3.0",
     "yup": "^1.4.0"
   },
   "devDependencies": {
