@@ -9,10 +9,10 @@ import noResult from "@/src/assets/dashboardIcons/aiNoResult.svg";
 
 interface Result {
   id: string;
-  createdAt: string;
+  createdAt: Date;
 }
 
-let storedId: string | null = null; 
+let storedId: string | null = null;
 
 export const setSelectedId = (id: string) => {
   storedId = id;
@@ -23,30 +23,55 @@ export const getSelectedId = () => storedId;
 const AnalyticsHistoryPage = () => {
   const [activeTab, setActiveTab] = useState<string>("New");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [filterBy, setFilterBy] = useState<string>("All"); // New state for filter
   const router = useRouter();
 
   const { getAllAiAnalytics } = useAiAnalyticsQueries();
   const isResultsLoading = getAllAiAnalytics.isLoading;
   const results = getAllAiAnalytics.data?.analyses || [];
-  const today = new Date().toLocaleDateString("en-US");
+  const today = new Date();
+
   const formattedResults = results.map((analysis: any) => ({
     id: analysis._id,
-    createdAt: new Date(analysis.createdAt).toLocaleDateString("en-US"),
+    createdAt: new Date(analysis.createdAt),
   }));
 
   const filteredResults = Array.isArray(formattedResults)
     ? formattedResults.filter((result: Result) => {
         const matchesSearch = result.id.includes(searchQuery);
-        const matchesTabFilter =
-          activeTab === "New" ? result.createdAt === today : true;
 
-        return matchesSearch && matchesTabFilter;
+        const matchesTabFilter =
+          activeTab === "New"
+            ? result.createdAt.toLocaleDateString("en-US") ===
+              today.toLocaleDateString("en-US")
+            : true;
+
+        const matchesFilterBy = (() => {
+          if (filterBy === "Today") {
+            return (
+              result.createdAt.toLocaleDateString("en-US") ===
+              today.toLocaleDateString("en-US")
+            );
+          } else if (filterBy === "Week") {
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(today.getDate() - 7);
+            return result.createdAt >= oneWeekAgo;
+          } else if (filterBy === "Month") {
+            const oneMonthAgo = new Date();
+            oneMonthAgo.setMonth(today.getMonth() - 1);
+            return result.createdAt >= oneMonthAgo;
+          } else {
+            return true; // "All"
+          }
+        })();
+
+        return matchesSearch && matchesTabFilter && matchesFilterBy;
       })
     : [];
 
   const handleViewResult = (id: string) => {
-    setSelectedId(id); 
-    router.push(`/merchant/generate-analytics/viewResultPage`); 
+    setSelectedId(id);
+    router.push(`/merchant/generate-analytics/viewResultPage`);
   };
 
   return (
@@ -87,9 +112,16 @@ const AnalyticsHistoryPage = () => {
           </div>
           {activeTab !== "New" && (
             <div className="relative flex flex-between">
-              <button className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300">
-                All
-              </button>
+              <select
+                value={filterBy}
+                onChange={(e) => setFilterBy(e.target.value)}
+                className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
+              >
+                <option value="All">All</option>
+                <option value="Today">Today</option>
+                <option value="Week">Last 7 Days</option>
+                <option value="Month">Last 30 Days</option>
+              </select>
             </div>
           )}
         </div>
@@ -132,7 +164,7 @@ const AnalyticsHistoryPage = () => {
                       {result.id}
                     </span>
                     <span className="text-[#292C2D] text-[16px] font-light">
-                      Created At: {result.createdAt}
+                      Created At: {result.createdAt.toLocaleDateString("en-US")}
                     </span>
                   </div>
                   <div>
