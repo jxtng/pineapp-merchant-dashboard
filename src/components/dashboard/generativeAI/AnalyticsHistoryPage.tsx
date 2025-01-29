@@ -6,6 +6,7 @@ import Image from "next/image";
 import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
 import aiMessageIcon from "@/src/assets/dashboardIcons/aiMessageIcon.png";
 import noResult from "@/src/assets/dashboardIcons/aiNoResult.svg";
+import dayjs from "dayjs";
 
 interface Result {
   id: string;
@@ -113,6 +114,7 @@ const AnalyticsHistoryPage = () => {
           {activeTab !== "New" && (
             <div className="relative flex flex-between">
               <select
+                title="Filter Results"
                 value={filterBy}
                 onChange={(e) => setFilterBy(e.target.value)}
                 className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
@@ -164,7 +166,8 @@ const AnalyticsHistoryPage = () => {
                       {result.id}
                     </span>
                     <span className="text-[#292C2D] text-[16px] font-light">
-                      Created At: {result.createdAt.toLocaleDateString("en-US")}
+                      Created At:{" "}
+                      {dayjs(result.createdAt).format("DD MMM YYYY")}
                     </span>
                   </div>
                   <div>
