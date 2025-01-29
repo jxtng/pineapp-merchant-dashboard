@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { InputField } from "./InputField";
@@ -29,6 +30,7 @@ interface FormValues {
 }
 
 export default function GenerateAnalytics() {
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { updateAnalytics } = useAiAnalyticsQueries();
   const [isGenerationCompletedModalOpen, setIsGenerationCompletedModalOpen] =
@@ -156,6 +158,17 @@ export default function GenerateAnalytics() {
   return (
     <div className="min-h-screen text-[#333333] bg-gray-100 py-8 px-4">
       <div className="w-full mx-auto bg-white p-6">
+        <div className="flex justify-end mb-4">
+          <PrimaryButton
+            onClick={() =>
+              router.push("/merchant/generate-analytics/PredictionResults")
+            }
+            className="bg-[#008B4D] text-white px-6 py-2 rounded-full hover:bg-[#006B3D] transition-colors"
+          >
+            View Predictions
+          </PrimaryButton>
+        </div>
+
         <h1 className="text-2xl text-center font-semibold text-[#333333] mb-6 font-manrope">
           Input Business Data for AI Analytics
         </h1>
