@@ -1,0 +1,48 @@
+interface InputFieldProps {
+  id: string;
+  label: string;
+  type: "text" | "number" | "textarea";
+  placeholder?: string;
+  error?: string;
+  touched?: boolean;
+  value?: any;
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => void;
+  onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+}
+
+export const InputField = ({
+  id,
+  label,
+  type,
+  placeholder,
+  error,
+  touched,
+  ...props
+}: InputFieldProps) => {
+  const baseInputClasses =
+    "block w-full h-[65px] border border-[#00000080] rounded-lg lg:text-[14px] sm:text-[12px] px-3 py-2 text-[#333333] outline-none focus:border-[#008B4D] transition duration-300";
+  const InputComponent = type === "textarea" ? "textarea" : "input";
+
+  return (
+    <div>
+      <label
+        htmlFor={id}
+        className="block text-sm font-medium text-gray-600 mb-2"
+      >
+        {label}
+      </label>
+      <InputComponent
+        id={id}
+        type={type === "textarea" ? undefined : type}
+        placeholder={placeholder}
+        className={baseInputClasses}
+        {...props}
+      />
+      {touched && error && (
+        <div className="text-red-500 text-sm mt-1">{error}</div>
+      )}
+    </div>
+  );
+};

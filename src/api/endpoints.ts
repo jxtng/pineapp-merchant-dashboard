@@ -199,4 +199,12 @@ export const APIEndpoints = {
     RESERVABLES: (merchant_id: string) =>
       `/merchants/${merchant_id}/reservables`,
   },
+
+  analytics: {
+    GET_AI_ANALYTICS: (analysis_id: string) =>
+      `/ai-analytics/${analysis_id}`,  
+    GET_ALL_AI_ANALYTICS: `/ai-analytics/`,  
+    CREATE_AI_ANALYTICS: `/ai-analytics/`
+  },
+
 };
