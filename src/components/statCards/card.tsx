@@ -128,12 +128,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
   );
 };
 
-export const TaxAction = ({
-  type,
-  onButtonClick,
-}: {
-  onButtonClick: () => void;
-}) => {
+export const TaxAction = () => {
   const router = useRouter();
   const { isOpen, openModal, closeModal } = useModal();
   const { data: merchantDetails, isLoading: isLoadingDetails } =
