@@ -25,8 +25,6 @@ interface FormValues {
   customerAcquisitionCost: number;
   customerLifetimeValue: number;
   marketSize: number;
-  // potentialRisks: string;
-  // potentialMitigants: string;
   potentialRisks: string[];
   potentialMitigants: string[];
 }
@@ -69,10 +67,6 @@ export default function GenerateAnalytics() {
           potentialMitigants: Yup.array()
             .of(Yup.string().required("Required"))
             .min(1, "At least one mitigant is required"),
-    // potentialRisks: Yup.string().required("Potential risks are required"),
-    // potentialMitigants: Yup.string().required(
-    //   "Potential mitigants are required"
-    // ),
   });
 
   const formik = useFormik<FormValues>({
@@ -89,16 +83,12 @@ export default function GenerateAnalytics() {
       marketSize: 0,
       potentialRisks: [""],
       potentialMitigants: [""],
-      // potentialRisks: "",
-      // potentialMitigants: "",
     },
     validationSchema,
     onSubmit: async (values) => {
       setIsModalOpen(true);
 
       const formData = new FormData();
-
-      // Convert files to data URLs if they exist
       const plStatementUrl = values.profitLoss
         ? await fileToDataUrl(values.profitLoss)
         : "";
@@ -135,8 +125,6 @@ export default function GenerateAnalytics() {
         market_size: values.marketSize,
         potential_risks: values.potentialRisks,
         potential_mitigants: values.potentialMitigants,
-        // potential_risks: [values.potentialRisks],
-        // potential_mitigants: [values.potentialMitigants],
       };
 
       try {
@@ -213,13 +201,11 @@ export default function GenerateAnalytics() {
         </p>
 
         <form onSubmit={formik.handleSubmit}>
-          {/* Financial Data Section */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               1. Financial Data Section:
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
-              {/* Profit & Loss Statement */}
               <div className="relative">
                 <label
                   htmlFor="plStatement"
@@ -254,8 +240,6 @@ export default function GenerateAnalytics() {
                   </p>
                 )}
               </div>
-
-              {/* Balance Sheet */}
               <div className="relative">
                 <label
                   htmlFor="balanceSheet"
@@ -292,8 +276,6 @@ export default function GenerateAnalytics() {
               </div>
             </div>
           </section>
-
-          {/* Revenue Details */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               2. Revenue Details:
@@ -320,8 +302,6 @@ export default function GenerateAnalytics() {
               />
             </div>
           </section>
-
-          {/* Growth Rate */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               3. Growth Rate:
@@ -347,8 +327,6 @@ export default function GenerateAnalytics() {
               />
             </div>
           </section>
-
-          {/* Monthly Expenses */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               4. Monthly Expenses:
@@ -381,8 +359,6 @@ export default function GenerateAnalytics() {
               />
             </div>
           </section>
-
-          {/* Customer Lifetime Value */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               6. Customer Lifetime Value (CLV):
