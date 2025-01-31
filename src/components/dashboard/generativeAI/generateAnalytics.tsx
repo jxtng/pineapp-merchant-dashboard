@@ -404,7 +404,7 @@ export default function GenerateAnalytics() {
                   onChange={(e) =>
                     handleSelectChange(index, e.target.value, "potentialRisks")
                   }
-                  className="block w-full h-[65px] border border-opacity-30 border-[0.5px] border-gray bg-opacity-30 rounded-md rounded-lg lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50 "
+                  className="block w-full h-[65px] border border-opacity-30 border-gray bg-opacity-30 rounded-md rounded-lg lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50 "
                 >
                   <option value="">Select common business risk</option>
                   <option value="Economic downturn">Economic downturn</option>
@@ -447,7 +447,7 @@ export default function GenerateAnalytics() {
                       "potentialMitigants"
                     )
                   }
-                  className="block w-full h-[65px] border border-opacity-30 border-[0.5px] border-gray bg-opacity-50 rounded-md rounded-lg lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50"
+                  className="block w-full h-[65px] border-opacity-30 border-[0.5px] border-gray bg-opacity-50 rounded-md lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50"
                 >
                   <option value="">Select predefined solution</option>
                   <option value="Diversification">Diversification</option>
