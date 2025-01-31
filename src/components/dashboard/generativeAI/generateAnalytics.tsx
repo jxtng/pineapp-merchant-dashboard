@@ -425,10 +425,10 @@ export default function GenerateAnalytics() {
             <button
               type="button"
               onClick={() => handleAddField("potentialRisks")}
-              className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 mt-2 text-sm  sm:mt-0"
+              className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 pb-2 mt-2 text-sm  sm:mt-0"
               title="Click to add"
             >
-              <span className="text-xlg">+</span> Add Another Potential Risk
+              <span className="text-[20px] text-gray-500">+</span><span className="text-[#008B4D]">Add Another Potential Risk</span>
             </button>
           </section>
 
@@ -467,10 +467,10 @@ export default function GenerateAnalytics() {
             <button
               type="button"
               onClick={() => handleAddField("potentialMitigants")}
-              className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 text-sm mt-2 sm:mt-0"
+              className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 pb-2 text-sm mt-2 sm:mt-0"
               title="click to add" 
                 >
-               <span className="text-xlg">+</span> Add Another Mitigants
+               <span className="text-[20px] text-gray-200">+</span><span className="text-[#008B4D]">Add Another Mitigants</span>
             </button>
           </div>
           </section>
