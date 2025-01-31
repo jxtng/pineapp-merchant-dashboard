@@ -393,8 +393,6 @@ export default function GenerateAnalytics() {
               />
             </div>
           </section>
-
-          {/* Potential Risks */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4">
               8. Potential Risks:
@@ -408,7 +406,7 @@ export default function GenerateAnalytics() {
                   }
                   className="block w-full h-[65px] border border-opacity-30 border-[0.5px] border-gray bg-opacity-30 rounded-md rounded-lg lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50 "
                 >
-                  <option value="">Select Risk</option>
+                  <option value="">Select common business risk</option>
                   <option value="Economic downturn">Economic downturn</option>
                   <option value="Regulatory changes">Regulatory changes</option>
                   <option value="Market shifts">Market shifts</option>
@@ -422,6 +420,7 @@ export default function GenerateAnalytics() {
                 </button>
               </div>
               
+              
             ))}
             <button
               type="button"
@@ -433,7 +432,6 @@ export default function GenerateAnalytics() {
             </button>
           </section>
 
-          {/* Potential Mitigants */}
           <section className="mb-6">
             <h2 className="italics lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4">
               9. Potential Mitigants:
@@ -451,7 +449,7 @@ export default function GenerateAnalytics() {
                   }
                   className="block w-full h-[65px] border border-opacity-30 border-[0.5px] border-gray bg-opacity-50 rounded-md rounded-lg lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50"
                 >
-                  <option value="">Select Mitigant</option>
+                  <option value="">Select predefined solution</option>
                   <option value="Diversification">Diversification</option>
                   <option value="Cost-cutting">Cost-cutting</option>
                   <option value="Insurance">Insurance</option>
