@@ -404,7 +404,7 @@ export default function GenerateAnalytics() {
                   onChange={(e) =>
                     handleSelectChange(index, e.target.value, "potentialRisks")
                   }
-                  className="block w-full h-[65px] border border-opacity-30 border-gray bg-opacity-30 rounded-md rounded-lg lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50 "
+                  className="block w-full h-[65px] border border-opacity-30 border-gray bg-opacity-30 rounded-md lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50 "
                 >
                   <option value="">Select common business risk</option>
                   <option value="Economic downturn">Economic downturn</option>
@@ -437,7 +437,7 @@ export default function GenerateAnalytics() {
               9. Potential Mitigants:
             </h2>
             {formik.values.potentialMitigants.map((mitigant, index) => (
-              <div key={index} className="flex flex-col sm:flex-row items-center gap-2 items-center mb-2  w-full">
+              <div key={index} className="flex flex-col sm:flex-row items-center gap-2 mb-2  w-full">
                 <select
                   value={mitigant}
                   onChange={(e) =>
