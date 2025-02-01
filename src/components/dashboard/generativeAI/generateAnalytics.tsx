@@ -61,12 +61,12 @@ export default function GenerateAnalytics() {
     marketSize: Yup.number()
       .required("Market size is required")
       .positive("Must be a positive number"),
-      potentialRisks: Yup.array()
-            .of(Yup.string().required("Required"))
-            .min(1, "At least one risk is required"),
-          potentialMitigants: Yup.array()
-            .of(Yup.string().required("Required"))
-            .min(1, "At least one mitigant is required"),
+    potentialRisks: Yup.array()
+      .of(Yup.string().required("Required"))
+      .min(1, "At least one risk is required"),
+    potentialMitigants: Yup.array()
+      .of(Yup.string().required("Required"))
+      .min(1, "At least one mitigant is required"),
   });
 
   const formik = useFormik<FormValues>({
@@ -398,8 +398,12 @@ export default function GenerateAnalytics() {
               8. Potential Risks:
             </h2>
             {formik.values.potentialRisks.map((risk, index) => (
-              <div key={index} className="flex flex-row justify-between gap-2 items-center mb-2">
+              <div
+                key={index}
+                className="flex flex-row justify-between gap-2 items-center mb-2"
+              >
                 <select
+                  title="Select common business risk"
                   value={risk}
                   onChange={(e) =>
                     handleSelectChange(index, e.target.value, "potentialRisks")
@@ -419,8 +423,6 @@ export default function GenerateAnalytics() {
                   ✖
                 </button>
               </div>
-              
-              
             ))}
             <button
               type="button"
@@ -428,7 +430,8 @@ export default function GenerateAnalytics() {
               className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 pb-2 mt-2 text-sm  sm:mt-0"
               title="Click to add"
             >
-              <span className="text-[20px] text-gray-500">+</span><span className="text-[#008B4D]">Add Another Potential Risk</span>
+              <span className="text-[20px] text-gray-500">+</span>
+              <span className="text-[#008B4D]">Add Another Potential Risk</span>
             </button>
           </section>
 
@@ -437,8 +440,12 @@ export default function GenerateAnalytics() {
               9. Potential Mitigants:
             </h2>
             {formik.values.potentialMitigants.map((mitigant, index) => (
-              <div key={index} className="flex flex-col sm:flex-row items-center gap-2 mb-2  w-full">
+              <div
+                key={index}
+                className="flex flex-col sm:flex-row items-center gap-2 mb-2  w-full"
+              >
                 <select
+                  title="Select predefined solution"
                   value={mitigant}
                   onChange={(e) =>
                     handleSelectChange(
@@ -464,15 +471,16 @@ export default function GenerateAnalytics() {
               </div>
             ))}
             <div className="flex flex-col sm:flex-row  items-center gap-2 w-full">
-            <button
-              type="button"
-              onClick={() => handleAddField("potentialMitigants")}
-              className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 pb-2 text-sm mt-2 sm:mt-0"
-              title="click to add" 
-                >
-               <span className="text-[20px] text-gray-200">+</span><span className="text-[#008B4D]">Add Another Mitigants</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => handleAddField("potentialMitigants")}
+                className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 pb-2 text-sm mt-2 sm:mt-0"
+                title="click to add"
+              >
+                <span className="text-[20px] text-gray-200">+</span>
+                <span className="text-[#008B4D]">Add Another Mitigants</span>
+              </button>
+            </div>
           </section>
 
           <div className="flex justify-center mt-6">
