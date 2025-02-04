@@ -39,13 +39,10 @@ const SuccessBox = ({
             type="button"
             onClick={() => {
               closeModal();
-              if (goHome) {
-                router.push("/home");
-              }
             }}
             className="inline-block hover:opacity-60 text-[#008B4D] mt-6 font-semibold text-lg pb-8"
           >
-            {buttonText ?? "Back to Dashboard"}
+            {buttonText ?? "Close"}
           </button>
         </div>
       </div>

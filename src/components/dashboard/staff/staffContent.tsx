@@ -66,23 +66,23 @@ const StaffContent = () => {
                 <Image src={settingsIcon} alt="" />{" "}
               </button>
             </p>
-
-            <input
-              placeholder="Search Staff"
-              type="search"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              className="h-12 w-full md:max-w-[23.0063rem] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0] outline-none"
-            />
           </div>
 
           <div
             className={classNames("flex items-center gap-3 flex-1 justify-end")}
           >
+            <input
+              placeholder="Search Staff"
+              type="search"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              className="h-12 w-full md:max-w-96 px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-[#FFFFF0] outline-none"
+            />
+
             {activeView === "staffManagement" && (
               <PrimaryButton
                 variant="transparent"
-                className="h-12 whitespace-nowrap"
+                className="h-12 whitespace-nowrap max-w-60"
                 onClick={() => router.push("staff/pay-salary")}
               >
                 Pay Salary

@@ -16,8 +16,8 @@ const DishLayout: React.FC<DishLayoutProps> = ({
   text,
 }) => {
   return (
-    <div className="px-7 py-2 w-full border-[0.5px] font-manrope border-mid-green bg-white rounded-md">
-      <div className="flex flex-row items-start justify-between my-4">
+    <div className="px-7 pb-4 w-full border-[0.5px] max-h-[30rem] overflow-y-scroll font-manrope border-mid-green bg-white rounded-md">
+      <div className="sticky top-0 bg-white z-10 flex flex-row items-start justify-between pb-2 pt-4">
         <p
           className={`text-2xl ${
             textColor ?? "text-black"

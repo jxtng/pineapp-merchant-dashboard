@@ -278,3 +278,158 @@ export type ReservationQueryTypes = {
     };
   };
 };
+
+export type AiAnalyticsQueryTypes = {
+  analytics: {
+    payload: {
+      analysis_id?: string; // Optional for new analytics
+      pl_statement: string;
+      balance_sheet: string;
+      monthly_revenue: { month: number; revenue: number; customer_turnover_rate: number }[];
+      growth_rate: { value: number; duration: number };
+      monthly_expenses: { value: number; duration: number };
+      customer_acquisition_cost: { value: number; duration: number };
+      customer_lifetime_value: { value: number; duration: number };
+      market_size: number;
+      potential_risks: string[];
+      potential_mitigants: string[];
+    };
+    response: {
+      id: string; // Example response field
+      success: boolean;
+    };
+  };
+
+  growthPredictions: {
+    payload: {
+      analysis_id: string;
+    };
+    response: {
+      message: string;
+      data: {
+        growth_predictions: {
+          customer_metrics: {
+            daily_churn: number;
+            improvement_target: string;
+          };
+          projected_growth: string;
+          revenue_range: string;
+        };
+      };
+    };
+  };
+
+  kpiMetrics: {
+    payload: {
+      analysis_id: string;
+    };
+    response: {
+      message: string;
+      data: {
+        kpi_metrics: {
+          customer_retention: {
+            current: string;
+            target: string;
+          };
+          profit_margin: {
+            current: string;
+            target: string;
+          };
+          revenue: {
+            current: string;
+            projected: string;
+          };
+        };
+      };
+    };
+  };
+
+  riskAnalysis: {
+    payload: {
+      analysis_id: string;
+    };
+    response: {
+      message: string;
+      data: {
+        risk_analysis: Array<{
+          risk: string;
+          impact: string;
+          likelihood: string;
+          recommendation: string;
+        }>;
+      };
+    };
+  };
+
+  mitigationStrategies: {
+    payload: {
+      analysis_id: string;
+    };
+    response: {
+      message: string;
+      data: {
+        mitigation_strategies: Array<{
+          description: string;
+          strategy: string;
+        }>;
+      };
+    };
+  };
+};
+
+export interface AiAnalyticsResponse {
+  message: string;
+  data: {
+    analysis: {
+      _id: string;
+      merchant: {
+        _id: string;
+        name: string;
+        category: {
+          _id: string;
+          name: string;
+        };
+        address: string;
+      };
+      prediction: {
+        growth_predictions: {
+          customer_metrics: {
+            daily_churn: number;
+            improvement_target: string;
+          };
+          projected_growth: string;
+          revenue_range: string;
+        };
+        kpi_metrics: {
+          customer_retention: {
+            current: string;
+            target: string;
+          };
+          profit_margin: {
+            current: string;
+            target: string;
+          };
+          revenue: {
+            current: string;
+            projected: string;
+          };
+        };
+        mitigation_strategies: {
+          description: string;
+          strategy: string;
+        }[];
+        opportunities: {
+          category: string;
+          initiatives: string[];
+        }[];
+        risk_analysis: {
+          risk: string;
+          impact: string;
+          likelihood: string;
+          recommendation: string;
+        }[];
+      };
+      createdAt: string;
+    };
+  };
+}

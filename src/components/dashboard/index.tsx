@@ -11,7 +11,6 @@ import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
 import { useRouter } from "next/navigation";
 import { DashboardCard } from "../statCards/dashboardCard";
-import { ChairmanStatCard } from "../statCards/card";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
@@ -20,7 +19,7 @@ export default function DashboardContent() {
   const router = useRouter();
 
   const handleGenerateAnalytics = () => {
-    router.push("/merchant/generateAnalytics");
+    router.push("/merchant/generate-analytics");
   };
 
   const { statsValues, data, isLoading } = useDashBoardQueries();
@@ -51,25 +50,15 @@ export default function DashboardContent() {
       </div>
 
       <article className="flex-col flex gap-3">
-        <section className="sm:grid-cols-2 lg:grid-cols-5 lg:grid-flow-col lg:grid-cols-fr gap-4 flex-wrap grid">
+        <section className="flex gap-8 flex-wrap">
           {/* stat card view */}
           {statsValues.map((values, i) => (
-            <ChairmanStatCard
+            <DashboardCard
               key={i}
-              color={"bg-[#1C6B330D]"}
-              amount={values.amount}
-              //price={values.price}
-              currency="₦"
-              /* date={values.date} */
-              // icon={blackcard}
-              uData={values.uData}
-              tag={values.tag}
-              xLabels={values.xLabels}
-              tagColor="text-green"
-              amountColor="text-[#333333]"
-              dateColor="text-[#fff]"
-              label={values.label}
-              barColor="bg-[#333333]"
+              title={values.tag}
+              value={`₦${values.amount || 0}`}
+              icon="/icons/cash-icon.svg"
+              cta={values.label}
             />
           ))}
         </section>
@@ -100,12 +89,10 @@ export default function DashboardContent() {
                       : "Out of Stock"
                   }
                   key={i}
-                  amount={values?.amount}
                   price={values?.price}
-                  foodName={values?.foodName}
                   name={values?.name}
-                  quantity={values?.quantity}
                   image={values.image}
+                  description={values?.description}
                 />
               ))
             )}
@@ -127,12 +114,10 @@ export default function DashboardContent() {
                       : "Out of Stock"
                   }
                   key={i}
-                  amount={values?.amount}
                   price={values?.price}
-                  foodName={values?.title}
                   name={values?.name}
-                  quantity={values?.quantity}
                   image={values.image}
+                  description={values?.description}
                 />
               ))
             )}
@@ -143,6 +128,7 @@ export default function DashboardContent() {
           <LineChartlayout
             activeGraph={activeGraph}
             setActiveGraph={setActiveGraph}
+            data={data?.overview}
           >
             <GridLinesChart
               data={data?.overview}

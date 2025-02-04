@@ -12,11 +12,13 @@ export const APIEndpoints = {
     TIN_VERIFICATION: (tin: string) => `/verify/tin/${tin}`,
     CAC_VERIFICATION: (cac: string) => `/verify/cac/${cac}`,
   },
+
   notification: {
     ALL_NOTIFICATION: "/notifications",
     MARK_NOTIFICATION: (notification_id: string) =>
       `/notifications/${notification_id}/read`,
   },
+
   taxes: {
     LIST_MERCHANT_TAXES: (merchant_id: string) =>
       `/merchants/${merchant_id}/tax`,
@@ -26,12 +28,19 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/tax/${tax_id}`,
     PAY_TAX: (merchant_id: string, tax_id: string) =>
       `/merchants/${merchant_id}/tax/${tax_id}/pay`,
+    MERCHANT_TAX_TYPE: (merchant_id: string) =>
+      `/merchants/${merchant_id}/tax/types`,
+  },
+
+  payments: {
+    WALLET_FUNDING_HISTORY: "/payments/wallet-history",
   },
 
   dashBoard: {
     MERCHANT_DASHBOARD: (merchant_id: string) =>
       `/merchants/${merchant_id}/dashboard`,
   },
+
   products: {
     GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT: (merchant_id: string) =>
       `/merchants/${merchant_id}/products/`,
@@ -61,6 +70,7 @@ export const APIEndpoints = {
       `/merchants/category/${cat_id}`,
     UNIVERSAL_CATEGORIES: "categories",
   },
+
   merchantStaff: {
     STAFF: (merchant_id: string) => `/merchants/${merchant_id}/staff`,
     STAFF_ATTENDANCE_HISTORY: (staffId: string) =>
@@ -168,6 +178,7 @@ export const APIEndpoints = {
       order_id: string;
     }) => `/merchants/${merchant_id}/orders/${order_id}/invoice`,
   },
+
   superAdmin: {
     MERCHANT_CATEGORY: "/merchants/category",
     MERCHANTS: "/merchants",
@@ -175,15 +186,25 @@ export const APIEndpoints = {
     MERCHANT_TAX_SUMMARY: (merchant_id: string) =>
       `/merchants/${merchant_id}/tax/summary`,
   },
+
   user: {
     MY_PROFILE: "/users/me",
     UPDATE_PROFILE: "/users/profile",
     MY_BUSINESS: (merchant_id: string) => `/merchants/${merchant_id}`,
   },
+
   reservation: {
     RESERVATIONS: (merchant_id: string) =>
       `/merchants/${merchant_id}/reservations`,
     RESERVABLES: (merchant_id: string) =>
       `/merchants/${merchant_id}/reservables`,
   },
+
+  analytics: {
+    GET_AI_ANALYTICS: (analysis_id: string) =>
+      `/ai-analytics/${analysis_id}`,  
+    GET_ALL_AI_ANALYTICS: `/ai-analytics/`,  
+    CREATE_AI_ANALYTICS: `/ai-analytics/`
+  },
+
 };

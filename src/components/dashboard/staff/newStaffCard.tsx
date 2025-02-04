@@ -57,6 +57,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
       },
     },
   };
+
   const formik = useFormik({
     initialValues,
     validationSchema: newStaffSchema,

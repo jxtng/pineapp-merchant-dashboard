@@ -4,8 +4,54 @@ import { authAtom } from "@/src/store/authAtoms";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
+const useGetMerchantTaxType = () => {
+  const auth: any = useAtomValue(authAtom);
+
+  return useQuery({
+    queryKey: ["merchant tax type", auth?.merchant],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.taxes.MERCHANT_TAX_TYPE(auth?.merchant)
+      );
+      return response.data;
+    },
+  });
+};
+
+export const useListMerchantTaxes = (
+  taxType?: "VAT" | "Purchase Tax" | "PAYE Tax",
+  page = 1,
+  limit = "10"
+) => {
+  const auth: any = useAtomValue(authAtom);
+  const { data: taxTypes, isSuccess: isTaxTypesFetched } =
+    useGetMerchantTaxType();
+
+  const taxTypeId = taxType
+    ? taxTypes?.find((type: any) => type.name === taxType)?._id
+    : undefined;
+
+  return useQuery({
+    queryKey: ["listMerchantTaxes", auth?.merchant, taxTypeId, page, limit],
+    queryFn: async () => {
+      const params: any = { page };
+
+      if (limit) params.limit = limit;
+      if (taxTypeId) params.taxTypeId = taxTypeId;
+
+      const response = await api.get(
+        APIEndpoints.taxes.LIST_MERCHANT_TAXES(auth?.merchant),
+        { params }
+      );
+      return response.data;
+    },
+    enabled: !taxType || (!!taxTypeId && isTaxTypesFetched),
+  });
+};
+
 export const useGetMerchantTax = (page: number = 1, query: string = "") => {
   const auth: any = useAtomValue(authAtom);
+
   return useQuery({
     queryKey: ["allInventories", auth?.merchant, page, query],
     queryFn: async () => {

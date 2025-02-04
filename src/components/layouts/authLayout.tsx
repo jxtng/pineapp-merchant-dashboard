@@ -37,7 +37,6 @@ const AuthLayout = ({
     params?.slug?.length >= 2
       ? params?.slug[1]?.replace(/_/g, " ")
       : businessName;
-  console.log({ name });
 
   return (
     <main className="flex h-screen w-full">

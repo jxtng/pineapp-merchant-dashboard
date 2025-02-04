@@ -29,6 +29,7 @@ const PaySalaryTable = ({
   const handleRowSelect = (selectedRows: any[]) => {
     console.log("Selected rows:", selectedRows);
   };
+
   const handlePay = async (row: any) => {
     setSelected(row);
     payStaff.mutateAsync({ staffId: row._id, salary: row.salary });

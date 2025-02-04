@@ -9,6 +9,7 @@ import { useGetStaff } from "@/src/hooks/dashboardQueries/staffQueries";
 import Spinner from "../../spinner";
 import useDebounce from "@/src/hooks/useDebounce";
 import Select from "../../select/select";
+import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
 
 const SalaryPaymentContent = () => {
   const [page, setPage] = useState<number>(0);
@@ -20,33 +21,38 @@ const SalaryPaymentContent = () => {
     page + 1,
     debouncedInputValue
   );
+  const { payStaff } = useStaff();
 
   const handleRowSelect = (selectedRows: any[]) => {
     console.log("Selected rows:", selectedRows);
   };
   const { openModal } = useModal();
 
-  const handlePayAll = () => {
+  const handlePayAll = async () => {
     let amountPaid = 0;
     let count = 0;
 
-    // const newData = data.map((item: any) => {
-    //   if (item.paymentStatus !== "paid") {
-    //     count++;
-    //     amountPaid += parseInt(item.salary.split("#")[1]);
-    //     return { ...item, paymentStatus: "paid" };
-    //   } else {
-    //     return item;
-    //   }
-    // });
+    if (data && data.staffs) {
+      for (const staff of data.staffs) {
+        if (staff.payments === null) {
+          count++;
+          amountPaid += Number(staff.salary);
+          await payStaff.mutateAsync({
+            staffId: staff._id,
+            salary: staff.salary,
+          });
+        }
+      }
 
-    if (count > 0) {
-      // setData(newData);
-      setSuccessText(
-        `Salary Payment Have been made to ${count} Staff, a total sum of #${addCommasToNumber(
-          amountPaid
-        )}`
-      );
+      if (count > 0) {
+        setSuccessText(
+          `Salary Payment Have been made to ${count} Staff, a total sum of #${addCommasToNumber(
+            amountPaid
+          )}`
+        );
+      } else {
+        setSuccessText("All Staff have been paid");
+      }
       openModal();
     }
   };

@@ -6,7 +6,10 @@ import Spinner from "@/src/components/spinner";
 import PurchaseTaxCard from "@/src/components/statCards/purchaseTaxCard";
 import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
 import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
-import { useGetMerchantTax } from "@/src/hooks/dashboardQueries/useMerchantTax";
+import {
+  useGetMerchantTax,
+  useListMerchantTaxes,
+} from "@/src/hooks/dashboardQueries/useMerchantTax";
 import useDebounce from "@/src/hooks/useDebounce";
 import usePayWithMonify from "@/src/hooks/usePayWithMonify";
 import { addCommasToNumber, notify } from "@/src/utils/function";
@@ -21,64 +24,76 @@ export function PayPayeHistory() {
   const [page, setPage] = useState(0);
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
-  const { data, isLoading } = useGetMerchantTax(page, debouncedInputValue);
-  const payWithMonify = usePayWithMonify();
+  const { data, isLoading } = useListMerchantTaxes(
+    "PAYE Tax",
+    page,
+    debouncedInputValue
+  );
 
   const { data: accounts, isLoading: isLoadingAccounts } =
     useGetAccountByReference(merchantDetails?.merchant?.account_reference);
 
+  const payWithMonify = usePayWithMonify();
+
+  const MONNIFY_API_KEY = process.env.NEXT_PUBLIC_MONNIFY_API_KEY,
+    MONNIFY_CONTRACT_CODE = process.env.NEXT_PUBLIC_MONNIFY_CONTRACT_CODE,
+    MONNIFY_SUB_ACCOUNT_CODE_1 =
+      process.env.NEXT_PUBLIC_MONNIFY_SUB_ACCOUNT_CODE_1,
+    MONNIFY_SUB_ACCOUNT_CODE_2 =
+      process.env.NEXT_PUBLIC_MONNIFY_SUB_ACCOUNT_CODE_2;
+
   const handlePay = (item: any) => {
-    if (accounts?.account?.balance >= item.amount) {
-      payWithMonify({
-        amount: item.amount,
-        currency: "NGN",
-        reference: String(new Date().getTime()),
-        customerFullName: merchantDetails?.merchant?.name,
-        customerEmail:
-          merchantDetails?.merchant?.business_email ??
-          `${item._id}@merchant.com`,
-        apiKey: "MK_TEST_7WYUDA06P0",
-        contractCode: "4935116289",
-        paymentDescription: `${item?.sub_total + item?.tax} paid for tax #${
+    // if (accounts?.account?.balance >= item.amount) {
+    payWithMonify({
+      amount: item.amount,
+      currency: "NGN",
+      reference: String(new Date().getTime()),
+      customerFullName: merchantDetails?.merchant?.name,
+      customerEmail:
+        merchantDetails?.merchant?.business_email ?? `${item._id}@merchant.com`,
+      apiKey: MONNIFY_API_KEY,
+      contractCode: MONNIFY_CONTRACT_CODE,
+      paymentDescription: `${item?.sub_total + item?.tax} paid for tax #${
+        item._id
+      }`,
+      metadata: {
+        tax_id: item._id,
+        merchant_id: item?.merchant,
+        payment_description: `${item?.sub_total + item?.tax} paid for tax #${
           item._id
         }`,
-        metadata: {
-          tax_id: item._id,
-          merchant_id: item?.merchant,
-          payment_description: `${item?.sub_total + item?.tax} paid for tax #${
-            item._id
-          }`,
+      },
+      incomeSplitConfig: [
+        {
+          subAccountCode: MONNIFY_SUB_ACCOUNT_CODE_1,
+          feePercentage: 95,
+          splitAmount: 0.95 * item.amount,
+          feeBearer: true,
         },
-        incomeSplitConfig: [
-          {
-            subAccountCode: "MFY_SUB_093287968902",
-            feePercentage: 95,
-            splitAmount: 0.95 * item.amount,
-            feeBearer: true,
-          },
-          {
-            subAccountCode: "MFY_SUB_269665872920",
-            feePercentage: 5,
-            splitAmount: 0.05 * item.amount,
-            feeBearer: true,
-          },
-        ],
-        onComplete: (response: any) => {
-          if (response.status === "FAILED") {
-            notify("Payment failed, please try again later", {
-              type: "error",
-              duration: 3000,
-            });
-          }
-          if (response.status === "SUCCESS") {
-            notify(
-              "Payment Sent successfully, Continue with your activities, comeback a little later to view your updated status",
-              { type: "success", duration: 6000 }
-            );
-          }
+        {
+          subAccountCode: MONNIFY_SUB_ACCOUNT_CODE_2,
+          feePercentage: 5,
+          splitAmount: 0.05 * item.amount,
+          feeBearer: true,
         },
-      });
-    }
+      ],
+      onComplete: (response: any) => {
+        if (response.status === "FAILED") {
+          notify("Payment failed, please try again later", {
+            type: "error",
+            duration: 3000,
+          });
+        }
+        if (response.status === "SUCCESS") {
+          notify("Payment successful. Status will update shortly", {
+            type: "success",
+            duration: 6000,
+          });
+        }
+      },
+      onClose: () => {},
+    });
+    // }
   };
 
   return (
@@ -89,7 +104,7 @@ export function PayPayeHistory() {
             name="search"
             type="search"
             size="sm"
-            placeholder="Search Purchase Tax"
+            placeholder="Search PAYE"
             bg="bg-[#FFFFF0]"
             value={inputValue}
             onChange={(e: any) => setInputValue(e.target.value)}
@@ -110,7 +125,7 @@ export function PayPayeHistory() {
           />
         </div>
         <Link
-          href="/merchant/purchase/history"
+          href="/merchant/wallet-and-payment/purchase-tax-history"
           className="text-mid-green underline underline-offset-1 hover:no-underline transition-colors"
         >
           View PAYE History
@@ -131,7 +146,7 @@ export function PayPayeHistory() {
             isPaid={list.status === "PAID"}
             date={list.date}
             text2={`₦${addCommasToNumber(list.amount)}`}
-            text={`${dayjs(list.date).format("MMMM YYYY:")} Purchase Tax`}
+            text={`${dayjs(list.date).format("MMMM YYYY:")} ${list.name}`}
             key={list._id}
             callback={() => (isLoadingAccounts ? handlePay(list) : null)}
             cta="Pay PAYE"

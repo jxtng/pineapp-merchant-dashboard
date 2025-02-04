@@ -1,107 +1,91 @@
-import { useState, useEffect } from "react";
-import { FiMessageSquare, FiSearch } from "react-icons/fi"; // Importing icons
-import { FaChevronDown } from "react-icons/fa"; // Dropdown arrow icon
-import { useRouter } from "next/navigation"; // To navigate to the View Result page
+"use client";
+import { useState } from "react";
+import { FiSearch } from "react-icons/fi";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
+import aiMessageIcon from "@/src/assets/dashboardIcons/aiMessageIcon.png";
+import noResult from "@/src/assets/dashboardIcons/aiNoResult.svg";
+import dayjs from "dayjs";
 
-// Type for the result
 interface Result {
-  id: number;
-  title: string;
-  description: string;
-  date: string;
+  id: string;
+  createdAt: Date;
 }
+
+let storedId: string | null = null;
+
+export const setSelectedId = (id: string) => {
+  storedId = id;
+};
+
+export const getSelectedId = () => storedId;
 
 const AnalyticsHistoryPage = () => {
   const [activeTab, setActiveTab] = useState<string>("New");
-  const [results, setResults] = useState<Result[]>([]);
-  const [searchQuery, setSearchQuery] = useState<string>(""); 
-  const [filter, setFilter] = useState<string>("All");
-  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true); // Loading state
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [filterBy, setFilterBy] = useState<string>("All"); 
   const router = useRouter();
 
-  // Simulating API data with dummy data for now
-  const fetchResults = (): Result[] => {
-    // Dummy data for now
-    const newResults: Result[] = [
-      {
-        id: 1,
-        title: "AI Prediction Result Generated",
-        description:
-          "New insights and forecasts are available based on your recent data analysis.",
-        date: "07/04/24",
-      },
-    ];
+  const { getAllAiAnalytics } = useAiAnalyticsQueries();
+  const isResultsLoading = getAllAiAnalytics.isLoading;
+  const results = getAllAiAnalytics.data?.analyses || [];
+  const today = new Date();
 
-    const allResults: Result[] = [
-      {
-        id: 1,
-        title: "AI Prediction Result Generated",
-        description:
-          "New insights and forecasts are available based on your recent data analysis.",
-        date: "07/04/24",
-      },
-      {
-        id: 2,
-        title: "AI Prediction Result Generated",
-        description:
-          "Additional data analysis and insights have been prepared for review.",
-        date: "07/03/24",
-      },
-      {
-        id: 3,
-        title: "AI Prediction Result Generated",
-        description:
-          "Explore the latest updates from your AI data model results.",
-        date: "07/02/24",
-      },
-    ];
+  const formattedResults = results.map((analysis: any) => ({
+    id: analysis._id,
+    createdAt: new Date(analysis.createdAt),
+  }));
 
-    return activeTab === "New" ? newResults : allResults;
-  };
+  const filteredResults = Array.isArray(formattedResults)
+    ? formattedResults.filter((result: Result) => {
+        const matchesSearch = result.id.includes(searchQuery);
 
-  useEffect(() => {
-    // Simulating a delay of fetching data from an API
-    const timer = setTimeout(() => {
-      setResults(fetchResults()); // Set data after the API call (dummy data for now)
-      setIsLoading(false); // Data fetching is complete
-    }, 1000); // Simulate 1-second delay
+        const matchesTabFilter =
+          activeTab === "New"
+            ? result.createdAt.toLocaleDateString("en-US") ===
+              today.toLocaleDateString("en-US")
+            : true;
 
-    return () => clearTimeout(timer); // Cleanup timeout if the component is unmounted
-  }, [activeTab]);
+        const matchesFilterBy = (() => {
+          if (filterBy === "Today") {
+            return (
+              result.createdAt.toLocaleDateString("en-US") ===
+              today.toLocaleDateString("en-US")
+            );
+          } else if (filterBy === "Week") {
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(today.getDate() - 7);
+            return result.createdAt >= oneWeekAgo;
+          } else if (filterBy === "Month") {
+            const oneMonthAgo = new Date();
+            oneMonthAgo.setMonth(today.getMonth() - 1);
+            return result.createdAt >= oneMonthAgo;
+          } else {
+            return true; // "All"
+          }
+        })();
 
-  // Filter the results based on search and filter options
-  const filteredResults = results.filter((result) => {
-    const matchesSearch =
-      result.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      result.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesSearch && matchesTabFilter && matchesFilterBy;
+      })
+    : [];
 
-    const matchesFilter = (() => {
-      if (filter === "All") return true;
-      if (filter === "Today") return result.date === "07/04/24";
-      if (filter === "Week")
-        return ["07/04/24", "07/03/24", "07/02/24"].includes(result.date);
-      if (filter === "Month") return true;
-      return false;
-    })();
-
-    return matchesSearch && matchesFilter;
-  });
-
-  // Navigate to the view result page
-  const handleViewResult = () => {
-    router.push(`/merchant/generateAnalytics/viewResultPage`); // No specific ID for now
+  const handleViewResult = (id: string) => {
+    setSelectedId(id);
+    router.push(`/merchant/generate-analytics/viewResultPage`);
   };
 
   return (
-    <div className="flex flex-col items-center min-h-screen bg-gray-100 p-6">
-      <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-6xl">
+    <div className="flex flex-col items-center w-full min-h-screen bg-gray-100 p-6">
+      <div className="bg-white p-8 w-full">
         <div className="flex justify-start mb-6">
           <button
             onClick={() => setActiveTab("New")}
             className={`py-2 px-6 rounded-l-md ${
-              activeTab === "New" ? "bg-mid-green text-white" : "text-dark-gray"
-            } hover:bg-mid-green hover:text-white transition duration-300`}
+              activeTab === "New"
+                ? "text-[#008B4D] border-b border-[#008B4D] rounded-md"
+                : "text-[#333333]"
+            }`}
           >
             New
           </button>
@@ -109,102 +93,89 @@ const AnalyticsHistoryPage = () => {
             onClick={() => setActiveTab("All AI Predictions")}
             className={`py-2 px-6 rounded-r-md ${
               activeTab === "All AI Predictions"
-                ? "bg-mid-green text-white"
-                : "text-dark-gray"
-            } hover:bg-mid-green hover:text-white transition duration-300`}
+                ? "text-[#008B4D] border-b border-[#008B4D] rounded-md"
+                : "text-[#333333]"
+            }`}
           >
             All AI Predictions
           </button>
         </div>
-
-        {/* Search and Filter */}
         <div className="flex items-center mb-6 space-x-4">
-          <div className="flex flex-grow items-center border border-[#008B4D] bg-[#FFFFF0] rounded-md px-4 py-2">
+          <div className="flex flex-grow items-center h-[52px] border border-[#008B4D3D] bg-[#FFFFF0] rounded-md px-4 py-2">
             <FiSearch className="text-gray-500 mr-2" />
             <input
               type="text"
-              placeholder="Search AI Predictions..."
+              placeholder="Search by ID..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="flex-grow bg-transparent outline-none text-gray-700"
             />
           </div>
-
-          <div className="relative">
-            <button
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center border border-[#008B4D] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
-            >
-              {filter} <FaChevronDown className="ml-2 text-gray-500" />
-            </button>
-            {isDropdownOpen && (
-              <div
-                className="absolute top-12 left-0 bg-white border border-[#008B4D] rounded-md shadow-md w-40 z-10"
+          {activeTab !== "New" && (
+            <div className="relative flex flex-between">
+              <select
+                title="Filter Results"
+                value={filterBy}
+                onChange={(e) => setFilterBy(e.target.value)}
+                className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
               >
-                <ul className="py-2 text-gray-700">
-                  {["All", "Today", "Week", "Month"].map((option) => (
-                    <li
-                      key={option}
-                      onClick={() => {
-                        setFilter(option);
-                        setIsDropdownOpen(false);
-                      }}
-                      className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                    >
-                      {option}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+                <option value="All">All</option>
+                <option value="Today">Today</option>
+                <option value="Week">Last 7 Days</option>
+                <option value="Month">Last 30 Days</option>
+              </select>
+            </div>
+          )}
         </div>
 
-        {/* Loading State */}
-        {isLoading && (
+        {isResultsLoading && (
           <div className="text-center text-gray-500">Loading results...</div>
         )}
 
-        {/* Results Table */}
         <div className="overflow-x-auto">
           <div className="space-y-4">
-            {!isLoading && filteredResults.length === 0 ? (
-              <div className="text-center text-red-500">
-                <p>No AI Prediction Results Found</p>
-                <p>
+            {!isResultsLoading && filteredResults?.length === 0 ? (
+              <div className="flex flex-col justify-center items-center text-center text-red-500">
+                <div className="grid place-items-center w-full">
+                  <Image src={noResult} alt="no result" width={200} height={200} />
+                </div>
+                <h1 className="text-[#050404] text-[24.63px]">
+                  No AI Prediction Results Found
+                </h1>
+                <p className="text-[#008B4D] text-[18.47px]">
                   It seems there are no AI prediction results available at the
-                  moment.
+                  moment. Start a new analysis to generate predictions or check All AI Predictions
                 </p>
               </div>
             ) : (
               filteredResults.map((result: Result, index: number) => (
                 <div
                   key={result.id}
-                  className={`flex items-center p-4 ${
+                  className={`flex items-center p-4 h-[91px] border-b border-[#5E5E5E] ${
                     index % 2 === 0 ? "bg-white" : "bg-gray-100"
-                  } hover:bg-gray-200 transition-colors rounded-md`}
+                  } hover:bg-gray-200 transition-colors`}
                 >
-                  <div className="flex-shrink-0 text-mid-green text-2xl">
-                    <FiMessageSquare />
+                  <div className="flex-shrink-0 text-mid-green text-2xl bg-[#F99C321A] pt-[13px] pb-[13px] pr-[27px] pl-[27px] rounded-[5px]">
+                    <Image
+                      src={aiMessageIcon}
+                      alt="AI Message Icon"
+                      width={24}
+                      height={24}
+                    />
                   </div>
-
                   <div className="flex flex-col ml-4 flex-grow">
-                    <span className="font-semibold text-black">
-                      {result.title}
+                    <span className="font-semibold text-[#292C2D] text-[16px] sm:text-sm">
+                      {result.id}
                     </span>
-                    <span className="text-sm text-gray">
-                      {result.description}
+                    <span className="text-[#292C2D] text-[16px] font-light">
+                      Created At:{" "}
+                      {dayjs(result.createdAt).format("DD MMM YYYY")}
                     </span>
                   </div>
-
-                  <div className="text-dark-gray text-sm mr-6">
-                    {result.date}
-                  </div>
-
                   <div>
                     <button
-                      onClick={handleViewResult}
-                      className="border border-mid-green text-mid-green py-2 px-6 rounded-md hover:bg-mid-green hover:text-white transition duration-300"
+                      onClick={() => handleViewResult(result.id)}
+                      className="border border-[#008B4D] text-[#008B4D] h-[52.18px] pr-[22.14px] pl-[22.14px] font-semibold py-2 px-6 rounded-md hover:bg-mid-green hover:text-white transition duration-300"
                     >
                       View Result
                     </button>
