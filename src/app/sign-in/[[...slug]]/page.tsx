@@ -26,15 +26,7 @@ export default function Page({ params }: { params: { slug: string } }) {
 
   useEffect(() => {
     if (auth?.isAuthenticated) {
-      const role = auth?.type?.toLowerCase();
-
-      if (role === "super") {
-        router.push("/home");
-      } else if (role === "admin") {
-        router.push("/admin");
-      } else if (role === "merchant") {
-        router.push("/merchant");
-      }
+      router.push("/");
     }
   }, [auth, router]);
 

@@ -25,6 +25,7 @@ const useAuth = () => {
   const [email, setEmail] = useAtom(registerEmail);
   const [OTP, setOTP] = useAtom(registerToken);
   const [view, setView] = useState("main");
+  const [businessName, setBusinessName] = useState("");
 
   const [onboardingStep, setOnboardingStep] = useState(1);
   const {
@@ -104,6 +105,7 @@ const useAuth = () => {
     onSubmit: async (values) => {
       setPhoneNumber(values.phone_number);
       await loginMutation.mutateAsync(values);
+      router.push("/");
     },
   });
 
@@ -209,6 +211,8 @@ const useAuth = () => {
     verifyMutation,
     resetForm,
     resetMutation,
+    businessName,
+    setBusinessName,
   };
 };
 
