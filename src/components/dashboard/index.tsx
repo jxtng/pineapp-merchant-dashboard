@@ -24,6 +24,7 @@ export default function DashboardContent() {
   };
 
   const { statsValues, data, isLoading } = useDashBoardQueries();
+  console.log(data);
 
   return (
     <>

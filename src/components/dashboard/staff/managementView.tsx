@@ -81,7 +81,7 @@ const ManagementView = ({
     {
       Header: "Salary",
       accessor: "salary",
-      Cell: (row: any) => <span>₦{row?.salary}</span>,
+      Cell: (row: any) => <span>₦{row?.salary.basic}</span>,
     },
     {
       Header: "Schedule",
