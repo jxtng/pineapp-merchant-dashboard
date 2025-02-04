@@ -24,7 +24,7 @@ export const getSelectedId = () => storedId;
 const AnalyticsHistoryPage = () => {
   const [activeTab, setActiveTab] = useState<string>("New");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [filterBy, setFilterBy] = useState<string>("All"); // New state for filter
+  const [filterBy, setFilterBy] = useState<string>("All"); 
   const router = useRouter();
 
   const { getAllAiAnalytics } = useAiAnalyticsQueries();
@@ -135,14 +135,16 @@ const AnalyticsHistoryPage = () => {
         <div className="overflow-x-auto">
           <div className="space-y-4">
             {!isResultsLoading && filteredResults?.length === 0 ? (
-              <div className="text-center text-red-500">
-                <Image src={noResult} alt="no result" />
+              <div className="flex flex-col justify-center items-center text-center text-red-500">
+                <div className="grid place-items-center w-full">
+                  <Image src={noResult} alt="no result" width={200} height={200} />
+                </div>
                 <h1 className="text-[#050404] text-[24.63px]">
                   No AI Prediction Results Found
                 </h1>
                 <p className="text-[#008B4D] text-[18.47px]">
                   It seems there are no AI prediction results available at the
-                  moment. Start a new analysis to generate predictions.
+                  moment. Start a new analysis to generate predictions or check All AI Predictions
                 </p>
               </div>
             ) : (

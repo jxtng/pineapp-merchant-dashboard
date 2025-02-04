@@ -25,8 +25,8 @@ interface FormValues {
   customerAcquisitionCost: number;
   customerLifetimeValue: number;
   marketSize: number;
-  potentialRisks: string;
-  potentialMitigants: string;
+  potentialRisks: string[];
+  potentialMitigants: string[];
 }
 
 export default function GenerateAnalytics() {
@@ -61,10 +61,12 @@ export default function GenerateAnalytics() {
     marketSize: Yup.number()
       .required("Market size is required")
       .positive("Must be a positive number"),
-    potentialRisks: Yup.string().required("Potential risks are required"),
-    potentialMitigants: Yup.string().required(
-      "Potential mitigants are required"
-    ),
+    potentialRisks: Yup.array()
+      .of(Yup.string().required("Required"))
+      .min(1, "At least one risk is required"),
+    potentialMitigants: Yup.array()
+      .of(Yup.string().required("Required"))
+      .min(1, "At least one mitigant is required"),
   });
 
   const formik = useFormik<FormValues>({
@@ -79,16 +81,14 @@ export default function GenerateAnalytics() {
       customerAcquisitionCost: 0,
       customerLifetimeValue: 0,
       marketSize: 0,
-      potentialRisks: "",
-      potentialMitigants: "",
+      potentialRisks: [""],
+      potentialMitigants: [""],
     },
     validationSchema,
     onSubmit: async (values) => {
       setIsModalOpen(true);
 
       const formData = new FormData();
-
-      // Convert files to data URLs if they exist
       const plStatementUrl = values.profitLoss
         ? await fileToDataUrl(values.profitLoss)
         : "";
@@ -123,8 +123,8 @@ export default function GenerateAnalytics() {
           duration: 1,
         },
         market_size: values.marketSize,
-        potential_risks: [values.potentialRisks],
-        potential_mitigants: [values.potentialMitigants],
+        potential_risks: values.potentialRisks,
+        potential_mitigants: values.potentialMitigants,
       };
 
       try {
@@ -155,6 +155,29 @@ export default function GenerateAnalytics() {
     formik.setFieldValue(fieldName, file);
   };
 
+  const handleAddField = (field: "potentialRisks" | "potentialMitigants") => {
+    formik.setFieldValue(field, [...formik.values[field], ""]);
+  };
+
+  const handleRemoveField = (
+    index: number,
+    field: "potentialRisks" | "potentialMitigants"
+  ) => {
+    const updatedValues = [...formik.values[field]];
+    updatedValues.splice(index, 1);
+    formik.setFieldValue(field, updatedValues);
+  };
+
+  const handleSelectChange = (
+    index: number,
+    value: string,
+    field: "potentialRisks" | "potentialMitigants"
+  ) => {
+    const updatedValues = [...formik.values[field]];
+    updatedValues[index] = value;
+    formik.setFieldValue(field, updatedValues);
+  };
+
   return (
     <div className="min-h-screen text-[#333333] bg-gray-100 py-8 px-4">
       <div className="w-full mx-auto bg-white p-6">
@@ -178,13 +201,11 @@ export default function GenerateAnalytics() {
         </p>
 
         <form onSubmit={formik.handleSubmit}>
-          {/* Financial Data Section */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               1. Financial Data Section:
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
-              {/* Profit & Loss Statement */}
               <div className="relative">
                 <label
                   htmlFor="plStatement"
@@ -219,8 +240,6 @@ export default function GenerateAnalytics() {
                   </p>
                 )}
               </div>
-
-              {/* Balance Sheet */}
               <div className="relative">
                 <label
                   htmlFor="balanceSheet"
@@ -257,13 +276,11 @@ export default function GenerateAnalytics() {
               </div>
             </div>
           </section>
-
-          {/* Revenue Details */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               2. Revenue Details:
             </h2>
-            <div className="grid md:grid-cols-2 gap-4 mb-2">
+            <div className="grid md:grid-cols-2 gap-4 mb-2 ">
               <InputField
                 id="monthlyRevenue"
                 label="Monthly Revenue Turnover"
@@ -285,8 +302,6 @@ export default function GenerateAnalytics() {
               />
             </div>
           </section>
-
-          {/* Growth Rate */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               3. Growth Rate:
@@ -312,8 +327,6 @@ export default function GenerateAnalytics() {
               />
             </div>
           </section>
-
-          {/* Monthly Expenses */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               4. Monthly Expenses:
@@ -346,8 +359,6 @@ export default function GenerateAnalytics() {
               />
             </div>
           </section>
-
-          {/* Customer Lifetime Value */}
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
               6. Customer Lifetime Value (CLV):
@@ -382,37 +393,94 @@ export default function GenerateAnalytics() {
               />
             </div>
           </section>
-
-          {/* Potential Risks */}
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
+            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4">
               8. Potential Risks:
             </h2>
-            <InputField
-              id="potentialRisks"
-              label="List Potential Risks"
-              type="textarea"
-              placeholder="e.g., economic downturn, market shifts"
-              error={formik.errors.potentialRisks}
-              touched={formik.touched.potentialRisks}
-              {...formik.getFieldProps("potentialRisks")}
-            />
+            {formik.values.potentialRisks.map((risk, index) => (
+              <div
+                key={index}
+                className="flex flex-row justify-between gap-2 items-center mb-2"
+              >
+                <select
+                  title="Select common business risk"
+                  value={risk}
+                  onChange={(e) =>
+                    handleSelectChange(index, e.target.value, "potentialRisks")
+                  }
+                  className="block w-full h-[65px] border border-opacity-30 border-gray bg-opacity-30 rounded-md lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50 "
+                >
+                  <option value="">Select common business risk</option>
+                  <option value="Economic downturn">Economic downturn</option>
+                  <option value="Regulatory changes">Regulatory changes</option>
+                  <option value="Market shifts">Market shifts</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveField(index, "potentialRisks")}
+                  className="text-red-600"
+                >
+                  ✖
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => handleAddField("potentialRisks")}
+              className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 pb-2 mt-2 text-sm  sm:mt-0"
+              title="Click to add"
+            >
+              <span className="text-[20px] text-gray-500">+</span>
+              <span className="text-[#008B4D]">Add Another Potential Risk</span>
+            </button>
           </section>
 
-          {/* Potential Mitigants */}
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
+            <h2 className="italics lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4">
               9. Potential Mitigants:
             </h2>
-            <InputField
-              id="potentialMitigants"
-              label="List Potential Mitigants"
-              type="textarea"
-              placeholder="e.g., cost-cutting measures, diversification"
-              error={formik.errors.potentialMitigants}
-              touched={formik.touched.potentialMitigants}
-              {...formik.getFieldProps("potentialMitigants")}
-            />
+            {formik.values.potentialMitigants.map((mitigant, index) => (
+              <div
+                key={index}
+                className="flex flex-col sm:flex-row items-center gap-2 mb-2  w-full"
+              >
+                <select
+                  title="Select predefined solution"
+                  value={mitigant}
+                  onChange={(e) =>
+                    handleSelectChange(
+                      index,
+                      e.target.value,
+                      "potentialMitigants"
+                    )
+                  }
+                  className="block w-full h-[65px] border-opacity-30 border-[0.5px] border-gray bg-opacity-50 rounded-md lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50"
+                >
+                  <option value="">Select predefined solution</option>
+                  <option value="Diversification">Diversification</option>
+                  <option value="Cost-cutting">Cost-cutting</option>
+                  <option value="Insurance">Insurance</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveField(index, "potentialMitigants")}
+                  className="text-red-600"
+                >
+                  ✖
+                </button>
+              </div>
+            ))}
+            <div className="flex flex-col sm:flex-row  items-center gap-2 w-full">
+              <button
+                type="button"
+                onClick={() => handleAddField("potentialMitigants")}
+                className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 pb-2 text-sm mt-2 sm:mt-0"
+                title="click to add"
+              >
+                <span className="text-[20px] text-gray-200">+</span>
+                <span className="text-[#008B4D]">Add Another Mitigants</span>
+              </button>
+            </div>
           </section>
 
           <div className="flex justify-center mt-6">

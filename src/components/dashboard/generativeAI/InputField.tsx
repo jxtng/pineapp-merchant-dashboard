@@ -22,7 +22,8 @@ export const InputField = ({
   ...props
 }: InputFieldProps) => {
   const baseInputClasses =
-    "block w-full h-[65px] border border-[#00000080] rounded-lg lg:text-[14px] sm:text-[12px] px-3 py-2 text-[#333333] outline-none focus:border-[#008B4D] transition duration-300";
+  "block w-full h-[65px] border border-opacity-50 border-[0.5px] border-gray bg-opacity-30 rounded-md rounded-lg lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50";
+
   const InputComponent = type === "textarea" ? "textarea" : "input";
 
   return (
