@@ -20,6 +20,7 @@ import { stIcons } from "@/src/assets/icons";
 import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
 import usePayWithMonify from "@/src/hooks/usePayWithMonify";
 import { HiTrash } from "react-icons/hi2";
+import { Input } from "@mui/material";
 
 // "PENDING" | "PAID" | "READY" | "COMPLETED" | "CANCELED";
 type OrderItems = {
@@ -371,6 +372,8 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
     0
   );
 
+  const [tableId, setTableId] = useState("");
+  const [tableIdError, setTableIdError] = useState("");
   // console.log(selectedItems);
 
   const tax = subtotal * 0.05;
@@ -378,6 +381,12 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   const total = subtotal + tax;
   const { createOrder } = useOrderQueries();
   const addOrder = () => {
+    // Check whether table id is present
+    if (!tableId) {
+      setTableIdError("Table ID is required");
+      return;
+    }
+
     const items = selectedItems.map((item) => ({
       name: item.name,
       quantity: item.qty,
@@ -385,6 +394,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
 
       product: item?._id,
     }));
+
     const values = {
       customer_name: auth?.name,
       items: items,
@@ -393,6 +403,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
       discount: 0,
       tax_percent: 5,
       total: 1,
+      tableId,
     };
     try {
       createOrder.mutate(values);
@@ -451,12 +462,27 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
             </p>
           </div>
 
-          <div className="items-center  absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
+          <div className="items-center  absolute bottom-1 justify-center h-auto w-full flex flex-col gap-5">
             <Image src={thumb} alt="thumb" />
+            {/* Table ID will be removed when backend has resolved how to get it. For now, it has to be entered */}
+            <div className="space-y-1 w-full text-center">
+              <input
+                className={classNames(
+                  "w-[80%] mx-auto px-4 py-3 border rounded-md",
+                  tableIdError && "border-red-500"
+                )}
+                placeholder="Enter Table ID"
+                onChange={(e) => {
+                  setTableId(e.target.value);
+                  setTableIdError("");
+                }}
+              />
+              {tableIdError && <p className="text-red-500">{tableIdError}</p>}
+            </div>
             <button
               disabled={createOrder.isPending || selectedItems?.length < 1}
               onClick={addOrder}
-              className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A]"
+              className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A] disabled:opacity-50"
             >
               {createOrder.isPending ? <Spinner /> : "Start Processing Order"}
             </button>
