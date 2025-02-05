@@ -23,8 +23,6 @@ export default function DashboardContent() {
   };
 
   const { statsValues, data, isLoading } = useDashBoardQueries();
-  console.log(data);
-
   return (
     <>
       <div className="flex justify-between items-center mb-6">
