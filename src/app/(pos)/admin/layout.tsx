@@ -25,7 +25,7 @@ export default function AdminLayout({
     // auth?.staff_role?.toLowerCase() !== 'admin'
   ) {
     router.push("/sign-in/admin");
-    notify("you have to be an admin to access this page", {
+    notify("You have to be an admin to access this page", {
       type: "error",
     });
     return null;
