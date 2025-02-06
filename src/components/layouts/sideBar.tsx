@@ -96,7 +96,6 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
 
   const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
   const setBusinessName = useSetAtom(businessNameAtom);
-  const handleLogout = async () => {};
 
   // Set the business name from merchant details
   useEffect(() => {
