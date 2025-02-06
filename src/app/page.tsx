@@ -32,6 +32,16 @@ export default function Home() {
 
   if (!auth?.isAuthenticated) return null;
 
+  const isStaging =
+    typeof window !== "undefined" && window.location.href.includes("staging");
+
+  const hrUrl = isStaging
+    ? "https://staging-hr.pinebusinessgrow.com"
+    : "https://hr.pinebusinessgrow.com";
+  const accountingUrl = isStaging
+    ? "https://staging-accounting.pinebusinessgrow.com"
+    : "https://accounting.pinebusinessgrow.com";
+
   const cardVariants = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
@@ -103,7 +113,7 @@ export default function Home() {
             animate="animate"
             whileHover="hover"
             transition={{ duration: 0.3, delay: 0.1 }}
-            href="https://hr.pinebusinessgrow.com"
+            href={hrUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="p-8 bg-white rounded-xl text-center border-2 border-orange/10 hover:border-transparent transition group"
@@ -126,7 +136,7 @@ export default function Home() {
             animate="animate"
             whileHover="hover"
             transition={{ duration: 0.3, delay: 0.2 }}
-            href="https://accounting.pinebusinessgrow.com"
+            href={accountingUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="p-8 bg-white rounded-xl text-center border-2 border-yellowOrange/10 hover:border-transparent transition group"
