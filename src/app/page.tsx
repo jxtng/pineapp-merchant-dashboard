@@ -14,38 +14,14 @@ export default function Home() {
   const router = useRouter();
   const [auth, setAuth] = useAtom(authAtom);
 
-  const handleLogout = async () => {
-    if (typeof window !== "undefined") {
-      window.localStorage.removeItem("auth");
-    }
-
-    notify("You have to login again to continue", { type: "blank" });
-
-    if ((auth as any)?.type?.toLowerCase() === "merchant") {
-      router.push("/sign-in/business");
-    } else if ((auth as any)?.type?.toLowerCase() === "super") {
-      router.push("/sign-in/super-admin");
-    } else {
-      router.push("/sign-in/admin");
-    }
-
-    setTimeout(() => {
-      router.refresh();
-    }, 500);
-
-    setAuth(null);
-  };
-
   const handlePosClick = () => {
     const role = (auth as any)?.type?.toLowerCase();
     if (role === "super") {
       router.push("/home");
-    } else if (role === "admin") {
-      router.push("/admin");
     } else if (role === "merchant") {
       router.push("/merchant");
     } else {
-      handleLogout();
+      router.push("/admin");
     }
   };
 
