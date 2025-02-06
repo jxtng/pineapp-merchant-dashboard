@@ -23,9 +23,6 @@ const SalaryPaymentContent = () => {
   );
   const { payStaff } = useStaff();
 
-  const handleRowSelect = (selectedRows: any[]) => {
-    console.log("Selected rows:", selectedRows);
-  };
   const { openModal } = useModal();
 
   const handlePayAll = async () => {
@@ -63,12 +60,13 @@ const SalaryPaymentContent = () => {
     if (filter === "unpaid") return staff.payments === null;
   });
 
-  const totalSalaryPayout = data?.staffs.reduce((acc: number, staff: any) => {
-    if (staff.payments !== null) {
-      return acc + staff.salary;
-    }
-    return acc;
-  }, 0);
+  const totalSalaryPayout =
+    data?.staffs?.reduce((acc: number, staff: any) => {
+      if (staff.payments !== null && typeof staff.salary === "number") {
+        return acc + Number(staff.salary);
+      }
+      return acc;
+    }, 0) || 0;
 
   return (
     <article>

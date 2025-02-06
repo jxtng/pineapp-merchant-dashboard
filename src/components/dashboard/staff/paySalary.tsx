@@ -33,10 +33,11 @@ const PaySalaryTable = ({
   const handlePay = async (row: any) => {
     setSelected(row);
     payStaff.mutateAsync({ staffId: row._id, salary: row.salary });
-    openModal();
   };
 
   if (payStaff.isSuccess) {
+    openModal();
+
     setSuccessText(
       `Salary Payment Have been made Staff Id: ${selected?._id} ${
         selected?.user.name
@@ -90,6 +91,17 @@ const PaySalaryTable = ({
     {
       Header: "Salary",
       accessor: "salary",
+      Cell: (row: any) => {
+        const salary = row.salary;
+        const totalSalary =
+          typeof salary === "object"
+            ? (salary.basic || 0) +
+              (salary.allowances || 0) -
+              (salary.deductions || 0) -
+              (salary.paye || 0)
+            : salary;
+        return <span>₦{addCommasToNumber(totalSalary)}</span>;
+      },
     },
     {
       Header: "Status",
