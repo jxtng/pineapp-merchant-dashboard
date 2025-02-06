@@ -25,7 +25,7 @@ export default function MerchantLayout({
     auth?.type?.toLowerCase() !== "merchant"
   ) {
     router.push("/sign-in/business");
-    notify("you have to be a merchant to access this page", {
+    notify("You have to be a merchant to access this page", {
       type: "error",
     });
     return null;

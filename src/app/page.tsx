@@ -2,35 +2,60 @@
 import Image from "next/image";
 import logo from "@/src/assets/logo.svg";
 import { useRouter } from "next/navigation";
-import { useAtomValue } from "jotai";
+import { useAtom } from "jotai";
 import { authAtom } from "@/src/store/authAtoms";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCashRegister, FaChartPie } from "react-icons/fa6";
 import { HiUsers } from "react-icons/hi2";
+import { notify } from "../utils/function";
 
 export default function Home() {
   const router = useRouter();
-  const auth: any = useAtomValue(authAtom);
+  const [auth, setAuth] = useAtom(authAtom);
+
+  const handleLogout = async () => {
+    if (typeof window !== "undefined") {
+      window.localStorage.removeItem("auth");
+    }
+
+    notify("You have to login again to continue", { type: "blank" });
+
+    if ((auth as any)?.type?.toLowerCase() === "merchant") {
+      router.push("/sign-in/business");
+    } else if ((auth as any)?.type?.toLowerCase() === "super") {
+      router.push("/sign-in/super-admin");
+    } else {
+      router.push("/sign-in/admin");
+    }
+
+    setTimeout(() => {
+      router.refresh();
+    }, 500);
+
+    setAuth(null);
+  };
 
   const handlePosClick = () => {
-    const role = auth?.type?.toLowerCase();
+    const role = (auth as any)?.type?.toLowerCase();
     if (role === "super") {
       router.push("/home");
     } else if (role === "admin") {
       router.push("/admin");
     } else if (role === "merchant") {
       router.push("/merchant");
+    } else {
+      handleLogout();
     }
   };
 
   useEffect(() => {
-    if (!auth?.isAuthenticated) {
+    if (!(auth as any)?.isAuthenticated) {
       router.push("/sign-in");
     }
   }, [auth, router]);
 
-  if (!auth?.isAuthenticated) return null;
+  if (!(auth as any)?.isAuthenticated) return null;
 
   const isStaging =
     typeof window !== "undefined" && window.location.href.includes("staging");
