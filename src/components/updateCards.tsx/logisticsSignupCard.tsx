@@ -11,7 +11,7 @@ type Props = {
 function LogisticsSignupCard({ companyName }: Props) {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
+
   const handleSubscribe = () => {
     setIsModalOpen(true); // Open the modal
   };
@@ -44,7 +44,7 @@ function LogisticsSignupCard({ companyName }: Props) {
       />
       <PrimaryInput
         name="email_contact"
-        placeholder="ntachiosa@gmail.com"
+        placeholder="example: johndoe@example.com"
         label="Contact Information: email address"
       />
       <PrimaryInput
@@ -59,9 +59,10 @@ function LogisticsSignupCard({ companyName }: Props) {
         >
           Cancel
         </button>
-        <button 
+        <button
           onClick={handleSubscribe}
-           className="bg-[#008B4D] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
+          className="bg-[#008B4D] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+        >
           Subscribe
         </button>
       </div>
@@ -70,7 +71,7 @@ function LogisticsSignupCard({ companyName }: Props) {
       <SubscribeModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        companyName={companyName} 
+        companyName={companyName}
       />
     </div>
   );

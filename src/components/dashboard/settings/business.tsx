@@ -82,22 +82,22 @@ export default function Business({}: Props) {
             <Form>
               <div className="my-4 w-full flex items-center justify-start gap-4 ">
                 <div className="relative w-fit">
-                 
                   <ImageUploader
                     className="w-[141px] rounded-full h-[141px]"
                     apiImage=""
                     /* defaultIcon={values?.image} */
                     // defaultIcon={merchantDetails?.data?.image ?? profileImage}
-                    defaultIcon={merchantDetails?.data?.image ?? businessProfileImage} 
+                    defaultIcon={
+                      merchantDetails?.data?.image ?? businessProfileImage
+                    }
                     onBase64Change={(base64String: string) => {
-                      console.log("Business String", base64String)
+                      console.log("Business String", base64String);
                       setBase64Image(base64String);
                       setFieldValue("image", base64String);
                     }}
-                  isDisabled={false}
+                    isDisabled={false}
                   />
                 </div>
-                
 
                 <div>
                   <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
@@ -108,8 +108,8 @@ export default function Business({}: Props) {
                     Edith business name
                   </p>
                 </div>
-              
-                 <StaffLoginURL />
+
+                <StaffLoginURL />
               </div>
               <div className=" space-y-4">
                 <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
@@ -153,7 +153,7 @@ export default function Business({}: Props) {
                     //     }}
                     //   />
                     // </div>
-                    <ColorWheelComponent/>
+                    <ColorWheelComponent />
                   )}
                 </div>
                 <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
@@ -176,6 +176,7 @@ export default function Business({}: Props) {
                       />
 
                       <input
+                        title="Hue"
                         type="range"
                         min="0"
                         max="100"
@@ -187,6 +188,7 @@ export default function Business({}: Props) {
                         className="mt-4 w-full"
                       />
                       <input
+                        title="Saturation"
                         type="range"
                         min="0"
                         max="100"
@@ -218,7 +220,7 @@ export default function Business({}: Props) {
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
                       bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
-                      placeholder="ntachiosa@gmail.com"
+                      placeholder="Your Business Email Address"
                       label="Business Email Address"
                       labelVariant="plain"
                       {...field}
@@ -231,7 +233,7 @@ export default function Business({}: Props) {
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
                       bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
-                      placeholder="www.ntachiosa.com"
+                      placeholder="Your Business Website Url"
                       type="text"
                       label="Business Website Url"
                       labelVariant="plain"
@@ -246,7 +248,7 @@ export default function Business({}: Props) {
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
                         bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-                        placeholder="ntachi-osa"
+                        placeholder="Your Facebook Url"
                         type="text"
                         label="Facebook Url"
                         labelVariant="coloured"
@@ -260,7 +262,7 @@ export default function Business({}: Props) {
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
                         bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-                        placeholder="ntachi-osa"
+                        placeholder="Your Instagram Url"
                         type="text"
                         label="Instagram Url"
                         labelVariant="coloured"
@@ -274,7 +276,7 @@ export default function Business({}: Props) {
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
                         bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-                        placeholder="ntachi-osa"
+                        placeholder="Your Twitter Url"
                         type="text"
                         label="Twitter Url"
                         labelVariant="coloured"
@@ -288,7 +290,7 @@ export default function Business({}: Props) {
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
                         bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
-                        placeholder="ntachi-osa"
+                        placeholder="Your Tiktok Url"
                         type="text"
                         label="Tiktok Url"
                         labelVariant="coloured"

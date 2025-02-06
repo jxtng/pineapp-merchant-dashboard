@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { FiCopy, FiX } from "react-icons/fi";
 import Image from "next/image"; // Import Next.js Image
-import successCheckImage from "@/src/assets/successCheckImage.png"
+import successCheckImage from "@/src/assets/successCheckImage.png";
+import { notify } from "@/src/utils/function";
 
 type Props = {};
 
 export default function StaffLoginURL({}: Props) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isCopyModalOpen, setIsCopyModalOpen] = useState(false);
-  const URL = "https://ntachiosa@pinebusinessgrow.com";
+  const URL = "https://pinebusinessgrow.com";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(URL);
     setIsCopyModalOpen(true);
+    notify("Link copied to clipboard!", { type: "success" });
   };
 
   return (
@@ -27,11 +29,14 @@ export default function StaffLoginURL({}: Props) {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white w-[90%] max-w-md rounded-lg p-6 shadow-lg relative text-center">
             <button
+              type="button"
+              title="Close Modal"
               className="absolute top-4 right-4 text-[#008B4D] bg-gray-100 hover:bg-gray-200 rounded-full p-2 shadow"
               onClick={() => setIsModalOpen(false)}
             >
               <FiX className="text-xl" />
             </button>
+
             <div
               className="mx-auto mb-4"
               style={{
@@ -44,10 +49,10 @@ export default function StaffLoginURL({}: Props) {
               <Image
                 src={successCheckImage}
                 alt="URL Generation"
-                layout="responsive" 
-                width={268.77} 
-                height={215.54} 
-                className="rounded-tl-[1px]" 
+                layout="responsive"
+                width={268.77}
+                height={215.54}
+                className="rounded-tl-[1px]"
               />
             </div>
             <p className="text-[#008B4D] font-bold text-lg mb-2">{URL}</p>

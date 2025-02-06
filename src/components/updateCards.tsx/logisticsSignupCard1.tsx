@@ -30,7 +30,7 @@ function LogisticsSignupCard({}: Props) {
       />
       <PrimaryInput
         name="email_contact"
-        placeholder="ntachiosa@gmail.com"
+        placeholder="example: johndoe@example.com"
         label="Contact Information: email address"
       />
       <PrimaryInput
