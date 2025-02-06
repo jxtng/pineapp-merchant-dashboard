@@ -1,5 +1,4 @@
 import editIcon from "@/src/assets/dashboardIcons/editIcon.svg";
-import profileImage from "@/src/assets/dashboardIcons/profileImage.png";
 import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
@@ -10,6 +9,8 @@ import Image from "next/image";
 import { useState } from "react";
 import ImageUploader from "../../imageUpload/imageUpload";
 import Spinner from "../../spinner";
+import Avatar from "@/src/assets/dashboardIcons/user.svg";
+
 type Props = {};
 
 function Profile({}: Props) {
@@ -52,9 +53,9 @@ function Profile({}: Props) {
                     className="absolute bottom-[25px] z-30 right-[4px]"
                   />
                   <ImageUploader
-                    className="w-[100px] rounded-full h-[100px]"
-                    apiImage=""
-                    defaultIcon={user?.data?.image ?? profileImage}
+                    className="w-[100px] rounded-full h-[100px] overflow-hidden"
+                    apiImage={user?.data?.image || ""}
+                    defaultIcon={Avatar}
                     onBase64Change={(base64String: string) => {
                       setBase64Image(base64String);
                       setFieldValue("image", base64String);
@@ -139,11 +140,12 @@ function Profile({}: Props) {
                   </Field>
                 </div>
               </div>
-              <div className="flex gap-2 items-end my-12 justify-center  md:justify-end w-full">
-                <div className="flex gap-3 md:flex-row flex-col  items-center md:items-end w-fit h-auto">
+              <div className="flex gap-4 items-center my-12 justify-center md:justify-end w-full">
+                <div className="flex gap-4 md:flex-row flex-col items-center w-fit h-auto">
                   <button
+                    type="button"
                     onClick={() => resetForm()}
-                    className="underline whitespace-nowrap pt-[20px] pb-[20px]"
+                    className="underline whitespace-nowrap hover:no-underline underline-offset-2"
                   >
                     Discard Changes
                   </button>

@@ -28,8 +28,8 @@ const ImageUploader = ({
   className,
   variant = "black",
   placeholderText = "Select Icon here",
-  width = 300,
-  height = 300,
+  width = 200,
+  height = 200,
   isDisabled,
   id = "file-input-profile",
 }: ImageUploaderProps) => {

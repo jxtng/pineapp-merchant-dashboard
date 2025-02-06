@@ -1,4 +1,3 @@
-import Avatar from "@/src/assets/avatar.png";
 import bell from "@/src/assets/bell.svg";
 import userAvatar from "@/src/assets/dashboardIcons/user.svg";
 import { authAtom } from "@/src/store/authAtoms";
@@ -13,8 +12,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaAngleLeft } from "react-icons/fa6";
 import { IoIosMenu } from "react-icons/io";
-import { mockNotifications } from "@/src/mocks";
 import { useGetAllNotification } from "@/src/hooks/dashboardQueries/notificationQueries";
+import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
 
 interface Notification {
   id: string;
@@ -26,6 +25,7 @@ interface Notification {
 
 const Header = () => {
   const auth: any = useAtomValue(authAtom);
+  const { user } = useUserProfile();
   const [currentPage] = useAtom(currentPageAtom);
   const [routeName] = useAtom(routeNameAtom);
   const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
@@ -92,17 +92,33 @@ const Header = () => {
             <span className="text-3xl text-black font-extralight">|</span>
 
             <div>
-              <div className="h-[2.3219rem] w-[2.3219rem] rounded-full bg-[#F3FCFC] grid place-items-center">
-                <Image src={Avatar} alt="user avatar" />
+              <div className="h-[2.3219rem] w-[2.3219rem] rounded-full bg-[#F3FCFC] grid place-items-center overflow-hidden">
+                <Image
+                  src={user?.data?.image || userAvatar}
+                  alt="user avatar"
+                  width={37}
+                  height={37}
+                  className={`${
+                    user?.data?.image ? "object-cover" : "object-contain"
+                  } w-full h-full`}
+                />
               </div>
             </div>
           </>
         ) : (
           <>
-            <span>{auth?.name}</span>
+            <span>{user?.data?.name || auth?.name}</span>
             <div>
-              <div className="h-[2.5rem] w-[2.8906rem] rounded-full bg-[#F3FCFC] grid place-items-center">
-                <Image src={userAvatar} alt="user avatar" />
+              <div className="h-[2.5rem] w-[2.8906rem] rounded-full bg-[#F3FCFC] grid place-items-center overflow-hidden">
+                <Image
+                  src={user?.data?.image || userAvatar}
+                  alt="user avatar"
+                  width={46}
+                  height={40}
+                  className={`${
+                    user?.data?.image ? "object-cover" : "object-contain"
+                  } w-full h-full`}
+                />
               </div>
             </div>
           </>
