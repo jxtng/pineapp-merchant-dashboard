@@ -14,13 +14,17 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import PrimaryDatePicker from "../../date-picker";
+import TaskTrackerView from "./taskTrackerView";
+import NewTaskCard from "./newTaskCard";
 
 const StaffContent = () => {
   const [page, setPage] = useState<number>(0);
   const [date, setDate] = useState(new Date());
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
-  const [activeView, setActiveView] = useState("staffManagement");
+  const [activeView, setActiveView] = useState<
+    "staffManagement" | "taskTracker" | "staffAttendance"
+  >("staffManagement");
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const router = useRouter();
   const allStaff = useGetStaff(page + 1, debouncedInputValue);
@@ -31,7 +35,7 @@ const StaffContent = () => {
         <button
           type="button"
           className={classNames(
-            activeView === "staffManagement"
+            activeView === "staffManagement" || activeView === "taskTracker"
               ? "bg-[#008B4D] text-white"
               : "bg-[#8585851C] text-[#ADAFB5]",
             "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
@@ -53,6 +57,35 @@ const StaffContent = () => {
           Staff Attendance
         </button>
       </div>
+
+      {(activeView === "staffManagement" || activeView === "taskTracker") && (
+        <div className="w-full max-w-screen-sm mx-auto mt-10 flex gap-2 sm:h-12 xxl:h-[4.4063rem] overflow-hidden">
+          <button
+            type="button"
+            className={classNames(
+              activeView === "staffManagement"
+                ? "border-b-2 border-[#008B4D]"
+                : "hover:bg-[#8585851C] text-[#ADAFB5]",
+              "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2 rounded-xl"
+            )}
+            onClick={() => setActiveView("staffManagement")}
+          >
+            Staff Information
+          </button>
+          <button
+            type="button"
+            className={classNames(
+              activeView === "taskTracker"
+                ? "border-b-2 border-[#008B4D]"
+                : "hover:bg-[#8585851C] text-[#ADAFB5]",
+              "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2 rounded-xl"
+            )}
+            onClick={() => setActiveView("taskTracker")}
+          >
+            Task Tracker
+          </button>
+        </div>
+      )}
 
       <section>
         <div className="flex max-md:flex-col md:items-center md:justify-between gap-8 mt-10">
@@ -99,25 +132,41 @@ const StaffContent = () => {
               </div>
             )} */}
 
-            <PrimaryButton
-              className="h-12 whitespace-nowrap max-w-60"
-              onClick={() => setOpensideBar(true)}
-            >
-              Add New Staff
-            </PrimaryButton>
+            {(activeView === "staffManagement" ||
+              activeView === "staffAttendance") && (
+              <PrimaryButton
+                className="h-12 whitespace-nowrap max-w-60"
+                onClick={() => setOpensideBar(true)}
+              >
+                Add New Staff
+              </PrimaryButton>
+            )}
+            {activeView === "taskTracker" && (
+              <PrimaryButton
+                className="h-12 whitespace-nowrap max-w-60"
+                onClick={() => setOpensideBar(true)}
+              >
+                Assign New Task
+              </PrimaryButton>
+            )}
           </div>
         </div>
 
         {activeView === "staffManagement" && (
           <ManagementView allStaff={allStaff} page={page} setPage={setPage} />
         )}
+        {activeView === "taskTracker" && (
+          <TaskTrackerView allStaff={allStaff} page={page} setPage={setPage} />
+        )}
         {activeView === "staffAttendance" && (
           <AttendanceView allStaff={allStaff} page={page} setPage={setPage} />
         )}
       </section>
 
-      <SidebarOptions title={"Add New Staff"}>
-        <NewStaffCard />
+      <SidebarOptions
+        title={activeView === "taskTracker" ? "Add New Task" : "Add New Staff"}
+      >
+        {activeView === "taskTracker" ? <NewTaskCard /> : <NewStaffCard />}
       </SidebarOptions>
     </article>
   );
