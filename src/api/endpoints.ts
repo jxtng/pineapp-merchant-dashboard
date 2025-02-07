@@ -13,6 +13,15 @@ export const APIEndpoints = {
     CAC_VERIFICATION: (cac: string) => `/verify/cac/${cac}`,
   },
 
+  permissions: {
+    GET_ALL_PERMISSIONS: "/permissions",
+    GET_CURRENT_USER_PERMISSIONS: "/permissions/me",
+    UPDATE_STAFF_PERMISSION: (permissionId: string) =>
+      `/permissions/staff/${permissionId}`,
+    UPDATE_ADMIN_PERMISSION: (permissionId: string) =>
+      `/permissions/admin/${permissionId}`,
+  },
+
   notification: {
     ALL_NOTIFICATION: "/notifications",
     MARK_NOTIFICATION: (notification_id: string) =>
@@ -201,10 +210,8 @@ export const APIEndpoints = {
   },
 
   analytics: {
-    GET_AI_ANALYTICS: (analysis_id: string) =>
-      `/ai-analytics/${analysis_id}`,  
-    GET_ALL_AI_ANALYTICS: `/ai-analytics/`,  
-    CREATE_AI_ANALYTICS: `/ai-analytics/`
+    GET_AI_ANALYTICS: (analysis_id: string) => `/ai-analytics/${analysis_id}`,
+    GET_ALL_AI_ANALYTICS: `/ai-analytics/`,
+    CREATE_AI_ANALYTICS: `/ai-analytics/`,
   },
-
 };
