@@ -3,23 +3,16 @@ import { PrimaryInput } from "@/src/components/inputs/input";
 import Spinner from "@/src/components/spinner";
 import { useTask } from "@/src/hooks/dashboardQueries/taskQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { findDifferences, formatData } from "@/src/utils/function";
+import { findDifferences } from "@/src/utils/function";
 import { newTaskSchema } from "@/src/utils/schemas";
 import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtom } from "jotai";
 import { isEmpty } from "lodash";
 import { InferType } from "yup";
-
-import { APIEndpoints } from "@/src/api/endpoints";
-import { authAtom } from "@/src/store/authAtoms";
-import api from "@/src/api/axios";
-import axios from "axios";
 
 const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const { createTask, updateTask } = useTask();
-
-  const auth: any = useAtomValue(authAtom);
 
   const initialValues: InferType<typeof newTaskSchema> = {
     staff_id: data?.staff?._id ?? "",
@@ -55,26 +48,6 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
         },
       });
     }
-
-    // try {
-    //   const response = await axios.post(
-    //     process.env.NEXT_PUBLIC_API_BASE_URL +
-    //       APIEndpoints.merchantStaff.TASK(auth?.merchant),
-    //     data,
-    //     {
-    //       headers: {
-    //         Authorization: `Bearer ${process.env.NEXT_PUBLIC_TOKEN}`,
-    //         "Content-Type": "application/json",
-    //       },
-    //       withCredentials: false,
-    //     }
-    //   );
-
-    //   console.log("Success", response.data);
-    // } catch (error) {
-    //   console.log("MainError creating task", error);
-    //   throw error;
-    // }
   };
 
   return (
@@ -116,8 +89,8 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
               <Field name="inception_date">
                 {({ field, meta }: FieldProps) => (
                   <PrimaryInput
-                    type="date"
-                    placeholder="00:00"
+                    type="datetime-local"
+                    placeholder="Select Date"
                     label="Inception Date"
                     suffix={stIcons["clockIcon"]()}
                     variant="plain"
