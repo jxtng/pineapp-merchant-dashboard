@@ -1,23 +1,32 @@
 module.exports = {
   images: {
-    domains: ['res.cloudinary.com'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com'
+      },
+      {
+        protocol: 'https',
+        hostname: 'placehold.co'
+      }
+    ],
   },
   async headers() {
     return [
       {
-        source: '/(.*)', // This applies the CSP to all routes
+        source: '/(.*)',
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: "frame-ancestors 'none';", // Example CSP rule
+            value: "frame-ancestors 'none';",
           },
           {
             key: 'X-Frame-Options',
-            value: 'DENY', // Deny framing via X-Frame-Options
+            value: 'DENY',
           },
           {
             key: 'X-Content-Type-Options',
-            value: 'nosniff', // Prevent MIME-type sniffing for added security
+            value: 'nosniff',
           },
         ],
       },
