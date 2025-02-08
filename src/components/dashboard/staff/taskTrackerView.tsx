@@ -24,6 +24,22 @@ const TaskTrackerView = ({ search }: { search: string }) => {
 
   const [newStatus, setNewStatus] = useState("");
 
+  const filteredTasks = data?.tasks.filter((item: any) => {
+    const searchTerms = search.toLowerCase().split(" ");
+
+    if (!searchTerms.length) return true;
+
+    return searchTerms.some(
+      (term) =>
+        item?.staff?.user?.name.toLowerCase().includes(term) ||
+        item?.status.toLowerCase().includes(term) ||
+        item?.title.toLowerCase().includes(term) ||
+        item?.description.toLowerCase().includes(term) ||
+        item?.inception_date.toLowerCase().includes(term) ||
+        item?.deadline.toLowerCase().includes(term)
+    );
+  });
+
   const handleClick = (row: any, type: string) => {
     setActiveRow(row);
 
@@ -108,7 +124,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
       <Table
         headerClasses={"bg-transparent text-black"}
         columns={columns}
-        data={data?.tasks || []}
+        data={filteredTasks || []}
         selectableRows
         loading={isLoading || isFetching}
       />
