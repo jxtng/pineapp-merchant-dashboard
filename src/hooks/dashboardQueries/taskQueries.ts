@@ -120,7 +120,7 @@ export const useGetTasks = () => {
 
 export const useGetTask = (taskId: string) => {
   const auth: any = useAtomValue(authAtom);
-  const task = useQuery({
+  return useQuery({
     queryKey: ["task", taskId],
     queryFn: async () => {
       const response = await api.get(
@@ -130,5 +130,4 @@ export const useGetTask = (taskId: string) => {
     },
     enabled: !!taskId,
   });
-  return { task };
 };
