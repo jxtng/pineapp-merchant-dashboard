@@ -22,11 +22,11 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
   const auth: any = useAtomValue(authAtom);
 
   const initialValues: InferType<typeof newTaskSchema> = {
-    staff_id: data?.staff?.user?.staff_id ?? "TT-8504143739",
-    title: data?.staff?.user?.title ?? "Invent a task",
-    inception_date: data?.staff?.user?.inception_date ?? "2020-04-01",
-    deadline: data?.staff?.user?.deadline ?? "2025-05-01T00:00:00",
-    description: data?.staff?.user?.description ?? "From Browser",
+    staff_id: data?.staff?._id ?? "",
+    title: data?.title ?? "",
+    inception_date: data?.inception_date ?? "",
+    deadline: data?.deadline ?? "",
+    description: data?.description ?? "",
   };
 
   const formik = useFormik({
@@ -38,12 +38,23 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
   });
 
   const handleSubmit = async (values: InferType<typeof newTaskSchema>) => {
-    createTask.mutate(values, {
-      onSuccess: () => {
-        setOpensideBar(false);
-        formik.resetForm();
-      },
-    });
+    if (data) {
+      updateTask.mutate(
+        { taskId: data?._id, ...values },
+        {
+          onSuccess: () => {
+            setOpensideBar(false);
+          },
+        }
+      );
+    } else {
+      createTask.mutate(values, {
+        onSuccess: () => {
+          setOpensideBar(false);
+          formik.resetForm();
+        },
+      });
+    }
 
     // try {
     //   const response = await axios.post(
@@ -171,6 +182,8 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
             >
               {createTask.isPending || updateTask?.isPending ? (
                 <Spinner />
+              ) : data ? (
+                "Update Task"
               ) : (
                 "Save & Assign"
               )}

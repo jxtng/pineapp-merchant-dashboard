@@ -1,134 +1,103 @@
-import ActionsPopupModal from "@/src/components/modals/ActionsPopupModal";
 import Table from "@/src/components/table/Table";
-import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
-import { useGetTasks } from "@/src/hooks/dashboardQueries/taskQueries";
-import { formatTo12Hour } from "@/src/utils/function";
-import Image from "next/image";
+import { useGetTasks, useTask } from "@/src/hooks/dashboardQueries/taskQueries";
+import { classNames, formatIsoDate } from "@/src/utils/function";
 import { useRouter } from "next/navigation";
 import { IoMdEye } from "react-icons/io";
+import TaskPopupMenu from "../../modals/TaskPopupMenu";
+import NewTaskCard from "./newTaskCard";
+import { useState } from "react";
+import { Drawer } from "@mui/material";
+import { PrimaryButton } from "../../button/button";
+import Spinner from "../../spinner";
+import Modal from "../../modals/modal";
+import Select from "../../select/select";
+import { CgDanger } from "react-icons/cg";
 
 const TaskTrackerView = ({ search }: { search: string }) => {
   const router = useRouter();
-  const { data, error, isLoading, isFetching } = useGetTasks();
-  const { staffActiveStatus } = useStaff();
+  const { data, isLoading, isFetching } = useGetTasks();
+  const [editMode, setEditMode] = useState<
+    "" | "update" | "updateStatus" | "delete"
+  >("");
+  const [activeRow, setActiveRow] = useState<any>(null);
+  const { deleteTask, updateTaskStaus } = useTask();
 
-  console.log(data, error);
+  const [newStatus, setNewStatus] = useState("");
 
-  const handleRowSelect = (selectedRows: any[]) => {
-    console.log("Selected rows:", selectedRows);
-  };
   const handleClick = (row: any, type: string) => {
-    if (type === "reactivate") {
-      staffActiveStatus?.mutateAsync({ staffId: row?._id, isActive: true });
+    setActiveRow(row);
+
+    if (type === "updateStatus") {
+      setEditMode("updateStatus");
+      setNewStatus(row?.status);
       return;
     }
 
-    if (type === "dismiss") {
-      staffActiveStatus?.mutateAsync({ staffId: row?._id, isActive: false });
+    if (type === "delete") {
+      setEditMode("delete");
       return;
     }
 
-    if (type === "edit" || "delete") {
-      router.push(`staff/${row?._id}`);
+    if (type === "edit") {
+      setEditMode("update");
       return;
     }
   };
 
   const columns = [
     {
-      Header: "ID",
-      accessor: "id",
-      Cell: (row: any) => (
-        <span className="block max-w-[100px] truncate">#{row._id}</span>
-      ),
+      Header: "Staff Name",
+      accessor: "staff.user.name",
     },
     {
-      Header: "Name",
-      accessor: "name",
-      Cell: (row: any) => (
-        <div className="flex gap-2 items-center">
-          <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-[#333333] overflow-hidden">
-            <Image
-              src={row.user.image}
-              alt="Profile"
-              width={27}
-              height={27}
-              className="object-cover h-full w-auto mx-auto"
-            />
-          </div>
-          <div>
-            <p>{row.user.name}</p>
-            <p className="text-xs text-[#6E4C31] capitalize">
-              {String(row?.role).toLowerCase()}
-            </p>
-          </div>
-        </div>
-      ),
+      Header: "Task Title",
+      accessor: "title",
     },
     {
-      Header: "Email",
-      accessor: "user.email",
-    },
-    {
-      Header: "Phone",
-      accessor: "user.phone_number",
-    },
-    {
-      Header: "Salary",
-      accessor: "salary",
+      Header: "Progress",
+      accessor: "status",
       Cell: (row: any) => {
-        const totalSalary =
-          row?.salary?.basic +
-          (row?.salary?.allowances?.reduce(
-            (acc: number, curr: any) => acc + curr.amount,
-            0
-          ) || 0) -
-          (row?.salary?.deductions?.reduce(
-            (acc: number, curr: any) => acc + curr.amount,
-            0
-          ) || 0);
-        return <span>₦{totalSalary?.toLocaleString() || 0}</span>;
+        const status = row.status.toUpperCase();
+
+        return (
+          <p
+            className={classNames(
+              status === "COMPLETED"
+                ? "text-green"
+                : status === "PENDING"
+                ? "text-yellowOrange"
+                : "text-sky-600"
+            )}
+          >
+            {row.status}
+          </p>
+        );
       },
     },
     {
-      Header: "Schedule",
-      accessor: "schedule",
-      Cell: (row: any) =>
-        row?.shifts?.length > 0 ? (
-          <span>
-            {formatTo12Hour(row?.shifts[0]?.start_time)}-
-            {formatTo12Hour(row?.shifts[0]?.end_time)}
-          </span>
-        ) : (
-          <span>-</span>
-        ),
+      Header: "Inception Date",
+      accessor: "inception_date",
+      Cell: (row: any) => <>{formatIsoDate(row.inception_date)}</>,
     },
     {
-      Header: "",
-      accessor: "status",
-      Cell: (row: any) => (
-        <span className={row?.is_active ? "text-[#008B4D]" : "text-[#E70000]"}>
-          {row?.is_active ? "Active" : "Dismissed"}
-        </span>
-      ),
+      Header: "Deadline",
+      accessor: "deadline",
+      Cell: (row: any) => <>{formatIsoDate(row.inception_date)}</>,
     },
     {
-      Header: "",
+      Header: "Actions",
       accessor: "actions",
       Cell: (row: any) => (
         <div className="flex gap-1">
           <button
             type="button"
-            title="View Staff Details"
-            onClick={() => router.push(`staff/${row._id}`)}
+            title="View Task Details"
+            onClick={() => router.push(`staff/task/${row._id}`)}
             className="p-1 rounded-full bg-[#333333]/70 text-sm text-white grid place-items-center hover:bg-[#333333] transition-colors duration-300 ease-linear"
           >
             <IoMdEye />
           </button>
-          <ActionsPopupModal
-            active={row?.is_active}
-            onClick={(type) => handleClick(row, type)}
-          />
+          <TaskPopupMenu onClick={(type) => handleClick(row, type)} />
         </div>
       ),
     },
@@ -141,9 +110,118 @@ const TaskTrackerView = ({ search }: { search: string }) => {
         columns={columns}
         data={data?.tasks || []}
         selectableRows
-        handleRowSelect={handleRowSelect}
         loading={isLoading || isFetching}
       />
+      <Drawer
+        anchor={"right"}
+        open={editMode === "update"}
+        onClose={() => setEditMode("")}
+      >
+        <aside className="relative transition-transform duration-700 w-full px-6 overflow-y-auto py-b flex flex-col gap-4">
+          <div className="flex flex-col items-center sticky top-0 left-0 w-full z-10 bg-white pt-5">
+            <button
+              type="button"
+              onClick={() => setEditMode("")}
+              className="absolute top-4 left-2 rounded-full items-center text-center size-8 bg-black text-white"
+            >
+              {editMode ? ">" : "<"}
+            </button>
+
+            <p className="text-black font-semibold text-2xl whitespace-nowrap text-center">
+              Edit task
+            </p>
+
+            <hr className="bg-black mt-6 h-px w-full" />
+          </div>
+
+          <div className="pt-6">
+            <NewTaskCard key="updateTask" data={activeRow ?? undefined} />
+          </div>
+        </aside>
+      </Drawer>
+
+      <Modal
+        isOpen={editMode === "updateStatus"}
+        onClose={() => setEditMode("")}
+        className="max-w-lg"
+      >
+        <div className="min-h-[20vh] grid gap-4">
+          <p className="text-xl font-semibold">Select new status</p>
+          <Select
+            variant="plain"
+            placeholder="Select Status"
+            value={newStatus}
+            options={[
+              { label: "COMPLETED", value: "COMPLETED" },
+              { label: "PENDING", value: "PENDING" },
+              { label: "PROGRESS", value: "PROGRESS" },
+            ]}
+            name="filter"
+            onSelect={({ value }: { value: string }) => setNewStatus(value)}
+          />
+
+          <div className="flex gap-4 max-sm:flex-col max-sm:mt-5">
+            <PrimaryButton
+              variant="transparent"
+              onClick={() => setEditMode("")}
+              disabled={updateTaskStaus.isPending}
+            >
+              Cancel
+            </PrimaryButton>
+            <PrimaryButton
+              onClick={async () => {
+                if (!activeRow) return;
+
+                updateTaskStaus.mutate({
+                  taskId: activeRow?._id,
+                  status: newStatus,
+                });
+              }}
+              disabled={updateTaskStaus.isPending}
+            >
+              {updateTaskStaus.isPending ? <Spinner /> : "Update Status"}
+            </PrimaryButton>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
+        isOpen={editMode === "delete"}
+        onClose={() => setEditMode("")}
+        className="max-w-lg"
+      >
+        <CgDanger size={"2x"} className="w-12 h-12 mx-auto text-red-500" />
+        <div className="min-h-[20vh] grid place-items-center">
+          <p>
+            Are you sure you want to delete{" "}
+            <span className="text-mid-green font-medium">
+              {data?.staff?.user?.name}
+            </span>
+            ?
+          </p>
+          <div className="flex gap-4 max-sm:flex-col max-sm:mt-5">
+            <PrimaryButton
+              onClick={() => setEditMode("")}
+              disabled={deleteTask?.isPending}
+            >
+              No, Cancel
+            </PrimaryButton>
+            <PrimaryButton
+              onClick={() =>
+                deleteTask.mutate(activeRow?._id, {
+                  onSuccess: () => {
+                    setEditMode("");
+                  },
+                })
+              }
+              variant="red"
+              disabled={deleteTask?.isPending}
+            >
+              {deleteTask?.isPending ? <Spinner /> : "Yes, Delete"}
+            </PrimaryButton>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

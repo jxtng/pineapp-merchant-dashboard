@@ -77,7 +77,7 @@ export const useTask = () => {
       status,
       taskId,
     }: {
-      status: "PENDING" | "IN_PROGRESS" | "COMPLETED";
+      status: string;
       taskId: string;
     }) => {
       const response = await api.put(
