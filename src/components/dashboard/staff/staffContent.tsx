@@ -156,7 +156,7 @@ const StaffContent = () => {
           <ManagementView allStaff={allStaff} page={page} setPage={setPage} />
         )}
         {activeView === "taskTracker" && (
-          <TaskTrackerView allStaff={allStaff} page={page} setPage={setPage} />
+          <TaskTrackerView search={debouncedInputValue} />
         )}
         {activeView === "staffAttendance" && (
           <AttendanceView allStaff={allStaff} page={page} setPage={setPage} />

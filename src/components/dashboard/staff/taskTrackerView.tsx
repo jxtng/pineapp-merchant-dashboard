@@ -1,23 +1,18 @@
 import ActionsPopupModal from "@/src/components/modals/ActionsPopupModal";
 import Table from "@/src/components/table/Table";
 import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
+import { useGetTasks } from "@/src/hooks/dashboardQueries/taskQueries";
 import { formatTo12Hour } from "@/src/utils/function";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { IoMdEye } from "react-icons/io";
 
-const TaskTrackerView = ({
-  allStaff,
-  page,
-  setPage,
-}: {
-  allStaff: any;
-  page: number;
-  setPage: (x: number) => void;
-}) => {
+const TaskTrackerView = ({ search }: { search: string }) => {
   const router = useRouter();
-  const { data, isLoading, isFetching } = allStaff;
+  const { data, error, isLoading, isFetching } = useGetTasks();
   const { staffActiveStatus } = useStaff();
+
+  console.log(data, error);
 
   const handleRowSelect = (selectedRows: any[]) => {
     console.log("Selected rows:", selectedRows);
@@ -144,13 +139,10 @@ const TaskTrackerView = ({
       <Table
         headerClasses={"bg-transparent text-black"}
         columns={columns}
-        data={data?.staffs || []}
+        data={data?.tasks || []}
         selectableRows
         handleRowSelect={handleRowSelect}
-        page={page}
-        setPage={setPage}
         loading={isLoading || isFetching}
-        totalPages={Math.ceil(data?.meta?.total / data?.meta?.limit) ?? 0}
       />
     </div>
   );

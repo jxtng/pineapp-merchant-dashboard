@@ -1,23 +1,32 @@
 import { stIcons } from "@/src/assets/icons";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import Spinner from "@/src/components/spinner";
+import { useTask } from "@/src/hooks/dashboardQueries/taskQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { findDifferences, formatData } from "@/src/utils/function";
 import { newTaskSchema } from "@/src/utils/schemas";
 import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { isEmpty } from "lodash";
 import { InferType } from "yup";
 
+import { APIEndpoints } from "@/src/api/endpoints";
+import { authAtom } from "@/src/store/authAtoms";
+import api from "@/src/api/axios";
+import axios from "axios";
+
 const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const { createTask, updateTask } = useTask();
+
+  const auth: any = useAtomValue(authAtom);
 
   const initialValues: InferType<typeof newTaskSchema> = {
-    staff_id: data?.staff?.user?.staff_id ?? "",
-    title: data?.staff?.user?.title ?? "",
-    inception_date: data?.staff?.user?.inception_date ?? "",
-    deadline: data?.staff?.user?.deadline ?? "",
-    // description: data?.staff?.user?.description ?? "",
+    staff_id: data?.staff?.user?.staff_id ?? "TT-8504143739",
+    title: data?.staff?.user?.title ?? "Invent a task",
+    inception_date: data?.staff?.user?.inception_date ?? "2020-04-01",
+    deadline: data?.staff?.user?.deadline ?? "2025-05-01T00:00:00",
+    description: data?.staff?.user?.description ?? "From Browser",
   };
 
   const formik = useFormik({
@@ -29,33 +38,33 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
   });
 
   const handleSubmit = async (values: InferType<typeof newTaskSchema>) => {
-    // if (data) {
-    //   const updatePayload = formatData(findDifferences(values, initialValues));
-    //   updateStaffDetails.mutateAsync({
-    //     staff_id: data?.staff?._id,
-    //     ...updatePayload,
-    //   });
-    // } else {
-    //   const newData = {
-    //     ...values,
-    //     role: values?.role?.toLocaleUpperCase(),
-    //     image: base64Image as string,
-    //     salary: Number(values.salary),
-    //   };
-    //   createStaff.mutate(newData, {
-    //     onSuccess: () => {
-    //       setOpensideBar(false);
-    //       formik.resetForm();
-    //     },
-    //   });
+    createTask.mutate(values, {
+      onSuccess: () => {
+        setOpensideBar(false);
+        formik.resetForm();
+      },
+    });
+
+    // try {
+    //   const response = await axios.post(
+    //     process.env.NEXT_PUBLIC_API_BASE_URL +
+    //       APIEndpoints.merchantStaff.TASK(auth?.merchant),
+    //     data,
+    //     {
+    //       headers: {
+    //         Authorization: `Bearer ${process.env.NEXT_PUBLIC_TOKEN}`,
+    //         "Content-Type": "application/json",
+    //       },
+    //       withCredentials: false,
+    //     }
+    //   );
+
+    //   console.log("Success", response.data);
+    // } catch (error) {
+    //   console.log("MainError creating task", error);
+    //   throw error;
     // }
-
-    console.log(values);
   };
-
-  // if (updateStaffDetails.isSuccess) {
-  //   setOpensideBar(false);
-  // }
 
   return (
     <FormikProvider value={formik}>
@@ -141,7 +150,7 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
           <div className="flex justify-end items-center gap-4 mt-[20px]">
             <button
               type="button"
-              // disabled={createStaff.isPending || updateStaffDetails?.isPending}
+              disabled={createTask.isPending || updateTask?.isPending}
               onClick={() => {
                 setOpensideBar(!opensideBar);
                 formik.resetForm();
@@ -154,16 +163,17 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
             <button
               type="submit"
               disabled={
-                // createStaff.isPending ||
-                // updateStaffDetails?.isPending ||
-                data && isEmpty(findDifferences(formik.values, initialValues))
+                createTask.isPending ||
+                updateTask?.isPending ||
+                (data && isEmpty(findDifferences(formik.values, initialValues)))
               }
               className="bg-mid-green w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-green transition-all duration-300"
             >
-              {
-                // createStaff.isPending || updateStaffDetails?.isPending
-                true ? <Spinner /> : "Save & Assign"
-              }
+              {createTask.isPending || updateTask?.isPending ? (
+                <Spinner />
+              ) : (
+                "Save & Assign"
+              )}
             </button>
           </div>
         </div>
