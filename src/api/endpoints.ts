@@ -100,6 +100,11 @@ export const APIEndpoints = {
     ASSIGN_SHIFT: "/merchant/staff/shift",
     STAFF_SHIFT_HISTORY: (staffId: string) =>
       `/merchant/staff/shift/${staffId}`,
+    TASK: (merchant_id: string) => `/merchants/${merchant_id}/tasks`,
+    SINGLE_TASK: (taskId: string, merchant_id: string) =>
+      `/merchants/${merchant_id}/tasks/${taskId}`,
+    TASK_STATUS: (merchant_id: string, taskId: string) =>
+      `/merchants/${merchant_id}/tasks/${taskId}/status`,
   },
 
   inventory: {

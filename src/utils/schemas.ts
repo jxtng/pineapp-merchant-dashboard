@@ -86,6 +86,14 @@ export const newStaffSchema = Yup.object().shape({
     .required("Must have account details"),
 });
 
+export const newTaskSchema = Yup.object().shape({
+  staff_id: Yup.string().required("Staff ID is required"),
+  title: Yup.string().required("Task title is required"),
+  inception_date: Yup.string().required("Inception date is required"),
+  deadline: Yup.string().required("Deadline is required"),
+  description: Yup.string().optional(),
+});
+
 export const merchantCategorySchema = Yup.object().shape({
   name: Yup.string().required("category name is required"),
   tax_percentage: Yup.string().required("tax percentage is required"),

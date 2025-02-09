@@ -1,6 +1,3 @@
-import editIcon from "@/src/assets/dashboardIcons/editIcon.svg";
-import profileImage from "@/src/assets/dashboardIcons/profileImage.png";
-import businessProfileImage from "@/src/assets/dashboardIcons/businessProfileImage.png"; // Add this import
 import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
@@ -9,7 +6,6 @@ import { hsvaToHex } from "@uiw/color-convert";
 import Wheel from "@uiw/react-color-wheel";
 import { Field, FieldProps, Form, Formik } from "formik";
 import { isEmpty } from "lodash";
-import Image from "next/image";
 import { useState } from "react";
 import ImageUploader from "../../imageUpload/imageUpload";
 import Spinner from "../../spinner";
@@ -88,7 +84,8 @@ export default function Business({}: Props) {
                     /* defaultIcon={values?.image} */
                     // defaultIcon={merchantDetails?.data?.image ?? profileImage}
                     defaultIcon={
-                      merchantDetails?.data?.image ?? businessProfileImage
+                      merchantDetails?.data?.image ??
+                      "https://placehold.co/200/png"
                     }
                     onBase64Change={(base64String: string) => {
                       console.log("Business String", base64String);
@@ -101,11 +98,7 @@ export default function Business({}: Props) {
 
                 <div>
                   <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
-                    {/* {values?.name} */}
-                    Ntachi Osi
-                  </p>
-                  <p className="font-[300] lg:text-base text-sm  leading-[25.6px] text-[#333333] ">
-                    Edith business name
+                    {merchantDetails?.data?.merchant?.name}
                   </p>
                 </div>
 
