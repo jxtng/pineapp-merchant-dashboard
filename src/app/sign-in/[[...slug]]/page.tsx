@@ -26,7 +26,11 @@ export default function Page({ params }: { params: { slug: string } }) {
 
   useEffect(() => {
     if (auth?.isAuthenticated) {
-      router.push("/");
+      if (!auth?.isOnboardingCompleted) {
+        router.push("/welcome");
+      } else {
+        router.push("/");
+      }
     }
   }, [auth, router]);
 
