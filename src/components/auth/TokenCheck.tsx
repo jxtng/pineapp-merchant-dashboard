@@ -31,7 +31,7 @@ const TokenCheck = () => {
           ? "/sign-in/business"
           : userType === "super"
           ? "/sign-in/super-admin"
-          : "/sign-in/admin";
+          : "/sign-in/";
 
       router.push(redirectPath);
       setTimeout(() => {

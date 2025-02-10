@@ -32,7 +32,7 @@ const LogoutModal = ({ isOpen, closeModal }: LogoutProps) => {
     } else if ((auth as any)?.type?.toLowerCase() === "super") {
       router.push("/sign-in/super-admin");
     } else {
-      router.push("/sign-in/admin");
+      router.push("/sign-in/");
     }
 
     setTimeout(() => {
