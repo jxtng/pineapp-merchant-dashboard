@@ -8,7 +8,6 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCashRegister, FaChartPie } from "react-icons/fa6";
 import { HiUsers } from "react-icons/hi2";
-import { notify } from "../utils/function";
 
 export default function Home() {
   const router = useRouter();
@@ -46,18 +45,6 @@ export default function Home() {
   const cardVariants = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    hover: {
-      scale: 1.02,
-      boxShadow: "0 10px 20px rgba(0,0,0,0.1)",
-      border: "2px solid transparent",
-    },
-  };
-
-  const iconContainerVariants = {
-    hover: {
-      scale: 1.1,
-      transition: { duration: 0.2 },
-    },
   };
 
   return (
@@ -91,17 +78,13 @@ export default function Home() {
             variants={cardVariants}
             initial="initial"
             animate="animate"
-            whileHover="hover"
             transition={{ duration: 0.3 }}
             onClick={handlePosClick}
-            className="p-8 bg-white rounded-xl text-center border-2 border-mid-green/10 hover:border-transparent transition group"
+            className="p-8 bg-white rounded-xl text-center border-2 border-mid-green/10 transition hover:scale-105 hover:shadow-xl group"
           >
-            <motion.div
-              variants={iconContainerVariants}
-              className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-mid-green/10 rounded-xl group-hover:bg-mid-green/15"
-            >
+            <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-mid-green/10 rounded-xl">
               <FaCashRegister className="text-3xl text-mid-green" />
-            </motion.div>
+            </div>
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">
               Point of Sales
             </h2>
@@ -112,19 +95,15 @@ export default function Home() {
             variants={cardVariants}
             initial="initial"
             animate="animate"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.1 }}
             href={hrUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-8 bg-white rounded-xl text-center border-2 border-orange/10 hover:border-transparent transition group"
+            className="p-8 bg-white rounded-xl text-center border-2 border-orange/10 transition hover:scale-105 hover:shadow-xl group"
           >
-            <motion.div
-              variants={iconContainerVariants}
-              className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-orange/10 rounded-xl group-hover:bg-orange/15"
-            >
+            <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-orange/10 rounded-xl">
               <HiUsers className="text-3xl text-orange" />
-            </motion.div>
+            </div>
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">
               HR Manager
             </h2>
@@ -135,19 +114,15 @@ export default function Home() {
             variants={cardVariants}
             initial="initial"
             animate="animate"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.2 }}
             href={accountingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-8 bg-white rounded-xl text-center border-2 border-yellowOrange/10 hover:border-transparent transition group"
+            className="p-8 bg-white rounded-xl text-center border-2 border-yellowOrange/10 transition hover:scale-105 hover:shadow-xl group"
           >
-            <motion.div
-              variants={iconContainerVariants}
-              className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-yellowOrange/10 rounded-xl group-hover:bg-yellowOrange/15"
-            >
+            <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-yellowOrange/10 rounded-xl">
               <FaChartPie className="text-3xl text-yellowOrange" />
-            </motion.div>
+            </div>
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">
               Accounting
             </h2>

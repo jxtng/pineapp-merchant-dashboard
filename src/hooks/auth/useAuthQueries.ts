@@ -89,7 +89,11 @@ const useAuthQueries = () => {
 
       const decodedToken: any = getDecodedJwtToken(data.data.token);
 
-      setAuth({ ...decodedToken, isAuthenticated: true });
+      setAuth({
+        ...decodedToken,
+        isAuthenticated: true,
+        isOnboardingCompleted: data.data.is_onboarding_completed,
+      });
 
       router.push(
         getRedirectUrl(

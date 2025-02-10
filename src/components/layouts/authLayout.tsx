@@ -23,14 +23,12 @@ const AuthLayout = ({
   subTitle,
   role,
   params,
-  showClock,
 }: {
   children: ReactNode;
   title?: string;
   role?: string;
   params?: { slug: any };
   subTitle?: string;
-  showClock?: boolean;
 }) => {
   const businessName = useAtomValue(businessNameAtom);
   const name =
@@ -91,28 +89,10 @@ const AuthLayout = ({
       <section
         className={classNames(
           role === "admin" ? "" : "lg:max-w-[41.125rem] flex flex-col",
-          showClock ? "md:grid grid-cols-2 xl:grid-cols-5 gap-2" : "",
           "items-center justify-center w-full overflow-y-auto overflow-x-hidden px-[40px] md:px-[80px] h-screen"
         )}
       >
-        {showClock && (
-          <div className="flex-1 space-y-4 max-md:hidden xl:col-span-2">
-            <Clock />
-            <div className="max-w-[22.5rem] space-y-4">
-              <PrimaryButton rounded variant="transparent">
-                Support
-              </PrimaryButton>
-              <PrimaryButton rounded variant="green">
-                Restart System
-              </PrimaryButton>
-              <PrimaryButton rounded variant="black">
-                Turn off
-              </PrimaryButton>
-            </div>
-          </div>
-        )}
-
-        <div className={showClock ? "xl:col-span-3" : "w-full"}>
+        <div className="w-full">
           <div
             className={classNames(
               role === "admin"

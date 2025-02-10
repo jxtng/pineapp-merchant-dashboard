@@ -26,7 +26,11 @@ export default function Page({ params }: { params: { slug: string } }) {
 
   useEffect(() => {
     if (auth?.isAuthenticated) {
-      router.push("/");
+      if (!auth?.isOnboardingCompleted) {
+        router.push("/welcome");
+      } else {
+        router.push("/");
+      }
     }
   }, [auth, router]);
 
@@ -36,66 +40,8 @@ export default function Page({ params }: { params: { slug: string } }) {
       subTitle="Kindly enter your credentials below to continue"
       role={role}
       params={params}
-      showClock={role === "admin"}
     >
-      {role === "admin" ? (
-        <form
-          onSubmit={loginForm.handleSubmit}
-          className="flex-col flex gap-3 mb-6"
-        >
-          <PrimaryInput
-            name="phone_number"
-            labelVariant="white"
-            variant="white"
-            size="lg"
-            type="text"
-            label="Phone Number"
-            value={loginForm.values.phone_number}
-            onChange={loginForm.handleChange}
-            onBlur={loginForm.handleBlur}
-            error={
-              loginForm.touched.phone_number && !!loginForm.errors.phone_number
-                ? loginForm.errors.phone_number
-                : ""
-            }
-            flag
-          />
-
-          <PrimaryInput
-            name="password"
-            labelVariant="white"
-            variant="white"
-            size="lg"
-            type="password"
-            label="Password"
-            value={loginForm.values.password}
-            onChange={loginForm.handleChange}
-            onBlur={loginForm.handleBlur}
-            error={
-              loginForm.touched.password && !!loginForm.errors.password
-                ? loginForm.errors.password
-                : ""
-            }
-          />
-          <div className="flex justify-end">
-            <Link href="/forgot-password/admin">Forgot Password</Link>
-          </div>
-          <PrimaryButton
-            disabled={
-              !loginForm.values.password ||
-              !loginForm.values.phone_number ||
-              loginForm.isSubmitting
-            }
-            variant="orange"
-            size="sm"
-            type="submit"
-          >
-            {loginMutation.isPending ? <Spinner /> : "Login"}
-          </PrimaryButton>
-        </form>
-      ) : (
-        <SignIn />
-      )}
+      <SignIn />
     </AuthLayout>
   );
 }
