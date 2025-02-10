@@ -105,7 +105,6 @@ const useAuth = () => {
     onSubmit: async (values) => {
       setPhoneNumber(values.phone_number);
       await loginMutation.mutateAsync(values);
-      router.push("/");
     },
   });
 
