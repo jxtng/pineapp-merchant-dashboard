@@ -14,7 +14,7 @@ import { FaAngleLeft } from "react-icons/fa6";
 import { IoIosMenu } from "react-icons/io";
 import { useGetAllNotification } from "@/src/hooks/dashboardQueries/notificationQueries";
 import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaRegUser } from "react-icons/fa";
 import { HiUsers } from "react-icons/hi2";
@@ -34,6 +34,7 @@ const Header = () => {
   const [currentPage] = useAtom(currentPageAtom);
   const [routeName] = useAtom(routeNameAtom);
   const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const { data: notifications, isLoading: loading } = useGetAllNotification();
 
@@ -63,6 +64,24 @@ const Header = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <header
@@ -116,9 +135,9 @@ const Header = () => {
 
             <span className="text-3xl text-black font-extralight">|</span>
 
-            <div className="relative">
+            <div className="relative" ref={dropdownRef}>
               <div
-                onClick={() => setOpenSideBar(!openSideBar)}
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 className="h-[2.3219rem] w-[2.3219rem] rounded-full bg-[#F3FCFC] grid place-items-center overflow-hidden cursor-pointer hover:bg-[#E5F5F5] transition-colors"
               >
                 <Image
@@ -133,7 +152,7 @@ const Header = () => {
               </div>
 
               <AnimatePresence>
-                {openSideBar && (
+                {isDropdownOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
