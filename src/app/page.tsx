@@ -8,7 +8,6 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCashRegister, FaChartPie } from "react-icons/fa6";
 import { HiUsers } from "react-icons/hi2";
-import { notify } from "../utils/function";
 
 export default function Home() {
   const router = useRouter();
