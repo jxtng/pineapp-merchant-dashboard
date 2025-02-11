@@ -46,7 +46,6 @@ export const PrimaryInput: React.FC<InputProps> = ({
   const [isFocused, setIsFocused] = useState(false);
 
   const inputClasses = classNames(
-    bg ?? "transparent",
     variant === "plain"
       ? `border-[#008B4D42] text-gray bg-transparent ${
           isFocused ? "border-[#008B4D42] " : ""
@@ -63,9 +62,10 @@ export const PrimaryInput: React.FC<InputProps> = ({
       ? `border-dark-gray text-gray ${isFocused ? "border-[#666]" : ""}`
       : `border-black/30 ${isFocused ? "border-black/80" : ""}`,
     disabled ? "cursor-not-allowed" : "",
-    `border rounded-[10px] w-full py-2 px-4 outline-none flex-1 min-h-12 lg:min-h-14 relative flex gap-2 transition-all ${
+    `border rounded-[10px] w-full py-2 px-4 outline-none min-h-12 lg:min-h-14 relative flex gap-2 transition-all ${
       isFocused ? "border-mid-green" : ""
-    }`
+    }`,
+    bg ?? "bg-transparent"
   );
 
   const labelClasses = `font-medium text-base

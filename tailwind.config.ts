@@ -7,19 +7,24 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}", // For the new app directory
     "./node_modules/react-tailwindcss-datepicker/dist/index.esm.js",
-    
   ],
   theme: {
     extend: {
       colors: {
-        green: "#155127",
+        green: {
+          DEFAULT: "#155127",
+        },
         "light-green": "#289C4A",
         "mid-green": "#008B4D",
         "input-green": "#DEE0E8",
-        gray: "#ADAFB5",
+        gray: {
+          DEFAULT: "#ADAFB5",
+        },
+        blue: {
+          DEFAULT: "#10375C",
+        },
         "dark-gray": "#5F7992",
         yellow: "#FFD235",
-        blue: "#10375C",
         black: "#333",
         "text-black": "#050404",
         orange: "#F47A36",

@@ -86,6 +86,23 @@ export const newStaffSchema = Yup.object().shape({
     .required("Must have account details"),
 });
 
+export const staffPerformanceSchema = Yup.object().shape({
+  review_start_date: Yup.string().required("Review start date is required"),
+  review_end_date: Yup.string().required("Review end date is required"),
+  metrics: Yup.array()
+    .of(
+      Yup.object().shape({
+        name: Yup.string().required("Metric name is required"),
+        score: Yup.number().required("Metric score is required"),
+        status: Yup.string()
+          .uppercase()
+          .oneOf(["POOR", "FAIR", "GOOD", "VERY_GOOD", "EXCELLENT"]),
+      })
+    )
+    .min(1, "You need to create at least one metric"),
+  next_steps: Yup.string(),
+});
+
 export const newTaskSchema = Yup.object().shape({
   staff_id: Yup.string().required("Staff ID is required"),
   title: Yup.string().required("Task title is required"),
