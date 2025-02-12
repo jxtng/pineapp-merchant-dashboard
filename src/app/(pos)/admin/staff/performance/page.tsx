@@ -24,6 +24,13 @@ const months = [
   { label: "December", value: "December" },
 ];
 
+const formatDate = (dateString: string) =>
+  new Date(dateString).toLocaleString("en-US", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
 const columns = [
   {
     Header: "Staff ID",
@@ -36,22 +43,12 @@ const columns = [
   {
     Header: "Start Date",
     accessor: "review_start_date",
-    Cell: (row: any) =>
-      new Date(row.review_start_date).toLocaleString("en-US", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }),
+    Cell: (row: any) => formatDate(row.review_start_date),
   },
   {
     Header: "Due Date",
     accessor: "review_end_date",
-    Cell: (row: any) =>
-      new Date(row.review_end_date).toLocaleString("en-US", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }),
+    Cell: (row: any) => formatDate(row.review_end_date),
   },
   {
     Header: "Performance Status",
@@ -93,6 +90,19 @@ const columns = [
 const StaffPerformance = () => {
   const [inputValue, setInputValue] = useState("");
   const { reviews } = useStaffPerformance();
+
+  const filteredReviews = reviews.data?.filter((review: any) => {
+    const search = inputValue.toLowerCase();
+
+    return (
+      !search ||
+      review.staff.staff_id.toLowerCase().includes(search) ||
+      review.staff.user.name.toLowerCase().includes(search) ||
+      formatDate(review.review_start_date).toLowerCase().includes(search) ||
+      formatDate(review.review_end_date).toLowerCase().includes(search) ||
+      review.status.toLowerCase().includes(search)
+    );
+  });
 
   return (
     <article>
@@ -147,7 +157,7 @@ const StaffPerformance = () => {
 
       <Table
         columns={columns}
-        data={reviews.data}
+        data={filteredReviews}
         loading={reviews.isPending}
         headerClasses="bg-transparent text-black border-b-2 border-current"
       />
