@@ -1,5 +1,6 @@
 import { stIcons } from "@/src/assets/icons";
 import DeleteModal from "@/src/components/modals/DeleteModal";
+import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -9,7 +10,7 @@ import { IoMdEye } from "react-icons/io";
 export default function PerformanceTableAction({ row }: { row: any }) {
   const router = useRouter();
   const [rowToDelete, setRowToDelete] = useState<any>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const { deleteReview } = useStaffPerformance();
 
   const options = [
     {
@@ -71,9 +72,13 @@ export default function PerformanceTableAction({ row }: { row: any }) {
         selected={rowToDelete}
         handleClose={() => setRowToDelete(null)}
         handleDelete={() => {
-          setIsDeleting(true);
+          deleteReview.mutate(rowToDelete._id, {
+            onSuccess() {
+              setRowToDelete(false);
+            },
+          });
         }}
-        isLoading={isDeleting}
+        isLoading={deleteReview.isPending}
       />
     </>
   );

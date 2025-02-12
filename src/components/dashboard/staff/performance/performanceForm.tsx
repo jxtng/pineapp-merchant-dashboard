@@ -288,11 +288,19 @@ const PerformanceForm: React.FC<{
             <div className="flex gap-4">
               <PrimaryButton
                 variant="transparent"
-                onClick={() => setIsDialogOpen(false)}
+                onClick={() => {
+                  if (mode === "create") formik.resetForm();
+                  setIsDialogOpen(false);
+                }}
               >
                 Close
               </PrimaryButton>
-              <PrimaryButton onClick={() => setIsDialogOpen(false)}>
+              <PrimaryButton
+                onClick={() => {
+                  if (mode === "create") formik.resetForm();
+                  setIsDialogOpen(false);
+                }}
+              >
                 Send to Staff
               </PrimaryButton>
             </div>
