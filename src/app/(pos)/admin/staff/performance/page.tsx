@@ -5,6 +5,9 @@ import { classNames } from "@/src/utils/function";
 import Select from "@/src/components/select/select";
 import Table from "@/src/components/table/Table";
 import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
+import { ratingStatuses } from "@/src/components/dashboard/staff/performance/rating";
+import PerformanceTableAction from "@/src/components/dashboard/staff/performance/performanceTableAction";
+import Link from "next/link";
 
 const months = [
   { label: "January", value: "January" },
@@ -21,13 +24,76 @@ const months = [
   { label: "December", value: "December" },
 ];
 
-const columns = [];
+const columns = [
+  {
+    Header: "Staff ID",
+    accessor: "staff.staff_id",
+  },
+  {
+    Header: "Staff Name",
+    accessor: "staff.user.name",
+  },
+  {
+    Header: "Start Date",
+    accessor: "review_start_date",
+    Cell: (row: any) =>
+      new Date(row.review_start_date).toLocaleString("en-US", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+  },
+  {
+    Header: "Due Date",
+    accessor: "review_end_date",
+    Cell: (row: any) =>
+      new Date(row.review_end_date).toLocaleString("en-US", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+  },
+  {
+    Header: "Performance Status",
+    accessor: "status",
+    Cell: (row: any) => (
+      <div
+        className={classNames(
+          "w-fit px-2 py-1 rounded flex justify-center items-center text-white text-xs tracking-wider",
+          ratingStatuses.find((status) => status.value === row.status)
+            ?.className
+        )}
+      >
+        {row.status.replace(/_/g, " ")}
+      </div>
+    ),
+  },
+  {
+    Header: "View",
+    accessor: "view",
+    Cell: (row: any) => (
+      <Link
+        href={`/admin/staff/performance/${row._id}`}
+        className="w-fit px-2 py-1 rounded flex justify-center items-center text-light-green hover:underline text-sx tracking-wider"
+      >
+        View
+      </Link>
+    ),
+  },
+  {
+    Header: "Actions",
+    accessor: "actions",
+    Cell: (row: any) => (
+      <div className="flex gap-1">
+        <PerformanceTableAction row={row} />
+      </div>
+    ),
+  },
+];
 
 const StaffPerformance = () => {
   const [inputValue, setInputValue] = useState("");
-  const { getAllReview } = useStaffPerformance();
-
-  console.log(getAllReview.data, getAllReview.isPending, getAllReview.error);
+  const { reviews } = useStaffPerformance();
 
   return (
     <article>
@@ -84,16 +150,9 @@ const StaffPerformance = () => {
 
       <Table
         columns={columns}
-        data={[]}
-        // handleRowSelect,
-        // tbodyClasses,
-        // headerClasses = "bg-green text-white",
-        // tableClasses,
-        // table_topMargin,
-        // totalPages = 0,
-        // page = 0,
-        // setPage,
-        // loading,
+        data={reviews.data}
+        loading={reviews.isPending}
+        headerClasses="bg-transparent text-black border-b-2 border-current"
       />
     </article>
   );

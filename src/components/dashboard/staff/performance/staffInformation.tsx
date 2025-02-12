@@ -10,12 +10,13 @@ import { PrimaryInput } from "@/src/components/inputs/input";
 import useDebounce from "@/src/hooks/useDebounce";
 import { TbLoader2 } from "react-icons/tb";
 import { classNames } from "@/src/utils/function";
+import { IoMdClose } from "react-icons/io";
 
 const StaffInformation: React.FC<{
-  onStaffIdChange: (staffId: string) => void;
-}> = ({ onStaffIdChange }) => {
-  const [selectedStaff, setSelectedStaff] = useState<any>(null);
-
+  mode: "create" | "update";
+  currentStaff: any;
+  setCurrentStaff: React.SetStateAction<any>;
+}> = ({ mode, currentStaff, setCurrentStaff }) => {
   const searchParams = useSearchParams();
   const { singleStaff } = useSingleStaff(searchParams.get("staff_id") ?? "");
 
@@ -29,18 +30,17 @@ const StaffInformation: React.FC<{
   } = useGetStaff(1, delayedSearchTerm);
 
   const staffDetails = {
-    id: selectedStaff?.staff_id,
-    name: selectedStaff?.user.name,
-    department: selectedStaff?.department,
-    role: selectedStaff?.role,
-    "employment date":
-      selectedStaff?.employment_date &&
-      new Date(selectedStaff.employment_date).toLocaleDateString(),
+    ID: currentStaff?.staff_id,
+    Name: currentStaff?.user?.name,
+    Department: currentStaff?.department,
+    Role: currentStaff?.role,
+    "Employment Date":
+      currentStaff?.employment_date &&
+      new Date(currentStaff.employment_date).toLocaleDateString(),
   };
 
-  if (!selectedStaff && singleStaff.data?.staff) {
-    setSelectedStaff(singleStaff.data.staff);
-    onStaffIdChange(singleStaff.data.staff.staff_id);
+  if (!currentStaff && singleStaff.data?.staff) {
+    setCurrentStaff(singleStaff.data.staff);
   }
 
   if (searchParams.get("staff_id") && singleStaff.isPending) {
@@ -59,7 +59,7 @@ const StaffInformation: React.FC<{
     );
   }
 
-  if (!selectedStaff) {
+  if (!currentStaff) {
     return (
       <div className="overview-card bg-light-green/20 rounded-2xl p-6 mb-4">
         <h1 className=" flex gap-2 items-center justify-center font-extrabold text-xl text-secondary mb-4">
@@ -94,10 +94,7 @@ const StaffInformation: React.FC<{
                 <div
                   className="staff grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] justify-between gap-4 flex-wrap p-2 bg-white/90 rounded-lg hover:bg-light-green/20 cursor-pointer transition-colors duration-300"
                   key={staff._id}
-                  onClick={() => {
-                    setSelectedStaff(staff);
-                    onStaffIdChange(staff.staff_id);
-                  }}
+                  onClick={() => setCurrentStaff(staff)}
                 >
                   <div className="staff-id">
                     ID: <span className="font-bold">{staff.staff_id}</span>
@@ -121,19 +118,28 @@ const StaffInformation: React.FC<{
   }
 
   return (
-    <div className="overview-card bg-light-green/20 rounded-2xl p-6 mb-4">
+    <div className="overview-card relative bg-light-green/20 rounded-2xl p-6 mb-4">
+      {mode === "create" && (
+        <button
+          className="clear-button absolute right-6 border border-current rounded p-2 w-fit hover:bg-neutral-100 transition-colors duration-300"
+          onClick={() => setCurrentStaff(null)}
+        >
+          <IoMdClose />
+        </button>
+      )}
+
       <h1 className=" flex gap-2 items-center justify-center font-extrabold text-xl text-secondary mb-4">
         {stIcons["bulb"]()}
         Staff Information
       </h1>
 
       <div className="flex gap-2 items-center justify-center flex-wrap">
-        {Object.entries(staffDetails).map(([key, value]) => (
+        {Object.entries(staffDetails).map(([label, value]) => (
           <div
             className="info py-2 px-12 rounded border border-gray-300 bg-gray-100 text-sm text-medium"
-            key={key}
+            key={label}
           >
-            <span className="capitalize">{key}</span> : {value}
+            {label} : {value}
           </div>
         ))}
       </div>

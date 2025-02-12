@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Field,
   FieldArray,
@@ -12,7 +12,7 @@ import {
 import { stIcons } from "@/src/assets/icons";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import { AddButton, PrimaryButton } from "@/src/components/button/button";
-import { classNames } from "@/src/utils/function";
+import { classNames, formatIsoDate } from "@/src/utils/function";
 import { MdEdit, MdSave } from "react-icons/md";
 import { staffPerformanceSchema } from "@/src/utils/schemas";
 import { FaPlus } from "react-icons/fa6";
@@ -27,62 +27,54 @@ import {
 import StarRating, { ratingStatuses } from "./rating";
 import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
 import StaffInformation from "./staffInformation";
+import { formatISO } from "date-fns";
+import { isEmpty } from "lodash";
 
-const attendanceReview: { label: string; value: string | number }[] = [
-  {
-    label: "Scheduled Shift",
-    value: 90,
-  },
-  {
-    label: "Attended Shifts",
-    value: "84 (94%)",
-  },
-  {
-    label: "Late Arrivals",
-    value: 3,
-  },
-  {
-    label: "Absences",
-    value: 5,
-  },
-];
+const getCompatibleDateFormat = (isoDateString: string | undefined) => {
+  if (!isoDateString) return "";
+
+  const padNumber = (number: number) => (number < 10 ? `0${number}` : number);
+
+  const convertedDate = new Date(isoDateString);
+  return convertedDate.toString() == "Invalid Date"
+    ? ""
+    : `${convertedDate.getFullYear()}-${padNumber(
+        convertedDate.getMonth()
+      )}-${padNumber(convertedDate.getDate())}`;
+};
 
 const PerformanceForm: React.FC<{
-  data?: Partial<Yup.InferType<typeof staffPerformanceSchema>>;
-  mode?: "update" | "create";
-}> = ({ data, mode = "create" }) => {
+  data?: Partial<
+    Yup.InferType<typeof staffPerformanceSchema> & { _id: string }
+  >;
+}> = ({ data }) => {
   const { createReview, updateReview } = useStaffPerformance();
+  const [currentStaff, setCurrentStaff] = useState<any>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const mode = isEmpty(data) ? "create" : "update";
 
   const initialValues = {
     staff_id: data?.staff_id ?? "",
-    review_start_date: data?.review_start_date ?? "",
-    review_end_date: data?.review_end_date ?? "",
+    review_start_date: getCompatibleDateFormat(data?.review_start_date),
+    review_end_date: getCompatibleDateFormat(data?.review_end_date),
     metrics: data?.metrics ?? [],
     next_steps: data?.next_steps ?? "",
   };
 
   const onSubmit = (values: Yup.InferType<typeof staffPerformanceSchema>) => {
-    const onSettled = () => {
-      formik.setSubmitting(false);
-    };
+    const onSettled = () => formik.setSubmitting(false);
+    const onSuccess = () => setIsDialogOpen(true);
 
     if (mode === "update") {
       // Update review
-      updateReview.mutate(values, {
-        onSuccess: () => {
-          setIsDialogOpen(true);
-        },
-        onSettled,
-      });
+      updateReview.mutate(
+        { ...values, review_id: data?._id ?? "" },
+        { onSuccess, onSettled }
+      );
     } else {
       // Create review
-      createReview.mutate(values, {
-        onSuccess: () => {
-          setIsDialogOpen(true);
-        },
-        onSettled,
-      });
+      createReview.mutate(values, { onSuccess, onSettled });
     }
   };
 
@@ -92,17 +84,37 @@ const PerformanceForm: React.FC<{
     validationSchema: staffPerformanceSchema,
   });
 
+  useEffect(() => {
+    if (!currentStaff) return;
+
+    formik.setFieldValue("staff_id", currentStaff?.staff_id);
+  }, [currentStaff]);
+
   const summaryRating =
     formik.values.metrics?.reduce(
       (sum, m: { score: number }) => sum + (m?.score ?? 0),
       0
     ) / formik.values.metrics.length || 0;
+
+  const attendanceMetrics = {
+    Date: new Date(currentStaff?.attendance?.date).toLocaleDateString(),
+    "Shift Start": currentStaff?.attendance?.shift?.start,
+    "Shift End": currentStaff?.attendance?.shift?.end,
+    Status: currentStaff?.attendance?.status ?? "NONE",
+  };
+
   return (
     <div className="p-8 pt-0">
-      <h1 className="font-bold text-xl mb-4">New Performance Review</h1>
+      <h1 className="font-bold text-xl mb-4">
+        {mode === "update"
+          ? `Editing Review: ${formik.values.staff_id}`
+          : "New Performance Review"}
+      </h1>
 
       <StaffInformation
-        onStaffIdChange={(staffId) => formik.setFieldValue("staff_id", staffId)}
+        mode={mode}
+        currentStaff={currentStaff}
+        setCurrentStaff={setCurrentStaff}
       />
 
       {formik.errors.staff_id && (
@@ -141,24 +153,28 @@ const PerformanceForm: React.FC<{
             </Field>
           </div>
 
-          <h2 className="text-lg font-bold">
-            Attendance Metrics (This get fetched from the Attendance Interface):
-          </h2>
+          {currentStaff && (
+            <>
+              <h2 className="text-lg font-bold">
+                Attendance Metrics of Current Staff:
+              </h2>
 
-          <div className="text-light-green/80 text-sm italic">
-            &bull; Attendance and Punctuality
-          </div>
-
-          <div className="attendance-metrics flex flex-wrap justify-center gap-4">
-            {attendanceReview.map(({ label, value }) => (
-              <div
-                key={label + value}
-                className="metric font-semibold text-sm text-center text-neutral-800 grow p-2 border border-green/30 rounded"
-              >
-                {label} : {value}
+              <div className="text-light-green/80 text-sm italic">
+                &bull; Attendance and Punctuality
               </div>
-            ))}
-          </div>
+
+              <div className="attendance-metrics flex flex-wrap justify-center gap-4">
+                {Object.entries(attendanceMetrics).map(([label, value]) => (
+                  <div
+                    key={label + value}
+                    className="metric font-semibold text-sm text-center text-neutral-800 grow p-2 border border-green/30 rounded"
+                  >
+                    {label} : <span className="italic">{value}</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
 
           <h2 className="text-lg font-bold">Performance Metrics:</h2>
 
@@ -220,7 +236,7 @@ const PerformanceForm: React.FC<{
           <div className="summary bg-light-green/10 border border-light-green rounded-2xl p-6 mb-4 flex gap-4 items-center justify-center flex-wrap text-xl font-bold tracking-wider">
             <StarRating value={summaryRating} />
             <div className="separator text-3xl">&bull;</div>
-            {summaryRating}/5
+            {Math.round(summaryRating * 100) / 100}/5
             <div className="separator text-3xl">&bull;</div>
             <div
               className={classNames(
