@@ -11,6 +11,7 @@ import useDebounce from "@/src/hooks/useDebounce";
 import { TbLoader2 } from "react-icons/tb";
 import { classNames } from "@/src/utils/function";
 import { IoMdClose } from "react-icons/io";
+import { CgSearch } from "react-icons/cg";
 
 const StaffInformation: React.FC<{
   mode: "create" | "update";
@@ -66,13 +67,19 @@ const StaffInformation: React.FC<{
           Search/Select staff
         </h1>
 
-        <PrimaryInput
-          name="search"
-          value={searchTerm}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setSearchTerm(e.target.value)
-          }
-        />
+        <div className="relative border focus-within:border-2 border-light-green rounded-md">
+          <CgSearch className="absolute top-1/2 -translate-y-1/2 size-6 ml-2" />
+          <input
+            type="search"
+            className="size-full p-4 outline-none bg-transparent pl-10"
+            name="search-staff"
+            value={searchTerm}
+            placeholder="Search..."
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setSearchTerm(e.target.value)
+            }
+          />
+        </div>
 
         <div
           className={classNames(

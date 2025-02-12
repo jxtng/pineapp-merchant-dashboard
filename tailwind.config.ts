@@ -24,10 +24,16 @@ const config: Config = {
           DEFAULT: "#10375C",
         },
         "dark-gray": "#5F7992",
-        yellow: "#FFD235",
-        black: "#333",
+        yellow: {
+          DEFAULT: "#FFD235",
+        },
+        black: {
+          DEFAULT: "#333",
+        },
         "text-black": "#050404",
-        orange: "#F47A36",
+        orange: {
+          DEFAULT: "#F47A36",
+        },
         yellowOrange: "#F99C32",
 
         primary: {

@@ -24,10 +24,9 @@ import {
   DialogPanel,
   DialogTitle,
 } from "@headlessui/react";
-import StarRating, { ratingStatuses } from "./rating";
+import StarRating, { ratings } from "./rating";
 import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
 import StaffInformation from "./staffInformation";
-import { formatISO } from "date-fns";
 import { isEmpty } from "lodash";
 
 const getCompatibleDateFormat = (isoDateString: string | undefined) => {
@@ -199,7 +198,7 @@ const PerformanceForm: React.FC<{
                     arrayHelpers.push({
                       name: "",
                       score: 1,
-                      status: ratingStatuses[1].value,
+                      status: ratings[1].value,
                     });
                   }}
                 >
@@ -241,13 +240,10 @@ const PerformanceForm: React.FC<{
             <div
               className={classNames(
                 "status capitalize",
-                ratingStatuses[Math.round(summaryRating)].textClassNames
+                ratings[Math.round(summaryRating)].fg
               )}
             >
-              {ratingStatuses[Math.round(summaryRating)].value.replace(
-                /_/g,
-                " "
-              )}
+              {ratings[Math.round(summaryRating)].value.replace(/_/g, " ")}
             </div>
           </div>
 
@@ -260,8 +256,10 @@ const PerformanceForm: React.FC<{
           <PrimaryButton type="submit" disabled={formik.isSubmitting}>
             {formik.isSubmitting ? (
               <TbLoader2 className="animate-spin size-6" />
+            ) : mode === "create" ? (
+              "Create Review"
             ) : (
-              "Submit"
+              "Update Review"
             )}
           </PrimaryButton>
         </Form>
@@ -352,7 +350,7 @@ const PerformanceMetric: React.FC<{
               formik.setFieldValue(`metrics.${index}.score`, value);
               formik.setFieldValue(
                 `metrics.${index}.status`,
-                ratingStatuses[value].value
+                ratings[value].value
               );
             }}
           />
@@ -364,10 +362,10 @@ const PerformanceMetric: React.FC<{
           <div
             className={classNames(
               "rating-status w-fit justify-self-auto flex items-center justify-center px-2 py-1 rounded-md text-xs text-white tracking-wider",
-              ratingStatuses[metricValues?.score ?? 0].className
+              ratings[metricValues?.score ?? 0].bg
             )}
           >
-            {ratingStatuses[metricValues?.score ?? 0].value}
+            {ratings[metricValues?.score ?? 0].value}
           </div>
           <button
             type="button"

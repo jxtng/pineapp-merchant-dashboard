@@ -1,11 +1,11 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { PrimaryButton } from "@/src/components/button/button";
 import { classNames } from "@/src/utils/function";
 import Select from "@/src/components/select/select";
 import Table from "@/src/components/table/Table";
 import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
-import { ratingStatuses } from "@/src/components/dashboard/staff/performance/rating";
+import { ratings } from "@/src/components/dashboard/staff/performance/rating";
 import PerformanceTableAction from "@/src/components/dashboard/staff/performance/performanceTableAction";
 import Link from "next/link";
 
@@ -60,8 +60,7 @@ const columns = [
       <div
         className={classNames(
           "w-fit px-2 py-1 rounded flex justify-center items-center text-white text-xs tracking-wider",
-          ratingStatuses.find((status) => status.value === row.status)
-            ?.className
+          ratings.find((status) => status.value === row.status)?.bg
         )}
       >
         {row.status.replace(/_/g, " ")}
@@ -99,13 +98,11 @@ const StaffPerformance = () => {
     <article>
       <div className="w-full md:px-8 mx-auto flex gap-4 justify-between sm:h-12 xxl:h-[4.4063rem] overflow-hidden">
         <h1 className="text-2xl font-bold">Staff Performance Review</h1>
-        <PrimaryButton
-          className="h-12 whitespace-nowrap "
-          width="w-fit"
-          // onClick={() => setOpensideBar(true)}
-        >
-          New Performance Review
-        </PrimaryButton>
+        <Link href="/admin/staff/performance/new">
+          <PrimaryButton className="h-12 whitespace-nowrap " width="w-fit">
+            New Performance Review
+          </PrimaryButton>
+        </Link>
       </div>
 
       <section>

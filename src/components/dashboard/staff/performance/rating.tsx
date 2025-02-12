@@ -38,32 +38,32 @@ const StarRating: React.FC<RatingProp> = ({
   );
 };
 
-export const ratingStatuses = [
+export const ratings = [
   {
     value: "NONE",
-    className: "bg-neutral-500 italic",
-    textClassNames: "text-neutral-800 italic",
+    bg: "bg-neutral-500 italic",
+    fg: "text-neutral-800 italic",
   },
-  { value: "POOR", className: "bg-red-500", textClassNames: "text-red-800" },
+  { value: "POOR", bg: "bg-red-500", fg: "text-red-800" },
   {
     value: "FAIR",
-    className: "bg-amber-500",
-    textClassNames: "text-amber-800",
+    bg: "bg-amber-500",
+    fg: "text-amber-800",
   },
   {
     value: "GOOD",
-    className: "bg-purple-500",
-    textClassNames: "text-purple-800",
+    bg: "bg-purple-500",
+    fg: "text-purple-800",
   },
   {
     value: "VERY_GOOD",
-    className: "bg-blue-500",
-    textClassNames: "text-blue-800",
+    bg: "bg-blue-500",
+    fg: "text-blue-800",
   },
   {
     value: "EXCELLENT",
-    className: "bg-light-green",
-    textClassNames: "text-green",
+    bg: "bg-light-green",
+    fg: "text-green",
   },
 ];
 
