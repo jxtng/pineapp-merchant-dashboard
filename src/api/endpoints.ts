@@ -107,6 +107,12 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/tasks/${taskId}/status`,
   },
 
+  staffPerformance: {
+    REVIEW: (merchant_id: string) => `/merchants/${merchant_id}/reviews`,
+    SINGLE_REVIEW: (merchant_id: string, review_id: string) =>
+      `/merchants/${merchant_id}/reviews/${review_id}`,
+  },
+
   inventory: {
     GET_ALL_INVENTORY: (merchant_id: string) =>
       `/merchants/${merchant_id}/inventory`,

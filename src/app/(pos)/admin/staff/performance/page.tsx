@@ -4,6 +4,7 @@ import { PrimaryButton } from "@/src/components/button/button";
 import { classNames } from "@/src/utils/function";
 import Select from "@/src/components/select/select";
 import Table from "@/src/components/table/Table";
+import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
 
 const months = [
   { label: "January", value: "January" },
@@ -24,6 +25,9 @@ const columns = [];
 
 const StaffPerformance = () => {
   const [inputValue, setInputValue] = useState("");
+  const { getAllReview } = useStaffPerformance();
+
+  console.log(getAllReview.data, getAllReview.isPending, getAllReview.error);
 
   return (
     <article>
