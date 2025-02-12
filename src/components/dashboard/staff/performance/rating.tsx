@@ -38,4 +38,33 @@ const StarRating: React.FC<RatingProp> = ({
   );
 };
 
+export const ratingStatuses = [
+  {
+    value: "NONE",
+    className: "bg-neutral-500 italic",
+    textClassNames: "text-neutral-800 italic",
+  },
+  { value: "POOR", className: "bg-red-500", textClassNames: "text-red-800" },
+  {
+    value: "FAIR",
+    className: "bg-amber-500",
+    textClassNames: "text-amber-800",
+  },
+  {
+    value: "GOOD",
+    className: "bg-purple-500",
+    textClassNames: "text-purple-800",
+  },
+  {
+    value: "VERY_GOOD",
+    className: "bg-blue-500",
+    textClassNames: "text-blue-800",
+  },
+  {
+    value: "EXCELLENT",
+    className: "bg-light-green",
+    textClassNames: "text-green",
+  },
+];
+
 export default StarRating;

@@ -87,6 +87,7 @@ export const newStaffSchema = Yup.object().shape({
 });
 
 export const staffPerformanceSchema = Yup.object().shape({
+  staff_id: Yup.string().required("Selecting a staff is required"),
   review_start_date: Yup.string().required("Review start date is required"),
   review_end_date: Yup.string().required("Review end date is required"),
   metrics: Yup.array()

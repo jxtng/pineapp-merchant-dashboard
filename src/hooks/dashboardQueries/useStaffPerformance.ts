@@ -31,12 +31,12 @@ export const useStaffPerformance = () => {
 
   const updateReview = useMutation({
     mutationFn: async (
-      credentials: InferType<typeof staffPerformanceSchema> & { id: string }
+      credentials: InferType<typeof staffPerformanceSchema>
     ): Promise<any> => {
       return api.put(
         APIEndpoints.staffPerformance.SINGLE_REVIEW(
           auth?.merchant,
-          credentials.id
+          credentials.staff_id
         ),
         credentials
       );
@@ -65,18 +65,18 @@ export const useStaffPerformance = () => {
     },
   });
 
-  const getAllReview = useQuery({
+  const reviews = useQuery({
     queryKey: ["allStaffPerformance"],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.staffPerformance.REVIEW(auth?.merchant)
       );
-      return response.data;
+      return response.data.reviews;
     },
   });
 
   return {
-    getAllReview,
+    reviews,
     createReview,
     updateReview,
     deleteReview,
