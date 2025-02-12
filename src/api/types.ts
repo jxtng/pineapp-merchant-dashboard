@@ -1,5 +1,3 @@
-import { BankData } from '../utils/formData';
-
 export type RegisterPayload = {
   merchant_category?: string;
   phone_number: string;
@@ -18,6 +16,7 @@ export type LoginResponse = {
   message: string;
   data: {
     token: string;
+    is_onboarding_completed: boolean;
   };
 };
 export type StaffUserPayloadData = {
@@ -237,7 +236,7 @@ export type MechantCategoryTypes = {
 export type ReservationQueryTypes = {
   reservation: {
     payload: {
-      reserved_for: 'table' | 'room';
+      reserved_for: "table" | "room";
       reserved_for_name: string;
       reservable: string;
       start_time: string;
@@ -269,7 +268,7 @@ export type ReservationQueryTypes = {
     payload: {
       name: string;
       columns: number;
-      type: 'room' | 'table';
+      type: "room" | "table";
     };
     response: {
       success: boolean;
@@ -285,7 +284,11 @@ export type AiAnalyticsQueryTypes = {
       analysis_id?: string; // Optional for new analytics
       pl_statement: string;
       balance_sheet: string;
-      monthly_revenue: { month: number; revenue: number; customer_turnover_rate: number }[];
+      monthly_revenue: {
+        month: number;
+        revenue: number;
+        customer_turnover_rate: number;
+      }[];
       growth_rate: { value: number; duration: number };
       monthly_expenses: { value: number; duration: number };
       customer_acquisition_cost: { value: number; duration: number };

@@ -43,6 +43,11 @@ const Providers = dynamic(
   }
 );
 
+const TokenCheck = dynamic(
+  () => import("../components/auth/TokenCheck").then((mod) => mod.default),
+  { ssr: false }
+);
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -51,7 +56,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${manrope.variable} ${poppins.variable}`}>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <TokenCheck />
+          {children}
+        </Providers>
       </body>
     </html>
   );
