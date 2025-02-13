@@ -81,10 +81,8 @@ export default function Business({}: Props) {
                   <ImageUploader
                     className="w-[141px] rounded-full h-[141px]"
                     apiImage=""
-                    /* defaultIcon={values?.image} */
-                    // defaultIcon={merchantDetails?.data?.image ?? profileImage}
                     defaultIcon={
-                      merchantDetails?.data?.image ??
+                      merchantDetails?.data?.merchant?.image ??
                       "https://placehold.co/200/png"
                     }
                     onBase64Change={(base64String: string) => {
