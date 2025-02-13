@@ -11,7 +11,7 @@ import Link from "next/link";
 
 const months = [
   { label: "January", value: "January" },
-  { label: "Feburary", value: "Feburary" },
+  { label: "February", value: "February" },
   { label: "March", value: "March" },
   { label: "April", value: "April" },
   { label: "May", value: "May" },
@@ -89,19 +89,29 @@ const columns = [
 
 const StaffPerformance = () => {
   const [inputValue, setInputValue] = useState("");
+  const [dueMonth, setDueMonth] = useState("");
+  const [dueYear, setDueYear] = useState("");
+
   const { reviews } = useStaffPerformance();
 
   const filteredReviews = reviews.data?.filter((review: any) => {
     const search = inputValue.toLowerCase();
 
-    return (
+    const formatedEndDate = formatDate(review.review_end_date).toLowerCase();
+
+    const searchFilter =
       !search ||
       review.staff.staff_id.toLowerCase().includes(search) ||
       review.staff.user.name.toLowerCase().includes(search) ||
       formatDate(review.review_start_date).toLowerCase().includes(search) ||
-      formatDate(review.review_end_date).toLowerCase().includes(search) ||
-      review.status.toLowerCase().includes(search)
-    );
+      formatedEndDate.includes(search) ||
+      review.status.toLowerCase().includes(search);
+
+    const dueFilter =
+      (!dueMonth || formatedEndDate.includes(dueMonth.toLowerCase())) &&
+      (!dueYear || formatedEndDate.includes(dueYear.toLowerCase()));
+
+    return searchFilter && dueFilter;
   });
 
   return (
@@ -125,24 +135,30 @@ const StaffPerformance = () => {
             })}
           </div>
           <div className="w-fit flex items-center gap-4 ml-8">
-            Month
+            Due Month
             <Select
               name="date"
-              placeholder={months[new Date().getMonth()].label}
-              options={months}
+              placeholder="None"
+              options={[{ label: "None", value: "" }].concat(months)}
               icon={true}
+              onSelect={(option: { value: string }) =>
+                setDueMonth(option.value)
+              }
             />
           </div>
           <div className="w-fit flex items-center gap-4">
-            Year
+            Due Year
             <Select
               name="date"
-              placeholder={new Date().getFullYear().toString()}
-              options={Array.from({ length: 10 }, (_, i) => ({
-                label: (new Date().getFullYear() - i).toString(),
-                value: (new Date().getFullYear() - i).toString(),
-              }))}
+              placeholder="None"
+              options={[{ label: "None", value: "" }].concat(
+                Array.from({ length: 10 }, (_, i) => ({
+                  label: (new Date().getFullYear() - i).toString(),
+                  value: (new Date().getFullYear() - i).toString(),
+                }))
+              )}
               icon={true}
+              onSelect={(option: { value: string }) => setDueYear(option.value)}
             />
           </div>
           <input
