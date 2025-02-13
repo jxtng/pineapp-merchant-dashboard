@@ -37,7 +37,6 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
     <button
       type={props.type ?? "button"}
       className={classNames(
-        className,
         width ?? "w-full",
         variant === "green"
           ? "bg-green text-white hover:enabled:bg-light-green border-none"
@@ -62,7 +61,8 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
         rounded ? "rounded-full" : "rounded-lg",
         "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center flex-col text-center",
         padding ?? "px-10",
-        "transition-all py-3.5"
+        "transition-all py-3.5",
+        className
       )}
       onClick={onClick}
       disabled={disabled}
@@ -77,11 +77,15 @@ export const AddButton: React.FC<ButtonProps> = ({
   disabled,
   onClick,
   children,
+  className,
 }) => {
   return (
     <button
       type="button"
-      className=" rounded-md  mb-2 flex-col flex items-end justify-end text-green border-b-green border-b  shadow-sm  p-3 "
+      className={classNames(
+        "rounded-md mb-2 flex-col flex items-end justify-end text-green border-b-green border-b hover:bg-light-green/20 shadow-sm p-3 transition-colors duration-300",
+        className
+      )}
       onClick={onClick}
       disabled={disabled}
     >
