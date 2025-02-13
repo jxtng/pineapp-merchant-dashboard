@@ -146,7 +146,7 @@ const StaffPerformance = () => {
             />
           </div>
           <input
-            placeholder="Search Staff"
+            placeholder="Search..."
             type="search"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}

@@ -16,8 +16,8 @@ const PerformanceView: Component = ({ review, staff }) => {
     ) / review.metrics.length || 0;
 
   return (
-    <div className="space-y-8 p-8">
-      <div className="flex items-center justify-between gap-4">
+    <div className="space-y-8 p-2 sm:p-8">
+      <div className="flex items-center justify-between flex-wrap gap-4">
         <Profile review={review} staff={staff} />
         <button className="p-3 flex gap-2 items-center bg-teal-600/20 hover:bg-teal-600/30 text-teal-600 rounded-md transition-colors duration-300 font-bold">
           <BsShare />
@@ -38,7 +38,7 @@ const PerformanceView: Component = ({ review, staff }) => {
         | Staff Performance Review
       </div>
 
-      <div className="grid grid-cols-8 [&_.attendance-metrics]:col-span-3 [&_.performance-metrics]:col-span-5">
+      <div className="grid sm:grid-cols-8 gap-4 sm:[&_.attendance-metrics]:col-span-3 sm:[&_.performance-metrics]:col-span-5 max-sm:text-center">
         <AttendanceMetrics review={review} staff={staff} />
         <PerformanceMetrics review={review} staff={staff} />
       </div>
@@ -167,12 +167,14 @@ const PerformanceMetrics: Component = ({ review }) => {
               <PiDotOutlineFill />
               {name}
             </span>
-            <div className="rating grid grid-cols-3 gap-2 justify-between">
-              <StarRating value={score} />
-              {(score / 5) * 100}%
+            <div className="rating flex gap-2 justify-between items-center">
+              <div className="flex gap-4 items-center">
+                <StarRating value={score} />
+                {(score / 5) * 100}%
+              </div>
               <div
                 className={classNames(
-                  "status px-2 py-1 rounded text-sm w-fit text-white justify-self-end",
+                  "status px-2 py-1 rounded text-sm w-fit text-white",
                   ratings[score].bg
                 )}
               >

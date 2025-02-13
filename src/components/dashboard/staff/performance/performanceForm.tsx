@@ -97,10 +97,14 @@ const PerformanceForm: React.FC<{
 
   const attendanceMetrics = {
     Date: new Date(currentStaff?.attendance?.date).toLocaleDateString(),
-    "Shift Start": currentStaff?.attendance?.shift?.start,
-    "Shift End": currentStaff?.attendance?.shift?.end,
+    "Shift Start": currentStaff?.attendance?.shift?.start ?? "NONE",
+    "Shift End": currentStaff?.attendance?.shift?.end ?? "NONE",
     Status: currentStaff?.attendance?.status ?? "NONE",
   };
+
+  if (attendanceMetrics.Date === "Invalid Date") {
+    attendanceMetrics.Date = "NONE";
+  }
 
   return (
     <div className="p-8 pt-0">
@@ -232,7 +236,7 @@ const PerformanceForm: React.FC<{
 
           <h2 className="text-lg font-bold">Overall Performance Rating</h2>
 
-          <div className="summary bg-light-green/10 border border-light-green rounded-2xl p-6 mb-4 flex gap-4 items-center justify-center flex-wrap text-xl font-bold tracking-wider">
+          <div className="summary bg-light-green/10 border border-light-green rounded-2xl p-6 mb-4 flex gap-4 items-center justify-center flex-wrap text-xl font-bold">
             <StarRating value={summaryRating} />
             <div className="separator text-3xl">&bull;</div>
             {Math.round(summaryRating * 100) / 100}/5
@@ -373,7 +377,7 @@ const PerformanceMetric: React.FC<{
               ratings[metricValues?.score ?? 0].bg
             )}
           >
-            {ratings[metricValues?.score ?? 0].value}
+            {ratings[metricValues?.score ?? 0].value.replace(/_/g, " ")}
           </div>
           <button
             type="button"
