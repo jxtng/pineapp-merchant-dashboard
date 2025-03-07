@@ -2,30 +2,29 @@ import Image from "next/image";
 
 function LogisticsCard({
   logo,
-  country,
+  company,
   location,
 }: {
   logo?: any;
-  country?: string;
+  company?: string;
   location?: string;
 }) {
   return (
-    <div className="flex flex-col bg-[#F5F5F5] w-full md:w-[199.5px] h-auto   rounded-[12px]">
-      <div className="p-[10px] w-full">
+    <div className="flex flex-col bg-[#F5F5F5] w-full md:w-[234px] h-auto rounded-xl">
+      <div className="p-2.5 w-full">
         <Image
           src={logo}
-          alt="logo"
-          className="lg:w-[179.5px] w-full rounded-[10px] h-[165.03px]"
+          alt={`${company} logo`}
+          width={180}
+          height={165}
+          className="rounded-xl"
+          style={{ objectFit: "cover", width: "100%", height: "auto" }}
         />
       </div>
 
-      <div className="bg-[#D5E4E4] items-start justify-start text-start rounded-b-[12px] p-[10px]">
-        <p className="font-[700] text-[8px] text-[#008B4D] leading-[11px]">
-          {country}
-        </p>
-        <p className="text-[#1D1D2B] font-[500] text-[8px] leading-[11px]">
-          location: {location}
-        </p>
+      <div className="bg-[#D5E4E4] items-start justify-start text-start rounded-b-xl p-2.5">
+        <p className="font-bold text-md text-[#008B4D]">{company}</p>
+        <p className="text-[#1D1D2B] font-medium text-sm">{location}</p>
       </div>
     </div>
   );

@@ -24,6 +24,7 @@ function NotificationLayout({
       <div className="flex flex-col space-y-5 pb-10">
         <p className="text-[#008B4D] text-base">
           You have {Number(notificationCount)} notification
+          {Number(notificationCount) === 1 ? "" : "s"}
         </p>
 
         {notificationCount && Number(notificationCount) > 0 ? (

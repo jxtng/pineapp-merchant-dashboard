@@ -105,6 +105,8 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/tasks/${taskId}`,
     TASK_STATUS: (merchant_id: string, taskId: string) =>
       `/merchants/${merchant_id}/tasks/${taskId}/status`,
+    QUICK_ADD_STAFF: (merchant_id: string) =>
+      `/merchants/${merchant_id}/staff/quick-add/`,
   },
 
   staffPerformance: {
@@ -225,4 +227,16 @@ export const APIEndpoints = {
     GET_ALL_AI_ANALYTICS: `/ai-analytics/`,
     CREATE_AI_ANALYTICS: `/ai-analytics/`,
   },
+
+  logistics: {
+    SUBSCRIBE: (merchant_id: string, logistics_id: string) =>
+      `/merchants/${merchant_id}/logistics/${logistics_id}/subscribe`,
+  
+    UNSUBSCRIBE: (merchantId: string, logisticsId: string) =>
+      `/merchants/${merchantId}/logistics/${logisticsId}/unsubscribe`,
+    
+    FETCH_SUBSCRIBED_LOGISTICS: (merchant_id: string) =>
+      `/merchants/${merchant_id}/logistics/`,
+  },
+  
 };

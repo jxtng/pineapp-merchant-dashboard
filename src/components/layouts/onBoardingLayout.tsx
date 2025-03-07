@@ -1,12 +1,11 @@
-import bgPattern from '@/src/assets/onboarding-patter-1.svg';
-import bgPattern2 from '@/src/assets/onboarding-pattern-2.svg';
-import bgPattern3 from '@/src/assets/onboarding-pattern-3.svg';
-import { authAtom } from '@/src/store/authAtoms';
-import { notify } from '@/src/utils/function';
-import { useAtomValue } from 'jotai';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import React, { ReactNode } from 'react';
+import bgPattern from "@/src/assets/onboarding-patter-1.svg";
+import bgPattern2 from "@/src/assets/onboarding-pattern-2.svg";
+import bgPattern3 from "@/src/assets/onboarding-pattern-3.svg";
+import { authAtom } from "@/src/store/authAtoms";
+import { useAtomValue } from "jotai";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import React, { ReactNode } from "react";
 
 interface OnBoardingLayoutProps {
   children: ReactNode;
@@ -20,8 +19,7 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
   const router = useRouter();
   const auth: any = useAtomValue(authAtom);
   if (!auth || !auth?.isAuthenticated) {
-    router.push('/sign-in/business');
-    notify('please sign in first to access this page', { type: 'error' });
+    router.push("/sign-in/business");
     return null; // Return null if not authenticated
   }
   return (

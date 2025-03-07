@@ -112,7 +112,7 @@ const StaffContent = () => {
               className="h-12 w-full md:max-w-96 px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-[#FFFFF0] outline-none"
             />
 
-            {activeView === "staffManagement" && (
+            {/* {activeView === "staffManagement" && (
               <PrimaryButton
                 variant="transparent"
                 className="h-12 whitespace-nowrap max-w-60"
@@ -120,7 +120,7 @@ const StaffContent = () => {
               >
                 Pay Salary
               </PrimaryButton>
-            )}
+            )} */}
 
             {/* {activeView === "staffAttendance" && (
               <div className="w-full flex justify-end">

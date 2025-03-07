@@ -8,6 +8,10 @@ module.exports = {
       {
         protocol: 'https',
         hostname: 'placehold.co'
+      },
+      {
+        protocol: 'https',
+        hostname: 'example.com' 
       }
     ],
   },

@@ -5,9 +5,10 @@ interface SelectProps {
   variant?: "plain" | "coloured";
   size?: "sm" | "md" | "lg";
   placeholder?: string;
-   value?: string|number;
+  value?: string | number;
   onChange?: (event: React.ChangeEvent<HTMLSelectElement>) => void;
-   options: { value: string; label: string }[];
+  options: { value: string; label: string }[];
+  error?: string;
   [anyOtherProp: string]: any;
 }
 
@@ -19,17 +20,15 @@ export const PrimarySelection: React.FC<SelectProps> = ({
   variant,
   onChange,
   options,
+  error,
+  ...props
 }) => {
   const inputClasses = `
-    border-[1px] rounded-[4px] my-[6px] font-manrope p-2 outline-none
-    ${
-      variant === "plain"
-        ? "w-full bg-[#2E9E4E]/[4%] lg:w-[382px] h-[56px] text-gray border-gray"
-        : ""
-    }
+    border-[1px] rounded-xl my-[6px] font-manrope p-2 outline-none cursor-pointer
+    ${variant === "plain" ? "w-full h-[56px] border-gray bg-white" : ""}
     ${
       variant === "coloured"
-        ? "bg-input-green w-full lg:w-[610px] h-[48px] text-gray h-auto"
+        ? "w-full lg:w-[610px] h-[48px] h-auto bg-mid-green/10"
         : ""
     }
   `;
@@ -50,18 +49,29 @@ export const PrimarySelection: React.FC<SelectProps> = ({
           {label}
         </label>
       )}
-      <select value={value} onChange={onChange} className={inputClasses}>
+      <select
+        {...props}
+        aria-label={label || placeholder || "Select an option"}
+        value={value}
+        onChange={onChange}
+        className={inputClasses}
+      >
         {placeholder && (
-          <option value="" disabled>
+          <option value="" disabled hidden>
             {placeholder}
           </option>
         )}
         {options.map((option) => (
-          <option key={option.value} value={option.value}>
+          <option
+            key={option.value}
+            value={option.value}
+            className="cursor-pointer"
+          >
             {option.label}
           </option>
         ))}
       </select>
+      {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
     </div>
   );
 };

@@ -12,11 +12,77 @@ import React from "react";
 import { FaPen, FaTrash } from "react-icons/fa6";
 import { useAtomValue } from "jotai";
 import { authAtom } from "@/src/store/authAtoms";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { useQuickAddStaff } from "@/src/hooks/dashboardQueries/useSettings";
+import Modal, { useModal } from "@/src/components/modals/modal";
+import { CgDanger } from "react-icons/cg";
+import Spinner from "@/src/components/spinner";
+import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
+import { QuickAddStaffPayload } from "@/src/types/staff";
+import { PrimarySelection } from "@/src/components/inputs/select";
+
+const validationSchema = Yup.object({
+  name: Yup.string().required("Name is required"),
+  email: Yup.string().email("Invalid email").required("Email is required"),
+  phone_number: Yup.string().required("Phone number is required"),
+  gender: Yup.string().oneOf(["male", "female"]).required("Gender is required"),
+  role: Yup.string().oneOf(["STAFF", "ADMIN"]).required("Role is required"),
+  password: Yup.string()
+    .matches(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_])[A-Za-z\d@$!%*?&]{8,64}$/,
+      "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
+    )
+    .required("Password is required"),
+  confirm_password: Yup.string()
+    .oneOf([Yup.ref("password")], "Passwords must match")
+    .required("Confirm password is required"),
+});
 
 export default function Access() {
   const { allPermissions, isLoadingPermissions, updatePermissionMutation } =
     usePermissions();
+  const { isOpen, openModal, closeModal } = useModal();
+  const [selectedUser, setSelectedUser] = React.useState<string | null>(null);
+  const { deleteStaff } = useStaff();
   const auth = useAtomValue<any>(authAtom);
+  const quickAddStaff = useQuickAddStaff();
+
+  const formik = useFormik<QuickAddStaffPayload>({
+    initialValues: {
+      name: "",
+      email: "",
+      phone_number: "",
+      gender: "male",
+      role: "STAFF",
+      password: "",
+      confirm_password: "",
+    },
+    validationSchema,
+    onSubmit: (values, { resetForm }) => {
+      quickAddStaff.mutate(values, {
+        onSuccess: () => {
+          resetForm();
+        },
+      });
+    },
+  });
+
+  const handleDelete = (userId: string) => {
+    setSelectedUser(userId);
+    openModal();
+  };
+
+  const confirmDelete = () => {
+    if (selectedUser) {
+      deleteStaff.mutate(selectedUser, {
+        onSuccess: () => {
+          closeModal();
+          setSelectedUser(null);
+        },
+      });
+    }
+  };
 
   // Get the correct permission type based on the user being edited, not the current user
   const getPermissionType = (userType: string): PermissionType => {
@@ -76,6 +142,16 @@ export default function Access() {
     ));
   };
 
+  const genderOptions = [
+    { value: "male", label: "Male" },
+    { value: "female", label: "Female" },
+  ];
+
+  const roleOptions = [
+    { value: "STAFF", label: "Staff" },
+    { value: "ADMIN", label: "Admin" },
+  ];
+
   return (
     <div className="w-full space-y-8">
       {allPermissions?.map((permission) => {
@@ -102,11 +178,12 @@ export default function Access() {
                   </p>
                 </div>
                 <div className="flex flex-1 w-full gap-4 justify-end items-start">
-                  <button type="button" title="Edit user details">
-                    <FaPen />
-                  </button>
-                  <button type="button" title="Delete users">
-                    <FaTrash color="#E70000" />
+                  <button
+                    onClick={() => handleDelete(permission.user._id)}
+                    type="button"
+                    title="Delete users"
+                  >
+                    <FaTrash color="#E70000" className="text-xl" />
                   </button>
                 </div>
               </div>
@@ -123,55 +200,149 @@ export default function Access() {
         );
       })}
 
-      <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
+      <form
+        onSubmit={formik.handleSubmit}
+        className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start"
+      >
         <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-[500] text-[#333333] my-5">
           Add new user
         </p>
+
         <PrimaryInput
-          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
-          name="Fname"
+          name="name"
+          value={formik.values.name}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={formik.touched.name ? formik.errors.name : undefined}
+          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray"
           placeholder="John Doe"
           type="text"
-          label="First Name"
+          label="Full Name"
           labelVariant="plain"
         />
+
         <PrimaryInput
-          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
           name="email"
-          placeholder="JohnDoe@johnDoe.doe"
+          value={formik.values.email}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={formik.touched.email ? formik.errors.email : undefined}
+          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray"
+          placeholder="johndoe@example.com"
           type="email"
           label="Email"
           labelVariant="plain"
         />
+
         <PrimaryInput
-          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
-          name="role"
-          placeholder="John Doe"
-          type="text"
-          label="Role"
+          name="phone_number"
+          value={formik.values.phone_number}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.phone_number ? formik.errors.phone_number : undefined
+          }
+          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray"
+          placeholder="+234..."
+          type="tel"
+          label="Phone Number"
           labelVariant="plain"
         />
+
+        <PrimarySelection
+          label="Gender"
+          name="gender"
+          placeholder="Select gender"
+          value={formik.values.gender}
+          onChange={(e) => {
+            const value = e.target.value as "male" | "female";
+            if (value === "male" || value === "female") {
+              formik.setFieldValue("gender", value);
+            }
+          }}
+          onBlur={formik.handleBlur}
+          options={genderOptions}
+          variant="plain"
+          error={formik.touched.gender ? formik.errors.gender : undefined}
+        />
+
+        <PrimarySelection
+          label="Role"
+          name="role"
+          placeholder="Select role"
+          value={formik.values.role}
+          onChange={(e) => {
+            const value = e.target.value as "STAFF" | "ADMIN";
+            if (value === "STAFF" || value === "ADMIN") {
+              formik.setFieldValue("role", value);
+            }
+          }}
+          onBlur={formik.handleBlur}
+          options={roleOptions}
+          variant="plain"
+          error={formik.touched.role ? formik.errors.role : undefined}
+        />
+
         <PrimaryInput
           name="password"
-          labelVariant="coloured"
-          bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+          value={formik.values.password}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={formik.touched.password ? formik.errors.password : undefined}
+          bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray"
           type="password"
-          label="New Password"
+          label="Password"
+          labelVariant="coloured"
         />
 
         <PrimaryInput
           name="confirm_password"
-          labelVariant="coloured"
-          bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+          value={formik.values.confirm_password}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.confirm_password
+              ? formik.errors.confirm_password
+              : undefined
+          }
+          bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray"
           type="password"
           label="Confirm Password"
+          labelVariant="coloured"
         />
-        <div className="flex items-end my-12  justify-end w-full">
-          <PrimaryButton type="submit" width="w-full lg:h-[2.5rem] h-[2rem]">
-            Save Changes
+
+        <div className="flex items-end my-12 justify-end w-full">
+          <PrimaryButton
+            type="submit"
+            width="w-full lg:h-[2.5rem] h-[2rem]"
+            disabled={quickAddStaff.isPending}
+          >
+            {quickAddStaff.isPending ? "Adding..." : "Add User"}
           </PrimaryButton>
         </div>
-      </div>
+      </form>
+
+      <Modal isOpen={isOpen} onClose={closeModal} className="max-w-lg">
+        <CgDanger size={"2x"} className="w-12 h-12 mx-auto text-red-500" />
+        <div className="min-h-[20vh] grid place-items-center">
+          <p>Are you sure you want to delete this user?</p>
+          <div className="flex gap-4 max-sm:flex-col max-sm:mt-5">
+            <PrimaryButton
+              onClick={closeModal}
+              disabled={deleteStaff?.isPending}
+            >
+              No, Cancel
+            </PrimaryButton>
+            <PrimaryButton
+              onClick={confirmDelete}
+              variant="red"
+              disabled={deleteStaff?.isPending}
+            >
+              {deleteStaff?.isPending ? <Spinner /> : "Yes, Delete"}
+            </PrimaryButton>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

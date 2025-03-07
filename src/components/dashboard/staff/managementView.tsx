@@ -43,9 +43,7 @@ const ManagementView = ({
     {
       Header: "ID",
       accessor: "id",
-      Cell: (row: any) => (
-        <span className="block max-w-[100px] truncate">#{row._id}</span>
-      ),
+      Cell: (row: any) => <span className="block">{row.staff_id}</span>,
     },
     {
       Header: "Name",

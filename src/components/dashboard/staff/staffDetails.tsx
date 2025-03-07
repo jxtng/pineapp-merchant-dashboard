@@ -127,10 +127,6 @@ const StaffDetails = () => {
                   }
                 />
                 <TextItem
-                  title="Salary"
-                  content={`₦${addCommasToNumber(data?.staff?.salary)}`}
-                />
-                <TextItem
                   title="Shift Start Day"
                   content={data?.staff?.merchant?.work_period?.day_from}
                 />
@@ -165,8 +161,18 @@ const StaffDetails = () => {
                   }
                 />
                 <TextItem
-                  title="Salary"
-                  content={`₦${addCommasToNumber(data?.staff?.salary)}`}
+                  title="Basic Salary"
+                  content={`₦${addCommasToNumber(data?.staff?.salary?.basic)}`}
+                />
+                <TextItem
+                  title="PAYE"
+                  content={`₦${addCommasToNumber(data?.staff?.salary?.paye)}`}
+                />
+                <TextItem
+                  title="Net Salary"
+                  content={`₦${addCommasToNumber(
+                    data?.staff?.salary?.basic - data?.staff?.salary?.paye
+                  )}`}
                 />
                 <TextItem
                   title="Bank Name"

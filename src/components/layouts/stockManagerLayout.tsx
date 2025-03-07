@@ -137,7 +137,9 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
         >
           <NewCategoryCard
             icon={squareIcon}
-            desc={`${allCategories?.data?.length} categories`}
+            desc={`${allCategories?.data?.length || 0} ${
+              allCategories?.data?.length === 1 ? "category" : "categories"
+            }`}
             status={true}
             name="All category"
             bg="bg-mid-green"

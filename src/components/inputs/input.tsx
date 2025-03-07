@@ -103,10 +103,10 @@ export const PrimaryInput: React.FC<InputProps> = ({
             <span
               className={`inline-flex items-center text-base font-medium leading-5 ${
                 isFocused || value ? "text-primary-black" : "text-gray-500"
-              } bg-gray-200 rounded-full gap-2 pr-4`}
+              } bg-gray-200 rounded-lg gap-2 px-2 pr-6`}
             >
               <Image
-                className="flex h-auto w-7"
+                className="flex h-auto w-5"
                 src={nigerianFlag}
                 alt="Nigerian Flag"
               />

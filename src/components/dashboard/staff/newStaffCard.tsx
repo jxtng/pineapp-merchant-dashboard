@@ -41,7 +41,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
     name: data?.staff?.user?.name ?? "",
     phone_number: data?.staff?.user?.phone_number ?? "",
     email: data?.staff?.user?.email ?? "",
-    salary: data?.staff?.salary ?? 1,
+    salary: data?.staff?.salary.basic ?? "",
     details: data?.staff?.details ?? "",
     role: data?.staff?.role ?? "",
     shifts: data?.staff?.shifts ?? [{ day: "", start_time: "", end_time: "" }],

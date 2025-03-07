@@ -1,78 +1,98 @@
-import { useState } from "react";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useAtom } from "jotai";
 import { PrimaryInput } from "../inputs/input";
-import SubscribeModal from "../dashboard/settings/subscribeModal";
+import { useSubscribeLogistics } from "@/src/hooks/dashboardQueries/useSettings";
+import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
+import { notify } from "@/src/utils/function";
 
 type Props = {
-  companyName: string; // Receive selected country name
+  companyDetails: {
+    _id: string;
+    name: string;
+    address: string;
+    business_phone: string;
+    business_email: string;
+    service_coverage: string;
+  };
 };
 
-function LogisticsSignupCard({ companyName }: Props) {
-  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+function LogisticsSignupCard({ companyDetails }: Props) {
+  const [openSideBar, setOpenSideBar] = useAtom(sidebarOptionAtom);
+  const { data: merchantDetails } = useGetMerchantDetails();
+  const { mutate: subscribeLogistics, isPending } = useSubscribeLogistics();
 
   const handleSubscribe = () => {
-    setIsModalOpen(true); // Open the modal
-  };
+    if (!merchantDetails?.merchant._id || !companyDetails._id) {
+      notify("Merchant ID or Logistics ID is missing", { type: "error" });
+      return;
+    }
 
-  const handleCloseModal = () => {
-    setIsModalOpen(false); // Close the modal
+    subscribeLogistics(
+      {
+        merchantId: merchantDetails.merchant._id,
+        logisticsId: companyDetails._id,
+      },
+      {
+        onSuccess: () => {
+          setOpenSideBar(false);
+        },
+        onError: () => {
+          setOpenSideBar(false);
+        },
+      }
+    );
   };
 
   return (
     <div className="flex flex-col gap-2 space-y-3">
       <PrimaryInput
-        name="Business_name"
-        placeholder="Ntachi Osa"
-        label="Business Name"
-      />
-      <PrimaryInput
-        name="Business_CAC_Number"
-        placeholder="RC123456"
-        label="Business CAC Number"
+        name="businessName"
+        label="Company Name"
+        value={companyDetails.name}
+        disabled
       />
       <PrimaryInput
         name="address"
-        placeholder="No 12 Independence Layout Enugu"
-        label="Physical address of the business"
+        label="Company Address"
+        value={companyDetails.address}
+        disabled
       />
       <PrimaryInput
-        name="Contact"
-        placeholder="0805637849"
-        label="Contact Information: Phone number"
+        name="contact"
+        label="Phone Number"
+        value={companyDetails.business_phone}
+        disabled
       />
       <PrimaryInput
-        name="email_contact"
-        placeholder="example: johndoe@example.com"
-        label="Contact Information: email address"
+        name="email"
+        label="Email Address"
+        value={companyDetails.business_email}
+        disabled
       />
       <PrimaryInput
-        name="email_contact"
-        placeholder="example:Food delivery platform connecting local restaurants with customers."
-        label="Nature of Business: Brief description of the business and products/ services offered."
+        name="coverage"
+        label="Service Coverage"
+        value={companyDetails.service_coverage}
+        disabled
       />
+
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button
-          onClick={() => setOpensideBar(!opensideBar)}
+          type="button"
+          onClick={() => setOpenSideBar(!openSideBar)}
           className="text-black text-[16px] font-[500] leading-[24px]"
         >
           Cancel
         </button>
         <button
+          type="button"
           onClick={handleSubscribe}
           className="bg-[#008B4D] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+          disabled={isPending}
         >
-          Subscribe
+          {isPending ? "Subscribing..." : "Subscribe"}
         </button>
       </div>
-
-      {/* Subscribe Modal */}
-      <SubscribeModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        companyName={companyName}
-      />
     </div>
   );
 }
