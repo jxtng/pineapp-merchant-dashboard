@@ -1,5 +1,18 @@
-import { atomWithStorage } from 'jotai/utils';
+import { atomWithStorage } from "jotai/utils";
 
-export const authAtom = atomWithStorage('auth', null, undefined, {
-  getOnInit: true,
-});
+interface AuthState {
+  isAuthenticated?: boolean;
+  isOnboardingCompleted?: boolean;
+  type?: string;
+  staff_role?: string;
+  [key: string]: any;
+}
+
+export const authAtom = atomWithStorage<AuthState | null>(
+  "auth",
+  null,
+  undefined,
+  {
+    getOnInit: true,
+  }
+);

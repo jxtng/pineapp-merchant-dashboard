@@ -41,14 +41,18 @@ const Select = ({
   searchPlaceholder,
   ...props
 }: selectProp) => {
-  // State hooks
   const divRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
-  const [selected, setSelected] = useState<string>("");
   const [showOptions, setShowOptions] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState(options);
+
+  // Get the selected option's label
+  const selectedOption = options?.find(
+    (option) => option.value === value || option.label === value
+  );
+  const selected = selectedOption?.label || value;
 
   // Handle click outside dropdown
   useOnClickOutside(dropdownRef, (event) => {
@@ -65,35 +69,17 @@ const Select = ({
   // Handle option click
   const handleOptionClick = (option: Record<string, any>) => {
     setShowOptions(false);
-    setSelected(option.label);
     if (onSelect) {
       onSelect(option);
     }
   };
-
-  // Effect to set selected value
-  useEffect(() => {
-    if (value) {
-      if (typeof value === "string") {
-        const selectedOption =
-          options.find((option) => option.label === value) ||
-          options.find((option) => option.value === value) ||
-          {};
-        setSelected(selectedOption.label);
-      } else {
-        const selectedOption =
-          options.find((option) => option.value === value.value) || {};
-        setSelected(selectedOption.label);
-      }
-    }
-  }, [value, options]);
 
   // Effect to filter options based on search term
   useEffect(() => {
     if (searchTerm) {
       const newOptions =
         options.filter((option) =>
-          option.label.toLowerCase().includes(searchTerm)
+          option.label.toLowerCase().includes(searchTerm.toLowerCase())
         ) || [];
       setData(newOptions);
     } else {
@@ -101,8 +87,13 @@ const Select = ({
     }
   }, [searchTerm, options]);
 
+  // Effect to update data when options change
+  useEffect(() => {
+    setData(options);
+  }, [options]);
+
   return (
-    <div ref={divRef} className="relative flex-1 space-y-4">
+    <div ref={divRef} className="relative flex-1 space-y-2.5">
       {/* Label */}
       {label && (
         <small
@@ -118,9 +109,9 @@ const Select = ({
       {/* Select button */}
       <button
         className={classNames(
-          "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light",
+          "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light min-h-12 lg:min-h-14",
           variant === "coloured"
-            ? "bg-white border-gray py-4"
+            ? "bg-green/[0%] border-[#DEE0E8] py-3"
             : "border-mid-green py-2.5",
           selected
             ? "text-black"
@@ -136,7 +127,7 @@ const Select = ({
       >
         {props?.icon && <Image src={filterIcon} alt="filter" />}
 
-        <span>{(selected || placeholder) ?? `Select ${name}`}</span>
+        <span>{selected || placeholder || `Select ${name}`}</span>
 
         <RxCaretDown
           className={classNames(
@@ -147,7 +138,7 @@ const Select = ({
         />
       </button>
 
-      {props?.error && <small className="text-red-400">{props?.error}</small>}
+      {props?.error && <small className="text-[#DD2E44]">{props?.error}</small>}
 
       {/* Options dropdown */}
       {showOptions && (
@@ -182,20 +173,16 @@ const Select = ({
           {isLoading ? (
             <Spinner />
           ) : (
-            data?.map((option, index) =>
-              option.label === value?.label ? (
-                []
-              ) : (
-                <div
-                  key={index}
-                  className="px-4 py-2.5 overflow-auto cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate capitalize"
-                  onClick={() => handleOptionClick(option)}
-                  style={{ maxWidth: "100%" }}
-                >
-                  {String(option.label).toLowerCase()}
-                </div>
-              )
-            )
+            data?.map((option, index) => (
+              <div
+                key={index}
+                className="px-4 py-2.5 overflow-auto cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate capitalize"
+                onClick={() => handleOptionClick(option)}
+                style={{ maxWidth: "100%" }}
+              >
+                {String(option.label).toLowerCase()}
+              </div>
+            ))
           )}
         </div>
       )}

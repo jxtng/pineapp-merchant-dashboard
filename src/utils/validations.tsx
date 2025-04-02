@@ -3,25 +3,29 @@ import * as Yup from "yup";
 export const formValidationSchema1 = Yup.object().shape({
   name: Yup.string().required("Business name is required"),
   business_owner_name: Yup.string().required(
-    "Business owner’s name is required"
+    "Business owner's name is required"
   ),
   category: Yup.string().required("Merchant category is required"),
-  //  category: Yup.string().required("Merchant category is required"),
   location: Yup.string().required("Merchant location is required"),
   cac: Yup.string().required("CAC is required"),
-  tin_category: Yup.string().required("tin category is required"),
+  tin_category: Yup.string().required("TIN category is required"),
   tin: Yup.string().required("TIN is required"),
-  address: Yup.string().required("Home address is required"),
   phone_number: Yup.string()
     .required("Phone number is required")
     .matches(/^[0-9]+$/, "Phone number is not valid"),
   business_phone: Yup.string()
     .required("Business phone number is required")
     .matches(/^[0-9]+$/, "Business phone number is not valid"),
+  business_email: Yup.string().required("Business email is required"),
 });
 
 const bankSchema = Yup.object().shape({
-  account_name: Yup.string().required("Account name is required"),
+  account_name: Yup.string().when(["account_number", "bank", "__isLoading"], {
+    is: (account_number: string, bank: any, isLoading: boolean) =>
+      account_number?.length === 10 && bank?.code && !isLoading,
+    then: (schema) => schema.required("Account name is required"),
+    otherwise: (schema) => schema.nullable(),
+  }),
   account_number: Yup.string()
     .required("Account number is required")
     .matches(/^[0-9]+$/, "Account number is not valid"),
@@ -32,6 +36,7 @@ const bankSchema = Yup.object().shape({
     })
     .nullable()
     .required("This field is required."),
+  __isLoading: Yup.boolean().optional(),
 });
 
 const servicesSchema = Yup.object().shape({
@@ -49,7 +54,24 @@ const servicesSchema = Yup.object().shape({
 export const formValidationSchema2 = Yup.object().shape({
   account_details: Yup.array()
     .of(bankSchema)
-    .min(1, "At least one bank is required"),
+    .min(1, "At least one bank is required")
+    .test("unique-accounts", function (value) {
+      if (!value) return true;
+      const seen = new Set();
+      const hasDuplicates = value.some((account) => {
+        if (!account.account_number || !account.bank?.code) return false;
+        const key = `${account.account_number}-${account.bank.code}`;
+        if (seen.has(key)) return true;
+        seen.add(key);
+        return false;
+      });
+      if (hasDuplicates) {
+        return this.createError({
+          message: "Duplicate bank account details are not allowed",
+        });
+      }
+      return true;
+    }),
   work_period: Yup.object().shape({
     day_from: Yup.string().required("Working days from is required"),
     day_to: Yup.string().required("Working days to is required"),

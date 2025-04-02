@@ -14,10 +14,7 @@ export const OnBoardingSuccess = (data: any) => {
   const router = useRouter();
   return (
     <div className="flex flex-col h-full  font-manrope justify-center items-center w-full">
-      <div
-        className="flex flex-col my-[2rem]  h-full w-full items-center lg:my-6"
-        // style={{ margin: "5rem 0rem 2rem 0rem" }}
-      >
+      <div className="flex flex-col my-8 h-full w-full items-center lg:my-6">
         <Image
           src={successTick}
           alt=""
@@ -25,20 +22,27 @@ export const OnBoardingSuccess = (data: any) => {
         />
       </div>
 
-      <span className="h-auto lg:h-[56px] my-[2rem]  text-[24px] lg:text-[32px]  text-center gap-2 text-green font-bold leading-[35px] lg:leading-[44px]">
+      <span className="h-auto lg:h-[56px] my-[2rem]  text-[24px] lg:text-[32px]  text-center gap-2 text-green font-bold leading-[35px] lg:leading-[44px] font-poppins">
         Congratulations
         <span className="h-auto lg:h-[56px] text-[30px] lg:text-[40px] font-bold leading-[35px] lg:leading-[56px] ml-2">
-          {data?.data?.data?.merchant?.name ?? businessName?.replace(/-/g, " ")}
+          {data?.data?.data?.merchant?.name ??
+            businessName?.replace(/[_-]/g, " ")}
         </span>
       </span>
 
-      <div className="lg:w-[994px] w-full  flex flex-col items-center ">
-        <p className="text-text-black text-center text-[16px] leading-[18px] lg:leading-[36px] lg:text-[24px] font-[500]">
-          You have been successfully onboarded, your TIN ID with your green
-          certificate has been sent to your email
-        </p>
-        <p className="text-green font-bold text-[24px] leading-[30px] lg:text-[32px] lg:leading-[44.8px]">
-          TIN ID - {data?.data?.data?.merchant?.tin}
+      <div className="lg:max-w-3xl w-full  flex flex-col items-center ">
+        <p className="text-text-black text-center leading-relaxed lg:text-xl font-poppins">
+          We're excited to have you on board! Your Green Certificate has been
+          sent to your registered email. It confirms your tax compliance and
+          unlocks Pine Business Grow's tools to enhance your business efficiency
+          by 400%. We look forward to your success!
+          <br />
+          <br />
+          Warm regards,
+          <br />
+          <span className="font-semibold italic">
+            The Pine Business Grow Team
+          </span>
         </p>
       </div>
 
@@ -48,7 +52,8 @@ export const OnBoardingSuccess = (data: any) => {
         </PrimaryButton>
       </div>
 
-      <div className="flex flex-col gap-[2rem] lg:gap-[4rem] lg:flex-row w-full justify-center items-center ">
+      {/* DISABLED, no need... for now. */}
+      {/* <div className="flex flex-col gap-[2rem] lg:gap-[4rem] lg:flex-row w-full justify-center items-center ">
         <OnboardingCard
           featureText="This includes a simpler versions of:"
           title="Basic/Simple ERP Package"
@@ -59,7 +64,7 @@ export const OnBoardingSuccess = (data: any) => {
           title="Premium/Large ERP Package"
           text="A Large versions of the ERP for a Large scale business, with 30 staff and above"
         />
-      </div>
+      </div> */}
     </div>
   );
 };

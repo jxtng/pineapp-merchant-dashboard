@@ -1,15 +1,24 @@
-'use client';
+"use client";
 
-import { PrimaryButton } from '@/src/components/button/button';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import AuthLayout from '@/src/components/layouts/authLayout';
-import Spinner from '@/src/components/spinner';
-import useAuth from '@/src/hooks/auth/useAuth';
-import { useRouter } from 'next/navigation'; 
+import { PrimaryButton } from "@/src/components/button/button";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import AuthLayout from "@/src/components/layouts/authLayout";
+import Spinner from "@/src/components/spinner";
+import useAuth from "@/src/hooks/auth/useAuth";
+import { useDataQueries } from "@/src/hooks/useDataQueries";
+import { useRouter } from "next/navigation";
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
+  const { merchantCategoryList, isMerchantCategoryListLoading } =
+    useDataQueries();
   const router = useRouter();
+
+  const merchantCategoryOptions =
+    merchantCategoryList?.categories?.map((category: any) => ({
+      label: category.name,
+      value: category._id,
+    })) || [];
 
   return (
     <AuthLayout>
@@ -36,7 +45,7 @@ export default function Register() {
             registerForm.touched.phone_number &&
             !!registerForm.errors.phone_number
               ? registerForm.errors.phone_number
-              : ''
+              : ""
           }
         />
         <PrimaryInput
@@ -46,8 +55,7 @@ export default function Register() {
           size="lg"
           label="Email"
           type="email"
-          // maxLength="11"
-          placeholder="example@mailcom"
+          placeholder="example@gmail.com"
           value={registerForm.values.email}
           onChange={registerForm.handleChange}
           onBlur={registerForm.handleBlur}
@@ -55,36 +63,29 @@ export default function Register() {
           error={
             registerForm.touched.email && !!registerForm.errors.email
               ? registerForm.errors.email
-              : ''
+              : ""
           }
         />
         <PrimaryInput
           name="businessCategory"
           labelVariant="coloured"
-          varinat="plain"
+          variant="plain"
           size="lg"
           label="Business Category"
-          placeholder='Choose Business Category'
+          placeholder="Choose Business Category"
           type="select"
           value={registerForm.values.businessCategory}
           onChange={registerForm.handleChange}
           onBlur={registerForm.handleBlur}
-          options={[
-            { label: 'Resturant', value: 'Restaurant' },
-            { label: 'Clubs', value: 'Clubs' },
-            { label: 'Hotels', value: 'Hotels' },
-            { label: 'Supermarket', value: 'Supermarket' },
-            { label: 'Entertainment Garden', value: 'Entertainment Garden' },
-            { label: 'Pharmacy', value: 'Pharmacy'},
-          ]}
+          options={merchantCategoryOptions}
+          disabled={isMerchantCategoryListLoading}
           required={true}
           error={
             registerForm.touched.businessCategory &&
             !!registerForm.errors.businessCategory
-            ? registerForm.errors.businessCategory
-            : ''
+              ? registerForm.errors.businessCategory
+              : ""
           }
-
         />
 
         <PrimaryInput
@@ -100,7 +101,7 @@ export default function Register() {
           error={
             registerForm.touched.password && !!registerForm.errors.password
               ? registerForm.errors.password
-              : ''
+              : ""
           }
         />
 
@@ -118,24 +119,29 @@ export default function Register() {
             registerForm.touched.confirmPassword &&
             !!registerForm.errors.confirmPassword
               ? registerForm.errors.confirmPassword
-              : ''
+              : ""
           }
         />
         <PrimaryButton
-          disabled={!registerForm.isValid || registerForm.isSubmitting}
+          disabled={
+            !registerForm.isValid ||
+            registerForm.isSubmitting ||
+            isMerchantCategoryListLoading
+          }
           type="submit"
           variant="green"
-          onClick={() => console.log('yes')}
           size="sm"
         >
-          {registerMutation.isPending ? <Spinner /> : 'Register'}
+          {registerMutation.isPending ? <Spinner /> : "Register"}
         </PrimaryButton>
       </form>
+
       <div className="mt-4 text-center mb-4">
         <span>Already have an account? </span>
         <button
+          type="button"
           className="text-green-600 hover:underline"
-          onClick={() => router.push('/sign-in/business')}
+          onClick={() => router.push("/sign-in/business")}
         >
           Login
         </button>
