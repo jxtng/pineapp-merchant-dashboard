@@ -7,7 +7,12 @@ export const registerFormSchema = Yup.object().shape({
     .min(11, "Must be exactly 11 digits")
     .max(11, "Must be exactly 11 digits")
     .required("Phone Number is required"),
-  password: Yup.string().required("Password is required"),
+  password: Yup.string()
+    .required("Password is required")
+    .matches(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_])[A-Za-z\d@$!%*?&]{8,64}$/,
+      "Password requirements not met."
+    ),
   confirmPassword: Yup.string()
     .oneOf([Yup.ref("password")], "Passwords must match")
     .required("Please confirm your password"),
@@ -18,7 +23,12 @@ export const registerFormSchema = Yup.object().shape({
 });
 
 export const resetFormSchema = Yup.object().shape({
-  password: Yup.string().required("Password is required"),
+  password: Yup.string()
+    .required("Password is required")
+    .matches(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_])[A-Za-z\d@$!%*?&]{8,64}$/,
+      "Password requirements not met."
+    ),
   confirmPassword: Yup.string()
     .oneOf([Yup.ref("password")], "Passwords must match")
     .required("Please confirm your password"),

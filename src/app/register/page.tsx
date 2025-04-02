@@ -7,6 +7,7 @@ import Spinner from "@/src/components/spinner";
 import useAuth from "@/src/hooks/auth/useAuth";
 import { useDataQueries } from "@/src/hooks/useDataQueries";
 import { useRouter } from "next/navigation";
+import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
@@ -88,22 +89,25 @@ export default function Register() {
           }
         />
 
-        <PrimaryInput
-          name="password"
-          labelVariant="coloured"
-          variant="plain"
-          size="lg"
-          type="password"
-          label="Password"
-          value={registerForm.values.password}
-          onChange={registerForm.handleChange}
-          onBlur={registerForm.handleBlur}
-          error={
-            registerForm.touched.password && !!registerForm.errors.password
-              ? registerForm.errors.password
-              : ""
-          }
-        />
+        <div>
+          <PrimaryInput
+            name="password"
+            labelVariant="coloured"
+            variant="plain"
+            size="lg"
+            type="password"
+            label="Password"
+            value={registerForm.values.password}
+            onChange={registerForm.handleChange}
+            onBlur={registerForm.handleBlur}
+            error={
+              registerForm.touched.password && !!registerForm.errors.password
+                ? registerForm.errors.password
+                : ""
+            }
+          />
+          <PasswordRequirements password={registerForm.values.password} />
+        </div>
 
         <PrimaryInput
           name="confirmPassword"

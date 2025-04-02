@@ -7,6 +7,7 @@ import Spinner from "@/src/components/spinner";
 import useAuth from "@/src/hooks/auth/useAuth";
 import Link from "next/link";
 import { FaCheck } from "react-icons/fa6";
+import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
 
 const MerchantNewPasswordPage = () => {
   const { resetForm, resetMutation } = useAuth();
@@ -24,22 +25,25 @@ const MerchantNewPasswordPage = () => {
         onSubmit={handleSubmit}
         className="flex-col flex gap-6 mb-6 text-white"
       >
-        <PrimaryInput
-          name="password"
-          labelVariant="coloured"
-          variant="plain"
-          size="lg"
-          type="password"
-          label="New Password"
-          value={resetForm.values.password}
-          onChange={resetForm.handleChange}
-          onBlur={resetForm.handleBlur}
-          error={
-            resetForm.touched.password && !!resetForm.errors.password
-              ? resetForm.errors.password
-              : ""
-          }
-        />
+        <div>
+          <PrimaryInput
+            name="password"
+            labelVariant="coloured"
+            variant="plain"
+            size="lg"
+            type="password"
+            label="New Password"
+            value={resetForm.values.password}
+            onChange={resetForm.handleChange}
+            onBlur={resetForm.handleBlur}
+            error={
+              resetForm.touched.password && !!resetForm.errors.password
+                ? resetForm.errors.password
+                : ""
+            }
+          />
+          <PasswordRequirements password={resetForm.values.password} />
+        </div>
 
         <PrimaryInput
           name="confirmPassword"
