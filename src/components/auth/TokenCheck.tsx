@@ -55,7 +55,8 @@ const TokenCheck = () => {
       token &&
       hasAuth &&
       !(auth as any)?.isOnboardingCompleted &&
-      !allowedPaths.some((path) => currentPath.startsWith(path))
+      !currentPath.startsWith("/onBoarding") &&
+      !currentPath.startsWith("/welcome")
     ) {
       router.push("/welcome");
     }

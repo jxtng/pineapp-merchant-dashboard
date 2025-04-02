@@ -52,13 +52,13 @@ export default function OnboardingPage() {
 
   // Redirect if onboarding is already completed
   useEffect(() => {
-    if (auth?.isOnboardingCompleted) {
+    if (auth?.isOnboardingCompleted && currentStep !== 2) {
       router.push("/");
     }
-  }, [auth?.isOnboardingCompleted, router]);
+  }, [auth?.isOnboardingCompleted, router, currentStep]);
 
-  // If we're checking onboarding status, show nothing
-  if (auth?.isOnboardingCompleted) {
+  // If we're checking onboarding status, show nothing - but allow step 3
+  if (auth?.isOnboardingCompleted && currentStep !== 2) {
     return null;
   }
 
