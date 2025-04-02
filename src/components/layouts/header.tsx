@@ -1,5 +1,4 @@
 import bell from "@/src/assets/bell.svg";
-import userAvatar from "@/src/assets/dashboardIcons/user.svg";
 import { authAtom } from "@/src/store/authAtoms";
 import {
   currentPageAtom,
@@ -140,15 +139,24 @@ const Header = () => {
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 className="h-[2.3219rem] w-[2.3219rem] rounded-full bg-[#F3FCFC] grid place-items-center overflow-hidden cursor-pointer hover:bg-[#E5F5F5] transition-colors"
               >
-                <Image
-                  src={user?.data?.image || userAvatar}
-                  alt="user avatar"
-                  width={37}
-                  height={37}
-                  className={`${
-                    user?.data?.image ? "object-cover" : "object-contain"
-                  } w-full h-full`}
-                />
+                {user?.data?.image ? (
+                  <Image
+                    src={user.data.image}
+                    alt="user avatar"
+                    width={37}
+                    height={37}
+                    className="object-cover w-full h-full"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-[#008B4D] flex items-center justify-center text-white text-lg font-bold">
+                    {(user?.data?.name || auth?.name)
+                      ?.split(" ")
+                      .map((word: string) => word[0])
+                      .join("")
+                      .slice(0, 2)
+                      .toUpperCase()}
+                  </div>
+                )}
               </div>
 
               <AnimatePresence>
@@ -256,15 +264,24 @@ const Header = () => {
             <span>{user?.data?.name || auth?.name}</span>
             <div>
               <div className="h-[2.5rem] w-[2.8906rem] rounded-full bg-[#F3FCFC] grid place-items-center overflow-hidden">
-                <Image
-                  src={user?.data?.image || userAvatar}
-                  alt="user avatar"
-                  width={46}
-                  height={40}
-                  className={`${
-                    user?.data?.image ? "object-cover" : "object-contain"
-                  } w-full h-full`}
-                />
+                {user?.data?.image ? (
+                  <Image
+                    src={user.data.image}
+                    alt="user avatar"
+                    width={46}
+                    height={40}
+                    className="object-cover w-full h-full"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-[#008B4D] flex items-center justify-center text-white text-lg font-bold">
+                    {(user?.data?.name || auth?.name)
+                      ?.split(" ")
+                      .map((word: string) => word[0])
+                      .join("")
+                      .slice(0, 2)
+                      .toUpperCase()}
+                  </div>
+                )}
               </div>
             </div>
           </>

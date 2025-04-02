@@ -78,20 +78,31 @@ export default function Business({}: Props) {
             <Form>
               <div className="my-4 w-full flex items-center justify-start gap-4 ">
                 <div className="relative w-fit">
-                  <ImageUploader
-                    className="w-[141px] rounded-full h-[141px]"
-                    apiImage=""
-                    defaultIcon={
-                      merchantDetails?.data?.merchant?.image ??
-                      "https://placehold.co/200/png"
-                    }
-                    onBase64Change={(base64String: string) => {
-                      console.log("Business String", base64String);
-                      setBase64Image(base64String);
-                      setFieldValue("image", base64String);
-                    }}
-                    isDisabled={false}
-                  />
+                  {base64Image || merchantDetails?.data?.merchant?.image ? (
+                    <ImageUploader
+                      className="w-[141px] rounded-full h-[141px]"
+                      apiImage=""
+                      defaultIcon={
+                        merchantDetails?.data?.merchant?.image ??
+                        "https://placehold.co/200/png"
+                      }
+                      onBase64Change={(base64String: string) => {
+                        console.log("Business String", base64String);
+                        setBase64Image(base64String);
+                        setFieldValue("image", base64String);
+                      }}
+                      isDisabled={false}
+                    />
+                  ) : (
+                    <div className="w-[141px] h-[141px] rounded-full bg-[#008B4D] flex items-center justify-center text-white text-[40px] font-bold">
+                      {merchantDetails?.data?.merchant?.name
+                        ?.split(" ")
+                        .map((word: string) => word[0])
+                        .join("")
+                        .slice(0, 2)
+                        .toUpperCase()}
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -100,7 +111,7 @@ export default function Business({}: Props) {
                   </p>
                 </div>
 
-                <StaffLoginURL />
+                {/* <StaffLoginURL /> */}
               </div>
               <div className=" space-y-4">
                 <div className="flex flex-col mt-[20px] items-start justify-start gap-3">

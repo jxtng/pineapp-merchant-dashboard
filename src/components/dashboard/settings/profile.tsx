@@ -52,15 +52,26 @@ function Profile({}: Props) {
                     alt="profile icon"
                     className="absolute bottom-[25px] z-30 right-[4px]"
                   />
-                  <ImageUploader
-                    className="w-[100px] rounded-full h-[100px] overflow-hidden"
-                    apiImage={user?.data?.image || ""}
-                    defaultIcon={Avatar}
-                    onBase64Change={(base64String: string) => {
-                      setBase64Image(base64String);
-                      setFieldValue("image", base64String);
-                    }}
-                  />
+                  {base64Image || user?.data?.image ? (
+                    <ImageUploader
+                      className="w-[100px] rounded-full h-[100px] overflow-hidden"
+                      apiImage={user?.data?.image || ""}
+                      defaultIcon={Avatar}
+                      onBase64Change={(base64String: string) => {
+                        setBase64Image(base64String);
+                        setFieldValue("image", base64String);
+                      }}
+                    />
+                  ) : (
+                    <div className="w-[100px] h-[100px] rounded-full bg-[#008B4D] flex items-center justify-center text-white text-[32px] font-bold overflow-hidden">
+                      {user?.data?.name
+                        ?.split(" ")
+                        .map((word: string) => word[0])
+                        .join("")
+                        .slice(0, 2)
+                        .toUpperCase()}
+                    </div>
+                  )}
                 </div>
 
                 <div>
