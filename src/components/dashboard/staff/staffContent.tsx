@@ -4,22 +4,22 @@ import { PrimaryButton } from "@/src/components/button/button";
 import AttendanceView from "@/src/components/dashboard/staff/attendanceView";
 import ManagementView from "@/src/components/dashboard/staff/managementView";
 import NewStaffCard from "@/src/components/dashboard/staff/newStaffCard";
+import TaskTrackerView from "@/src/components/dashboard/staff/taskTrackerView";
+import NewTaskCard from "@/src/components/dashboard/staff/newTaskCard";
 import SidebarOptions from "@/src/components/layouts/sidebarOptions";
 import { useGetStaff } from "@/src/hooks/dashboardQueries/staffQueries";
 import useDebounce from "@/src/hooks/useDebounce";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { authAtom } from "@/src/store/authAtoms";
 import { classNames } from "@/src/utils/function";
+import { useAtomValue } from "jotai";
 import { useSetAtom } from "jotai";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import PrimaryDatePicker from "../../date-picker";
-import TaskTrackerView from "./taskTrackerView";
-import NewTaskCard from "./newTaskCard";
 
 const StaffContent = () => {
   const [page, setPage] = useState<number>(0);
-  const [date, setDate] = useState(new Date());
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
   const [activeView, setActiveView] = useState<
@@ -28,61 +28,48 @@ const StaffContent = () => {
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const router = useRouter();
   const allStaff = useGetStaff(page + 1, debouncedInputValue);
+  const auth = useAtomValue(authAtom);
+  const isAdmin = (auth as any)?.type?.toLowerCase() === "admin";
 
   return (
     <article>
-      <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xxl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
-        <button
-          type="button"
-          className={classNames(
-            activeView === "staffManagement" || activeView === "taskTracker"
-              ? "bg-[#008B4D] text-white"
-              : "bg-[#8585851C] text-[#ADAFB5]",
-            "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
-          )}
-          onClick={() => setActiveView("staffManagement")}
-        >
-          Staff Management
-        </button>
-        <button
-          type="button"
-          className={classNames(
-            activeView === "staffAttendance"
-              ? "bg-[#008B4D] text-white"
-              : "bg-[#8585851C] text-[#ADAFB5]",
-            "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
-          )}
-          onClick={() => setActiveView("staffAttendance")}
-        >
-          Staff Attendance
-        </button>
-      </div>
-
-      {(activeView === "staffManagement" || activeView === "taskTracker") && (
-        <div className="w-full max-w-screen-sm mx-auto mt-10 flex gap-2 sm:h-12 xxl:h-[4.4063rem] overflow-hidden">
+      {isAdmin && (
+        <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xxl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
           <button
             type="button"
             className={classNames(
               activeView === "staffManagement"
-                ? "border-b-2 border-[#008B4D]"
-                : "hover:bg-[#8585851C] text-[#ADAFB5]",
-              "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2 rounded-xl"
+                ? "bg-[#008B4D] text-white"
+                : "bg-[#8585851C] text-[#ADAFB5]",
+              "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
             )}
             onClick={() => setActiveView("staffManagement")}
           >
-            Staff Information
+            Staff Management
           </button>
           <button
             type="button"
             className={classNames(
               activeView === "taskTracker"
-                ? "border-b-2 border-[#008B4D]"
-                : "hover:bg-[#8585851C] text-[#ADAFB5]",
-              "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2 rounded-xl"
+                ? "bg-[#008B4D] text-white"
+                : "bg-[#8585851C] text-[#ADAFB5]",
+              "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
             )}
             onClick={() => setActiveView("taskTracker")}
           >
             Task Tracker
+          </button>
+          <button
+            type="button"
+            className={classNames(
+              activeView === "staffAttendance"
+                ? "bg-[#008B4D] text-white"
+                : "bg-[#8585851C] text-[#ADAFB5]",
+              "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
+            )}
+            onClick={() => setActiveView("staffAttendance")}
+          >
+            Staff Attendance
           </button>
         </div>
       )}
@@ -111,26 +98,6 @@ const StaffContent = () => {
               onChange={(e) => setInputValue(e.target.value)}
               className="h-12 w-full md:max-w-96 px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-[#FFFFF0] outline-none"
             />
-
-            {/* {activeView === "staffManagement" && (
-              <PrimaryButton
-                variant="transparent"
-                className="h-12 whitespace-nowrap max-w-60"
-                onClick={() => router.push("staff/pay-salary")}
-              >
-                Pay Salary
-              </PrimaryButton>
-            )} */}
-
-            {/* {activeView === "staffAttendance" && (
-              <div className="w-full flex justify-end">
-                <PrimaryDatePicker
-                  className="relative h-12 whitespace-nowrap font-poppins"
-                  selected={date}
-                  setSelected={setDate}
-                />
-              </div>
-            )} */}
 
             {(activeView === "staffManagement" ||
               activeView === "staffAttendance") && (

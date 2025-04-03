@@ -117,7 +117,7 @@ const Header = () => {
         {routeName !== "super" ? (
           <>
             <div className="relative">
-              <div className="absolute -top-0.5 -right-0.5 min-w-2.5 h-2.5 bg-[#008B4D] rounded-full text-[5.95px] text-white grid place-content-center">
+              <div className="absolute -top-0.5 -right-0.5 min-w-4 h-4 bg-[#008B4D] rounded-full text-[0.5rem] text-white grid place-content-center">
                 <span className="pt-px">{unreadCount}</span>
               </div>
 
@@ -128,7 +128,7 @@ const Header = () => {
                     : "/admin/notifications"
                 }
               >
-                <Image src={bell} alt="notifications" />
+                <Image src={bell} alt="notifications" className="size-8" />
               </Link>
             </div>
 

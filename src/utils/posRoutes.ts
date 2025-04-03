@@ -104,9 +104,9 @@ export const merchantSidebarLinksList = [
     divider: true,
   },
   {
-    title: "Staff",
+    title: "Staffs",
     href: "/merchant/staff",
-    page: "Staff",
+    page: "Staff Management",
     icon: peopleFill,
     divider: true,
   },
