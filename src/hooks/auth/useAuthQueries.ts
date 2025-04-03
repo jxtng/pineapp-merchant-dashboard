@@ -218,6 +218,16 @@ const useAuthQueries = () => {
     },
     onSuccess: (data) => {
       notify(data.message, { type: "success" });
+      // Update auth state with merchant ID
+      const currentAuth = JSON.parse(localStorage.getItem("auth") || "null");
+      if (currentAuth) {
+        const updatedAuth = {
+          ...currentAuth,
+          merchant: data.data.merchant._id,
+        };
+        localStorage.setItem("auth", JSON.stringify(updatedAuth));
+        setAuth(updatedAuth);
+      }
     },
   });
 

@@ -79,11 +79,18 @@ export default function OnboardingPage() {
     try {
       const response = await onBoardingMutation.mutateAsync(payload);
       setResponseData(response);
+
+      // Wait a moment for localStorage and auth state to sync
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
       // Update auth state to mark onboarding as completed
+      const currentAuth = JSON.parse(localStorage.getItem("auth") || "null");
       setAuth({
-        ...auth,
+        ...currentAuth,
         isOnboardingCompleted: true,
+        merchant: response.data.merchant._id,
       });
+
       nextStep();
     } catch (error) {
       console.error("Submission error:", error);
@@ -91,6 +98,7 @@ export default function OnboardingPage() {
       setIsSubmitting(false);
     }
   };
+
   const nextStep = () => setCurrentStep((prev) => prev + 1);
 
   const getValidationSchema = () => {

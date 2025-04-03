@@ -36,7 +36,14 @@ export type FormatedUpdateStaffPayload = {
 };
 export type OnBoardingResponse = {
   message: string;
-  data: {};
+  data: {
+    merchant: {
+      _id: string;
+      name: string;
+      [key: string]: any;
+    };
+    [key: string]: any;
+  };
 };
 
 export interface StaffQuerries {

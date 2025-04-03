@@ -5,6 +5,7 @@ interface AuthState {
   isOnboardingCompleted?: boolean;
   type?: string;
   staff_role?: string;
+  merchant?: string;
   [key: string]: any;
 }
 
