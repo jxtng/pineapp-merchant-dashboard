@@ -14,13 +14,14 @@ import { useSetAtom } from "jotai";
 import Cookies from "js-cookie";
 import { usePathname, useRouter } from "next/navigation";
 import { getDecodedJwtToken } from "./useDecodedJwtToken";
-import { registerToken } from "@/src/store/uiAtoms";
+import { registerToken, viewAtom } from "@/src/store/uiAtoms";
 
 const useAuthQueries = () => {
   const path = usePathname();
   const queryClient = useQueryClient();
   const setAuth = useSetAtom(authAtom);
   const setToken = useSetAtom(registerToken);
+  const setView = useSetAtom(viewAtom);
   const router = useRouter();
 
   // Add helper function to determine cookie domain
@@ -174,11 +175,7 @@ const useAuthQueries = () => {
         setToken(data?.data?.token);
         router.push("/forgot-password/admin/reset");
       } else {
-        const redirectUrl =
-          new URLSearchParams(window.location.search).get("source") === "login"
-            ? "/sign-in/business"
-            : "/welcome";
-        router.push(redirectUrl);
+        setView("success");
       }
     },
   });

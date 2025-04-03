@@ -1,7 +1,7 @@
 "use client";
 
 import bgPattern from "@/src/assets/auth-pattern-2.png";
-import logo from "@/src/assets/logo.png";
+import logo from "@/src/assets/logo.svg";
 import { PrimaryButton } from "@/src/components/button/button";
 import AuthLayout from "@/src/components/layouts/authLayout";
 import useAuth from "@/src/hooks/auth/useAuth";
@@ -9,18 +9,20 @@ import Image from "next/image";
 import { FaCheck } from "react-icons/fa6";
 import OTPInput from "react-otp-input";
 import { useSearchParams } from "next/navigation";
+import { useAtomValue } from "jotai";
+import { viewAtom } from "@/src/store/uiAtoms";
 
 export default function Test() {
   const {
     phoneNumber,
     email,
-    view,
     OTP,
     router,
     handleOtpChange,
     handleVerify,
     requestOTPMutation,
   } = useAuth();
+  const view = useAtomValue(viewAtom);
 
   const searchParams = useSearchParams();
   const source = searchParams.get("source");
@@ -120,9 +122,9 @@ export default function Test() {
       </div>
       <div className="h-screen pt-[60px] flex flex-col justify-between items-center gap-20">
         <Image
-          className="flex h-[5.9375rem] w-auto mx-auto"
+          className="flex h-[5.9375rem] w-auto mx-auto z-40"
           src={logo}
-          alt="Enugu SIRS"
+          alt="Pine Business Grow"
         />
         <div className="text-center space-y-6 mb-auto">
           <div className="h-[6.5625rem] w-[6.5625rem] rounded-full flex items-center justify-center bg-light-green mx-auto">
@@ -137,7 +139,6 @@ export default function Test() {
           </p>
           <div className="max-w-[23.875rem] mx-auto">
             <PrimaryButton
-              disabled={OTP.length < 6}
               onClick={() => router.push("/sign-in/business")}
               variant="green"
               size="sm"
