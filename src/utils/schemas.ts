@@ -34,15 +34,56 @@ export const resetFormSchema = Yup.object().shape({
     .required("Please confirm your password"),
 });
 
-export const loginFormSchema = Yup.object().shape({
-  phone_number: Yup.string()
-    .required()
-    .matches(/^[0-9]+$/, "Must be only digits")
-    .min(10, "Must be exactly 10 digits")
-    .max(11, "Must be exactly 10 digits")
-    .required("Phone Number is required"),
-  password: Yup.string().required("Password is required"),
-});
+export const loginFormSchema = Yup.object()
+  .shape({
+    phone_number: Yup.string()
+      .test(
+        "phone-or-email",
+        "Phone number or email is required",
+        function (value) {
+          return !!(value || this.parent.email);
+        }
+      )
+      .test(
+        "phone-validation",
+        "Invalid phone number format",
+        function (value) {
+          // Only validate if phone is being used (not email)
+          if (value) {
+            return /^[0-9]{11}$/.test(value);
+          }
+          return true;
+        }
+      ),
+    email: Yup.string()
+      .test(
+        "phone-or-email",
+        "Phone number or email is required",
+        function (value) {
+          return !!(value || this.parent.phone_number);
+        }
+      )
+      .test("email-validation", "Invalid email format", function (value) {
+        // Only validate if email is being used (not phone)
+        if (value) {
+          return /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value);
+        }
+        return true;
+      }),
+    password: Yup.string()
+      .required("Password is required")
+      .min(8, "Password must be at least 8 characters"),
+  })
+  .test(
+    "one-field-only",
+    "Please provide either email or phone number, not both",
+    function (values) {
+      return (
+        (!!values.email && !values.phone_number) ||
+        (!values.email && !!values.phone_number)
+      );
+    }
+  );
 
 export const forgotPasswordFormSchema = Yup.object().shape({
   email: Yup.string().email().required("Email is required"),

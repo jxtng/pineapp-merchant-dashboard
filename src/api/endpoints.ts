@@ -11,6 +11,7 @@ export const APIEndpoints = {
       `/payments/validate/${bank_code}/${account_number}`,
     TIN_VERIFICATION: (tin: string) => `/verify/tin/${tin}`,
     CAC_VERIFICATION: (cac: string) => `/verify/cac/${cac}`,
+    REQUEST_OTP: "/api/v1/auth/otp/request",
   },
 
   permissions: {
@@ -231,12 +232,11 @@ export const APIEndpoints = {
   logistics: {
     SUBSCRIBE: (merchant_id: string, logistics_id: string) =>
       `/merchants/${merchant_id}/logistics/${logistics_id}/subscribe`,
-  
+
     UNSUBSCRIBE: (merchantId: string, logisticsId: string) =>
       `/merchants/${merchantId}/logistics/${logisticsId}/unsubscribe`,
-    
+
     FETCH_SUBSCRIBED_LOGISTICS: (merchant_id: string) =>
       `/merchants/${merchant_id}/logistics/`,
   },
-  
 };

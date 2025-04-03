@@ -8,6 +8,7 @@ import useAuth from "@/src/hooks/auth/useAuth";
 import Image from "next/image";
 import { FaCheck } from "react-icons/fa6";
 import OTPInput from "react-otp-input";
+import { useSearchParams } from "next/navigation";
 
 export default function Test() {
   const {
@@ -18,17 +19,49 @@ export default function Test() {
     router,
     handleOtpChange,
     handleVerify,
+    requestOTPMutation,
   } = useAuth();
 
+  const searchParams = useSearchParams();
+  const source = searchParams.get("source");
+  const isFromLogin = source === "login";
+
   return view === "main" ? (
-    <AuthLayout title="Verify Phone Number">
+    <AuthLayout title="Verify Your Account">
       <p className="mb-6 text-[#10375C] leading-loose">
-        Input Code sent to{" "}
-        <code className="bg-gray-200 py-0.5 px-2 rounded-md">
-          {phoneNumber}
-        </code>{" "}
-        and <code className="bg-gray-200 py-0.5 px-2 rounded-md">{email}</code>{" "}
-        to verify your account
+        {isFromLogin ? (
+          <>
+            Please enter the verification code sent to{" "}
+            {phoneNumber ? (
+              <code className="bg-gray-200 py-0.5 px-2 rounded-md">
+                {phoneNumber}
+              </code>
+            ) : email ? (
+              <code className="bg-gray-200 py-0.5 px-2 rounded-md">
+                {email}
+              </code>
+            ) : (
+              "your contact"
+            )}{" "}
+            to complete your login
+          </>
+        ) : (
+          <>
+            Input Code sent to{" "}
+            <code className="bg-gray-200 py-0.5 px-2 rounded-md">
+              {phoneNumber}
+            </code>{" "}
+            {email && (
+              <>
+                and{" "}
+                <code className="bg-gray-200 py-0.5 px-2 rounded-md">
+                  {email}
+                </code>
+              </>
+            )}{" "}
+            to verify your account
+          </>
+        )}
       </p>
       <div className="flex-col flex gap-3 mb-6">
         <div className="otp">
@@ -41,14 +74,34 @@ export default function Test() {
             renderInput={(props) => <input {...props} />}
           />
         </div>
-        <PrimaryButton
-          disabled={OTP.length < 6}
-          onClick={handleVerify}
-          variant="green"
-          size="sm"
-        >
-          Submit
-        </PrimaryButton>
+        <div className="flex flex-col gap-2">
+          <PrimaryButton
+            disabled={OTP.length < 6}
+            onClick={handleVerify}
+            variant="green"
+            size="sm"
+          >
+            Submit
+          </PrimaryButton>
+          <button
+            type="button"
+            onClick={() => {
+              const data: {
+                source: "login" | "register";
+                phone_number?: string;
+                email?: string;
+              } = {
+                source: isFromLogin ? "login" : "register",
+              };
+              if (phoneNumber) data.phone_number = phoneNumber;
+              if (email) data.email = email;
+              requestOTPMutation.mutate(data);
+            }}
+            className="text-sm text-gray-600 hover:text-gray-800"
+          >
+            Didn't receive code? Click to resend
+          </button>
+        </div>
       </div>
     </AuthLayout>
   ) : (
@@ -76,10 +129,11 @@ export default function Test() {
             <FaCheck className="text-[34.42px] text-white" />
           </div>
           <h1 className="font-extrabold text-[2rem] leading-[2.8rem]">
-            Phone Number Verified
+            {email ? "Email Verified" : "Phone Number Verified"}
           </h1>
           <p className="text-text-black text-2xl">
-            Congratulations your Phone Number have been successfully Verified
+            Congratulations! Your {email ? "email address" : "phone number"} has
+            been successfully verified
           </p>
           <div className="max-w-[23.875rem] mx-auto">
             <PrimaryButton

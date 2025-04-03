@@ -5,10 +5,11 @@ export type RegisterPayload = {
   confirmPassword: string;
   email: string;
 };
-export type LoginPayload = {
-  phone_number: string;
+export interface LoginPayload {
+  phone_number?: string;
+  email?: string;
   password: string;
-};
+}
 export type resPayload = {
   message: string;
 };

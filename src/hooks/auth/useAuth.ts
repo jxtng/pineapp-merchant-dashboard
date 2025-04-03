@@ -35,6 +35,7 @@ const useAuth = () => {
     verifyMutation,
     onBoardingMutation,
     resetMutation,
+    requestOTPMutation,
   } = useAuthQueries();
 
   const router = useRouter();
@@ -84,9 +85,11 @@ const useAuth = () => {
     const data: any = {
       otp: OTP,
     };
+    // Include both identifiers if available, the verify mutation will handle which one to use
     if (phoneNumber) {
       data.phone_number = phoneNumber;
-    } else {
+    }
+    if (email) {
       data.email = email;
     }
     await verifyMutation.mutateAsync(data);
@@ -100,10 +103,12 @@ const useAuth = () => {
     initialValues: {
       phone_number: "",
       password: "",
+      email: "",
     },
     validationSchema: loginFormSchema,
     onSubmit: async (values) => {
       setPhoneNumber(values.phone_number);
+      setEmail(values.email);
       await loginMutation.mutateAsync(values);
     },
   });
@@ -212,6 +217,7 @@ const useAuth = () => {
     resetMutation,
     businessName,
     setBusinessName,
+    requestOTPMutation,
   };
 };
 

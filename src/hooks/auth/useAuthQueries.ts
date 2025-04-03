@@ -68,12 +68,50 @@ const useAuthQueries = () => {
     },
   });
 
+  const requestOTPMutation = useMutation({
+    mutationFn: async (data: {
+      email?: string;
+      phone_number?: string;
+      source?: "login" | "register";
+    }) => {
+      return api.post(APIEndpoints.auth.REQUEST_OTP, data);
+    },
+    onError: (error) => {
+      notify(error.message, { type: "error" });
+    },
+  });
+
+  interface ApiError extends Error {
+    data?: {
+      phone_number?: string;
+      email?: string;
+    };
+  }
+
   const loginMutation = useMutation({
     mutationFn: async (credentials: LoginPayload): Promise<LoginResponse> => {
       return api.post(APIEndpoints.auth.LOGIN, credentials);
     },
-    onError: (error) => {
-      notify(error.message, { type: "error" });
+    onError: async (error: ApiError) => {
+      if (
+        error?.message?.includes("verify phone number") ||
+        error?.message?.includes("verify email")
+      ) {
+        // Set necessary data for verification and request OTP
+        setToken("");
+        const identifier = error?.data?.phone_number || error?.data?.email;
+        const type = error?.data?.phone_number ? "phone_number" : "email";
+
+        // Request OTP before redirecting
+        await requestOTPMutation.mutateAsync({
+          [type]: identifier,
+          source: "login",
+        });
+
+        router.push("/verify?source=login");
+      } else {
+        notify(error.message, { type: "error" });
+      }
     },
     onSuccess: (data) => {
       notify(data.message, { type: "success" });
@@ -107,20 +145,25 @@ const useAuthQueries = () => {
   const verifyMutation = useMutation({
     mutationFn: async ({
       phone_number,
+      email,
       ...rest
     }: {
-      phone_number: string;
+      phone_number?: string;
+      email?: string;
       action?: string;
       otp: string;
-      email?: string;
     }): Promise<{ message: string; data: any }> => {
       if (path === "/forgot-password/admin/verify-otp") {
         rest.action = "forget_password";
       }
-      return api.post(
-        `${APIEndpoints.auth.VERIFY}/${phone_number ?? rest?.email}`,
-        rest
-      );
+
+      // Determine which identifier to use in the URL
+      const identifier = phone_number || email;
+      if (!identifier) {
+        throw new Error("Either phone number or email is required");
+      }
+
+      return api.post(`${APIEndpoints.auth.VERIFY}/${identifier}`, rest);
     },
     onError: (error) => {
       notify(error.message, { type: "error" });
@@ -131,7 +174,11 @@ const useAuthQueries = () => {
         setToken(data?.data?.token);
         router.push("/forgot-password/admin/reset");
       } else {
-        router.push("/sign-in/business");
+        const redirectUrl =
+          new URLSearchParams(window.location.search).get("source") === "login"
+            ? "/sign-in/business"
+            : "/welcome";
+        router.push(redirectUrl);
       }
     },
   });
@@ -204,6 +251,7 @@ const useAuthQueries = () => {
     logoutMutation,
     onBoardingMutation,
     resetMutation,
+    requestOTPMutation,
   };
 };
 
