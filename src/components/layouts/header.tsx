@@ -85,16 +85,15 @@ const Header = () => {
   return (
     <header
       className={classNames(
-        openSideBar ? "pl-16 pr-6" : "pl-24",
         routeName === "super" ? "border-b border-[#00808066]" : "",
-        "fixed top-0 w-full bg-white/70 z-10 lg:pl-28 xxl:pl-32 flex justify-between items-center lg:pr-5 py-6 backdrop-blur-lg backdrop-filter"
+        "fixed top-0 w-full bg-white/70 z-10 lg:pl-32 xxl:pl-36 flex justify-between items-center px-6 lg:pr-5 py-6 backdrop-blur-lg backdrop-filter"
       )}
     >
       <button
         type="button"
         title="open sidebar"
         onClick={() => setOpenSideBar(!openSideBar)}
-        className="absolute items-center lg:hidden top-7 left-6"
+        className="items-center lg:hidden"
       >
         <IoIosMenu className="size-7" />
       </button>
@@ -105,7 +104,7 @@ const Header = () => {
             type="button"
             aria-label="Go back"
             onClick={() => window.history.back()}
-            className="p-3 rounded-full bg-[#292C2D] text-white grid place-items-center text-xs"
+            className="p-3 rounded-full bg-[#292C2D] text-white grid place-items-center text-xs max-lg:hidden"
           >
             <FaAngleLeft />
           </button>

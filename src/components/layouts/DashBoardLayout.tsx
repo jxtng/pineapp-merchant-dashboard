@@ -12,13 +12,8 @@ const DashBoardLayout = ({ children }: { children: ReactNode }) => {
   return (
     <div className="block w-full">
       <Header />
-
       <SideBar />
-      <main
-        className={`relative ${
-          openSidebar ? "px-6" : "pl-24 pr-5"
-        } lg:pl-28 lg:pr-6 xxl:pl-32 pt-28 pb-10 h-screen overflow-x-hidden`}
-      >
+      <main className="relative lg:pl-32 lg:pr-6 xxl:pl-36 px-6 pt-28 pb-10 h-screen overflow-x-hidden">
         {children}
       </main>
     </div>

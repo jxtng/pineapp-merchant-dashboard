@@ -104,54 +104,80 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [merchantDetails?.data?.merchant?.name]);
 
+  // Get merchant initials for logo placeholder
+  const getInitials = (name?: string) => {
+    if (!name) return "M";
+    return name
+      .split(" ")
+      .map((word) => word[0])
+      .join("")
+      .toUpperCase()
+      .substring(0, 2);
+  };
+
   return (
     <>
-      {/* Sidebar container */}
+      {/* Sidebar overlay - only shown when sidebar is visible on mobile */}
+      {!openSideBar && (
+        <div
+          className="lg:hidden fixed inset-0 bg-black/30 z-40 backdrop-blur-sm"
+          onClick={() => setOpenSideBar(true)}
+        />
+      )}
+
+      {/* Sidebar container - floating design */}
       <aside
-        className={`fixed z-20 transition-transform duration-700 lg:translate-x-0 top-0 h-screen w-min px-2 bg-mid-green text-white overflow-y-auto py-5 flex flex-col justify-between gap-4 ${
+        className={`fixed z-50 transition-all duration-500 shadow-xl lg:shadow-none lg:translate-x-0 top-0 h-screen w-[220px] sm:w-[240px] lg:w-min px-3 bg-mid-green text-white overflow-y-auto py-5 flex flex-col justify-between gap-4 rounded-r-xl ${
           openSideBar
             ? "transform -translate-x-full"
             : "transform translate-x-0"
-        } ${
-          routeName === "admin" || routeName === "merchant"
-            ? "rounded-br-none rounded-tr-none "
-            : "rounded-br-[30px] rounded-tr-[30px] "
         }`}
         ref={sideBarRef}
       >
-        {/* Close button for mobile view */}
-        <button
-          type="button"
-          title="Close Sidebar"
-          onClick={() => setOpenSideBar(!openSideBar)}
-          className="absolute left-1/2 lg:hidden top-5 -translate-x-1/2"
-        >
-          <IoIosClose className="size-8" />
-        </button>
+        {/* Header area with close button positioned at top-right */}
+        <div className="relative mb-6">
+          <button
+            type="button"
+            title="Close Sidebar"
+            onClick={() => setOpenSideBar(!openSideBar)}
+            className="absolute -right-1 -top-1 lg:hidden z-30 bg-white/20 rounded-full p-1"
+          >
+            <IoIosClose className="size-6 text-white" />
+          </button>
+
+          {/* Company logo or initials */}
+          <div className="mt-4">
+            {(routeName === "admin" || routeName === "merchant") &&
+            !merchantDetails?.data?.merchant?.image ? (
+              <div className="mx-auto size-[80px] rounded-full bg-white text-mid-green flex items-center justify-center font-bold text-xl">
+                {getInitials(merchantDetails?.data?.merchant?.name)}
+              </div>
+            ) : (
+              <Image
+                className="flex h-auto w-auto max-w-[87px] mx-auto rounded-full"
+                width={87}
+                height={87}
+                src={
+                  routeName === "admin" || routeName === "merchant"
+                    ? merchantDetails?.data?.merchant?.image ?? ""
+                    : logoImg
+                }
+                alt=""
+              />
+            )}
+            {/* Company name - visible on mobile */}
+            {(routeName === "admin" || routeName === "merchant") && (
+              <p className="text-center mt-2 font-medium text-sm">
+                {merchantDetails?.data?.merchant?.name}
+              </p>
+            )}
+          </div>
+        </div>
 
         {/* Sidebar content */}
         <div className="flex-1 overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
-          {(routeName === "admin" || routeName === "merchant") &&
-          !merchantDetails?.data?.merchant?.image ? (
-            <div className="font-bold text-center py-4s">
-              {merchantDetails?.data?.merchant?.name}
-            </div>
-          ) : (
-            <Image
-              className="flex h-auto w-auto max-w-[87px] mx-auto rounded-full"
-              width={87}
-              height={87}
-              src={
-                routeName === "admin" || routeName === "merchant"
-                  ? merchantDetails?.data?.merchant?.image ?? ""
-                  : logoImg
-              }
-              alt=""
-            />
-          )}
-
           {/* Sidebar links */}
-          <div className="space-y-2 pt-10 lg:pt-0">
+          <div className="space-y-4 lg:space-y-2">
             {sidebarLinks
               .filter((link) => link.title !== "Logout")
               .map((link, index) => (
@@ -162,14 +188,14 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                       currentPage === link.page
                         ? "bg-white/30"
                         : "hover:bg-light-green/80",
-                      "md:w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300"
+                      "w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300"
                     )}
                     onClick={() =>
                       link.title === "Logout" ? setIsOpen(true) : {}
                     }
                   >
                     <Link href={link.href}>
-                      <div className="flex items-center flex-col gap-1 text-xs xxl:text-sm">
+                      <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-1 text-sm xxl:text-base">
                         <div
                           className={`rounded-full size-8 relative p-2 ${
                             index !== sidebarLinks?.length - 1 && "bg-white"
@@ -187,7 +213,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                           />
                         </div>
 
-                        <span className="hidden lg:block mt-0.5">
+                        <span className="mt-0.5 text-left lg:text-center">
                           {link.title}
                         </span>
                       </div>
@@ -195,7 +221,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                   </div>
 
                   {link.divider && index !== sidebarLinks.length - 1 && (
-                    <div className="h-px w-2/3 mx-auto bg-white/20" />
+                    <div className="h-px w-2/3 mx-auto bg-white/20 max-lg:hidden" />
                   )}
                 </div>
               ))}
@@ -207,19 +233,19 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
               <button
                 type="button"
                 title="Logout"
-                className="md:w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300 hover:bg-light-green/80"
+                className="w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300 hover:bg-light-green/80"
                 onClick={() => setIsOpen(true)}
               >
-                <div className="flex items-center flex-col gap-2 text-xs xxl:text-sm">
+                <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-2 text-sm xxl:text-base">
                   <Image src={logout} alt="Logout" className="size-6" />
-                  <span className="hidden lg:block mt-0.5">Logout</span>
+                  <span className="mt-0.5">Logout</span>
                 </div>
               </button>
             </div>
 
             {/* Footer text */}
-            <p className="uppercase text-center text-[0.625rem] hidden lg:block">
-              Powered By <br />
+            <p className="uppercase text-left lg:text-center text-xs">
+              Powered By <br className="hidden lg:block" />
               <span className="font-bold">PineAppTech</span>
             </p>
           </div>
