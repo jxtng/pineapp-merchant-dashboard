@@ -38,9 +38,9 @@ export default function SettingsContent({}: Props) {
         return <Profile />;
       case "Customize Business Look":
         return <Business />;
-      case "Suscribe to logistics":
+      case "Subscribe to logistics":
         return <Logistics />;
-       case 'Manage Access':
+      case "Manage Access":
         return <Access />;
       default:
         return null;

@@ -78,7 +78,12 @@ const ImageUploader = ({
   const displayedImage = selectedImage || apiImage || defaultIcon;
 
   return (
-    <div className="relative w-max h-auto text-center">
+    <label
+      htmlFor={id}
+      className={`relative w-max cursor-pointer block hover:opacity-90 transition-opacity ${
+        isDisabled ? "opacity-50 pointer-events-none" : ""
+      }`}
+    >
       <input
         type="file"
         accept="image/*"
@@ -87,54 +92,38 @@ const ImageUploader = ({
         onChange={handleImageChange}
         disabled={isDisabled}
       />
-      <label
-        htmlFor={id}
-        className={`cursor-pointer block ${
-          isDisabled ? "opacity-50 pointer-events-none" : ""
-        }`}
-      >
-        {uploading ? (
-          <div className="size-60 content-center">
-            <Spinner />
-          </div>
-        ) : (
-          <div
-            className={`relative overflow-hidden ${
-              variant === "green"
-                ? "bg-[#D6ECE352] border-[0.5px] rounded-[0.625rem] border-black/50"
-                : "bg-gray-800"
-            } ${className}`}
-            style={{ width: `${width}px`, height: `${height}px` }}
-          >
-            {displayedImage ? (
-              <Image
-                src={displayedImage}
-                layout="fill"
-                objectFit="contain"
-                alt="Uploaded Icon"
-              />
-            ) : (
-              variant === "green" && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  {stIcons["upLoad"]()}
-                  <span className="text-green">{placeholderText}</span>
-                </div>
-              )
-            )}
-          </div>
-        )}
-
-        {variant !== "green" && (
-          <button
-            type="button"
-            className="text-black text-sm"
-            onClick={() => document.getElementById(id)?.click()}
-          >
-            <span className="underline hover:no-underline">Change Image</span>
-          </button>
-        )}
-      </label>
-    </div>
+      {uploading ? (
+        <div className="size-60 content-center">
+          <Spinner />
+        </div>
+      ) : (
+        <div
+          className={`relative overflow-hidden ${
+            variant === "green"
+              ? "bg-[#D6ECE352] border-[0.5px] rounded-[0.625rem] border-black/50"
+              : ""
+          } ${className}`}
+          style={{ width: `${width}px`, height: `${height}px` }}
+        >
+          {displayedImage ? (
+            <Image
+              src={displayedImage}
+              layout="fill"
+              objectFit="cover"
+              alt="Uploaded Icon"
+              className="hover:opacity-90 transition-opacity"
+            />
+          ) : (
+            variant === "green" && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center hover:opacity-90 transition-opacity">
+                {stIcons["upLoad"]()}
+                <span className="text-green">{placeholderText}</span>
+              </div>
+            )
+          )}
+        </div>
+      )}
+    </label>
   );
 };
 

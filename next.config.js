@@ -14,6 +14,8 @@ module.exports = {
         hostname: 'example.com' 
       }
     ],
+    domains: ['localhost'],
+    unoptimized: true
   },
   async headers() {
     return [
