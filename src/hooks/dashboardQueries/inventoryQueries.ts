@@ -184,6 +184,7 @@ function useInventoryQueries() {
       ["allInventories"],
       ["allCategories"],
       ["singleMerchantProduct", auth?.merchant],
+      ["inventorySummary", auth?.merchant],
     ];
     queryKeysToInvalidate.forEach((key) => {
       queryClient.invalidateQueries({ queryKey: key });

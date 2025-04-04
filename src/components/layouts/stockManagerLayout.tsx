@@ -258,7 +258,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             <input
               placeholder="Search Inventory"
               type="search"
-              className="w-full px-4 py-2.5 rounded-[10px] border-mid-green/30 border bg-yellow/5 outline-none focus:border-mid-green"
+              className="w-full px-4 py-3.5 rounded-[10px] border-mid-green/30 border bg-yellow/5 outline-none focus:border-mid-green"
               onChange={(e) => setSearchKeyword(e.target.value)}
             />
           </div>

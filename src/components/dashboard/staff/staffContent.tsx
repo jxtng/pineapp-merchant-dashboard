@@ -92,22 +92,23 @@ const StaffContent = () => {
             className={classNames("flex items-center gap-3 flex-1 justify-end")}
           >
             <input
-              placeholder="Search Staff"
+              placeholder="Search for Staff"
               type="search"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              className="h-12 w-full md:max-w-96 px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-[#FFFFF0] outline-none"
+              className="h-12 w-full md:max-w-lg px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-[#FFFFF0] outline-none"
             />
 
-            {(activeView === "staffManagement" ||
-              activeView === "staffAttendance") && (
-              <PrimaryButton
-                className="h-12 whitespace-nowrap max-w-60"
-                onClick={() => setOpensideBar(true)}
-              >
-                Add New Staff
-              </PrimaryButton>
-            )}
+            {isAdmin &&
+              (activeView === "staffManagement" ||
+                activeView === "staffAttendance") && (
+                <PrimaryButton
+                  className="h-12 whitespace-nowrap max-w-60"
+                  onClick={() => setOpensideBar(true)}
+                >
+                  Add New Staff
+                </PrimaryButton>
+              )}
             {activeView === "taskTracker" && (
               <PrimaryButton
                 className="h-12 whitespace-nowrap max-w-60"

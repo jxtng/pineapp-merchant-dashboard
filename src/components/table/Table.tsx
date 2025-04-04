@@ -65,8 +65,10 @@ const Table: React.FC<TableProps> = ({
     <>
       <div className={`${table_topMargin ?? "mt-8 "} w-full flow-root`}>
         <div className="overflow-auto no-scrollbar sm:rounded-t-lg">
-          <table className={`min-w-full ${tableClasses ?? ""}`}>
-            <thead className={`${headerClasses}`}>
+          <table
+            className={`min-w-full border rounded-xl ${tableClasses ?? ""}`}
+          >
+            <thead className={`${headerClasses} border-b`}>
               <tr>
                 {selectableRows && (
                   <Thead>
