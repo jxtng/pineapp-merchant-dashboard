@@ -115,26 +115,26 @@ const ManagementView = ({
         </span>
       ),
     },
-    {
-      Header: "",
-      accessor: "actions",
-      Cell: (row: any) => (
-        <div className="flex gap-1">
-          <button
-            type="button"
-            title="View Staff Details"
-            onClick={() => router.push(`staff/${row._id}`)}
-            className="p-1 rounded-full bg-[#333333]/70 text-sm text-white grid place-items-center hover:bg-[#333333] transition-colors duration-300 ease-linear"
-          >
-            <IoMdEye />
-          </button>
-          <ActionsPopupModal
-            active={row?.is_active}
-            onClick={(type) => handleClick(row, type)}
-          />
-        </div>
-      ),
-    },
+    // {
+    //   Header: "",
+    //   accessor: "actions",
+    //   Cell: (row: any) => (
+    //     <div className="flex gap-1">
+    //       <button
+    //         type="button"
+    //         title="View Staff Details"
+    //         onClick={() => router.push(`staff/${row._id}`)}
+    //         className="p-1 rounded-full bg-[#333333]/70 text-sm text-white grid place-items-center hover:bg-[#333333] transition-colors duration-300 ease-linear"
+    //       >
+    //         <IoMdEye />
+    //       </button>
+    //       <ActionsPopupModal
+    //         active={row?.is_active}
+    //         onClick={(type) => handleClick(row, type)}
+    //       />
+    //     </div>
+    //   ),
+    // },
   ];
 
   return (
