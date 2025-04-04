@@ -20,10 +20,20 @@ interface ModalProps {
 }
 
 const Modal = ({ children, className, onClose, isOpen }: ModalProps) => {
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Only close if clicking directly on the backdrop
+    if (e.target === e.currentTarget && onClose) {
+      onClose();
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm"
+      onClick={handleBackdropClick}
+    >
       {onClose ? (
         <div
           className={classNames(

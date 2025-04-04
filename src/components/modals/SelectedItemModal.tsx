@@ -1,7 +1,7 @@
-import TCell from '@/src/components/table/TCell';
-import Thead from '@/src/components/table/Thead';
-import { addCommasToNumber } from '@/src/utils/function';
-import { FaCheck } from 'react-icons/fa6';
+import TCell from "@/src/components/table/TCell";
+import Thead from "@/src/components/table/Thead";
+import { addCommasToNumber } from "@/src/utils/function";
+import { FaCheck } from "react-icons/fa6";
 
 const SelectedItemModal = ({
   selected,
@@ -10,85 +10,103 @@ const SelectedItemModal = ({
   selected: Record<string, any>;
   hideTitle?: boolean;
 }) => {
-  if (!selected) {
-    return null; // If no selected invoice, render nothing
-  }
+  if (!selected) return null;
 
-  // Format invoice date dynamically, you can adjust this depending on the date format from the selected invoice
   const formattedDate = new Date(selected.invoiceDate).toLocaleString();
 
   return (
     <div>
       <div className="max-w-[90%] mx-auto max-h-[85vh] overflow-auto no-scrollbar">
         {!hideTitle && (
-          <h2 className="text-center text-lg font-bold">
-            END OF DAY (EOD) PURCHASE INVOICE
+          <h2 className="text-center text-2xl font-bold mb-6 text-[#008B4D]">
+            PURCHASE INVOICE DETAILS
           </h2>
         )}
-        <section className="divide-y">
-          <div>
-            <p className="flex justify-between items-center gap-4 mb-2">
-              <span className="text-2xl font-medium">{selected.customerName}</span>
-              <span className="rounded flex gap-1 text-green bg-[#E3FFE4] items-center h-[2.4794rem] px-2.5">
-                <FaCheck />
-                {selected.paymentStatus}
-              </span>
-            </p>
-
-            <p className="flex justify-between items-center gap-4">
-              <span>{formattedDate}</span>
-              <p className="text-center mt-5 mb-2.5">
-              Order No: <strong>{selected.invoiceSource || 'N/A'}</strong>
-            </p>
-            </p>
-            <span>
-                Invoice ID: <strong>{selected.invoiceId}</strong>
-              </span>
+        <section className="bg-white rounded-lg shadow-sm space-y-6">
+          {/* Header Information */}
+          <div className="border-b pb-4">
+            <div className="flex justify-between items-start mb-4">
+              <div>
+                <h3 className="text-xl font-semibold mb-4">
+                  {selected.customerName}
+                </h3>
+                <p className="text-gray-600 text-sm mt-1">
+                  Invoice ID: {selected.invoiceId}
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Order No: {selected.invoiceSource || "N/A"}
+                </p>
+              </div>
+              <div className="text-right">
+                <span
+                  className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium capitalize mb-2 ${
+                    selected.paymentStatus.toLowerCase() === "completed" ||
+                    selected.paymentStatus.toLowerCase() === "payment confirmed"
+                      ? "bg-green-100 text-green-800"
+                      : "bg-red-100 text-red-800"
+                  }`}
+                >
+                  {selected.paymentStatus.toLowerCase() === "completed" ||
+                  selected.paymentStatus.toLowerCase() ===
+                    "payment confirmed" ? (
+                    <FaCheck className="mr-1 h-3 w-3" />
+                  ) : null}
+                  {selected.paymentStatus.toLowerCase()}
+                </span>
+                <p className="text-gray-600 text-sm mt-2">{formattedDate}</p>
+              </div>
+            </div>
+            <div className="flex gap-4 text-sm text-gray-600">
+              <span>Payment Method: {selected.paymentMethod}</span>
+              <span>Transaction ID: {selected.transactionId}</span>
+            </div>
           </div>
-          <div>
+
+          {/* Items Table */}
+          <div className="overflow-x-auto">
             <table className="w-full">
-              <thead>
-                <tr className="opacity-60">
-                  <Thead
-                    text="Items"
-                    className="px-0 py-2 first-of-type:pl-0"
-                  />
-                  <Thead text="Qty(pcs)" className="py-2" />
-                  <Thead text="Price" className="py-2" />
+              <thead className="bg-gray-50">
+                <tr>
+                  <Thead text="Items" className="px-4 py-3 text-left" />
+                  <Thead text="Qty(pcs)" className="px-4 py-3 text-center" />
+                  <Thead text="Price" className="px-4 py-3 text-right" />
                 </tr>
               </thead>
-              <tbody className="text-xl">
+              <tbody className="divide-y divide-gray-200">
                 {selected.items?.map((item: any) => (
-                  <tr key={item.name}>
-                    <TCell className="px-0 py-2 first-of-type:pl-0">
-                      <span>{item.name}</span>
+                  <tr key={item.name} className="hover:bg-gray-50">
+                    <TCell className="px-4 py-3">{item.name}</TCell>
+                    <TCell className="px-4 py-3 text-center">
+                      {item.quantity}
                     </TCell>
-                    <TCell className="py-2">
-                      <span>{item.quantity}</span>
-                    </TCell>
-                    <TCell className="py-2">
-                      <span>₦{addCommasToNumber(item.price)}</span>
+                    <TCell className="px-4 py-3 text-right">
+                      ₦{addCommasToNumber(item.price)}
                     </TCell>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div>
-            <div className="font-semibold text-lg pt-5 lg:pt-10 space-y-5 xxl:space-y-10">
-              <h4 className="flex justify-between items-center gap-4">
-                Sub Total <span>₦{addCommasToNumber(selected.subTotal)}</span>
-              </h4>
-              <h4 className="flex justify-between items-center gap-4">
-                Purchase Tax (5%) <span>₦{addCommasToNumber(selected.tax)}</span>
-              </h4>
-              <h4 className="flex justify-between items-center gap-4">
-                VAT <span>₦{addCommasToNumber(selected.vat)}</span>
-              </h4>
-              <hr className="border-t border-gray-300 my-4" />
-              <h4 className="text-[#050404] flex justify-between items-center gap-4">
-                Total <span>{addCommasToNumber(selected.totalSum)}</span>
-              </h4>
+
+          {/* Summary Section */}
+          <div className="border-t pt-4">
+            <div className="space-y-3 text-right">
+              <div className="flex justify-between text-gray-600">
+                <span>Subtotal</span>
+                <span>₦{addCommasToNumber(selected.subTotal)}</span>
+              </div>
+              <div className="flex justify-between text-gray-600">
+                <span>Purchase Tax (5%)</span>
+                <span>₦{addCommasToNumber(selected.tax)}</span>
+              </div>
+              <div className="flex justify-between text-gray-600">
+                <span>VAT</span>
+                <span>₦{addCommasToNumber(selected.vat)}</span>
+              </div>
+              <div className="flex justify-between text-xl font-semibold border-t py-3">
+                <span>Total</span>
+                <span>₦{addCommasToNumber(selected.totalSum)}</span>
+              </div>
             </div>
           </div>
         </section>
