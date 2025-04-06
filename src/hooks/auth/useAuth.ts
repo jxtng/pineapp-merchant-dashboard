@@ -107,9 +107,15 @@ const useAuth = () => {
     },
     validationSchema: loginFormSchema,
     onSubmit: async (values) => {
+      const loginData = {
+        password: values.password,
+        ...(values.email
+          ? { email: values.email }
+          : { phone_number: values.phone_number }),
+      };
       setPhoneNumber(values.phone_number);
       setEmail(values.email);
-      await loginMutation.mutateAsync(values);
+      await loginMutation.mutateAsync(loginData);
     },
   });
 

@@ -14,6 +14,7 @@ const SignIn = () => {
       ...loginForm.values,
       email: "",
       phone_number: "",
+      password: loginForm.values.password,
     });
     setLoginMethod(loginMethod === "phone" ? "email" : "phone");
   };
@@ -93,8 +94,10 @@ const SignIn = () => {
       <PrimaryButton
         disabled={
           !loginForm.values.password ||
-          (!loginForm.values.phone_number && !loginForm.values.email) ||
-          loginForm.isSubmitting ||
+          (loginMethod === "phone"
+            ? !loginForm.values.phone_number
+            : !loginForm.values.email) ||
+          loginMutation.isPending ||
           Object.keys(loginForm.errors).length > 0
         }
         variant="green"
