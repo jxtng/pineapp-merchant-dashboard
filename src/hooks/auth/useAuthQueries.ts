@@ -10,11 +10,16 @@ import { authAtom } from "@/src/store/authAtoms";
 import { OnboardingFormData } from "@/src/utils/formData";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useSetAtom } from "jotai";
+import { useSetAtom, useAtom } from "jotai";
 import Cookies from "js-cookie";
 import { usePathname, useRouter } from "next/navigation";
 import { getDecodedJwtToken } from "./useDecodedJwtToken";
-import { registerToken, viewAtom } from "@/src/store/uiAtoms";
+import {
+  registerToken,
+  viewAtom,
+  registerEmail,
+  registerNumber,
+} from "@/src/store/uiAtoms";
 
 const useAuthQueries = () => {
   const path = usePathname();
@@ -22,6 +27,8 @@ const useAuthQueries = () => {
   const setAuth = useSetAtom(authAtom);
   const setToken = useSetAtom(registerToken);
   const setView = useSetAtom(viewAtom);
+  const [phoneNumber] = useAtom(registerNumber);
+  const [email] = useAtom(registerEmail);
   const router = useRouter();
 
   // Add helper function to determine cookie domain
@@ -78,7 +85,7 @@ const useAuthQueries = () => {
       return api.post(APIEndpoints.auth.REQUEST_OTP, data);
     },
     onError: (error) => {
-      notify(error.message, { type: "error" });
+      notify(error.message || "Error requesting OTP", { type: "error" });
     },
   });
 
@@ -88,7 +95,6 @@ const useAuthQueries = () => {
       email?: string;
     };
   }
-
   const loginMutation = useMutation({
     mutationFn: async (credentials: LoginPayload): Promise<LoginResponse> => {
       return api.post(APIEndpoints.auth.LOGIN, credentials);
@@ -98,20 +104,19 @@ const useAuthQueries = () => {
         error?.message?.includes("verify phone number") ||
         error?.message?.includes("verify email")
       ) {
-        // Set necessary data for verification and request OTP
+        notify(error.message, { type: "error" });
         setToken("");
-        const identifier = error?.data?.phone_number || error?.data?.email;
-        const type = error?.data?.phone_number ? "phone_number" : "email";
+        const type = phoneNumber ? "phone_number" : "email";
+        const identifier = phoneNumber || email;
 
         // Request OTP before redirecting
         await requestOTPMutation.mutateAsync({
           [type]: identifier,
-          source: "login",
         });
 
         router.push("/verify?source=login");
       } else {
-        notify(error.message, { type: "error" });
+        notify(error.message || "Error logging in", { type: "error" });
       }
     },
     onSuccess: (data) => {

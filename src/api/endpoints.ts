@@ -11,7 +11,7 @@ export const APIEndpoints = {
       `/payments/validate/${bank_code}/${account_number}`,
     TIN_VERIFICATION: (tin: string) => `/verify/tin/${tin}`,
     CAC_VERIFICATION: (cac: string) => `/verify/cac/${cac}`,
-    REQUEST_OTP: "/api/v1/auth/otp/request",
+    REQUEST_OTP: "/auth/otp/request",
   },
 
   permissions: {
