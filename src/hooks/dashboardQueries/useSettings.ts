@@ -70,14 +70,20 @@ export const useMerchantProfile = () => {
 };
 
 export const useGetLogistics = (page: number = 1, query: string = "") => {
+  const auth: any = useAtomValue(authAtom);
   return useQuery({
-    queryKey: ["logistics"],
+    queryKey: ["logistics", auth?.merchant],
     queryFn: async () => {
-      const response = await api.get("/logistics");
-      return response.data;
+      try {
+        const response = await api.get("/logistics");
+        return response.data;
+      } catch (error) {
+        console.error("Error fetching logistics:", error);
+        throw error;
+      }
     },
-    staleTime: 60 * 60 * 1000,
-    refetchInterval: 60 * 60 * 1000,
+    staleTime: 60 * 60 * 1000, // 1 hour
+    refetchInterval: 60 * 60 * 1000, // 1 hour
   });
 };
 

@@ -3,16 +3,11 @@ import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
 import { findDifferences } from "@/src/utils/function";
-import { hsvaToHex } from "@uiw/color-convert";
-import Wheel from "@uiw/react-color-wheel";
 import { Field, FieldProps, Form, Formik } from "formik";
 import { isEmpty } from "lodash";
 import { useState } from "react";
 import ImageUploader from "../../imageUpload/imageUpload";
 import Spinner from "../../spinner";
-import Toggle from "../../toggle/toggle";
-import ColorWheelComponent from "../../wheel/colorWheel";
-import StaffLoginURL from "./staffLoginUrl";
 
 type Props = {};
 
@@ -21,8 +16,7 @@ export default function Business({}: Props) {
   const initialValues = {
     name: merchantDetails?.data?.merchant?.name ?? "",
     category: merchantDetails?.data?.merchant?.category ?? "",
-    location: merchantDetails?.data?.merchant?.location ?? "",
-    address: merchantDetails?.data?.merchant?.address ?? "",
+    address: merchantDetails?.data?.merchant?.location ?? "",
     cac: merchantDetails?.data?.merchant?.cac ?? "",
     tin: merchantDetails?.data?.merchant?.tin ?? "",
     number_of_staff: merchantDetails?.data?.merchant?.number_of_staff ?? "",

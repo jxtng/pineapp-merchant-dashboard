@@ -22,11 +22,10 @@ export default function SettingsContent({}: Props) {
       activeicon: settingsLight,
       icon: settingsDark,
       name: "Customize Business Look",
-    },
-    {
+    },    {
       activeicon: settingsLight,
       icon: settingsDark,
-      name: "Suscribe to logistics",
+      name: "Subscribe to logistics",
     },
     { activeicon: settingsLight, icon: settingsDark, name: "Manage Access" },
     { activeicon: logoutIcon, icon: logoutIcon, name: "Logout" },

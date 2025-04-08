@@ -114,7 +114,9 @@ function Profile({}: Props) {
                     />
                   )}
                 </Field>
-                <div className="grid grid-cols-2 gap-3 text-sm">
+
+                {/* Not fully ready on the backend - no otp or verification of any sort before pw is changed */}
+                {/* <div className="grid grid-cols-2 gap-3 text-sm">
                   <Field name="password">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
@@ -140,7 +142,7 @@ function Profile({}: Props) {
                       />
                     )}
                   </Field>
-                </div>
+                </div> */}
               </div>
               <div className="flex gap-4 items-center my-12 justify-center md:justify-end w-full">
                 <div className="flex gap-4 md:flex-row flex-col items-center w-fit h-auto">

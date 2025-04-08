@@ -109,8 +109,7 @@ export default function Logistics(): JSX.Element {
   const [unsubscribingId, setUnsubscribingId] = useState<string | null>(null);
 
   // API Hooks
-  const { data: logisticsData, isPending: isLogisticsLoading } =
-    useGetLogistics();
+  const { data: logisticsData, isPending: isLogisticsLoading } = useGetLogistics();
   const { data: merchantDetails } = useGetMerchantDetails();
   const merchantId = merchantDetails?.merchant._id;
 
@@ -225,7 +224,13 @@ export default function Logistics(): JSX.Element {
       {/* Available Logistics Companies Grid */}
       <div className="flex items-center justify-center h-full w-full">
         <div className="w-full my-5 grid md:grid-cols-2 lg:grid-cols-3 lg:gap-x-2 gap-y-4 lg:gap-y-10 justify-center items-center">
-          {renderLogisticsGrid()}
+          {isLogisticsLoading ? (
+            <div className="md:col-span-2 lg:col-span-3 flex justify-center">
+              <Spinner />
+            </div>
+          ) : (
+            renderLogisticsGrid()
+          )}
         </div>
       </div>
 
