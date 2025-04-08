@@ -100,23 +100,26 @@ const useAuthQueries = () => {
       return api.post(APIEndpoints.auth.LOGIN, credentials);
     },
     onError: async (error: ApiError) => {
+      notify(error.message || "Error logging in", { type: "error" });
+
       if (
         error?.message?.includes("verify phone number") ||
         error?.message?.includes("verify email")
       ) {
-        notify(error.message, { type: "error" });
         setToken("");
         const type = phoneNumber ? "phone_number" : "email";
         const identifier = phoneNumber || email;
 
-        // Request OTP before redirecting
-        await requestOTPMutation.mutateAsync({
-          [type]: identifier,
-        });
-
-        router.push("/verify?source=login");
-      } else {
-        notify(error.message || "Error logging in", { type: "error" });
+        try {
+          // Request OTP before redirecting
+          await requestOTPMutation.mutateAsync({
+            [type]: identifier,
+          });
+          router.push("/verify?source=login");
+        } catch (otpError) {
+          // If OTP request fails, we've already shown the error message
+          console.error("Failed to request OTP:", otpError);
+        }
       }
     },
     onSuccess: (data) => {
