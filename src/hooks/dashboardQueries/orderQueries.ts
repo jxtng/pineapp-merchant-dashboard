@@ -5,11 +5,13 @@ import { authAtom } from "@/src/store/authAtoms";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 function useOrderQueries() {
   // const [merchant_id, setMerchant_id] = React.useState("");
   const auth: any = useAtomValue(authAtom);
+  const router = useRouter();
   // console.log(auth);
   const [order_id, setOrder_id] = React.useState("");
   const queryClient = useQueryClient();
@@ -46,7 +48,8 @@ function useOrderQueries() {
       notify(error.message, { type: "error" });
     },
     onSuccess: (data: OrderQueryTypes["order"]["response"]) => {
-      notify(data.message, { type: "success" });
+      notify(data.message || "Order created sucessfully", { type: "success" });
+      router.push("/admin/order");
       invalidateQueries();
     },
   });
@@ -82,7 +85,7 @@ function useOrderQueries() {
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message, { type: "error" });
+      notify(error.message || "Status update successfully", { type: "error" });
     },
     onSuccess: (data: OrderQueryTypes["order"]["response"]) => {
       notify(data.message, { type: "success" });

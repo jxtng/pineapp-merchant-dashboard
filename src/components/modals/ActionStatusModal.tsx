@@ -41,7 +41,7 @@ export default function ActionsStatusModal({
 
   return (
     <Menu>
-      <MenuButton className="h-[1.375rem] w-[1.375rem] text-[#B9C0D4]">
+      <MenuButton className="h-[1.375rem] w-[1.375rem] text-black">
         <BsThreeDotsVertical />
       </MenuButton>
       <MenuItems

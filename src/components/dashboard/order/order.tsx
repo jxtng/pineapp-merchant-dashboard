@@ -1,29 +1,29 @@
-'use client';
-import { OrderLayout } from '@/src/components/layouts/orderLatout';
-import OrderCard from '@/src/components/statCards/orderCard';
-import useOrderQueries from '@/src/hooks/dashboardQueries/orderQueries';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { useAtom } from 'jotai';
-import { isEmpty } from 'lodash';
-import { ReactNode, useState } from 'react';
-import Empty from '../../Empty';
-import SidebarOptions from '../../layouts/sidebarOptions';
-import Spinner from '../../spinner';
+"use client";
+import { OrderLayout } from "@/src/components/layouts/orderLatout";
+import OrderCard from "@/src/components/statCards/orderCard";
+import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useAtom } from "jotai";
+import { isEmpty } from "lodash";
+import { ReactNode, useState } from "react";
+import Empty from "../../Empty";
+import SidebarOptions from "../../layouts/sidebarOptions";
+import Spinner from "../../spinner";
 
 function Order() {
-  const [filterOption, setFilterOption] = useState('ALL');
+  const [filterOption, setFilterOption] = useState("ALL");
   const { allOrders } = useOrderQueries();
   const orders = allOrders?.data?.orders;
 
-  const [searchKeyword, setSearchKeyword] = useState('');
+  const [searchKeyword, setSearchKeyword] = useState("");
   const filteredOrderCards = orders?.filter((list: any) => {
     // console.log("Order List:", list);
     const matchesStatus =
-      filterOption === 'ALL' ||
-      filterOption === '' ||
+      filterOption === "ALL" ||
+      filterOption === "" ||
       list?.status === filterOption;
     const matchesSearch =
-      searchKeyword === '' ||
+      searchKeyword === "" ||
       (list?.items.name
         ?.toLowerCase?.()
         .includes(searchKeyword.toLowerCase()) ??
@@ -39,10 +39,10 @@ function Order() {
   // console.log("Filtered Order Cards:", filteredOrderCards);
 
   // console.log(filteredOrderCards);
-  const orderChoices = ['ALL', 'PENDING', 'COMPLETED', 'CANCELED'];
+  const orderChoices = ["ALL", "PENDING", "COMPLETED", "CANCELED"];
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
-  const [sidebarTitle, setSidebarTitle] = useState('');
+  const [sidebarTitle, setSidebarTitle] = useState("");
   const handleSidebarOpen = (children: ReactNode, title: string) => {
     setSidebarChildren(children);
     setSidebarTitle(title);

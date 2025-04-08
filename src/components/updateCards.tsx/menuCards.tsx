@@ -1,31 +1,32 @@
-import uploadImageIcon from '@/src/assets/dashboardIcons/uploadImageIcon.svg';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { useFormik } from 'formik';
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import React, { useState } from 'react';
-import * as Yup from 'yup';
+import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useFormik } from "formik";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import React, { useState } from "react";
+import * as Yup from "yup";
 
 import useProductQuesries, {
   useGetUniversalCategories,
-} from '@/src/hooks/dashboardQueries/productQueries';
-import { authAtom } from '@/src/store/authAtoms';
-import { isEmpty } from 'lodash';
-import ImageUploader from '../imageUpload/imageUpload';
-import { PrimaryInput } from '../inputs/input';
-import Select from '../select/select';
-import Spinner from '../spinner';
-import { findDifferences } from '@/src/utils/function';
+} from "@/src/hooks/dashboardQueries/productQueries";
+import { authAtom } from "@/src/store/authAtoms";
+import { isEmpty } from "lodash";
+import ImageUploader from "../imageUpload/imageUpload";
+import { PrimaryInput } from "../inputs/input";
+import Select from "../select/select";
+import Spinner from "../spinner";
+import { findDifferences } from "@/src/utils/function";
+import { PrimaryButton } from "../button/button";
 const menuCardValidationSchema = Yup.object().shape({
-  name: Yup.string().required('Product name is required'),
-  description: Yup.string().required('Product description is required'),
-  merchant: Yup.string().required('Merchant is required'),
+  name: Yup.string().required("Product name is required"),
+  description: Yup.string().required("Product description is required"),
+  merchant: Yup.string().required("Merchant is required"),
   inventory: Yup.number()
-    .required('Stock available is required')
-    .positive('Stock must be positive')
-    .integer('Stock must be a whole number'),
+    .required("Stock available is required")
+    .positive("Stock must be positive")
+    .integer("Stock must be a whole number"),
   price: Yup.number()
-    .required('Price per unit is required')
-    .positive('Price must be positive'),
+    .required("Price per unit is required")
+    .positive("Price must be positive"),
 });
 
 export const MenuCard = ({
@@ -44,13 +45,13 @@ export const MenuCard = ({
   >(data ? data?.category : []);
   const formik = useFormik({
     initialValues: {
-      name: data?.name ?? '',
-      description: data?.description ?? '',
+      name: data?.name ?? "",
+      description: data?.description ?? "",
       merchant: auth?.merchant,
       inventory: data?.inventory ?? 0,
       category: data?.category ?? [],
       price: data?.price ?? 0,
-      image: data?.image ?? '',
+      image: data?.image ?? "",
       cost_price: data?.cost_price ?? 0,
     },
     validationSchema: menuCardValidationSchema,
@@ -61,7 +62,7 @@ export const MenuCard = ({
   });
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
-    formik.setFieldValue('image', base64String);
+    formik.setFieldValue("image", base64String);
   };
 
   const handleCategoriesChange = (category: any) => {
@@ -71,7 +72,7 @@ export const MenuCard = ({
     }
     setSelectedCategories(newData);
     formik.setFieldValue(
-      'category',
+      "category",
       newData.map((item) => item._id)
     );
   };
@@ -95,7 +96,7 @@ export const MenuCard = ({
     );
     setSelectedCategories(newData);
     formik.setFieldValue(
-      'category',
+      "category",
       newData.map((item) => item._id)
     );
   };
@@ -126,7 +127,7 @@ export const MenuCard = ({
         error={
           formik.touched.name && formik.errors.name
             ? (formik.errors.name as string)
-            : ''
+            : ""
         }
       />
       <PrimaryInput
@@ -139,7 +140,7 @@ export const MenuCard = ({
         error={
           formik.touched.description && formik.errors.description
             ? (formik.errors.description as string)
-            : ''
+            : ""
         }
       />
       {!isEmpty(selectedCategories) && (
@@ -152,7 +153,7 @@ export const MenuCard = ({
                   key={key}
                   className="flex px-2.5 py-1 rounded-full border border-green gap-2 items-center"
                 >
-                  <span>{category.label ?? category?.name}</span>{' '}
+                  <span>{category.label ?? category?.name}</span>{" "}
                   <button
                     type="button"
                     className="hover:text-red-500"
@@ -166,27 +167,29 @@ export const MenuCard = ({
           </div>
         </div>
       )}
-      <Select
-        onSelect={(option: { label: string; value: string }) => {
-          handleCategoriesChange(option);
-        }}
-        variant="coloured"
-        value={formik.values.category}
-        label="Inventory Category"
-        placeholder="Select product category"
-        options={
-          categories?.data?.categories?.map((item: any) => ({
-            ...item,
-            label: item.name,
-          })) || []
-        }
-        name="category"
-        error={
-          formik.touched.category && formik.errors.category
-            ? formik.errors.category
-            : ''
-        }
-      />
+      {!isEmpty(categories?.data?.categories) && (
+        <Select
+          onSelect={(option: { label: string; value: string }) => {
+            handleCategoriesChange(option);
+          }}
+          variant="coloured"
+          value={formik.values.category}
+          label="Inventory Category"
+          placeholder="Select product category"
+          options={
+            categories?.data?.categories?.map((item: any) => ({
+              ...item,
+              label: item.name,
+            })) || []
+          }
+          name="category"
+          error={
+            formik.touched.category && formik.errors.category
+              ? formik.errors.category
+              : ""
+          }
+        />
+      )}
       <PrimaryInput
         name="inventory"
         placeholder="Enter stock quantity"
@@ -198,7 +201,7 @@ export const MenuCard = ({
         error={
           formik.touched.inventory && formik.errors.inventory
             ? (formik.errors.inventory as string)
-            : ''
+            : ""
         }
       />
       <PrimaryInput
@@ -212,7 +215,7 @@ export const MenuCard = ({
         error={
           formik.touched.cost_price && formik.errors.cost_price
             ? (formik.errors.cost_price as string)
-            : ''
+            : ""
         }
       />
       <PrimaryInput
@@ -226,7 +229,7 @@ export const MenuCard = ({
         error={
           formik.touched.price && formik.errors.price
             ? (formik.errors.price as string)
-            : ''
+            : ""
         }
       />
 
@@ -238,19 +241,19 @@ export const MenuCard = ({
         >
           Cancel
         </button>
-        <button
+        <PrimaryButton
           type="submit"
           disabled={createNewProduct?.isPending || updateProduct?.isPending}
-          className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+          width="w-fit"
         >
           {createNewProduct?.isPending || updateProduct?.isPending ? (
             <Spinner />
           ) : data ? (
-            'Update'
+            "Update"
           ) : (
-            'Save'
+            "Save"
           )}
-        </button>
+        </PrimaryButton>
       </div>
     </form>
   );
@@ -258,9 +261,9 @@ export const MenuCard = ({
 
 const categoryvalidationSchema = Yup.object({
   tax_category_id: Yup.string()
-    .required('Category name is required')
-    .min(2, 'Category name must be at least 2 characters long')
-    .max(30, 'Category name cannot be more than 50 characters'),
+    .required("Category name is required")
+    .min(2, "Category name must be at least 2 characters long")
+    .max(30, "Category name cannot be more than 50 characters"),
 });
 export const MenuCartegoryCard = () => {
   const { newProductCategory } = useProductQuesries();
@@ -270,7 +273,7 @@ export const MenuCartegoryCard = () => {
 
   const formik = useFormik({
     initialValues: {
-      tax_category_id: '',
+      tax_category_id: "",
     },
     validationSchema: categoryvalidationSchema,
     onSubmit: (values) => {
@@ -295,7 +298,7 @@ export const MenuCartegoryCard = () => {
           })
         )}
         onSelect={(option: { label: string; value: string }) => {
-          formik.setFieldValue('tax_category_id', option.value);
+          formik.setFieldValue("tax_category_id", option.value);
         }}
         name="tax_category_id"
         placeholder="Product name"
@@ -305,7 +308,7 @@ export const MenuCartegoryCard = () => {
         error={
           formik.touched.tax_category_id && formik.errors.tax_category_id
             ? formik.errors.tax_category_id
-            : ''
+            : ""
         }
       />
 
@@ -322,7 +325,7 @@ export const MenuCartegoryCard = () => {
           disabled={newProductCategory?.isPending}
           className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
         >
-          {newProductCategory?.isPending ? <Spinner /> : 'Save'}
+          {newProductCategory?.isPending ? <Spinner /> : "Save"}
         </button>
       </div>
     </form>

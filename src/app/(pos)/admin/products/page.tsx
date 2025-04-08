@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { MenuLayout } from '@/src/components/layouts/menuLayout';
-import DeleteModal from '@/src/components/modals/DeleteModal';
-import Table from '@/src/components/table/Table';
-import useProductQuesries from '@/src/hooks/dashboardQueries/productQueries';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { useSetAtom } from 'jotai';
-import Image from 'next/image';
+import { MenuLayout } from "@/src/components/layouts/menuLayout";
+import DeleteModal from "@/src/components/modals/DeleteModal";
+import Table from "@/src/components/table/Table";
+import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { useSetAtom } from "jotai";
+import Image from "next/image";
 
-import { useState } from 'react';
-import { FaPen, FaTrash } from 'react-icons/fa';
+import { useState } from "react";
+import { FaPen, FaTrash } from "react-icons/fa";
 
 function Menu() {
-  const [filterOption, setFilterOption] = useState('all');
-  const [searchKeyword, setSearchKeyword] = useState('');
+  const [filterOption, setFilterOption] = useState("all");
+  const [searchKeyword, setSearchKeyword] = useState("");
   const { allProducts, deleteProduct } = useProductQuesries();
   const [isOpen, setIsopen] = useState(false);
   const [selected, setSelected] = useState<any | null>(null);
@@ -21,8 +21,8 @@ function Menu() {
   const filteredOrderCards = allProducts?.data?.products?.filter(
     (list: any) => {
       const matchesStatus =
-        filterOption === 'all' ||
-        filterOption === '' ||
+        filterOption === "all" ||
+        filterOption === "" ||
         Boolean(
           list.category.find((item: any) => item.name.includes(filterOption))
         );
@@ -42,8 +42,8 @@ function Menu() {
 
   const theader = [
     {
-      Header: 'Product',
-      accessor: 'product',
+      Header: "Product",
+      accessor: "product",
       Cell: (row: any) => (
         <Image
           src={row.image}
@@ -54,26 +54,26 @@ function Menu() {
         />
       ),
     },
-    { Header: 'Product Name', accessor: 'name' },
+    { Header: "Product Name", accessor: "name" },
     {
-      Header: 'Item Id',
-      accessor: '_id',
+      Header: "Item Id",
+      accessor: "_id",
       Cell: (row: any) => (
         <span className="truncate max-w-16 inline-block">{row?._id}</span>
       ),
     },
-    { Header: 'Stock', accessor: 'inventory' },
+    { Header: "Stock", accessor: "inventory" },
     {
-      Header: 'Category',
-      accessor: 'category',
+      Header: "Category",
+      accessor: "category",
       Cell: (row: any) => (
-        <span>{row?.category?.map((item: any) => item.name)?.join(', ')}</span>
+        <span>{row?.category?.map((item: any) => item.name)?.join(", ")}</span>
       ),
     },
-    { Header: 'Price', accessor: 'price' },
+    { Header: "Price", accessor: "price" },
     {
-      Header: 'Availability',
-      accessor: 'availability',
+      Header: "Availability",
+      accessor: "availability",
       Cell: (row: any) => (
         <>
           {row.availability ? (
@@ -85,11 +85,13 @@ function Menu() {
       ),
     },
     {
-      Header: '',
-      accessor: '',
+      Header: "",
+      accessor: "",
       Cell: (row: any) => (
         <div className="flex gap-4">
           <button
+            type="button"
+            title="Edit Product"
             onClick={() => {
               setSelected(row);
               setOpensideBar(true);
@@ -99,6 +101,8 @@ function Menu() {
             <FaPen />
           </button>
           <button
+            type="button"
+            title="Delete Product"
             onClick={() => {
               setSelected(row);
               setIsopen(true);
@@ -136,7 +140,7 @@ function Menu() {
       >
         <div>
           <Table
-            headerClasses={'bg-transparent text-black'}
+            headerClasses={"bg-transparent text-black"}
             columns={theader}
             data={filteredOrderCards}
             selectableRows

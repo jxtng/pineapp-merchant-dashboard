@@ -49,7 +49,7 @@ function useProductQuesries() {
       notify(error.message, { type: "error" });
     },
     onSuccess: (data: MerchantProductQueries["product"]["response"]) => {
-      notify(data.message, { type: "success" });
+      notify(data.message || "Product added successfully", { type: "success" });
       invalidateQueries();
     },
   });

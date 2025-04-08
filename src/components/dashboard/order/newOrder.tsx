@@ -24,15 +24,7 @@ function NewOrder({}: Props) {
   const [openScanner, setOpenScanner] = useState(false);
   const [searchKeyword, setSearchKeyword] = useState("");
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
-  const orderChoices = [
-    "All",
-    "Appetizer & Starter",
-    "Main Course",
-    "Side Dishes",
-    "Desert",
-    "Drinks",
-    "Beverages",
-  ];
+  const orderChoices = ["All products"];
 
   console.log(selectedItems);
   const handleItemClick = (item: Item) => {

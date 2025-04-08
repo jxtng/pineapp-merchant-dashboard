@@ -33,7 +33,7 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
   const { allCategories } = useInventoryQueries();
 
   return (
-    <div className="w-full  font-manrope" >
+    <div className="w-full  font-manrope">
       <div className="flex lg:flex-row flex-col my-3 w-full justify-between items-start whitespace-nowrap">
         <p className="text-[25px] flex gap-2 items-center leading-[37px] whitespace-nowrap font-[500]">
           Total Products: <span className="font-[800] text-green">150</span>{" "}
@@ -72,12 +72,11 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
         </div>
       </div>
       <div className="flex  lg:mb-[40px]  w-full flex-col lg:flex-row items-center gap-6 justify-between ">
-
         <div className="flex w-full gap-2 lg:gap-4 my-5">
           <input
-            placeholder="Search a name or Order"
+            placeholder="Search for a product..."
             type="search"
-            className="h-[52px] w-[80%] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
+            className="h-[54px] w-[80%] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
           <Select

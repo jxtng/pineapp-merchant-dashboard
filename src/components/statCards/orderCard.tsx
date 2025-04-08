@@ -21,6 +21,8 @@ import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
 import usePayWithMonify from "@/src/hooks/usePayWithMonify";
 import { HiTrash } from "react-icons/hi2";
 import { Input } from "@mui/material";
+import { PrimaryButton } from "../button/button";
+import Modal from "../modals/modal";
 
 // "PENDING" | "PAID" | "READY" | "COMPLETED" | "CANCELED";
 type OrderItems = {
@@ -45,9 +47,10 @@ type OrderCardProps = {
 
 const OrderCard = (props: OrderCardProps) => {
   const { deleteOrder } = useOrderQueries();
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   return (
-    <div className="h-[539px] p-[15px]  w-[300px] md:items-start items-center lg:w-[381px] font-manrope bg-[#008B4D]/[4%] border-[1px] border-[#008B4D] rounded-[10px]">
+    <div className="p-4 w-full max-w-[381px] font-manrope bg-[#008B4D]/[4%] border border-[#008B4D] rounded-lg flex flex-col gap-4">
       <CardHeader
         number={props.number}
         name={props.customer_name}
@@ -61,21 +64,21 @@ const OrderCard = (props: OrderCardProps) => {
         tax={props.tax}
       />
       {props?.status?.toLowerCase() !== "completed" && (
-        <div className="flex-grow gap-2 h-[180px] w-full flex flex-row items-center justify-between">
+        <div className="flex items-center gap-3">
           <button
-            title="Delete"
-            onClick={() => deleteOrder.mutate(props.order_id)}
+            title="Delete Order"
+            onClick={() => setIsDeleteModalOpen(true)}
             type="button"
-            className="flex gap-2 items-center  border-[1px] border-[#E70000] lg:h-[3.5rem] h-[3rem] px-[30px] w-fit rounded-md"
+            className="flex items-center justify-center h-11 w-11 rounded-md border border-[#E70000] hover:bg-red-50 transition-colors"
           >
-            <HiTrash className="text-[#E70000]" />
+            <HiTrash className="text-[#E70000] size-5" />
           </button>
           <button
-            title="Edit"
+            title="Edit Order"
             type="button"
-            className="flex gap-2 items-center border-[1px] border-[#F57939] lg:h-[3.5rem] h-[3rem] px-[30px] w-fit rounded-md"
+            className="flex items-center justify-center h-11 w-11 rounded-md border border-[#F57939] hover:bg-orange-50 transition-colors"
           >
-            <FaPen className="text-[#F57939]" />
+            <FaPen className="text-[#F57939] size-4" />
           </button>
           <button
             disabled={props.payment_status === "COMPLETED"}
@@ -83,12 +86,27 @@ const OrderCard = (props: OrderCardProps) => {
               props.onSidebarOpen(<PayTicket orderItems={props} />, "Payment");
             }}
             type="button"
-            className="flex gap-2 items-center text-green border-[1px] border-green lg:h-[3.5rem] h-[3rem] px-[30px] w-full text-center justify-center rounded-md"
+            className="flex items-center justify-center h-11 flex-1 text-green border border-green hover:bg-green/5 transition-colors rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {props.payment_status === "COMPLETED" ? "Paid" : "Pay Bill"}
           </button>
         </div>
       )}
+
+      <Modal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        className="max-w-lg"
+      >
+        <DeleteModal
+          isOpen={isDeleteModalOpen}
+          setIsOpen={setIsDeleteModalOpen}
+          selected={{ name: `Order #${props.order_id}` }}
+          handleClose={() => setIsDeleteModalOpen(false)}
+          handleDelete={() => deleteOrder.mutate(props.order_id)}
+          isLoading={deleteOrder.isPending}
+        />
+      </Modal>
     </div>
   );
 };
@@ -102,41 +120,63 @@ const CardHeader: React.FC<{
   order_id: string;
   date: string;
 }> = ({ status, name, number, order_id, date }) => {
+  const getStatusColor = (status: string = "") => {
+    switch (status.toUpperCase()) {
+      case "READY":
+        return "bg-[#95F699] text-green-800";
+      case "PENDING":
+        return "bg-[#FFEDBE] text-amber-800";
+      case "CANCELED":
+        return "bg-red-100 text-red-800";
+      case "COMPLETED":
+        return "bg-[#B2E8FF] text-blue-800";
+      default:
+        return "bg-gray-100 text-gray-800";
+    }
+  };
+
+  const getStatusText = (status: string = "") => {
+    switch (status.toUpperCase()) {
+      case "READY":
+        return "Ready to serve";
+      case "PENDING":
+        return "Being prepared";
+      case "CANCELED":
+        return "Order canceled";
+      case "COMPLETED":
+        return "Order completed";
+      default:
+        return "Status unknown";
+    }
+  };
+
   return (
     <div className="flex flex-col w-full">
       <div className="flex flex-row items start justify-between w-full">
-        <div className="flex  gap-2 flex-row items-start flex-1 w-full">
-          <div className="lg:w-[60px] h-[40px] w-[40px] lg:h-[60px] items-center justify-center flex  bg-green rounded-[5px]">
+        <div className="flex gap-2 flex-row items-start flex-1 w-full">
+          <div className="lg:w-[60px] h-[40px] w-[40px] lg:h-[60px] items-center justify-center flex bg-green rounded-[5px]">
             <p className="lg:text-[25px] text-[20px] leading-[30px] lg:leading-[37.5px] text-center text-white font-[500]">
               {number + 1}
             </p>
           </div>
           <div className="flex flex-col">
-            <p className="font-[500] text-[16px] leading-[24px] text-[#333333]">
-              {name}
+            <p className="font-[500] text-[16px] leading-[24px] text-[#333333] capitalize">
+              {name?.toLowerCase()}
             </p>
             <p className="font-[300] text-[12px] text-[#333333] leading-[18px]">
               Order Id {order_id}
             </p>
           </div>
         </div>
-        <div className="flex flex-col items-end justify-end">
-          <div className="flex">
-            {" "}
-            <button
-              onClick={() => {}}
-              className={` w-max h-[28px] rounded-[5px] flex items-center justify-center text-center   ${
-                status === "READY"
-                  ? "bg-[#95F699]"
-                  : status === "PENDING"
-                  ? "bg-[#FFEDBE]"
-                  : status === "CANCELED"
-                  ? "bg-[#FFEDBE]"
-                  : "bg-[#B2E8FF]"
-              } text-[12px] font-[300] leading-[18px] p-2 whitespace-nowrap text-[#333333]`}
+        <div className="flex flex-col items-end gap-2">
+          <div className="flex items-center gap-2">
+            <div
+              className={`px-3 py-1.5 rounded-md font-medium text-sm ${getStatusColor(
+                status
+              )}`}
             >
               {status}
-            </button>
+            </div>
             <ActionsStatusModal
               order_id={order_id}
               active={true}
@@ -144,30 +184,18 @@ const CardHeader: React.FC<{
             />
           </div>
 
-          <div className="flex flex-row items-center justify-center gap-3">
-            <div
-              className={`rounded-full ${
-                status === "READY"
-                  ? "bg-[#95F699]"
-                  : status === "PENDING"
-                  ? "bg-[#FFEDBE]"
-                  : status === "CANCELED"
-                  ? "bg-[#E70000]"
-                  : "bg-[#B2E8FF]"
-              } w-[6px] h-[6px] `}
-            />
-            <p className="text-[12px] font-[300] leading-[18px] text-[#333333]">
-              Ready to serve
-            </p>
+          <div className="flex items-center gap-2 text-sm">
+            <div className={`size-2 rounded-full ${getStatusColor(status)}`} />
+            <p className="text-gray-600">{getStatusText(status)}</p>
           </div>
         </div>
       </div>
       <div className="flex flex-row my-2 justify-between items-start flex-1 w-full">
-        <p className=" text-[14px] leading-[18px] lg:text-[16px] w-full items-start  font-[300] lg:leading-[24px] text-[#333333]">
+        <p className="text-[14px] leading-[18px] lg:text-[16px] w-full items-start font-[300] lg:leading-[24px] text-[#333333]">
           {formatIsoDate(date)}
         </p>
       </div>
-      <div className="w-full h-[1px] my-2 bg-[#5E5E5E] " />
+      <div className="w-full h-px my-2 bg-[#5E5E5E]" />
     </div>
   );
 };
@@ -345,6 +373,7 @@ export const CustomerCategoryCard: React.FC<{
       </div>
       <div className="flex w-full gap-3 justify-end items-center">
         <button
+          type="button"
           onClick={decrement}
           className="text-white flex justify-center rounded-full items-center text-center  h-[19px]  bg-black w-[19px]"
         >
@@ -352,6 +381,7 @@ export const CustomerCategoryCard: React.FC<{
         </button>
         {value}
         <button
+          type="button"
           onClick={increment}
           className="text-white flex rounded-full justify-center items-center h-[19px] text-center  bg-[#008B4D] w-[19px]"
         >
@@ -411,31 +441,31 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   };
 
   return (
-    <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-2 py-4">
-      <div className="text-white gap-2">
-        <p className="font-[500] text-[25px] leading-[37px]">
-          Table 01 Invoice
+    <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-4 py-4">
+      <div className="text-white gap-2 grid">
+        <p className="font-[500] text-[25px] leading-[37px]">Invoice</p>
+        <p className="font-[400] leading-[24px] capitalize">
+          {auth?.name.toLowerCase()}
         </p>
-        <p className="font-[400] text-[16px] leading-[24px]">{auth?.name}</p>
-        <p>Invoice ID: {auth.id}</p>
-        <p className="font-[400] text-[18px] leading-[24px]">{formattedDate}</p>
+        <p>
+          Invoice ID: <span className="font-bold">{auth.id}</span>
+        </p>
+        <p className="font-[400] leading-[24px]">{formattedDate}</p>
       </div>
       <div>
         <div className="w-full">
           <div className="items-start mt-[30px] p-2 flex justify-between">
             <div className="flex flex-row gap-3">
-              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
-                S/N
-              </p>
-              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+              <p className="text-[#FFFFFF]/60 font-[400] leading-[24px]">S/N</p>
+              <p className="text-[#FFFFFF]/60 font-[400] leading-[24px]">
                 Items
               </p>
-              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
-                QTY(pcs)
+              <p className="text-[#FFFFFF]/60 font-[400] leading-[24px]">
+                QTY (pcs)
               </p>
             </div>
             <div className="flex items-end">
-              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+              <p className="text-[#FFFFFF]/60 font-[400] leading-[24px]">
                 Price
               </p>
             </div>
@@ -448,7 +478,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
             })}
           </div>
         </div>
-        <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
+        <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-[10px]">
           <div className=" justify-between space-y-4 font-normal text-base w-full items-start">
             <p className=" w-full flex items-start justify-between text-green">
               <p>Sub Total</p> <span>{subtotal}</span>
@@ -462,8 +492,8 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
             </p>
           </div>
 
-          <div className="items-center  absolute bottom-1 justify-center h-auto w-full flex flex-col gap-5">
-            <Image src={thumb} alt="thumb" />
+          <div className="items-center  absolute bottom-4 justify-center h-auto w-full flex flex-col gap-5">
+            {/* <Image src={thumb} alt="thumb" /> */}
             {/* Table ID will be removed when backend has resolved how to get it. For now, it has to be entered */}
             <div className="space-y-1 w-full text-center">
               <input
@@ -479,13 +509,13 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
               />
               {tableIdError && <p className="text-red-500">{tableIdError}</p>}
             </div>
-            <button
+            <PrimaryButton
               disabled={createOrder.isPending || selectedItems?.length < 1}
               onClick={addOrder}
-              className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A] disabled:opacity-50"
+              className="w-4/5"
             >
               {createOrder.isPending ? <Spinner /> : "Start Processing Order"}
-            </button>
+            </PrimaryButton>
           </div>
         </div>
       </div>
@@ -503,8 +533,8 @@ type List = {
 
 export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
   return (
-    <div className="items-start mt-[10px] bg-[white] p-2 rounded-[10px] flex justify-between">
-      <div className="flex flex-row gap-3">
+    <div className="items-center mt-[10px] bg-[white] p-2 rounded-[10px] flex justify-between">
+      <div className="flex flex-row gap-3 items-center">
         <p className="text-white rounded-full w-8 h-8 justify-center bg-[#008B4D] p-2 text-center flex items-center text-[14px] font-[400] leading-[21px]">
           {i !== undefined ? i + 1 : ""}
         </p>
@@ -517,7 +547,7 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
       </div>
       <div className="flex items-end">
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
-          # {list.price}
+          # {list.price.toFixed(2)} {/* Format price to two decimal places */}
         </p>
       </div>
     </div>
@@ -591,12 +621,14 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
 
   return (
     <div className="w-full px-3 bg-[#008B4D] font-manrope rounded-[10px] py-4">
-      <div className="text-white gap-2">
-        <p className="font-[500] text-[25px] leading-[37px]">
-          Table 01 Invoice
+      <div className="text-white gap-4 grid">
+        <p className="font-[500] text-[25px] leading-[37px]">Invoice</p>
+        <p className="font-[400] text-[16px] leading-[24px] capitalize">
+          {auth?.name.toLowerCase()}
         </p>
-        <p className="font-[400] text-[16px] leading-[24px]">{auth?.name}</p>
-        <p>Invoice ID: {auth.id}</p>
+        <p>
+          Invoice ID: <div className="font-bold">{auth.id}</div>
+        </p>
         <p className="font-[400] text-[18px] leading-[24px]">{formattedDate}</p>
       </div>
       <div>
@@ -610,7 +642,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
                 Items
               </p>
               <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
-                QTY(pcs)
+                QTY (pcs)
               </p>
             </div>
             <div className="flex items-end">
