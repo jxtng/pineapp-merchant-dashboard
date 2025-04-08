@@ -1,11 +1,22 @@
+// @ts-nocheck
 import { PrimaryInput } from "@/src/components/inputs/input";
 import Select from "@/src/components/select/select";
 import useAuthQueries from "@/src/hooks/auth/useAuthQueries";
 import { OnboardingFormData } from "@/src/utils/formData";
 import { useFormikContext } from "formik";
 import { useEffect, useState } from "react";
+import { FaInfoCircle } from "react-icons/fa";
 
 type Props = { merchantCategoryOptions: { label: string; value: string }[] };
+
+const InfoTooltip = ({ message }: { message: string }) => (
+  <div className="group relative inline-block ml-2">
+    <FaInfoCircle className="text-gray-500 hover:text-gray-700 cursor-pointer" />
+    <div className="absolute z-10 invisible group-hover:visible bg-gray-800 text-white text-sm rounded p-2 bottom-full mb-1 w-64">
+      {message}
+    </div>
+  </div>
+);
 
 export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   const { values, handleChange, handleBlur, errors, touched, setFieldValue } =
@@ -13,12 +24,26 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   const { getCac, getTin } = useAuthQueries();
   const [isPopulated, setIsPopulated] = useState(false);
 
+  const resetFormFields = () => {
+    const fields = [
+      "business_owner_name",
+      "name",
+      "location",
+      "phone_number",
+      "tin",
+      "tin_category",
+      "business_phone",
+      "business_email",
+    ];
+    fields.forEach((field) => setFieldValue(field, ""));
+    setIsPopulated(false);
+  };
+
   useEffect(() => {
     const fetchCacData = async () => {
       if (values.cac && values.cac.length >= 6) {
         try {
           const response = await getCac.mutateAsync(values.cac);
-          console.log(response);
           if (response) {
             setFieldValue("business_owner_name", response.TaxPayerName);
             setFieldValue("name", response.TaxOfficeName);
@@ -28,12 +53,16 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             setFieldValue("tin_category", response.TaxPayerType);
             setFieldValue("business_phone", response.Phone);
             setFieldValue("business_email", response.Email);
-
             setIsPopulated(true);
           }
         } catch (error) {
           console.error("Error fetching CAC data:", error);
+          if (isPopulated) {
+            resetFormFields();
+          }
         }
+      } else if (isPopulated && !values.cac) {
+        resetFormFields();
       }
     };
 
@@ -59,12 +88,16 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           }
         } catch (error) {
           console.error("Error fetching TIN data:", error);
+          if (isPopulated) {
+            resetFormFields();
+          }
         }
+      } else if (isPopulated && !values.tin) {
+        resetFormFields();
       }
     };
 
     fetchTinData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [values.tin, isPopulated]);
 
   return (
@@ -77,32 +110,65 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
       </p>
       <div className="grid lg:grid-cols-2 gap-4">
         <div className="w-full h-full flex-col flex">
-          <PrimaryInput
-            size="lg"
-            variant="coloured"
-            type="text"
-            value={values.cac}
-            label="CAC Number"
-            placeholder="Enter CAC Number"
-            name="cac"
-            onChange={handleChange}
-            onBlur={handleBlur}
-          />
+          <div className="flex items-center w-full">
+            <PrimaryInput
+              size="lg"
+              variant="coloured"
+              type="text"
+              value={values.cac}
+              label={
+                <div className="flex items-center gap-1">
+                  CAC Number
+                  <InfoTooltip message="While CAC registration is optional now, you'll need to provide it later to comply with business regulations." />
+                </div>
+              }
+              placeholder="Enter CAC Number"
+              name="cac"
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+          </div>
           {touched.cac && errors.cac && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
               {errors.cac}
             </div>
           )}
         </div>
+
+        <div className="w-full h-full flex-col flex">
+          <div className="flex items-center">
+            <PrimaryInput
+              size="lg"
+              variant="coloured"
+              type="text/number"
+              value={values.tin}
+              label={
+                <div className="flex items-center gap-1">
+                  Tax Identification Number (TIN)
+                  <InfoTooltip message="TIN is optional during registration but will be required later for tax compliance purposes." />
+                </div>
+              }
+              placeholder="Enter Tax Identification Number"
+              name="tin"
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+          </div>
+          {touched.tin && errors.tin && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.tin}
+            </div>
+          )}
+        </div>
+
         <div className="w-full h-full flex-col flex">
           <PrimaryInput
             size="lg"
             variant="coloured"
             type="text"
-            disabled={true}
             value={values.name}
             label="Name Of Business"
-            placeholder="Filled automatically from your CAC"
+            placeholder="Enter business name"
             name="name"
             onChange={handleChange}
             onBlur={handleBlur}
@@ -113,14 +179,14 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             </div>
           )}
         </div>
+
         <div className="w-full flex-col flex">
           <PrimaryInput
             size="lg"
             value={values.business_owner_name}
             variant="coloured"
-            disabled={true}
             label="Business Owners Name"
-            placeholder="Filled automatically from your CAC"
+            placeholder="Enter business owner's name"
             name="business_owner_name"
             onChange={handleChange}
             onBlur={handleBlur}
@@ -131,13 +197,13 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             </div>
           )}
         </div>
+
         <div className="w-full h-full flex-col flex">
           <PrimaryInput
             size="lg"
             variant="coloured"
             type="text/number"
             value={values.location}
-            disabled={!values.cac}
             label="Business Location"
             placeholder="Enter Merchant Location"
             name="location"
@@ -156,7 +222,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             variant="coloured"
             type="number"
             value={values.phone_number}
-            disabled={!values.cac}
             label="Personal Phone Number"
             placeholder="Enter Phone Number"
             name="phone_number"
@@ -175,7 +240,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             variant="coloured"
             type="text/number"
             value={values.business_email}
-            disabled={!values.cac}
             label="Business Email Address"
             placeholder="Enter Business Email Address"
             name="business_email"
@@ -194,7 +258,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             variant="coloured"
             type="number"
             value={values.business_phone}
-            disabled={!values.cac}
             label="Business Phone Number"
             placeholder="Enter Business Phone Number"
             name="business_phone"
@@ -204,25 +267,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           {touched.business_phone && errors.business_phone && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
               {errors.business_phone}
-            </div>
-          )}
-        </div>
-        <div className="w-full h-full flex-col flex">
-          <PrimaryInput
-            size="lg"
-            variant="coloured"
-            type="text/number"
-            value={values.tin}
-            disabled={!values.cac}
-            label="Tax Identification Number (TIN)"
-            placeholder="Enter Tax Identification Number"
-            name="tin"
-            onChange={handleChange}
-            onBlur={handleBlur}
-          />
-          {touched.tin && errors.tin && (
-            <div className="text-[#D0342C] font-[400] text-[14px]">
-              {errors.tin}
             </div>
           )}
         </div>

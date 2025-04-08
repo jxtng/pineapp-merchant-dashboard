@@ -7,9 +7,13 @@ export const formValidationSchema1 = Yup.object().shape({
   ),
   category: Yup.string().required("Merchant category is required"),
   location: Yup.string().required("Merchant location is required"),
-  cac: Yup.string().required("CAC is required"),
-  tin_category: Yup.string().required("TIN category is required"),
-  tin: Yup.string().required("TIN is required"),
+  cac: Yup.string().optional(),
+  tin_category: Yup.string().when("tin", {
+    is: (tin: string) => !!tin,
+    then: (schema) => schema.required("TIN category is required"),
+    otherwise: (schema) => schema.optional(),
+  }),
+  tin: Yup.string().optional(),
   phone_number: Yup.string()
     .required("Phone number is required")
     .matches(/^[0-9]+$/, "Phone number is not valid"),
@@ -85,31 +89,6 @@ export const formValidationSchema2 = Yup.object().shape({
     .of(servicesSchema)
     .min(1, "At least one Service is required"),
 });
-
-// export const inventoryValidationSchema = Yup.object().shape({
-//   inventory: Yup.object().shape({
-//     payload: Yup.object().shape({
-//       name: Yup.string().required("Name is required"),
-//       category: Yup.array().of(Yup.mixed()).required("Category is required"),
-//
-//       price: Yup.number()
-//         .positive("Price must be a positive number")
-//         .required("Price is required"),
-//       availability: Yup.boolean().required("Availability status is required"),
-//       rating: Yup.number().min(0).max(5).required("Rating is required"),
-//       reviews: Yup.array().of(
-//         Yup.object().shape({
-//           user: Yup.string().required("User name is required"),
-//           comment: Yup.string().required("Comment is required"),
-//           rating: Yup.number().min(0).max(5).required("Rating is required"),
-//         })
-//       ),
-//       discount: Yup.number().min(0).max(100).required("Discount is required"),
-//       tags: Yup.array().of(Yup.mixed()).required("Tags are required"),
-//       merchant: Yup.string().required("Merchant is required"),
-//     }),
-//   }),
-// });
 
 export const inventoryValidationSchema = Yup.object().shape({
   name: Yup.string().required("Product name is required"),

@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import api from "../api/axios";
 import { APIEndpoints } from "../api/endpoints";
+import { notify } from "../utils/function";
 
 export const useDataQueries = () => {
   const fetchBankDetails = async ({
@@ -15,10 +16,15 @@ export const useDataQueries = () => {
       account_number.toString()
     );
     try {
-      return await api.get(url);
-    } catch (error) {
-      
-      throw error;
+      const response = await api.get(url);
+      if (!response?.data?.account?.accountName) {
+        throw new Error("No account details found");
+      }
+      return response;
+    } catch (error: any) {
+      throw new Error(
+        error.response?.data?.message || "Failed to fetch bank details"
+      );
     }
   };
 
@@ -30,12 +36,23 @@ export const useDataQueries = () => {
     data: bankList,
     isLoading: isBankListLoading,
     isError: isBankListError,
+    error: bankListError,
   } = useQuery({
     queryKey: ["bankList"],
     queryFn: async () => {
-      const response = await api.get(APIEndpoints.auth.BANK_LIST);
-
-      return response.data;
+      try {
+        const response = await api.get(APIEndpoints.auth.BANK_LIST);
+        if (!response?.data?.banks?.length) {
+          notify("No bank list available", { type: "error" });
+          throw new Error("No bank list available");
+        }
+        return response.data;
+      } catch (error: any) {
+        notify(error.response?.data?.message || "Failed to fetch bank list", {
+          type: "error",
+        });
+        throw error;
+      }
     },
   });
 
@@ -43,11 +60,25 @@ export const useDataQueries = () => {
     data: merchantCategoryList,
     isLoading: isMerchantCategoryListLoading,
     isError: isMerchantCategoryListError,
+    error: merchantCategoryError,
   } = useQuery({
     queryKey: ["merchantCategoryList"],
     queryFn: async () => {
-      const response = await api.get(APIEndpoints.auth.MERCHANT_CATEGORY);
-      return response.data;
+      try {
+        const response = await api.get(APIEndpoints.auth.MERCHANT_CATEGORY);
+        if (!response?.data?.categories?.length) {
+          notify("No merchant categories available", { type: "error" });
+          throw new Error("No merchant categories available");
+        }
+        return response.data;
+      } catch (error: any) {
+        notify(
+          error.response?.data?.message ||
+            "Failed to fetch merchant categories",
+          { type: "error" }
+        );
+        throw error;
+      }
     },
   });
 
@@ -56,8 +87,10 @@ export const useDataQueries = () => {
     bankList,
     isBankListLoading,
     isBankListError,
+    bankListError,
     merchantCategoryList,
     isMerchantCategoryListLoading,
     isMerchantCategoryListError,
+    merchantCategoryError,
   };
 };

@@ -4,6 +4,7 @@ import { PrimaryInput } from "@/src/components/inputs/input";
 import Select from "@/src/components/select/select";
 import { useDataQueries } from "@/src/hooks/useDataQueries";
 import { BankErrors, OnboardingFormData } from "@/src/utils/formData";
+import { notify } from "@/src/utils/function";
 import {
   closingTime,
   openingTime,
@@ -16,6 +17,7 @@ import { useEffect, useState } from "react";
 import { FaTrash } from "react-icons/fa";
 import plus from "../../../public/onboardingIcons/plus.svg";
 import Spinner from "../spinner";
+
 type Props = {
   bankOptions: { label: string; value: string }[];
   index?: number;
@@ -33,11 +35,16 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
   } = useFormikContext<OnboardingFormData>();
 
   const bankIndex = index ?? 0;
-  const { bankDetails } = useDataQueries();
+  const { bankDetails, bankList, isBankListError } = useDataQueries();
   const [bankFetchedArray, setBankFetchedArray] = useState(
     Array(values.account_details.length).fill(false)
   );
   const [loadingBankIndex, setLoadingBankIndex] = useState<number | null>(null);
+  const resetBankFields = (index: number) => {
+    setFieldValue(`account_details.${index}.account_name`, "");
+    setFieldValue(`account_details.${index}.__isLoading`, false);
+    setLoadingBankIndex(null);
+  };
 
   useEffect(() => {
     values.account_details.forEach((bank, index) => {
@@ -51,8 +58,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
       ) {
         console.log(`Fetching bank details for bank ${index}`);
         setLoadingBankIndex(index);
-
-        // Set loading state in form values
         setFieldValue(`account_details.${index}.__isLoading`, true);
 
         bankDetails.mutate(
@@ -68,24 +73,26 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                   `account_details.${index}.account_name`,
                   data.account.accountName
                 );
+                const newBankFetchedArray = [...bankFetchedArray];
+                newBankFetchedArray[index] = true;
+                setBankFetchedArray(newBankFetchedArray);
+                setFieldValue(`account_details.${index}.__isLoading`, false);
+                setLoadingBankIndex(null);
+              } else {
+                notify("No account details found", { type: "error" });
+                resetBankFields(index);
               }
-
-              const newBankFetchedArray = [...bankFetchedArray];
-              newBankFetchedArray[index] = true;
-              setBankFetchedArray(newBankFetchedArray);
-              setLoadingBankIndex(null);
-              // Clear loading state
-              setFieldValue(`account_details.${index}.__isLoading`, false);
             },
-            onError: (error) => {
+            onError: (error: any) => {
               console.error("API error:", error);
+              notify(error.message || "Failed to fetch bank details", {
+                type: "error",
+              });
               setFieldError(
                 `account_details.${index}.account_name`,
                 error.message
               );
-              setLoadingBankIndex(null);
-              // Clear loading state on error
-              setFieldValue(`account_details.${index}.__isLoading`, false);
+              resetBankFields(index);
             },
           }
         );
@@ -150,35 +157,43 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                         )}
                     </div>
                     <div className="w-full flex-col flex">
-                      <Select
-                        onSelect={(option: {
-                          label: string;
-                          value: string;
-                        }) => {
-                          setFieldValue(
-                            `account_details.${index}.bank.name`,
-                            option.label
-                          );
+                      {" "}
+                      <div className="w-full flex-col">
+                        <Select
+                          onSelect={(option: {
+                            label: string;
+                            value: string;
+                          }) => {
+                            setFieldValue(
+                              `account_details.${index}.bank.name`,
+                              option.label
+                            );
 
-                          setFieldValue(
-                            `account_details.${index}.bank.code`,
-                            option.value
-                          );
-                        }}
-                        variant="coloured"
-                        type="text"
-                        value={bank?.bank?.name}
-                        name={`account_details.${index}.bank`}
-                        label="Select Bank"
-                        placeholder="Select Bank"
-                        options={bankOptions || []}
-                        onBlur={handleBlur}
-                        searchable={true}
-                        error={
-                          touched.account_details?.[index]?.bank &&
-                          errors.account_details?.[index]?.bank?.name
-                        }
-                      />
+                            setFieldValue(
+                              `account_details.${index}.bank.code`,
+                              option.value
+                            );
+                          }}
+                          variant="coloured"
+                          type="text"
+                          value={bank?.bank?.name}
+                          name={`account_details.${index}.bank`}
+                          label="Select Bank"
+                          placeholder="Select Bank"
+                          options={bankOptions || []}
+                          onBlur={handleBlur}
+                          searchable={true}
+                          error={
+                            touched.account_details?.[index]?.bank &&
+                            errors.account_details?.[index]?.bank?.name
+                          }
+                        />
+                        {isBankListError && (
+                          <div className="text-[#D0342C] font-[400] text-[14px] mt-1">
+                            Failed to load bank list. Please try again later.
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
 
