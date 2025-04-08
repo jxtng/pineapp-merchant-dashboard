@@ -209,6 +209,128 @@ export default function Access() {
         })
       )}
 
+      <form
+        onSubmit={formik.handleSubmit}
+        className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start"
+      >
+        <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-[500] text-[#333333] my-5">
+          Add new user
+        </p>
+
+        <PrimaryInput
+          name="name"
+          value={formik.values.name}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={formik.touched.name ? formik.errors.name : undefined}
+          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray"
+          placeholder="John Doe"
+          type="text"
+          label="Full Name"
+          labelVariant="plain"
+        />
+
+        <PrimaryInput
+          name="email"
+          value={formik.values.email}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={formik.touched.email ? formik.errors.email : undefined}
+          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray"
+          placeholder="johndoe@example.com"
+          type="email"
+          label="Email"
+          labelVariant="plain"
+        />
+
+        <PrimaryInput
+          name="phone_number"
+          value={formik.values.phone_number}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.phone_number ? formik.errors.phone_number : undefined
+          }
+          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray"
+          placeholder="+234..."
+          type="tel"
+          label="Phone Number"
+          labelVariant="plain"
+        />
+
+        <PrimarySelection
+          label="Gender"
+          name="gender"
+          placeholder="Select gender"
+          value={formik.values.gender}
+          onChange={(e) => {
+            const value = e.target.value as "male" | "female";
+            if (value === "male" || value === "female") {
+              formik.setFieldValue("gender", value);
+            }
+          }}
+          onBlur={formik.handleBlur}
+          options={genderOptions}
+          variant="plain"
+          error={formik.touched.gender ? formik.errors.gender : undefined}
+        />
+
+        <PrimarySelection
+          label="Role"
+          name="role"
+          placeholder="Select role"
+          value={formik.values.role}
+          onChange={(e) => {
+            const value = e.target.value as "STAFF" | "ADMIN";
+            if (value === "STAFF" || value === "ADMIN") {
+              formik.setFieldValue("role", value);
+            }
+          }}
+          onBlur={formik.handleBlur}
+          options={roleOptions}
+          variant="plain"
+          error={formik.touched.role ? formik.errors.role : undefined}
+        />
+
+        <PrimaryInput
+          name="password"
+          value={formik.values.password}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={formik.touched.password ? formik.errors.password : undefined}
+          bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray"
+          type="password"
+          label="Password"
+          labelVariant="coloured"
+        />
+
+        <PrimaryInput
+          name="confirm_password"
+          value={formik.values.confirm_password}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.confirm_password
+              ? formik.errors.confirm_password
+              : undefined
+          }
+          bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray"
+          type="password"
+          label="Confirm Password"
+          labelVariant="coloured"
+        />
+
+        <div className="flex items-end my-12 justify-end w-full">
+          <PrimaryButton
+            type="submit"
+            width="w-full lg:h-[2.5rem] h-[2rem]"
+            disabled={quickAddStaff.isPending}
+          >
+            {quickAddStaff.isPending ? "Adding..." : "Add User"}
+          </PrimaryButton>
+        </div>
+      </form>
+
       <Modal isOpen={isOpen} onClose={closeModal} className="max-w-lg">
         <CgDanger size={"2x"} className="w-12 h-12 mx-auto text-red-500" />
         <div className="min-h-[20vh] grid place-items-center">

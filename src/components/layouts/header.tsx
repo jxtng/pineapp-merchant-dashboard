@@ -56,14 +56,6 @@ const Header = () => {
     ? "https://staging-accounting.pinebusinessgrow.com"
     : "https://accounting.pinebusinessgrow.com";
 
-  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -189,7 +181,6 @@ const Header = () => {
                     <div className="py-2">
                       <motion.a
                         href={hrUrl}
-                        target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center justify-between w-full px-4 py-3 hover:bg-input-green/10 group transition-colors"
                         whileHover={{ x: 4 }}
@@ -222,7 +213,6 @@ const Header = () => {
 
                       <motion.a
                         href={accountingUrl}
-                        target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center justify-between w-full px-4 py-3 hover:bg-input-green/10 group transition-colors"
                         whileHover={{ x: 4 }}
