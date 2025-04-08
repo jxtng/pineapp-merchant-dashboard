@@ -1,9 +1,10 @@
-import React from 'react';
-import Select from '../select/select';
+import React from "react";
+import Select from "../select/select";
+import { openingTime, closingTime } from "@/src/utils/mockdata";
 
 interface TimeInputProps {
-  minTime: string; // e.g. '0:00'
-  maxTime: string; // e.g. '11:00'
+  minTime: string;
+  maxTime: string;
   onChange: (selectedTime: string) => void;
   value: string;
   name: string;
@@ -24,28 +25,12 @@ const TimeInput: React.FC<TimeInputProps> = ({
   placeholder,
   disabled,
 }) => {
-  const generateTimeOptions = (minTime: string, maxTime: string) => {
-    const options: Record<string, string>[] = [];
-    const minHour = Number(minTime?.split(':')[0]);
-    const [maxHour, maxMinute] = maxTime?.split(':').map(Number);
-
-    for (let hour = minHour; hour <= maxHour; hour++) {
-      for (let minute = 0; minute < 60; minute += 60) {
-        // 15 minute increments
-        if (hour === maxHour && minute > maxMinute) break;
-        const timeOption = {
-          label: `${hour.toString().padStart(2, '0')}:${minute
-            .toString()
-            .padStart(2, '0')}`,
-        };
-        options.push(timeOption);
-      }
-    }
-
-    return options;
+  const getTimeOptions = () => {
+    // Use the predefined time options from mockdata
+    return name.toLowerCase().includes("checkin") ? openingTime : closingTime;
   };
 
-  const timeOptions = generateTimeOptions(minTime, maxTime);
+  const timeOptions = getTimeOptions();
 
   return (
     <Select
@@ -55,7 +40,7 @@ const TimeInput: React.FC<TimeInputProps> = ({
       label={label}
       variant="plain"
       value={value}
-      onSelect={(val: { label: string }) => onChange(val.label)}
+      onSelect={(val: { label: string; value: string }) => onChange(val.value)}
       error={error}
       disabled={disabled}
     />

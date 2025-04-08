@@ -138,11 +138,11 @@ export const ReservationPreview = ({
     <div className="flex flex-col gap-5 px-4 divide-y">
       <div className="space-y-3">
         <div className="flex justify-between items-center">
-          <h3 className="text-xl inline-flex gap-2 items-center">
-            {`${type.charAt(0).toUpperCase() + type.slice(1)} ${
+          <h3 className="text-xl inline-flex gap-2 items-center capitalize">
+            {`${type.charAt(0).toUpperCase() + type.slice(1)}, ${
               values.reserved_for_name
             }`}
-            :{values.customer_details.full_name}
+            : {values.customer_details.full_name}
             <FaPen
               onClick={() => setShowPreview(false)}
               className="cursor-pointer"
@@ -196,7 +196,7 @@ export const ReservationPreview = ({
         <div className="items-center  justify-center h-auto w-full flex flex-col mt-10 gap-4">
           {!makePayment ? (
             <>
-              <Image src={thumb} alt="thumb" />
+              {/* <Image src={thumb} alt="thumb" /> */}
               <p className="text-center">Approve Order</p>
             </>
           ) : (

@@ -78,18 +78,18 @@ const Select = ({
   useEffect(() => {
     if (searchTerm) {
       const newOptions =
-        options.filter((option) =>
-          option.label.toLowerCase().includes(searchTerm.toLowerCase())
+        options?.filter((option) =>
+          option.label?.toLowerCase().includes(searchTerm.toLowerCase())
         ) || [];
       setData(newOptions);
     } else {
-      setData(options);
+      setData(options || []);
     }
   }, [searchTerm, options]);
 
   // Effect to update data when options change
   useEffect(() => {
-    setData(options);
+    setData(options || []);
   }, [options]);
 
   return (
@@ -170,20 +170,25 @@ const Select = ({
           )}
 
           {/* Options list */}
-          {isLoading ? (
-            <Spinner />
-          ) : (
-            data?.map((option, index) => (
-              <div
-                key={index}
-                className="px-4 py-2.5 overflow-auto cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate capitalize"
-                onClick={() => handleOptionClick(option)}
-                style={{ maxWidth: "100%" }}
-              >
-                {String(option.label).toLowerCase()}
+          <div className="max-h-60 overflow-y-auto">
+            {isLoading ? (
+              <Spinner />
+            ) : data?.length === 0 ? (
+              <div className="px-4 py-2.5 text-gray-500">
+                No options available
               </div>
-            ))
-          )}
+            ) : (
+              data?.map((option, index) => (
+                <div
+                  key={index}
+                  className="px-4 py-2.5 cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate capitalize"
+                  onClick={() => handleOptionClick(option)}
+                >
+                  {String(option.label).toLowerCase()}
+                </div>
+              ))
+            )}
+          </div>
         </div>
       )}
     </div>

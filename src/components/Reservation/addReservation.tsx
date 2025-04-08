@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import Select from '@/src/components/select/select';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
-import { useSetAtom } from 'jotai';
-import { PrimaryButton } from '../button/button';
-import { ReservationPreview } from './reservationCards';
+import { useState, useEffect } from "react";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import Select from "@/src/components/select/select";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
+import { useSetAtom } from "jotai";
+import { PrimaryButton } from "../button/button";
+import { ReservationPreview } from "./reservationCards";
 import {
   useGetReservables,
   useReservationMutations,
-} from '@/src/hooks/dashboardQueries/reservationQueries';
-import useDebounce from '@/src/hooks/useDebounce';
-import { newReservationSchema } from '@/src/utils/schemas';
-import TimeInput from '../inputs/timeInput';
-import { RESERVATION_STATUS } from '@/src/utils/constants';
-import usePayWithMonify from '@/src/hooks/usePayWithMonify';
-import { notify } from '@/src/utils/function';
-import dayjs from 'dayjs';
-import Spinner from '../spinner';
+} from "@/src/hooks/dashboardQueries/reservationQueries";
+import useDebounce from "@/src/hooks/useDebounce";
+import { newReservationSchema } from "@/src/utils/schemas";
+import TimeInput from "../inputs/timeInput";
+import { RESERVATION_STATUS } from "@/src/utils/constants";
+import usePayWithMonify from "@/src/hooks/usePayWithMonify";
+import { notify } from "@/src/utils/function";
+import dayjs from "dayjs";
+import Spinner from "../spinner";
 
 const AddReservation = ({
   type,
@@ -26,7 +26,7 @@ const AddReservation = ({
   reservation,
 }: {
   reservation?: any;
-  type: 'table' | 'room';
+  type: "table" | "room";
   filterOption?: any;
   workPeriod: {
     open_time: string;
@@ -34,7 +34,7 @@ const AddReservation = ({
   };
 }) => {
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
   const [showPreview, setShowPreview] = useState(false);
   const payWithMonify = usePayWithMonify();
@@ -56,35 +56,35 @@ const AddReservation = ({
 
   const initialValues = {
     reserved_for: type,
-    reserved_for_name: reservation?.reservable?.name ?? '',
-    reservable: reservation?.reservable?._id ?? '',
+    reserved_for_name: reservation?.reservable?.name ?? "",
+    reservable: reservation?.reservable?._id ?? "",
     checkin_date: reservation
-      ? dayjs(reservation?.start_time).format('YYYY-MM-DD')
-      : '',
+      ? dayjs(reservation?.start_time).format("YYYY-MM-DD")
+      : "",
     checkin_time: reservation
-      ? dayjs(reservation?.start_time).format('hh:mm')
-      : '',
+      ? dayjs(reservation?.start_time).format("hh:mm")
+      : "",
     checkout_date: reservation
-      ? dayjs(reservation?.end_time).format('YYYY-MM-DD')
-      : '',
+      ? dayjs(reservation?.end_time).format("YYYY-MM-DD")
+      : "",
     checkout_time: reservation
-      ? dayjs(reservation?.end_time).format('hh:mm')
-      : '',
-    status: reservation?.status ?? 'pending',
-    expected_number_of_guests: reservation?.expected_number_of_guests ?? '',
+      ? dayjs(reservation?.end_time).format("hh:mm")
+      : "",
+    status: reservation?.status ?? "pending",
+    expected_number_of_guests: reservation?.expected_number_of_guests ?? "",
     third_party_contact: {
-      name: reservation?.third_party_contact?.name ?? '',
-      phone_number: reservation?.third_party_contact?.phone_number ?? '',
+      name: reservation?.third_party_contact?.name ?? "",
+      phone_number: reservation?.third_party_contact?.phone_number ?? "",
     },
     customer_details: {
-      title: reservation?.customer_details?.title ?? '',
-      full_name: reservation?.customer_details?.full_name ?? '',
-      id_type: reservation?.customer_details?.id_type ?? '',
-      id_number: reservation?.customer_details?.id_number ?? '',
-      phone_number: reservation?.customer_details?.phone_number ?? '',
-      email_address: reservation?.customer_details?.email_address ?? '',
+      title: reservation?.customer_details?.title ?? "",
+      full_name: reservation?.customer_details?.full_name ?? "",
+      id_type: reservation?.customer_details?.id_type ?? "",
+      id_number: reservation?.customer_details?.id_number ?? "",
+      phone_number: reservation?.customer_details?.phone_number ?? "",
+      email_address: reservation?.customer_details?.email_address ?? "",
     },
-    other_details: reservation?.other_details ?? '',
+    other_details: reservation?.other_details ?? "",
   };
 
   const formik = useFormik({
@@ -99,6 +99,10 @@ const AddReservation = ({
       }
     },
   });
+
+  useEffect(() => {
+    console.log("Work Period received:", workPeriod);
+  }, [workPeriod]);
 
   const closeForm = () => {
     setOpensideBar(false);
@@ -126,11 +130,11 @@ const AddReservation = ({
       });
     } else {
       createReservationMutation.mutateAsync(newData).then((res: any) => {
-        if (paymentMethod !== 'Cash') {
+        if (paymentMethod !== "Cash") {
           payWithMonnify(res?.reservation, Number(amount));
         }
 
-        if (paymentMethod === 'Cash') {
+        if (paymentMethod === "Cash") {
           updateReservationMutation.mutateAsync({
             id: res?.reservation?.id,
             status: RESERVATION_STATUS.CONFIRMED,
@@ -143,12 +147,12 @@ const AddReservation = ({
   const payWithMonnify = (data: any, amount: number) => {
     payWithMonify({
       amount: amount ?? 1000,
-      currency: 'NGN',
+      currency: "NGN",
       reference: String(new Date().getTime()),
       customerFullName: formik.values.customer_details.full_name,
       customerEmail: formik.values.customer_details.email_address,
-      apiKey: 'MK_TEST_7WYUDA06P0',
-      contractCode: '4935116289',
+      apiKey: "MK_TEST_7WYUDA06P0",
+      contractCode: "4935116289",
       paymentDescription: `Reservation for ${type} - ${formik.values.reserved_for_name} on ${formik.values.checkin_date}  ${amount}`,
       metadata: {
         reference: data?._id,
@@ -159,16 +163,16 @@ const AddReservation = ({
       },
 
       onComplete: (response: any) => {
-        if (response.status === 'FAILED') {
-          notify('Payment failed, please try again later', {
-            type: 'error',
+        if (response.status === "FAILED") {
+          notify("Payment failed, please try again later", {
+            type: "error",
             duration: 3000,
           });
         }
-        if (response.status === 'SUCCESS') {
+        if (response.status === "SUCCESS") {
           notify(
-            'Payment Sent successfully, Continue with your activities, comeback a little later to view your updated status',
-            { type: 'success', duration: 6000 }
+            "Payment Sent successfully, Continue with your activities, comeback a little later to view your updated status",
+            { type: "success", duration: 6000 }
           );
         }
       },
@@ -208,7 +212,7 @@ const AddReservation = ({
               type="text"
               value={formik.values.reserved_for_name}
               name={`reserved_for_name`}
-              label={type === 'table' ? 'Select Table' : 'Select Room'}
+              label={type === "table" ? "Select Table" : "Select Room"}
               placeholder="e.g Table 1A"
               options={options}
               onBlur={formik.handleBlur}
@@ -226,7 +230,7 @@ const AddReservation = ({
                   type="number"
                   {...field}
                   disabled={Boolean(reservation)}
-                  error={meta.touched && meta.error ? meta.error : ''}
+                  error={meta.touched && meta.error ? meta.error : ""}
                 />
               )}
             </Field>
@@ -240,7 +244,7 @@ const AddReservation = ({
                     variant="plain"
                     {...field}
                     disabled={Boolean(reservation)}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -257,7 +261,7 @@ const AddReservation = ({
                     onChange={(val: string) =>
                       formik.setFieldValue(`checkin_time`, val)
                     }
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -270,7 +274,7 @@ const AddReservation = ({
                     variant="plain"
                     {...field}
                     disabled={Boolean(reservation)}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -287,7 +291,7 @@ const AddReservation = ({
                     onChange={(val: string) =>
                       formik.setFieldValue(`checkout_time`, val)
                     }
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -300,7 +304,7 @@ const AddReservation = ({
                   variant="plain"
                   {...field}
                   disabled={Boolean(reservation)}
-                  error={meta.touched && meta.error ? meta.error : ''}
+                  error={meta.touched && meta.error ? meta.error : ""}
                 />
               )}
             </Field>
@@ -312,7 +316,7 @@ const AddReservation = ({
                   variant="plain"
                   {...field}
                   disabled={Boolean(reservation)}
-                  error={meta.touched && meta.error ? meta.error : ''}
+                  error={meta.touched && meta.error ? meta.error : ""}
                 />
               )}
             </Field>
@@ -325,7 +329,7 @@ const AddReservation = ({
                   variant="plain"
                   {...field}
                   disabled={Boolean(reservation)}
-                  error={meta.touched && meta.error ? meta.error : ''}
+                  error={meta.touched && meta.error ? meta.error : ""}
                 />
               )}
             </Field>
@@ -339,7 +343,7 @@ const AddReservation = ({
                     variant="plain"
                     {...field}
                     disabled={Boolean(reservation)}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -351,7 +355,7 @@ const AddReservation = ({
                     variant="plain"
                     {...field}
                     disabled={Boolean(reservation)}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -370,10 +374,10 @@ const AddReservation = ({
                 placeholder="e.g Voter's Card"
                 disabled={Boolean(reservation)}
                 options={[
-                  { label: "Voter's Card", value: 'other' },
-                  { label: "Driver's License", value: 'driver_license' },
-                  { label: 'National ID', value: 'national_id' },
-                  { label: 'Passport', value: 'passport' },
+                  { label: "Voter's Card", value: "other" },
+                  { label: "Driver's License", value: "driver_license" },
+                  { label: "National ID", value: "national_id" },
+                  { label: "Passport", value: "passport" },
                 ]}
                 onBlur={formik.handleBlur}
               />
@@ -385,7 +389,7 @@ const AddReservation = ({
                     variant="plain"
                     {...field}
                     disabled={Boolean(reservation)}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -398,7 +402,7 @@ const AddReservation = ({
                       variant="plain"
                       {...field}
                       disabled={Boolean(reservation)}
-                      error={meta.touched && meta.error ? meta.error : ''}
+                      error={meta.touched && meta.error ? meta.error : ""}
                     />
                   )}
                 </Field>
@@ -410,7 +414,7 @@ const AddReservation = ({
                       variant="plain"
                       {...field}
                       disabled={Boolean(reservation)}
-                      error={meta.touched && meta.error ? meta.error : ''}
+                      error={meta.touched && meta.error ? meta.error : ""}
                     />
                   )}
                 </Field>
@@ -418,7 +422,7 @@ const AddReservation = ({
             </div>
             <PrimaryButton type="submit">
               {updateReservationTableOrRoomMutation.isPending && <Spinner />}
-              {reservation ? 'Update' : 'Preview Reservation'}
+              {reservation ? "Update" : "Preview Reservation"}
             </PrimaryButton>
           </Form>
         </FormikProvider>
