@@ -48,9 +48,6 @@ export const useDataQueries = () => {
         }
         return response.data;
       } catch (error: any) {
-        notify(error.response?.data?.message || "Failed to fetch bank list", {
-          type: "error",
-        });
         throw error;
       }
     },
