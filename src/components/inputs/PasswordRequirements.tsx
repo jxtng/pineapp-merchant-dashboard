@@ -31,7 +31,7 @@ export const PasswordRequirements = ({
     },
     {
       label: "At least one special character (@$!%*?&_)",
-      isValid: /[@$!%*?&_]/.test(password),
+      isValid: /^[^#]*[@$!%*?&_][^#]*$/.test(password),
     },
   ];
 
