@@ -74,13 +74,6 @@ const OrderCard = (props: OrderCardProps) => {
             <HiTrash className="text-[#E70000] size-5" />
           </button>
           <button
-            title="Edit Order"
-            type="button"
-            className="flex items-center justify-center h-11 w-11 rounded-md border border-[#F57939] hover:bg-orange-50 transition-colors"
-          >
-            <FaPen className="text-[#F57939] size-4" />
-          </button>
-          <button
             disabled={props.payment_status === "COMPLETED"}
             onClick={() => {
               props.onSidebarOpen(<PayTicket orderItems={props} />, "Payment");
