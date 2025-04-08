@@ -108,18 +108,6 @@ export default function Test() {
     </AuthLayout>
   ) : (
     <div className="h-screen w-full relative">
-      <div className="flex absolute top-0 left-1/2 -translate-x-1/2">
-        <Image
-          className="flex h-auto object-contain w-auto"
-          src={bgPattern}
-          alt="Enugu SIRS"
-        />
-        <Image
-          className="flex h-auto object-contain w-auto -ml-6"
-          src={bgPattern}
-          alt="Enugu SIRS"
-        />
-      </div>
       <div className="h-screen pt-[60px] flex flex-col justify-between items-center gap-20">
         <Image
           className="flex h-[5.9375rem] w-auto mx-auto z-40"
