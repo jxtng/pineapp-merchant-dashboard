@@ -190,14 +190,21 @@ function Reservation() {
         ) : filterOption && timeSlots?.length > 0 ? (
           <SchedulerComponent
             events={
-              reservations.reservations.map(transformReservationToEvent) ?? []
+              reservations?.reservations?.map(transformReservationToEvent) || []
             }
             locations={filterOption?.reservables}
             timeSlots={timeSlots}
             columnLength={timeSlots.length + 1}
             onClick={handleEditReservable}
           />
-        ) : null}
+        ) : (
+          <div className="flex flex-col items-center justify-center w-full h-[300px]">
+            <Empty
+              title="No Reservations"
+              description="You have no reservations for this date"
+            />
+          </div>
+        )}
       </div>
 
       <SidebarOptions title={sideBarItems}>

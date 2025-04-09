@@ -1,36 +1,36 @@
-import Cookies from 'js-cookie';
-import { DefaultToastOptions, ToastType, toast } from 'react-hot-toast';
-import { FormatedUpdateStaffPayload, StaffUserPayloadData } from '../api/types';
+import Cookies from "js-cookie";
+import { DefaultToastOptions, ToastType, toast } from "react-hot-toast";
+import { FormatedUpdateStaffPayload, StaffUserPayloadData } from "../api/types";
 
 interface ToastOptions extends DefaultToastOptions {
   type?: ToastType;
 }
 
 export function classNames(...classes: any) {
-  return classes.filter(Boolean).join(' ');
+  return classes.filter(Boolean).join(" ");
 }
 
 export const addCommasToNumber = (number: number) => {
   if (!number && number !== 0) return;
   if (number === 0) return 0;
-  return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 
 export const getToken = () => {
-  return Cookies.get('token');
+  return Cookies.get("token");
 };
 
 export const notify = (message: string, options?: ToastOptions): string => {
   options = options || {};
-  options.type = options.type || 'custom';
-  options.position = 'top-right';
+  options.type = options.type || "custom";
+  options.position = "top-right";
 
   switch (options.type) {
-    case 'success':
+    case "success":
       return toast.success(message, options);
-    case 'error':
+    case "error":
       return toast.error(message, options);
-    case 'loading':
+    case "loading":
       return toast.loading(message, options);
     default:
       return toast.custom(message, options);
@@ -38,9 +38,9 @@ export const notify = (message: string, options?: ToastOptions): string => {
 };
 
 export function formatTo12Hour(time24: string) {
-  const [hour, minute] = time24.split(':');
+  const [hour, minute] = time24.split(":");
   const hourNum = parseInt(hour, 10);
-  const period = hourNum >= 12 ? 'PM' : 'AM';
+  const period = hourNum >= 12 ? "PM" : "AM";
   const hour12 = hourNum % 12 || 12; // Convert hour to 12-hour format and handle midnight (0) case
   return `${hour12}:${minute} ${period}`;
 }
@@ -115,36 +115,59 @@ export function isPaymentMonthGreater(row: any) {
 }
 
 const options: Intl.DateTimeFormatOptions = {
-  weekday: 'long', // Full day of the week (e.g., "Wednesday")
-  year: 'numeric', // Full numeric year (e.g., "2024")
-  month: 'numeric', // Numeric month (e.g., "8" for August)
-  day: 'numeric', // Day of the month (e.g., "28")
-  hour: 'numeric', // Hour in 12-hour format
-  minute: '2-digit', // Minutes with two digits
+  weekday: "long", // Full day of the week (e.g., "Wednesday")
+  year: "numeric", // Full numeric year (e.g., "2024")
+  month: "numeric", // Numeric month (e.g., "8" for August)
+  day: "numeric", // Day of the month (e.g., "28")
+  hour: "numeric", // Hour in 12-hour format
+  minute: "2-digit", // Minutes with two digits
   hour12: true, // Display time in 12-hour format
 };
 
-export const formattedDate = new Date().toLocaleString('en-US', options);
+export const formattedDate = new Date().toLocaleString("en-US", options);
 
 export const formatTimestamp = (timestamp: number): string => {
   const date = new Date(timestamp);
-  return date.toLocaleString('en-US', options);
+  return date.toLocaleString("en-US", options);
 };
 
 export const formatIsoDate = (isoDateString: string): string => {
   const date = new Date(isoDateString);
-  return date.toLocaleString('en-US', options);
+  return date.toLocaleString("en-US", options);
 };
 
-export function generateTimeSlots(openTime: string, closeTime: string) {
-  const parseTime = (timeStr: string) => {
-    const [time, modifier] = timeStr.split(' ');
-    let [hours, minutes] = time.split(':').map(Number);
+export function generateTimeSlots(openTime?: string, closeTime?: string) {
+  // Return default time slots if open or close time is not provided
+  if (!openTime || !closeTime) {
+    return [
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+    ];
+  }
 
-    if (modifier.toLowerCase() === 'pm' && hours < 12) {
-      hours += 12;
-    } else if (modifier.toLowerCase() === 'am' && hours === 12) {
-      hours = 0;
+  const parseTime = (timeStr: string) => {
+    // Handle different time formats: "HH:MM AM/PM" or "HH:MM" (24-hour format)
+    const parts = timeStr.split(" ");
+    const time = parts[0];
+    const modifier = parts.length > 1 ? parts[1] : null;
+
+    let [hours, minutes] = time.split(":").map(Number);
+
+    // Apply AM/PM modifier if present
+    if (modifier) {
+      if (modifier.toLowerCase() === "pm" && hours < 12) {
+        hours += 12;
+      } else if (modifier.toLowerCase() === "am" && hours === 12) {
+        hours = 0;
+      }
     }
 
     return { hours, minutes };
@@ -154,16 +177,40 @@ export function generateTimeSlots(openTime: string, closeTime: string) {
     return hours < 10 ? `0${hours}:00` : `${hours}:00`;
   };
 
-  const open = parseTime(openTime);
-  const close = parseTime(closeTime);
+  try {
+    const open = parseTime(openTime);
+    const close = parseTime(closeTime);
 
-  const timeSlots = [];
+    const timeSlots = [];
 
-  for (let hour = open.hours; hour < close.hours; hour++) {
-    timeSlots.push(formatTime(hour));
+    // Handle cases where close time might be earlier than open time (overnight operations)
+    let endHour = close.hours;
+    if (endHour <= open.hours) {
+      endHour += 24; // Add 24 hours to represent next day
+    }
+
+    for (let hour = open.hours; hour < endHour; hour++) {
+      // Handle hours that wrap past 24
+      const normalizedHour = hour % 24;
+      timeSlots.push(formatTime(normalizedHour));
+    }
+
+    return timeSlots;
+  } catch (error) {
+    console.error("Error generating time slots:", error);
+    return [
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+    ];
   }
-
-  return timeSlots;
 }
 
 export const transformReservationToEvent = (reservation: any) => {
@@ -175,9 +222,9 @@ export const transformReservationToEvent = (reservation: any) => {
   const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60 * 60);
 
   // Format the start time to 'HH:mm'
-  const formattedTime = startTime.toLocaleTimeString('en-GB', {
-    hour: '2-digit',
-    minute: '2-digit',
+  const formattedTime = startTime.toLocaleTimeString("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
   });
 
   return {
@@ -188,7 +235,7 @@ export const transformReservationToEvent = (reservation: any) => {
     time: formattedTime,
     duration: duration,
     people: reservation.expected_number_of_guests,
-    status: reservation.status === 'confirmed' ? 'booked' : 'reserved',
+    status: reservation.status === "confirmed" ? "booked" : "reserved",
     id: reservation._id,
   };
 };
