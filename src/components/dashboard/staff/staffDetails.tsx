@@ -45,53 +45,66 @@ const StaffDetails = () => {
       ) : isError ? (
         <>{error?.message}</>
       ) : (
-        <section className="grid md:grid-cols-3 gap-5 font-poppins">
-          <div className="space-y-6">
+        <section className="grid gap-5 font-poppins">
+          <div className="space-y-8">
             <h2 className="font-medium text-[1.5625rem]">Profile image</h2>
 
-            <div className="space-y-2">
+            <div className="flex flex-col gap-4 items-center w-fit">
               <div className="aspect-square w-[9.375rem] md:w-[15.625rem] xxl:w-[20.8125rem] relative rounded-full overflow-hidden border border-mid-green">
-                <Image
-                  src={data?.staff?.user?.image}
-                  alt={data?.staff?.user?.name}
-                  width={300}
-                  height={300}
-                  className="size-full object-cover"
-                />
+                {data?.staff?.user?.image ? (
+                  <Image
+                    src={data?.staff?.user?.image}
+                    alt={data?.staff?.user?.name}
+                    width={300}
+                    height={300}
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <div className="size-full bg-white border-mid-green/80 grid place-items-center">
+                    <span className="text-primary-black text-4xl md:text-6xl">
+                      {data?.staff?.user?.name
+                        ?.split(" ")
+                        .map((name: any[]) => name[0])
+                        .join("")}
+                    </span>
+                  </div>
+                )}
               </div>
 
-              <button
+              {/* <button
                 type="button"
                 className="text-mid-green text-sm underline hover:no-underline"
               >
                 Change Profile Picture
-              </button>
-            </div>
+              </button> */}
 
-            <div className="space-y-4 mt-4">
-              <PrimaryButton onClick={() => setOpenSidebar(true)}>
+              <div className="space-y-4 mt-4">
+                {/* <PrimaryButton onClick={() => setOpenSidebar(true)}>
                 Edit profile
-              </PrimaryButton>
-              <PrimaryButton onClick={openModal} variant="red">
+                </PrimaryButton> */}
+                {/* <PrimaryButton onClick={openModal} variant="red">
                 Delete profile
-              </PrimaryButton>
-              <PrimaryButton
-                className="border-t-0 border-x-0 shadow-sm"
-                variant="transparent"
-                onClick={() => {
-                  staffActiveStatus?.mutateAsync({
-                    staffId: params?.staffId as string,
-                    isActive: !data?.staff?.is_active,
-                  });
-                }}
-              >
-                {data?.staff?.is_active ? "Dismiss Staff" : "Reactivate Staff"}
-              </PrimaryButton>
+                </PrimaryButton> */}
+                <PrimaryButton
+                  variant="transparent"
+                  className="max-w-60"
+                  onClick={() => {
+                    staffActiveStatus?.mutateAsync({
+                      staffId: params?.staffId as string,
+                      isActive: !data?.staff?.is_active,
+                    });
+                  }}
+                >
+                  {data?.staff?.is_active
+                    ? "Dismiss Staff"
+                    : "Reactivate Staff"}
+                </PrimaryButton>
+              </div>
             </div>
           </div>
 
-          <div className="md:col-span-2 space-y-10">
-            <div className="space-y-[1.5625rem]">
+          <div className="space-y-10">
+            <div className="space-y-[1.5625rem] pt-4">
               <h2 className="font-medium text-[1.5625rem]">
                 Employee Personal Details
               </h2>

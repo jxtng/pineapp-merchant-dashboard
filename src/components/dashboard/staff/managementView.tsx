@@ -51,13 +51,23 @@ const ManagementView = ({
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
           <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-[#333333] overflow-hidden">
-            <Image
-              src={row.user.image}
-              alt="Profile"
-              width={27}
-              height={27}
-              className="object-cover h-full w-auto mx-auto"
-            />
+            {row.user.image ? (
+              <Image
+                src={row.user.image}
+                alt="Profile"
+                width={27}
+                height={27}
+                className="object-cover h-full w-auto mx-auto"
+              />
+            ) : (
+              <div className="h-full w-full bg-gray-200 grid place-items-center text-xs font-medium">
+                {row.user.name
+                  .split(" ")
+                  .map((n: any[]) => n[0])
+                  .join("")
+                  .toUpperCase()}
+              </div>
+            )}
           </div>
           <div>
             <p>{row.user.name}</p>
@@ -107,7 +117,7 @@ const ManagementView = ({
         ),
     },
     {
-      Header: "",
+      Header: "Status",
       accessor: "status",
       Cell: (row: any) => (
         <span className={row?.is_active ? "text-[#008B4D]" : "text-[#E70000]"}>
@@ -115,26 +125,26 @@ const ManagementView = ({
         </span>
       ),
     },
-    // {
-    //   Header: "",
-    //   accessor: "actions",
-    //   Cell: (row: any) => (
-    //     <div className="flex gap-1">
-    //       <button
-    //         type="button"
-    //         title="View Staff Details"
-    //         onClick={() => router.push(`staff/${row._id}`)}
-    //         className="p-1 rounded-full bg-[#333333]/70 text-sm text-white grid place-items-center hover:bg-[#333333] transition-colors duration-300 ease-linear"
-    //       >
-    //         <IoMdEye />
-    //       </button>
-    //       <ActionsPopupModal
-    //         active={row?.is_active}
-    //         onClick={(type) => handleClick(row, type)}
-    //       />
-    //     </div>
-    //   ),
-    // },
+    {
+      Header: "View",
+      accessor: "actions",
+      Cell: (row: any) => (
+        <div className="flex gap-1">
+          <button
+            type="button"
+            title="View Staff Details"
+            onClick={() => router.push(`staff/${row._id}`)}
+            className="p-1 rounded-full bg-[#333333]/70 text-sm text-white grid place-items-center hover:bg-[#333333] transition-colors duration-300 ease-linear"
+          >
+            <IoMdEye />
+          </button>
+          {/* <ActionsPopupModal
+            active={row?.is_active}
+            onClick={(type) => handleClick(row, type)}
+          /> */}
+        </div>
+      ),
+    },
   ];
 
   return (
