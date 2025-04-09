@@ -182,6 +182,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
               .filter((link) => link.title !== "Logout")
               .map((link, index) => (
                 <div className="space-y-2" key={link.title}>
+                  {" "}
                   <div
                     title={link.title}
                     className={classNames(
@@ -194,7 +195,12 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                       link.title === "Logout" ? setIsOpen(true) : {}
                     }
                   >
-                    <Link href={link.href}>
+                    <Link
+                      href={link.href}
+                      onClick={() =>
+                        window.innerWidth < 1024 && setOpenSideBar(true)
+                      }
+                    >
                       <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-1 text-sm xxl:text-base">
                         <div
                           className={`rounded-full size-8 relative p-2 ${
@@ -219,7 +225,6 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                       </div>
                     </Link>
                   </div>
-
                   {link.divider && index !== sidebarLinks.length - 1 && (
                     <div className="h-px w-2/3 mx-auto bg-white/20 max-lg:hidden" />
                   )}
