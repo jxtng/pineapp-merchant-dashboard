@@ -80,7 +80,7 @@ export const ReservationCategoryCards = ({
                 <button
                   type="submit"
                   disabled={createCategoryMutation.isPending}
-                  className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+                  className="bg-mid-green w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
                 >
                   {createCategoryMutation.isPending ? (
                     <Spinner />
@@ -123,11 +123,43 @@ export const ReservationPreview = ({
   const tableOrRoomDetails = filterOption.reservables?.find(
     (item: any) => item.name === values.reserved_for_name
   );
-  const duration = Math.round(
-    (new Date(`${values.checkout_date}T${values.checkout_time}:00`).getTime() -
-      new Date(`${values.checkin_date}T${values.checkin_time}:00`).getTime()) /
-      (1000 * 60 * 60)
+
+  // Parse check-in and check-out date/times  // Ensure time values are in HH:mm format
+  const formatTime = (time: string) => time.padStart(5, "0");
+
+  const checkinDateTime =
+    values.checkin_date && values.checkin_time
+      ? new Date(`${values.checkin_date}T${formatTime(values.checkin_time)}`)
+      : null;
+  const checkoutDateTime =
+    values.checkout_date && values.checkout_time
+      ? new Date(`${values.checkout_date}T${formatTime(values.checkout_time)}`)
+      : null;
+
+  // Calculate duration only if both dates are valid
+  const duration =
+    checkinDateTime &&
+    checkoutDateTime &&
+    !isNaN(checkinDateTime.getTime()) &&
+    !isNaN(checkoutDateTime.getTime())
+      ? Math.max(
+          1,
+          Math.round(
+            (checkoutDateTime.getTime() - checkinDateTime.getTime()) /
+              (1000 * 60 * 60)
+          )
+        )
+      : 1;
+
+  console.log(
+    "Check-in:",
+    checkinDateTime,
+    "Check-out:",
+    checkoutDateTime,
+    "Duration:",
+    duration
   );
+
   const subTotal = tableOrRoomDetails?.price
     ? tableOrRoomDetails?.price * duration
     : 0;

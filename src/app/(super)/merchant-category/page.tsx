@@ -1,20 +1,20 @@
-'use client';
-import { stIcons } from '@/src/assets/icons';
-import { PrimaryButton } from '@/src/components/button/button';
-import { PrimaryInput } from '@/src/components/inputs/input';
-import SidebarOptions from '@/src/components/layouts/sidebarOptions';
-import Modal from '@/src/components/modals/modal';
-import Spinner from '@/src/components/spinner';
-import Table from '@/src/components/table/Table';
-import useMerchantCategory from '@/src/hooks/dashboardQueries/useMerchant';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { findDifferences } from '@/src/utils/function';
-import { merchantCategorySchema } from '@/src/utils/schemas';
-import { Field, FieldProps, Form, Formik } from 'formik';
-import { useSetAtom } from 'jotai';
-import { isEmpty } from 'lodash';
-import { useEffect, useState } from 'react';
-import { CgDanger } from 'react-icons/cg';
+"use client";
+import { stIcons } from "@/src/assets/icons";
+import { PrimaryButton } from "@/src/components/button/button";
+import { PrimaryInput } from "@/src/components/inputs/input";
+import SidebarOptions from "@/src/components/layouts/sidebarOptions";
+import Modal from "@/src/components/modals/modal";
+import Spinner from "@/src/components/spinner";
+import Table from "@/src/components/table/Table";
+import useMerchantCategory from "@/src/hooks/dashboardQueries/useMerchant";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { findDifferences } from "@/src/utils/function";
+import { merchantCategorySchema } from "@/src/utils/schemas";
+import { Field, FieldProps, Form, Formik } from "formik";
+import { useSetAtom } from "jotai";
+import { isEmpty } from "lodash";
+import { useEffect, useState } from "react";
+import { CgDanger } from "react-icons/cg";
 
 const MerchantCategory = () => {
   const { categories, page, setPage, deleteCategory } = useMerchantCategory();
@@ -34,22 +34,22 @@ const MerchantCategory = () => {
 
   const columns = [
     {
-      Header: 'Merchant Category',
-      accessor: 'name',
+      Header: "Merchant Category",
+      accessor: "name",
       Cell: (row: any) => (
         <button className="underline-offset-8 font-bold">{row.name}</button>
       ),
     },
     {
-      Header: 'Tax Percentage',
-      accessor: 'tax_percentage',
+      Header: "Tax Percentage",
+      accessor: "tax_percentage",
       Cell: (row: any) => (
         <span className="text-light-green font-bold">{row.tax_percentage}</span>
       ),
     },
     {
-      Header: 'Action',
-      accessor: 'onboardingDate',
+      Header: "Action",
+      accessor: "onboardingDate",
       Cell: (row: any) => (
         <div className="font-bold underline text-blue flex gap-2">
           <button
@@ -59,7 +59,7 @@ const MerchantCategory = () => {
             }}
             className="border rounded-lg hover:bg-white hover:opacity-80 px-2 py-1.5"
           >
-            {stIcons['edit']()}
+            {stIcons["edit"]()}
           </button>
           <button
             onClick={() => {
@@ -68,7 +68,7 @@ const MerchantCategory = () => {
             }}
             className="border rounded-lg hover:bg-white hover:opacity-80 px-2 py-1.5"
           >
-            {stIcons['delete']()}
+            {stIcons["delete"]()}
           </button>
         </div>
       ),
@@ -104,10 +104,10 @@ const MerchantCategory = () => {
         onClose={() => setIsopen(false)}
         className="max-w-lg"
       >
-        <CgDanger size={'2x'} className="w-12 h-12 mx-auto text-red-500" />
+        <CgDanger size={"2x"} className="w-12 h-12 mx-auto text-red-500" />
         <div className="min-h-[20vh] grid place-items-center">
           <p>
-            Are you sure you want to delete{' '}
+            Are you sure you want to delete{" "}
             <span className="text-[#008B4D] font-medium">{selected?.name}</span>
             ?
           </p>
@@ -123,12 +123,12 @@ const MerchantCategory = () => {
               variant="red"
               disabled={deleteCategory?.isPending}
             >
-              {deleteCategory?.isPending ? <Spinner /> : 'Yes, Delete'}
+              {deleteCategory?.isPending ? <Spinner /> : "Yes, Delete"}
             </PrimaryButton>
           </div>
         </div>
       </Modal>
-      <SidebarOptions title={selected ? 'Edit Category' : 'Add New Category'}>
+      <SidebarOptions title={selected ? "Edit Category" : "Add New Category"}>
         <InventoryCategoryCards data={selected} handleClose={handleClose} />
       </SidebarOptions>
     </article>
@@ -147,8 +147,8 @@ const InventoryCategoryCards = ({
   // console.log({ data });
   const { updateCategory, createCategory } = useMerchantCategory();
   const initialValues = {
-    name: data?.name ?? '',
-    tax_percentage: data?.tax_percentage ?? '',
+    name: data?.name ?? "",
+    tax_percentage: data?.tax_percentage ?? "",
   };
   const handleSubmit = async (values: any) => {
     if (data) {
@@ -186,7 +186,7 @@ const InventoryCategoryCards = ({
                     placeholder="Enter Category name"
                     label="Category Name"
                     {...field}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -197,7 +197,7 @@ const InventoryCategoryCards = ({
                     label="Tax Percentage"
                     type="number"
                     {...field}
-                    error={meta.touched && meta.error ? meta.error : ''}
+                    error={meta.touched && meta.error ? meta.error : ""}
                   />
                 )}
               </Field>
@@ -214,14 +214,14 @@ const InventoryCategoryCards = ({
                   disabled={
                     createCategory.isPending || updateCategory.isPending
                   }
-                  className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+                  className="bg-mid-green w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
                 >
                   {createCategory.isPending || updateCategory.isPending ? (
                     <Spinner />
                   ) : data ? (
-                    'Update'
+                    "Update"
                   ) : (
-                    'Save'
+                    "Save"
                   )}
                 </button>
               </div>

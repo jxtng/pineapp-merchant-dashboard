@@ -1,13 +1,13 @@
-import { PrimaryInput } from '@/src/components/inputs/input';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
-import { useAtom } from 'jotai';
-import { useEffect, useState } from 'react';
-import Spinner from '../spinner';
-import { useReservationMutations } from '@/src/hooks/dashboardQueries/reservationQueries';
-import ImageUploader from '../imageUpload/imageUpload';
-import { isEmpty } from 'lodash';
-import { reservableSchema } from '@/src/utils/schemas';
+import { PrimaryInput } from "@/src/components/inputs/input";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
+import { useAtom } from "jotai";
+import { useEffect, useState } from "react";
+import Spinner from "../spinner";
+import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservationQueries";
+import ImageUploader from "../imageUpload/imageUpload";
+import { isEmpty } from "lodash";
+import { reservableSchema } from "@/src/utils/schemas";
 const EditRoomDetails = ({
   data,
 }: {
@@ -22,12 +22,12 @@ const EditRoomDetails = ({
   const { slotReservableMutation } = useReservationMutations();
 
   const initialValues = {
-    name: data?.name ?? '',
+    name: data?.name ?? "",
     price: data?.price ?? undefined,
     capacity: data?.capacity ?? undefined,
-    size: data?.size ?? '',
-    description: data?.description ?? '',
-    amenity: data?.amenity ?? '',
+    size: data?.size ?? "",
+    description: data?.description ?? "",
+    amenity: data?.amenity ?? "",
   };
   const formik = useFormik({
     initialValues,
@@ -45,7 +45,8 @@ const EditRoomDetails = ({
       base64Image3,
       base64Image4,
     ].filter((img) => !isEmpty(img));
-    formik.setFieldValue('images', nonEmptyImages);
+    formik.setFieldValue("images", nonEmptyImages);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base64Image1, base64Image2, base64Image3, base64Image4]);
 
   const handleSubmit = async (values: any) => {
@@ -73,7 +74,7 @@ const EditRoomDetails = ({
                 variant="plain"
                 type="text"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -85,7 +86,7 @@ const EditRoomDetails = ({
                 variant="plain"
                 type="number"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -97,7 +98,7 @@ const EditRoomDetails = ({
                 variant="plain"
                 type="number"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -109,7 +110,7 @@ const EditRoomDetails = ({
                 type="number"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -119,10 +120,10 @@ const EditRoomDetails = ({
                 <PrimaryInput
                   placeholder="overlooking the city"
                   label="Description"
-                  type={'textarea'}
+                  type={"textarea"}
                   variant="plain"
                   {...field}
-                  error={meta.touched && meta.error ? meta.error : ''}
+                  error={meta.touched && meta.error ? meta.error : ""}
                 />
               )}
             </Field>
@@ -147,7 +148,7 @@ const EditRoomDetails = ({
                   label="Amenities"
                   variant="plain"
                   {...field}
-                  error={meta.touched && meta.error ? meta.error : ''}
+                  error={meta.touched && meta.error ? meta.error : ""}
                 />
               )}
             </Field>
@@ -180,7 +181,7 @@ const EditRoomDetails = ({
                 }}
               />
               <ImageUploader
-                apiImage={''}
+                apiImage={""}
                 variant="green"
                 width={124}
                 height={106}
@@ -214,11 +215,11 @@ const EditRoomDetails = ({
 
           <div className="w-full items-end justify-end">
             <button
-              className="bg-[#F17B3A] p-6 text-white font-normal rounded-[10px] text-base"
+              className="bg-mid-green p-6 text-white font-normal rounded-[10px] text-base"
               type="submit"
               disabled={slotReservableMutation.isPending}
             >
-              {slotReservableMutation.isPending ? <Spinner /> : 'save'}
+              {slotReservableMutation.isPending ? <Spinner /> : "save"}
             </button>
           </div>
         </div>

@@ -182,6 +182,18 @@ export const newReservationSchema = Yup.object().shape({
   checkin_time: Yup.string().required("Field is required"),
   checkout_date: Yup.string().required("Field is required"),
   checkout_time: Yup.string().required("Field is required"),
+  // Custom validation to ensure checkout is after checkin
+  test: Yup.string().test(
+    "chronological-order",
+    "Checkout must be after checkin",
+    function () {
+      const { checkin_date, checkin_time, checkout_date, checkout_time } =
+        this.parent;
+      const checkinDateTime = new Date(`${checkin_date}T${checkin_time}`);
+      const checkoutDateTime = new Date(`${checkout_date}T${checkout_time}`);
+      return checkoutDateTime > checkinDateTime;
+    }
+  ),
   expected_number_of_guests: Yup.number().required("Field is required"),
   third_party_contact: Yup.object().shape({
     name: Yup.string(),

@@ -323,7 +323,7 @@ export const MenuCartegoryCard = () => {
         <button
           type="submit"
           disabled={newProductCategory?.isPending}
-          className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+          className="bg-mid-green w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
         >
           {newProductCategory?.isPending ? <Spinner /> : "Save"}
         </button>

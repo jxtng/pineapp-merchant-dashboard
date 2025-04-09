@@ -1,14 +1,14 @@
-import { PrimaryInput } from '@/src/components/inputs/input';
-import useStaff from '@/src/hooks/dashboardQueries/staffQueries';
-import { sidebarOptionAtom } from '@/src/store/uiAtoms';
-import { Field, FieldProps, Form, FormikProvider, useFormik } from 'formik';
-import { useAtom } from 'jotai';
-import { useEffect, useState } from 'react';
-import Spinner from '../spinner';
-import ImageUploader from '../imageUpload/imageUpload';
-import { isEmpty } from 'lodash';
-import { useReservationMutations } from '@/src/hooks/dashboardQueries/reservationQueries';
-import { reservableSchema } from '@/src/utils/schemas';
+import { PrimaryInput } from "@/src/components/inputs/input";
+import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
+import { useAtom } from "jotai";
+import { useEffect, useState } from "react";
+import Spinner from "../spinner";
+import ImageUploader from "../imageUpload/imageUpload";
+import { isEmpty } from "lodash";
+import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservationQueries";
+import { reservableSchema } from "@/src/utils/schemas";
 const EditTableDetails = ({
   data,
   handleClose,
@@ -26,7 +26,7 @@ const EditTableDetails = ({
   const { slotReservableMutation } = useReservationMutations();
 
   const initialValues = {
-    name: data?.name ?? '',
+    name: data?.name ?? "",
     price: data?.price ?? undefined,
     capacity: data?.capacity ?? undefined,
   };
@@ -46,7 +46,8 @@ const EditTableDetails = ({
       base64Image3,
       base64Image4,
     ].filter((img) => !isEmpty(img));
-    formik.setFieldValue('images', nonEmptyImages);
+    formik.setFieldValue("images", nonEmptyImages);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base64Image1, base64Image2, base64Image3, base64Image4]);
 
   const handleSubmit = async (values: any) => {
@@ -74,7 +75,7 @@ const EditTableDetails = ({
                 variant="plain"
                 type="text"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -86,7 +87,7 @@ const EditTableDetails = ({
                 variant="plain"
                 type="number"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -98,7 +99,7 @@ const EditTableDetails = ({
                 type="number"
                 variant="plain"
                 {...field}
-                error={meta.touched && meta.error ? meta.error : ''}
+                error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
@@ -130,7 +131,7 @@ const EditTableDetails = ({
                 }}
               />
               <ImageUploader
-                apiImage={''}
+                apiImage={""}
                 variant="green"
                 width={124}
                 height={106}
@@ -170,11 +171,11 @@ const EditTableDetails = ({
               Cancel
             </button>
             <button
-              className="bg-[#F17B3A] p-4 text-white font-normal rounded-[10px] text-base"
+              className="bg-mid-green p-4 text-white font-normal rounded-[10px] text-base"
               type="submit"
               disabled={slotReservableMutation.isPending}
             >
-              {slotReservableMutation.isPending ? <Spinner /> : 'save'}
+              {slotReservableMutation.isPending ? <Spinner /> : "Save"}
             </button>
           </div>
         </div>

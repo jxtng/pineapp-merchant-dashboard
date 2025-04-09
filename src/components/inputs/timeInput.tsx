@@ -27,7 +27,15 @@ const TimeInput: React.FC<TimeInputProps> = ({
 }) => {
   const getTimeOptions = () => {
     // Use the predefined time options from mockdata
-    return name.toLowerCase().includes("checkin") ? openingTime : closingTime;
+    const options = name.toLowerCase().includes("checkin")
+      ? openingTime
+      : closingTime;
+
+    // Ensure time values are in 24-hour format (HH:mm)
+    return options.map((opt) => ({
+      ...opt,
+      value: opt.value.padStart(5, "0"), // Ensure format is HH:mm
+    }));
   };
 
   const timeOptions = getTimeOptions();

@@ -165,7 +165,7 @@ export const StockCards = (props: Props) => {
         </button>
         <button
           type="submit"
-          className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+          className="bg-mid-green w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
         >
           Save
         </button>
@@ -234,7 +234,7 @@ export const StockCategoryCards = () => {
         </button>
         <button
           type="submit"
-          className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+          className="bg-mid-green w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
         >
           Save
         </button>
@@ -320,7 +320,7 @@ export const StockSettingsCards = () => {
         >
           Cancel
         </button>
-        <button className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
+        <button className="bg-mid-green w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
           Save
         </button>
       </div>

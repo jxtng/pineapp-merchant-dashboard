@@ -698,7 +698,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
             <button
               disabled={!paymentMethod}
               onClick={processPayOrder}
-              className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-[#F17B3A]"
+              className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-mid-green"
             >
               Process Transaction
             </button>
