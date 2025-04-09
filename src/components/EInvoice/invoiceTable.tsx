@@ -24,7 +24,7 @@ const InvoiceTable: FC<InvoiceTableProps> = ({ invoices, onRowClick }) => {
           <thead className="text-sm font-semibold text-gray-600">
             <tr>
               <th className="px-4 py-3 border-b border-gray-300">
-                Invoice Details
+                View Details
               </th>
               <th className="px-4 py-3 border-b border-gray-300">
                 Customer's Name
@@ -67,12 +67,10 @@ const InvoiceTable: FC<InvoiceTableProps> = ({ invoices, onRowClick }) => {
                       onClick={() => onRowClick(invoice)}
                     />
                   </button>
-                  <span className="text-[8px] text-gray-500">
-                    Click here to View
-                  </span>
+                  <span className="text-[8px] text-gray-500">VIEW</span>
                 </td>
-                <td className="px-4 py-3 align-middle">
-                  {invoice.customerName}
+                <td className="px-4 py-3 align-middle capitalize">
+                  {invoice.customerName.toLowerCase() || "Not defined"}
                 </td>
                 <td className="px-4 py-3 align-middle">
                   {invoice.invoiceDate}
@@ -88,20 +86,20 @@ const InvoiceTable: FC<InvoiceTableProps> = ({ invoices, onRowClick }) => {
                         : "bg-red-100 text-red-600"
                     }`}
                   >
-                    {invoice.paymentStatus.toLowerCase()}
+                    {invoice.paymentStatus.toLowerCase() || "Not defined"}
                   </span>
                 </td>
                 <td className="px-4 py-3 align-middle">
-                  {invoice.paymentMethod}
+                  {invoice.paymentMethod || "Not defined"}
                 </td>
                 <td className="px-4 py-3 align-middle">
-                  {invoice.invoiceSource}
+                  {invoice.invoiceSource || "Not defined"}
                 </td>
                 <td className="px-4 py-3 align-middle text-green-600 font-semibold">
-                  {invoice.invoiceId}
+                  {invoice.invoiceId || "Not defined"}
                 </td>
                 <td className="px-4 py-3 align-middle">
-                  {invoice.invoiceType}
+                  {invoice.invoiceType || "Not defined"}
                 </td>
               </tr>
             ))}
