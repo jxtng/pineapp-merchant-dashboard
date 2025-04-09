@@ -38,7 +38,7 @@ function ReportLayout({
           </div>
 
           <div className="flex items-center justify-center lg:justify-end gap-3 ">
-            <div className="w-full lg:w-fit">
+            {/* <div className="w-full lg:w-fit">
               <Select
                 variant="plain"
                 placeholder="Today"
@@ -51,8 +51,8 @@ function ReportLayout({
                 name="filter"
                 buttonClasses="!py-3.5"
               />
-            </div>
-            <PrimaryButton>Generate Report</PrimaryButton>
+            </div> */}
+            {/* <PrimaryButton>Generate Report</PrimaryButton> */}
           </div>
         </div>
       </div>

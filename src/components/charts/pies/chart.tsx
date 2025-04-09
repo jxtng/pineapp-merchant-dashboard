@@ -2,12 +2,17 @@ import { styled } from "@mui/material/styles";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { useDrawingArea } from "@mui/x-charts/hooks";
 import * as React from "react";
+import { ReservationStatusCounts } from "@/src/types/reservation";
 
-const data = [
-  { value: 5, label: "Confirmed" },
-  { value: 10, label: "Awaited" },
-  { value: 15, label: "Cancelled" },
-  { value: 20, label: "Failed" },
+interface ChartProps {
+  statusCounts?: ReservationStatusCounts;
+}
+
+const DEFAULT_DATA = [
+  { value: 0, label: "Confirmed" },
+  { value: 0, label: "Awaited" },
+  { value: 0, label: "Cancelled" },
+  { value: 0, label: "Failed" },
 ];
 
 const size = {
@@ -34,35 +39,62 @@ function PieCenterLabel({ children }: { children: React.ReactNode }) {
 
 const customColors = ["#292C2D", "#CD7F32", "#A17D20", "#6E4C31"];
 
-export default function PieChartWithCenterLabel() {
+export default function PieChartWithCenterLabel({ statusCounts }: ChartProps) {
+  // Create data array from statusCounts or use default
+  const chartData = React.useMemo(() => {
+    if (!statusCounts) return DEFAULT_DATA;
+
+    return [
+      { value: statusCounts.confirmed, label: "Confirmed" },
+      { value: statusCounts.awaited, label: "Awaited" },
+      { value: statusCounts.cancelled, label: "Cancelled" },
+      { value: statusCounts.failed, label: "Failed" },
+    ];
+  }, [statusCounts]);
+
+  // Calculate total
+  const totalReservations = statusCounts?.total || 0;
+
+  // Skip rendering pie chart if all values are 0
+  const hasData = chartData.some((item) => item.value > 0);
   return (
     <div className="flex flex-col w-full md:flex-row items-start md:items-center relative justify-start md:justify-center">
-      <PieChart
-        series={[{ data, innerRadius: 70, outerRadius: 120 }]}
-        {...size}
-        colors={customColors}
-        slotProps={{
-          legend: { hidden: true },
-        }}
-        // sx={{m:-2}}
-      >
-        <PieCenterLabel>Total: 192</PieCenterLabel>
-      </PieChart>
-      <div className=" space-y-4 gap-x-4 ">
-        {data.map((item, index) => (
-          <div key={index} style={{ display: "flex", alignItems: "center" }}>
-            <div
-              className="w-[28.18px] rounded-[100.66px] h-[10.07px] mr-[12px] "
-              style={{
-                backgroundColor: customColors[index],
-              }}
-            />
-            <span className="text-[16px] font-[400] leading-[24px] text-[#333333]">
-              {item.label}
-            </span>
+      {hasData ? (
+        <>
+          <PieChart
+            series={[{ data: chartData, innerRadius: 70, outerRadius: 120 }]}
+            {...size}
+            colors={customColors}
+            slotProps={{
+              legend: { hidden: true },
+            }}
+          >
+            <PieCenterLabel>Total: {totalReservations}</PieCenterLabel>
+          </PieChart>
+          <div className="space-y-4 gap-x-4">
+            {chartData.map((item, index) => (
+              <div
+                key={index}
+                style={{ display: "flex", alignItems: "center" }}
+              >
+                <div
+                  className="w-[28.18px] rounded-[100.66px] h-[10.07px] mr-[12px]"
+                  style={{
+                    backgroundColor: customColors[index],
+                  }}
+                />
+                <span className="text-[16px] font-[400] leading-[24px] text-[#333333]">
+                  {item.label}: {item.value}
+                </span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      ) : (
+        <div className="h-[200px] w-full flex items-center justify-center">
+          <p className="text-gray-500">No reservation data available</p>
+        </div>
+      )}
     </div>
   );
 }
