@@ -108,6 +108,19 @@ export default function Test() {
     </AuthLayout>
   ) : (
     <div className="h-screen w-full relative">
+      <div className="flex absolute top-0 left-0 overflow-hidden">
+        <Image
+          className="flex h-auto object-contain w-auto opacity-20 -ml-40"
+          src={bgPattern}
+          alt=""
+        />
+        <Image
+          className="flex h-auto object-contain w-auto opacity-20 ml-80"
+          src={bgPattern}
+          alt=""
+        />
+      </div>
+
       <div className="h-screen pt-[60px] flex flex-col justify-between items-center gap-20">
         <Image
           className="flex h-[5.9375rem] w-auto mx-auto z-40"
@@ -125,7 +138,7 @@ export default function Test() {
             Congratulations! Your {email ? "email address" : "phone number"} has
             been successfully verified
           </p>
-          <div className="max-w-[23.875rem] mx-auto">
+          <div className="max-w-80 mx-auto pt-8">
             <PrimaryButton
               onClick={() => router.push("/sign-in/business")}
               variant="green"
