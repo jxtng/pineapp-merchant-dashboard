@@ -154,7 +154,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
               </div>
             ) : (
               <Image
-                className="flex h-auto w-auto max-w-[87px] mx-auto rounded-full"
+                className="flex size-20 mx-auto rounded-full object-cover"
                 width={87}
                 height={87}
                 src={
