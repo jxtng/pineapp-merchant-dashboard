@@ -88,19 +88,35 @@ export const InventoryCards = ({
       newData.map((item) => item._id)
     );
   };
-
   const handleSubmit = (values: any) => {
+    // Calculate expected_revenue right before submission
+    const calculatedExpectedRevenue =
+      values.inventory && values.price
+        ? Number(values.inventory) * Number(values.price)
+        : 0;
+
+    // Create a new values object with the calculated expected_revenue
+    const submissionValues = {
+      ...values,
+      expected_revenue: calculatedExpectedRevenue,
+    };
+
     if (data) {
-      const updatePayload = findDifferences(values, formik.initialValues);
+      const updatePayload = findDifferences(
+        submissionValues,
+        formik.initialValues
+      );
       if (!isEmpty(updatePayload)) {
         updateInventory.mutateAsync({
-          ...values,
+          ...submissionValues,
           id: data?._id,
-          category: values?.category?.map((item: any) => item?._id ?? item),
+          category: submissionValues?.category?.map(
+            (item: any) => item?._id ?? item
+          ),
         });
       }
     } else {
-      createNewInventory.mutate(values);
+      createNewInventory.mutate(submissionValues);
     }
   };
 
@@ -137,7 +153,6 @@ export const InventoryCards = ({
           height={273}
         />
       </div>
-
       <PrimaryInput
         name="name"
         placeholder="Enter product name"
@@ -151,7 +166,6 @@ export const InventoryCards = ({
             : undefined
         }
       />
-
       <PrimaryInput
         name="description"
         placeholder="Brief description of product"
@@ -165,7 +179,6 @@ export const InventoryCards = ({
             : undefined
         }
       />
-
       <PrimaryInput
         name="inventory"
         placeholder="e.g. 100 Cartons"
@@ -180,7 +193,6 @@ export const InventoryCards = ({
             : undefined
         }
       />
-
       <div className="space-y-2">
         <Select
           onSelect={(option: { label: string; value: string }) => {
@@ -215,7 +227,6 @@ export const InventoryCards = ({
           }
         />
       </div>
-
       <PrimaryInput
         name="cost_price"
         placeholder="e.g. NGN 300 per unit"
@@ -230,7 +241,6 @@ export const InventoryCards = ({
             : ""
         }
       />
-
       <PrimaryInput
         name="price"
         placeholder="e.g. NGN 300 per unit"
@@ -244,23 +254,27 @@ export const InventoryCards = ({
             ? (formik.errors.price as string)
             : undefined
         }
-      />
-
-      <PrimaryInput
-        name="expected_revenue"
-        placeholder="e.g. NGN 300 000 000"
-        type="number"
-        label="Expected Revenue"
-        value={formik.values.expected_revenue}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
-        error={
-          formik.touched.expected_revenue && formik.errors.expected_revenue
-            ? (formik.errors.expected_revenue as string)
-            : undefined
-        }
-      />
-
+      />{" "}
+      <div className="mb-6">
+        <label className="block text-sm font-medium text-gray-700 mb-1">
+          Expected Revenue
+        </label>
+        <div className="p-3 bg-gray-100 border rounded-md text-gray-700">
+          #
+          {formik.values.inventory && formik.values.price
+            ? (formik.values.inventory * formik.values.price).toLocaleString()
+            : "0"}
+        </div>
+        <input
+          type="hidden"
+          name="expected_revenue"
+          value={
+            formik.values.inventory && formik.values.price
+              ? formik.values.inventory * formik.values.price
+              : 0
+          }
+        />
+      </div>
       <div className="flex mt-5 items-center justify-start gap-4">
         <p className="text-mid-green font-medium whitespace-nowrap text-base">
           Perishable?
@@ -290,7 +304,6 @@ export const InventoryCards = ({
           </label>
         </div>
       </div>
-
       <div className="flex gap-4 justify-between flex-wrap my-5">
         <div className="flex flex-col gap-3">
           <p className="text-black font-medium whitespace-nowrap text-sm leading-[24px]">
@@ -314,7 +327,6 @@ export const InventoryCards = ({
           />
         </div>
       </div>
-
       <div className="flex justify-end items-center gap-4 my-5">
         <button
           type="button"
@@ -540,7 +552,7 @@ export const InventorySettingsCards = () => {
         >
           Cancel
         </button>
-        <button className="bg-[#F17B3A] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
+        <button className="bg-mid-green w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
           Save
         </button>
       </div>

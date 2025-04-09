@@ -94,7 +94,9 @@ export const inventoryValidationSchema = Yup.object().shape({
   name: Yup.string().required("Product name is required"),
   category: Yup.array().nullable(),
   price: Yup.number().required("Price is required"),
-  expected_revenue: Yup.number().required("Expected revenue is required"),
+  expected_revenue: Yup.number()
+    .transform((value, orig) => (orig === "" ? 0 : value))
+    .default(0), // Auto-calculated, transform empty strings to 0
   description: Yup.string().required("Description is required"),
   availability: Yup.boolean().required("Availability is required"),
   rating: Yup.number(),
