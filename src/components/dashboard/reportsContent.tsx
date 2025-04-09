@@ -9,20 +9,20 @@ import { useState } from "react";
 
 function ReportContent() {
   const [reportOption, setReportOption] = useState("Reservation Report");
-  const reports = ["Reservation Report", "Revenue Report", "Staff Report"];
+  const reports = ["Reservation Report"];
 
-  const renderReport = () => {
-    switch (reportOption) {
-      case "Reservation Report":
-        return <ReservationReports />;
-      case "Revenue Report":
-        return <RevenueReports />;
-      case "Staff Report":
-        return <StaffReports />;
-      default:
-        return null;
-    }
-  };
+  // const renderReport = () => {
+  //   switch (reportOption) {
+  //     case "Reservation Report":
+  //       return <ReservationReports />;
+  //     case "Revenue Report":
+  //       return <RevenueReports />;
+  //     case "Staff Report":
+  //       return <StaffReports />;
+  //     default:
+  //       return null;
+  //   }
+  // };
 
   return (
     <ReportLayout
@@ -30,7 +30,7 @@ function ReportContent() {
       setReportOption={setReportOption}
       headerLink={reports}
     >
-      {renderReport()}
+      <ReservationReports />
     </ReportLayout>
   );
 }
