@@ -23,6 +23,7 @@ import { QuickAddStaffPayload } from "@/src/types/staff";
 import { PrimarySelection } from "@/src/components/inputs/select";
 import Empty from "@/src/components/Empty";
 import { isEmpty } from "lodash";
+import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
 
 const validationSchema = Yup.object({
   name: Yup.string().required("Name is required"),
@@ -211,9 +212,9 @@ export default function Access() {
 
       <form
         onSubmit={formik.handleSubmit}
-        className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start"
+        className="w-full border-[1px] rounded-[10px] md:p-6 p-4 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start space-y-4"
       >
-        <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-[500] text-[#333333] my-5">
+        <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-[500] text-[#333333] pb-2">
           Add new user
         </p>
 
@@ -229,7 +230,6 @@ export default function Access() {
           label="Full Name"
           labelVariant="plain"
         />
-
         <PrimaryInput
           name="email"
           value={formik.values.email}
@@ -303,6 +303,7 @@ export default function Access() {
           label="Password"
           labelVariant="coloured"
         />
+        <PasswordRequirements password={formik.values.password} />
 
         <PrimaryInput
           name="confirm_password"
