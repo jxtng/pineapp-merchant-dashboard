@@ -100,8 +100,7 @@ export const ReservationCategoryCards = ({
 };
 const cardDetails = [
   { name: "Cash", icon: stIcons["debit"]() },
-  { name: "Debit Card", icon: stIcons["cash"]() },
-  { name: "Transfer", icon: stIcons["qrCode"]() },
+  { name: "Debit Card or Transfer", icon: stIcons["cash"]() },
 ];
 export const ReservationPreview = ({
   type,

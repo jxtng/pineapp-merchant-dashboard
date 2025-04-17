@@ -551,7 +551,7 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
 };
 const cardDetails = [
   { name: "Cash", icon: stIcons["debit"]() },
-  { name: "Debit Card", icon: stIcons["cash"]() },
+  { name: "Debit Card or Transfer", icon: stIcons["cash"]() },
 ];
 
 export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
