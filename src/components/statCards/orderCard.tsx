@@ -667,10 +667,10 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
             </div>
 
             <div className="items-center absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
-              <div className="grid grid-cols-3 gap-4 w-[80%] mx-auto">
+              <div className="grid grid-cols-2 gap-4 w-[80%] mx-auto">
                 {cardDetails.map((item, i) => (
                   <div
-                    className="group"
+                    className="group cursor-pointer"
                     key={i}
                     onClick={() => setPaymentMethod(item.name)}
                   >
@@ -689,7 +689,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
                         item.name === paymentMethod
                           ? "text-green font-bold"
                           : "",
-                        "text-center group-hover:text-green group-hover:font-bold"
+                        "text-center group-hover:text-green"
                       )}
                     >
                       {item.name}

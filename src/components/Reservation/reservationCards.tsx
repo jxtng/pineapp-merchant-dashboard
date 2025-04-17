@@ -233,10 +233,10 @@ export const ReservationPreview = ({
           ) : (
             <div className="w-full">
               Payment Method
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 {cardDetails.map((item, i) => (
                   <div
-                    className="group"
+                    className="group cursor-pointer"
                     key={i}
                     onClick={() => setPaymentMethod(item.name)}
                   >
@@ -255,7 +255,7 @@ export const ReservationPreview = ({
                         item.name === paymentMethod
                           ? "text-green font-bold"
                           : "",
-                        "text-center group-hover:text-green group-hover:font-bold"
+                        "text-center group-hover:text-green"
                       )}
                     >
                       {item.name}
