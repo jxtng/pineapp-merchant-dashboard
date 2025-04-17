@@ -5,6 +5,7 @@ import DialogContentText from "@mui/material/DialogContentText";
 import { PrimaryInput } from "../inputs/input";
 import { PrimaryButton } from "../button/button";
 
+const MIN_AMOUNT = 1000;
 const MAX_AMOUNT = 999_999_999_999;
 
 const FundWalletModal = ({
@@ -32,6 +33,8 @@ const FundWalletModal = ({
     const amountNumber = parseFloat(value);
     if (amountNumber > MAX_AMOUNT) {
       setError("Amount exceeds maximum limit");
+    } else if (amountNumber < MIN_AMOUNT && !isNaN(amountNumber)) {
+      setError(`Amount must be at least ${MIN_AMOUNT}`);
     } else {
       setError("");
     }
@@ -40,7 +43,9 @@ const FundWalletModal = ({
   const isValid = () => {
     const amountNumber = parseFloat(amount);
     return (
-      !isNaN(amountNumber) && amountNumber > 0 && amountNumber <= MAX_AMOUNT
+      !isNaN(amountNumber) &&
+      amountNumber >= MIN_AMOUNT &&
+      amountNumber <= MAX_AMOUNT
     );
   };
 

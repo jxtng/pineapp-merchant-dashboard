@@ -11,12 +11,15 @@ import {
   useListMerchantTaxes,
 } from "@/src/hooks/dashboardQueries/useMerchantTax";
 import useDebounce from "@/src/hooks/useDebounce";
-import usePayWithMonify from "@/src/hooks/usePayWithMonify";
-import { addCommasToNumber, notify } from "@/src/utils/function";
+import { addCommasToNumber } from "@/src/utils/function";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import Link from "next/link";
 import { useState } from "react";
+import { usePayment } from "@/src/hooks/usePayment";
+import { toast } from "react-hot-toast";
+import { SuccessfulPaymentModal } from "@/src/components/modals/successfulPaymentModal";
+import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
 
 export function PayPurchaseTax() {
   const { data: merchantDetails, isLoading: isLoadingDetails } =
@@ -33,67 +36,46 @@ export function PayPurchaseTax() {
   const { data: accounts, isLoading: isLoadingAccounts } =
     useGetAccountByReference(merchantDetails?.merchant?.account_reference);
 
-  const payWithMonify = usePayWithMonify();
-
-  const MONNIFY_API_KEY = process.env.NEXT_PUBLIC_MONNIFY_API_KEY,
-    MONNIFY_CONTRACT_CODE = process.env.NEXT_PUBLIC_MONNIFY_CONTRACT_CODE,
-    MONNIFY_SUB_ACCOUNT_CODE_1 =
-      process.env.NEXT_PUBLIC_MONNIFY_SUB_ACCOUNT_CODE_1,
-    MONNIFY_SUB_ACCOUNT_CODE_2 =
-      process.env.NEXT_PUBLIC_MONNIFY_SUB_ACCOUNT_CODE_2;
+  const payment = usePayment();
+  const [selectedItem, setSelectedItem] = useState<any>(null);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [paymentUrl, setPaymentUrl] = useState("");
+  const [paymentInitiated, setPaymentInitiated] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const handlePay = (item: any) => {
-    // if (accounts?.account?.balance >= item.amount) {
-    payWithMonify({
-      amount: item.amount,
-      currency: "NGN",
-      reference: String(new Date().getTime()),
-      customerFullName: merchantDetails?.merchant?.name,
-      customerEmail:
-        merchantDetails?.merchant?.business_email ?? `${item._id}@merchant.com`,
-      apiKey: MONNIFY_API_KEY,
-      contractCode: MONNIFY_CONTRACT_CODE,
-      paymentDescription: `${item?.sub_total + item?.tax} paid for tax #${
-        item._id
-      }`,
-      metadata: {
-        tax_id: item._id,
-        merchant_id: item?.merchant,
-        payment_description: `${item?.sub_total + item?.tax} paid for tax #${
-          item._id
-        }`,
+    setSelectedItem(item);
+    setShowConfirmModal(true);
+    setPaymentInitiated(false);
+    setPaymentUrl("");
+  };
+
+  const confirmPayment = () => {
+    if (!selectedItem) return;
+
+    payment.mutate(
+      {
+        amount: selectedItem.amount,
+        type: "TAX",
+        tax_id: selectedItem._id,
       },
-      incomeSplitConfig: [
-        {
-          subAccountCode: MONNIFY_SUB_ACCOUNT_CODE_1,
-          feePercentage: 95,
-          splitAmount: 0.95 * item.amount,
-          feeBearer: true,
+      {
+        onSuccess: (response) => {
+          setShowConfirmModal(false);
+          const authorizationUrl =
+            response?.paymentInfo?.data?.authorization_url;
+          if (authorizationUrl) {
+            setPaymentUrl(authorizationUrl);
+            setShowSuccessModal(true);
+          } else {
+            toast.success("Payment initiated successfully");
+          }
         },
-        {
-          subAccountCode: MONNIFY_SUB_ACCOUNT_CODE_2,
-          feePercentage: 5,
-          splitAmount: 0.05 * item.amount,
-          feeBearer: true,
+        onError: (error: any) => {
+          toast.error(error?.message || "Payment failed");
         },
-      ],
-      onComplete: (response: any) => {
-        if (response.status === "FAILED") {
-          notify("Payment failed, please try again later", {
-            type: "error",
-            duration: 3000,
-          });
-        }
-        if (response.status === "SUCCESS") {
-          notify("Payment successful. Status will update shortly", {
-            type: "success",
-            duration: 6000,
-          });
-        }
-      },
-      onClose: () => {},
-    });
-    // }
+      }
+    );
   };
 
   return (
@@ -153,6 +135,20 @@ export function PayPurchaseTax() {
           />
         ))
       )}
+
+      <PaymentConfirmationModal
+        isOpen={showConfirmModal}
+        onClose={() => setShowConfirmModal(false)}
+        onConfirm={confirmPayment}
+        amount={selectedItem?.amount}
+        loading={payment.isPending}
+      />
+
+      <SuccessfulPaymentModal
+        isOpen={showSuccessModal}
+        onClose={() => setShowSuccessModal(false)}
+        paymentUrl={paymentUrl}
+      />
     </div>
   );
 }

@@ -3,13 +3,17 @@
 import Link from "next/link";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
+import { useState } from "react";
 
 import { notify, addCommasToNumber } from "@/src/utils/function";
 
 import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
 import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
 import { useGetWalletFundingHistory } from "@/src/hooks/dashboardQueries/usePayments";
-import usePayWithMonify from "@/src/hooks/usePayWithMonify";
+import { usePayment } from "@/src/hooks/usePayment";
+import { toast } from "react-hot-toast";
+import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
+import { SuccessfulPaymentModal } from "@/src/components/modals/successfulPaymentModal";
 
 import Empty from "../Empty";
 import Spinner from "../spinner";
@@ -17,7 +21,11 @@ import FundWalletModal from "../modals/fundWalletModal";
 import PurchaseHistoryCard from "../statCards/purchaseHistoryCard";
 
 function FundWallet() {
-  const payWithMonify = usePayWithMonify();
+  const payment = usePayment();
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [amountToFund, setAmountToFund] = useState<number | null>(null);
+  const [paymentUrl, setPaymentUrl] = useState("");
 
   const { data: merchantDetails } = useGetMerchantDetails();
   const { data } = useGetAccountByReference(
@@ -29,39 +37,34 @@ function FundWallet() {
     limit: 50,
   });
 
-  const MONNIFY_API_KEY = process.env.NEXT_PUBLIC_MONNIFY_API_KEY,
-    MONNIFY_CONTRACT_CODE = process.env.NEXT_PUBLIC_MONNIFY_CONTRACT_CODE;
-
   const handlePay = (amount: number) => {
-    payWithMonify({
-      amount,
-      currency: "NGN",
-      reference: String(new Date().getTime()),
-      customerFullName: merchantDetails?.merchant?.name,
-      customerEmail: merchantDetails?.merchant?.business_email,
-      apiKey: MONNIFY_API_KEY,
-      contractCode: MONNIFY_CONTRACT_CODE,
-      paymentDescription: `Fund Wallet for ${merchantDetails?.merchant?.name}`,
-      metadata: {
-        fund_wallet: true,
-        merchant_id: merchantDetails?.merchant?._id,
+    setAmountToFund(amount);
+    setShowConfirmModal(true);
+  };
+
+  const confirmPayment = () => {
+    if (!amountToFund) return;
+
+    payment.mutate(
+      {
+        amount: amountToFund,
+        type: "FUND_WALLET",
       },
-      onComplete: (response: any) => {
-        if (response.status === "FAILED") {
-          notify("Payment failed, please try again later", {
-            type: "error",
-            duration: 3000,
-          });
-        }
-        if (response.status === "SUCCESS") {
-          notify("Payment successful. Status will update shortly", {
-            type: "success",
-            duration: 6000,
-          });
-        }
-      },
-      onClose: () => {},
-    });
+      {
+        onSuccess: (response) => {
+          setShowConfirmModal(false);
+          const authorizationUrl =
+            response?.paymentInfo?.data?.authorization_url;
+          if (authorizationUrl) {
+            setPaymentUrl(authorizationUrl);
+            setShowSuccessModal(true);
+          }
+        },
+        onError: (error: any) => {
+          toast.error(error?.message || "Payment failed");
+        },
+      }
+    );
   };
 
   return (
@@ -88,21 +91,6 @@ function FundWallet() {
           </div>
         </div>
       </div>
-
-      {/* <div className="w-full md:max-w-64">
-        <Select
-          variant="plain"
-          placeholder="Today"
-          options={[
-            { label: "Today", value: "available" },
-            { label: "Yesterday", value: "lowStock" },
-            { label: "Last week", value: "outOfStock" },
-            { label: "Last month", value: "category" },
-          ]}
-          name="filter"
-          buttonClasses="!py-3.5"
-        />
-      </div> */}
 
       <section className="flex-col flex gap-12">
         <div className="flex font-medium text-lg w-full  justify-between items-start">
@@ -138,6 +126,20 @@ function FundWallet() {
           />
         ))
       )}
+
+      <PaymentConfirmationModal
+        isOpen={showConfirmModal}
+        onClose={() => setShowConfirmModal(false)}
+        onConfirm={confirmPayment}
+        amount={amountToFund || undefined}
+        loading={payment.isPending}
+      />
+
+      <SuccessfulPaymentModal
+        isOpen={showSuccessModal}
+        onClose={() => setShowSuccessModal(false)}
+        paymentUrl={paymentUrl}
+      />
     </article>
   );
 }

@@ -44,6 +44,7 @@ export const APIEndpoints = {
 
   payments: {
     WALLET_FUNDING_HISTORY: "/payments/wallet-history",
+    PROCESS_PAYMENT: "/payments",
   },
 
   dashBoard: {

@@ -18,11 +18,14 @@ import DeleteModal from "../modals/DeleteModal";
 import Spinner from "../spinner";
 import { stIcons } from "@/src/assets/icons";
 import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
-import usePayWithMonify from "@/src/hooks/usePayWithMonify";
 import { HiTrash } from "react-icons/hi2";
 import { Input } from "@mui/material";
 import { PrimaryButton } from "../button/button";
-import Modal from "../modals/modal";
+import Modal, { useModal } from "../modals/modal";
+import { usePayment } from "@/src/hooks/usePayment";
+import { toast } from "react-hot-toast";
+import { PaymentConfirmationModal } from "../modals/PaymentConfirmationModal";
+import { SuccessfulPaymentModal } from "../modals/successfulPaymentModal";
 
 // "PENDING" | "PAID" | "READY" | "COMPLETED" | "CANCELED";
 type OrderItems = {
@@ -549,162 +552,188 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
 const cardDetails = [
   { name: "Cash", icon: stIcons["debit"]() },
   { name: "Debit Card", icon: stIcons["cash"]() },
-  { name: "Transfer", icon: stIcons["qrCode"]() },
 ];
 
 export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   const { user } = useUserProfile();
-  const payWithMonify = usePayWithMonify();
   const [paymentMethod, setPaymentMethod] = useState("");
   const auth: any = useAtomValue(authAtom);
   const { payOrder } = useOrderQueries();
   const setOpenSidebar = useSetAtom(sidebarOptionAtom);
+  const payment = usePayment();
+  const { isOpen, openModal, closeModal } = useModal();
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [paymentUrl, setPaymentUrl] = useState("");
 
-  const payWithMonnify = (values: any) => {
-    payWithMonify({
-      amount: orderItems?.sub_total + orderItems?.tax,
-      currency: "NGN",
-      reference: String(new Date().getTime()),
-      customerFullName: orderItems?.customer_name,
-      customerEmail: user?.data?.email ?? `${orderItems.order_id}@merchant.com`,
-      apiKey: "MK_TEST_7WYUDA06P0",
-      contractCode: "4935116289",
-      paymentDescription: `${
-        orderItems?.sub_total + orderItems?.tax
-      } paid for order #${orderItems.order_id}`,
-      metadata: {
-        reference: orderItems.order_id,
-        order_id: orderItems.order_id,
-        merchant_id: auth?.merchant,
-        payment_description: `${
-          orderItems?.sub_total + orderItems?.tax
-        } paid for order #${orderItems.order_id}`,
-      },
-      onComplete: (response: any) => {
-        if (response.status === "FAILED") {
-          notify("Payment failed, please try again later", {
-            type: "error",
-            duration: 3000,
-          });
-        }
-        if (response.status === "SUCCESS") {
-          notify(
-            "Payment Sent successfully, Continue with your activities, comeback a little later to view your updated status",
-            { type: "success", duration: 6000 }
-          );
-        }
-      },
-    });
+  const handlePayment = () => {
+    if (paymentMethod === "Cash") {
+      payOrder
+        .mutateAsync({
+          transaction_id: orderItems.order_id,
+          payment_method: "CASH",
+        })
+        .then(() => setOpenSidebar(false));
+    } else {
+      setShowConfirmModal(true);
+    }
   };
 
-  const processPayOrder = () => {
-    const values = {
-      transaction_id: orderItems.order_id,
-      payment_method: paymentMethod === "Cash" ? "CASH" : "CARD",
-    };
+  const confirmPayment = () => {
+    const amount = orderItems?.sub_total + orderItems?.tax;
 
-    try {
-      if (paymentMethod === "Cash") {
-        payOrder.mutateAsync(values).then(() => setOpenSidebar(false));
-      } else {
-        payWithMonnify(values);
+    payment.mutate(
+      {
+        amount,
+        type: "ORDER",
+        order_id: orderItems.order_id,
+      },
+      {
+        onSuccess: (response) => {
+          setShowConfirmModal(false);
+          const authorizationUrl =
+            response?.paymentInfo?.data?.authorization_url;
+          if (authorizationUrl) {
+            setPaymentUrl(authorizationUrl);
+            setShowSuccessModal(true);
+          } else {
+            toast.success("Payment initiated successfully");
+            setOpenSidebar(false);
+          }
+        },
+        onError: (error: any) => {
+          toast.error(error?.message || "Payment failed");
+          openModal();
+        },
       }
-    } catch (error) {}
+    );
   };
 
   return (
-    <div className="w-full px-3 bg-[#008B4D] font-manrope rounded-[10px] py-4">
-      <div className="text-white gap-4 grid">
-        <p className="font-[500] text-[25px] leading-[37px]">Invoice</p>
-        <p className="font-[400] text-[16px] leading-[24px] capitalize">
-          {auth?.name.toLowerCase()}
-        </p>
-        <p>
-          Invoice ID: <div className="font-bold">{auth.id}</div>
-        </p>
-        <p className="font-[400] text-[18px] leading-[24px]">{formattedDate}</p>
-      </div>
-      <div>
-        <div className="w-full">
-          <div className="items-start mt-[30px] p-2 flex justify-between">
-            <div className="flex flex-row gap-3">
-              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
-                S/N
-              </p>
-              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
-                Items
-              </p>
-              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
-                QTY (pcs)
-              </p>
-            </div>
-            <div className="flex items-end">
-              <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
-                Price
-              </p>
-            </div>
-          </div>
-
+    <>
+      <div className="w-full px-3 bg-[#008B4D] font-manrope rounded-[10px] py-4">
+        <div className="text-white gap-4 grid">
+          <p className="font-[500] text-[25px] leading-[37px]">Invoice</p>
+          <p className="font-[400] text-[16px] leading-[24px] capitalize">
+            {auth?.name.toLowerCase()}
+          </p>
+          <p>
+            Invoice ID: <div className="font-bold">{auth.id}</div>
+          </p>
+          <p className="font-[400] text-[18px] leading-[24px]">
+            {formattedDate}
+          </p>
+        </div>
+        <div>
           <div className="w-full">
-            {orderItems.items?.map((list: any, i: number) => {
-              // console.log(list);
-              return <ListCard key={i} i={i} list={list} />;
-            })}
-          </div>
-        </div>
-        <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
-          <div className=" justify-between space-y-4 font-normal text-base w-full items-start">
-            <p className=" w-full flex items-start justify-between text-green">
-              <p>Sub Total</p> <span>{orderItems.sub_total}</span>
-            </p>
-            <p className=" w-full flex items-start justify-between text-green">
-              Purchase Tax <span>{orderItems.tax.toFixed(3)}</span>
-            </p>
-            <hr className="my-15 border-t-2 border-dashed border-gray-400" />
-            <p className=" w-full flex items-start justify-between text-green">
-              <p>Total</p> <span>{orderItems.sub_total}</span>
-            </p>
-          </div>
-
-          <div className="items-center  absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
-            <div className="grid grid-cols-3 gap-4 w-[80%] mx-auto">
-              {cardDetails.map((item, i) => (
-                <div
-                  className="group"
-                  key={i}
-                  onClick={() => setPaymentMethod(item.name)}
-                >
-                  <div
-                    className={classNames(
-                      item.name === paymentMethod
-                        ? "text-green border-green"
-                        : "text-[#5E5E5E]",
-                      "rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-green group-hover:text-green h-16 lg:h-[6.27rem] grid place-items-center"
-                    )}
-                  >
-                    {item.icon}
-                  </div>
-                  <p
-                    className={classNames(
-                      item.name === paymentMethod ? "text-green font-bold" : "",
-                      "text-center group-hover:text-green group-hover:font-bold"
-                    )}
-                  >
-                    {item.name}
-                  </p>
-                </div>
-              ))}
+            <div className="items-start mt-[30px] p-2 flex justify-between">
+              <div className="flex flex-row gap-3">
+                <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                  S/N
+                </p>
+                <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                  Items
+                </p>
+                <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                  QTY (pcs)
+                </p>
+              </div>
+              <div className="flex items-end">
+                <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                  Price
+                </p>
+              </div>
             </div>
-            <button
-              disabled={!paymentMethod}
-              onClick={processPayOrder}
-              className="px-4 py-3 rounded-md flex items-center  text-white text-center w-[80%] justify-center bg-mid-green"
-            >
-              Process Transaction
-            </button>
+
+            <div className="w-full">
+              {orderItems.items?.map((list: any, i: number) => {
+                // console.log(list);
+                return <ListCard key={i} i={i} list={list} />;
+              })}
+            </div>
+          </div>
+          <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
+            <div className=" justify-between space-y-4 font-normal text-base w-full items-start">
+              <p className=" w-full flex items-start justify-between text-green">
+                <p>Sub Total</p> <span>{orderItems.sub_total}</span>
+              </p>
+              <p className=" w-full flex items-start justify-between text-green">
+                Purchase Tax <span>{orderItems.tax.toFixed(3)}</span>
+              </p>
+              <hr className="my-15 border-t-2 border-dashed border-gray-400" />
+              <p className=" w-full flex items-start justify-between text-green">
+                <p>Total</p> <span>{orderItems.sub_total}</span>
+              </p>
+            </div>
+
+            <div className="items-center absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
+              <div className="grid grid-cols-3 gap-4 w-[80%] mx-auto">
+                {cardDetails.map((item, i) => (
+                  <div
+                    className="group"
+                    key={i}
+                    onClick={() => setPaymentMethod(item.name)}
+                  >
+                    <div
+                      className={classNames(
+                        item.name === paymentMethod
+                          ? "text-green border-green"
+                          : "text-[#5E5E5E]",
+                        "rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-green group-hover:text-green h-16 lg:h-[6.27rem] grid place-items-center"
+                      )}
+                    >
+                      {item.icon}
+                    </div>
+                    <p
+                      className={classNames(
+                        item.name === paymentMethod
+                          ? "text-green font-bold"
+                          : "",
+                        "text-center group-hover:text-green group-hover:font-bold"
+                      )}
+                    >
+                      {item.name}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <button
+                disabled={!paymentMethod}
+                onClick={handlePayment}
+                className="w-full bg-white text-[#008B4D] rounded-[10px] py-4 mt-4 font-bold disabled:opacity-50"
+              >
+                Pay Now
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+
+      <Modal isOpen={isOpen} onClose={closeModal}>
+        <div className="p-6 text-center">
+          <h3 className="text-lg font-medium mb-4">Payment Failed</h3>
+          <p className="text-gray-600 mb-4">
+            There was an error processing your payment. Please try again.
+          </p>
+          <button onClick={closeModal} className="text-green hover:underline">
+            Close
+          </button>
+        </div>
+      </Modal>
+
+      <PaymentConfirmationModal
+        isOpen={showConfirmModal}
+        onClose={() => setShowConfirmModal(false)}
+        onConfirm={confirmPayment}
+        amount={orderItems?.sub_total + orderItems?.tax}
+        loading={payment.isPending}
+      />
+
+      <SuccessfulPaymentModal
+        isOpen={showSuccessModal}
+        onClose={() => setShowSuccessModal(false)}
+        paymentUrl={paymentUrl}
+      />
+    </>
   );
 };
