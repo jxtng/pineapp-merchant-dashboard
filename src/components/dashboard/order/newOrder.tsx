@@ -96,18 +96,6 @@ function NewOrder({}: Props) {
       >
         <div className="flex w-full lg:flex-row gap-y-4 flex-col">
           <div className="w-full  ">
-            <div className="w-full gap-3 flex  flex-wrap items-start ">
-              {allProducts?.data?.products.map((items: any, i: number) => (
-                <NewCategoryCard
-                  key={i}
-                  icon={items.image}
-                  desc={items.description}
-                  name={items.name}
-                  status={items.status}
-                  onClick={() => handleItemClick(items)}
-                />
-              ))}
-            </div>
             <div className="mt-[50px]">
               <p className="font-[500] my-4 text-[25px] leading-[37.5px] text-[#333333]">
                 Place Order for Customer
