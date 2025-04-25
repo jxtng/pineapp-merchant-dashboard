@@ -61,7 +61,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
         rounded ? "rounded-full" : "rounded-lg",
         "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center flex-col text-center",
         padding ?? "px-10",
-        "transition-all py-3.5",
+        "transition-all py-2.5",
         className
       )}
       onClick={onClick}

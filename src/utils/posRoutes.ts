@@ -20,7 +20,7 @@ export const adminSidebarLinksList = [
   {
     title: "Products",
     href: "/admin/products",
-    page: "Menu",
+    page: "Products lists",
     icon: foodIcon,
     divider: true,
   },

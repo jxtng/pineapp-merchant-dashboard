@@ -46,28 +46,39 @@ function Menu() {
       accessor: "product",
       Cell: (row: any) => (
         <Image
-          src={row.image}
-          alt="Profile"
+          src={row.image || "/images/shopping-bag.png"}
+          alt="Product"
           width={27}
           height={27}
-          className=""
+          className="object-cover"
+          onError={(e: any) => {
+            e.target.src = "/images/shopping-bag.png";
+          }}
         />
       ),
     },
-    { Header: "Product Name", accessor: "name" },
+    {
+      Header: "Product Name",
+      accessor: "name",
+      Cell: (row: any) => <span>{row.name}</span>,
+    },
     {
       Header: "Item Id",
       accessor: "_id",
-      Cell: (row: any) => (
-        <span className="truncate max-w-16 inline-block">{row?._id}</span>
-      ),
+      Cell: (row: any) => <span className="inline-block">{row._id}</span>,
     },
-    { Header: "Stock", accessor: "inventory" },
+    {
+      Header: "Stock",
+      accessor: "inventory",
+      Cell: (row: any) => <span>{row.inventory}</span>,
+    },
     {
       Header: "Category",
       accessor: "category",
       Cell: (row: any) => (
-        <span>{row?.category?.map((item: any) => item.name)?.join(", ")}</span>
+        <span className="capitalize">
+          {row?.category?.map((item: any) => item.name)?.join(", ")}
+        </span>
       ),
     },
     { Header: "Price", accessor: "price" },
@@ -95,7 +106,6 @@ function Menu() {
             onClick={() => {
               setSelected(row);
               setOpensideBar(true);
-              // console.log("Selected row:", row);
             }}
           >
             <FaPen />
@@ -114,20 +124,23 @@ function Menu() {
       ),
     },
   ];
+
   const handleRowSelect = (selectedRows: any[]) => {
     // console.log("Selected rows:", selectedRows);
   };
+
   const handleClose = () => {
     setSelected(null);
     setIsopen(false);
   };
-  // console.log(allProducts?.data.products);
+
   if (deleteProduct?.isSuccess) {
     deleteProduct.reset();
     setTimeout(() => {
       handleClose();
     }, 500);
   }
+
   return (
     <div>
       <MenuLayout

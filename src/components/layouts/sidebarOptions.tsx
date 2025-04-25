@@ -29,7 +29,7 @@ function SidebarOptions({ children, title }: Props) {
       open={openSidebar}
       onClose={() => setOpenSidebar(!openSidebar)}
     >
-      <aside className="relative transition-transform duration-700 w-full px-6 overflow-y-auto py-b flex flex-col gap-4">
+      <aside className="relative transition-transform duration-700 w-full px-6 overflow-y-auto py-5 flex flex-col gap-4 h-screen">
         <div className="flex flex-col items-center sticky top-0 left-0 w-full z-10 bg-white pt-5">
           <button
             type="button"
