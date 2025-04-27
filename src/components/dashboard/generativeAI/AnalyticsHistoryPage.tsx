@@ -7,6 +7,7 @@ import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueri
 import aiMessageIcon from "@/src/assets/dashboardIcons/aiMessageIcon.png";
 import noResult from "@/src/assets/dashboardIcons/aiNoResult.svg";
 import dayjs from "dayjs";
+import Empty from "@/src/components/Empty";
 
 interface Result {
   id: string;
@@ -24,7 +25,7 @@ export const getSelectedId = () => storedId;
 const AnalyticsHistoryPage = () => {
   const [activeTab, setActiveTab] = useState<string>("New");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [filterBy, setFilterBy] = useState<string>("All"); 
+  const [filterBy, setFilterBy] = useState<string>("All");
   const router = useRouter();
 
   const { getAllAiAnalytics } = useAiAnalyticsQueries();
@@ -101,7 +102,7 @@ const AnalyticsHistoryPage = () => {
           </button>
         </div>
         <div className="flex items-center mb-6 space-x-4">
-          <div className="flex flex-grow items-center h-[52px] border border-[#008B4D3D] bg-[#FFFFF0] rounded-md px-4 py-2">
+          <div className="flex flex-grow items-center h-[52px] border border-[#008B4D3D] bg-green-50/50 rounded-md px-4 py-2">
             <FiSearch className="text-gray-500 mr-2" />
             <input
               type="text"
@@ -117,7 +118,7 @@ const AnalyticsHistoryPage = () => {
                 title="Filter Results"
                 value={filterBy}
                 onChange={(e) => setFilterBy(e.target.value)}
-                className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 text-gray-700 hover:bg-gray-200 transition duration-300"
+                className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 hover:bg-gray-200 transition duration-300"
               >
                 <option value="All">All</option>
                 <option value="Today">Today</option>
@@ -135,18 +136,17 @@ const AnalyticsHistoryPage = () => {
         <div className="overflow-x-auto">
           <div className="space-y-4">
             {!isResultsLoading && filteredResults?.length === 0 ? (
-              <div className="flex flex-col justify-center items-center text-center text-red-500">
-                <div className="grid place-items-center w-full">
-                  <Image src={noResult} alt="no result" width={200} height={200} />
-                </div>
-                <h1 className="text-[#050404] text-[24.63px]">
-                  No AI Prediction Results Found
-                </h1>
-                <p className="text-[#008B4D] text-[18.47px]">
-                  It seems there are no AI prediction results available at the
-                  moment. Start a new analysis to generate predictions or check All AI Predictions
-                </p>
-              </div>
+              activeTab === "New" ? (
+                <Empty
+                  title="No Recent AI Predictions"
+                  description="No AI predictions from today. Check All AI Predictions to view your history."
+                />
+              ) : (
+                <Empty
+                  title="No AI Prediction Results Found"
+                  description="It seems there are no AI prediction results available at the moment. Start a new analysis to generate predictions."
+                />
+              )
             ) : (
               filteredResults.map((result: Result, index: number) => (
                 <div
