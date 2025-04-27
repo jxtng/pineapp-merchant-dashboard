@@ -27,13 +27,7 @@ const LogoutModal = ({ isOpen, closeModal }: LogoutProps) => {
 
     notify("You have been logged out", { type: "success" });
 
-    if ((auth as any)?.type?.toLowerCase() === "merchant") {
-      router.push("/sign-in/business");
-    } else if ((auth as any)?.type?.toLowerCase() === "super") {
-      router.push("/sign-in/super-admin");
-    } else {
-      router.push("/sign-in/");
-    }
+    router.push("/sign-in/");
 
     setTimeout(() => {
       router.refresh();

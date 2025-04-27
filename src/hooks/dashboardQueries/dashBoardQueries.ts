@@ -32,7 +32,7 @@ const useDashBoardQueries = () => {
       tag: "Revenue Generated",
       uData: [2, 9, 3, 6, 3, 4, 2],
       xLabels: dayLabels,
-      label: "VIEW REVENUE REPORT",
+      label: "Total Revenue",
     },
     {
       amount: data?.summary?.invoices_count,
@@ -40,15 +40,15 @@ const useDashBoardQueries = () => {
       tag: "Total Invoices",
       uData: [2, 3, 4, 4, 3, 5, 2],
       xLabels: dayLabels,
-      label: "VIEW INVOICE TRANSACTION",
+      label: "Invoice Count",
     },
     {
       amount: data?.summary?.outstanding_payments,
-      date: 'June 2024',
-      tag: 'Outstanding Payments Card',
+      date: "June 2024",
+      tag: "Outstanding Payments Card",
       uData: [2, 3, 8, 4, 2, 5, 7],
       xLabels: dayLabels,
-      label: "PAY SALARY",
+      label: "Due Payments",
     },
     {
       amount: data?.summary?.taxes_due,
@@ -56,7 +56,7 @@ const useDashBoardQueries = () => {
       tag: "Tax Due Summary Card",
       uData: [2, 3, 4, 4, 3, 5, 2],
       xLabels: dayLabels,
-      label: "PAY PURCHASE TAX",
+      label: "Tax Due",
     },
     {
       amount: data?.summary?.expenses,
@@ -64,7 +64,7 @@ const useDashBoardQueries = () => {
       tag: "Total Expenses",
       uData: [2, 3, 8, 4, 2, 5, 7],
       xLabels: dayLabels,
-      label: "VIEW EXPENSE REPORT",
+      label: "Expenses",
     },
   ];
 

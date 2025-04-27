@@ -15,12 +15,10 @@ export default function Home() {
 
   const handlePosClick = () => {
     const role = (auth as any)?.type?.toLowerCase();
-    if (role === "super") {
-      router.push("/home");
-    } else if (role === "merchant") {
-      router.push("/merchant");
-    } else {
+    if (role === "admin") {
       router.push("/admin");
+    } else {
+      router.push("/merchant");
     }
   };
 
@@ -82,7 +80,7 @@ export default function Home() {
             onClick={handlePosClick}
             className="p-8 bg-white rounded-xl text-center border-2 border-mid-green/10 transition hover:scale-105 hover:shadow-xl group"
           >
-            <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-mid-green/10 rounded-xl">
+            <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-green-50/50 rounded-xl">
               <FaCashRegister className="text-3xl text-mid-green" />
             </div>
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">

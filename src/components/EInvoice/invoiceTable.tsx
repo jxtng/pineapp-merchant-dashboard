@@ -1,5 +1,7 @@
-import { FC, useState } from "react";
+import { FC } from "react";
 import { MdOutlineReceipt } from "react-icons/md";
+import { formatTimestamp } from "@/src/utils/function";
+
 interface Invoice {
   customerName: string;
   invoiceDate: string;
@@ -9,6 +11,9 @@ interface Invoice {
   invoiceSource: string;
   invoiceId: string;
   invoiceType: string;
+  subTotal: number;
+  tax: number;
+  items: Array<{ name: string; quantity: number; price: number }>;
 }
 
 interface InvoiceTableProps {
@@ -18,95 +23,76 @@ interface InvoiceTableProps {
 
 const InvoiceTable: FC<InvoiceTableProps> = ({ invoices, onRowClick }) => {
   return (
-    <>
-      <div className="overflow-x-auto rounded-lg shadow-md">
-        <table className="min-w-full table-auto border-collapse">
-          <thead className="text-sm font-semibold text-gray-600">
-            <tr>
-              <th className="px-4 py-3 border-b border-gray-300">
-                View Details
-              </th>
-              <th className="px-4 py-3 border-b border-gray-300">
-                Customer's Name
-              </th>
-              <th className="px-4 py-3 border-b border-gray-300">
-                Invoice Date
-              </th>
-              <th className="px-4 py-3 border-b border-gray-300">Total Sum</th>
-              <th className="px-4 py-3 border-b border-gray-300">
-                Payment Status
-              </th>
-              <th className="px-4 py-3 border-b border-gray-300">
-                Payment Method
-              </th>
-              <th className="px-4 py-3 border-b border-gray-300">
-                Invoice Source
-              </th>
-              <th className="px-4 py-3 border-b border-gray-300">Invoice ID</th>
-              <th className="px-4 py-3 border-b border-gray-300">
-                Invoice Type
-              </th>
+    <div className="overflow-x-auto rounded-lg shadow-md bg-white">
+      <table className="min-w-full table-auto border-collapse">
+        <thead className="bg-white">
+          <tr className="border-b">
+            <th className="px-4 py-3 text-left text-gray-600">View Details</th>
+            <th className="px-4 py-3 text-left text-gray-600">Customer Name</th>
+            <th className="px-4 py-3 text-left text-gray-600">Invoice Date</th>
+            <th className="px-4 py-3 text-left text-gray-600">Items</th>
+            <th className="px-4 py-3 text-left text-gray-600">Sub Total</th>
+            <th className="px-4 py-3 text-left text-gray-600">Tax</th>
+            <th className="px-4 py-3 text-left text-gray-600">Total Amount</th>
+            <th className="px-4 py-3 text-left text-gray-600">
+              Payment Status
+            </th>
+            <th className="px-4 py-3 text-left text-gray-600">
+              Payment Method
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {invoices.map((invoice, index) => (
+            <tr
+              key={invoice.invoiceId}
+              className={`text-sm text-gray-700 hover:bg-gray-50 border-b ${
+                index % 2 === 0 ? "bg-white" : "bg-gray-50"
+              }`}
+            >
+              <td className="px-4 py-3 text-center align-middle">
+                <button
+                  type="button"
+                  className="flex items-center justify-center mx-auto w-8 h-8 bg-[#E6F7EF] text-green-500 rounded-md hover:bg-green-100"
+                  title="Click to view"
+                  onClick={() => onRowClick(invoice)}
+                >
+                  <MdOutlineReceipt size={18} />
+                </button>
+              </td>
+              <td className="px-4 py-3 align-middle capitalize">
+                {invoice.customerName?.toLowerCase() || "Not provided"}
+              </td>
+              <td className="px-4 py-3 align-middle">{invoice.invoiceDate}</td>
+              <td className="px-4 py-3 align-middle">
+                {invoice.items?.length || 0} items
+              </td>
+              <td className="px-4 py-3 align-middle">
+                ₦{invoice.subTotal?.toLocaleString()}
+              </td>
+              <td className="px-4 py-3 align-middle">
+                ₦{invoice.tax?.toLocaleString()}
+              </td>
+              <td className="px-4 py-3 align-middle">{invoice.totalSum}</td>
+              <td className="px-4 py-3 align-middle">
+                <span
+                  className={`inline-block px-2 py-1 text-xs font-medium rounded capitalize ${
+                    invoice.paymentStatus?.toLowerCase() === "completed"
+                      ? "bg-green-100 text-green-800"
+                      : "bg-yellow-100 text-yellow-800"
+                  }`}
+                >
+                  {invoice.paymentStatus?.toLowerCase()}
+                </span>
+              </td>
+              <td className="px-4 py-3 align-middle capitalize">
+                {invoice.paymentMethod?.toLowerCase() || "N/A"}
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {invoices.map((invoice, index) => (
-              <tr
-                key={invoice.invoiceId}
-                className={`text-sm text-gray-700 ${
-                  index % 2 === 0 ? "bg-[#E6F7EF]" : "bg-[#FFF7F5]"
-                }`}
-              >
-                <td className="flex flex-col items-center justify-center px-4 py-3 text-center align-middle">
-                  <button
-                    className="flex items-center justify-center w-8 h-8 bg-[#E6F7EF] text-green-500 rounded-md hover:bg-green-100"
-                    title="Click to view"
-                  >
-                    <MdOutlineReceipt
-                      size={20}
-                      key={invoice.invoiceId}
-                      onClick={() => onRowClick(invoice)}
-                    />
-                  </button>
-                  <span className="text-[8px] text-gray-500">VIEW</span>
-                </td>
-                <td className="px-4 py-3 align-middle capitalize">
-                  {invoice.customerName.toLowerCase() || "Not defined"}
-                </td>
-                <td className="px-4 py-3 align-middle">
-                  {invoice.invoiceDate}
-                </td>
-                <td className="px-4 py-3 align-middle">{invoice.totalSum}</td>
-                <td className="px-4 py-3 align-middle">
-                  <span
-                    className={`inline-block px-2 py-1 text-xs font-medium rounded capitalize ${
-                      invoice.paymentStatus.toLowerCase() ===
-                        "payment confirmed" ||
-                      invoice.paymentStatus.toLowerCase() === "completed"
-                        ? "bg-green-100 text-green-600"
-                        : "bg-red-100 text-red-600"
-                    }`}
-                  >
-                    {invoice.paymentStatus.toLowerCase() || "Not defined"}
-                  </span>
-                </td>
-                <td className="px-4 py-3 align-middle">
-                  {invoice.paymentMethod || "Not defined"}
-                </td>
-                <td className="px-4 py-3 align-middle">
-                  {invoice.invoiceSource || "Not defined"}
-                </td>
-                <td className="px-4 py-3 align-middle text-green-600 font-semibold">
-                  {invoice.invoiceId || "Not defined"}
-                </td>
-                <td className="px-4 py-3 align-middle">
-                  {invoice.invoiceType || "Not defined"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 };
 

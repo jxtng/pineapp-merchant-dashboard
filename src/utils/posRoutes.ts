@@ -27,7 +27,7 @@ export const adminSidebarLinksList = [
   {
     title: "Pos Manager",
     href: "/admin/order",
-    page: "Pos Manager",
+    page: "POS/Order Manager",
     icon: teaTime,
     divider: true,
   },
@@ -36,6 +36,13 @@ export const adminSidebarLinksList = [
     href: "/admin/inventory",
     page: "Inventory",
     icon: readyStock,
+    divider: true,
+  },
+  {
+    title: "e-Invoice",
+    href: "/admin/e-invoice",
+    page: "e-Invoice",
+    icon: invoice,
     divider: true,
   },
   {

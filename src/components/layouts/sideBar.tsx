@@ -56,12 +56,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
     if (pathname) {
       const allPaths = pathname.split("/");
       const route = allPaths.length > 1 ? allPaths[1] : allPaths[0];
-      const routeFixedName =
-        route === "admin"
-          ? "admin"
-          : route === "merchant"
-          ? "merchant"
-          : "super";
+      const routeFixedName = route === "admin" ? "admin" : "merchant";
       setRouteName(routeFixedName);
 
       const links = routeFixedName.includes("admin")
@@ -127,7 +122,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
 
       {/* Sidebar container - floating design */}
       <aside
-        className={`fixed z-50 transition-all duration-500 shadow-xl lg:shadow-none lg:translate-x-0 top-0 h-screen w-[220px] sm:w-[240px] lg:w-min px-3 bg-mid-green text-white overflow-y-auto py-5 flex flex-col justify-between gap-4 rounded-r-xl ${
+        className={`fixed z-50 transition-all duration-500 shadow-xl lg:shadow-none lg:translate-x-0 top-0 h-screen w-[220px] sm:w-[240px] lg:w-min px-2 bg-mid-green text-white overflow-y-auto py-5 flex flex-col justify-between gap-4 rounded-r-xl ${
           openSideBar
             ? "transform -translate-x-full"
             : "transform translate-x-0"
@@ -146,7 +141,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
           </button>
 
           {/* Company logo or initials */}
-          <div className="mt-4">
+          <Link href="/" title="Home" className="mt-4">
             {(routeName === "admin" || routeName === "merchant") &&
             !merchantDetails?.data?.merchant?.image ? (
               <div className="mx-auto size-[80px] rounded-full bg-white text-mid-green flex items-center justify-center font-bold text-xl">
@@ -171,7 +166,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                 {merchantDetails?.data?.merchant?.name}
               </p>
             )}
-          </div>
+          </Link>
         </div>
 
         {/* Sidebar content */}
@@ -219,7 +214,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                           />
                         </div>
 
-                        <span className="mt-0.5 text-left lg:text-center">
+                        <span className="mt-0.5 text-left lg:text-center text-sm">
                           {link.title}
                         </span>
                       </div>
@@ -243,7 +238,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
               >
                 <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-2 text-sm xxl:text-base">
                   <Image src={logout} alt="Logout" className="size-6" />
-                  <span className="mt-0.5">Logout</span>
+                  <span className="mt-0.5 text-sm">Logout</span>
                 </div>
               </button>
             </div>

@@ -181,10 +181,11 @@ const Select = ({
               data?.map((option, index) => (
                 <div
                   key={index}
-                  className="px-4 py-2.5 cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate capitalize"
+                  className="px-4 py-2.5 cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
                   onClick={() => handleOptionClick(option)}
                 >
-                  {String(option.label).toLowerCase()}
+                  {String(option.label).charAt(0).toUpperCase() +
+                    String(option.label).slice(1).toLowerCase()}
                 </div>
               ))
             )}

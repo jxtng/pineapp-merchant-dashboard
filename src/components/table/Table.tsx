@@ -120,9 +120,9 @@ const Table: React.FC<TableProps> = ({
                     key={rowIndex}
                     className={`border-b ${
                       rowIndex === 0
-                        ? "bg-mid-green/5 border-mid-green/10"
+                        ? "bg-green-50/50 border-mid-green/10"
                         : rowIndex % 2 === 0
-                        ? "bg-mid-green/5 border-white/40"
+                        ? "bg-green-50/50 border-white/40"
                         : "mt-10 bg-white/5 border-mid-green/10"
                     }`}
                   >

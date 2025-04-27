@@ -4,7 +4,7 @@ import EInvoice from "@/src/components/EInvoice/eInvoice";
 const EInvoiceMerchant = () => {
   return (
     <div>
-      <EInvoice role="merchant" />
+      <EInvoice />
     </div>
   );
 };

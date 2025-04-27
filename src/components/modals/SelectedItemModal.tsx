@@ -27,14 +27,18 @@ const SelectedItemModal = ({
           <div className="border-b pb-4">
             <div className="flex justify-between items-start mb-4">
               <div>
-                <h3 className="text-xl font-semibold mb-4">
-                  {selected.customerName}
+                <h3 className="text-2xl font-bold mb-4">
+                  {selected.customerName || "No name provided"}
                 </h3>
-                <p className="text-gray-600 text-sm mt-1">
-                  Invoice ID: {selected.invoiceId}
+                <p className="text-gray-600 mt-1">
+                  Invoice ID:{" "}
+                  <span className="font-semibold">{selected.invoiceId}</span>
                 </p>
-                <p className="text-gray-600 text-sm">
-                  Order No: {selected.invoiceSource || "N/A"}
+                <p className="text-gray-600">
+                  Order No:{" "}
+                  <span className="font-semibold">
+                    {selected.invoiceSource || "N/A"}
+                  </span>
                 </p>
               </div>
               <div className="text-right">
@@ -57,8 +61,12 @@ const SelectedItemModal = ({
               </div>
             </div>
             <div className="flex gap-4 text-sm text-gray-600">
-              <span>Payment Method: {selected.paymentMethod}</span>
-              <span>Transaction ID: {selected.transactionId}</span>
+              {selected.paymentMethod && (
+                <span>Payment Method: {selected.paymentMethod}</span>
+              )}
+              {selected.transactionId && (
+                <span>Transaction ID: {selected.transactionId}</span>
+              )}
             </div>
           </div>
 
@@ -67,8 +75,8 @@ const SelectedItemModal = ({
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <Thead text="Items" className="px-4 py-3 text-left" />
-                  <Thead text="Qty(pcs)" className="px-4 py-3 text-center" />
+                  <Thead text="Items" className="px-4 py-3" />
+                  <Thead text="Quantity" className="px-4 py-3 text-center" />
                   <Thead text="Price" className="px-4 py-3 text-right" />
                 </tr>
               </thead>
@@ -105,7 +113,7 @@ const SelectedItemModal = ({
               </div>
               <div className="flex justify-between text-xl font-semibold border-t py-3">
                 <span>Total</span>
-                <span>₦{addCommasToNumber(selected.totalSum)}</span>
+                <span>{addCommasToNumber(selected.totalSum)}</span>
               </div>
             </div>
           </div>

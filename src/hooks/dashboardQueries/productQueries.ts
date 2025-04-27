@@ -133,7 +133,7 @@ function useProductQuesries() {
     },
   });
   const categories = useQuery({
-    queryKey: ["allCategories", auth?.merchant],
+    queryKey: ["allProductCategories", auth?.merchant],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.products.CATEGORY(auth?.merchant)
@@ -146,7 +146,7 @@ function useProductQuesries() {
     const queryKeysToInvalidate = [
       ["allProducts"],
       ["singleMerchantProduct", auth?.merchant],
-      ["allCategories", auth?.merchant],
+      ["allProductCategories", auth?.merchant],
     ];
     queryKeysToInvalidate.forEach((key) => {
       queryClient.invalidateQueries({ queryKey: key });

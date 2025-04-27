@@ -14,11 +14,11 @@ const Thead = ({
     <th
       scope="col"
       className={classNames(
-        "text-left font-medium py-4 px-3 text-sm first-of-type:pl-6 capitalize text-black",
+        "font-medium py-4 px-3 text-sm first-of-type:pl-6 capitalize text-black text-left",
         className ?? ""
       )}
     >
-      <div className="w-fit">{text ?? children}</div>
+      {text ?? children}
     </th>
   );
 };

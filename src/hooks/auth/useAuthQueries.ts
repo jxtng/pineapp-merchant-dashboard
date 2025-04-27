@@ -278,9 +278,7 @@ function getRedirectUrl(type: string, staff_role?: string): string {
     return "/merchant";
   } else if (type === "staff" && staff_role === "admin") {
     return "/admin";
-  } else if (type === "super") {
-    return "/home";
-  } else {
-    return "/";
   }
+
+  return "/";
 }

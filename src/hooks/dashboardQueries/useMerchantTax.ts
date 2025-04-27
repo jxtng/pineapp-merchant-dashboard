@@ -49,27 +49,6 @@ export const useListMerchantTaxes = (
   });
 };
 
-export const useGetMerchantTax = (page: number = 1, query: string = "") => {
-  const auth: any = useAtomValue(authAtom);
-
-  return useQuery({
-    queryKey: ["allInventories", auth?.merchant, page, query],
-    queryFn: async () => {
-      const params: any = {
-        page,
-      };
-      if (query) {
-        params.query = query;
-      }
-      const response = await api.get(
-        APIEndpoints.superAdmin.MERCHANTS_TAX(auth?.merchant),
-        { params }
-      );
-      return response.data;
-    },
-  });
-};
-
 export const useGetMerchantTaxSummary = () => {
   const auth: any = useAtomValue(authAtom);
 
@@ -77,7 +56,7 @@ export const useGetMerchantTaxSummary = () => {
     queryKey: ["merchant tax summary", auth?.merchant],
     queryFn: async () => {
       const response = await api.get(
-        APIEndpoints.superAdmin.MERCHANT_TAX_SUMMARY(auth?.merchant)
+        APIEndpoints.taxes.MERCHANT_TAX_SUMMARY(auth?.merchant)
       );
       return response.data;
     },
@@ -182,19 +161,4 @@ export const useGetMerchantTaxSummary = () => {
   ];
 
   return { purchaseCardData, taxSummary };
-};
-
-export const useMerchantTaxMutations = () => {
-  const auth: any = useAtomValue(authAtom);
-
-  const payTax = useMutation({
-    mutationFn: async ({ tax_id }: any) => {
-      const response = await api.get(
-        `${APIEndpoints.superAdmin.MERCHANTS_TAX(auth?.merchant)}/${tax_id}/pay`
-      );
-      return response.data;
-    },
-  });
-
-  return { payTax };
 };

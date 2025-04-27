@@ -1,7 +1,7 @@
-import { CgDanger } from 'react-icons/cg';
-import Modal from './modal';
-import { PrimaryButton } from '../button/button';
-import Spinner from '../spinner';
+import { CgDanger } from "react-icons/cg";
+import Modal from "./modal";
+import { PrimaryButton } from "../button/button";
+import Spinner from "../spinner";
 
 const DeleteModal = ({
   isOpen,
@@ -20,10 +20,10 @@ const DeleteModal = ({
 }) => {
   return (
     <Modal isOpen={isOpen} onClose={handleClose} className="max-w-lg">
-      <CgDanger size={'2x'} className="w-12 h-12 mx-auto text-red-500" />
+      <CgDanger size={"2x"} className="w-12 h-12 mx-auto text-red-500" />
       <div className="min-h-[20vh] grid place-items-center">
-        <p>
-          Are you sure you want to delete{' '}
+        <p className="text-center">
+          Are you sure you want to delete{" "}
           <span className="text-[#008B4D] font-medium">{selected?.name}</span>?
         </p>
         <div className="flex gap-4 max-sm:flex-col max-sm:mt-5">
@@ -35,7 +35,7 @@ const DeleteModal = ({
             variant="red"
             disabled={isLoading}
           >
-            {isLoading ? <Spinner /> : 'Yes, Delete'}
+            {isLoading ? <Spinner /> : "Yes, Delete"}
           </PrimaryButton>
         </div>
       </div>
