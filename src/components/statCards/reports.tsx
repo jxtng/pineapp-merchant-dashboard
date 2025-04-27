@@ -1,12 +1,10 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { GridLinesChart } from "../charts/lines/lines";
 import CustomPieChart from "../charts/pies/chart";
 import { PrimaryInput } from "../inputs/input";
 import Table from "../table/Table";
 import { useGetAllReservations } from "@/src/hooks/dashboardQueries/reservationQueries";
-import useDebounce from "@/src/hooks/useDebounce";
-import { Reservation } from "@/src/types/reservation";
 import {
   calculateReservationStatusCounts,
   formatCurrency,
@@ -19,14 +17,8 @@ import Empty from "../Empty";
 
 export const ReservationReports = () => {
   const [searchInput, setSearchInput] = useState("");
-  const debouncedSearch = useDebounce(searchInput, 500);
   const [currentPage, setCurrentPage] = useState(1);
-  const { data, isLoading, isError } = useGetAllReservations(
-    currentPage,
-    debouncedSearch
-  );
-
-  console.log("reservation data", data);
+  const { data, isLoading, isError } = useGetAllReservations(currentPage);
 
   // Calculate reservation status counts for pie chart
   const statusCounts = useMemo(() => {
@@ -43,7 +35,6 @@ export const ReservationReports = () => {
   // Handle search input change
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchInput(e.target.value);
-    setCurrentPage(1); // Reset to first page on new search
   };
 
   return (
@@ -90,7 +81,7 @@ export const ReservationReports = () => {
       </div>
       <div className="mt-8 w-full">
         <PrimaryInput
-          bg="bg-[#FFFFF0] border-[#008B4D]/[26%]"
+          bg="bg-green-50/50 border-[#008B4D]/[26%]"
           name="search"
           type="search"
           placeholder="Search for reservation id, customer name, phone number or date"
@@ -107,6 +98,7 @@ export const ReservationReports = () => {
             reservations={data?.reservations}
             isLoading={isLoading}
             isError={isError}
+            searchQuery={searchInput}
           />
         )}
       </div>
@@ -118,14 +110,34 @@ const ReportTable = ({
   reservations,
   isLoading,
   isError,
+  searchQuery,
 }: {
   reservations?: any[];
   isLoading?: boolean;
   isError?: boolean;
+  searchQuery?: string;
 }) => {
   const handleRowSelect = (selectedRows: any[]) => {
     console.log("Selected rows:", selectedRows);
   };
+
+  const filteredData = useMemo(() => {
+    if (!reservations || !searchQuery) return reservations;
+
+    return reservations.filter((reservation) => {
+      const searchStr = searchQuery.toLowerCase();
+      return (
+        reservation._id?.toLowerCase().includes(searchStr) ||
+        reservation.customer_details?.full_name
+          ?.toLowerCase()
+          .includes(searchStr) ||
+        reservation.customer_details?.phone_number
+          ?.toLowerCase()
+          .includes(searchStr) ||
+        reservation.status?.toLowerCase().includes(searchStr)
+      );
+    });
+  }, [reservations, searchQuery]);
 
   if (isLoading) {
     return (
@@ -148,13 +160,13 @@ const ReportTable = ({
     return (
       <Empty
         title="No reservations found"
-        description="There are no reservations to display at the moment."
+        description="There are no reservations to display."
       />
     );
   }
 
   // Transform API data to match table format
-  const tableData = reservations.map((reservation) => ({
+  const tableData = filteredData?.map((reservation) => ({
     reservation__id: reservation._id?.slice(0, 8) || "-",
     customer_name: reservation.customer_details?.full_name || "-",
     phoneNumber: reservation.customer_details?.phone_number || "-",
@@ -170,7 +182,7 @@ const ReportTable = ({
       <Table
         headerClasses={"bg-transparent border-none text-black"}
         columns={reservation_theader}
-        data={tableData}
+        data={tableData || []}
         handleRowSelect={handleRowSelect}
       />
     </div>
@@ -194,7 +206,7 @@ const reservation_theader = [
     Cell: (row: any) => (
       <div className=" ">
         <p className="text-sm font-light text-[#008B4D]">Customer Name</p>
-        <p className="text-base font-light">{row.phoneNumber}</p>
+        <p className="text-base font-light">{row.customer_name}</p>
       </div>
     ),
   },
@@ -204,7 +216,7 @@ const reservation_theader = [
     Cell: (row: any) => (
       <div className=" ">
         <p className="text-sm font-light text-[#008B4D]">Phone Number</p>
-        <p className="text-base font-light">{row.customer_name}</p>
+        <p className="text-base font-light">{row.phoneNumber}</p>
       </div>
     ),
   },
@@ -249,105 +261,3 @@ const reservation_theader = [
     ),
   },
 ];
-
-export const RevenueReports = () => {
-  const [linkName, setLinkName] = useState("Confirmed");
-  const chartType = ["Confirmed", "Awaited", "Cancelled", "Failed"];
-  return (
-    <div>
-      <div className="w-full flex justify-between gap-6">
-        <div className="flex flex-col p-4  flex-1 h-[381px] rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
-          <p className="text-[25px] font-[500] leading-[25.6px] whitespace-nowrap text-[#6E4C31] font-manrope">
-            Total Reservation
-          </p>
-          <CustomPieChart />
-        </div>
-        <div className="flex flex-col p-4 w-full h-[381px]  flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
-          <div className="flex flex-wrap gap-3  w-auto whitespace-nowrap">
-            {chartType?.map((chart: string, index) => (
-              <button
-                type="button"
-                className={`font-[500]  text-[16px] leading-[24px] ${
-                  linkName === chart
-                    ? "border-b-[1px] px-4 pb-[4px]  rounded-[10px]  shadow-sm border-[#008B4D] text-[#008B4D]"
-                    : ""
-                }`}
-                key={index}
-                onClick={() => setLinkName(chart)}
-              >
-                {chart}
-              </button>
-            ))}
-          </div>
-
-          <GridLinesChart height={320} />
-        </div>
-      </div>
-      <div className="mt-8 w-full">
-        <PrimaryInput
-          bg="bg-[#FFFFF0] border-[#008B4D]/[26%]"
-          name="search"
-          type="search"
-          placeholder="Search for reservation id, customer name, phone number or date"
-        />
-
-        <ReportTable />
-      </div>
-    </div>
-  );
-};
-
-export const StaffReports = () => {
-  const [linkName, setLinkName] = useState("Prsenr");
-  const chartType = ["Prsenr", "Absent", "Half Time", "On Leave"];
-  return (
-    <div>
-      <div className="w-full flex justify-between gap-6">
-        <div className="flex flex-col p-4  flex-1 h-[381px] rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
-          <p className="text-[25px] font-[500] leading-[25.6px] whitespace-nowrap text-[#6E4C31] font-manrope">
-            Total Reservation
-          </p>
-          <CustomPieChart />
-        </div>
-        <div className="flex flex-col p-4 w-full h-[381px]  flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
-          <div className="flex flex-wrap gap-3  w-auto whitespace-nowrap">
-            {chartType?.map((chart: string, index) => (
-              <button
-                className={`font-[500]  text-[16px] leading-[24px] ${
-                  linkName === chart
-                    ? "border-b-[1px] px-4 pb-[4px]  rounded-[10px]  shadow-sm border-[#008B4D] text-[#008B4D]"
-                    : ""
-                }`}
-                key={index}
-                onClick={() => setLinkName(chart)}
-              >
-                {chart}
-              </button>
-            ))}
-          </div>
-
-          <GridLinesChart height={320} />
-        </div>
-      </div>
-      <div className="mt-8 w-full">
-        <PrimaryInput
-          bg="bg-[#FFFFF0] border-[#008B4D]/[26%]"
-          name="search"
-          type="search"
-          placeholder="Search"
-        />
-        {/* {reservation_.map((items, i) => ( */}
-        <ReportTable
-        // borderColor={
-        //   i % 2 === 0
-        //     ? " border-b-[1px] border-[#F99C32]/[40%] bg-[#F99C32]/[4%]"
-        //     : "border-b-[1px] bg-[#008B4D]/[4%] border-[#008B4D]/[40%]  "
-        // }
-        // {...items}
-        // key={i}
-        />
-        {/* ))} */}
-      </div>
-    </div>
-  );
-};

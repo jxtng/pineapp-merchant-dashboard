@@ -4,6 +4,8 @@ import { useState } from "react";
 import { FaPen } from "react-icons/fa";
 import { HiTrash } from "react-icons/hi2";
 import { TbHomeCheck, TbHomeX } from "react-icons/tb";
+import { useSetAtom } from "jotai";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 
 import Table from "@/src/components/table/Table";
 
@@ -16,6 +18,7 @@ import ActionDropdown from "../dropdown/actionDropdown";
 import toast from "react-hot-toast";
 
 function StockManager() {
+  const setOpenSideBar = useSetAtom(sidebarOptionAtom);
   // State hooks
   const [page, setPage] = useState(0);
   const [filterOption, setFilterOption] = useState("All");
@@ -23,6 +26,7 @@ function StockManager() {
   const [deletingInventory, setDeletingInventory] = useState(null);
   const [selected, setSelected] = useState<any | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
+  const [isOpen, setIsopen] = useState(false);
 
   // Fetching inventory data
   const allInventories = useGetInventories(page + 1);
@@ -35,7 +39,9 @@ function StockManager() {
     const matchesStatus =
       filterOption === "All" ||
       filterOption === "" ||
-      (filterOption === "available" && list.availability) ||
+      (filterOption === "available" &&
+        list.inventory > 10 &&
+        list.availability) ||
       (filterOption === "lowStock" &&
         list.inventory <= 10 &&
         list.inventory > 0) ||
@@ -43,10 +49,9 @@ function StockManager() {
       list.category.some((cat: any) => cat.name === filterOption);
 
     const matchesSearch =
+      searchKeyword === "" ||
       list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list?.order?.some((order: any) =>
-        order.item.toLowerCase().includes(searchKeyword.toLowerCase())
-      );
+      list?.description?.toLowerCase().includes(searchKeyword.toLowerCase());
 
     return matchesStatus && matchesSearch;
   });
@@ -67,12 +72,13 @@ function StockManager() {
             width={28}
             height={28}
             alt=""
+            className="rounded-md object-cover"
           />
         </div>
       ),
     },
     {
-      Header: "Product Name",
+      Header: "Product Details",
       accessor: "product_Name",
       Cell: (row: any) => (
         <div className="space-y-2">
@@ -87,7 +93,7 @@ function StockManager() {
       Header: "Item ID",
       accessor: "id",
       Cell: (row: any) => (
-        <p className="truncate max-w-16 inline-block">#{row._id}</p>
+        <p className="truncate max-w-16 inline-block">{row._id}</p>
       ),
     },
     {
@@ -116,7 +122,7 @@ function StockManager() {
       Header: "Expected Revenue",
       accessor: "revenue",
       Cell: (row: any) => (
-        <p className="font-normal">#{row.expected_revenue}</p>
+        <p className="font-normal">₦{row.expected_revenue.toLocaleString()}</p>
       ),
     },
     {
@@ -126,7 +132,7 @@ function StockManager() {
         <>
           {row.inventory === 0 ? (
             <p className="text-red-500 font-normal">Out of Stock</p>
-          ) : row.inventory < 10 ? (
+          ) : row.inventory <= 10 ? (
             <p className="text-[#FF7043] font-normal">Low Stock</p>
           ) : (
             <p
@@ -141,18 +147,19 @@ function StockManager() {
       ),
     },
     {
-      Header: "",
+      Header: "Actions",
       accessor: "action",
       Cell: (row: any) => (
         <ActionDropdown
           options={[
-            // {
-            //   label: "Edit Product Item",
-            //   icon: <FaPen />,
-            //   onClick: () => {
-            //     setSelected(row);
-            //   },
-            // },
+            {
+              label: "Edit Product Item",
+              icon: <FaPen />,
+              onClick: () => {
+                setSelected(row);
+                setOpenSideBar(true);
+              },
+            },
             {
               label: row.availability ? "Deactivate" : "Activate",
               icon: row.availability ? (
@@ -162,7 +169,6 @@ function StockManager() {
               ),
               onClick: () => {
                 setInventory_id(row._id);
-
                 const updatedInventory = {
                   ...row,
                   id: row._id,
@@ -172,7 +178,14 @@ function StockManager() {
 
                 updateInventory.mutate(updatedInventory, {
                   onSuccess: () => {
-                    toast.success("Product item updated successfully");
+                    toast.success(
+                      `Product ${
+                        row.availability ? "deactivated" : "activated"
+                      } successfully`
+                    );
+                  },
+                  onError: (error) => {
+                    toast.error("Failed to update product status");
                   },
                 });
               },
@@ -186,12 +199,24 @@ function StockManager() {
                   <HiTrash className="text-red-500" />
                 ),
               onClick: () => {
-                setDeletingInventory(row._id);
-                deleteInventory.mutate(row._id, {
-                  onSettled: () => {
-                    setDeletingInventory(null);
-                  },
-                });
+                if (
+                  window.confirm(
+                    "Are you sure you want to delete this product?"
+                  )
+                ) {
+                  setDeletingInventory(row._id);
+                  deleteInventory.mutate(row._id, {
+                    onSuccess: () => {
+                      toast.success("Product deleted successfully");
+                    },
+                    onError: () => {
+                      toast.error("Failed to delete product");
+                    },
+                    onSettled: () => {
+                      setDeletingInventory(null);
+                    },
+                  });
+                }
               },
             },
           ]}

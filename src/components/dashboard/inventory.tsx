@@ -8,14 +8,18 @@ import useInventoryQueries, {
 import Image from "next/image";
 import { useState } from "react";
 import { useSetAtom } from "jotai";
-import { FaPen, FaTrash } from "react-icons/fa";
+import { FaPen } from "react-icons/fa";
+import { HiTrash } from "react-icons/hi2";
+import { TbHomeCheck, TbHomeX } from "react-icons/tb";
+import ActionDropdown from "../dropdown/actionDropdown";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 
 import DeleteModal from "../modals/DeleteModal";
 import { StockMangerLayout } from "../layouts/stockManagerLayout";
 
 function Inventory() {
-  const { deleteInventory } = useInventoryQueries();
+  const { deleteInventory, updateInventory, setInventory_id } =
+    useInventoryQueries();
   const setOpenSideBar = useSetAtom(sidebarOptionAtom);
 
   const [page, setPage] = useState(0);
@@ -32,16 +36,19 @@ function Inventory() {
     const matchesStatus =
       filterOption === "All" ||
       filterOption === "" ||
-      list.availability === filterOption;
-    Boolean(
-      list.category.find((item: any) => item.name.includes(filterOption))
-    );
+      (filterOption === "available" &&
+        list.inventory > 10 &&
+        list.availability) ||
+      (filterOption === "lowStock" &&
+        list.inventory <= 10 &&
+        list.inventory > 0) ||
+      (filterOption === "outOfStock" && list.inventory === 0) ||
+      list.category.some((cat: any) => cat.name === filterOption);
 
     const matchesSearch =
+      searchKeyword === "" ||
       list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      list?.order?.some((item: any) =>
-        item.item.toLowerCase().includes(searchKeyword.toLowerCase())
-      );
+      list?.description?.toLowerCase().includes(searchKeyword.toLowerCase());
 
     return matchesStatus && matchesSearch;
   });
@@ -53,21 +60,25 @@ function Inventory() {
       Cell: (row: any) => {
         return (
           <Image
-            src={row.image}
+            src={
+              row?.image && row.image !== ""
+                ? row.image
+                : "/images/shopping-bag.png"
+            }
             alt="Profile"
             width={27}
             height={27}
-            className="object-cover "
+            className="object-cover rounded-md"
           />
         );
       },
     },
     {
-      Header: "Product Name",
+      Header: "Product Details",
       accessor: "name",
       Cell: (row: any) => (
         <>
-          <p className=" font-[700] ">{row.name}</p>
+          <p className=" font-[600] ">{row.name}</p>
           <p className=" font-[300] ">{row.description}</p>
         </>
       ),
@@ -75,21 +86,19 @@ function Inventory() {
     {
       Header: "Item Id",
       accessor: "id",
-      Cell: (row: any) => (
-        <p className="truncate max-w-16 inline-block font-[400]">#{row._id}</p>
-      ),
+      Cell: (row: any) => <p>{row._id}</p>,
     },
     {
       Header: "Stock",
       accessor: "",
-      Cell: (row: any) => <p className=" font-[400] ">{row.stock} In Stock</p>,
+      Cell: (row: any) => <p className=" font-[400] ">{row.inventory}</p>,
     },
     {
       Header: "Category",
       accessor: "category",
       Cell: (row: any) => (
         <p className=" font-[400] ">
-          {row?.category?.map((item: any) => item.name)?.join(", ")}
+          {row?.category?.map((item: any) => item.name)?.join(", ") || "None"}
         </p>
       ),
     },
@@ -98,7 +107,7 @@ function Inventory() {
       Header: "Expected Revenue",
       accessor: "expected_revenue",
       Cell: (row: any) => (
-        <p className=" font-[400]">#{row.expected_revenue}</p>
+        <p className=" font-[400]">₦{row.expected_revenue.toLocaleString()}</p>
       ),
     },
     {
@@ -106,43 +115,68 @@ function Inventory() {
       accessor: "availability",
       Cell: (row: any) => (
         <>
-          {row.availability ? (
-            <p className=" text-[#008B4D] font-[400] ">In Stock</p>
+          {row.inventory === 0 ? (
+            <p className="text-red-500 font-[400]">Out of Stock</p>
+          ) : row.inventory <= 10 ? (
+            <p className="text-[#FF7043] font-[400]">Low Stock</p>
           ) : (
-            <p className=" text-red-500 font-[400] ">Out of Stock</p>
+            <p
+              className={`font-[400] ${
+                row.availability ? "text-[#008B4D]" : "text-red-500"
+              }`}
+            >
+              {row.availability ? "In Stock" : "Unavailable"}
+            </p>
           )}{" "}
         </>
       ),
     },
     {
-      Header: "",
+      Header: "Actions",
       accessor: "action",
       Cell: (row: any) => (
-        <div className="flex gap-4">
-          <button
-            type="button"
-            title="Edit"
-            onClick={() => {
-              setSelected(row);
-              setOpenSideBar(true);
-            }}
-          >
-            <FaPen />
-          </button>
-          <button
-            type="button"
-            title="Delete"
-            onClick={() => {
-              setSelected(row);
-              setIsopen(true);
-            }}
-          >
-            <FaTrash color="#E70000" />
-          </button>
-        </div>
+        <ActionDropdown
+          options={[
+            {
+              label: "Edit Product Item",
+              icon: <FaPen />,
+              onClick: () => {
+                setSelected(row);
+                setOpenSideBar(true);
+              },
+            },
+            {
+              label: row.availability ? "Deactivate" : "Activate",
+              icon: row.availability ? (
+                <TbHomeX className="text-red-500" />
+              ) : (
+                <TbHomeCheck className="text-[#008B4D]" />
+              ),
+              onClick: () => {
+                setInventory_id(row._id);
+                const updatedInventory = {
+                  ...row,
+                  id: row._id,
+                  category: row.category.map((cat: any) => cat._id),
+                  availability: !row.availability,
+                };
+                updateInventory.mutate(updatedInventory);
+              },
+            },
+            {
+              label: "Delete Product Item",
+              icon: <HiTrash className="text-red-500" />,
+              onClick: () => {
+                setSelected(row);
+                setIsopen(true);
+              },
+            },
+          ]}
+        />
       ),
     },
   ];
+
   const handleRowSelect = (selectedRows: any[]) => {
     // console.log("Selected rows:", selectedRows);
   };

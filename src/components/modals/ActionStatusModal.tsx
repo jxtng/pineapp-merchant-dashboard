@@ -1,15 +1,19 @@
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
-import { BsThreeDotsVertical } from "react-icons/bs";
+import { FaPen } from "react-icons/fa6";
+import { FaCheck } from "react-icons/fa";
+import { useState } from "react";
 
 export default function ActionsStatusModal({
   order_id,
   active,
   onClick,
+  currentStatus,
 }: {
   active: boolean;
   order_id: string;
   onClick?: (x: string) => void;
+  currentStatus?: string;
 }) {
   const options = [
     {
@@ -24,9 +28,19 @@ export default function ActionsStatusModal({
       label: "Cancelled",
       name: "CANCELED",
     },
+    {
+      label: "Closed",
+      name: "CLOSED",
+    },
+    // no paid option in the list because it's updated from the backend
   ];
+
   const { updateOrder } = useOrderQueries();
+  const [isOpen, setIsOpen] = useState(false);
+
   const updateOrderStatus = (status: string) => {
+    if (status === currentStatus) return;
+
     const values = {
       status,
       order_id,
@@ -34,6 +48,7 @@ export default function ActionsStatusModal({
 
     try {
       updateOrder.mutate(values);
+      setIsOpen(false);
     } catch (error) {
       console.error("Error updating order status:", error);
     }
@@ -41,28 +56,40 @@ export default function ActionsStatusModal({
 
   return (
     <Menu>
-      <MenuButton className="h-[1.375rem] w-[1.375rem] text-black">
-        <BsThreeDotsVertical />
+      <MenuButton
+        className="h-[1.375rem] w-[1.375rem] text-black hover:text-mid-green transition-colors duration-200"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <FaPen className="size-3.5" />
       </MenuButton>
       <MenuItems
         anchor="bottom"
         transition
-        className="origin-top transition duration-200 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 bg-white rounded-lg px-4 py-3 space-y-3 min-w-[13.4375rem] pb-[1.375rem]"
+        className="origin-top transition duration-200 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 bg-white rounded-lg px-2 py-1 shadow-lg space-y-3 min-w-[13.4375rem]"
       >
-        {options?.map((option) => (
-          <MenuItem
-            key={option.name}
-            as={"button"}
-            className={
-              "flex gap-1 py-1 items-center text-sm border-b-[1.5px] border-[#008B4D17] w-full"
-            }
-            onClick={() => updateOrderStatus(option.name)}
-          >
-            <span className="block data-[focus]:bg-blue-100">
-              {option.label}
-            </span>
-          </MenuItem>
-        ))}
+        <div className="py-2">
+          {options?.map((option) => {
+            const isCurrentStatus = currentStatus === option.name;
+            return (
+              <MenuItem
+                key={option.name}
+                as="button"
+                disabled={isCurrentStatus}
+                className={`flex items-center justify-between w-full px-4 py-2 text-sm text-left rounded-lg ${
+                  isCurrentStatus
+                    ? "bg-gray-50 text-gray-500 cursor-not-allowed"
+                    : "text-gray-700 hover:bg-green-50/50 hover:text-mid-green"
+                } transition-colors duration-200`}
+                onClick={() => updateOrderStatus(option.name)}
+              >
+                <span>{option.label}</span>
+                {isCurrentStatus && (
+                  <FaCheck className="size-3.5 text-mid-green" />
+                )}
+              </MenuItem>
+            );
+          })}
+        </div>
       </MenuItems>
     </Menu>
   );

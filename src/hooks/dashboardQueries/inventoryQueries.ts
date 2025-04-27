@@ -66,7 +66,9 @@ function useInventoryQueries() {
       notify(error.message, { type: "error" });
     },
     onSuccess: (data: InventoryQueryTypes["inventory"]["response"]) => {
-      notify(data.message, { type: "success" });
+      notify(data.message || "Product updated successfully", {
+        type: "success",
+      });
       invalidateQueries();
     },
   });
@@ -132,7 +134,7 @@ function useInventoryQueries() {
   });
 
   const allCategories = useQuery({
-    queryKey: ["allCategories", auth?.merchant],
+    queryKey: ["allInventoryCategories", auth?.merchant],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.inventory.CATEGORY(auth?.merchant)
@@ -182,7 +184,7 @@ function useInventoryQueries() {
   const invalidateQueries = () => {
     const queryKeysToInvalidate = [
       ["allInventories"],
-      ["allCategories"],
+      ["allInventoryCategories", auth?.merchant],
       ["singleMerchantProduct", auth?.merchant],
       ["inventorySummary", auth?.merchant],
     ];

@@ -62,17 +62,13 @@ const AuthLayout = ({
             <span className="text-white font-manrope">Welcome to the</span>
 
             <h1 className="text-[#FFD235] font-bold capitalize">
-              {role === "super"
-                ? "ESIRS Dashboard"
-                : name
-                ? `${name} Platform`
-                : "Business Owner Onboarding Platform"}
+              {name ? `${name} Platform` : "Business Owner Onboarding Platform"}
             </h1>
 
             <p className="text-xl xl:text-2xl text-[#FAFBFF] mt-6 max-w-xl mx-auto font-normal">
-              {role === "super"
-                ? "Onboard and track all businesses in Profile and generate necessary data to track sales activities"
-                : "Onboard and manage your businesses across your locality. Create profiles and generate essential data to monitor sales activities effortlessly"}
+              Onboard and manage your businesses across your locality. Create
+              profiles and generate essential data to monitor sales activities
+              effortlessly
             </p>
           </div>
 
@@ -103,15 +99,15 @@ const AuthLayout = ({
           >
             <Link href={"/"}>
               <div className="items-center justify-center flex flex-col w-full">
-                {role !== "super" && name ? (
+                {name ? (
                   <span className="text-lg font-extrabold uppercase font-poppins lg:text-xl">
                     {name}
                   </span>
                 ) : (
                   <Image
                     className="flex max-w-60 w-auto object-contain"
-                    src={role === "super" ? esirsLogo : logo}
-                    alt={role === "super" ? "ESIRS" : "Pine Business Grow"}
+                    src={logo}
+                    alt={"Pine Business Grow"}
                   />
                 )}
               </div>

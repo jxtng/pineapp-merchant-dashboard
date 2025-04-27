@@ -28,7 +28,7 @@ export const PrimarySelection: React.FC<SelectProps> = ({
     ${variant === "plain" ? "w-full h-[56px] border-gray bg-white" : ""}
     ${
       variant === "coloured"
-        ? "w-full lg:w-[610px] h-[48px] h-auto bg-mid-green/10"
+        ? "w-full lg:w-[610px] h-[48px] h-auto bg-green-50/50"
         : ""
     }
   `;

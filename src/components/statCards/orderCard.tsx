@@ -1,4 +1,4 @@
-import thumb from "@/src/assets/dashboardIcons/thumb.svg";
+import { PrimaryInput } from "../inputs/input";
 import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { authAtom } from "@/src/store/authAtoms";
@@ -16,18 +16,16 @@ import { FaPen } from "react-icons/fa";
 import ActionsStatusModal from "../modals/ActionStatusModal";
 import DeleteModal from "../modals/DeleteModal";
 import Spinner from "../spinner";
-import { stIcons } from "@/src/assets/icons";
-import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
 import { HiTrash } from "react-icons/hi2";
-import { Input } from "@mui/material";
 import { PrimaryButton } from "../button/button";
 import Modal, { useModal } from "../modals/modal";
 import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "../modals/PaymentConfirmationModal";
 import { SuccessfulPaymentModal } from "../modals/successfulPaymentModal";
+import { FaClipboardList } from "react-icons/fa";
+import { FaTruckMoving } from "react-icons/fa6";
 
-// "PENDING" | "PAID" | "READY" | "COMPLETED" | "CANCELED";
 type OrderItems = {
   item: string;
   qty: number;
@@ -46,14 +44,18 @@ type OrderCardProps = {
   number: number;
   date: string;
   payment_status: string;
+  customer_notes?: string;
+  internal_notes?: string;
+  is_takeout?: boolean;
 };
 
 const OrderCard = (props: OrderCardProps) => {
   const { deleteOrder } = useOrderQueries();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [showInstructions, setShowInstructions] = useState(false);
 
   return (
-    <div className="p-4 w-full max-w-[381px] font-manrope bg-[#008B4D]/[4%] border border-[#008B4D] rounded-lg flex flex-col gap-4">
+    <div className="p-4 w-full max-w-[381px] h-full font-manrope bg-[#008B4D]/[4%] border border-[#008B4D] rounded-lg flex flex-col justify-between gap-4">
       <CardHeader
         number={props.number}
         name={props.customer_name}
@@ -66,6 +68,18 @@ const OrderCard = (props: OrderCardProps) => {
         sub_total={props.sub_total}
         tax={props.tax}
       />
+
+      {(props.customer_notes || props.internal_notes || props.is_takeout) && (
+        <button
+          type="button"
+          onClick={() => setShowInstructions(true)}
+          className="flex items-center justify-center gap-2 text-[#008B4D] hover:text-[#006B3D] transition-colors w-full mt-4"
+        >
+          <FaClipboardList size={16} />
+          <span className="text-sm font-medium">Read Order Instructions</span>
+        </button>
+      )}
+
       {props?.status?.toLowerCase() !== "completed" && (
         <div className="flex items-center gap-3">
           <button
@@ -76,16 +90,20 @@ const OrderCard = (props: OrderCardProps) => {
           >
             <HiTrash className="text-[#E70000] size-5" />
           </button>
-          <button
+          <PrimaryButton
             disabled={props.payment_status === "COMPLETED"}
             onClick={() => {
               props.onSidebarOpen(<PayTicket orderItems={props} />, "Payment");
             }}
             type="button"
-            className="flex items-center justify-center h-11 flex-1 text-green border border-green hover:bg-green/5 transition-colors rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+            variant={
+              props.payment_status === "COMPLETED" ? "transparent" : "mid-green"
+            }
           >
-            {props.payment_status === "COMPLETED" ? "Paid" : "Pay Bill"}
-          </button>
+            {props.payment_status === "COMPLETED"
+              ? "Payment Confirmed"
+              : "Make Payment"}
+          </PrimaryButton>
         </div>
       )}
 
@@ -103,6 +121,50 @@ const OrderCard = (props: OrderCardProps) => {
           isLoading={deleteOrder.isPending}
         />
       </Modal>
+
+      <Modal
+        isOpen={showInstructions}
+        onClose={() => setShowInstructions(false)}
+        className="max-w-lg"
+      >
+        <h3 className="text-lg font-semibold mb-4">Order Instructions</h3>
+        <div className="space-y-4">
+          {props.is_takeout && (
+            <div className="flex items-center gap-2 text-mid-green">
+              <FaTruckMoving size={16} />
+              <span className="text-sm font-medium">Takeout Order</span>
+            </div>
+          )}
+          {props.customer_notes && (
+            <div>
+              <h4 className="text-sm font-medium text-gray-600 mb-1">
+                Customer Notes
+              </h4>
+              <p className="text-sm text-gray-700 bg-gray-50 p-3 rounded">
+                {props.customer_notes}
+              </p>
+            </div>
+          )}
+          {props.internal_notes && (
+            <div>
+              <h4 className="text-sm font-medium text-gray-600 mb-1">
+                Internal Notes
+              </h4>
+              <p className="text-sm text-gray-700 bg-gray-50 p-3 rounded">
+                {props.internal_notes}
+              </p>
+            </div>
+          )}
+        </div>
+        <div className="mt-6 flex justify-end">
+          <button
+            onClick={() => setShowInstructions(false)}
+            className="text-mid-green hover:text-[#006B3D] font-medium"
+          >
+            Close
+          </button>
+        </div>
+      </Modal>
     </div>
   );
 };
@@ -115,7 +177,8 @@ const CardHeader: React.FC<{
   number: number;
   order_id: string;
   date: string;
-}> = ({ status, name, number, order_id, date }) => {
+  customer_name?: string;
+}> = ({ status, name, number, order_id, date, customer_name }) => {
   const getStatusColor = (status: string = "") => {
     switch (status.toUpperCase()) {
       case "READY":
@@ -126,23 +189,12 @@ const CardHeader: React.FC<{
         return "bg-red-100 text-red-800";
       case "COMPLETED":
         return "bg-[#B2E8FF] text-blue-800";
+      case "CLOSED":
+        return "bg-gray-200 text-gray-800";
+      case "PAID":
+        return "bg-[#95F699] text-green-800";
       default:
         return "bg-gray-100 text-gray-800";
-    }
-  };
-
-  const getStatusText = (status: string = "") => {
-    switch (status.toUpperCase()) {
-      case "READY":
-        return "Ready to serve";
-      case "PENDING":
-        return "Being prepared";
-      case "CANCELED":
-        return "Order canceled";
-      case "COMPLETED":
-        return "Order completed";
-      default:
-        return "Status unknown";
     }
   };
 
@@ -150,24 +202,25 @@ const CardHeader: React.FC<{
     <div className="flex flex-col w-full">
       <div className="flex flex-row items start justify-between w-full">
         <div className="flex gap-2 flex-row items-start flex-1 w-full">
-          <div className="lg:w-[60px] h-[40px] w-[40px] lg:h-[60px] items-center justify-center flex bg-green rounded-[5px]">
-            <p className="lg:text-[25px] text-[20px] leading-[30px] lg:leading-[37.5px] text-center text-white font-[500]">
-              {number + 1}
+          <div className="lg:w-[55px] h-[40px] w-[40px] lg:h-[55px] items-center justify-center flex bg-mid-green rounded-[5px]">
+            <p className="lg:text-2xl text-xl text-center text-white font-[500]">
+              {number + 1}.
             </p>
           </div>
-          <div className="flex flex-col">
+          <div className="flex flex-col gap-2">
             <p className="font-[500] text-[16px] leading-[24px] text-[#333333] capitalize">
-              {name?.toLowerCase()}
+              {(name?.toLowerCase() || customer_name?.toLowerCase()) ??
+                "No name provided"}
             </p>
             <p className="font-[300] text-[12px] text-[#333333] leading-[18px]">
-              Order Id {order_id}
+              ID: {order_id ?? "No ID"}
             </p>
           </div>
         </div>
-        <div className="flex flex-col items-end gap-2">
+        <div className="flex flex-col items-end gap-3">
           <div className="flex items-center gap-2">
             <div
-              className={`px-3 py-1.5 rounded-md font-medium text-sm ${getStatusColor(
+              className={`px-2 py-1.5 rounded-md font-medium text-sm ${getStatusColor(
                 status
               )}`}
             >
@@ -176,13 +229,9 @@ const CardHeader: React.FC<{
             <ActionsStatusModal
               order_id={order_id}
               active={true}
+              currentStatus={status}
               onClick={() => {}}
             />
-          </div>
-
-          <div className="flex items-center gap-2 text-sm">
-            <div className={`size-2 rounded-full ${getStatusColor(status)}`} />
-            <p className="text-gray-600">{getStatusText(status)}</p>
           </div>
         </div>
       </div>
@@ -201,18 +250,8 @@ const CardTable: React.FC<{
   tax: string;
   sub_total: string;
 }> = ({ items, tax, sub_total }) => {
-  const tableData = [
-    {
-      column2: "Scrambled eggs with toast",
-      column3: "Row 1 Col 3",
-    },
-    { column2: "Smoked Salmon Bagel", column3: "Row 2 Col 3" },
-    { column2: "Belgian Wlfles", column3: "Row 3 Col 3" },
-    { column2: "Classi Lemoniade", column3: "Row 3 Col 3" },
-  ];
-
   const Thead = ["Qty", "Items", "Price"];
-  // console.log(items);
+
   return (
     <div className="flex flex-col w-full">
       <div className="overflow-auto no-scrollbar h-[200px] ">
@@ -248,20 +287,24 @@ const CardTable: React.FC<{
       </div>
       <div className="w-full h-[1px] my-3 bg-[#5E5E5E] " />
       <div className="flex w-full">
-        <p className="text-start w-full flex items-start">C-Tax</p>
-        <p className=" text-end flex w-full items-end justify-end">#{tax}</p>
+        <p className="text-start w-full flex items-start">Purchase Tax</p>
+        <p className=" text-end flex w-full items-end justify-end">₦{tax}</p>
+      </div>
+      <div className="flex w-full">
+        <p className="text-start w-full flex items-start">Sub Total</p>
+        <p className=" text-end flex w-full items-end justify-end">
+          ₦{sub_total}
+        </p>
       </div>
       <div className="flex w-full">
         <p className="text-start w-full flex items-start">Total</p>
         <p className=" text-end flex w-full items-end justify-end">
-          #{sub_total}
+          ₦{(parseFloat(sub_total) + parseFloat(tax)).toFixed(2)}
         </p>
       </div>
     </div>
   );
 };
-
-// New order Card
 
 export const NewCategoryCard: React.FC<{
   icon?: string;
@@ -351,41 +394,97 @@ export const CustomerCategoryCard: React.FC<{
   increment?: React.MouseEventHandler<HTMLButtonElement>;
   name?: string;
   description?: string;
+  inventory?: number;
+  price?: number;
+  image?: string;
   value?: number;
-}> = ({ name, description, value, decrement, increment }) => {
-  return (
-    <div className="min-w-[48%] md:min-w-[152px] justify-between flex flex-col h-[146px] bg-[#008B4D]/[4%] border-[1px]  p-2 rounded-[10px] border-[#F17B3A] ">
-      <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
-        Order - Kitchen
-      </p>
+}> = ({
+  name,
+  description,
+  value,
+  decrement,
+  increment,
+  inventory,
+  price,
+  image,
+}) => {
+  const isOutOfStock = !inventory || inventory <= 0;
+  const hasReachedMaxStock = value === inventory;
 
-      <div className="w-full  flex flex-col items-start">
-        <p className="text-[14px] font-[500] leading-[21px] text-[#333333]">
-          {name}
-        </p>
-        <p className="text-[14px] font-[400]  leading-[21px] text-[#333333]">
+  return (
+    <div
+      className={classNames(
+        "w-full max-w-[225px] justify-between flex flex-col min-h-[200px] bg-[#008B4D]/[4%] border p-2 rounded-[10px] relative gap-4",
+        isOutOfStock ? "opacity-50 border-red-500" : "border-mid-green"
+      )}
+    >
+      <div className="space-y-2">
+        <div className="flex items-center gap-2">
+          {image && (
+            <div className="w-12 h-12 rounded-full overflow-hidden relative">
+              <Image
+                src={image}
+                alt={name || "Product image"}
+                fill
+                sizes="48px"
+                className="object-cover"
+              />
+            </div>
+          )}
+          <div className="flex-1">
+            <p className="text-base font-semibold leading-[21px] text-[#333333]">
+              {name}
+            </p>
+          </div>
+        </div>
+        <p className="text-sm font-normal leading-[21px] text-[#333333]">
           {description}
         </p>
       </div>
-      <div className="flex w-full gap-3 justify-end items-center">
-        <button
-          type="button"
-          onClick={decrement}
-          className="text-white flex justify-center rounded-full items-center text-center  h-[19px]  bg-black w-[19px]"
-        >
-          -
-        </button>
-        {value}
-        <button
-          type="button"
-          onClick={increment}
-          className="text-white flex rounded-full justify-center items-center h-[19px] text-center  bg-[#008B4D] w-[19px]"
-        >
-          +
-        </button>
+
+      <div className="space-y-2">
+        <p className="text-[16px] font-[500] text-[#008B4D]">
+          ₦{price?.toFixed(2)}
+        </p>
+        <p className="text-[14px] text-gray-600">Stock: {inventory}</p>
+        <div className="flex w-full gap-3 justify-end items-center">
+          <button
+            type="button"
+            onClick={decrement}
+            disabled={isOutOfStock || !value}
+            className={`text-white flex justify-center rounded-full items-center text-center h-[19px] w-[19px] ${
+              isOutOfStock || !value
+                ? "bg-gray-400 cursor-not-allowed"
+                : "bg-black"
+            }`}
+          >
+            -
+          </button>
+          {value || 0}
+          <button
+            type="button"
+            onClick={increment}
+            disabled={isOutOfStock || hasReachedMaxStock}
+            className={`text-white flex rounded-full justify-center items-center h-[19px] text-center w-[19px] ${
+              isOutOfStock || hasReachedMaxStock
+                ? "bg-gray-400 cursor-not-allowed"
+                : "bg-[#008B4D]"
+            }`}
+          >
+            +
+          </button>
+        </div>
       </div>
     </div>
   );
+};
+
+type List = {
+  _id?: string;
+  name: string;
+  quantity: number;
+  price: number;
+  product: string;
 };
 
 export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
@@ -394,59 +493,71 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   const header = ["S/N", "Items", "QTY(pcs)", "Price"];
   const auth: any = useAtomValue(authAtom);
   const subtotal = selectedItems.reduce(
-    (total, item) => total + item.price * item.qty,
+    (total, item) => total + item.price * item.quantity,
     0
   );
 
+  const [customerName, setCustomerName] = useState("");
+  const [customerNameError, setCustomerNameError] = useState("");
   const [tableId, setTableId] = useState("");
   const [tableIdError, setTableIdError] = useState("");
-  // console.log(selectedItems);
+  const [customerNotes, setCustomerNotes] = useState("");
+  const [internalNotes, setInternalNotes] = useState("");
+  const [isTakeout, setIsTakeout] = useState(false);
 
   const tax = subtotal * 0.05;
-
   const total = subtotal + tax;
   const { createOrder } = useOrderQueries();
+
   const addOrder = () => {
-    // Check whether table id is present
-    if (!tableId) {
-      setTableIdError("Table ID is required");
-      return;
+    let hasError = false;
+
+    if (!customerName.trim()) {
+      setCustomerNameError("Customer name is required");
+      hasError = true;
     }
+
+    if (!tableId.trim()) {
+      setTableIdError("Table ID is required");
+      hasError = true;
+    }
+
+    if (hasError) return;
 
     const items = selectedItems.map((item) => ({
       name: item.name,
-      quantity: item.qty,
+      quantity: item.quantity,
       price: item.price,
-
       product: item?._id,
     }));
 
     const values = {
-      customer_name: auth?.name,
+      customer_name: customerName.trim(),
       items: items,
       sub_total: subtotal,
       tax: tax,
       discount: 0,
       tax_percent: 5,
-      total: 1,
-      tableId,
+      total: total,
+      tableId: tableId.trim(),
+      customer_notes: customerNotes.trim(),
+      internal_notes: internalNotes.trim(),
+      is_takeout: isTakeout,
     };
+
     try {
       createOrder.mutate(values);
-    } catch (error) {}
+    } catch (error) {
+      notify("Error creating order", {
+        type: "error",
+      });
+    }
   };
 
   return (
     <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-4 py-4">
       <div className="text-white gap-2 grid">
-        <p className="font-[500] text-[25px] leading-[37px]">Invoice</p>
-        <p className="font-[400] leading-[24px] capitalize">
-          {auth?.name.toLowerCase()}
-        </p>
-        <p>
-          Invoice ID: <span className="font-bold">{auth.id}</span>
-        </p>
-        <p className="font-[400] leading-[24px]">{formattedDate}</p>
+        <p className="font-[500] text-2xl">Order Ticket</p>
       </div>
       <div>
         <div className="w-full">
@@ -468,47 +579,111 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
           </div>
 
           <div className="w-full">
-            {selectedItems?.map((list, i) => {
-              // console.log(list);
-              return <ListCard key={i} i={i} list={list} />;
-            })}
+            {selectedItems?.length > 0 ? (
+              selectedItems?.map((list, i) => {
+                return <ListCard key={i} i={i} list={list} />;
+              })
+            ) : (
+              <div className="flex flex-col items-center justify-center py-8 px-4 bg-white rounded-[10px]">
+                <p className="text-gray-500 text-center text-base">
+                  No items selected
+                </p>
+                <p className="text-gray-400 text-sm text-center mt-2">
+                  Select items to add to your order
+                </p>
+              </div>
+            )}
           </div>
         </div>
         <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-[10px]">
-          <div className=" justify-between space-y-4 font-normal text-base w-full items-start">
+          <div className="justify-between space-y-4 font-normal text-base w-full items-start">
             <p className=" w-full flex items-start justify-between text-green">
-              <p>Sub Total</p> <span>{subtotal}</span>
+              <p>Sub Total</p>{" "}
+              <span>₦{subtotal.toFixed(2).toLocaleString()}</span>
             </p>
             <p className=" w-full flex items-start justify-between text-green">
-              Purchase Tax <span>{tax.toFixed(3)}</span>
+              Purchase Tax <span>₦{tax.toFixed(2).toLocaleString()}</span>
             </p>
             <hr className="my-15 border-t-2 border-dashed border-gray-400" />
             <p className=" w-full flex items-start justify-between text-green">
-              <p>Total</p> <span>{total}</span>
+              <p>Total</p> <span>₦{total.toFixed(2).toLocaleString()}</span>
             </p>
           </div>
 
-          <div className="items-center  absolute bottom-4 justify-center h-auto w-full flex flex-col gap-5">
-            {/* <Image src={thumb} alt="thumb" /> */}
-            {/* Table ID will be removed when backend has resolved how to get it. For now, it has to be entered */}
-            <div className="space-y-1 w-full text-center">
-              <input
-                className={classNames(
-                  "w-[80%] mx-auto px-4 py-3 border rounded-md",
-                  tableIdError && "border-red-500"
-                )}
-                placeholder="Enter Table ID"
-                onChange={(e) => {
-                  setTableId(e.target.value);
-                  setTableIdError("");
-                }}
-              />
-              {tableIdError && <p className="text-red-500">{tableIdError}</p>}
+          <div className="items-center absolute bottom-4 justify-center h-auto w-[96%] flex flex-col gap-5">
+            <div className="space-y-4 w-full text-center">
+              <div className="space-y-1 w-full">
+                <PrimaryInput
+                  type="text"
+                  name="customerName"
+                  placeholder="Enter Customer Name"
+                  value={customerName}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    setCustomerName(e.target.value);
+                    setCustomerNameError("");
+                  }}
+                  error={customerNameError}
+                />
+              </div>
+
+              <div className="space-y-1 w-full">
+                <PrimaryInput
+                  type="text"
+                  name="tableId"
+                  placeholder="Enter Table ID"
+                  value={tableId}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    setTableId(e.target.value);
+                    setTableIdError("");
+                  }}
+                  error={tableIdError}
+                />
+              </div>
+
+              <div className="space-y-1 w-full">
+                <PrimaryInput
+                  type="textarea"
+                  name="customerNotes"
+                  placeholder="Customer Notes (Optional)"
+                  value={customerNotes}
+                  onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
+                    setCustomerNotes(e.target.value)
+                  }
+                />
+              </div>
+
+              <div className="space-y-1 w-full">
+                <PrimaryInput
+                  type="textarea"
+                  name="internalNotes"
+                  placeholder="Internal Notes (Optional)"
+                  value={internalNotes}
+                  onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
+                    setInternalNotes(e.target.value)
+                  }
+                />
+              </div>
+
+              <div className="flex items-center justify-center w-[80%] mx-auto gap-2">
+                <input
+                  type="checkbox"
+                  id="takeout"
+                  checked={isTakeout}
+                  onChange={(e) => setIsTakeout(e.target.checked)}
+                  className="h-4 w-4 text-mid-green border-gray-300 rounded focus:ring-mid-green cursor-pointer"
+                />
+                <label
+                  htmlFor="takeout"
+                  className="text-gray-700 cursor-pointer"
+                >
+                  Takeout Order
+                </label>
+              </div>
             </div>
+
             <PrimaryButton
               disabled={createOrder.isPending || selectedItems?.length < 1}
               onClick={addOrder}
-              className="w-4/5"
             >
               {createOrder.isPending ? <Spinner /> : "Start Processing Order"}
             </PrimaryButton>
@@ -517,14 +692,6 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
       </div>
     </div>
   );
-};
-
-type List = {
-  _id?: string;
-  name: string;
-  qty: number;
-  price: number;
-  product: string;
 };
 
 export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
@@ -537,27 +704,23 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
           {list.name}
         </p>
-        <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
-          x {list.qty}
-        </p>
+        {list.quantity && list.quantity > 0 && list.quantity !== undefined && (
+          <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
+            x {list.quantity}
+          </p>
+        )}
       </div>
       <div className="flex items-end">
         <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
-          # {list.price.toFixed(2)} {/* Format price to two decimal places */}
+          ₦{list.price.toFixed(2)}
         </p>
       </div>
     </div>
   );
 };
-const cardDetails = [
-  { name: "Cash", icon: stIcons["debit"]() },
-  { name: "Debit Card or Transfer", icon: stIcons["cash"]() },
-];
 
 export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
-  const { user } = useUserProfile();
   const [paymentMethod, setPaymentMethod] = useState("");
-  const auth: any = useAtomValue(authAtom);
   const { payOrder } = useOrderQueries();
   const setOpenSidebar = useSetAtom(sidebarOptionAtom);
   const payment = usePayment();
@@ -567,10 +730,12 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   const [paymentUrl, setPaymentUrl] = useState("");
 
   const handlePayment = () => {
+    setPaymentMethod("Debit Card or Transfer"); // Cash is not allowed by the backend
+
     if (paymentMethod === "Cash") {
       payOrder
         .mutateAsync({
-          transaction_id: orderItems.order_id,
+          transaction_id: orderItems.order_id || orderItems._id,
           payment_method: "CASH",
         })
         .then(() => setOpenSidebar(false));
@@ -586,7 +751,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
       {
         amount,
         type: "ORDER",
-        order_id: orderItems.order_id,
+        order_id: orderItems.order_id || orderItems._id,
       },
       {
         onSuccess: (response) => {
@@ -615,10 +780,14 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
         <div className="text-white gap-4 grid">
           <p className="font-[500] text-[25px] leading-[37px]">Invoice</p>
           <p className="font-[400] text-[16px] leading-[24px] capitalize">
-            {auth?.name.toLowerCase()}
+            {(orderItems.name || orderItems.customer_name) ??
+              "No name provided"}
           </p>
           <p>
-            Invoice ID: <div className="font-bold">{auth.id}</div>
+            Invoice ID:{" "}
+            <div className="font-bold">
+              {(orderItems.order_id || orderItems._id) ?? "No ID"}
+            </div>
           </p>
           <p className="font-[400] text-[18px] leading-[24px]">
             {formattedDate}
@@ -647,27 +816,28 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
 
             <div className="w-full">
               {orderItems.items?.map((list: any, i: number) => {
-                // console.log(list);
                 return <ListCard key={i} i={i} list={list} />;
               })}
             </div>
           </div>
-          <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-t-[10px]">
-            <div className=" justify-between space-y-4 font-normal text-base w-full items-start">
+          <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-[10px]">
+            <div className="justify-between space-y-4 font-normal text-base w-full items-start">
               <p className=" w-full flex items-start justify-between text-green">
-                <p>Sub Total</p> <span>{orderItems.sub_total}</span>
+                <p>Sub Total</p> <span>₦{orderItems.sub_total}</span>
               </p>
               <p className=" w-full flex items-start justify-between text-green">
-                Purchase Tax <span>{orderItems.tax.toFixed(3)}</span>
+                Purchase Tax <span>₦{orderItems.tax.toFixed(3)}</span>
               </p>
               <hr className="my-15 border-t-2 border-dashed border-gray-400" />
               <p className=" w-full flex items-start justify-between text-green">
-                <p>Total</p> <span>{orderItems.sub_total}</span>
+                <p>Total</p>{" "}
+                <span>₦{orderItems.sub_total + orderItems.tax}</span>
               </p>
             </div>
 
-            <div className="items-center absolute bottom-1 justify-center h-auto w-full flex flex-col gap-10">
-              <div className="grid grid-cols-2 gap-4 w-[80%] mx-auto">
+            <div className="items-center absolute bottom-2 justify-center h-auto w-[96%] flex flex-col gap-10">
+              {/* CASH ISN'T ALLOWED BY THE BACKEND, SAYS MANUAL PAYMENT ISN'T ALLOWED */}
+              {/* <div className="grid grid-cols-2 gap-4 w-[80%] mx-auto">
                 {cardDetails.map((item, i) => (
                   <div
                     className="group cursor-pointer"
@@ -696,14 +866,8 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
                     </p>
                   </div>
                 ))}
-              </div>
-              <button
-                disabled={!paymentMethod}
-                onClick={handlePayment}
-                className="w-full bg-white text-[#008B4D] rounded-[10px] py-4 mt-4 font-bold disabled:opacity-50"
-              >
-                Pay Now
-              </button>
+              </div> */}
+              <PrimaryButton onClick={handlePayment}>Pay Now</PrimaryButton>
             </div>
           </div>
         </div>

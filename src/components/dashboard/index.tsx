@@ -8,13 +8,16 @@ import useDashBoardQueries from "@/src/hooks/dashboardQueries/dashBoardQueries";
 import { useState } from "react";
 import Spinner from "../spinner";
 import { useAtomValue } from "jotai";
-import { businessNameAtom } from "@/src/store/uiAtoms";
+import { businessNameAtom, routeNameAtom } from "@/src/store/uiAtoms";
 import { useRouter } from "next/navigation";
 import { DashboardCard } from "../statCards/dashboardCard";
+import { PrimaryButton } from "../button/button";
+import Link from "next/link";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
   const merchantName = useAtomValue(businessNameAtom);
+  const routeName = useAtomValue(routeNameAtom);
 
   const router = useRouter();
 
@@ -26,25 +29,20 @@ export default function DashboardContent() {
   return (
     <>
       <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center space-x-2 w-[263px] h-[52px]">
-          <select
-            title="Select Date"
-            id="date-select"
-            defaultValue="today"
-            className="border pr-32 border-[#008B4D] text-[#008B4D] rounded-md px-3 py-2 text-sm bg-white hover:bg-[#F6FFF9] transition duration-300 cursor-pointer outline-none"
-          >
-            <option value="today">Today</option>
-            <option value="yesterday">Yesterday</option>
-            <option value="last-week">Last Week</option>
-            <option value="last-month">Last Month</option>
-          </select>
-        </div>
-        <button
-          className="border border-1px border-[#155127] text-[#155127] text-sm py-2 px-4 rounded-md  hover:bg-[#008B4D] hover:text-white transition duration-300"
+        <PrimaryButton
+          variant="transparent"
+          size="sm"
+          width="w-fit"
           onClick={handleGenerateAnalytics}
         >
-          Click to Generate AI Analytics
-        </button>
+          Generate AI Analytics
+        </PrimaryButton>
+
+        {routeName === "admin" && (
+          <PrimaryButton size="sm" width="w-fit">
+            <Link href="/admin/order/new">Take New Order</Link>
+          </PrimaryButton>
+        )}
       </div>
 
       <article className="flex-col flex gap-3">
@@ -66,7 +64,7 @@ export default function DashboardContent() {
           <input
             type="text"
             placeholder="Universal search to quickly access products, orders, or staff details"
-            className="w-full border border-[#008B4D80] bg-[#FFFFF0] rounded-md px-4 py-4 text-sm focus:outline-none transition duration-300"
+            className="w-full border border-[#008B4D80] bg-green-50/50 rounded-md px-4 py-4 text-sm focus:outline-none transition duration-300"
           />
         </div> */}
 

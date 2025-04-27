@@ -28,8 +28,8 @@ const ImageUploader = ({
   className,
   variant = "black",
   placeholderText = "Select Icon here",
-  width = 200,
-  height = 200,
+  width = 100,
+  height = 100,
   isDisabled,
   id = "file-input-profile",
 }: ImageUploaderProps) => {
@@ -109,7 +109,7 @@ const ImageUploader = ({
             <Image
               src={displayedImage}
               layout="fill"
-              objectFit="cover"
+              objectFit="contain"
               alt="Uploaded Icon"
               className="hover:opacity-90 transition-opacity"
             />

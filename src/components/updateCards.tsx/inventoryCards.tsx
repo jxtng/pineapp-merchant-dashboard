@@ -18,6 +18,7 @@ import Spinner from "../spinner";
 import Toggle from "../toggle/toggle";
 import { allCategoriesMock } from "@/src/mocks/allCategoriesMock";
 import toast from "react-hot-toast";
+import { PrimaryButton } from "../button/button";
 
 export const InventoryCards = ({
   data,
@@ -35,7 +36,13 @@ export const InventoryCards = ({
 
   const [selectedCategories, setSelectedCategories] = useState<
     Record<string, any>[]
-  >(data ? data?.category : []);
+  >(
+    data?.category
+      ? Array.isArray(data.category)
+        ? data.category
+        : [data.category]
+      : []
+  );
 
   const handleNameToggleChange = () => {
     formik.setFieldValue("perishable", !formik.values.perishable);
@@ -54,7 +61,11 @@ export const InventoryCards = ({
   const formik = useFormik({
     initialValues: {
       name: data?.name ?? "",
-      category: data?.category ?? [""],
+      category: data?.category
+        ? Array.isArray(data.category)
+          ? data.category.map((cat: any) => cat._id || cat)
+          : [data.category._id || data.category]
+        : [""],
       expected_revenue: data?.expected_revenue ?? "",
       description: data?.description ?? "",
       availability: data?.availability ?? false,
@@ -304,6 +315,7 @@ export const InventoryCards = ({
           </label>
         </div>
       </div>
+      {/* Backend update needed to accommodate this */}
       <div className="flex gap-4 justify-between flex-wrap my-5">
         <div className="flex flex-col gap-3">
           <p className="text-black font-medium whitespace-nowrap text-sm leading-[24px]">
@@ -328,18 +340,17 @@ export const InventoryCards = ({
         </div>
       </div>
       <div className="flex justify-end items-center gap-4 my-5">
-        <button
+        <PrimaryButton
+          variant="transparent"
           type="button"
           onClick={handleClose}
-          className="text-black text-base font-medium underline hover:no-underline underline-offset-2 transition-all duration-300"
         >
           Cancel
-        </button>
+        </PrimaryButton>
 
-        <button
+        <PrimaryButton
           type="submit"
           disabled={createNewInventory?.isPending || updateInventory?.isPending}
-          className="bg-mid-green w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-green transition-all duration-300"
         >
           {createNewInventory?.isPending || updateInventory?.isPending ? (
             <Spinner />
@@ -348,7 +359,7 @@ export const InventoryCards = ({
           ) : (
             "Save"
           )}
-        </button>
+        </PrimaryButton>
       </div>
     </form>
   );
@@ -404,7 +415,6 @@ export const InventoryCategoryCards = ({
   return (
     <form
       onSubmit={(e) => {
-        console.log("Form is being submitted");
         formik.handleSubmit(e);
       }}
       className="flex flex-col gap-2"
@@ -450,18 +460,14 @@ export const InventoryCategoryCards = ({
       </div>
 
       <div className="flex justify-end items-center gap-6 mt-10">
-        <button
+        <PrimaryButton
           type="button"
           onClick={handleClose}
-          className="text-black text-base font-medium underline hover:no-underline underline-offset-2 transition-all duration-300"
+          variant="transparent"
         >
           Cancel
-        </button>
-        <button
-          type="submit"
-          disabled={createCategory?.isPending}
-          className="bg-mid-green w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-green transition-all duration-300"
-        >
+        </PrimaryButton>
+        <PrimaryButton type="submit" disabled={createCategory?.isPending}>
           {createCategory?.isPending || updateCategory?.isPending ? (
             <Spinner />
           ) : data ? (
@@ -469,7 +475,7 @@ export const InventoryCategoryCards = ({
           ) : (
             "Save"
           )}
-        </button>
+        </PrimaryButton>
       </div>
     </form>
   );
@@ -497,7 +503,6 @@ export const InventorySettingsCards = () => {
   return (
     <form
       onSubmit={(e) => {
-        console.log("Form is being submitted");
         formik.handleSubmit(e);
       }}
       className="flex flex-col gap-2"
@@ -505,56 +510,55 @@ export const InventorySettingsCards = () => {
       <div className="grid gap-2 grid-cols-2">
         <PrimaryInput
           name="product_category"
-          placeholder="Instock"
+          placeholder="Enter product category"
           label="Stock Available (Quantity)"
         />
         <PrimaryInput
           name="product_price"
-          placeholder="132"
+          placeholder="Enter product price"
           label="Price/items/Quantity available"
         />
         <PrimaryInput
           name="product_price"
-          placeholder="litre"
+          placeholder="Enter the value"
           label="Value/unit"
         />
         <PrimaryInput
           name="product_price"
-          placeholder="NGN     300 per unit"
+          placeholder="Enter the price"
           label="Price per unit"
         />
       </div>
       <PrimaryInput name="category" placeholder="All" label="Category" />
       <PrimaryInput
         name="product_category"
-        placeholder="In Stock"
+        placeholder="Enter product category"
         label="Stock Available (Quantity)"
       />
       <PrimaryInput
         name="product_price"
-        placeholder="132"
+        placeholder="Enter product price"
         label="Price/items/Quantity available"
       />
       <PrimaryInput
         name="product_price"
-        placeholder="litre"
+        placeholder="Enter the value"
         label="Value/unit"
       />
       <PrimaryInput
         name="product_price"
-        placeholder="NGN     300 per unit"
+        placeholder="Enter the price"
         label="Price per unit"
       />
+
       <div className="flex justify-end items-center gap-4 mt-[20px]">
-        <button
+        <PrimaryButton
+          variant="transparent"
           onClick={() => setOpenSidebar(!openSidebar)}
-          className="text-black text-[16px] font-[500] leading-[24px]"
         >
           Cancel
-        </button>
-        <button className="bg-mid-green w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
-          Save
-        </button>
+        </PrimaryButton>
+        <PrimaryButton>Save</PrimaryButton>
       </div>
     </form>
   );

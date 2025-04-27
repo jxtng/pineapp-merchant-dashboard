@@ -76,7 +76,7 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
           <input
             placeholder="Search for a product..."
             type="search"
-            className="h-[54px] w-[80%] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
+            className="h-[54px] w-[80%] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
           <Select
@@ -96,6 +96,8 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
 };
 
 const fiterValue = [
-  { label: "In Stock", value: "In Stock" },
-  { label: "Out of Stock", value: "Out of Stock" },
+  { label: "All", value: "All" },
+  { label: "In Stock", value: "available" },
+  { label: "Low Stock", value: "lowStock" },
+  { label: "Out of Stock", value: "outOfStock" },
 ];

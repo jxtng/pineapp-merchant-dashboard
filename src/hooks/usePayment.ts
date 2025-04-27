@@ -39,7 +39,7 @@ export const usePayment = () => {
       try {
         const response = await api.post(APIEndpoints.payments.PROCESS_PAYMENT, {
           ...payload,
-          callback_url: "https://app.pinebusinessgrow.com", // not necessary, successful payments show a confirmation modal
+          callback_url: "https://app.pinebusinessgrow.com", // not necessary, users should return to the page and refresh to see payment status
         });
         return response.data;
       } catch (error: any) {

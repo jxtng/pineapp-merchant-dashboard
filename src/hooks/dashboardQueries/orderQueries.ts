@@ -3,27 +3,40 @@ import { APIEndpoints } from "@/src/api/endpoints";
 import { OrderQueryTypes } from "@/src/api/types";
 import { authAtom } from "@/src/store/authAtoms";
 import { notify } from "@/src/utils/function";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 import { useRouter } from "next/navigation";
-import React from "react";
+import { useState } from "react";
 
-function useOrderQueries() {
-  // const [merchant_id, setMerchant_id] = React.useState("");
+function useOrderQueries(page: number = 0) {
   const auth: any = useAtomValue(authAtom);
   const router = useRouter();
-  // console.log(auth);
-  const [order_id, setOrder_id] = React.useState("");
   const queryClient = useQueryClient();
+  const [order_id, setOrder_id] = useState<string>("");
+
   const allOrders = useQuery({
-    queryKey: ["allOrders"],
+    queryKey: ["allOrders", auth?.merchant, page],
     queryFn: async () => {
+      const params: any = {
+        page: page + 1,
+        limit: 10,
+      };
       const response = await api.get(
-        APIEndpoints.order.GET_ALL_ORDERS(auth?.merchant)
+        APIEndpoints.order.GET_ALL_ORDERS(auth?.merchant),
+        {
+          params,
+        }
       );
       return response.data;
     },
+    placeholderData: keepPreviousData,
   });
+
   const singleOrder = useQuery({
     queryKey: ["singleOrder", auth?.merchant],
     queryFn: async () => {
@@ -85,10 +98,12 @@ function useOrderQueries() {
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message || "Status update successfully", { type: "error" });
+      notify(error.message || "Status update failed", { type: "error" });
     },
     onSuccess: (data: OrderQueryTypes["order"]["response"]) => {
-      notify(data.message, { type: "success" });
+      notify(data.message || "Status updated successfully", {
+        type: "success",
+      });
       invalidateQueries();
     },
   });
@@ -128,6 +143,7 @@ function useOrderQueries() {
     deleteOrder,
     singleOrder,
     payOrder,
+    order_id,
     setOrder_id,
     updateOrder,
   };

@@ -1,33 +1,53 @@
 "use client";
-import { OrderLayout } from "@/src/components/layouts/orderLatout";
+import { OrderLayout } from "@/src/components/layouts/orderLayout";
 import OrderCard from "@/src/components/statCards/orderCard";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useAtom } from "jotai";
 import { isEmpty } from "lodash";
-import { ReactNode, useState } from "react";
+import { ReactNode, useMemo, useState } from "react";
 import Empty from "../../Empty";
 import SidebarOptions from "../../layouts/sidebarOptions";
 import Spinner from "../../spinner";
+import Modal, { useModal } from "../../modals/modal";
+import OrderTable from "./orderTable";
+import OrderDetails from "./orderDetails";
+import { PayTicket } from "@/src/components/statCards/orderCard";
+import ViewModeSwitch from "../../table/ViewModeSwitch";
 
 function Order() {
   const [filterOption, setFilterOption] = useState("ALL");
-  const { allOrders } = useOrderQueries();
+  const [page, setPage] = useState(0);
+  const { allOrders } = useOrderQueries(page);
   const orders = allOrders?.data?.orders;
+  const totalOrders = allOrders?.data?.meta?.total || 0;
+  const [viewMode, setViewMode] = useState<"card" | "table">("card");
+  const [selectedOrder, setSelectedOrder] = useState<any>(null);
+  const { isOpen, openModal, closeModal } = useModal();
 
   const [searchKeyword, setSearchKeyword] = useState("");
+
+  // Calculate order counts per category
+  const orderCounts = useMemo(() => {
+    if (!orders) return {};
+    return orders.reduce((acc: { [key: string]: number }, order: any) => {
+      acc[order.status] = (acc[order.status] || 0) + 1;
+      acc["ALL"] = (acc["ALL"] || 0) + 1;
+      return acc;
+    }, {});
+  }, [orders]);
+
   const filteredOrderCards = orders?.filter((list: any) => {
-    // console.log("Order List:", list);
     const matchesStatus =
       filterOption === "ALL" ||
       filterOption === "" ||
       list?.status === filterOption;
     const matchesSearch =
       searchKeyword === "" ||
-      (list?.items.name
+      list?.customer_name
         ?.toLowerCase?.()
-        .includes(searchKeyword.toLowerCase()) ??
-        false) ||
+        .includes(searchKeyword.toLowerCase()) ||
+      list?._id?.toLowerCase?.().includes(searchKeyword.toLowerCase()) ||
       (Array.isArray(list?.items) &&
         list.items.some((item: any) =>
           item?.name?.toLowerCase?.().includes(searchKeyword.toLowerCase())
@@ -36,10 +56,16 @@ function Order() {
     return matchesStatus && matchesSearch;
   });
 
-  // console.log("Filtered Order Cards:", filteredOrderCards);
+  const orderChoices = [
+    "ALL",
+    "PENDING",
+    "READY",
+    "COMPLETED",
+    "CANCELED",
+    "CLOSED",
+    "PAID",
+  ];
 
-  // console.log(filteredOrderCards);
-  const orderChoices = ["ALL", "PENDING", "COMPLETED", "CANCELED"];
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
@@ -48,6 +74,37 @@ function Order() {
     setSidebarTitle(title);
     setOpensideBar(true);
   };
+
+  const handleViewOrderDetails = (order: any) => {
+    if (viewMode === "table") {
+      setSelectedOrder(order);
+      openModal();
+    }
+  };
+
+  const handlePaymentClick = (order: any) => {
+    handleSidebarOpen(<PayTicket orderItems={order} />, "Payment");
+  };
+
+  const getEmptyStateMessage = () => {
+    if (searchKeyword) {
+      return {
+        title: "No matching orders found",
+        description: `No orders found matching '${searchKeyword}'`,
+      };
+    }
+    if (filterOption !== "ALL") {
+      return {
+        title: `No ${filterOption.toLowerCase()} orders`,
+        description: `There are no orders with ${filterOption.toLowerCase()} status`,
+      };
+    }
+    return {
+      title: "No orders found",
+      description: "There are no orders to display at the moment.",
+    };
+  };
+
   return (
     <div className="flex flex-col items-start">
       <OrderLayout
@@ -56,34 +113,52 @@ function Order() {
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}
         filterOption={filterOption}
+        orderCounts={orderCounts}
+        totalOrders={totalOrders}
+        page={page}
+        setPage={setPage}
       >
+        <div className="flex justify-end mb-4">
+          <ViewModeSwitch
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+            onClear={() => setSelectedOrder(null)}
+          />
+        </div>
+
         {allOrders.isLoading ? (
-          <Spinner />
-        ) : isEmpty(orders) ? (
-          <div className="w-full relative mx-auto mt-10">
-            <Empty />
+          <div className="my-4 w-full grid place-items-center">
+            <Spinner />
           </div>
-        ) : (
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 place-items-center w-full justify-center gap-3">
+        ) : isEmpty(orders) || !filteredOrderCards?.length ? (
+          <div className="w-full relative mx-auto mt-10">
+            <Empty {...getEmptyStateMessage()} />
+          </div>
+        ) : viewMode === "card" ? (
+          <div className="flex flex-wrap w-full gap-8">
             {filteredOrderCards?.map((list: any, index: number) => (
               <OrderCard
-                tax={list.tax}
-                sub_total={list.sub_total}
-                order_id={list._id}
-                items={list.items}
-                customer_name={list.customer_name}
-                status={list.status}
+                {...list}
                 key={index}
                 number={index}
                 onSidebarOpen={handleSidebarOpen}
-                date={list.date}
-                payment_status={list.payment_status}
               />
             ))}
           </div>
+        ) : (
+          <OrderTable
+            orders={filteredOrderCards}
+            onRowClick={handleViewOrderDetails}
+            onPaymentClick={handlePaymentClick}
+          />
         )}
       </OrderLayout>
+
       <SidebarOptions>{sidebarChildren}</SidebarOptions>
+
+      <Modal isOpen={isOpen} onClose={closeModal}>
+        {selectedOrder && <OrderDetails order={selectedOrder} />}
+      </Modal>
     </div>
   );
 }

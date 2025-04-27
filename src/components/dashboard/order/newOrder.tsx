@@ -1,32 +1,65 @@
 "use client";
-import { OrderLayout } from "@/src/components/layouts/orderLatout";
+import { OrderLayout } from "@/src/components/layouts/orderLayout";
 import {
   CustomerCategoryCard,
-  NewCategoryCard,
   OrderTicket,
 } from "@/src/components/statCards/orderCard";
 import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
-import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
-import Modal from "../../modals/modal";
+import { useState } from "react";
+import Empty from "../../Empty";
 
 type Props = {};
-const BarcodeScanner = dynamic(
-  () => import("@/src/components/BarcodeScanner"),
-  {
-    ssr: false,
-  }
-);
+
 function NewOrder({}: Props) {
-  const scannerRef = useRef<{ stopCamera: () => void }>(null);
   const [filterOption, setFilterOption] = useState("All");
-  const { singleMerchantProduct } = useProductQuesries();
-  const [openScanner, setOpenScanner] = useState(false);
+  const { allProducts, categories } = useProductQuesries();
   const [searchKeyword, setSearchKeyword] = useState("");
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
-  const orderChoices = ["All products"];
 
-  console.log(selectedItems);
+  // Filter products based on search and category
+  const filteredProducts = allProducts?.data?.products?.filter(
+    (product: any) => {
+      const matchesCategory =
+        filterOption === "All" ||
+        product.category.some((cat: any) => cat.name === filterOption);
+
+      const matchesSearch =
+        searchKeyword === "" ||
+        product.name.toLowerCase().includes(searchKeyword.toLowerCase());
+
+      return matchesCategory && matchesSearch;
+    }
+  );
+
+  const categoryChoices = [
+    "All",
+    ...(categories?.data?.categories?.map((cat: any) => cat.name) || []),
+  ];
+
+  const getEmptyStateMessage = () => {
+    if (searchKeyword && (!filteredProducts || filteredProducts.length === 0)) {
+      return {
+        title: "No matching products found",
+        description: `No products found matching '${searchKeyword}'${
+          filterOption !== "All" ? ` in ${filterOption} category` : ""
+        }`,
+      };
+    }
+    if (
+      filterOption !== "All" &&
+      (!filteredProducts || filteredProducts.length === 0)
+    ) {
+      return {
+        title: `No products in ${filterOption}`,
+        description: `There are no products available in the ${filterOption} category`,
+      };
+    }
+    return {
+      title: "No products found",
+      description: "There are no products available at the moment.",
+    };
+  };
+
   const handleItemClick = (item: Item) => {
     setSelectedItems((prevItems) => {
       const existingItem = prevItems.find((i) => i.name === item.name);
@@ -34,16 +67,19 @@ function NewOrder({}: Props) {
       if (existingItem) {
         return prevItems.map((i) =>
           i.name === item.name
-            ? { ...i, qty: i.qty + 1, price: i.price + item.price }
+            ? {
+                ...i,
+                quantity: i.quantity + 1,
+                price: item.price * (i.quantity + 1),
+              }
             : i
         );
       } else {
-        // Add _id to the item
         return [
           ...prevItems,
           {
             ...item,
-            qty: 1,
+            quantity: 1,
             price: item.price,
             product: item._id,
           },
@@ -56,32 +92,22 @@ function NewOrder({}: Props) {
     setSelectedItems((prevItems) => {
       const existingItem = prevItems.find((i) => i.name === item.name);
 
-      if (existingItem && existingItem.qty > 1) {
+      if (existingItem && existingItem.quantity > 1) {
         return prevItems.map((i) =>
           i.name === item.name
-            ? { ...i, qty: i.qty - 1, price: i.price - item.price }
+            ? {
+                ...i,
+                quantity: i.quantity - 1,
+                price: item.price * (i.quantity - 1),
+              }
             : i
         );
-      } else if (existingItem && existingItem.qty === 1) {
+      } else if (existingItem && existingItem.quantity === 1) {
         return prevItems.filter((i) => i.name !== item.name);
       } else {
         return prevItems;
       }
     });
-  };
-  const handleModalClose = () => {
-    setOpenScanner(false);
-    if (scannerRef.current) {
-      scannerRef.current.stopCamera(); // Stop the camera when the modal is closed
-    }
-  };
-  const { allProducts } = useProductQuesries();
-  const handleScan = (item: string) => {
-    handleModalClose();
-    singleMerchantProduct
-      .mutateAsync(item)
-      .then((item) => handleItemClick(item.product))
-      .catch((err) => console.log(err));
   };
 
   return (
@@ -91,51 +117,57 @@ function NewOrder({}: Props) {
         filterOption={filterOption}
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}
-        headerLink={orderChoices}
-        setOpen={() => setOpenScanner(true)}
+        headerLink={categoryChoices}
       >
-        <div className="flex w-full lg:flex-row gap-y-4 flex-col">
-          <div className="w-full  ">
-            <div className="mt-[50px]">
-              <p className="font-[500] my-4 text-[25px] leading-[37.5px] text-[#333333]">
-                Place Order for Customer
-              </p>
+        <div className="flex w-full lg:flex-row gap-4 flex-col">
+          <div className="w-full">
+            <p className="font-[500] mb-4 text-[25px] leading-[37.5px] text-[#333333]">
+              Place Order for Customer
+            </p>
+            {!filteredProducts || filteredProducts.length === 0 ? (
+              <Empty {...getEmptyStateMessage()} />
+            ) : (
               <div className="flex flex-wrap gap-3 items-start">
-                {allProducts?.data?.products.map((items: any, i: number) => (
-                  <CustomerCategoryCard
-                    key={i}
-                    decrement={() => handleItemDecrement(items)}
-                    increment={() => handleItemClick(items)}
-                    {...items}
-                  />
-                ))}
+                {filteredProducts?.map((items: any, i: number) => {
+                  const selectedItem = selectedItems.find(
+                    (si) => si.name === items.name
+                  );
+                  return (
+                    <CustomerCategoryCard
+                      key={i}
+                      decrement={() => handleItemDecrement(items)}
+                      increment={() => handleItemClick(items)}
+                      value={selectedItem?.quantity || 0}
+                      {...items}
+                    />
+                  );
+                })}
               </div>
-            </div>
+            )}
           </div>
 
           <OrderTicket selectedItems={selectedItems} />
         </div>
       </OrderLayout>
-      <Modal isOpen={openScanner} onClose={handleModalClose}>
-        <BarcodeScanner ref={scannerRef} onScan={handleScan} />
-      </Modal>
     </div>
   );
 }
 
 export default NewOrder;
+
 type SelectedItem = {
   name: string;
-  qty: number;
+  quantity: number;
   product: string;
   price: number;
 };
+
 interface Item {
   icon: string;
   name: string;
   desc: string;
   status: boolean;
-  qty: number;
+  quantity: number;
   _id: string;
   price: number;
 }

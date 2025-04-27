@@ -62,7 +62,7 @@ function NotificationLayout({
         <input
           placeholder="Search Notification"
           type="search"
-          className="h-12 w-full px-4 rounded-[10px] border-[#008B4D]/[26%] border bg-[#FFFFF0] outline-none"
+          className="h-12 w-full px-4 rounded-[10px] border-[#008B4D]/[26%] border bg-green-50/50 outline-none"
           onChange={(e) => setSearchKeyword(e.target.value)}
         />
       </div>

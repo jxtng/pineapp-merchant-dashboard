@@ -1,7 +1,7 @@
 import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useSetAtom } from "jotai";
-import { ReactNode, useState, useCallback } from "react";
+import { ReactNode, useState, useCallback, useEffect } from "react";
 import { PrimaryButton } from "../button/button";
 import { MenuCard, MenuCartegoryCard } from "../updateCards.tsx/menuCards";
 import SidebarOptions from "./sidebarOptions";
@@ -30,6 +30,23 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
 
+  const handleCloseSidebar = useCallback(() => {
+    setOpensideBar(false);
+    setSidebarChildren(null);
+    setSidebarTitle("");
+    setSelected(null);
+  }, [setOpensideBar, setSelected]);
+
+  useEffect(() => {
+    const handleClose = () => {
+      handleCloseSidebar();
+    };
+
+    if (!selected) {
+      handleClose();
+    }
+  }, [selected, handleCloseSidebar]);
+
   const handleAddCategory = useCallback(() => {
     setSidebarChildren(<MenuCartegoryCard />);
     setSidebarTitle("Add New Product Category");
@@ -50,15 +67,15 @@ export const MenuLayout: React.FC<HeaderProps> = ({
           Categories
         </p>
       </div>
-      <div className="flex mb-[40px] gap-y-5 w-full flex-col lg:flex-row items-center justify-between ">
+      <div className="flex mb-8 w-full flex-col gap-6">
         <div className="flex flex-row w-full items-start justify-center">
           <div className="flex flex-wrap w-full gap-3 items-center justify-start">
             <button
               type="button"
-              className={`font-medium text-base border-b px-4 py-2 ${
+              className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                 filterOption === "all"
-                  ? "rounded-[10px] shadow-sm border-[#008B4D] text-[#008B4D]"
-                  : "border-transparent"
+                  ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                  : "border-gray-50"
               }`}
               onClick={() => setFilterOption("all")}
             >
@@ -68,10 +85,10 @@ export const MenuLayout: React.FC<HeaderProps> = ({
             {categories?.data?.categories?.map((menu: any, index: number) => (
               <button
                 type="button"
-                className={`font-medium text-base border-b px-4 py-2 capitalize ${
+                className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                   filterOption === menu?.name
-                    ? "rounded-[10px] shadow-sm border-[#008B4D] text-[#008B4D]"
-                    : "border-transparent"
+                    ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                    : "border-gray-50"
                 }`}
                 key={index}
                 onClick={() => setFilterOption(menu?.name)}
@@ -84,14 +101,21 @@ export const MenuLayout: React.FC<HeaderProps> = ({
               type="button"
               onClick={handleAddCategory}
               title="Add New Product Category"
-              className="text-2xl font-bold rounded-full text-white bg-[#008B4D] items-center justify-center flex h-[35.5px] w-[35.5px]"
+              className="rounded-full items-center block bg-[#008B4D] w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
             >
               +
             </button>
           </div>
         </div>
 
-        <div className="flex w-full lg:w-fit whitespace-nowrap flex-row gap-3">
+        <div className="flex w-full items-center justify-between gap-3">
+          <input
+            placeholder="Search for a product..."
+            type="search"
+            className="h-[52px] flex-1 lg:flex-initial lg:w-[450px] p-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
+            onChange={(e) => setSearchKeyword(e.target.value)}
+          />
+
           {newMenu && (
             <PrimaryButton size="sm" width="w-fit" onClick={handleAddProduct}>
               Add New Product Item
@@ -99,13 +123,6 @@ export const MenuLayout: React.FC<HeaderProps> = ({
           )}
         </div>
       </div>
-
-      <input
-        placeholder="Search for a product..."
-        type="search"
-        className="h-[40px] lg:h-[54px] w-full lg:w-[409px] px-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
-        onChange={(e) => setSearchKeyword(e.target.value)}
-      />
 
       {children}
       <SidebarOptions title={selected ? "Edit Product" : sidebarTitle}>

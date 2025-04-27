@@ -3,7 +3,7 @@ import settingsIcon from "@/src/assets/dashboardIcons/settings2.svg";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useAtom } from "jotai";
 import Image from "next/image";
-import { ReactNode, useState } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
 import { PrimaryButton } from "../button/button";
 import Select from "../select/select";
 import { NewCategoryCard } from "../statCards/orderCard";
@@ -34,7 +34,6 @@ type HeaderProps = {
 export const StockMangerLayout: React.FC<HeaderProps> = ({
   setFilterOption,
   setSearchKeyword,
-
   children,
   filterOption,
   total,
@@ -43,10 +42,23 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
   selectedCategory,
   setSelectedCategory,
 }) => {
-  // State hooks for sidebar and category data
   const [openSidebar, setOpenSidebar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
+
+  const handleCloseSidebar = useCallback(() => {
+    setOpenSidebar(false);
+    setSidebarChildren(null);
+    setSidebarTitle("");
+    setSelected(null);
+    setSelectedCategory(null);
+  }, [setOpenSidebar, setSelected, setSelectedCategory]);
+
+  useEffect(() => {
+    if (!openSidebar) {
+      handleCloseSidebar();
+    }
+  }, [openSidebar, handleCloseSidebar]);
 
   const { allCategories, inventorySummary } = useInventoryQueries();
   const [categoryItem, setCategoryItem] = useState(allCategories);
@@ -110,7 +122,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
       {/* Categories header and Add New Category button */}
       <div className="flex gap-8 flex-wrap my-3 pb-4 w-full justify-between items-center whitespace-nowrap">
         <p className="text-[18px] lg:text-2xl flex gap-4 items-center leading-[37px] whitespace-nowrap font-medium">
-          Categories <Image src={settingsIcon} alt="" />
+          Categories
         </p>
 
         <div className="w-fit">
@@ -157,7 +169,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             >
               <NewCategoryCard
                 editClick={() => {
-                  setSelectedCategory(category.name);
+                  setSelectedCategory(category);
                   setOpenSidebar(true);
                 }}
                 icon={category.icon || "/icons/pizza.svg"}
@@ -180,19 +192,6 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 
         <div className="flex flex-row flex-wrap w-auto justify-end gap-3">
           <div className="w-full lg:w-fit">
-            {/* <PrimaryButton
-              variant="transparent"
-              onClick={() => {
-                setSidebarChildren(<InventoryCards />);
-                setSidebarTitle("Add New Stock Items");
-                setOpenSidebar(true);
-              }}
-            >
-              Upload Inventory
-            </PrimaryButton> */}
-          </div>
-
-          <div className="w-full lg:w-fit">
             <PrimaryButton
               variant="mid-green"
               onClick={() => {
@@ -213,10 +212,10 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
           <div className="flex flex-wrap w-full items-center gap-y-4">
             <button
               type="button"
-              className={`font-medium px-5 py-3.5 text-base capitalize border-b rounded-[10px] transition-colors duration-300 ${
+              className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                 filterOption === "All"
-                  ? "border-mid-green text-mid-green bg-neutral-50"
-                  : "border-transparent"
+                  ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                  : "border-gray-50"
               }`}
               onClick={() => setFilterOption("All")}
             >
@@ -226,13 +225,20 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             {allCategories?.data?.map((category: any) => (
               <button
                 type="button"
-                className={`font-medium px-5 py-3.5 text-base capitalize border-b rounded-[10px] transition-colors duration-300 ${
+                className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                   filterOption === category.name
-                    ? "border-mid-green text-mid-green bg-neutral-50"
-                    : "border-transparent"
+                    ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                    : "border-gray-50"
                 }`}
                 key={category._id}
-                onClick={() => setFilterOption(category.name)}
+                onClick={() => {
+                  // Reset stock filter when category filter is used
+                  const stockFilter = document.querySelector(
+                    'select[name="stockFilter"]'
+                  ) as HTMLSelectElement;
+                  if (stockFilter) stockFilter.value = "All";
+                  setFilterOption(category.name);
+                }}
               >
                 {category.name}
               </button>
@@ -246,7 +252,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                 setSidebarTitle("Add New Category");
                 setOpenSidebar(true);
               }}
-              className="rounded-full bg-mid-green size-9 font-bold text-white ml-4 hover:bg-green transition-colors duration-300"
+              className="rounded-full items-center block bg-[#008B4D] w-[35.66px] h-[35.66px] justify-center font-[800] text-white ml-4"
             >
               +
             </button>
@@ -258,7 +264,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             <input
               placeholder="Search Inventory"
               type="search"
-              className="w-full px-4 py-3.5 rounded-[10px] border-mid-green/30 border bg-yellow/5 outline-none focus:border-mid-green"
+              className="w-full p-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
               onChange={(e) => setSearchKeyword(e.target.value)}
             />
           </div>
@@ -268,16 +274,27 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
               <Select
                 variant="plain"
                 value={filterOption}
-                placeholder="Filter By"
+                placeholder="Filter By Stock"
                 options={[
                   { label: "All", value: "All" },
                   { label: "In Stock", value: "available" },
                   { label: "Low Stock", value: "lowStock" },
                   { label: "Out of Stock", value: "outOfStock" },
                 ]}
-                name="filter"
+                name="stockFilter"
                 buttonClasses="min-w-[175px]"
                 onSelect={(option: { label: string; value: string }) => {
+                  // Reset category filter when stock filter is used
+                  const buttons = document.querySelectorAll(
+                    ".category-filter-btn"
+                  );
+                  buttons.forEach((btn) => {
+                    btn.classList.remove(
+                      "border-mid-green",
+                      "text-mid-green",
+                      "bg-neutral-50"
+                    );
+                  });
                   setFilterOption(option.value);
                 }}
               />

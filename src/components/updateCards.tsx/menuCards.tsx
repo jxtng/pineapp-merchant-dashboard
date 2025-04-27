@@ -42,14 +42,25 @@ export const MenuCard = ({
   const auth: any = useAtomValue(authAtom);
   const [selectedCategories, setSelectedCategories] = React.useState<
     Record<string, any>[]
-  >(data ? data?.category : []);
+  >(
+    data?.category
+      ? Array.isArray(data.category)
+        ? data.category
+        : [data.category]
+      : []
+  );
+
   const formik = useFormik({
     initialValues: {
       name: data?.name ?? "",
       description: data?.description ?? "",
       merchant: auth?.merchant,
       inventory: data?.inventory ?? 0,
-      category: data?.category ?? [],
+      category: data?.category
+        ? Array.isArray(data.category)
+          ? data.category.map((cat: any) => cat._id || cat)
+          : [data.category._id || data.category]
+        : [],
       price: data?.price ?? 0,
       image: data?.image ?? "",
       cost_price: data?.cost_price ?? 0,
@@ -112,11 +123,12 @@ export const MenuCard = ({
   return (
     <form onSubmit={formik.handleSubmit} className="flex flex-col gap-2">
       <ImageUploader
-        className="mb-4 w-[239px] rounded-lg h-[273px]"
+        className="mb-4 rounded-lg bg-gray-100"
         apiImage={formik.values.image}
         defaultIcon={uploadImageIcon}
         onBase64Change={handleBase64Change}
       />
+
       <PrimaryInput
         name="name"
         placeholder="Product name"
@@ -143,6 +155,7 @@ export const MenuCard = ({
             : ""
         }
       />
+
       {!isEmpty(selectedCategories) && (
         <div>
           <span> Selected Categories:</span>
@@ -167,6 +180,7 @@ export const MenuCard = ({
           </div>
         </div>
       )}
+
       {!isEmpty(categories?.data?.categories) && (
         <Select
           onSelect={(option: { label: string; value: string }) => {
@@ -190,6 +204,7 @@ export const MenuCard = ({
           }
         />
       )}
+
       <PrimaryInput
         name="inventory"
         placeholder="Enter stock quantity"
@@ -204,6 +219,7 @@ export const MenuCard = ({
             : ""
         }
       />
+
       <PrimaryInput
         name="cost_price"
         placeholder="NGN 300 per unit"
@@ -218,6 +234,7 @@ export const MenuCard = ({
             : ""
         }
       />
+
       <PrimaryInput
         name="price"
         placeholder="NGN 300 per unit"
