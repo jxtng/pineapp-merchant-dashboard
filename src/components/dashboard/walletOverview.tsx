@@ -11,21 +11,6 @@ function WalletOverview() {
 
   return (
     <article className="flex-col flex gap-6 w-full">
-      {/* <div className="w-full md:max-w-64">
-        <Select
-          variant="plain"
-          placeholder="Today"
-          options={[
-            { label: "Today", value: "today" },
-            { label: "Yesterday", value: "yesterday" },
-            { label: "Last week", value: "last week" },
-            { label: "Last month", value: "last month" },
-          ]}
-          name="filter"
-          buttonClasses="!py-3.5"
-        />
-      </div> */}
-
       <TaxAction />
 
       <section className="flex gap-8 flex-wrap">
@@ -36,19 +21,8 @@ function WalletOverview() {
               title={values.tag}
               value={values.amount}
               key={i}
-              cta={
-                values.status === "pending" && (
-                  <button
-                    type="button"
-                    className="flex items-center gap-1 bg-light-green/10 rounded-md py-1.5 px-5 md:px-10 text-xs whitespace-nowrap"
-                  >
-                    <PiHandCoinsFill className="text-mid-green" />
-                    Pay Now
-                  </button>
-                )
-              }
+              cta={""}
               graphColor="green"
-              status={values.status as "pending" | "paid"}
               maxWidth="572px"
             />
           );

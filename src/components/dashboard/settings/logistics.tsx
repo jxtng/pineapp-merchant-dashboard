@@ -109,7 +109,8 @@ export default function Logistics(): JSX.Element {
   const [unsubscribingId, setUnsubscribingId] = useState<string | null>(null);
 
   // API Hooks
-  const { data: logisticsData, isPending: isLogisticsLoading } = useGetLogistics();
+  const { data: logisticsData, isPending: isLogisticsLoading } =
+    useGetLogistics();
   const { data: merchantDetails } = useGetMerchantDetails();
   const merchantId = merchantDetails?.merchant._id;
 
@@ -214,7 +215,7 @@ export default function Logistics(): JSX.Element {
         <PrimaryInput
           placeholder="Search"
           name="search"
-          bg="border-[#008B4D]/[26%] bg-[#FFFFF0]"
+          bg="border-[#008B4D]/[26%] bg-green-50/50"
           type="search"
           value={searchQuery}
           onChange={handleSearchChange}

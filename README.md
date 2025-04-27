@@ -1,6 +1,6 @@
 # PineApp Sales Tax Dashboard
 
-A comprehensive sales tax management dashboard built for merchants, admins, and super admins to handle tax-related operations and business management.
+A comprehensive sales tax management dashboard built for merchants and admins to handle tax-related operations and business management.
 
 ## Overview
 
@@ -38,7 +38,6 @@ A comprehensive sales tax management dashboard built for merchants, admins, and 
   ├── pos/                        # POS routes
   │   ├── admin/                  # Admin dashboard routes
   │   ├── merchant/               # Merchant dashboard routes
-  ├── super/                      # Super admin routes and dashboard items
   ├── merchant/                   # Merchant dashboard routes
   ├── forgot-password/            # Forgot password routes
   │   ├── verify-otp/             # Verify OTP routes for merchants
@@ -62,14 +61,10 @@ A comprehensive sales tax management dashboard built for merchants, admins, and 
 #### Authentication
 
 - `/register`: User registration
-- `/sign-in`: Default merchant sign-in
-- `/sign-in/merchant`: Merchant sign-in
-- `/sign-in/admin`: Admin sign-in
-- `/sign-in/super-admin`: Super Admin sign-in
+- `/sign-in`: User login
 
 #### Dashboards
 
-- `/home`: Super Admin Dashboard
 - `/admin`: Admin Dashboard
 - `/merchant`: Merchant Dashboard
 

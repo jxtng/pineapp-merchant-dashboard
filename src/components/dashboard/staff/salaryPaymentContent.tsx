@@ -117,7 +117,7 @@ const SalaryPaymentContent = () => {
             type="search"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            className="h-12 w-full px-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0] flex-grow outline-none"
+            className="h-12 w-full px-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50 flex-grow outline-none"
           />
 
           <div className="flex-shrink-0">

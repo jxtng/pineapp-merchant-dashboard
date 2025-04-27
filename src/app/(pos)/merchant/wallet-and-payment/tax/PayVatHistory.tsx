@@ -6,10 +6,7 @@ import Spinner from "@/src/components/spinner";
 import PurchaseTaxCard from "@/src/components/statCards/purchaseTaxCard";
 import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
 import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
-import {
-  useGetMerchantTax,
-  useListMerchantTaxes,
-} from "@/src/hooks/dashboardQueries/useMerchantTax";
+import { useListMerchantTaxes } from "@/src/hooks/dashboardQueries/useMerchantTax";
 import useDebounce from "@/src/hooks/useDebounce";
 import { addCommasToNumber, notify } from "@/src/utils/function";
 import dayjs from "dayjs";
@@ -87,7 +84,7 @@ export function PayVatHistory() {
             type="search"
             size="sm"
             placeholder="Search VAT"
-            bg="bg-[#FFFFF0]"
+            bg="bg-green-50/50"
             value={inputValue}
             onChange={(e: any) => setInputValue(e.target.value)}
           />

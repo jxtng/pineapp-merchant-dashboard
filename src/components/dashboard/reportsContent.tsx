@@ -1,28 +1,11 @@
 "use client";
 import ReportLayout from "@/src/components/layouts/reportLayout";
-import {
-  ReservationReports,
-  RevenueReports,
-  StaffReports,
-} from "@/src/components/statCards/reports";
+import { ReservationReports } from "@/src/components/statCards/reports";
 import { useState } from "react";
 
 function ReportContent() {
   const [reportOption, setReportOption] = useState("Reservation Report");
   const reports = ["Reservation Report"];
-
-  // const renderReport = () => {
-  //   switch (reportOption) {
-  //     case "Reservation Report":
-  //       return <ReservationReports />;
-  //     case "Revenue Report":
-  //       return <RevenueReports />;
-  //     case "Staff Report":
-  //       return <StaffReports />;
-  //     default:
-  //       return null;
-  //   }
-  // };
 
   return (
     <ReportLayout

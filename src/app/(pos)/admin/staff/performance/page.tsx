@@ -166,7 +166,7 @@ const StaffPerformance = () => {
             type="search"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            className="h-12 grow md:max-w-96 px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-[#FFFFF0] outline-none"
+            className="h-12 grow md:max-w-96 px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-green-50/50 outline-none"
           />
         </div>
       </section>

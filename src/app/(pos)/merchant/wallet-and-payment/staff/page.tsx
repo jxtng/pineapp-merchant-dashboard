@@ -22,7 +22,7 @@ function PurchaseHistory() {
         type="search"
         size="sm"
         placeholder="search"
-        bg="bg-[#FFFFF0]"
+        bg="bg-green-50/50"
         value={inputValue}
         onChange={(e: any) => setInputValue(e.target.value)}
       />

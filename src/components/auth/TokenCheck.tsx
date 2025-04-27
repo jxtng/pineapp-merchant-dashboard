@@ -39,8 +39,6 @@ const TokenCheck = () => {
       const redirectPath =
         userType === "merchant"
           ? "/sign-in/business"
-          : userType === "super"
-          ? "/sign-in/super-admin"
           : "/sign-in/";
 
       router.push(redirectPath);

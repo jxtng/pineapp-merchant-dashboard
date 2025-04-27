@@ -36,7 +36,7 @@ function PurchaseHistory({ search = true }: { search: boolean }) {
           type="search"
           size="sm"
           placeholder="Search for tax"
-          bg="bg-[#FFFFF0]"
+          bg="bg-green-50/50"
           value={inputValue}
           onChange={(e: any) => setInputValue(e.target.value)}
         />

@@ -17,10 +17,10 @@ export default function Page({ params }: { params: { slug: string } }) {
   const auth: any = useAtomValue(authAtom);
 
   const slug = params.slug;
-  type AllowedRoles = "super" | "admin" | "merchant";
+  type AllowedRoles = "admin" | "merchant";
 
   const isValidRole = (role: string): role is AllowedRoles =>
-    ["super", "admin", "merchant"].includes(role);
+    ["admin", "merchant"].includes(role);
 
   const role = isValidRole(slug?.[0]) ? slug[0] : "merchant";
 

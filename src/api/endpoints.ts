@@ -203,14 +203,6 @@ export const APIEndpoints = {
     }) => `/merchants/${merchant_id}/orders/${order_id}/invoice`,
   },
 
-  superAdmin: {
-    MERCHANT_CATEGORY: "/merchants/category",
-    MERCHANTS: "/merchants",
-    MERCHANTS_TAX: (merchant_id: string) => `/merchants/${merchant_id}/tax`,
-    MERCHANT_TAX_SUMMARY: (merchant_id: string) =>
-      `/merchants/${merchant_id}/tax/summary`,
-  },
-
   user: {
     MY_PROFILE: "/users/me",
     UPDATE_PROFILE: "/users/profile",
