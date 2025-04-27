@@ -55,9 +55,7 @@ const AttendanceView = ({
     {
       Header: "ID",
       accessor: "id",
-      Cell: (row: any) => (
-        <span className="block max-w-[100px] truncate">#{row._id}</span>
-      ),
+      Cell: (row: any) => <span>{row.staff_id}</span>,
     },
     {
       Header: "Name",
@@ -65,13 +63,23 @@ const AttendanceView = ({
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
           <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-[#333333] overflow-hidden">
-            <Image
-              src={row.user.image}
-              alt="Profile"
-              width={27}
-              height={27}
-              className="object-cover h-full w-auto mx-auto"
-            />
+            {row.user.image ? (
+              <Image
+                src={row.user.image}
+                alt="Profile"
+                width={27}
+                height={27}
+                className="object-cover h-full w-auto mx-auto"
+              />
+            ) : (
+              <div className="h-full w-full bg-gray-200 grid place-items-center text-xs font-medium">
+                {row.user.name
+                  .split(" ")
+                  .map((n: any[]) => n[0])
+                  .join("")
+                  .toUpperCase()}
+              </div>
+            )}
           </div>
           <div>
             <p>{row.user.name}</p>

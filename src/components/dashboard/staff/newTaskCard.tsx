@@ -14,11 +14,24 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const { createTask, updateTask } = useTask();
 
+  const formatDateForInput = (dateString?: string) => {
+    if (!dateString) return "";
+    const date = new Date(dateString);
+    // Format to YYYY-MM-DDThh:mm format for datetime-local input
+    return date.toISOString().slice(0, 16);
+  };
+
+  const formatDateForSubmission = (dateString: string) => {
+    if (!dateString) return "";
+    // Ensure the date is in full ISO format with timezone
+    return new Date(dateString).toISOString();
+  };
+
   const initialValues: InferType<typeof newTaskSchema> = {
-    staff_id: data?.staff?._id ?? "",
+    staff_id: data?.staff?.user?._id ?? "",
     title: data?.title ?? "",
-    inception_date: data?.inception_date ?? "",
-    deadline: data?.deadline ?? "",
+    inception_date: formatDateForInput(data?.inception_date) ?? "",
+    deadline: formatDateForInput(data?.deadline) ?? "",
     description: data?.description ?? "",
   };
 
@@ -26,7 +39,12 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
     initialValues,
     validationSchema: newTaskSchema,
     onSubmit: (values) => {
-      handleSubmit(values);
+      const formattedValues = {
+        ...values,
+        inception_date: formatDateForSubmission(values.inception_date),
+        deadline: formatDateForSubmission(values.deadline),
+      };
+      handleSubmit(formattedValues);
     },
   });
 

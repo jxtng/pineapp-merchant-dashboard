@@ -2,6 +2,7 @@
 import { useParams } from "next/navigation";
 import Spinner from "../../spinner";
 import { useGetTask } from "@/src/hooks/dashboardQueries/taskQueries";
+import { MdOutlineError } from "react-icons/md";
 
 const TaskDetails = () => {
   const params = useParams();
@@ -18,7 +19,20 @@ const TaskDetails = () => {
           <span className="sr-only">'Loading...'</span>
         </>
       ) : isError ? (
-        <>{error?.message}</>
+        <div className="flex flex-col items-center justify-center h-screen">
+          <MdOutlineError className="text-red-500 text-6xl mb-4" />
+          <h2 className="text-lg font-semibold text-red-500">
+            Error retrieving task details
+          </h2>
+          <details className="mt-2 text-sm">
+            <summary className="cursor-pointer text-gray-500 hover:text-gray-700">
+              Show error details
+            </summary>
+            <pre className="mt-2 p-2 bg-gray-50 rounded text-gray-600 overflow-auto">
+              {error?.message}
+            </pre>
+          </details>
+        </div>
       ) : (
         <section className="grid md:grid-cols-3 gap-5 font-poppins">
           <div className="md:col-span-2 space-y-10">

@@ -9,7 +9,7 @@ import NewTaskCard from "@/src/components/dashboard/staff/newTaskCard";
 import SidebarOptions from "@/src/components/layouts/sidebarOptions";
 import { useGetStaff } from "@/src/hooks/dashboardQueries/staffQueries";
 import useDebounce from "@/src/hooks/useDebounce";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { routeNameAtom, sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { authAtom } from "@/src/store/authAtoms";
 import { classNames } from "@/src/utils/function";
 import { useAtomValue } from "jotai";
@@ -29,7 +29,8 @@ const StaffContent = () => {
   const router = useRouter();
   const allStaff = useGetStaff(page + 1, debouncedInputValue);
   const auth = useAtomValue(authAtom);
-  const isAdmin = (auth as any)?.type?.toLowerCase() === "admin";
+  const routeName = useAtomValue(routeNameAtom);
+  const isAdmin = routeName === "admin";
 
   return (
     <article>
@@ -81,10 +82,7 @@ const StaffContent = () => {
               Total Staffs:{" "}
               <span className="font-extrabold text-green">
                 {allStaff?.data?.meta?.total}
-              </span>{" "}
-              <button type="button" aria-label="Settings">
-                <Image src={settingsIcon} alt="" />{" "}
-              </button>
+              </span>
             </p>
           </div>
 
@@ -96,7 +94,7 @@ const StaffContent = () => {
               type="search"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              className="h-12 w-full md:max-w-lg px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-[#FFFFF0] outline-none"
+              className="h-12 w-full md:max-w-lg px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-green-50/50 outline-none"
             />
 
             {isAdmin &&
