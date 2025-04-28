@@ -49,6 +49,27 @@ export const useListMerchantTaxes = (
   });
 };
 
+export const useGetMerchantTax = (page: number = 1, query: string = "") => {
+  const auth: any = useAtomValue(authAtom);
+
+  return useQuery({
+    queryKey: ["allInventories", auth?.merchant, page, query],
+    queryFn: async () => {
+      const params: any = {
+        page,
+      };
+      if (query) {
+        params.query = query;
+      }
+      const response = await api.get(
+        APIEndpoints.taxes.LIST_MERCHANT_TAXES(auth?.merchant),
+        { params }
+      );
+      return response.data;
+    },
+  });
+};
+
 export const useGetMerchantTaxSummary = () => {
   const auth: any = useAtomValue(authAtom);
 
