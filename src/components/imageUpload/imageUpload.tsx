@@ -93,7 +93,10 @@ const ImageUploader = ({
         disabled={isDisabled}
       />
       {uploading ? (
-        <div className="size-60 content-center">
+        <div
+          className="flex items-center justify-center"
+          style={{ width: `${width}px`, height: `${height}px` }}
+        >
           <Spinner />
         </div>
       ) : (

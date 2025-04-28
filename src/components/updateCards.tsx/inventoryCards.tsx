@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
 import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
@@ -10,7 +11,6 @@ import {
 import { useFormik } from "formik";
 import { useAtom, useSetAtom } from "jotai";
 import { isEmpty } from "lodash";
-import React, { useState } from "react";
 import ImageUploader from "../imageUpload/imageUpload";
 import { PrimaryInput } from "../inputs/input";
 import Select from "../select/select";
@@ -75,13 +75,23 @@ export const InventoryCards = ({
       cost_price: data?.cost_price ?? "",
       perishable: data?.perishable ?? false,
     },
-
     validationSchema: inventoryValidationSchema,
     enableReinitialize: true,
     onSubmit: async (values) => {
       handleSubmit(values);
     },
   });
+
+  // If in edit mode, mark all fields as touched initially
+  useEffect(() => {
+    if (data) {
+      const touchedFields = Object.keys(formik.values).reduce((acc, field) => {
+        acc[field] = true;
+        return acc;
+      }, {} as Record<string, boolean>);
+      formik.setTouched(touchedFields);
+    }
+  }, [data, formik]);
 
   const handleBase64Change = (base64String: string, publicId: string) => {
     setBase64Image(base64String);
@@ -153,6 +163,8 @@ export const InventoryCards = ({
     handleClose();
   }
 
+  const isFormValid = formik.isValid && Object.keys(formik.touched).length > 0;
+
   return (
     <form onSubmit={formik.handleSubmit} className="flex flex-col gap-6">
       <div className="pb-2">
@@ -167,7 +179,7 @@ export const InventoryCards = ({
       <PrimaryInput
         name="name"
         placeholder="Enter product name"
-        label="Product Name"
+        label="Product Name *"
         value={formik.values.name}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
@@ -180,7 +192,7 @@ export const InventoryCards = ({
       <PrimaryInput
         name="description"
         placeholder="Brief description of product"
-        label="Product Description"
+        label="Product Description *"
         value={formik.values.description}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
@@ -194,7 +206,7 @@ export const InventoryCards = ({
         name="inventory"
         placeholder="e.g. 100 Cartons"
         type="number"
-        label="Stock Quantity"
+        label="Stock Quantity *"
         value={formik.values.inventory}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
@@ -255,7 +267,7 @@ export const InventoryCards = ({
       <PrimaryInput
         name="price"
         placeholder="e.g. NGN 300 per unit"
-        label="Selling Price per unit"
+        label="Selling Price per unit *"
         type="number"
         value={formik.values.price}
         onChange={formik.handleChange}
@@ -350,7 +362,11 @@ export const InventoryCards = ({
 
         <PrimaryButton
           type="submit"
-          disabled={createNewInventory?.isPending || updateInventory?.isPending}
+          disabled={
+            createNewInventory?.isPending ||
+            updateInventory?.isPending ||
+            !isFormValid
+          }
         >
           {createNewInventory?.isPending || updateInventory?.isPending ? (
             <Spinner />

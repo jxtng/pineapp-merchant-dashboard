@@ -5,12 +5,7 @@ import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservatio
 import Spinner from "../spinner";
 import { PrimaryButton } from "../button/button";
 import { FaPen } from "react-icons/fa";
-import Image from "next/image";
-import thumb from "@/src/assets/dashboardIcons/thumb.svg";
-import { stIcons } from "@/src/assets/icons";
-import { addCommasToNumber, classNames } from "@/src/utils/function";
-import { useState } from "react";
-import { BsCheck } from "react-icons/bs";
+import { addCommasToNumber } from "@/src/utils/function";
 import { format } from "date-fns";
 
 export const ReservationCategoryCards = ({
@@ -98,10 +93,7 @@ export const ReservationCategoryCards = ({
     </Formik>
   );
 };
-const cardDetails = [
-  { name: "Cash", icon: stIcons["debit"]() },
-  { name: "Debit Card or Transfer", icon: stIcons["cash"]() },
-];
+
 export const ReservationPreview = ({
   type,
   values,
@@ -117,8 +109,6 @@ export const ReservationPreview = ({
   isLoading: boolean;
   handlePay: (x: string, y: number) => void;
 }) => {
-  const [makePayment, setMakePayment] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState("");
   const tableOrRoomDetails = filterOption.reservables?.find(
     (item: any) => item.name === values.reserved_for_name
   );
@@ -150,38 +140,38 @@ export const ReservationPreview = ({
         )
       : 1;
 
-  console.log(
-    "Check-in:",
-    checkinDateTime,
-    "Check-out:",
-    checkoutDateTime,
-    "Duration:",
-    duration
-  );
-
   const subTotal = tableOrRoomDetails?.price
     ? tableOrRoomDetails?.price * duration
-    : 0;
+    : 1;
   const tax = subTotal * 0.05;
   const total = subTotal + tax;
 
   return (
     <div className="flex flex-col gap-5 px-4 divide-y">
       <div className="space-y-3">
-        <div className="flex justify-between items-center">
-          <h3 className="text-xl inline-flex gap-2 items-center capitalize">
-            {`${type.charAt(0).toUpperCase() + type.slice(1)}, ${
-              values.reserved_for_name
-            }`}
-            : {values.customer_details.full_name}
-            <FaPen
-              onClick={() => setShowPreview(false)}
-              className="cursor-pointer"
-            />
-          </h3>
-          <span className="bg-[#FFEDBE] text-yellow-800 px-2 py-1 rounded flex items-center gap-2 font-light text-sm">
-            <BsCheck /> Pending
+        <h3 className="text-xl inline-flex gap-2 items-center capitalize">
+          {`${type.charAt(0).toUpperCase() + type.slice(1)}, ${
+            values.reserved_for_name
+          }`}
+          : {values.customer_details.full_name}
+        </h3>
+
+        <div className="flex justify-between items-center gap-4">
+          <span
+            className={`${
+              values.status === "checked-in" || values.status === "checked-out"
+                ? "bg-green-100 text-green-800"
+                : values.status === "cancelled"
+                ? "bg-red-100 text-red-800"
+                : "bg-[#FFEDBE] text-yellow-800"
+            } px-2 py-1 rounded flex items-center gap-2 font-light text-sm capitalize`}
+          >
+            {values.status}
           </span>
+          <FaPen
+            onClick={() => setShowPreview(false)}
+            className="cursor-pointer"
+          />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <p>{values.customer_details.email_address}</p>
@@ -198,26 +188,41 @@ export const ReservationPreview = ({
       </div>
       <div className="grid grid-cols-2 gap-4 pt-5">
         <p className="font-semibold">Reserved Spot</p>
-        <p>{values.reserved_for_name}</p>
+        <p className="capitalize">{values.reserved_for_name}</p>
 
         <p className="font-semibold">Level/Floor</p>
-        <p>{filterOption.name}</p>
+        <p className="capitalize">{filterOption.name}</p>
 
         <p className="font-semibold">Check-in Date</p>
         <p>{values.checkin_date}</p>
 
+        <p className="font-semibold">Check-out Date</p>
+        <p>{values.checkout_date}</p>
+
         <p className="font-semibold">Duration</p>
         <p>{`${duration}hrs`}</p>
 
-        <p className="font-semibold">Check-out Date</p>
-        <p>{values.checkout_date}</p>
+        <p className="font-semibold">Check-in Time</p>
+        <p>{values.checkin_time}</p>
+
+        <p className="font-semibold">Check-out Time</p>
+        <p>{values.checkout_time}</p>
+
+        <p className="font-semibold">
+          {type === "room" ? "Room Price" : "Table Price"}
+        </p>
+        <p className="text-right">
+          ₦{addCommasToNumber(tableOrRoomDetails?.price) ?? 0}
+        </p>
       </div>
+
       <div className="grid grid-cols-2 pt-4">
         <p className="font-semibold">Sub Total</p>
         <p className="text-right">₦{addCommasToNumber(subTotal)}</p>
         <p className="font-semibold">Purchase Tax (5%)</p>
         <p className="text-right">₦{addCommasToNumber(tax)}</p>
       </div>
+
       <div className="flex-1 pt-4">
         <div className="grid grid-cols-2">
           <p className="font-semibold text-xl mt-2">Total</p>
@@ -225,56 +230,11 @@ export const ReservationPreview = ({
         </div>
 
         <div className="items-center  justify-center h-auto w-full flex flex-col mt-10 gap-4">
-          {!makePayment ? (
-            <>
-              {/* <Image src={thumb} alt="thumb" /> */}
-              <p className="text-center">Approve Order</p>
-            </>
-          ) : (
-            <div className="w-full">
-              Payment Method
-              <div className="grid grid-cols-2 gap-4">
-                {cardDetails.map((item, i) => (
-                  <div
-                    className="group cursor-pointer"
-                    key={i}
-                    onClick={() => setPaymentMethod(item.name)}
-                  >
-                    <div
-                      className={classNames(
-                        item.name === paymentMethod
-                          ? "text-green border-green"
-                          : "text-[#5E5E5E]",
-                        "rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-green group-hover:text-green h-16 lg:h-[6.27rem] grid place-items-center"
-                      )}
-                    >
-                      {item.icon}
-                    </div>
-                    <p
-                      className={classNames(
-                        item.name === paymentMethod
-                          ? "text-green font-bold"
-                          : "",
-                        "text-center group-hover:text-green"
-                      )}
-                    >
-                      {item.name}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           <PrimaryButton
-            onClick={() =>
-              makePayment
-                ? handlePay(paymentMethod, total)
-                : setMakePayment(true)
-            }
-            disabled={(makePayment && !paymentMethod) || isLoading}
+            onClick={() => handlePay(type, total)}
+            disabled={isLoading}
           >
-            {makePayment ? "Process Transaction" : "Make Payment"}
+            Make Payment
           </PrimaryButton>
         </div>
       </div>

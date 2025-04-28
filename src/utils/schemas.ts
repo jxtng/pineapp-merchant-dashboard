@@ -216,4 +216,12 @@ export const reservableSchema = Yup.object().shape({
   name: Yup.string().required("Field is required"),
   price: Yup.number().required("Field is required"),
   capacity: Yup.number().required("Field is required"),
+  size: Yup.number().when("type", {
+    is: "room",
+    then: (schema) => schema.required("Room size is required"),
+    otherwise: (schema) => schema.optional(),
+  }),
+  description: Yup.string(),
+  amenity: Yup.string(),
+  type: Yup.string(),
 });

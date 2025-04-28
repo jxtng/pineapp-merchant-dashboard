@@ -8,17 +8,29 @@ import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservatio
 import ImageUploader from "../imageUpload/imageUpload";
 import { isEmpty } from "lodash";
 import { reservableSchema } from "@/src/utils/schemas";
+import { PrimaryButton } from "../button/button";
+
 const EditRoomDetails = ({
   data,
+  handleClose,
 }: {
   data?: Record<string, any> | null;
   handleClose: () => void;
 }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
-  const [base64Image1, setBase64Image1] = useState<string | null>(null);
-  const [base64Image2, setBase64Image2] = useState<string | null>(null);
-  const [base64Image3, setBase64Image3] = useState<string | null>(null);
-  const [base64Image4, setBase64Image4] = useState<string | null>(null);
+  const [base64Image1, setBase64Image1] = useState<string | null>(
+    data?.image?.[0] || null
+  );
+  const [base64Image2, setBase64Image2] = useState<string | null>(
+    data?.image?.[1] || null
+  );
+  const [base64Image3, setBase64Image3] = useState<string | null>(
+    data?.image?.[2] || null
+  );
+  const [base64Image4, setBase64Image4] = useState<string | null>(
+    data?.image?.[3] || null
+  );
+
   const { slotReservableMutation } = useReservationMutations();
 
   const initialValues = {
@@ -28,16 +40,28 @@ const EditRoomDetails = ({
     size: data?.size ?? "",
     description: data?.description ?? "",
     amenity: data?.amenity ?? "",
+    type: "room",
   };
   const formik = useFormik({
     initialValues,
     validationSchema: reservableSchema,
     enableReinitialize: true,
     onSubmit: (values) => {
-      console.log({ values, data });
       handleSubmit(values);
     },
   });
+
+  // If in edit mode, mark all fields as touched initially
+  useEffect(() => {
+    if (data) {
+      const touchedFields = Object.keys(formik.values).reduce((acc, field) => {
+        acc[field] = true;
+        return acc;
+      }, {} as Record<string, boolean>);
+      formik.setTouched(touchedFields);
+    }
+  }, [data, formik]);
+
   useEffect(() => {
     const nonEmptyImages = [
       base64Image1,
@@ -62,166 +86,161 @@ const EditRoomDetails = ({
     closeForm();
   }
 
+  const isFormValid = formik.isValid && Object.keys(formik.touched).length > 0;
+
   return (
     <FormikProvider value={formik}>
       <Form className="flex flex-col gap-5 px-4">
-        <div className="flex flex-col gap-5 px-4">
-          <Field name="name">
+        <Field name="name">
+          {({ field, meta }: FieldProps) => (
+            <PrimaryInput
+              placeholder="Enter room name (e.g., Suite 101)"
+              label="Room Name *"
+              variant="plain"
+              type="text"
+              {...field}
+              error={meta.touched && meta.error ? meta.error : ""}
+            />
+          )}
+        </Field>
+        <Field name="price">
+          {({ field, meta }: FieldProps) => (
+            <PrimaryInput
+              placeholder="Enter room price per night"
+              label="Room Price *"
+              variant="plain"
+              type="number"
+              {...field}
+              error={meta.touched && meta.error ? meta.error : ""}
+            />
+          )}
+        </Field>
+        <Field name="size">
+          {({ field, meta }: FieldProps) => (
+            <PrimaryInput
+              placeholder="Enter room size in square meters"
+              label="Room Size *"
+              variant="plain"
+              type="number"
+              {...field}
+              error={meta.touched && meta.error ? meta.error : ""}
+            />
+          )}
+        </Field>
+        <Field name="capacity">
+          {({ field, meta }: FieldProps) => (
+            <PrimaryInput
+              placeholder="Enter maximum number of guests"
+              label="Guest Capacity *"
+              type="number"
+              variant="plain"
+              {...field}
+              error={meta.touched && meta.error ? meta.error : ""}
+            />
+          )}
+        </Field>
+        <div className="pt-6 flex flex-col gap-5">
+          <Field name="description">
             {({ field, meta }: FieldProps) => (
               <PrimaryInput
-                placeholder="A1"
-                label="Room Name"
+                placeholder="Enter room description (e.g., Luxury suite with city view and private balcony)"
+                label="Description"
+                type={"textarea"}
                 variant="plain"
-                type="text"
                 {...field}
                 error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
           </Field>
-          <Field name="price">
-            {({ field, meta }: FieldProps) => (
-              <PrimaryInput
-                placeholder="# 1"
-                label="Room Price"
-                variant="plain"
-                type="number"
-                {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
-              />
-            )}
-          </Field>
-          <Field name="size">
-            {({ field, meta }: FieldProps) => (
-              <PrimaryInput
-                placeholder="23 "
-                label="Room Size"
-                variant="plain"
-                type="number"
-                {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
-              />
-            )}
-          </Field>
-          <Field name="capacity">
-            {({ field, meta }: FieldProps) => (
-              <PrimaryInput
-                placeholder="e.g 12"
-                label="Guest Capacity"
-                type="number"
-                variant="plain"
-                {...field}
-                error={meta.touched && meta.error ? meta.error : ""}
-              />
-            )}
-          </Field>
-          <div className="pt-6 flex flex-col gap-5">
-            <Field name="description">
-              {({ field, meta }: FieldProps) => (
-                <PrimaryInput
-                  placeholder="overlooking the city"
-                  label="Description"
-                  type={"textarea"}
-                  variant="plain"
-                  {...field}
-                  error={meta.touched && meta.error ? meta.error : ""}
-                />
-              )}
-            </Field>
 
-            {/* <Field name="bed_configuration">
-              {({ field, meta }: FieldProps) => (
-                <PrimaryInput
-                  placeholder="1 queen bed size"
-                  label="Bed configuration"
-                  variant="plain"
-                  disabled
-                  {...field}
-                  error={meta.touched && meta.error ? meta.error : ''}
-                />
-              )}
-            </Field> */}
+          <Field name="amenity">
+            {({ field, meta }: FieldProps) => (
+              <PrimaryInput
+                placeholder="Enter amenities separated by commas (e.g., WiFi, Smart TV, Mini Bar)"
+                label="Amenities"
+                variant="plain"
+                {...field}
+                error={meta.touched && meta.error ? meta.error : ""}
+              />
+            )}
+          </Field>
+        </div>
+        <div className="w-full overflow-x-auto">
+          <div className="flex gap-3">
+            <ImageUploader
+              apiImage={base64Image1 || ""}
+              variant="green"
+              width={124}
+              height={106}
+              id="1stView"
+              placeholderText="1st view"
+              onBase64Change={(base64String: string) => {
+                setBase64Image1(base64String);
+              }}
+            />
+            <ImageUploader
+              apiImage={base64Image2 || ""}
+              variant="green"
+              width={124}
+              height={106}
+              id="2ndView"
+              isDisabled={isEmpty(base64Image1)}
+              placeholderText="2nd view"
+              onBase64Change={(base64String: string) => {
+                setBase64Image2(base64String);
+              }}
+            />
+            <ImageUploader
+              apiImage={base64Image3 || ""}
+              variant="green"
+              width={124}
+              height={106}
+              id="3rdView"
+              placeholderText="3rd view"
+              isDisabled={!base64Image1 || !base64Image2}
+              onBase64Change={(base64String: string) => {
+                setBase64Image3(base64String);
+              }}
+            />
+            <ImageUploader
+              apiImage={base64Image4 || ""}
+              variant="green"
+              width={124}
+              height={106}
+              id="4thView"
+              placeholderText="4th view"
+              isDisabled={
+                isEmpty(base64Image1) ||
+                isEmpty(base64Image2) ||
+                isEmpty(base64Image3)
+              }
+              onBase64Change={(base64String: string) => {
+                setBase64Image4(base64String);
+              }}
+            />
+          </div>
+        </div>
 
-            <Field name="amenity">
-              {({ field, meta }: FieldProps) => (
-                <PrimaryInput
-                  placeholder="eg. wifi, tv, mini fridge"
-                  label="Amenities"
-                  variant="plain"
-                  {...field}
-                  error={meta.touched && meta.error ? meta.error : ""}
-                />
-              )}
-            </Field>
-          </div>
-          <div className="w-full overflow-x-auto">
-            <div className="flex gap-3">
-              <ImageUploader
-                apiImage=""
-                variant="green"
-                width={124}
-                height={106}
-                id="istView"
-                placeholderText="1st view"
-                onBase64Change={(base64String: string) => {
-                  setBase64Image1(base64String);
-                  // setFieldValue('image', base64String);
-                }}
-              />
-              <ImageUploader
-                apiImage=""
-                variant="green"
-                width={124}
-                height={106}
-                id="2ndView"
-                isDisabled={isEmpty(base64Image1)}
-                placeholderText="2nd view"
-                onBase64Change={(base64String: string) => {
-                  setBase64Image2(base64String);
-                  // setFieldValue('image', base64String);
-                }}
-              />
-              <ImageUploader
-                apiImage={""}
-                variant="green"
-                width={124}
-                height={106}
-                id="3rdView"
-                placeholderText="3rd view"
-                isDisabled={!base64Image1 || !base64Image2}
-                onBase64Change={(base64String: string) => {
-                  setBase64Image3(base64String);
-                  // setFieldValue('image', base64String);
-                }}
-              />
-              <ImageUploader
-                apiImage=""
-                variant="green"
-                width={124}
-                height={106}
-                id="4thView"
-                placeholderText="4th view"
-                isDisabled={
-                  isEmpty(base64Image1) ||
-                  isEmpty(base64Image2) ||
-                  isEmpty(base64Image3)
-                }
-                onBase64Change={(base64String: string) => {
-                  setBase64Image4(base64String);
-                  // setFieldValue('image', base64String);
-                }}
-              />
-            </div>
-          </div>
-
-          <div className="w-full items-end justify-end">
-            <button
-              className="bg-mid-green p-6 text-white font-normal rounded-[10px] text-base"
-              type="submit"
-              disabled={slotReservableMutation.isPending}
-            >
-              {slotReservableMutation.isPending ? <Spinner /> : "save"}
-            </button>
-          </div>
+        <div className="w-full flex gap-4 items-end justify-end">
+          <PrimaryButton
+            variant="transparent"
+            width="w-auto"
+            onClick={closeForm}
+          >
+            Cancel
+          </PrimaryButton>
+          <PrimaryButton
+            variant="mid-green"
+            width="w-auto"
+            type="submit"
+            disabled={slotReservableMutation.isPending || !isFormValid}
+          >
+            {slotReservableMutation.isPending ? (
+              <Spinner />
+            ) : (
+              "Save Room Details"
+            )}
+          </PrimaryButton>
         </div>
       </Form>
     </FormikProvider>

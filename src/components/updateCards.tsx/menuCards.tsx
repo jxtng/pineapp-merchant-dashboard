@@ -1,8 +1,8 @@
+import React, { useEffect, useState } from "react";
 import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useFormik } from "formik";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import React, { useState } from "react";
 import * as Yup from "yup";
 
 import useProductQuesries, {
@@ -71,6 +71,18 @@ export const MenuCard = ({
       handleSubmit(values);
     },
   });
+
+  // If in edit mode, mark all fields as touched initially
+  useEffect(() => {
+    if (data) {
+      const touchedFields = Object.keys(formik.values).reduce((acc, field) => {
+        acc[field] = true;
+        return acc;
+      }, {} as Record<string, boolean>);
+      formik.setTouched(touchedFields);
+    }
+  }, [data, formik]);
+
   const handleBase64Change = (base64String: string) => {
     setBase64Image(base64String);
     formik.setFieldValue("image", base64String);
@@ -120,6 +132,8 @@ export const MenuCard = ({
   if (createNewProduct.isSuccess || updateProduct.isSuccess) {
     handleClose();
   }
+  const isFormValid = formik.isValid && Object.keys(formik.touched).length > 0;
+
   return (
     <form onSubmit={formik.handleSubmit} className="flex flex-col gap-2">
       <ImageUploader
@@ -132,7 +146,7 @@ export const MenuCard = ({
       <PrimaryInput
         name="name"
         placeholder="Product name"
-        label="Product Name"
+        label="Product Name *"
         value={formik.values.name}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
@@ -145,7 +159,7 @@ export const MenuCard = ({
       <PrimaryInput
         name="description"
         placeholder="Product description"
-        label="Product Description"
+        label="Product Description *"
         value={formik.values.description}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
@@ -156,59 +170,32 @@ export const MenuCard = ({
         }
       />
 
-      {!isEmpty(selectedCategories) && (
-        <div>
-          <span> Selected Categories:</span>
-          <div className="flex items-center gap-3 flex-wrap">
-            {selectedCategories.map((category, key) => {
-              return (
-                <p
-                  key={key}
-                  className="flex px-2.5 py-1 rounded-full border border-green gap-2 items-center"
-                >
-                  <span>{category.label ?? category?.name}</span>{" "}
-                  <button
-                    type="button"
-                    className="hover:text-red-500"
-                    onClick={() => handleRemove(category)}
-                  >
-                    x
-                  </button>
-                </p>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {!isEmpty(categories?.data?.categories) && (
-        <Select
-          onSelect={(option: { label: string; value: string }) => {
-            handleCategoriesChange(option);
-          }}
-          variant="coloured"
-          value={formik.values.category}
-          label="Inventory Category"
-          placeholder="Select product category"
-          options={
-            categories?.data?.categories?.map((item: any) => ({
-              ...item,
-              label: item.name,
-            })) || []
-          }
-          name="category"
-          error={
-            formik.touched.category && formik.errors.category
-              ? formik.errors.category
-              : ""
-          }
-        />
-      )}
+      <Select
+        options={
+          categories?.data?.categories?.map((item: any) => ({
+            ...item,
+            label: item.name,
+          })) || []
+        }
+        onSelect={(option: { label: string; value: string }) => {
+          handleCategoriesChange(option);
+        }}
+        variant="coloured"
+        value={formik.values.category}
+        label="Product Category"
+        placeholder="Select product category"
+        name="category"
+        error={
+          formik.touched.category && formik.errors.category
+            ? formik.errors.category
+            : ""
+        }
+      />
 
       <PrimaryInput
         name="inventory"
         placeholder="Enter stock quantity"
-        label="Number of stock available"
+        label="Number of stock available *"
         type="number"
         value={formik.values.inventory}
         onChange={formik.handleChange}
@@ -238,7 +225,7 @@ export const MenuCard = ({
       <PrimaryInput
         name="price"
         placeholder="NGN 300 per unit"
-        label="Selling Price per unit"
+        label="Selling Price per unit *"
         type="number"
         value={formik.values.price}
         onChange={formik.handleChange}
@@ -260,8 +247,11 @@ export const MenuCard = ({
         </button>
         <PrimaryButton
           type="submit"
-          disabled={createNewProduct?.isPending || updateProduct?.isPending}
-          width="w-fit"
+          disabled={
+            createNewProduct?.isPending ||
+            updateProduct?.isPending ||
+            !isFormValid
+          }
         >
           {createNewProduct?.isPending || updateProduct?.isPending ? (
             <Spinner />

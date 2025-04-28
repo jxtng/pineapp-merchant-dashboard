@@ -154,20 +154,21 @@ export function generateTimeSlots(openTime?: string, closeTime?: string) {
   }
 
   const parseTime = (timeStr: string) => {
-    // Handle different time formats: "HH:MM AM/PM" or "HH:MM" (24-hour format)
-    const parts = timeStr.split(" ");
-    const time = parts[0];
-    const modifier = parts.length > 1 ? parts[1] : null;
+    // Handle formats like "6AM" or "11PM"
+    const match = timeStr.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i);
+    if (!match) {
+      throw new Error(`Invalid time format: ${timeStr}`);
+    }
 
-    let [hours, minutes] = time.split(":").map(Number);
+    let hours = parseInt(match[1], 10);
+    const minutes = match[2] ? parseInt(match[2], 10) : 0;
+    const modifier = match[3].toUpperCase();
 
-    // Apply AM/PM modifier if present
-    if (modifier) {
-      if (modifier.toLowerCase() === "pm" && hours < 12) {
-        hours += 12;
-      } else if (modifier.toLowerCase() === "am" && hours === 12) {
-        hours = 0;
-      }
+    // Convert to 24-hour format
+    if (modifier === "PM" && hours < 12) {
+      hours += 12;
+    } else if (modifier === "AM" && hours === 12) {
+      hours = 0;
     }
 
     return { hours, minutes };
@@ -198,30 +199,16 @@ export function generateTimeSlots(openTime?: string, closeTime?: string) {
     return timeSlots;
   } catch (error) {
     console.error("Error generating time slots:", error);
-    return [
-      "08:00",
-      "09:00",
-      "10:00",
-      "11:00",
-      "12:00",
-      "13:00",
-      "14:00",
-      "15:00",
-      "16:00",
-      "17:00",
-    ];
+    return []; // Return empty array instead of default slots on error
   }
 }
 
 export const transformReservationToEvent = (reservation: any) => {
-  // Extract the start and end times
   const startTime = new Date(reservation.start_time);
   const endTime = new Date(reservation.end_time);
 
-  // Calculate the duration in hours
   const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60 * 60);
 
-  // Format the start time to 'HH:mm'
   const formattedTime = startTime.toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
@@ -229,13 +216,28 @@ export const transformReservationToEvent = (reservation: any) => {
 
   return {
     name:
-      reservation.third_party_contact.name ||
-      reservation.customer_details.full_name,
-    location: reservation.reservable.name,
+      reservation.third_party_contact?.name ||
+      reservation.customer_details?.full_name,
+    location: reservation.reservable?.name,
     time: formattedTime,
     duration: duration,
     people: reservation.expected_number_of_guests,
-    status: reservation.status === "confirmed" ? "booked" : "reserved",
+    status: reservation.status || "pending",
     id: reservation._id,
   };
 };
+
+export function convertTo24Hour(time12h: string) {
+  const [time, modifier] = time12h.split(/(?=[AP]M)/);
+  let [hours, minutes] = time.trim().split(":");
+
+  let hoursNum = parseInt(hours, 10);
+
+  if (hoursNum === 12) {
+    hoursNum = modifier.toUpperCase() === "PM" ? 12 : 0;
+  } else if (modifier.toUpperCase() === "PM") {
+    hoursNum = hoursNum + 12;
+  }
+
+  return `${hoursNum.toString().padStart(2, "0")}:${minutes || "00"}`;
+}

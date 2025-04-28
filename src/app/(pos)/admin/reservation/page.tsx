@@ -39,19 +39,22 @@ function Reservation() {
   const [date, setDate] = useState(new Date());
   const debouncedInputValue = useDebounce(inputValue, 700);
   const { merchantDetails } = useMerchantProfile();
-  console.log("Work Period:", merchantDetails?.data?.merchant?.work_period);
+
   const [activeView, setActiveView] = useState<"table" | "room">("table");
   const [filterOption, setFilterOption] = useState<any | null>(null);
   const { data: categories, isLoading: isLoadingCategories } =
     useGetReservationCategory(activeView);
+
   const { data: reservations, isLoading } = useGetReservations(
     dayjs(date).format("YYYY-MM-DD"),
     filterOption?._id
   );
+
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   useOnClickOutside(dropdownRef, () => {
     setShowOptions(false);
   });
+
   const { data: results, isLoading: isLoadingSearch } =
     useSearchReservations(debouncedInputValue);
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
@@ -59,16 +62,21 @@ function Reservation() {
     setOpensideBar(false);
     setSideBarItems("");
   };
+
   useEffect(() => {
     if (categories?.length > 0) {
       setFilterOption(categories[0]);
+
       const workPeriod = merchantDetails?.data?.merchant?.work_period;
+
       const timeSlotsFromWorkPeriod = workPeriod
         ? generateTimeSlots(workPeriod?.open_time, workPeriod?.close_time)
         : [];
+
       setTimeSlots(timeSlotsFromWorkPeriod);
     }
-  }, [categories, activeView]);
+  }, [categories, activeView, merchantDetails?.data?.merchant?.work_period]);
+
   const handleEditReservable = (reservable: any) => {
     setSelectedReservable(reservable);
     setSideBarItems(
@@ -76,11 +84,13 @@ function Reservation() {
     );
     setOpensideBar(true);
   };
-  console.log({ results });
+
   return (
     <div className="flex flex-col items-start">
+      {/* Table | Room Reservation Tab */}
       <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xxl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
         <button
+          type="button"
           className={classNames(
             activeView === "table"
               ? "bg-[#008B4D] text-white"
@@ -92,6 +102,7 @@ function Reservation() {
           Table Reservation
         </button>
         <button
+          type="button"
           className={classNames(
             activeView === "room"
               ? "bg-[#008B4D] text-white"
@@ -104,7 +115,8 @@ function Reservation() {
         </button>
       </div>
 
-      <div className="flex  lg:mb-[40px]  w-full flex-col  items-center gap-6 justify-between ">
+      {/* Category Selection and Search Bar */}
+      <div className="flex mt-10 lg:mb-10 w-full flex-col  items-center gap-6 justify-between ">
         <div className="md:flex flex-row w-full  whitespace-nowrap items-center justify-between">
           <div className="flex flex-wrap w-full gap-3 items-center max-md:my-4">
             {isLoadingCategories ? (
@@ -115,10 +127,10 @@ function Reservation() {
               categories?.map((category: any) => (
                 <button
                   type="button"
-                  className={`font-[500] text-base capitalize ${
+                  className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                     filterOption?.name === category.name
-                      ? "border-b-[1px] px-4 pb-[4px] rounded-[10px]   shadow-sm border-[#008B4D] text-[#008B4D]"
-                      : ""
+                      ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                      : "border-gray-50"
                   }`}
                   key={category._id ?? category.name}
                   onClick={() => setFilterOption(category)}
@@ -138,22 +150,23 @@ function Reservation() {
               +
             </button>
           </div>
-          <div className="flex lg:flex-row flex-col md:my-8 w-full md:justify-end md:items-end whitespace-nowrap">
+          <div className="flex lg:flex-row flex-col md:my-4 w-full md:justify-end md:items-end gap-4">
             <div className="flex flex-row w-auto justify-end gap-3">
-              <div className="w-full lg:w-fit">
-                <PrimaryDatePicker selected={date} setSelected={setDate} />
-              </div>
-              <div className="w-full lg:w-fit">
-                <PrimaryButton
-                  variant="green"
-                  onClick={() => {
-                    setSideBarItems("New Reservation");
-                    setOpensideBar(true);
-                  }}
-                >
-                  New Reservation
-                </PrimaryButton>
-              </div>
+              <PrimaryDatePicker
+                selected={date}
+                setSelected={setDate}
+                className="h-[52px] px-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
+              />
+              <PrimaryButton
+                variant="green"
+                className="h-[52px] px-5 rounded-[10px]"
+                onClick={() => {
+                  setSideBarItems("New Reservation");
+                  setOpensideBar(true);
+                }}
+              >
+                New Reservation
+              </PrimaryButton>
             </div>
           </div>
         </div>
@@ -163,7 +176,7 @@ function Reservation() {
               placeholder="Search a name or Order"
               type="search"
               disabled={categories?.length === 0}
-              className="h-[52px] w-full px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-[#FFFFF0]"
+              className="h-[52px] w-full px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
               onChange={(e) => {
                 setInputValue(e.target.value);
               }}
@@ -182,12 +195,14 @@ function Reservation() {
           </div>
         </div>
       </div>
+
+      {/* Reservation Calendar */}
       <div className="w-full max-lg:mt-10">
         {isLoadingCategories || isLoading ? (
           <Spinner />
         ) : !categories || categories?.length <= 0 ? (
           <Empty />
-        ) : filterOption && timeSlots?.length > 0 ? (
+        ) : filterOption ? (
           <SchedulerComponent
             events={
               reservations?.reservations?.map(transformReservationToEvent) || []
@@ -201,12 +216,17 @@ function Reservation() {
           <div className="flex flex-col items-center justify-center w-full h-[300px]">
             <Empty
               title="No Reservations"
-              description="You have no reservations for this date"
+              description={
+                !filterOption
+                  ? "Please select a category"
+                  : "You have no reservations for this date"
+              }
             />
           </div>
         )}
       </div>
 
+      {/* Sidebar for Adding New Reservation */}
       <SidebarOptions title={sideBarItems}>
         {sideBarItems === "New Reservation" && (
           <AddReservation
@@ -215,18 +235,24 @@ function Reservation() {
             workPeriod={merchantDetails?.data?.merchant?.work_period}
           />
         )}
+
+        {/* Sidebar for Adding New Category */}
         {sideBarItems === "Add New Category" && (
           <ReservationCategoryCards
             type={activeView}
             handleClose={handleClose}
           />
         )}
+
+        {/* Sidebar for Editing Table/Slot/Space Details */}
         {sideBarItems === "Slot /Table /Space" && (
           <EditTableDetails
             data={selectedReservable}
             handleClose={handleClose}
           />
         )}
+
+        {/* Sidebar for Editing Room Details */}
         {sideBarItems === "Room Details" && (
           <EditRoomDetails
             data={selectedReservable}
@@ -234,6 +260,8 @@ function Reservation() {
           />
         )}
       </SidebarOptions>
+
+      {/* Success Modal */}
       <Modal isOpen={open} onClose={() => setOpen(false)}>
         <SuccessBox
           closeModal={() => {
@@ -250,46 +278,3 @@ function Reservation() {
 }
 
 export default Reservation;
-
-const events = [
-  {
-    name: "Alex Ikwere",
-    location: "ist floor 1",
-    time: "10:00",
-    duration: 1,
-    people: 1,
-    status: "booked",
-  },
-  {
-    name: "Alex Ikwere",
-    location: "ist floor 4",
-    time: "01:00",
-    duration: 2,
-    people: 8,
-    status: "booked",
-  },
-  {
-    name: "Alex Ikwere",
-    location: "2nd floor 2",
-    time: "04:00",
-    duration: 3,
-    people: 8,
-    status: "reserved",
-  },
-  {
-    name: "Alex Ikwere",
-    location: "2nd floor 3",
-    time: "11:00",
-    duration: 1,
-    people: 8,
-    status: "reserved",
-  },
-  {
-    name: "Alex Ikwere",
-    location: "ist floor 2",
-    time: "08:00",
-    duration: 1,
-    people: 1,
-    status: "reserved",
-  },
-];

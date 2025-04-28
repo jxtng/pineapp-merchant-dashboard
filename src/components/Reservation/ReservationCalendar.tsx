@@ -16,7 +16,7 @@ const SchedulerComponent = ({
   onClick: (x: Record<string, any>) => void;
 }) => {
   const router = useRouter();
-  console.log({ events });
+
   return (
     <section className="w-full overflow-x-auto">
       <table className=" w-full font-poppins border">
@@ -40,7 +40,7 @@ const SchedulerComponent = ({
           {locations.map((location, rowIndex) => (
             <tr key={rowIndex} className="border-b">
               {/* Location Name */}
-              <td className="col-span-1 flex flex-col items-center justify-between p-2 bg-gray-100 text-[#333333]">
+              <td className="col-span-1 flex flex-col items-center justify-between px-2 py-3 bg-gray-100 text-[#333333]">
                 <span className="text-[#6E4C31] line-clamp-2 capitalize">
                   {location?.name.toLowerCase()}
                 </span>

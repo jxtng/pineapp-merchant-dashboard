@@ -149,7 +149,7 @@ const AddReservation = ({
 
         if (paymentMethod === "Cash") {
           updateReservationMutation.mutateAsync({
-            id: res?.reservation?.id,
+            id: res?.reservation?._id,
             status: RESERVATION_STATUS.CONFIRMED,
           });
         }
@@ -167,11 +167,13 @@ const AddReservation = ({
   const confirmPayment = () => {
     if (!paymentData) return;
 
+    console.log("Payment data:", paymentData);
+
     payment.mutate(
       {
         amount: paymentData.amount,
         type: "RESERVATION",
-        reservation_id: paymentData.data.id,
+        reservation_id: paymentData.data.reservable,
       },
       {
         onSuccess: (response) => {
@@ -232,7 +234,7 @@ const AddReservation = ({
                 type="text"
                 value={formik.values.reserved_for_name}
                 name={`reserved_for_name`}
-                label={type === "table" ? "Select Table" : "Select Room"}
+                label={`${type === "table" ? "Select Table" : "Select Room"} *`}
                 placeholder="e.g Table 1A"
                 options={options}
                 onBlur={formik.handleBlur}
@@ -245,7 +247,7 @@ const AddReservation = ({
                 {({ field, meta }: FieldProps) => (
                   <PrimaryInput
                     placeholder="e.g 4"
-                    label="Expected Number of Guest"
+                    label="Expected Number of Guest *"
                     variant="plain"
                     type="number"
                     {...field}
@@ -260,7 +262,7 @@ const AddReservation = ({
                     <PrimaryInput
                       type="date"
                       placeholder="dd/mm/yy"
-                      label="Check in date"
+                      label="Check in date *"
                       variant="plain"
                       {...field}
                       disabled={Boolean(reservation)}
@@ -273,7 +275,7 @@ const AddReservation = ({
                     <TimeInput
                       minTime={workPeriod?.open_time}
                       maxTime={workPeriod?.close_time}
-                      label="Check in Time"
+                      label="Check in Time *"
                       placeholder="00:00"
                       name="checkin_time"
                       value={field.value}
@@ -290,7 +292,7 @@ const AddReservation = ({
                     <PrimaryInput
                       type="date"
                       placeholder="dd/mm/yy"
-                      label="Check out date"
+                      label="Check out date *"
                       variant="plain"
                       {...field}
                       disabled={Boolean(reservation)}
@@ -303,7 +305,7 @@ const AddReservation = ({
                     <TimeInput
                       minTime={workPeriod?.open_time}
                       maxTime={workPeriod?.close_time}
-                      label="Check Out Time"
+                      label="Check Out Time *"
                       placeholder="00:00"
                       name="checkout_time"
                       value={field.value}
@@ -359,7 +361,7 @@ const AddReservation = ({
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
                       placeholder="eg Mr"
-                      label="Title"
+                      label="Title *"
                       variant="plain"
                       {...field}
                       disabled={Boolean(reservation)}
@@ -371,7 +373,7 @@ const AddReservation = ({
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
                       placeholder="Rainbow Ezeudo"
-                      label="Full Name"
+                      label="Full Name *"
                       variant="plain"
                       {...field}
                       disabled={Boolean(reservation)}
@@ -390,7 +392,7 @@ const AddReservation = ({
                   variant="coloured"
                   type="text"
                   name={`customer_details.id_type`}
-                  label="Customer's ID"
+                  label="Customer's ID *"
                   placeholder="e.g Voter's Card"
                   disabled={Boolean(reservation)}
                   options={[
@@ -405,7 +407,7 @@ const AddReservation = ({
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
                       placeholder="eg. 123456"
-                      label="Customer's ID Number"
+                      label="Customer's ID Number *"
                       variant="plain"
                       {...field}
                       disabled={Boolean(reservation)}
@@ -418,7 +420,7 @@ const AddReservation = ({
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
                         placeholder="Enter Phone number "
-                        label="Phone Number"
+                        label="Phone Number *"
                         variant="plain"
                         {...field}
                         disabled={Boolean(reservation)}
@@ -430,7 +432,7 @@ const AddReservation = ({
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
                         placeholder="jon@email.com"
-                        label="Email Address"
+                        label="Email Address *"
                         variant="plain"
                         {...field}
                         disabled={Boolean(reservation)}
@@ -448,6 +450,7 @@ const AddReservation = ({
           </FormikProvider>
         )}
       </div>
+
       <Modal isOpen={isOpen} onClose={closeModal}>
         <div className="p-6 text-center">
           <h3 className="text-lg font-medium mb-4">Payment Failed</h3>
@@ -459,6 +462,7 @@ const AddReservation = ({
           </button>
         </div>
       </Modal>
+
       <PaymentConfirmationModal
         isOpen={showConfirmModal}
         onClose={() => setShowConfirmModal(false)}
@@ -466,6 +470,7 @@ const AddReservation = ({
         amount={paymentData?.amount}
         loading={payment.isPending}
       />
+
       <SuccessfulPaymentModal
         isOpen={showSuccessModal}
         onClose={() => setShowSuccessModal(false)}
