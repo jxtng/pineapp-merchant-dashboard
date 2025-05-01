@@ -69,7 +69,7 @@ const TimeInput: React.FC<TimeInputProps> = ({
       name={name}
       placeholder={placeholder}
       label={label}
-      variant="plain"
+      variant="coloured"
       value={value}
       onSelect={(val: { label: string; value: string }) => onChange(val.value)}
       error={error}

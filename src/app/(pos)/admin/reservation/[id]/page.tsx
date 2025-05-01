@@ -4,6 +4,8 @@ import AddReservation from "@/src/components/Reservation/addReservation";
 import { PrimaryButton } from "@/src/components/button/button";
 import SidebarOptions from "@/src/components/layouts/sidebarOptions";
 import Modal from "@/src/components/modals/modal";
+import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
+import { SuccessfulPaymentModal } from "@/src/components/modals/successfulPaymentModal";
 import Spinner from "@/src/components/spinner";
 import ReservationCards from "@/src/components/statCards/reservationCards";
 import {
@@ -11,13 +13,15 @@ import {
   useSingleReservation,
 } from "@/src/hooks/dashboardQueries/reservationQueries";
 import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
+import { usePayment } from "@/src/hooks/usePayment";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { RESERVATION_STATUS } from "@/src/utils/constants";
 import dayjs from "dayjs";
 import { useSetAtom } from "jotai";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { FaQuestionCircle } from "react-icons/fa";
+import { toast } from "react-hot-toast";
 import { FaCircleQuestion } from "react-icons/fa6";
 
 function Booked() {
@@ -28,11 +32,15 @@ function Booked() {
   const { merchantDetails } = useMerchantProfile();
   const reservation = data?.reservation;
 
-  const { checkinCheckoutCancelReservation } = useReservationMutations();
+  // Payment related states
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [paymentUrl, setPaymentUrl] = useState("");
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const payment = usePayment();
+  const { updateReservationMutation, checkinCheckoutCancelReservation } =
+    useReservationMutations();
 
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
-
-  console.log("reservation", reservation);
 
   const reservation_det = [
     {
@@ -47,15 +55,20 @@ function Booked() {
     },
     {
       key: "Price",
-      value: reservation?.reservable?.price
-        ? `₦${reservation?.reservable?.price?.toLocaleString()}`
-        : "Free",
+      value:
+        reservation?.reservable?.price === 0
+          ? "Free"
+          : `₦${reservation?.reservable?.price?.toLocaleString()}`,
     },
     {
       key: "Duration",
-      value: `${reservation?.reservable?.min_duration || 0} - ${
-        reservation?.reservable?.max_duration || 0
-      } minutes`,
+      value:
+        reservation?.start_time && reservation?.end_time
+          ? `${dayjs(reservation.end_time).diff(
+              dayjs(reservation.start_time),
+              "hour"
+            )} hours`
+          : "Not specified",
     },
     {
       key: "Status",
@@ -66,8 +79,10 @@ function Booked() {
     {
       key: "Payment Status",
       value:
-        reservation?.payment_status?.charAt(0).toUpperCase() +
-        reservation?.payment_status?.slice(1).toLowerCase(),
+        reservation?.total === 0
+          ? "Free"
+          : reservation?.payment_status.charAt(0).toUpperCase() +
+            reservation?.payment_status.slice(1),
     },
     {
       key: "Check In",
@@ -79,19 +94,31 @@ function Booked() {
     },
     {
       key: "Subtotal",
-      value: `₦${reservation?.subtotal?.toLocaleString() || "0"}`,
+      value:
+        reservation?.subtotal === 0
+          ? "Free"
+          : `₦${reservation?.subtotal?.toLocaleString() || "0"}`,
     },
     {
       key: "VAT",
-      value: `₦${reservation?.vat?.toLocaleString() || "0"}`,
+      value:
+        reservation?.vat === 0
+          ? "Free"
+          : `₦${reservation?.vat?.toLocaleString() || "0"}`,
     },
     {
       key: "Purchase Tax",
-      value: `₦${reservation?.purchase_tax?.toLocaleString() || "0"}`,
+      value:
+        reservation?.purchase_tax === 0
+          ? "Free"
+          : `₦${reservation?.purchase_tax?.toLocaleString() || "0"}`,
     },
     {
       key: "Total Amount",
-      value: `₦${reservation?.total?.toLocaleString() || "0"}`,
+      value:
+        reservation?.total === 0
+          ? "Free"
+          : `₦${reservation?.total?.toLocaleString() || "0"}`,
     },
   ];
 
@@ -153,13 +180,65 @@ function Booked() {
     setIsopen(false);
     setType("");
   };
+
   const handleUpdate = async (val: string) => {
-    checkinCheckoutCancelReservation
-      .mutateAsync({
-        id: reservation._id,
-        type: val,
-      })
-      .then(() => handleClose());
+    if (val === "payment") {
+      // Handle payment flow
+      setIsopen(false);
+      initiatePayment();
+    } else {
+      // Handle other actions (check-in, check-out, cancel)
+      checkinCheckoutCancelReservation
+        .mutateAsync({
+          id: reservation._id,
+          type: val,
+        })
+        .then(() => handleClose());
+    }
+  };
+
+  // Function to initiate payment process
+  const initiatePayment = () => {
+    console.log("Initiating payment for reservation:", reservation);
+    if (!reservation) {
+      toast.error("Cannot process payment. Invalid reservation data.");
+      return;
+    }
+
+    setShowConfirmModal(true);
+  };
+
+  // Function to confirm and process payment
+  const confirmPayment = () => {
+    if (!reservation) return;
+
+    payment.mutate(
+      {
+        amount: reservation.total || 1,
+        type: "RESERVATION",
+        reservation_id: reservation._id,
+      },
+      {
+        onSuccess: (response) => {
+          setShowConfirmModal(false);
+          const authorizationUrl =
+            response?.paymentInfo?.data?.authorization_url;
+          if (authorizationUrl) {
+            setPaymentUrl(authorizationUrl);
+            setShowSuccessModal(true);
+          } else {
+            toast.success("Payment initiated successfully");
+            updateReservationMutation.mutateAsync({
+              id: reservation._id,
+              status: RESERVATION_STATUS.CONFIRMED,
+            });
+          }
+        },
+        onError: (error: any) => {
+          toast.error(error?.message || "Payment failed");
+        },
+      }
+    );
   };
 
   return (
@@ -244,6 +323,24 @@ function Booked() {
                   {reservation?.reservable?.type === "table" ? "Table" : "Room"}
                 </PrimaryButton>
 
+                {/* Show payment button if payment is pending */}
+                {reservation?.payment_status?.toLowerCase() === "pending" &&
+                  (reservation?.reservable?.price > 0 ? (
+                    <PrimaryButton
+                      onClick={() => {
+                        setIsopen(true);
+                        setType("payment");
+                      }}
+                    >
+                      Make Payment
+                    </PrimaryButton>
+                  ) : (
+                    <div className="inline-block bg-green-100 text-mid-green px-4 py-2 rounded-md font-medium">
+                      Free Reservation
+                    </div>
+                  ))}
+
+                {/* Show check-in/check-out based on status, but only if payment is not pending or if it's free */}
                 {reservation?.status === "checked-in" ? (
                   <PrimaryButton
                     onClick={() => {
@@ -254,14 +351,17 @@ function Booked() {
                     Check Out
                   </PrimaryButton>
                 ) : (
-                  <PrimaryButton
-                    onClick={() => {
-                      setIsopen(true);
-                      setType("check-in");
-                    }}
-                  >
-                    Check In
-                  </PrimaryButton>
+                  (reservation?.payment_status?.toLowerCase() !== "pending" ||
+                    reservation?.reservable?.price === 0) && (
+                    <PrimaryButton
+                      onClick={() => {
+                        setIsopen(true);
+                        setType("check-in");
+                      }}
+                    >
+                      Check In
+                    </PrimaryButton>
+                  )
                 )}
               </div>
             )}
@@ -280,8 +380,17 @@ function Booked() {
         <div className="min-h-[20vh] grid place-items-center space-y-8">
           <FaCircleQuestion className="text-6xl text-mid-green" />
 
-          <p>
-            Are you sure you want to <span className="font-bold">{type}</span>{" "}
+          <p className="text-center text-lg">
+            Are you sure you want to{" "}
+            <span className="font-bold">
+              {type === "check-in"
+                ? "check in"
+                : type === "check-out"
+                ? "check out"
+                : type === "cancel"
+                ? "cancel"
+                : "make payment for"}
+            </span>{" "}
             this reservation?
           </p>
 
@@ -309,6 +418,20 @@ function Booked() {
           </div>
         </div>
       </Modal>
+
+      <PaymentConfirmationModal
+        amount={reservation?.total}
+        loading={payment.isPending}
+        isOpen={showConfirmModal}
+        onClose={() => setShowConfirmModal(false)}
+        onConfirm={confirmPayment}
+      />
+
+      <SuccessfulPaymentModal
+        isOpen={showSuccessModal}
+        onClose={() => setShowSuccessModal(false)}
+        paymentUrl={paymentUrl}
+      />
     </div>
   );
 }

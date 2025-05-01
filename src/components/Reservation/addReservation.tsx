@@ -53,7 +53,6 @@ const AddReservation = ({
     amount: number;
   } | null>(null);
   const [paymentUrl, setPaymentUrl] = useState("");
-  const [paymentInitiated, setPaymentInitiated] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const {
@@ -61,10 +60,11 @@ const AddReservation = ({
     updateReservationMutation,
     updateReservationTableOrRoomMutation,
   } = useReservationMutations();
+
   const options =
-    data?.reservables?.map((reseervable: any) => ({
-      label: reseervable.name,
-      value: reseervable._id,
+    data?.reservables?.map((reservable: any) => ({
+      label: reservable.name,
+      value: reservable._id,
     })) || [];
 
   const initialValues = {
@@ -113,10 +113,6 @@ const AddReservation = ({
     },
   });
 
-  useEffect(() => {
-    console.log("Work Period received:", workPeriod);
-  }, [workPeriod]);
-
   const closeForm = () => {
     setOpensideBar(false);
   };
@@ -128,6 +124,7 @@ const AddReservation = ({
       checkout_time,
       ...rest
     } = formik.values;
+
     const newData = {
       ...rest,
       expected_number_of_guests: formik.values
@@ -136,6 +133,7 @@ const AddReservation = ({
       end_time: `${checkout_date}T${checkout_time}`,
       payment_method: paymentMethod,
     };
+
     if (reservation) {
       updateReservationTableOrRoomMutation.mutateAsync({
         _id: reservation?._id,
@@ -160,20 +158,17 @@ const AddReservation = ({
   const handlePayment = (data: any, amount: number) => {
     setPaymentData({ data, amount });
     setShowConfirmModal(true);
-    setPaymentInitiated(false);
     setPaymentUrl("");
   };
 
   const confirmPayment = () => {
     if (!paymentData) return;
 
-    console.log("Payment data:", paymentData);
-
     payment.mutate(
       {
         amount: paymentData.amount,
         type: "RESERVATION",
-        reservation_id: paymentData.data.reservable,
+        reservation_id: paymentData.data._id,
       },
       {
         onSuccess: (response) => {
@@ -186,7 +181,7 @@ const AddReservation = ({
           } else {
             toast.success("Payment initiated successfully");
             updateReservationMutation.mutateAsync({
-              id: paymentData.data.id,
+              id: paymentData.data._id,
               status: RESERVATION_STATUS.CONFIRMED,
             });
           }
@@ -235,7 +230,11 @@ const AddReservation = ({
                 value={formik.values.reserved_for_name}
                 name={`reserved_for_name`}
                 label={`${type === "table" ? "Select Table" : "Select Room"} *`}
-                placeholder="e.g Table 1A"
+                placeholder={
+                  type === "table"
+                    ? "Select a table (e.g., Table 3B)"
+                    : "Select a room (e.g., Executive Suite 101)"
+                }
                 options={options}
                 onBlur={formik.handleBlur}
                 apiSearch={true}
@@ -246,7 +245,7 @@ const AddReservation = ({
               <Field name="expected_number_of_guests">
                 {({ field, meta }: FieldProps) => (
                   <PrimaryInput
-                    placeholder="e.g 4"
+                    placeholder="Enter number of guests (e.g., 2)"
                     label="Expected Number of Guest *"
                     variant="plain"
                     type="number"
@@ -261,9 +260,9 @@ const AddReservation = ({
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
                       type="date"
-                      placeholder="dd/mm/yy"
+                      placeholder="Select check-in date"
                       label="Check in date *"
-                      variant="plain"
+                      variant="coloured"
                       {...field}
                       disabled={Boolean(reservation)}
                       error={meta.touched && meta.error ? meta.error : ""}
@@ -276,7 +275,7 @@ const AddReservation = ({
                       minTime={workPeriod?.open_time}
                       maxTime={workPeriod?.close_time}
                       label="Check in Time *"
-                      placeholder="00:00"
+                      placeholder="Select time"
                       name="checkin_time"
                       value={field.value}
                       disabled={Boolean(reservation)}
@@ -291,9 +290,9 @@ const AddReservation = ({
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
                       type="date"
-                      placeholder="dd/mm/yy"
+                      placeholder="Select check-out date"
                       label="Check out date *"
-                      variant="plain"
+                      variant="coloured"
                       {...field}
                       disabled={Boolean(reservation)}
                       error={meta.touched && meta.error ? meta.error : ""}
@@ -306,7 +305,7 @@ const AddReservation = ({
                       minTime={workPeriod?.open_time}
                       maxTime={workPeriod?.close_time}
                       label="Check Out Time *"
-                      placeholder="00:00"
+                      placeholder="Select time"
                       name="checkout_time"
                       value={field.value}
                       disabled={Boolean(reservation)}
@@ -321,7 +320,7 @@ const AddReservation = ({
               <Field name="third_party_contact.name">
                 {({ field, meta }: FieldProps) => (
                   <PrimaryInput
-                    placeholder="eg. John Doe"
+                    placeholder="Enter name if booking for someone else"
                     label="Reservation is for (3rd party name)"
                     variant="plain"
                     {...field}
@@ -333,7 +332,7 @@ const AddReservation = ({
               <Field name="third_party_contact.phone_number">
                 {({ field, meta }: FieldProps) => (
                   <PrimaryInput
-                    placeholder="Enter Phone number "
+                    placeholder="Enter 11-digit phone number (e.g., 08012345678)"
                     label="Contact Number of the third Party"
                     variant="plain"
                     {...field}
@@ -345,8 +344,8 @@ const AddReservation = ({
               <Field name="other_details">
                 {({ field, meta }: FieldProps) => (
                   <PrimaryInput
-                    placeholder="e.g Surprise arrangement for Guests etc"
-                    label="Other Reservation Details(Instructions)"
+                    placeholder="Any special requests or arrangements needed? (e.g., Corner table, Wheelchair access)"
+                    label="Other Reservation Details (Instructions)"
                     type="textarea"
                     variant="plain"
                     {...field}
@@ -360,7 +359,7 @@ const AddReservation = ({
                 <Field name="customer_details.title">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      placeholder="eg Mr"
+                      placeholder="E.g., Mr, Mrs, Dr, Chief"
                       label="Title *"
                       variant="plain"
                       {...field}
@@ -372,7 +371,7 @@ const AddReservation = ({
                 <Field name="customer_details.full_name">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      placeholder="Rainbow Ezeudo"
+                      placeholder="Enter customer's complete name"
                       label="Full Name *"
                       variant="plain"
                       {...field}
@@ -393,7 +392,7 @@ const AddReservation = ({
                   type="text"
                   name={`customer_details.id_type`}
                   label="Customer's ID *"
-                  placeholder="e.g Voter's Card"
+                  placeholder="Select an ID type"
                   disabled={Boolean(reservation)}
                   options={[
                     { label: "Voter's Card", value: "other" },
@@ -406,7 +405,7 @@ const AddReservation = ({
                 <Field name="customer_details.id_number">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      placeholder="eg. 123456"
+                      placeholder="Enter the ID number from the selected ID"
                       label="Customer's ID Number *"
                       variant="plain"
                       {...field}
@@ -419,7 +418,7 @@ const AddReservation = ({
                   <Field name="customer_details.phone_number">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        placeholder="Enter Phone number "
+                        placeholder="11-digit format (e.g., 08012345678)"
                         label="Phone Number *"
                         variant="plain"
                         {...field}
@@ -431,7 +430,7 @@ const AddReservation = ({
                   <Field name="customer_details.email_address">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        placeholder="jon@email.com"
+                        placeholder="name@example.com"
                         label="Email Address *"
                         variant="plain"
                         {...field}
@@ -453,13 +452,25 @@ const AddReservation = ({
 
       <Modal isOpen={isOpen} onClose={closeModal}>
         <div className="p-6 text-center">
-          <h3 className="text-lg font-medium mb-4">Payment Failed</h3>
+          <h3 className="text-2xl font-medium mb-4">Payment Failed</h3>
           <p className="text-gray-600 mb-4">
-            There was an error processing your payment. Please try again.
+            The reservation has been created successfully, but the payment was
+            not completed.
           </p>
-          <button onClick={closeModal} className="text-green hover:underline">
+          <p className="text-gray-600 mb-4">
+            You can retry the payment in the reservation details page or contact
+            support if the issue persists.
+          </p>
+          <PrimaryButton
+            type="button"
+            onClick={() => {
+              closeModal();
+              setOpensideBar(false);
+            }}
+            variant="transparent"
+          >
             Close
-          </button>
+          </PrimaryButton>
         </div>
       </Modal>
 

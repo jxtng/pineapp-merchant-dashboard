@@ -197,7 +197,9 @@ export const newReservationSchema = Yup.object().shape({
   expected_number_of_guests: Yup.number().required("Field is required"),
   third_party_contact: Yup.object().shape({
     name: Yup.string(),
-    phone_number: Yup.string(),
+    phone_number: Yup.string()
+      .matches(/^[0-9]{11}$/, "Phone number must be exactly 11 digits")
+      .nullable(),
   }),
   customer_details: Yup.object()
     .shape({
@@ -205,8 +207,12 @@ export const newReservationSchema = Yup.object().shape({
       full_name: Yup.string().required("Field is required"),
       id_type: Yup.string().required("Field is required"),
       id_number: Yup.string().required("Field is required"),
-      phone_number: Yup.string().required("Field is required"),
-      email_address: Yup.string().required("Field is required"),
+      phone_number: Yup.string()
+        .required("Phone number is required")
+        .matches(/^[0-9]{11}$/, "Phone number must be exactly 11 digits"),
+      email_address: Yup.string()
+        .required("Email is required")
+        .email("Please enter a valid email address"),
     })
     .required(),
   other_details: Yup.string(),

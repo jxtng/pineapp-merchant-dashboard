@@ -142,7 +142,7 @@ export const ReservationPreview = ({
 
   const subTotal = tableOrRoomDetails?.price
     ? tableOrRoomDetails?.price * duration
-    : 1;
+    : 1000; // Default to 1000 if price is not available
   const tax = subTotal * 0.05;
   const total = subTotal + tax;
 
@@ -175,17 +175,25 @@ export const ReservationPreview = ({
         </div>
         <div className="grid grid-cols-2 gap-3">
           <p>{values.customer_details.email_address}</p>
+
           <p className="text-right">{values.customer_details.phone_number}</p>
-          <p>{`Reserved For: ${values.third_party_contact.name}`}</p>
-          <p className="text-right">
-            {values.third_party_contact.phone_number}
-          </p>
+
+          {values.third_party_contact?.name && (
+            <p>Reserved For: {values.third_party_contact.name}</p>
+          )}
+
+          {values.third_party_contact?.phone_number && (
+            <p className="text-right">
+              {values.third_party_contact.phone_number}
+            </p>
+          )}
         </div>
-        {/* eee. LLL do YYYY */}
+
         <p>{`${format(new Date(values.checkin_date), "eee. LLL do, yyyy")}, ${
           values.checkin_time
         }`}</p>
       </div>
+
       <div className="grid grid-cols-2 gap-4 pt-5">
         <p className="font-semibold">Reserved Spot</p>
         <p className="capitalize">{values.reserved_for_name}</p>
@@ -219,6 +227,7 @@ export const ReservationPreview = ({
       <div className="grid grid-cols-2 pt-4">
         <p className="font-semibold">Sub Total</p>
         <p className="text-right">₦{addCommasToNumber(subTotal)}</p>
+
         <p className="font-semibold">Purchase Tax (5%)</p>
         <p className="text-right">₦{addCommasToNumber(tax)}</p>
       </div>
@@ -234,7 +243,7 @@ export const ReservationPreview = ({
             onClick={() => handlePay(type, total)}
             disabled={isLoading}
           >
-            Make Payment
+            {isLoading ? <Spinner size="size-8" /> : "Make Payment"}
           </PrimaryButton>
         </div>
       </div>
