@@ -224,6 +224,17 @@ function ServiceRequests() {
           alert("Request Service for Customers feature coming soon!");
         }}
       >
+        <div className="mb-4 flex justify-between items-center">
+          <div className="flex gap-4">
+            <a
+              href="/admin/service-categories"
+              className="inline-flex items-center gap-2 text-[#008B4D] font-medium hover:underline"
+            >
+              View & Edit Service Categories {">>"}
+            </a>
+          </div>
+        </div>
+
         {filteredRequests.length > 0 ? (
           <Table
             headerClasses="bg-transparent text-black"
