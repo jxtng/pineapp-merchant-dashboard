@@ -127,7 +127,7 @@ function Inventory() {
             >
               {row.availability ? "In Stock" : "Unavailable"}
             </p>
-          )}{" "}
+          )}
         </>
       ),
     },

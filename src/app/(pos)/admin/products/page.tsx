@@ -87,10 +87,18 @@ function Menu() {
       accessor: "availability",
       Cell: (row: any) => (
         <>
-          {row.availability ? (
-            <p className=" text-[#008B4D]">In Stock</p>
+          {row.inventory === 0 ? (
+            <p className="text-red-500 font-[400]">Out of Stock</p>
+          ) : row.inventory <= 10 ? (
+            <p className="text-[#FF7043] font-[400]">Low Stock</p>
           ) : (
-            <p className=" text-red-500">Out of Stock</p>
+            <p
+              className={`font-[400] ${
+                row.availability ? "text-[#008B4D]" : "text-red-500"
+              }`}
+            >
+              {row.availability ? "In Stock" : "Unavailable"}
+            </p>
           )}
         </>
       ),
