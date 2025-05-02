@@ -9,7 +9,9 @@ function Toggle({
 }) {
   return (
     <div>
-      <p className="font-medium my-4 text-base text-black">{label}</p>
+      {label && (
+        <p className="font-medium my-4 text-base text-black">{label}</p>
+      )}
       <button
         type="button"
         title="Toggle"

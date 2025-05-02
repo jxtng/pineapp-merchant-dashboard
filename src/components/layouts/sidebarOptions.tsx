@@ -2,16 +2,31 @@ import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { classNames } from "@/src/utils/function";
 import { Drawer } from "@mui/material";
 import { useAtom } from "jotai";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect } from "react";
 
-type Props = { children?: ReactNode; title?: string };
+type Props = {
+  children?: ReactNode;
+  title?: string;
+  onClose?: () => void; // Added onClose callback prop
+};
 
-function SidebarOptions({ children, title }: Props) {
+function SidebarOptions({ children, title, onClose }: Props) {
   const [openSidebar, setOpenSidebar] = useAtom(sidebarOptionAtom);
 
   const handleClose = () => {
     setOpenSidebar(false);
+    // Call the onClose callback if provided
+    if (onClose) {
+      onClose();
+    }
   };
+
+  // Effect to call onClose when sidebar is closed externally
+  useEffect(() => {
+    if (!openSidebar && onClose) {
+      onClose();
+    }
+  }, [openSidebar, onClose]);
 
   return (
     <Drawer anchor={"right"} open={openSidebar} onClose={handleClose}>

@@ -1,6 +1,7 @@
 import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useSetAtom } from "jotai";
+import Link from "next/link";
 import { ReactNode, useState, useCallback, useEffect } from "react";
 import { PrimaryButton } from "../button/button";
 import { MenuCard, MenuCartegoryCard } from "../updateCards.tsx/menuCards";
@@ -108,7 +109,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        <div className="flex w-full items-center justify-between gap-3">
+        <div className="flex w-full items-center justify-between gap-3 flex-wrap">
           <input
             placeholder="Search for a product..."
             type="search"
@@ -116,11 +117,23 @@ export const MenuLayout: React.FC<HeaderProps> = ({
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
 
-          {newMenu && (
-            <PrimaryButton size="sm" width="w-fit" onClick={handleAddProduct}>
-              Add New Product Item
-            </PrimaryButton>
-          )}
+          <div className="flex gap-3">
+            {newMenu && (
+              <>
+                <PrimaryButton size="sm" width="w-fit" variant="transparent">
+                  <Link href="/admin/service-requests">Service Request</Link>
+                </PrimaryButton>
+
+                <PrimaryButton
+                  size="sm"
+                  width="w-fit"
+                  onClick={handleAddProduct}
+                >
+                  Add New Product Item
+                </PrimaryButton>
+              </>
+            )}
+          </div>
         </div>
       </div>
 
