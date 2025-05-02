@@ -1,4 +1,4 @@
-import { useState, ChangeEvent } from "react";
+import { useState, ChangeEvent, useEffect } from "react";
 import { PrimaryInput } from "../inputs/input";
 import useDebounce from "@/src/hooks/useDebounce";
 import { formatTimestamp, classNames } from "@/src/utils/function";
@@ -23,37 +23,52 @@ const EInvoice = () => {
   const [activeTab, setActiveTab] = useState<"invoice" | "receipt">("invoice");
   const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
   const [viewMode, setViewMode] = useState<"card" | "table">("card");
-  const { data, isLoading, error } = useGetInvoices(page + 1, "");
-  const invoiceSummary = useGetInvoiceSummary();
+
+  // Get invoices with the appropriate type based on active tab
+  const { data, isLoading, error } = useGetInvoices(
+    page + 1,
+    "",
+    activeTab === "invoice" ? "INVOICE" : "RECEIPT"
+  );
+
+  // Get summary with the appropriate type based on active tab
+  const invoiceSummary = useGetInvoiceSummary(
+    activeTab === "invoice" ? "INVOICE" : "RECEIPT"
+  );
+
+  // Reset page when switching tabs
+  useEffect(() => {
+    setPage(0);
+  }, [activeTab]);
 
   const stats = [
     {
-      amount: invoiceSummary?.data?.summary?.totalSales,
+      amount: invoiceSummary?.data?.summary?.totalOrders,
       tag:
         activeTab === "invoice"
           ? "Total Number of Invoices Generated"
           : "Total Number of Receipts Generated",
     },
     {
-      amount: invoiceSummary?.data?.summary?.totalOrders,
+      amount: invoiceSummary?.data?.summary?.totalSales,
       tag:
         activeTab === "invoice"
-          ? "This Month Total e-Invoice Revenue"
-          : "This Month Total e-Receipt Revenue",
+          ? "Total e-Invoice Revenue"
+          : "Total e-Receipt Revenue",
     },
     {
       amount: invoiceSummary?.data?.summary?.averageOrderValue,
       tag:
         activeTab === "invoice"
-          ? "Last Month Total e-Invoice Revenue"
-          : "Last Month Total e-Receipt Revenue",
+          ? "Average e-Invoice Value"
+          : "Average e-Receipt Value",
     },
     {
-      amount: invoiceSummary?.data?.summary?.averageOrderValue,
+      amount: invoiceSummary?.data?.summary?.stats?.completed || 0,
       tag:
         activeTab === "invoice"
-          ? "This Year Total e-Invoice Revenue"
-          : "This Year Total e-Receipt Revenue",
+          ? "Completed e-Invoices"
+          : "Completed e-Receipts",
     },
   ];
 
@@ -67,7 +82,11 @@ const EInvoice = () => {
   // Map the API data to a format suitable for rendering
   const invoices =
     data?.orders?.map((order: any) => ({
-      customerName: order.customer_name,
+      customerName:
+        order.customer_name ||
+        order.customer_email ||
+        order.customer_phone ||
+        "No name provided",
       invoiceDate: formatTimestamp(order.date),
       totalSum: `₦${order.total.toLocaleString()}`,
       paymentStatus:
@@ -77,7 +96,7 @@ const EInvoice = () => {
       paymentMethod: order.payment_method,
       invoiceSource: `${order.reference}`,
       invoiceId: order._id,
-      invoiceType: "Order",
+      invoiceType: activeTab === "invoice" ? "Invoice" : "Receipt",
       subTotal: order.sub_total,
       tax: order.tax,
       vat: order.vat,
