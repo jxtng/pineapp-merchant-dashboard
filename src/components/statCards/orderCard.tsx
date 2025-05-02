@@ -500,7 +500,6 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   const [customerName, setCustomerName] = useState("");
   const [customerNameError, setCustomerNameError] = useState("");
   const [tableId, setTableId] = useState("");
-  const [tableIdError, setTableIdError] = useState("");
   const [customerNotes, setCustomerNotes] = useState("");
   const [internalNotes, setInternalNotes] = useState("");
   const [isTakeout, setIsTakeout] = useState(false);
@@ -514,11 +513,6 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
 
     if (!customerName.trim()) {
       setCustomerNameError("Customer name is required");
-      hasError = true;
-    }
-
-    if (!tableId.trim()) {
-      setTableIdError("Table ID is required");
       hasError = true;
     }
 
@@ -630,13 +624,11 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
                 <PrimaryInput
                   type="text"
                   name="tableId"
-                  placeholder="Enter Table ID"
+                  placeholder="Enter Table ID (If any)"
                   value={tableId}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                     setTableId(e.target.value);
-                    setTableIdError("");
                   }}
-                  error={tableIdError}
                 />
               </div>
 
