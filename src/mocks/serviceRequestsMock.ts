@@ -28,6 +28,10 @@ export interface ServiceRequest {
   estimatedDelivery: string;
   availability: boolean;
   created_at: string;
+  paymentStatus?: "paid" | "pending" | "unpaid";
+  customerName?: string;
+  customerType?: "in-house" | "walk-in";
+  roomNumber?: string;
 }
 
 export const serviceCategories: ServiceCategory[] = [
@@ -94,6 +98,7 @@ export const serviceRequests: ServiceRequest[] = [
     estimatedDelivery: "2 hours",
     availability: true,
     created_at: "2025-04-25T10:30:00Z",
+    paymentStatus: "paid",
   },
   {
     _id: "sr2",
@@ -108,6 +113,9 @@ export const serviceRequests: ServiceRequest[] = [
     estimatedDelivery: "3 hours",
     availability: true,
     created_at: "2025-04-26T14:15:00Z",
+    paymentStatus: "pending",
+    customerName: "John Smith",
+    customerType: "walk-in",
   },
   {
     _id: "sr3",
@@ -122,6 +130,7 @@ export const serviceRequests: ServiceRequest[] = [
     estimatedDelivery: "30 minutes",
     availability: true,
     created_at: "2025-04-27T09:45:00Z",
+    paymentStatus: "unpaid",
   },
   {
     _id: "sr4",
@@ -136,6 +145,7 @@ export const serviceRequests: ServiceRequest[] = [
     estimatedDelivery: "5 hours",
     availability: false,
     created_at: "2025-04-28T15:20:00Z",
+    paymentStatus: "paid",
   },
   {
     _id: "sr5",
@@ -150,6 +160,10 @@ export const serviceRequests: ServiceRequest[] = [
     estimatedDelivery: "1 hour",
     availability: true,
     created_at: "2025-04-29T11:10:00Z",
+    paymentStatus: "pending",
+    customerName: "Sarah Johnson",
+    customerType: "in-house",
+    roomNumber: "302",
   },
   {
     _id: "sr6",
@@ -164,5 +178,6 @@ export const serviceRequests: ServiceRequest[] = [
     estimatedDelivery: "4 hours",
     availability: false,
     created_at: "2025-04-30T08:30:00Z",
+    paymentStatus: "unpaid",
   },
 ];

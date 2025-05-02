@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useSetAtom } from "jotai";
-import { FaPen } from "react-icons/fa";
+import { FaPen, FaCreditCard } from "react-icons/fa";
 import { HiTrash } from "react-icons/hi2";
 
 import { ServiceRequestsLayout } from "@/src/components/layouts/serviceRequestsLayout";
@@ -19,8 +20,10 @@ import Empty from "../../Empty";
 import { ServiceCategoryForm } from "./serviceCategoryForm";
 import { NewServiceItemForm } from "./newServiceItemForm";
 import SidebarOptions from "../../layouts/sidebarOptions";
+import { SuccessfulPaymentModal } from "../../modals/successfulPaymentModal";
 
 function ServiceRequests() {
+  const router = useRouter();
   // State management
   const [filterOption, setFilterOption] = useState("All");
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -32,6 +35,8 @@ function ServiceRequests() {
     null
   );
   const [sidebarTitle, setSidebarTitle] = useState<string>("");
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [paymentServiceId, setPaymentServiceId] = useState("");
   const setOpenSidebar = useSetAtom(sidebarOptionAtom);
 
   // Filter service requests based on category and search keyword
@@ -115,6 +120,12 @@ function ServiceRequests() {
     setOpenSidebar(true);
   };
 
+  // Handle making a payment for a service
+  const handleMakePayment = (serviceId: string) => {
+    setPaymentServiceId(serviceId);
+    setShowPaymentModal(true);
+  };
+
   // Effect to watch sidebar state
   useEffect(() => {
     if (!selectedService && !selectedCategory) {
@@ -186,6 +197,23 @@ function ServiceRequests() {
       ),
     },
     {
+      Header: "Payment Status",
+      accessor: "paymentStatus",
+      Cell: (row: any) => (
+        <p
+          className={
+            row.paymentStatus === "paid" ? "text-[#008B4D]" : "text-yellow-600"
+          }
+        >
+          {row.paymentStatus === "paid"
+            ? "Paid"
+            : row.paymentStatus === "pending"
+            ? "Pending"
+            : "Not Paid"}
+        </p>
+      ),
+    },
+    {
       Header: "Actions",
       accessor: "actions",
       Cell: (row: any) => (
@@ -196,6 +224,15 @@ function ServiceRequests() {
               icon: <FaPen />,
               onClick: () => handleEditService(row),
             },
+            ...(row.paymentStatus !== "paid"
+              ? [
+                  {
+                    label: "Make Payment",
+                    icon: <FaCreditCard className="text-[#008B4D]" />,
+                    onClick: () => handleMakePayment(row.serviceId),
+                  },
+                ]
+              : []),
             {
               label: "Delete Service",
               icon: <HiTrash className="text-red-500" />,
@@ -220,8 +257,7 @@ function ServiceRequests() {
         onAddCategory={handleAddCategory}
         onAddServiceItem={handleAddServiceItem}
         onRequestCustomerService={() => {
-          // This will be implemented in the next phase
-          alert("Request Service for Customers feature coming soon!");
+          router.push("/admin/customer-service-request");
         }}
       >
         <div className="mb-4 flex justify-between items-center">
@@ -267,6 +303,19 @@ function ServiceRequests() {
       >
         {sidebarContent}
       </SidebarOptions>
+
+      {/* Payment modal */}
+      <SuccessfulPaymentModal
+        isOpen={showPaymentModal}
+        onClose={() => {
+          setShowPaymentModal(false);
+        }}
+        paymentUrl={`https://payment.example.com/service-payment/${Math.random()
+          .toString(36)
+          .substring(2, 15)}`}
+        message="Please complete the payment for this service request."
+        successMessage="After completing your payment, please return to this page and refresh to see your updated payment status."
+      />
     </div>
   );
 }
