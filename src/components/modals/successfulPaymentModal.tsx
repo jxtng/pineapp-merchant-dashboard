@@ -19,25 +19,24 @@ export const SuccessfulPaymentModal: React.FC<SuccessfulPaymentModalProps> = ({
 }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
-      <div className="p-6">
-        <div className="mb-6 text-center">
-          <div className="mx-auto size-20 mb-4 rounded-full bg-green/10 flex items-center justify-center">
-            <FaCheck className="text-green text-3xl" />
-          </div>
-          <p className="mb-3">{message}</p>
-          <p className="mb-4">
-            Please click the button below to complete your payment:
-          </p>
-          <PrimaryButton
-            onClick={() => window.open(paymentUrl, "_blank")}
-            variant="green"
-            className="mt-6 mb-4"
-          >
-            Complete Payment
-          </PrimaryButton>
-          <p className="text-sm text-gray-600">{successMessage}</p>
+      <div className="mb-6 text-center space-y-6 px-6 py-4">
+        <div className="mx-auto size-20 mb-10 rounded-full bg-mid-green flex items-center justify-center">
+          <FaCheck className="text-white text-3xl" />
         </div>
+        <p>{message}</p>
+        <p>Please click the button below to complete your payment:</p>
+        <PrimaryButton
+          onClick={() => window.open(paymentUrl, "_blank")}
+          variant="mid-green"
+          className="w-fit"
+        >
+          Complete Payment
+        </PrimaryButton>
       </div>
+
+      <p className="text-sm text-gray-600 border-t text-center px-6 py-4">
+        {successMessage}
+      </p>
     </Modal>
   );
 };
