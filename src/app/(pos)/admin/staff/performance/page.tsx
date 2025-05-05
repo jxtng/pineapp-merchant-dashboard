@@ -70,7 +70,7 @@ const columns = [
     Cell: (row: any) => (
       <Link
         href={`/admin/staff/performance/${row._id}`}
-        className="w-fit px-2 py-1 rounded flex justify-center items-center text-light-green hover:underline text-sx tracking-wider"
+        className="w-fit px-2 py-1 rounded flex justify-center items-center text-primary-light hover:underline text-sx tracking-wider"
       >
         View
       </Link>
@@ -166,7 +166,7 @@ const StaffPerformance = () => {
             type="search"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            className="h-12 grow md:max-w-96 px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-green-50/50 outline-none"
+            className="h-12 grow md:max-w-96 px-3 rounded-[10px] border-primary/[26%] border bg-green-50/50 outline-none"
           />
         </div>
       </section>
@@ -175,7 +175,7 @@ const StaffPerformance = () => {
         columns={columns}
         data={filteredReviews}
         loading={reviews.isPending}
-        headerClasses="bg-transparent text-black border-b-2 border-current"
+        headerClasses="bg-transparent text-neutral-800 border-b-2 border-current"
       />
     </article>
   );

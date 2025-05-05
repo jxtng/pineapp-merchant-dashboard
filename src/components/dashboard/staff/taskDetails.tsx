@@ -39,7 +39,7 @@ const TaskDetails = () => {
             <div className="space-y-[1.5625rem]">
               <h2 className="font-medium text-[1.5625rem]">Task Details</h2>
 
-              <div className="bg-[#008B4D0A] border border-mid-green rounded-[0.625rem] grid sm:grid-cols-2 gap-5 p-[1.5625rem]">
+              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid sm:grid-cols-2 gap-5 p-[1.5625rem]">
                 <TextItem title="Title" content={data?.title} />
                 <TextItem
                   title="User assigned current task"
@@ -67,8 +67,8 @@ export default TaskDetails;
 const TextItem = ({ title, content }: { title: string; content: string }) => {
   return (
     <div className="flex flex-col font-poppins">
-      <p className="font-medium text-mid-green text-sm">{title}</p>
-      <p className="font-light text-[#333333]">{content}</p>
+      <p className="font-medium text-primary text-sm">{title}</p>
+      <p className="font-light text-neutral-800">{content}</p>
     </div>
   );
 };

@@ -57,7 +57,7 @@ export default function ActionsStatusModal({
   return (
     <Menu>
       <MenuButton
-        className="h-[1.375rem] w-[1.375rem] text-black hover:text-mid-green transition-colors duration-200"
+        className="h-[1.375rem] w-[1.375rem] text-neutral-800 hover:text-primary transition-colors duration-200"
         onClick={() => setIsOpen(!isOpen)}
       >
         <FaPen className="size-3.5" />
@@ -78,13 +78,13 @@ export default function ActionsStatusModal({
                 className={`flex items-center justify-between w-full px-4 py-2 text-sm text-left rounded-lg ${
                   isCurrentStatus
                     ? "bg-gray-50 text-gray-500 cursor-not-allowed"
-                    : "text-gray-700 hover:bg-green-50/50 hover:text-mid-green"
+                    : "text-gray-700 hover:bg-green-50/50 hover:text-primary"
                 } transition-colors duration-200`}
                 onClick={() => updateOrderStatus(option.name)}
               >
                 <span>{option.label}</span>
                 {isCurrentStatus && (
-                  <FaCheck className="size-3.5 text-mid-green" />
+                  <FaCheck className="size-3.5 text-primary" />
                 )}
               </MenuItem>
             );

@@ -40,7 +40,7 @@ const SchedulerComponent = ({
           {locations.map((location, rowIndex) => (
             <tr key={rowIndex} className="border-b">
               {/* Location Name */}
-              <td className="col-span-1 flex flex-col items-center justify-between px-2 py-3 bg-gray-100 text-[#333333]">
+              <td className="col-span-1 flex flex-col items-center justify-between px-2 py-3 bg-gray-100 text-neutral-800">
                 <span className="text-[#6E4C31] line-clamp-2 capitalize">
                   {location?.name.toLowerCase()}
                 </span>
@@ -74,7 +74,7 @@ const SchedulerComponent = ({
                       <div
                         className={classNames(
                           event.status === "reserved"
-                            ? "bg-[#008B4D]"
+                            ? "bg-primary"
                             : "bg-[#CD7F32]",
                           "text-white rounded-lg p-2 text-xs flex flex-col justify-between h-full cursor-pointer"
                         )}

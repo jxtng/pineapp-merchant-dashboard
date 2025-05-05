@@ -63,7 +63,7 @@ const GenerationCompletedModal: FC<GenerationCompletedModalProps> = ({
         {/* Proceed Button */}
         <button
           onClick={handleProceedToResults} // Navigate to the analytics History page
-          className="bg-[#008B4D]  text-white text-sm py-2 px-12 rounded-md hover:bg-green-700 transition duration-300"
+          className="bg-primary  text-white text-sm py-2 px-12 rounded-md hover:bg-green-700 transition duration-300"
         >
           Proceed to View Results
         </button>

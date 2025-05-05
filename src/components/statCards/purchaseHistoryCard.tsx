@@ -15,7 +15,7 @@ function PurchaseHistoryCard(props: Props) {
   return (
     <div className="flex p-4 border-b justify-between  border-gray flex-row items-start w-full">
       <div className="flex flex-row  items-center gap-6">
-        <div className="md:w-16 items-center justify-center flex md:h-16 rounded-md bg-mid-green/[10%]">
+        <div className="md:w-16 items-center justify-center flex md:h-16 rounded-md bg-primary/[10%]">
           <Image
             src={outArrow}
             alt=""
@@ -27,9 +27,9 @@ function PurchaseHistoryCard(props: Props) {
           />
         </div>
         <div className="flex flex-col gap-1">
-          <p className=" font-[400] text-[#333333]">{props.text}</p>
+          <p className=" font-[400] text-neutral-800">{props.text}</p>
 
-          <p className="text-base font-normal text-[#333333]">
+          <p className="text-base font-normal text-neutral-800">
             {props.text2} •{" "}
             <span
               className={classNames(
@@ -44,10 +44,10 @@ function PurchaseHistoryCard(props: Props) {
       </div>
 
       <div>
-        <p className="text-base font-normal text-[#333333]">
+        <p className="text-base font-normal text-neutral-800">
           {new Date(props.date || "").toLocaleDateString()}
         </p>
-        <p className="text-base font-normal text-[#333333]">{props.time}</p>
+        <p className="text-base font-normal text-neutral-800">{props.time}</p>
       </div>
     </div>
   );

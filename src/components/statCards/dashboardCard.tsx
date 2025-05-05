@@ -26,7 +26,7 @@ export const DashboardCard = (props: DashboardCardProps) => {
 
   return (
     <div
-      className="rounded-lg p-4 pb-0 border border-light-green w-full bg-light-green/5 text-[#333333] space-y-5 flex flex-col"
+      className="rounded-lg p-4 pb-0 border border-primary-light w-full bg-primary-light/5 text-neutral-800 space-y-5 flex flex-col"
       style={{ maxWidth }}
     >
       <div className="flex items-start justify-between">
@@ -35,7 +35,7 @@ export const DashboardCard = (props: DashboardCardProps) => {
           <p className="text-2xl font-semibold">{value.toLocaleString()}</p>
         </div>
         {icon && (
-          <div className="bg-[#292C2D] size-7 content-center rounded-full">
+          <div className="bg-neutral-800 size-7 content-center rounded-full">
             <Image
               src={icon}
               alt=""
@@ -54,7 +54,7 @@ export const DashboardCard = (props: DashboardCardProps) => {
               <span
                 className={classNames(
                   "inline-block w-1.5 h-1.5 rounded-full",
-                  status === "pending" ? "bg-orange" : "bg-light-green"
+                  status === "pending" ? "bg-orange" : "bg-primary-light"
                 )}
               ></span>
               <p className="text-sm capitalize">Status: {status}</p>
@@ -64,7 +64,7 @@ export const DashboardCard = (props: DashboardCardProps) => {
         </div>
         <SmallGraph
           className={classNames(
-            graphColor === "green" ? "text-light-green" : "text-black",
+            graphColor === "green" ? "text-primary-light" : "text-neutral-800",
             "flex-shrink-0"
           )}
         />

@@ -40,8 +40,8 @@ const StaffContent = () => {
             type="button"
             className={classNames(
               activeView === "staffManagement"
-                ? "bg-[#008B4D] text-white"
-                : "bg-[#8585851C] text-[#ADAFB5]",
+                ? "bg-primary text-white"
+                : "bg-neutral-200 text-neutral-400",
               "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
             )}
             onClick={() => setActiveView("staffManagement")}
@@ -52,8 +52,8 @@ const StaffContent = () => {
             type="button"
             className={classNames(
               activeView === "taskTracker"
-                ? "bg-[#008B4D] text-white"
-                : "bg-[#8585851C] text-[#ADAFB5]",
+                ? "bg-primary text-white"
+                : "bg-neutral-200 text-neutral-400",
               "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
             )}
             onClick={() => setActiveView("taskTracker")}
@@ -64,8 +64,8 @@ const StaffContent = () => {
             type="button"
             className={classNames(
               activeView === "staffAttendance"
-                ? "bg-[#008B4D] text-white"
-                : "bg-[#8585851C] text-[#ADAFB5]",
+                ? "bg-primary text-white"
+                : "bg-neutral-200 text-neutral-400",
               "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
             )}
             onClick={() => setActiveView("staffAttendance")}
@@ -94,7 +94,7 @@ const StaffContent = () => {
               type="search"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              className="h-12 w-full md:max-w-lg px-3 rounded-[10px] border-[#008B4D]/[26%] border bg-green-50/50 outline-none"
+              className="h-12 w-full md:max-w-lg px-3 rounded-[10px] border-primary/[26%] border bg-green-50/50 outline-none"
             />
 
             {isAdmin &&

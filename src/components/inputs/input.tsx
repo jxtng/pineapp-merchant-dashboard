@@ -55,15 +55,15 @@ export const PrimaryInput: React.FC<InputProps> = ({
           isFocused ? "border-[##008B4D42]" : ""
         }`
       : variant === "coloured"
-      ? `bg-green/[4%] border-[#DEE0E8] text-gray ${
+      ? `bg-green/[4%] border-primary/10 text-gray ${
           isFocused ? "border-[#b3b5bd]" : ""
         }`
       : variant === "otpCode"
       ? `border-dark-gray text-gray ${isFocused ? "border-[#666]" : ""}`
-      : `border-black/30 ${isFocused ? "border-black/80" : ""}`,
+      : `border-neutral-800/30 ${isFocused ? "border-neutral-800/80" : ""}`,
     disabled ? "cursor-not-allowed" : "",
     `border rounded-[10px] w-full py-2 px-4 outline-none min-h-12 lg:min-h-14 relative flex gap-2 transition-all ${
-      isFocused ? "border-mid-green" : ""
+      isFocused ? "border-primary" : ""
     }`,
     bg ?? "bg-transparent"
   );
@@ -74,7 +74,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
         ? "text-green"
         : labelVariant === "white"
         ? "text-white"
-        : "text-black"
+        : "text-neutral-800"
     }`;
 
   return (
@@ -94,7 +94,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
           onBlur={() => setIsFocused(false)}
         >
           {suffix && (
-            <span className="grid place-items-center text-base font-light leading-5 text-primary-black mr-[1.3125rem]">
+            <span className="grid place-items-center text-base font-light leading-5 text-primary-neutral-800 mr-[1.3125rem]">
               {suffix}
             </span>
           )}
@@ -102,7 +102,9 @@ export const PrimaryInput: React.FC<InputProps> = ({
           {flag && (
             <span
               className={`inline-flex items-center text-base font-medium leading-5 ${
-                isFocused || value ? "text-primary-black" : "text-gray-500"
+                isFocused || value
+                  ? "text-primary-neutral-800"
+                  : "text-gray-500"
               } bg-gray-200 rounded-lg gap-2 px-2 pr-6`}
             >
               <Image
@@ -120,7 +122,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
               id={name}
               placeholder={placeholder}
               value={value}
-              className="bg-transparent w-full h-auto outline-none text-primary-black"
+              className="bg-transparent w-full h-auto outline-none text-primary-neutral-800"
               {...props}
             />
           ) : type === "select" && options ? (
@@ -128,7 +130,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
               name={name}
               id={name}
               value={value}
-              className="bg-transparent w-full h-auto outline-none text-[#333333]"
+              className="bg-transparent w-full h-auto outline-none text-neutral-800"
               {...props}
             >
               <option value="" disabled>
@@ -149,7 +151,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
               id={name}
               placeholder={placeholder}
               value={value}
-              className="bg-transparent w-full h-auto outline-none text-primary-black"
+              className="bg-transparent w-full h-auto outline-none text-primary-neutral-800"
               {...props}
             />
           )}

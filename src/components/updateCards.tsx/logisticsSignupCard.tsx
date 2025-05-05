@@ -80,14 +80,14 @@ function LogisticsSignupCard({ companyDetails }: Props) {
         <button
           type="button"
           onClick={() => setOpenSideBar(!openSideBar)}
-          className="text-black text-[16px] font-[500] leading-[24px]"
+          className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
         >
           Cancel
         </button>
         <button
           type="button"
           onClick={handleSubscribe}
-          className="bg-[#008B4D] w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+          className="bg-primary w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
           disabled={isPending}
         >
           {isPending ? "Subscribing..." : "Subscribe"}

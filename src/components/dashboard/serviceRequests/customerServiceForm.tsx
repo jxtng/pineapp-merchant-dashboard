@@ -190,7 +190,7 @@ function CustomerServiceForm({
 
           <div>
             <h3 className="font-semibold text-gray-600">Price Per Item/Unit</h3>
-            <p className="font-medium text-[#008B4D]">
+            <p className="font-medium text-primary">
               ₦{packageOption.price.toLocaleString()}
             </p>
           </div>
@@ -255,7 +255,7 @@ function CustomerServiceForm({
 
             <div>
               <p className="font-medium text-gray-700 mb-1">Subtotal</p>
-              <p className="text-lg font-semibold text-[#008B4D]">
+              <p className="text-lg font-semibold text-primary">
                 ₦
                 {(
                   packageOption.price * formik.values.quantity
@@ -451,7 +451,7 @@ function CustomerServiceForm({
         {/* Payment preview */}
         <div className="mt-8 border-t pt-6">
           <div className="flex items-center gap-3 mb-4">
-            <FaReceipt className="text-[#008B4D] text-xl" />
+            <FaReceipt className="text-primary text-xl" />
             <h3 className="text-lg font-bold">Payment Preview</h3>
           </div>
 
@@ -483,7 +483,7 @@ function CustomerServiceForm({
 
             <div className="border-t pt-3 flex justify-between font-bold">
               <span>Total</span>
-              <span className="text-[#008B4D]">
+              <span className="text-primary">
                 ₦{calculateTotalPrice().toLocaleString()}
               </span>
             </div>

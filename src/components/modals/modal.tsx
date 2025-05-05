@@ -31,7 +31,7 @@ const Modal = ({ children, className, onClose, isOpen }: ModalProps) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-800 bg-opacity-50 backdrop-blur-sm"
       onClick={handleBackdropClick}
     >
       {onClose ? (

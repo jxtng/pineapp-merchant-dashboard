@@ -50,7 +50,7 @@ const ManagementView = ({
       accessor: "name",
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
-          <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-[#333333] overflow-hidden">
+          <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-neutral-800 overflow-hidden">
             {row.user.image ? (
               <Image
                 src={row.user.image}
@@ -120,7 +120,7 @@ const ManagementView = ({
       Header: "Status",
       accessor: "status",
       Cell: (row: any) => (
-        <span className={row?.is_active ? "text-[#008B4D]" : "text-[#E70000]"}>
+        <span className={row?.is_active ? "text-primary" : "text-red-500"}>
           {row?.is_active ? "Active" : "Dismissed"}
         </span>
       ),
@@ -134,7 +134,7 @@ const ManagementView = ({
             type="button"
             title="View Staff Details"
             onClick={() => router.push(`staff/${row._id}`)}
-            className="p-1 rounded-full bg-[#333333]/70 text-sm text-white grid place-items-center hover:bg-[#333333] transition-colors duration-300 ease-linear"
+            className="p-1 rounded-full bg-neutral-800/70 text-sm text-white grid place-items-center hover:bg-neutral-800 transition-colors duration-300 ease-linear"
           >
             <IoMdEye />
           </button>
@@ -150,7 +150,7 @@ const ManagementView = ({
   return (
     <div>
       <Table
-        headerClasses={"bg-transparent text-black"}
+        headerClasses={"bg-transparent text-neutral-800"}
         columns={columns}
         data={data?.staffs || []}
         selectableRows

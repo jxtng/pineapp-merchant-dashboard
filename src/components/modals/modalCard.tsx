@@ -7,7 +7,7 @@ interface ModalCardProps {
 }
 export const ModalCard = ({ onContinue, onCancel }: ModalCardProps) => {
   return (
-    <div className="bg-white flex flex-col gap-8 items-center py-10 px-4 sm:px-8 w-full max-sm:mx-4 rounded-2xl border-mid-green/50 border shadow-md sm:max-w-2xl relative">
+    <div className="bg-white flex flex-col gap-8 items-center py-10 px-4 sm:px-8 w-full max-sm:mx-4 rounded-2xl border-primary/50 border shadow-md sm:max-w-2xl relative">
       <button
         type="button"
         title="Close"

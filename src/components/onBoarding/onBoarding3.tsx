@@ -31,7 +31,7 @@ export const OnBoardingSuccess = (data: any) => {
       </span>
 
       <div className="lg:max-w-3xl w-full  flex flex-col items-center ">
-        <p className="text-text-black text-center leading-relaxed lg:text-xl font-poppins">
+        <p className="text-text-neutral-800 text-center leading-relaxed lg:text-xl font-poppins">
           We're excited to have you on board! Your Green Certificate has been
           sent to your registered email. It confirms your tax compliance and
           unlocks Pine Business Grow's tools to enhance your business efficiency

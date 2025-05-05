@@ -42,7 +42,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
                 type="button"
                 className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                   filterOption === orders
-                    ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                    ? "shadow-sm border-primary text-primary"
                     : "border-gray-50"
                 }`}
                 key={index}
@@ -71,7 +71,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
             <input
               placeholder="Search products..."
               type="search"
-              className="w-full lg:w-[450px] p-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
+              className="w-full lg:w-[450px] p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
               onChange={(e) => setSearchKeyword(e.target.value)}
             />
           )}
@@ -80,7 +80,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
 
       {newOrder && (
         <div className="mb-6">
-          <h2 className="text-2xl font-semibold text-[#333333] capitalize">
+          <h2 className="text-2xl font-semibold text-neutral-800 capitalize">
             {orderCounts[filterOption] || 0}{" "}
             {filterOption.toLowerCase() === "all"
               ? ""
@@ -95,7 +95,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
         <input
           placeholder="Search for an order by order ID or customer name..."
           type="search"
-          className="w-full p-3 max-w-2xl rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50 mb-8"
+          className="w-full p-3 max-w-2xl rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50 mb-8"
           onChange={(e) => setSearchKeyword(e.target.value)}
         />
       )}

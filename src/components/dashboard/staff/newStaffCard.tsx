@@ -454,7 +454,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 setOpensideBar(!opensideBar);
                 formik.resetForm();
               }}
-              className="text-black font-medium underline underline-offset-2 hover:no-underline"
+              className="text-neutral-800 font-medium underline underline-offset-2 hover:no-underline"
             >
               <span className="underline">Cancel</span>
             </button>
@@ -466,7 +466,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 updateStaffDetails?.isPending ||
                 (data && isEmpty(findDifferences(formik.values, initialValues)))
               }
-              className="bg-mid-green w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-green transition-all duration-300"
+              className="bg-primary w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-green transition-all duration-300"
             >
               {createStaff.isPending || updateStaffDetails?.isPending ? (
                 <Spinner />

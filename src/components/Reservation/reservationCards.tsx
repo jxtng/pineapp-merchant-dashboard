@@ -68,14 +68,14 @@ export const ReservationCategoryCards = ({
               <div className="flex justify-end items-center gap-4 mt-[20px]">
                 <button
                   onClick={handleClose}
-                  className="text-black text-[16px] font-[500] leading-[24px]"
+                  className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={createCategoryMutation.isPending}
-                  className="bg-mid-green w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+                  className="bg-primary w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
                 >
                   {createCategoryMutation.isPending ? (
                     <Spinner />

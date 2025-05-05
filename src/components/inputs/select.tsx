@@ -34,7 +34,7 @@ export const PrimarySelection: React.FC<SelectProps> = ({
   `;
 
   const labelClasses = `
-    ${variant === "plain" ? "text-text-black" : ""}
+    ${variant === "plain" ? "text-text-neutral-800" : ""}
     ${variant === "coloured" ? "text-green" : ""}
     ${size === "sm" ? "font-400 text-[12px] leading-[18px]" : ""}
     ${size === "md" ? "font-400 text-[14px] leading-[20px]" : ""}

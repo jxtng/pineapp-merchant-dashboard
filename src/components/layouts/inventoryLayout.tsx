@@ -76,7 +76,7 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
           <input
             placeholder="Search for a product..."
             type="search"
-            className="h-[54px] w-[80%] px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
+            className="h-[54px] w-[80%] px-3  rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
           <Select

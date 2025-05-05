@@ -162,7 +162,7 @@ const PerformanceForm: React.FC<{
                 Attendance Metrics of Current Staff:
               </h2>
 
-              <div className="text-light-green/80 text-sm italic">
+              <div className="text-primary-light/80 text-sm italic">
                 &bull; Attendance and Punctuality
               </div>
 
@@ -181,7 +181,7 @@ const PerformanceForm: React.FC<{
 
           <h2 className="text-lg font-bold">Performance Metrics:</h2>
 
-          <div className="text-light-green/80 text-sm italic">
+          <div className="text-primary-light/80 text-sm italic">
             &bull; Performance Summary
           </div>
 
@@ -236,7 +236,7 @@ const PerformanceForm: React.FC<{
 
           <h2 className="text-lg font-bold">Overall Performance Rating</h2>
 
-          <div className="summary bg-light-green/10 border border-light-green rounded-2xl p-6 mb-4 flex gap-4 items-center justify-center flex-wrap text-xl font-bold">
+          <div className="summary bg-primary-light/10 border border-primary-light rounded-2xl p-6 mb-4 flex gap-4 items-center justify-center flex-wrap text-xl font-bold">
             <StarRating value={summaryRating} />
             <div className="separator text-3xl">&bull;</div>
             {Math.round(summaryRating * 100) / 100}/5
@@ -274,7 +274,7 @@ const PerformanceForm: React.FC<{
         onClose={() => setIsDialogOpen(false)}
         className="relative z-50"
       >
-        <div className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-black/80">
+        <div className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-neutral-800/80">
           <DialogPanel className="max-w-lg space-y-4 rounded shadow bg-white p-8">
             <div className="flex justify-center">
               {stIcons["successSticker"]()}

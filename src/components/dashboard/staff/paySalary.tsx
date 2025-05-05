@@ -64,7 +64,7 @@ const PaySalaryTable = ({
       accessor: "name",
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
-          <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-[#333333] overflow-hidden">
+          <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-neutral-800 overflow-hidden">
             <Image
               src={row.user.image}
               alt="Profile"
@@ -112,12 +112,12 @@ const PaySalaryTable = ({
             {selected?._id === row?._id && payStaff.isPending ? (
               <Spinner />
             ) : isPaymentMonthGreater(row) ? (
-              <span className="text-[#008B4D]">Paid</span>
+              <span className="text-primary">Paid</span>
             ) : (
               <button
                 type="button"
                 onClick={() => handlePay(row)}
-                className="bg-[#008B4D] h-[1.9375rem] rounded text-white py-1 px-[1.625rem] w-full"
+                className="bg-primary h-[1.9375rem] rounded text-white py-1 px-[1.625rem] w-full"
               >
                 Pay
               </button>
@@ -130,7 +130,7 @@ const PaySalaryTable = ({
   return (
     <div>
       <Table
-        headerClasses={"bg-transparent text-black"}
+        headerClasses={"bg-transparent text-neutral-800"}
         columns={columns}
         data={data}
         selectableRows

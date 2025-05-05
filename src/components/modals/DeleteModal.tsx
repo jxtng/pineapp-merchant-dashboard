@@ -24,7 +24,7 @@ const DeleteModal = ({
       <div className="min-h-[20vh] grid place-items-center">
         <p className="text-center">
           Are you sure you want to delete{" "}
-          <span className="text-[#008B4D] font-medium">{selected?.name}</span>?
+          <span className="text-primary font-medium">{selected?.name}</span>?
         </p>
         <div className="flex gap-4 max-sm:flex-col max-sm:mt-5">
           <PrimaryButton onClick={handleClose} disabled={isLoading}>

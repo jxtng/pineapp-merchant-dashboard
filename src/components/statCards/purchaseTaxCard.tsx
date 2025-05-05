@@ -15,22 +15,20 @@ type Props = {
 
 function PurchaseTaxCard(props: Props) {
   return (
-    <div className="md:flex max-md:space-y-7 p-4 border-b-[1px] justify-between gap-2 border-black w-full">
+    <div className="md:flex max-md:space-y-7 p-4 border-b-[1px] justify-between gap-2 border-neutral-800 w-full">
       <div className="flex items-center gap-9">
         <div className="md:w-[65px] items-center justify-center flex md:h-[65px]">
           {props.isPaid ? stIcons["paid"]() : stIcons["unPaid"]()}
         </div>
         <div className="flex flex-col">
-          <p className="text-black">{props.text}</p>
-          <p className="text-base font-extrabold text-mid-green">
-            {props.text2}
-          </p>
+          <p className="text-neutral-800">{props.text}</p>
+          <p className="text-base font-extrabold text-primary">{props.text2}</p>
         </div>
       </div>
 
       <div className="flex items-center md:justify-center flex-1 max-w-[200px]">
         {props.isPaid ? (
-          <p className="text-base font-extrabold flex items-center text-mid-green">
+          <p className="text-base font-extrabold flex items-center text-primary">
             Paid <IoShieldCheckmarkSharp className="opacity-40" />
           </p>
         ) : (

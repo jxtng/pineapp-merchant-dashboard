@@ -91,23 +91,23 @@ function CustomerServiceRequest() {
           <div
             className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${
               step === "categories"
-                ? "bg-[#008B4D] text-white"
-                : "bg-green-100 text-[#008B4D]"
+                ? "bg-primary text-white"
+                : "bg-green-100 text-primary"
             }`}
           >
             1
           </div>
           <div
             className={`h-0.5 flex-grow ${
-              step === "categories" ? "bg-gray-300" : "bg-[#008B4D]"
+              step === "categories" ? "bg-gray-300" : "bg-primary"
             }`}
           ></div>
           <div
             className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${
               step === "packages"
-                ? "bg-[#008B4D] text-white"
+                ? "bg-primary text-white"
                 : step === "form"
-                ? "bg-green-100 text-[#008B4D]"
+                ? "bg-green-100 text-primary"
                 : "bg-gray-200 text-gray-600"
             }`}
           >
@@ -115,13 +115,13 @@ function CustomerServiceRequest() {
           </div>
           <div
             className={`h-0.5 flex-grow ${
-              step === "form" ? "bg-[#008B4D]" : "bg-gray-300"
+              step === "form" ? "bg-primary" : "bg-gray-300"
             }`}
           ></div>
           <div
             className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${
               step === "form"
-                ? "bg-[#008B4D] text-white"
+                ? "bg-primary text-white"
                 : "bg-gray-200 text-gray-600"
             }`}
           >
@@ -133,7 +133,7 @@ function CustomerServiceRequest() {
           <span
             className={
               step === "categories"
-                ? "text-[#008B4D] font-medium"
+                ? "text-primary font-medium"
                 : "text-gray-600"
             }
           >
@@ -141,16 +141,14 @@ function CustomerServiceRequest() {
           </span>
           <span
             className={
-              step === "packages"
-                ? "text-[#008B4D] font-medium"
-                : "text-gray-600"
+              step === "packages" ? "text-primary font-medium" : "text-gray-600"
             }
           >
             Select Package
           </span>
           <span
             className={
-              step === "form" ? "text-[#008B4D] font-medium" : "text-gray-600"
+              step === "form" ? "text-primary font-medium" : "text-gray-600"
             }
           >
             Customer Details
@@ -164,7 +162,7 @@ function CustomerServiceRequest() {
           <button
             type="button"
             onClick={handleBack}
-            className="flex items-center gap-2 text-[#008B4D] hover:underline"
+            className="flex items-center gap-2 text-primary hover:underline"
           >
             <FaArrowLeft size={12} /> Back to{" "}
             {step === "packages" ? "Categories" : "Packages"}
@@ -183,7 +181,7 @@ function CustomerServiceRequest() {
               placeholder="Search for service categories..."
               value={searchKeyword}
               onChange={(e) => setSearchKeyword(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#008B4D]"
+              className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 

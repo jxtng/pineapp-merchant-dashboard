@@ -17,8 +17,8 @@ const ViewPerformance = () => {
 
   if (isReviewPending) {
     return (
-      <div className="absolute inset-0 bg-light-green/10 flex justify-center items-center">
-        <TbLoader2 className="animate-spin size-12 text-light-green" />
+      <div className="absolute inset-0 bg-primary-light/10 flex justify-center items-center">
+        <TbLoader2 className="animate-spin size-12 text-primary-light" />
       </div>
     );
   }
@@ -37,15 +37,15 @@ const StaffWrapper: React.FC<{ review: any }> = ({ review }) => {
 
   if (isStaffPending) {
     return (
-      <div className="absolute inset-0 bg-light-green/10 flex justify-center items-center">
-        <TbLoader2 className="animate-spin size-12 text-light-green" />
+      <div className="absolute inset-0 bg-primary-light/10 flex justify-center items-center">
+        <TbLoader2 className="animate-spin size-12 text-primary-light" />
       </div>
     );
   }
 
   if (staffError) {
     return (
-      <div className="absolute inset-0 bg-light-green/10 flex justify-center items-center flex-col gap-2 text-red-500">
+      <div className="absolute inset-0 bg-primary-light/10 flex justify-center items-center flex-col gap-2 text-red-500">
         <div className="text-center">{staffError.message}</div>
         <PrimaryButton
           variant="red"

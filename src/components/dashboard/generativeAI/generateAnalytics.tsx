@@ -179,30 +179,30 @@ export default function GenerateAnalytics() {
   };
 
   return (
-    <div className="min-h-screen text-[#333333] bg-gray-100 py-8 px-4">
+    <div className="min-h-screen text-neutral-800 bg-gray-100 py-8 px-4">
       <div className="w-full mx-auto bg-white p-6">
         <div className="flex justify-end mb-4">
           <PrimaryButton
             onClick={() =>
               router.push("/merchant/generate-analytics/PredictionResults")
             }
-            className="bg-[#008B4D] text-white px-6 py-2 rounded-full hover:bg-[#006B3D] transition-colors"
+            className="bg-primary text-white px-6 py-2 rounded-full hover:bg-[#006B3D] transition-colors"
           >
             View Predictions
           </PrimaryButton>
         </div>
 
-        <h1 className="text-2xl text-center font-semibold text-[#333333] mb-6 font-manrope">
+        <h1 className="text-2xl text-center font-semibold text-neutral-800 mb-6 font-manrope">
           Input Business Data for AI Analytics
         </h1>
-        <p className="text-center lg:text-[20px] sm:text-md text-[#008B4D] mb-4">
+        <p className="text-center lg:text-[20px] sm:text-md text-primary mb-4">
           Provide the following data points for accurate predictions and
           solutions tailored to your business
         </p>
 
         <form onSubmit={formik.handleSubmit}>
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
+            <h2 className="lg:text-[20px] sm:text-md font-semibold text-primary mb-4 font-poppins">
               1. Financial Data Section:
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
@@ -222,7 +222,7 @@ export default function GenerateAnalytics() {
                     onChange={(e) => handleFileChange(e, "profitLoss")}
                     aria-label="Upload Profit & Loss statement"
                   />
-                  <div className="pl-4 text-[#333333] lg:text-[14px] sm:text-[12px] font-medium text-sm">
+                  <div className="pl-4 text-neutral-800 lg:text-[14px] sm:text-[12px] font-medium text-sm">
                     Upload your Profit & Loss statement
                   </div>
                   <div className="flex items-center justify-center w-[65px] h-full bg-green-100 rounded-tl-[10px]">
@@ -256,7 +256,7 @@ export default function GenerateAnalytics() {
                     onChange={(e) => handleFileChange(e, "balanceSheet")}
                     aria-label="Upload balance sheet"
                   />
-                  <div className="pl-4 text-[#333333] lg:text-[14px] sm:text-[12px] font-medium text-sm">
+                  <div className="pl-4 text-neutral-800 lg:text-[14px] sm:text-[12px] font-medium text-sm">
                     Upload your balance sheet
                   </div>
                   <div className="flex items-center justify-center w-[65px] h-full bg-green-100 rounded-tl-[10px]">
@@ -277,7 +277,7 @@ export default function GenerateAnalytics() {
             </div>
           </section>
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
+            <h2 className="lg:text-[20px] sm:text-md font-semibold text-primary mb-4 font-poppins">
               2. Revenue Details:
             </h2>
             <div className="grid md:grid-cols-2 gap-4 mb-2 ">
@@ -303,7 +303,7 @@ export default function GenerateAnalytics() {
             </div>
           </section>
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
+            <h2 className="lg:text-[20px] sm:text-md font-semibold text-primary mb-4 font-poppins">
               3. Growth Rate:
             </h2>
             <div className="grid md:grid-cols-2 gap-4 mb-2">
@@ -328,7 +328,7 @@ export default function GenerateAnalytics() {
             </div>
           </section>
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
+            <h2 className="lg:text-[20px] sm:text-md font-semibold text-primary mb-4 font-poppins">
               4. Monthly Expenses:
             </h2>
             <div>
@@ -344,7 +344,7 @@ export default function GenerateAnalytics() {
             </div>
           </section>
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
+            <h2 className="lg:text-[20px] sm:text-md font-semibold text-primary mb-4 font-poppins">
               5. Customer Acquisition Cost:
             </h2>
             <div>
@@ -360,7 +360,7 @@ export default function GenerateAnalytics() {
             </div>
           </section>
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
+            <h2 className="lg:text-[20px] sm:text-md font-semibold text-primary mb-4 font-poppins">
               6. Customer Lifetime Value (CLV):
             </h2>
             <div>
@@ -378,7 +378,7 @@ export default function GenerateAnalytics() {
 
           {/* Market Size */}
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4 font-poppins">
+            <h2 className="lg:text-[20px] sm:text-md font-semibold text-primary mb-4 font-poppins">
               7. Market Size:
             </h2>
             <div>
@@ -394,7 +394,7 @@ export default function GenerateAnalytics() {
             </div>
           </section>
           <section className="mb-6">
-            <h2 className="lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4">
+            <h2 className="lg:text-[20px] sm:text-md font-semibold text-primary mb-4">
               8. Potential Risks:
             </h2>
             {formik.values.potentialRisks.map((risk, index) => (
@@ -408,7 +408,7 @@ export default function GenerateAnalytics() {
                   onChange={(e) =>
                     handleSelectChange(index, e.target.value, "potentialRisks")
                   }
-                  className="block w-full h-[65px] border border-opacity-30 border-gray bg-opacity-30 rounded-md lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50 "
+                  className="block w-full h-[65px] border border-opacity-30 border-gray bg-opacity-30 rounded-md lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-primary transition duration-300 placeholder-gray-400 placeholder-opacity-50 "
                 >
                   <option value="">Select common business risk</option>
                   <option value="Economic downturn">Economic downturn</option>
@@ -427,16 +427,16 @@ export default function GenerateAnalytics() {
             <button
               type="button"
               onClick={() => handleAddField("potentialRisks")}
-              className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 pb-2 mt-2 text-sm  sm:mt-0"
+              className="rounded-md border-b-[1px] border-primary [#333333] px-8 pb-2 mt-2 text-sm  sm:mt-0"
               title="Click to add"
             >
               <span className="text-[20px] text-gray-500">+</span>
-              <span className="text-[#008B4D]">Add Another Potential Risk</span>
+              <span className="text-primary">Add Another Potential Risk</span>
             </button>
           </section>
 
           <section className="mb-6">
-            <h2 className="italics lg:text-[20px] sm:text-md font-semibold text-[#008B4D] mb-4">
+            <h2 className="italics lg:text-[20px] sm:text-md font-semibold text-primary mb-4">
               9. Potential Mitigants:
             </h2>
             {formik.values.potentialMitigants.map((mitigant, index) => (
@@ -454,7 +454,7 @@ export default function GenerateAnalytics() {
                       "potentialMitigants"
                     )
                   }
-                  className="block w-full h-[65px] border-opacity-30 border-[0.5px] border-gray bg-opacity-50 rounded-md lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-[#008B4D] transition duration-300 placeholder-gray-400 placeholder-opacity-50"
+                  className="block w-full h-[65px] border-opacity-30 border-[0.5px] border-gray bg-opacity-50 rounded-md lg:text-[14px] sm:text-[12px] px-3 py-2 text-gray-600 outline-none focus:border-primary transition duration-300 placeholder-gray-400 placeholder-opacity-50"
                 >
                   <option value="">Select predefined solution</option>
                   <option value="Diversification">Diversification</option>
@@ -474,11 +474,11 @@ export default function GenerateAnalytics() {
               <button
                 type="button"
                 onClick={() => handleAddField("potentialMitigants")}
-                className="rounded-md border-b-[1px] border-[#008B4D] [#333333] px-8 pb-2 text-sm mt-2 sm:mt-0"
+                className="rounded-md border-b-[1px] border-primary [#333333] px-8 pb-2 text-sm mt-2 sm:mt-0"
                 title="click to add"
               >
                 <span className="text-[20px] text-gray-200">+</span>
-                <span className="text-[#008B4D]">Add Another Mitigants</span>
+                <span className="text-primary">Add Another Mitigants</span>
               </button>
             </div>
           </section>

@@ -99,7 +99,7 @@ const Select = ({
         <small
           className={classNames(
             "font-medium text-base whitespace-nowrap",
-            labelVariant === "coloured" ? "text-green" : "text-text-black"
+            labelVariant === "coloured" ? "text-green" : "text-text-neutral-800"
           )}
         >
           {label} {props.required && <sup className="text-[#DD2E44]">*</sup>}
@@ -111,13 +111,13 @@ const Select = ({
         className={classNames(
           "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light min-h-12 lg:min-h-14",
           variant === "coloured"
-            ? "bg-green/[0%] border-[#DEE0E8] py-3"
-            : "border-mid-green py-2.5",
+            ? "bg-green/[0%] border-primary/10 py-3"
+            : "border-primary py-2.5",
           selected
-            ? "text-black"
+            ? "text-neutral-800"
             : variant === "coloured"
             ? "text-gray"
-            : "text-mid-green",
+            : "text-primary",
           buttonClasses
         )}
         onClick={handleClick}
@@ -132,7 +132,7 @@ const Select = ({
         <RxCaretDown
           className={classNames(
             "text-xl transition-transform transform ml-auto",
-            variant === "coloured" ? "text-gray" : "text-mid-green",
+            variant === "coloured" ? "text-gray" : "text-primary",
             showOptions ? "rotate-180" : ""
           )}
         />
@@ -154,7 +154,7 @@ const Select = ({
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
               placeholder={searchPlaceholder ?? "Search list"}
-              className="py-2 px-2.5 border rounded-md w-[95%] block mx-auto border-gray my-2 outline-none focus:border-black"
+              className="py-2 px-2.5 border rounded-md w-[95%] block mx-auto border-gray my-2 outline-none focus:border-neutral-800"
             />
           )}
 
@@ -181,7 +181,7 @@ const Select = ({
               data?.map((option, index) => (
                 <div
                   key={index}
-                  className="px-4 py-2.5 cursor-pointer text-base last:border-0 text-black/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
+                  className="px-4 py-2.5 cursor-pointer text-base last:border-0 text-neutral-800/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
                   onClick={() => handleOptionClick(option)}
                 >
                   {String(option.label).charAt(0).toUpperCase() +

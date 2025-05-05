@@ -1,5 +1,5 @@
-import { useDrawingArea } from '@mui/x-charts';
-import { LineChart } from '@mui/x-charts/LineChart';
+import { useDrawingArea } from "@mui/x-charts";
+import { LineChart } from "@mui/x-charts/LineChart";
 
 export function AiLinesChart() {
   const months = [
@@ -23,7 +23,7 @@ export function AiLinesChart() {
   const series4 = [2, 2.5, 3, 7.5, 3.5, 8, 7, 8, 3, 6, 8, 2];
 
   return (
-    // <div className="relative bg-gradient-to-r from-[#E70000] via-[#50CD89] to-[#50CD89] p-4 rounded-lg">
+    // <div className="relative bg-gradient-to-r from-red-500 via-[#50CD89] to-[#50CD89] p-4 rounded-lg">
     <LineChart
       yAxis={[
         {
@@ -36,26 +36,26 @@ export function AiLinesChart() {
       slotProps={{ legend: { hidden: true } }}
       xAxis={[
         {
-          id: 'Months',
+          id: "Months",
           data: months,
-          scaleType: 'time',
+          scaleType: "time",
           valueFormatter: (date) =>
-            date.toLocaleString('default', { month: 'short' }),
+            date.toLocaleString("default", { month: "short" }),
         },
       ]}
       series={[
-        { data: series1, label: 'Sales', color: '#137C43', area: true },
-        { data: series2, label: 'Revenue', color: '#756DCB' },
-        { data: series3, label: 'Revenue', color: '#CD7F32' },
-        { data: series4, label: 'Revenue', color: '#E70000' },
+        { data: series1, label: "Sales", color: "#137C43", area: true },
+        { data: series2, label: "Revenue", color: "#756DCB" },
+        { data: series3, label: "Revenue", color: "#CD7F32" },
+        { data: series4, label: "Revenue", color: "#E70000" },
       ]}
       height={500}
       //   colors="#E70000"
       margin={{ left: 30, right: 30, top: 30, bottom: 50 }}
       grid={{ vertical: false, horizontal: true }}
       sx={{
-        '.css-wpoyc1-MuiAreaElement-root': {
-          fill: 'url(#paint0_linear_45_2)',
+        ".css-wpoyc1-MuiAreaElement-root": {
+          fill: "url(#paint0_linear_45_2)",
         },
       }}
     >

@@ -299,7 +299,7 @@ export const InventoryCards = ({
         />
       </div>
       <div className="flex mt-5 items-center justify-start gap-4">
-        <p className="text-mid-green font-medium whitespace-nowrap text-base">
+        <p className="text-primary font-medium whitespace-nowrap text-base">
           Perishable?
         </p>
 
@@ -330,7 +330,7 @@ export const InventoryCards = ({
       {/* Backend update needed to accommodate this */}
       <div className="flex gap-4 justify-between flex-wrap my-5">
         <div className="flex flex-col gap-3">
-          <p className="text-black font-medium whitespace-nowrap text-sm leading-[24px]">
+          <p className="text-neutral-800 font-medium whitespace-nowrap text-sm leading-[24px]">
             Does Purchase Tax Apply to this Item?
           </p>
           <Toggle
@@ -341,7 +341,7 @@ export const InventoryCards = ({
         </div>
 
         <div className="flex flex-col gap-3">
-          <p className="text-black font-medium whitespace-nowrap text-sm leading-[24px]">
+          <p className="text-neutral-800 font-medium whitespace-nowrap text-sm leading-[24px]">
             Does VAT Apply to this Item?
           </p>
           <Toggle

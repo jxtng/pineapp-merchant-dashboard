@@ -11,12 +11,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        green: {
-          DEFAULT: "#155127",
+        primary: {
+          DEFAULT: "hsl(var(--color-primary))",
+          light: "hsl(var(--color-primary-light))",
+          dark: "hsl(var(--color-primary-dark))",
         },
-        "light-green": "#289C4A",
-        "mid-green": "#008B4D",
-        "input-green": "#DEE0E8",
         gray: {
           DEFAULT: "#ADAFB5",
         },
@@ -27,18 +26,10 @@ const config: Config = {
         yellow: {
           DEFAULT: "#FFD235",
         },
-        black: {
-          DEFAULT: "#333",
-        },
-        "text-black": "#050404",
         orange: {
           DEFAULT: "#F47A36",
         },
         yellowOrange: "#F99C32",
-
-        primary: {
-          black: "#050404",
-        },
       },
       fontFamily: {
         manrope: ["var(--font-manrope)"],

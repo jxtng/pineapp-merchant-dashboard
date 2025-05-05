@@ -34,7 +34,7 @@ function WalletOverview() {
           <p className="">Purchase Tax Transaction History</p>
           <Link
             href="/merchant/wallet-and-payment/purchase-tax-history"
-            className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
+            className="text-primary underline hover:no-underline hover:text-green transition-colors"
           >
             View All
           </Link>
@@ -44,7 +44,7 @@ function WalletOverview() {
           <p className="">VAT Transaction History</p>
           <Link
             href="/merchant/wallet-and-payment/vat-history"
-            className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
+            className="text-primary underline hover:no-underline hover:text-green transition-colors"
           >
             View All
           </Link>
@@ -54,7 +54,7 @@ function WalletOverview() {
           <p className="">PAYE History</p>
           <Link
             href="/merchant/wallet-and-payment/staff"
-            className="text-mid-green underline hover:no-underline hover:text-green transition-colors"
+            className="text-primary underline hover:no-underline hover:text-green transition-colors"
           >
             View All
           </Link>

@@ -154,7 +154,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             }`}
             status={true}
             name="All category"
-            bg="bg-mid-green"
+            bg="bg-primary"
           />
         </button>
 
@@ -187,7 +187,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
       <div className="flex lg:flex-row flex-col my-8 pt-8 w-full justify-between items-start whitespace-nowrap gap-4">
         <div className="flex flex-row items-start text-[25px] font-poppins font-extrabold gap-2">
           <p className="font-medium uppercase">Total Product:</p>{" "}
-          <p className="text-mid-green font-extrabold">{total}</p>
+          <p className="text-primary font-extrabold">{total}</p>
         </div>
 
         <div className="flex flex-row flex-wrap w-auto justify-end gap-3">
@@ -214,7 +214,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
               type="button"
               className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                 filterOption === "All"
-                  ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                  ? "shadow-sm border-primary text-primary"
                   : "border-gray-50"
               }`}
               onClick={() => setFilterOption("All")}
@@ -227,7 +227,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                 type="button"
                 className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                   filterOption === category.name
-                    ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                    ? "shadow-sm border-primary text-primary"
                     : "border-gray-50"
                 }`}
                 key={category._id}
@@ -252,7 +252,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                 setSidebarTitle("Add New Category");
                 setOpenSidebar(true);
               }}
-              className="rounded-full items-center block bg-[#008B4D] w-[35.66px] h-[35.66px] justify-center font-[800] text-white ml-4"
+              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-[800] text-white ml-4"
             >
               +
             </button>
@@ -264,7 +264,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             <input
               placeholder="Search Inventory"
               type="search"
-              className="w-full p-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
+              className="w-full p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
               onChange={(e) => setSearchKeyword(e.target.value)}
             />
           </div>
@@ -290,8 +290,8 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                   );
                   buttons.forEach((btn) => {
                     btn.classList.remove(
-                      "border-mid-green",
-                      "text-mid-green",
+                      "border-primary",
+                      "text-primary",
                       "bg-neutral-50"
                     );
                   });

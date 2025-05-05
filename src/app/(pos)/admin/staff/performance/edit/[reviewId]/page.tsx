@@ -25,8 +25,8 @@ const NewPerformance = () => {
 
   if (isPending) {
     return (
-      <div className="absolute inset-0 bg-light-green/10 flex justify-center items-center">
-        <TbLoader2 className="animate-spin size-12 text-light-green" />
+      <div className="absolute inset-0 bg-primary-light/10 flex justify-center items-center">
+        <TbLoader2 className="animate-spin size-12 text-primary-light" />
       </div>
     );
   }

@@ -1,10 +1,10 @@
-'use client';
-import { PrimaryButton } from '@/src/components/button/button';
-import AuthLayout from '@/src/components/layouts/authLayout';
-import useAuth from '@/src/hooks/auth/useAuth';
-import OTPInput from 'react-otp-input';
+"use client";
+import { PrimaryButton } from "@/src/components/button/button";
+import AuthLayout from "@/src/components/layouts/authLayout";
+import useAuth from "@/src/hooks/auth/useAuth";
+import OTPInput from "react-otp-input";
 
-import Spinner from '@/src/components/spinner';
+import Spinner from "@/src/components/spinner";
 export default function VerifyOtp() {
   const {
     phoneNumber,
@@ -18,7 +18,7 @@ export default function VerifyOtp() {
   return (
     <AuthLayout title="Forgot Password?" role="admin">
       <p className="mb-6 text-center">
-        Input Code sent to {phoneNumber?.substring(0, 3)} ******** <br /> and{' '}
+        Input Code sent to {phoneNumber?.substring(0, 3)} ******** <br /> and{" "}
         <br /> {email?.substring(0, 3)} ******.com
       </p>
       <div className="flex-col flex gap-3 mb-6 items-center">
@@ -26,7 +26,7 @@ export default function VerifyOtp() {
           <OTPInput
             onChange={handleOtpChange}
             value={OTP}
-            inputStyle="!w-[2.6875rem] h-[3rem] border border-white rounded-[4px] bg-[#008B4D]"
+            inputStyle="!w-[2.6875rem] h-[3rem] border border-white rounded-[4px] bg-primary"
             numInputs={6}
             renderSeparator={<span className="w-2 inline-block"></span>}
             renderInput={(props) => <input {...props} />}

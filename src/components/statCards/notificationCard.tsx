@@ -35,7 +35,7 @@ const NotificationCard = (props: Props) => {
           type="button"
           className="bg-transparent flex gap-2 items-center border-[1px] rounded-[10px] md:px-5 px-3 py-2 md:py-3 border-[#F99C32]/[22%] text-sm hover:bg-red-50 transition-all"
         >
-          <HiTrash className="text-[#E70000] text-sm " />
+          <HiTrash className="text-red-500 text-sm " />
           Delete
         </button>
       </div>

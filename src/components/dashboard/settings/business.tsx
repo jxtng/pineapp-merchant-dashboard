@@ -8,6 +8,8 @@ import { isEmpty } from "lodash";
 import { useState } from "react";
 import ImageUploader from "../../imageUpload/imageUpload";
 import Spinner from "../../spinner";
+import Toggle from "../../toggle/toggle";
+import { DEFAULT_THEME_HUE, setThemeHue } from "@/src/utils/theme.utils";
 
 type Props = {};
 
@@ -42,24 +44,12 @@ export default function Business({}: Props) {
       updateBusinessInfoMutation.mutateAsync(updatePayload);
     }
   };
-  // console.log({ merchantDetails });
   const [toggle, setToggle] = useState(false);
   const [toggle2, setToggle2] = useState(false);
   const [base64Image, setBase64Image] = useState<string | null>(null);
-  const [hsva, setHsva] = useState({ h: 214, s: 43, v: 90, a: 1 });
-  const [dragValue, setDragValue] = useState(25);
-  const [dragValue2, setDragValue2] = useState(75);
-  const handleFirstDrag = (value: number) => {
-    setDragValue(value);
-    setHsva({ ...hsva, h: value });
-  };
 
-  const handleSecondDrag = (value: number) => {
-    setDragValue2(value);
-    setHsva({ ...hsva, s: value });
-  };
   return (
-    <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start">
+    <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-primary/[4%] font-manrope border-primary/[40%] items-start">
       <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
         Business Information
       </p>
@@ -68,7 +58,7 @@ export default function Business({}: Props) {
         onSubmit={handleSubmit}
         enableReinitialize={true}
       >
-        {({ resetForm, values, setFieldValue }) => {
+        {({ resetForm, values, setFieldValue, initialValues }) => {
           return (
             <Form>
               <div className="my-4 w-full flex items-center justify-start gap-4 ">
@@ -77,7 +67,7 @@ export default function Business({}: Props) {
                   className="relative w-fit cursor-pointer block group"
                 >
                   <div className="absolute right-3.5 bottom-4 z-30 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center pointer-events-none">
-                    <FaPen className="w-3.5 h-3.5 text-[#008B4D]" />
+                    <FaPen className="w-3.5 h-3.5 text-primary" />
                   </div>
                   <ImageUploader
                     id="business-image-upload"
@@ -100,7 +90,7 @@ export default function Business({}: Props) {
                 {/* <StaffLoginURL /> */}
               </div>
               <div className=" space-y-4">
-                {/* <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
+                <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
                   <p className="text-[#333333] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
                     Change Brand Color(Main/Primary Color)
                   </p>
@@ -110,9 +100,43 @@ export default function Business({}: Props) {
                     label=""
                     checked={toggle}
                   />
-                  {toggle && <ColorWheelComponent />}
+                  {toggle && (
+                    <>
+                      <Field name="primary_color">
+                        {({
+                          field: { onChange, ...field },
+                          meta,
+                        }: FieldProps) => (
+                          <div
+                            className="relative size-40 overflow-hidden rounded-full border ring"
+                            style={{
+                              background:
+                                field.value ??
+                                `repeating-linear-gradient(#fff 0 10px, #eee8 10px 20px), 
+                              repeating-linear-gradient(90deg, #fff 0 10px, #eee8 10px 20px)`,
+                            }}
+                          >
+                            <input
+                              type="color"
+                              className="absolute inset-0 size-full opacity-0"
+                              onChange={(e) => {
+                                setThemeHue(e.target.value);
+                                onChange(e);
+                              }}
+                              {...field}
+                            />
+                          </div>
+                        )}
+                      </Field>
+                      <div className="text-sm text-amber-600">
+                        *In order to preserve readable content, we only process
+                        the HUE value of the color picked
+                      </div>
+                    </>
+                  )}
                 </div>
-                <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
+                {/* There is no need of a secondary color since none was used in the figma design */}
+                {/* <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
                   <p className="text-[#333333] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
                     Change Brand Color(Secondary Color)
                   </p>
@@ -122,13 +146,33 @@ export default function Business({}: Props) {
                     label=""
                     checked={toggle2}
                   />
-                  {toggle2 && <ColorWheelComponent />}
+                  {toggle2 && (
+                    <Field name="secondary_color">
+                      {({ field, meta }: FieldProps) => (
+                        <div
+                          className="relative size-40 overflow-hidden rounded-full border ring"
+                          style={{
+                            background:
+                              field.value ??
+                              `repeating-linear-gradient(#fff 0 10px, #eee8 10px 20px), 
+                              repeating-linear-gradient(90deg, #fff 0 10px, #eee8 10px 20px)`,
+                          }}
+                        >
+                          <input
+                            type="color"
+                            className="absolute inset-0 size-full opacity-0"
+                            {...field}
+                          />
+                        </div>
+                      )}
+                    </Field>
+                  )}
                 </div> */}
 
                 <Field name="address">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
+                      bg="border-primary/[40%] bg-primary/[4%] text-gray  "
                       placeholder="123 Street USA, Lion Building Enugu State."
                       type="text"
                       label="Business Physical Address"
@@ -142,7 +186,7 @@ export default function Business({}: Props) {
                 <Field name="business_email">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
+                      bg="border-primary/[40%] bg-primary/[4%] text-gray  "
                       placeholder="Your Business Email Address"
                       label="Business Email Address"
                       labelVariant="plain"
@@ -155,7 +199,7 @@ export default function Business({}: Props) {
                 <Field name="website_url">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray  "
+                      bg="border-primary/[40%] bg-primary/[4%] text-gray  "
                       placeholder="Your Business Website Url"
                       type="text"
                       label="Business Website Url"
@@ -170,7 +214,7 @@ export default function Business({}: Props) {
                   <Field name="facebook_url">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         placeholder="Your Facebook Url"
                         type="text"
                         label="Facebook Url"
@@ -184,7 +228,7 @@ export default function Business({}: Props) {
                   <Field name="instagram_url">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         placeholder="Your Instagram Url"
                         type="text"
                         label="Instagram Url"
@@ -198,7 +242,7 @@ export default function Business({}: Props) {
                   <Field name="twitter_url">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         placeholder="Your Twitter Url"
                         type="text"
                         label="Twitter Url"
@@ -212,7 +256,7 @@ export default function Business({}: Props) {
                   <Field name="tiktok_url">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         placeholder="Your Tiktok Url"
                         type="text"
                         label="Tiktok Url"
@@ -226,7 +270,7 @@ export default function Business({}: Props) {
                   <Field name="number_of_staff">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         type="text"
                         label="Number of Staff"
                         labelVariant="coloured"
@@ -239,7 +283,7 @@ export default function Business({}: Props) {
                   <Field name="business_phone">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray  "
+                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         type="text"
                         label="Business Phone"
                         labelVariant="coloured"
@@ -255,7 +299,12 @@ export default function Business({}: Props) {
                 <div className="flex gap-3 md:flex-row flex-col  items-center md:items-end w-fit h-auto">
                   <PrimaryButton
                     variant="transparent"
-                    onClick={() => resetForm()}
+                    onClick={() => {
+                      resetForm();
+                      setThemeHue(
+                        initialValues.primary_color || DEFAULT_THEME_HUE
+                      );
+                    }}
                   >
                     Discard Changes
                   </PrimaryButton>

@@ -122,7 +122,7 @@ function Inventory() {
           ) : (
             <p
               className={`font-[400] ${
-                row.availability ? "text-[#008B4D]" : "text-red-500"
+                row.availability ? "text-primary" : "text-red-500"
               }`}
             >
               {row.availability ? "In Stock" : "Unavailable"}
@@ -150,7 +150,7 @@ function Inventory() {
               icon: row.availability ? (
                 <TbHomeX className="text-red-500" />
               ) : (
-                <TbHomeCheck className="text-[#008B4D]" />
+                <TbHomeCheck className="text-primary" />
               ),
               onClick: () => {
                 setInventory_id(row._id);
@@ -207,7 +207,7 @@ function Inventory() {
       >
         <div>
           <Table
-            headerClasses={"bg-transparent text-black"}
+            headerClasses={"bg-transparent text-neutral-800"}
             columns={header}
             data={filteredProducts}
             selectableRows

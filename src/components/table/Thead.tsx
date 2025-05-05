@@ -14,7 +14,7 @@ const Thead = ({
     <th
       scope="col"
       className={classNames(
-        "font-medium py-4 px-3 text-sm first-of-type:pl-6 capitalize text-black text-left",
+        "font-medium py-4 px-3 text-sm first-of-type:pl-6 capitalize text-neutral-800 text-left",
         className ?? ""
       )}
     >

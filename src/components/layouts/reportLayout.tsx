@@ -26,7 +26,7 @@ function ReportLayout({
                 type="button"
                 className={`font-medium px-4 pb-3 rounded-[10px] shadow-sm text-base border-b  ${
                   reportOption === reports
-                    ? "border-[#008B4D] text-[#008B4D]"
+                    ? "border-primary text-primary"
                     : "border-transparent"
                 }`}
                 key={index}

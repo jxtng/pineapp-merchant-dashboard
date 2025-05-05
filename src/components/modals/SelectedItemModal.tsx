@@ -18,7 +18,7 @@ const SelectedItemModal = ({
     <div>
       <div className="max-w-[90%] mx-auto max-h-[85vh] overflow-auto no-scrollbar">
         {!hideTitle && (
-          <h2 className="text-center text-2xl font-bold mb-6 text-[#008B4D]">
+          <h2 className="text-center text-2xl font-bold mb-6 text-primary">
             PURCHASE INVOICE DETAILS
           </h2>
         )}

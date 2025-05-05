@@ -12,7 +12,7 @@ export const CustomSpinner = ({ size = "md" }: SpinnerProps) => {
   return (
     <div className="flex justify-center items-center min-h-[200px]">
       <div className={`${sizeClasses[size]} animate-spin`}>
-        <div className="h-full w-full border-4 border-[#008B4D] border-t-transparent rounded-full" />
+        <div className="h-full w-full border-4 border-primary border-t-transparent rounded-full" />
       </div>
     </div>
   );

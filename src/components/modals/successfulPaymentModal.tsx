@@ -20,7 +20,7 @@ export const SuccessfulPaymentModal: React.FC<SuccessfulPaymentModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className="mb-6 text-center space-y-6 px-6 py-4">
-        <div className="mx-auto size-20 mb-10 rounded-full bg-mid-green flex items-center justify-center">
+        <div className="mx-auto size-20 mb-10 rounded-full bg-primary flex items-center justify-center">
           <FaCheck className="text-white text-3xl" />
         </div>
         <p>{message}</p>

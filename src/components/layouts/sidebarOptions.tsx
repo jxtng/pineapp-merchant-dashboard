@@ -39,13 +39,13 @@ function SidebarOptions({ children, title, onClose }: Props) {
           <button
             type="button"
             onClick={handleClose}
-            className="absolute left-2 top-4 rounded-full items-center text-center size-8 bg-black text-white"
+            className="absolute left-2 top-4 rounded-full items-center text-center size-8 bg-neutral-800 text-white"
           >
             {openSidebar ? ">" : "<"}
           </button>
 
           {title && (
-            <p className="text-black font-semibold text-2xl whitespace-nowrap text-center">
+            <p className="text-neutral-800 font-semibold text-2xl whitespace-nowrap text-center">
               {title}
             </p>
           )}

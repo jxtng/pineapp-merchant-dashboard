@@ -72,10 +72,10 @@ const SalaryPaymentContent = () => {
     <article>
       <section>
         <div className="flex justify-between items-center">
-          <h2 className="text-[#333333] font-medium font-poppins text-[1.5625rem] leading-[2.3438rem]">
+          <h2 className="text-neutral-800 font-medium font-poppins text-[1.5625rem] leading-[2.3438rem]">
             Pay Salary
           </h2>
-          {/* <div className="relative text-[0.8594rem] leading-[20.62px] w-max border border-[#008B4D] flex items-center h-[2.0625rem] px-[1.1894rem] text-[#008B4D] rounded-[0.4012rem] mt-4 font-medium font-poppins">
+          {/* <div className="relative text-[0.8594rem] leading-[20.62px] w-max border border-primary flex items-center h-[2.0625rem] px-[1.1894rem] text-primary rounded-[0.4012rem] mt-4 font-medium font-poppins">
             <span className="pr-6">Month</span>
             <FaAngleDown className="absolute right-2 top-1/2 -translate-y-1/2" />
           </div> */}
@@ -86,16 +86,16 @@ const SalaryPaymentContent = () => {
             <div className="flex gap-4 lg:gap-8 max-w-[25.4375rem]">
               <span className="text-lg font-semibold min-w-[149px]">
                 Total No <br /> of Staff:
-                <span className="font-extrabold text-mid-green">
+                <span className="font-extrabold text-primary">
                   {data?.meta?.total} Staff
                 </span>
               </span>
 
-              <div className="w-px border-r border-black"></div>
+              <div className="w-px border-r border-neutral-800"></div>
 
               <span className="text-lg font-semibold mr-4">
                 Total Salary Payout:
-                <span className="font-extrabold text-mid-green">
+                <span className="font-extrabold text-primary">
                   ₦{addCommasToNumber(totalSalaryPayout)}
                 </span>
               </span>
@@ -117,7 +117,7 @@ const SalaryPaymentContent = () => {
             type="search"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            className="h-12 w-full px-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50 flex-grow outline-none"
+            className="h-12 w-full px-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50 flex-grow outline-none"
           />
 
           <div className="flex-shrink-0">
@@ -138,7 +138,7 @@ const SalaryPaymentContent = () => {
 
           {/* <button
             type="button"
-            className="underline text-mid-green underline-offset-2 font-medium whitespace-nowrap"
+            className="underline text-primary underline-offset-2 font-medium whitespace-nowrap"
           >
             View Staff Salary History
           </button> */}

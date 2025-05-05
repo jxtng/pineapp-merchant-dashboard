@@ -62,7 +62,7 @@ export const ratings = [
   },
   {
     value: "EXCELLENT",
-    bg: "bg-light-green",
+    bg: "bg-primary-light",
     fg: "text-green",
   },
 ];

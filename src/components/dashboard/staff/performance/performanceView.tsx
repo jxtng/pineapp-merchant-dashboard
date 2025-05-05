@@ -52,7 +52,7 @@ const PerformanceView: Component = ({ review, staff }) => {
 
       <h2 className="text-lg font-bold">Overall Performance Rating</h2>
 
-      <div className="summary bg-light-green/10 border border-light-green rounded-2xl p-6 mb-4 flex gap-4 items-center justify-center flex-wrap text-xl font-bold tracking-wider">
+      <div className="summary bg-primary-light/10 border border-primary-light rounded-2xl p-6 mb-4 flex gap-4 items-center justify-center flex-wrap text-xl font-bold tracking-wider">
         <StarRating value={summaryRating} />
         <div className="separator text-3xl">&bull;</div>
         {Math.round(summaryRating * 100) / 100}/5

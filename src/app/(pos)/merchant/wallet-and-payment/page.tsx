@@ -20,7 +20,7 @@ const TabButton = ({
       aria-label="tab-button"
       className={`font-medium px-5 py-3.5 text-base capitalize border-b rounded-[10px] transition-colors duration-500 ${
         isActive
-          ? "border-mid-green text-mid-green bg-neutral-50"
+          ? "border-primary text-primary bg-neutral-50"
           : "border-transparent hover:shadow-md"
       }`}
       onClick={onClick}

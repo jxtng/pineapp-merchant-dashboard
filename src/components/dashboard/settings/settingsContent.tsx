@@ -10,41 +10,58 @@ import { useState } from "react";
 import Business from "./business";
 import Logistics from "./logistics";
 import Profile from "./profile";
-import Access from "./access";
+import AddUser from "./addUser";
+import Permissions from "./permission";
+import NewPermission from "./newPermission";
 
 type Props = {};
 
 export default function SettingsContent({}: Props) {
   const [settingsOption, setSettingsOption] = useState("My Profile");
   const reports = [
-    { activeicon: profileLight, icon: profileDark, name: "My Profile" },
+    {
+      activeicon: profileLight,
+      icon: profileDark,
+      name: "My Profile",
+      component: <Profile />,
+    },
     {
       activeicon: settingsLight,
       icon: settingsDark,
       name: "Customize Business Look",
-    },    {
+
+      component: <Business />,
+    },
+    {
       activeicon: settingsLight,
       icon: settingsDark,
       name: "Subscribe to logistics",
+      component: <Logistics />,
     },
-    { activeicon: settingsLight, icon: settingsDark, name: "Manage Access" },
-    { activeicon: logoutIcon, icon: logoutIcon, name: "Logout" },
+    {
+      activeicon: settingsLight,
+      icon: settingsDark,
+      name: "Permission Control",
+      component: (
+        <div className="w-full space-y-8 container mx-auto">
+          <Permissions />
+          <NewPermission />
+        </div>
+      ),
+    },
+    {
+      activeicon: settingsLight,
+      icon: settingsDark,
+      name: "User Access",
+      component: <AddUser />,
+    },
+    {
+      activeicon: logoutIcon,
+      icon: logoutIcon,
+      name: "Logout",
+      component: null,
+    },
   ];
-
-  const renderSettings = () => {
-    switch (settingsOption) {
-      case "My Profile":
-        return <Profile />;
-      case "Customize Business Look":
-        return <Business />;
-      case "Subscribe to logistics":
-        return <Logistics />;
-      case "Manage Access":
-        return <Access />;
-      default:
-        return null;
-    }
-  };
 
   return (
     <div>
@@ -53,7 +70,7 @@ export default function SettingsContent({}: Props) {
         settingsOption={settingsOption}
         settingTab={reports}
       >
-        {renderSettings()}
+        {reports.find((report) => report.name === settingsOption)?.component}
       </SettingsLayout>
     </div>
   );

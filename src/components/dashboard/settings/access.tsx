@@ -169,20 +169,20 @@ export default function Access() {
           return (
             <div
               key={permission._id}
-              className="w-full border-[1px] space-y-4 rounded-[10px] p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start"
+              className="w-full border-[1px] space-y-4 rounded-[10px] p-8 bg-primary/[4%] font-manrope border-primary/[40%] items-start"
             >
               <div className="w-full">
                 <div className="flex w-full items-center">
                   <div className="flex md:flex-row flex-col items-start md:justify-between flex-1 w-full ">
                     <div className="col">
-                      <p className="lg:text-[25px] text-base md:text-[20px] leading-[37.5px] font-[500] text-[#333333]">
+                      <p className="lg:text-[25px] text-base md:text-[20px] leading-[37.5px] font-[500] text-neutral-800">
                         {permission.user.name}
                       </p>
-                      <p className="font-[300] lg:text-base text-sm leading-[24px] text-[#333333]">
+                      <p className="font-[300] lg:text-base text-sm leading-[24px] text-neutral-800">
                         {permission.user.email}
                       </p>
                     </div>
-                    <p className="bg-[#008B4D]/[69%] text-white lg:text-base text-sm rounded-[5px] py-[7px] px-[15px] text-center font-[300]">
+                    <p className="bg-primary/[69%] text-white lg:text-base text-sm rounded-[5px] py-[7px] px-[15px] text-center font-[300]">
                       {permission.user.type}
                     </p>
                   </div>
@@ -212,9 +212,9 @@ export default function Access() {
 
       <form
         onSubmit={formik.handleSubmit}
-        className="w-full border-[1px] rounded-[10px] md:p-6 p-4 lg:p-8 bg-[#008B4D]/[4%] font-manrope border-[#008B4D]/[40%] items-start space-y-4"
+        className="w-full border-[1px] rounded-[10px] md:p-6 p-4 lg:p-8 bg-primary/[4%] font-manrope border-primary/[40%] items-start space-y-4"
       >
-        <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-[500] text-[#333333] pb-2">
+        <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-[500] text-neutral-800 pb-2">
           Add new user
         </p>
 
@@ -224,7 +224,7 @@ export default function Access() {
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           error={formik.touched.name ? formik.errors.name : undefined}
-          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray"
+          bg="border-primary/[40%] bg-primary/[4%] text-gray"
           placeholder="John Doe"
           type="text"
           label="Full Name"
@@ -236,7 +236,7 @@ export default function Access() {
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           error={formik.touched.email ? formik.errors.email : undefined}
-          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray"
+          bg="border-primary/[40%] bg-primary/[4%] text-gray"
           placeholder="johndoe@example.com"
           type="email"
           label="Email"
@@ -251,7 +251,7 @@ export default function Access() {
           error={
             formik.touched.phone_number ? formik.errors.phone_number : undefined
           }
-          bg="border-[#008B4D]/[40%] bg-[#008B4D]/[4%] text-gray"
+          bg="border-primary/[40%] bg-primary/[4%] text-gray"
           placeholder="+234..."
           type="tel"
           label="Phone Number"
@@ -298,7 +298,7 @@ export default function Access() {
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           error={formik.touched.password ? formik.errors.password : undefined}
-          bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray"
+          bg="border-primary/[40%] w-full bg-primary/[4%] text-gray"
           type="password"
           label="Password"
           labelVariant="coloured"
@@ -315,7 +315,7 @@ export default function Access() {
               ? formik.errors.confirm_password
               : undefined
           }
-          bg="border-[#008B4D]/[40%] w-full bg-[#008B4D]/[4%] text-gray"
+          bg="border-primary/[40%] w-full bg-primary/[4%] text-gray"
           type="password"
           label="Confirm Password"
           labelVariant="coloured"

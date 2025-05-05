@@ -86,7 +86,7 @@ const SubscribedLogisticsCard = ({
       >
         <span>Contact:</span>
         <span>{company.business_phone}</span>
-        <HiOutlinePhone className="text-xl text-[#008B4D]" />
+        <HiOutlinePhone className="text-xl text-primary" />
         <span className="text-sm">Call</span>
       </a>
       <a
@@ -95,7 +95,7 @@ const SubscribedLogisticsCard = ({
       >
         <span>Email:</span>
         <span>{company.business_email}</span>
-        <HiOutlineMail className="text-xl text-[#008B4D]" />
+        <HiOutlineMail className="text-xl text-primary" />
       </a>
     </div>
   </motion.div>
@@ -205,7 +205,7 @@ export default function Logistics(): JSX.Element {
     <div className="w-full flex-col">
       {/* Header and Search Section */}
       <div className="items-center space-y-3 justify-center w-full">
-        <p className="lg:text-[25px] md:text-[20px] text-base leading-[30px] font-[500] font-manrope text-center text-[#333333]">
+        <p className="lg:text-[25px] md:text-[20px] text-base leading-[30px] font-[500] font-manrope text-center text-neutral-800">
           Verified Logistics Companies in Enugu State
         </p>
         <p className="text-center font-[400] md:text-[15px] text-sm lg:text-[18px] font-manrope leading-[24px]">
@@ -215,7 +215,7 @@ export default function Logistics(): JSX.Element {
         <PrimaryInput
           placeholder="Search"
           name="search"
-          bg="border-[#008B4D]/[26%] bg-green-50/50"
+          bg="border-primary/[26%] bg-[#FFFFF0]"
           type="search"
           value={searchQuery}
           onChange={handleSearchChange}

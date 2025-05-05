@@ -23,7 +23,7 @@ function LogisticsCard({
       </div>
 
       <div className="bg-[#D5E4E4] items-start justify-start text-start rounded-b-xl p-2.5">
-        <p className="font-bold text-md text-[#008B4D]">{company}</p>
+        <p className="font-bold text-md text-primary">{company}</p>
         <p className="text-[#1D1D2B] font-medium text-sm">{location}</p>
       </div>
     </div>

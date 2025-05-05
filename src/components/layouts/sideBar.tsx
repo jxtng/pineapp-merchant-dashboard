@@ -115,14 +115,14 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
       {/* Sidebar overlay - only shown when sidebar is visible on mobile */}
       {!openSideBar && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/30 z-40 backdrop-blur-sm"
+          className="lg:hidden fixed inset-0 bg-neutral-800/30 z-40 backdrop-blur-sm"
           onClick={() => setOpenSideBar(true)}
         />
       )}
 
       {/* Sidebar container - floating design */}
       <aside
-        className={`fixed z-50 transition-all duration-500 shadow-xl lg:shadow-none lg:translate-x-0 top-0 h-screen w-[220px] sm:w-[240px] lg:w-min px-2 bg-mid-green text-white overflow-y-auto py-5 flex flex-col justify-between gap-4 rounded-r-xl ${
+        className={`bg-primary fixed z-50 transition-all duration-500 shadow-xl lg:shadow-none lg:translate-x-0 top-0 h-screen w-[220px] sm:w-[240px] lg:w-min px-2 text-white overflow-y-auto py-5 flex flex-col justify-between gap-4 rounded-r-xl ${
           openSideBar
             ? "transform -translate-x-full"
             : "transform translate-x-0"
@@ -144,7 +144,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
           <Link href="/" title="Home" className="mt-4">
             {(routeName === "admin" || routeName === "merchant") &&
             !merchantDetails?.data?.merchant?.image ? (
-              <div className="mx-auto size-[80px] rounded-full bg-white text-mid-green flex items-center justify-center font-bold text-xl">
+              <div className="mx-auto size-[80px] rounded-full bg-white text-primary flex items-center justify-center font-bold text-xl">
                 {getInitials(merchantDetails?.data?.merchant?.name)}
               </div>
             ) : (
@@ -183,7 +183,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                     className={classNames(
                       currentPage === link.page
                         ? "bg-white/30"
-                        : "hover:bg-light-green/80",
+                        : "hover:bg-primary-light/80",
                       "w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300"
                     )}
                     onClick={() =>
@@ -233,7 +233,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
               <button
                 type="button"
                 title="Logout"
-                className="w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300 hover:bg-light-green/80"
+                className="w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300 hover:bg-primary-light/80"
                 onClick={() => setIsOpen(true)}
               >
                 <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-2 text-sm xxl:text-base">

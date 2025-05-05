@@ -121,7 +121,7 @@ function NewOrder({}: Props) {
       >
         <div className="flex w-full lg:flex-row gap-4 flex-col">
           <div className="w-full">
-            <p className="font-[500] mb-4 text-[25px] leading-[37.5px] text-[#333333]">
+            <p className="font-[500] mb-4 text-[25px] leading-[37.5px] text-neutral-800">
               Place Order for Customer
             </p>
             {!filteredProducts || filteredProducts.length === 0 ? (

@@ -247,7 +247,7 @@ function Booked() {
         <Image src={reserverImg} alt={"reservation"} className="w-full" />
 
         <div className="absolute bottom-4 left-4 bg-white px-4 py-2 rounded-lg shadow-sm">
-          <p className="text-mid-green text-lg font-semibold capitalize">
+          <p className="text-primary text-lg font-semibold capitalize">
             {reservation?.reservable?.name || "Loading..."}
           </p>
         </div>
@@ -257,7 +257,7 @@ function Booked() {
       ) : (
         <>
           <div className="w-full mb-8">
-            <p className="text-[25px] font-[500] leading-[35.7px] text-[#333333] font-manrope mb-4">
+            <p className="text-[25px] font-[500] leading-[35.7px] text-neutral-800 font-manrope mb-4">
               Reservation Details
             </p>
             <ReservationCards
@@ -266,7 +266,7 @@ function Booked() {
             />
           </div>
           <div className="w-full mb-8">
-            <p className="text-[25px] font-[500] leading-[35.7px] text-[#333333] font-manrope mb-4">
+            <p className="text-[25px] font-[500] leading-[35.7px] text-neutral-800 font-manrope mb-4">
               Customer Details
             </p>
             <ReservationCards
@@ -275,25 +275,25 @@ function Booked() {
             />
           </div>
           <div className="w-full mb-8">
-            <p className="text-[25px] font-[500] leading-[35.7px] text-[#333333] font-manrope mb-4">
+            <p className="text-[25px] font-[500] leading-[35.7px] text-neutral-800 font-manrope mb-4">
               Additional Information
             </p>
-            <div className="bg-[#008B4D]/[4%] py-6 px-4 overflow-auto no-scrollbar rounded-[10px] w-full h-auto border-[1px] border-[#008B4D]/[4%]">
+            <div className="bg-primary/[4%] py-6 px-4 overflow-auto no-scrollbar rounded-[10px] w-full h-auto border-[1px] border-primary/[4%]">
               {additional_info?.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {additional_info.map((info, i) => (
                     <div className="w-full" key={i}>
-                      <p className="text-[14px] leading-[21px] font-[500] text-[#008B4D] mb-2">
+                      <p className="text-[14px] leading-[21px] font-[500] text-primary mb-2">
                         {info.title}
                       </p>
-                      <p className="text-[#292C2D] text-[14px] leading-[21px] font-[300]">
+                      <p className="text-neutral-800 text-[14px] leading-[21px] font-[300]">
                         {info.text}
                       </p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-[#292C2D] text-[14px] leading-[21px] font-[300]">
+                <p className="text-neutral-800 text-[14px] leading-[21px] font-[300]">
                   No additional information available
                 </p>
               )}
@@ -335,7 +335,7 @@ function Booked() {
                       Make Payment
                     </PrimaryButton>
                   ) : (
-                    <div className="inline-block bg-green-100 text-mid-green px-4 py-2 rounded-md font-medium">
+                    <div className="inline-block bg-green-100 text-primary px-4 py-2 rounded-md font-medium">
                       Free Reservation
                     </div>
                   ))}
@@ -378,7 +378,7 @@ function Booked() {
 
       <Modal isOpen={isOpen} onClose={handleClose} className="max-w-lg">
         <div className="min-h-[20vh] grid place-items-center space-y-8">
-          <FaCircleQuestion className="text-6xl text-mid-green" />
+          <FaCircleQuestion className="text-6xl text-primary" />
 
           <p className="text-center text-lg">
             Are you sure you want to{" "}

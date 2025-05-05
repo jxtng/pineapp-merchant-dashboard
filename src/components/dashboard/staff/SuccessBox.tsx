@@ -40,7 +40,7 @@ const SuccessBox = ({
             onClick={() => {
               closeModal();
             }}
-            className="inline-block hover:opacity-60 text-[#008B4D] mt-6 font-semibold text-lg pb-8"
+            className="inline-block hover:opacity-60 text-primary mt-6 font-semibold text-lg pb-8"
           >
             {buttonText ?? "Close"}
           </button>

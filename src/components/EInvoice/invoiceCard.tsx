@@ -17,7 +17,7 @@ const InvoiceCard = ({
       <Image src={invoiceImg} alt="invoice" className="w-full" />
       <div
         className={classNames(
-          "py-[0.6669rem] px-[1.2125rem] text-white tracking-[0.5%] flex flex-col h-full bg-[#008B4D]"
+          "py-[0.6669rem] px-[1.2125rem] text-white tracking-[0.5%] flex flex-col h-full bg-primary"
         )}
       >
         <span className="font-semibold truncate">

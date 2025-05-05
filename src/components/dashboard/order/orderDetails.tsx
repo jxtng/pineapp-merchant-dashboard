@@ -94,7 +94,7 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
       {(order.customer_notes || order.internal_notes || order.is_takeout) && (
         <div className="mb-6 p-4 bg-[#E6F7EF] rounded-lg space-y-3">
           {order.is_takeout && (
-            <div className="flex items-center gap-2 text-mid-green">
+            <div className="flex items-center gap-2 text-primary">
               <FaTruckMoving size={16} />
               <span className="text-sm font-medium">Takeout Order</span>
             </div>

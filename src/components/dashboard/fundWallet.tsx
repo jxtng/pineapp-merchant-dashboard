@@ -78,7 +78,7 @@ function FundWallet() {
           </p>
         </div>
 
-        <div className="w-full relative flex-col gap-5 bg-gradient-to-br from-green via-green to-mid-green  flex items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-green">
+        <div className="w-full relative flex-col gap-5 bg-gradient-to-br from-green via-green to-primary  flex items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-green">
           <div className=" text-white">
             <p className="font-manrope text-sm font-normal ">Wallet Balance</p>
             <p className="text-3xl font-bold">
@@ -97,7 +97,7 @@ function FundWallet() {
           <p className="">Wallet Transaction History</p>
           <Link
             href="/merchant/wallet-and-payment/history"
-            className="underline text-[#008B4D] hover:no-underline"
+            className="underline text-primary hover:no-underline"
           >
             View All
           </Link>

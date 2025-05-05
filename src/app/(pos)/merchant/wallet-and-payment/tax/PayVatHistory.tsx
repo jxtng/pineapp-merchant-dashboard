@@ -105,7 +105,7 @@ export function PayVatHistory() {
         </div>
         <Link
           href="/merchant/wallet-and-payment/vat-history"
-          className="text-mid-green underline underline-offset-1 hover:no-underline transition-colors"
+          className="text-primary underline underline-offset-1 hover:no-underline transition-colors"
         >
           View VAT History
         </Link>

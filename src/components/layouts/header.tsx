@@ -94,7 +94,7 @@ const Header = () => {
           type="button"
           aria-label="Go back"
           onClick={() => window.history.back()}
-          className="p-3 rounded-full bg-[#292C2D] text-white grid place-items-center text-xs max-lg:hidden"
+          className="p-3 rounded-full bg-neutral-800 text-white grid place-items-center text-xs max-lg:hidden"
         >
           <FaAngleLeft />
         </button>
@@ -104,7 +104,7 @@ const Header = () => {
       <div className="flex items-center gap-2 font-medium">
         <div className="relative">
           {unreadCount > 0 && !loading && (
-            <div className="absolute -top-0.5 -right-0.5 min-w-4 h-4 bg-[#008B4D] rounded-full text-[0.5rem] text-white grid place-content-center">
+            <div className="absolute -top-0.5 -right-0.5 min-w-4 h-4 bg-primary rounded-full text-[0.5rem] text-white grid place-content-center">
               <span className="pt-px">{unreadCount}</span>
             </div>
           )}
@@ -120,7 +120,7 @@ const Header = () => {
           </Link>
         </div>
 
-        <span className="text-3xl text-black font-extralight">|</span>
+        <span className="text-3xl text-neutral-800 font-extralight">|</span>
 
         <div className="relative" ref={dropdownRef}>
           <div
@@ -136,7 +136,7 @@ const Header = () => {
                 className="object-cover w-full h-full"
               />
             ) : (
-              <div className="w-full h-full bg-[#008B4D] flex items-center justify-center text-white text-lg font-bold">
+              <div className="w-full h-full bg-primary flex items-center justify-center text-white text-lg font-bold">
                 {(user?.data?.name || auth?.name)
                   ?.split(" ")
                   .map((word: string) => word[0])
@@ -154,9 +154,9 @@ const Header = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.95 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="absolute right-0 mt-2 w-[280px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-input-green/50 overflow-hidden z-50"
+                className="absolute right-0 mt-2 w-[280px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-primary/10 overflow-hidden z-50"
               >
-                <div className="px-4 py-3 border-b border-input-green/30">
+                <div className="px-4 py-3 border-b border-primary/10">
                   <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -179,7 +179,7 @@ const Header = () => {
                   <motion.a
                     href={hrUrl}
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between w-full px-4 py-3 hover:bg-input-green/10 group transition-colors"
+                    className="flex items-center justify-between w-full px-4 py-3 hover:bg-primary/10 rounded-lg group transition-colors"
                     whileHover={{ x: 4 }}
                     transition={{
                       type: "spring",
@@ -211,7 +211,7 @@ const Header = () => {
                   <motion.a
                     href={accountingUrl}
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between w-full px-4 py-3 hover:bg-input-green/10 group transition-colors"
+                    className="flex items-center justify-between w-full px-4 py-3 hover:bg-primary/10 rounded-lg group transition-colors"
                     whileHover={{ x: 4 }}
                     transition={{
                       type: "spring",

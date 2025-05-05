@@ -25,7 +25,7 @@ const ActionDropdown: React.FC<ActionDropdownProps> = ({ options }) => {
         onClick={() => setShowOptions((prev) => !prev)}
         className="flex items-center gap-2"
       >
-        <BsThreeDotsVertical className="text-black" />
+        <BsThreeDotsVertical className="text-neutral-800" />
       </button>
       {showOptions && (
         <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
@@ -34,9 +34,7 @@ const ActionDropdown: React.FC<ActionDropdownProps> = ({ options }) => {
               key={index}
               type="button"
               className={`flex items-center gap-2 px-4 py-2.5 hover:bg-gray/10 w-full text-left ${
-                index !== options.length - 1
-                  ? "border-b border-mid-green/10"
-                  : ""
+                index !== options.length - 1 ? "border-b border-primary/10" : ""
               } ${index === 0 ? "rounded-t-md" : ""} ${
                 index === options.length - 1 ? "rounded-b-md" : ""
               }`}

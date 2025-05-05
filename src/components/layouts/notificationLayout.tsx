@@ -22,7 +22,7 @@ function NotificationLayout({
   return (
     <div>
       <div className="flex flex-col space-y-5 pb-10">
-        <p className="text-[#008B4D] text-base">
+        <p className="text-primary text-base">
           You have {Number(notificationCount)} notification
           {Number(notificationCount) === 1 ? "" : "s"}
         </p>
@@ -37,7 +37,7 @@ function NotificationLayout({
                       type="button"
                       className={`font-medium capitalize text-base px-4 pb-1 rounded-[10px] border-b shadow-sm ${
                         filterOption === orders
-                          ? "border-[#008B4D] text-[#008B4D]"
+                          ? "border-primary text-primary"
                           : "border-transparent"
                       }`}
                       key={index}
@@ -62,7 +62,7 @@ function NotificationLayout({
         <input
           placeholder="Search Notification"
           type="search"
-          className="h-12 w-full px-4 rounded-[10px] border-[#008B4D]/[26%] border bg-green-50/50 outline-none"
+          className="h-12 w-full px-4 rounded-[10px] border-primary/[26%] border bg-green-50/50 outline-none"
           onChange={(e) => setSearchKeyword(e.target.value)}
         />
       </div>

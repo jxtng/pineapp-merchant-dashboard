@@ -114,7 +114,7 @@ const AuthLayout = ({
             </Link>
 
             {role === "admin" ? (
-              <div className="bg-[#008B4D] px-[10%] rounded-[3.125rem] text-white py-12">
+              <div className="bg-primary px-[10%] rounded-[3.125rem] text-white py-12">
                 <h2 className="font-medium  text-xl lg:text-[2.8125rem] tracking-tight  mb-6 text-center font-poppins">
                   {title}
                 </h2>
@@ -123,7 +123,7 @@ const AuthLayout = ({
               </div>
             ) : (
               <>
-                <h2 className="font-extrabold text-black mt-12 text-xl mb-4">
+                <h2 className="font-extrabold text-neutral-800 mt-12 text-xl mb-4">
                   {title}
                 </h2>
                 <div className="w-full mt-3 ">{children}</div>

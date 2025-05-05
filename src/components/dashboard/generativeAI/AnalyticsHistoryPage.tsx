@@ -84,8 +84,8 @@ const AnalyticsHistoryPage = () => {
             onClick={() => setActiveTab("New")}
             className={`py-2 px-6 rounded-l-md ${
               activeTab === "New"
-                ? "text-[#008B4D] border-b border-[#008B4D] rounded-md"
-                : "text-[#333333]"
+                ? "text-primary border-b border-primary rounded-md"
+                : "text-neutral-800"
             }`}
           >
             New
@@ -94,8 +94,8 @@ const AnalyticsHistoryPage = () => {
             onClick={() => setActiveTab("All AI Predictions")}
             className={`py-2 px-6 rounded-r-md ${
               activeTab === "All AI Predictions"
-                ? "text-[#008B4D] border-b border-[#008B4D] rounded-md"
-                : "text-[#333333]"
+                ? "text-primary border-b border-primary rounded-md"
+                : "text-neutral-800"
             }`}
           >
             All AI Predictions
@@ -118,7 +118,7 @@ const AnalyticsHistoryPage = () => {
                 title="Filter Results"
                 value={filterBy}
                 onChange={(e) => setFilterBy(e.target.value)}
-                className="flex items-center text-[#008B4D] border border-[#008B4D] h-[52px] w-[240px] rounded-md bg-white px-4 py-2 hover:bg-gray-200 transition duration-300"
+                className="flex items-center text-primary border border-primary h-[52px] w-[240px] rounded-md bg-white px-4 py-2 hover:bg-gray-200 transition duration-300"
               >
                 <option value="All">All</option>
                 <option value="Today">Today</option>
@@ -155,7 +155,7 @@ const AnalyticsHistoryPage = () => {
                     index % 2 === 0 ? "bg-white" : "bg-gray-100"
                   } hover:bg-gray-200 transition-colors`}
                 >
-                  <div className="flex-shrink-0 text-mid-green text-2xl bg-[#F99C321A] pt-[13px] pb-[13px] pr-[27px] pl-[27px] rounded-[5px]">
+                  <div className="flex-shrink-0 text-primary text-2xl bg-[#F99C321A] pt-[13px] pb-[13px] pr-[27px] pl-[27px] rounded-[5px]">
                     <Image
                       src={aiMessageIcon}
                       alt="AI Message Icon"
@@ -164,10 +164,10 @@ const AnalyticsHistoryPage = () => {
                     />
                   </div>
                   <div className="flex flex-col ml-4 flex-grow">
-                    <span className="font-semibold text-[#292C2D] text-[16px] sm:text-sm">
+                    <span className="font-semibold text-neutral-800 text-[16px] sm:text-sm">
                       {result.id}
                     </span>
-                    <span className="text-[#292C2D] text-[16px] font-light">
+                    <span className="text-neutral-800 text-[16px] font-light">
                       Created At:{" "}
                       {dayjs(result.createdAt).format("DD MMM YYYY")}
                     </span>
@@ -175,7 +175,7 @@ const AnalyticsHistoryPage = () => {
                   <div>
                     <button
                       onClick={() => handleViewResult(result.id)}
-                      className="border border-[#008B4D] text-[#008B4D] h-[52.18px] pr-[22.14px] pl-[22.14px] font-semibold py-2 px-6 rounded-md hover:bg-mid-green hover:text-white transition duration-300"
+                      className="border border-primary text-primary h-[52.18px] pr-[22.14px] pl-[22.14px] font-semibold py-2 px-6 rounded-md hover:bg-primary hover:text-white transition duration-300"
                     >
                       View Result
                     </button>

@@ -55,7 +55,7 @@ const OrderCard = (props: OrderCardProps) => {
   const [showInstructions, setShowInstructions] = useState(false);
 
   return (
-    <div className="p-4 w-full max-w-[381px] h-full font-manrope bg-[#008B4D]/[4%] border border-[#008B4D] rounded-lg flex flex-col justify-between gap-4">
+    <div className="p-4 w-full max-w-[381px] h-full font-manrope bg-primary/[4%] border border-primary rounded-lg flex flex-col justify-between gap-4">
       <CardHeader
         number={props.number}
         name={props.customer_name}
@@ -73,7 +73,7 @@ const OrderCard = (props: OrderCardProps) => {
         <button
           type="button"
           onClick={() => setShowInstructions(true)}
-          className="flex items-center justify-center gap-2 text-[#008B4D] hover:text-[#006B3D] transition-colors w-full mt-4"
+          className="flex items-center justify-center gap-2 text-primary hover:text-[#006B3D] transition-colors w-full mt-4"
         >
           <FaClipboardList size={16} />
           <span className="text-sm font-medium">Read Order Instructions</span>
@@ -86,9 +86,9 @@ const OrderCard = (props: OrderCardProps) => {
             title="Delete Order"
             onClick={() => setIsDeleteModalOpen(true)}
             type="button"
-            className="flex items-center justify-center h-11 w-11 rounded-md border border-[#E70000] hover:bg-red-50 transition-colors"
+            className="flex items-center justify-center h-11 w-11 rounded-md border border-red-500 hover:bg-red-50 transition-colors"
           >
-            <HiTrash className="text-[#E70000] size-5" />
+            <HiTrash className="text-red-500 size-5" />
           </button>
           <PrimaryButton
             disabled={props.payment_status === "COMPLETED"}
@@ -130,7 +130,7 @@ const OrderCard = (props: OrderCardProps) => {
         <h3 className="text-lg font-semibold mb-4">Order Instructions</h3>
         <div className="space-y-4">
           {props.is_takeout && (
-            <div className="flex items-center gap-2 text-mid-green">
+            <div className="flex items-center gap-2 text-primary">
               <FaTruckMoving size={16} />
               <span className="text-sm font-medium">Takeout Order</span>
             </div>
@@ -159,7 +159,7 @@ const OrderCard = (props: OrderCardProps) => {
         <div className="mt-6 flex justify-end">
           <button
             onClick={() => setShowInstructions(false)}
-            className="text-mid-green hover:text-[#006B3D] font-medium"
+            className="text-primary hover:text-[#006B3D] font-medium"
           >
             Close
           </button>
@@ -202,17 +202,17 @@ const CardHeader: React.FC<{
     <div className="flex flex-col w-full">
       <div className="flex flex-row items start justify-between w-full">
         <div className="flex gap-2 flex-row items-start flex-1 w-full">
-          <div className="lg:w-[55px] h-[40px] w-[40px] lg:h-[55px] items-center justify-center flex bg-mid-green rounded-[5px]">
+          <div className="lg:w-[55px] h-[40px] w-[40px] lg:h-[55px] items-center justify-center flex bg-primary rounded-[5px]">
             <p className="lg:text-2xl text-xl text-center text-white font-[500]">
               {number + 1}.
             </p>
           </div>
           <div className="flex flex-col gap-2">
-            <p className="font-[500] text-[16px] leading-[24px] text-[#333333] capitalize">
+            <p className="font-[500] text-[16px] leading-[24px] text-neutral-800 capitalize">
               {(name?.toLowerCase() || customer_name?.toLowerCase()) ??
                 "No name provided"}
             </p>
-            <p className="font-[300] text-[12px] text-[#333333] leading-[18px]">
+            <p className="font-[300] text-[12px] text-neutral-800 leading-[18px]">
               ID: {order_id ?? "No ID"}
             </p>
           </div>
@@ -236,7 +236,7 @@ const CardHeader: React.FC<{
         </div>
       </div>
       <div className="flex flex-row my-2 justify-between items-start flex-1 w-full">
-        <p className="text-[14px] leading-[18px] lg:text-[16px] w-full items-start font-[300] lg:leading-[24px] text-[#333333]">
+        <p className="text-[14px] leading-[18px] lg:text-[16px] w-full items-start font-[300] lg:leading-[24px] text-neutral-800">
           {formatIsoDate(date)}
         </p>
       </div>
@@ -323,14 +323,14 @@ export const NewCategoryCard: React.FC<{
   return (
     <div
       onClick={onClick}
-      className={`w-40 h-36 cursor-pointer border relative p-2.5 rounded-[10px] border-mid-green ${
+      className={`w-40 h-36 cursor-pointer border relative p-2.5 rounded-[10px] border-primary ${
         bg ?? "transparent"
       }`}
     >
       {cat_id && (
         <div className="flex flex-row top-4 left-4 absolute items-center gap-2">
           <button type="button" title="Edit" onClick={editClick}>
-            <FaPen className="text-black size-3.5" />
+            <FaPen className="text-neutral-800 size-3.5" />
           </button>
 
           <button
@@ -358,14 +358,14 @@ export const NewCategoryCard: React.FC<{
       <div className="w-full h-full justify-end flex flex-col items-start">
         <p
           className={`text-base font-medium text-left ${
-            bg ? "text-white" : "text-black"
+            bg ? "text-white" : "text-neutral-800"
           }`}
         >
           {name}
         </p>
         <p
           className={`text-base font-light text-left ${
-            bg ? "text-white" : "text-black"
+            bg ? "text-white" : "text-neutral-800"
           }`}
         >
           {desc}
@@ -414,8 +414,8 @@ export const CustomerCategoryCard: React.FC<{
   return (
     <div
       className={classNames(
-        "w-full max-w-[225px] justify-between flex flex-col min-h-[200px] bg-[#008B4D]/[4%] border p-2 rounded-[10px] relative gap-4",
-        isOutOfStock ? "opacity-50 border-red-500" : "border-mid-green"
+        "w-full max-w-[225px] justify-between flex flex-col min-h-[200px] bg-primary/[4%] border p-2 rounded-[10px] relative gap-4",
+        isOutOfStock ? "opacity-50 border-red-500" : "border-primary"
       )}
     >
       <div className="space-y-2">
@@ -432,18 +432,18 @@ export const CustomerCategoryCard: React.FC<{
             </div>
           )}
           <div className="flex-1">
-            <p className="text-base font-semibold leading-[21px] text-[#333333]">
+            <p className="text-base font-semibold leading-[21px] text-neutral-800">
               {name}
             </p>
           </div>
         </div>
-        <p className="text-sm font-normal leading-[21px] text-[#333333]">
+        <p className="text-sm font-normal leading-[21px] text-neutral-800">
           {description}
         </p>
       </div>
 
       <div className="space-y-2">
-        <p className="text-[16px] font-[500] text-[#008B4D]">
+        <p className="text-[16px] font-[500] text-primary">
           ₦{price?.toFixed(2)}
         </p>
         <p className="text-[14px] text-gray-600">Stock: {inventory}</p>
@@ -455,7 +455,7 @@ export const CustomerCategoryCard: React.FC<{
             className={`text-white flex justify-center rounded-full items-center text-center h-[19px] w-[19px] ${
               isOutOfStock || !value
                 ? "bg-gray-400 cursor-not-allowed"
-                : "bg-black"
+                : "bg-neutral-800"
             }`}
           >
             -
@@ -468,7 +468,7 @@ export const CustomerCategoryCard: React.FC<{
             className={`text-white flex rounded-full justify-center items-center h-[19px] text-center w-[19px] ${
               isOutOfStock || hasReachedMaxStock
                 ? "bg-gray-400 cursor-not-allowed"
-                : "bg-[#008B4D]"
+                : "bg-primary"
             }`}
           >
             +
@@ -549,7 +549,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   };
 
   return (
-    <div className="w-full lg:w-[604px] bg-[#008B4D] font-manrope rounded-[10px] px-4 py-4">
+    <div className="w-full lg:w-[604px] bg-primary font-manrope rounded-[10px] px-4 py-4">
       <div className="text-white gap-2 grid">
         <p className="font-[500] text-2xl">Order Ticket</p>
       </div>
@@ -557,18 +557,14 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
         <div className="w-full">
           <div className="items-start mt-[30px] p-2 flex justify-between">
             <div className="flex flex-row gap-3">
-              <p className="text-[#FFFFFF]/60 font-[400] leading-[24px]">S/N</p>
-              <p className="text-[#FFFFFF]/60 font-[400] leading-[24px]">
-                Items
-              </p>
-              <p className="text-[#FFFFFF]/60 font-[400] leading-[24px]">
+              <p className="text-white/60 font-[400] leading-[24px]">S/N</p>
+              <p className="text-white/60 font-[400] leading-[24px]">Items</p>
+              <p className="text-white/60 font-[400] leading-[24px]">
                 QTY (pcs)
               </p>
             </div>
             <div className="flex items-end">
-              <p className="text-[#FFFFFF]/60 font-[400] leading-[24px]">
-                Price
-              </p>
+              <p className="text-white/60 font-[400] leading-[24px]">Price</p>
             </div>
           </div>
 
@@ -662,7 +658,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
                   id="takeout"
                   checked={isTakeout}
                   onChange={(e) => setIsTakeout(e.target.checked)}
-                  className="h-4 w-4 text-mid-green border-gray-300 rounded focus:ring-mid-green cursor-pointer"
+                  className="h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary cursor-pointer"
                 />
                 <label
                   htmlFor="takeout"
@@ -690,20 +686,20 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
   return (
     <div className="items-center mt-[10px] bg-[white] p-2 rounded-[10px] flex justify-between">
       <div className="flex flex-row gap-3 items-center">
-        <p className="text-white rounded-full w-8 h-8 justify-center bg-[#008B4D] p-2 text-center flex items-center text-[14px] font-[400] leading-[21px]">
+        <p className="text-white rounded-full w-8 h-8 justify-center bg-primary p-2 text-center flex items-center text-[14px] font-[400] leading-[21px]">
           {i !== undefined ? i + 1 : ""}
         </p>
-        <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
+        <p className="text-neutral-800 text-[16px] font-[400] leading-[24px]">
           {list.name}
         </p>
         {list.quantity && list.quantity > 0 && list.quantity !== undefined && (
-          <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
+          <p className="text-neutral-800 text-[16px] font-[400] leading-[24px]">
             x {list.quantity}
           </p>
         )}
       </div>
       <div className="flex items-end">
-        <p className="text-[#333333] text-[16px] font-[400] leading-[24px]">
+        <p className="text-neutral-800 text-[16px] font-[400] leading-[24px]">
           ₦{list.price.toFixed(2)}
         </p>
       </div>
@@ -768,7 +764,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
 
   return (
     <>
-      <div className="w-full px-3 bg-[#008B4D] font-manrope rounded-[10px] py-4">
+      <div className="w-full px-3 bg-primary font-manrope rounded-[10px] py-4">
         <div className="text-white gap-4 grid">
           <p className="font-[500] text-[25px] leading-[37px]">Invoice</p>
           <p className="font-[400] text-[16px] leading-[24px] capitalize">
@@ -789,18 +785,18 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
           <div className="w-full">
             <div className="items-start mt-[30px] p-2 flex justify-between">
               <div className="flex flex-row gap-3">
-                <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                <p className="text-white/60 text-[16px] font-[400] leading-[24px]">
                   S/N
                 </p>
-                <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                <p className="text-white/60 text-[16px] font-[400] leading-[24px]">
                   Items
                 </p>
-                <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                <p className="text-white/60 text-[16px] font-[400] leading-[24px]">
                   QTY (pcs)
                 </p>
               </div>
               <div className="flex items-end">
-                <p className="text-[#FFFFFF]/60 text-[16px] font-[400] leading-[24px]">
+                <p className="text-white/60 text-[16px] font-[400] leading-[24px]">
                   Price
                 </p>
               </div>

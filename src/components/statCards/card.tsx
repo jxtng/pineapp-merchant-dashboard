@@ -64,11 +64,11 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         color ? color : "bg-transparent"
       }  flex flex-col items-start font-manrope justify-between  p-4 ${
         styles ? styles : "min-h-[140.03px] "
-      }   rounded-[7.4px] border-[0.81px] border-[#008B4D] `}
+      }   rounded-[7.4px] border-[0.81px] border-primary `}
     >
       <div
         className={` ${
-          tagColor ? tagColor : "text-[#333333]"
+          tagColor ? tagColor : "text-neutral-800"
         } font-light text-xs leading-[20.22px] `}
       >
         {tag}
@@ -76,7 +76,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
 
       <div
         className={`font-manrope font-bold text-[23.68px] leading-[32.5px] mt-4 ${
-          amountColor ? amountColor : "text-text-black"
+          amountColor ? amountColor : "text-text-neutral-800"
         }`}
       >
         {isMoney && currency} {addCommasToNumber(amount)}
@@ -93,7 +93,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           {amountSecondary && (
             <div
               className={`font-manrope font-bold text-[23.68px] leading-[32.5px] ${
-                amountColor ? amountColor : "text-text-black"
+                amountColor ? amountColor : "text-text-neutral-800"
               }`}
             >
               {isMoney && currency} {addCommasToNumber(amountSecondary)}
@@ -105,7 +105,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         <p
           className={classNames(
             uData && label ? "py-4 font-light" : "pt-4",
-            "text-text-black"
+            "text-text-neutral-800"
           )}
         >
           {label}
@@ -155,8 +155,8 @@ export const TaxAction = () => {
             </p>
           </div>
 
-          <div className="w-full relative flex-col gap-5 bg-transparent items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-mid-green space-y-8">
-            <div className="text-black space-y-2">
+          <div className="w-full relative flex-col gap-5 bg-transparent items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-primary space-y-8">
+            <div className="text-neutral-800 space-y-2">
               <p className="font-manrope text-sm font-normal">
                 Total Revenue Generated
               </p>
@@ -293,13 +293,13 @@ const PayCard = ({
       <div className="mb-16 items-center justify-between flex relative h-auto">
         <button
           onClick={() => closeModal()}
-          className="w-[35.66px] hidden lg:block rounded-full items-center text-center text-md h-[35.66px] bg-[#333333] text-white font-[500]"
+          className="w-[35.66px] hidden lg:block rounded-full items-center text-center text-md h-[35.66px] bg-neutral-800 text-white font-[500]"
         >
           {!isOpen ? ">" : "<"}
         </button>
         <button
           onClick={() => closeModal()}
-          className=" border-[2px] border-[#333] text-black left-2 w-[35.66px] rounded-full items-center text-center h-[35.66px] bg-transparent text-md font-[500]"
+          className=" border-[2px] border-[#333] text-neutral-800 left-2 w-[35.66px] rounded-full items-center text-center h-[35.66px] bg-transparent text-md font-[500]"
         >
           x
         </button>

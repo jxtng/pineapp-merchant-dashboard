@@ -88,7 +88,7 @@ function ServicePackageSelector({
           placeholder={`Search ${category.name} packages...`}
           value={searchKeyword}
           onChange={(e) => setSearchKeyword(e.target.value)}
-          className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#008B4D]"
+          className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
 
@@ -100,7 +100,7 @@ function ServicePackageSelector({
               key={option._id}
               className={`relative border ${
                 selectedOptionId === option._id
-                  ? "border-[#008B4D]"
+                  ? "border-primary"
                   : "border-gray-200"
               } 
                 rounded-lg p-4 bg-white hover:bg-green-50 transition-all cursor-pointer
@@ -112,7 +112,7 @@ function ServicePackageSelector({
               <div className="space-y-4">
                 <div className="flex justify-between flex-wrap gap-2 items-center">
                   <h3 className="font-semibold">{option.name}</h3>
-                  <p className="bg-green-100 rounded-md py-1 px-2 w-fit font-medium text-[#008B4D]">
+                  <p className="bg-green-100 rounded-md py-1 px-2 w-fit font-medium text-primary">
                     ₦{option.price.toLocaleString()}
                   </p>
                 </div>
@@ -123,7 +123,7 @@ function ServicePackageSelector({
               </div>
 
               {selectedOptionId === option._id && (
-                <div className="size-4 rounded-full bg-[#008B4D] flex items-center justify-center absolute -top-1.5 -right-1.5">
+                <div className="size-4 rounded-full bg-primary flex items-center justify-center absolute -top-1.5 -right-1.5">
                   <FaCheck className="text-white size-2" />
                 </div>
               )}

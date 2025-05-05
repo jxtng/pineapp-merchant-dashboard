@@ -109,7 +109,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
             type="button"
             title="View Task Details"
             onClick={() => router.push(`staff/task/${row._id}`)}
-            className="p-1 rounded-full bg-[#333333]/70 text-sm text-white grid place-items-center hover:bg-[#333333] transition-colors duration-300 ease-linear"
+            className="p-1 rounded-full bg-neutral-800/70 text-sm text-white grid place-items-center hover:bg-neutral-800 transition-colors duration-300 ease-linear"
           >
             <IoMdEye />
           </button>
@@ -122,7 +122,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
   return (
     <div>
       <Table
-        headerClasses={"bg-transparent text-black"}
+        headerClasses={"bg-transparent text-neutral-800"}
         columns={columns}
         data={filteredTasks || []}
         selectableRows
@@ -138,16 +138,16 @@ const TaskTrackerView = ({ search }: { search: string }) => {
             <button
               type="button"
               onClick={() => setEditMode("")}
-              className="absolute top-4 left-2 rounded-full items-center text-center size-8 bg-black text-white"
+              className="absolute top-4 left-2 rounded-full items-center text-center size-8 bg-neutral-800 text-white"
             >
               {editMode ? ">" : "<"}
             </button>
 
-            <p className="text-black font-semibold text-2xl whitespace-nowrap text-center">
+            <p className="text-neutral-800 font-semibold text-2xl whitespace-nowrap text-center">
               Edit task
             </p>
 
-            <hr className="bg-black mt-6 h-px w-full" />
+            <hr className="bg-neutral-800 mt-6 h-px w-full" />
           </div>
 
           <div className="pt-6">
@@ -210,7 +210,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
         <div className="min-h-[20vh] grid place-items-center">
           <p>
             Are you sure you want to delete{" "}
-            <span className="text-mid-green font-medium">
+            <span className="text-primary font-medium">
               {data?.staff?.user?.name}
             </span>
             ?

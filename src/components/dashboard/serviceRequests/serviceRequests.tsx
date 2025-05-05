@@ -191,7 +191,7 @@ function ServiceRequests() {
       Header: "Availability",
       accessor: "availability",
       Cell: (row: any) => (
-        <p className={row.availability ? "text-[#008B4D]" : "text-red-500"}>
+        <p className={row.availability ? "text-primary" : "text-red-500"}>
           {row.availability ? "Available" : "Unavailable"}
         </p>
       ),
@@ -202,7 +202,7 @@ function ServiceRequests() {
       Cell: (row: any) => (
         <p
           className={
-            row.paymentStatus === "paid" ? "text-[#008B4D]" : "text-yellow-600"
+            row.paymentStatus === "paid" ? "text-primary" : "text-yellow-600"
           }
         >
           {row.paymentStatus === "paid"
@@ -228,7 +228,7 @@ function ServiceRequests() {
               ? [
                   {
                     label: "Make Payment",
-                    icon: <FaCreditCard className="text-[#008B4D]" />,
+                    icon: <FaCreditCard className="text-primary" />,
                     onClick: () => handleMakePayment(row.serviceId),
                   },
                 ]
@@ -264,7 +264,7 @@ function ServiceRequests() {
           <div className="flex gap-4">
             <a
               href="/admin/service-categories"
-              className="inline-flex items-center gap-2 text-[#008B4D] font-medium hover:underline"
+              className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
             >
               View & Edit Service Categories {">>"}
             </a>
@@ -273,7 +273,7 @@ function ServiceRequests() {
 
         {filteredRequests.length > 0 ? (
           <Table
-            headerClasses="bg-transparent text-black"
+            headerClasses="bg-transparent text-neutral-800"
             columns={tableData}
             data={filteredRequests}
             selectableRows={false}

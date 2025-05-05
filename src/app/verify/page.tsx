@@ -128,13 +128,13 @@ export default function Test() {
           alt="Pine Business Grow"
         />
         <div className="text-center space-y-6 mb-auto">
-          <div className="h-[6.5625rem] w-[6.5625rem] rounded-full flex items-center justify-center bg-light-green mx-auto">
+          <div className="h-[6.5625rem] w-[6.5625rem] rounded-full flex items-center justify-center bg-primary-light mx-auto">
             <FaCheck className="text-[34.42px] text-white" />
           </div>
           <h1 className="font-extrabold text-[2rem] leading-[2.8rem]">
             {email ? "Email Verified" : "Phone Number Verified"}
           </h1>
-          <p className="text-text-black text-2xl">
+          <p className="text-text-neutral-800 text-2xl">
             Congratulations! Your {email ? "email address" : "phone number"} has
             been successfully verified
           </p>

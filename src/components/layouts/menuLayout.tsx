@@ -75,7 +75,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
               type="button"
               className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                 filterOption === "all"
-                  ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                  ? "shadow-sm border-primary text-primary"
                   : "border-gray-50"
               }`}
               onClick={() => setFilterOption("all")}
@@ -88,7 +88,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
                 type="button"
                 className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                   filterOption === menu?.name
-                    ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                    ? "shadow-sm border-primary text-primary"
                     : "border-gray-50"
                 }`}
                 key={index}
@@ -102,7 +102,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
               type="button"
               onClick={handleAddCategory}
               title="Add New Product Category"
-              className="rounded-full items-center block bg-[#008B4D] w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
+              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
             >
               +
             </button>
@@ -113,7 +113,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
           <input
             placeholder="Search for a product..."
             type="search"
-            className="h-[52px] flex-1 lg:flex-initial lg:w-[450px] p-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
+            className="h-[52px] flex-1 lg:flex-initial lg:w-[450px] p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
 

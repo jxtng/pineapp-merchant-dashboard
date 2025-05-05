@@ -39,24 +39,24 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
       className={classNames(
         width ?? "w-full",
         variant === "green"
-          ? "bg-green text-white hover:enabled:bg-light-green border-none"
+          ? "bg-green text-white hover:enabled:bg-primary-light border-none"
           : variant === "light-green"
-          ? "bg-light-green text-white hover:enabled:bg-green border-none"
+          ? "bg-primary-light text-white hover:enabled:bg-green border-none"
           : variant === "mid-green"
-          ? "bg-mid-green text-white hover:enabled:bg-green border-none"
+          ? "bg-primary text-white hover:enabled:bg-green border-none"
           : variant === "transparent"
-          ? "bg-transparent text-light-green border border-light-green hover:enabled:bg-green hover:enabled:text-white"
+          ? "bg-transparent text-primary-light border border-primary-light hover:enabled:bg-green hover:enabled:text-white"
           : variant === "violet"
-          ? "border border-[#1C6B33] bg-white text-[#712258]"
+          ? "border border-primary bg-white text-[#712258]"
           : variant === "red"
-          ? "border border-[#CD7F32] bg-white text-[#E70000] hover:enabled:bg-red-500 hover:enabled:text-white"
+          ? "border border-[#CD7F32] bg-white text-red-500 hover:enabled:bg-red-500 hover:enabled:text-white"
           : variant === "black"
-          ? "border border-[#CD7F32] bg-black text-[#E70000]"
+          ? "border border-[#CD7F32] bg-neutral-800 text-red-500"
           : variant === "orange"
           ? "bg-[#F47A36] hover:enabled:bg-[#904c27]"
           : variant === "fill-red"
-          ? "bg-[#E70000] text-white hover:enabled:bg-red-700 border-none"
-          : "bg-light-green text-white hover:enabled:bg-green border-none",
+          ? "bg-red-500 text-white hover:enabled:bg-red-700 border-none"
+          : "bg-primary-light text-white hover:enabled:bg-green border-none",
         disabled ? "opacity-70 cursor-not-allowed" : "",
         rounded ? "rounded-full" : "rounded-lg",
         "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center gap-2 text-center",
@@ -83,7 +83,7 @@ export const AddButton: React.FC<ButtonProps> = ({
     <button
       type="button"
       className={classNames(
-        "rounded-md mb-2 flex-col flex items-end justify-end text-green border-b-green border-b hover:bg-light-green/20 shadow-sm p-3 transition-colors duration-300",
+        "rounded-md mb-2 flex-col flex items-end justify-end text-green border-b-green border-b hover:bg-primary-light/20 shadow-sm p-3 transition-colors duration-300",
         className
       )}
       onClick={onClick}
@@ -104,10 +104,10 @@ export const OperatorButton: React.FC<ButtonProps> = ({
 
 ${
   variant === "transparent"
-    ? "   text-green bg-[#155127]/[27%] border-none "
+    ? "   text-green bg-primary/[27%] border-none "
     : variant === "green"
     ? "    text-white bg-green border-none"
-    : "  text-black bg-transparent border-none "
+    : "  text-neutral-800 bg-transparent border-none "
 }
   `;
   return (
@@ -137,8 +137,8 @@ export const PlainButton = ({
     <button
       className={` ${
         active
-          ? "bg-light-green hover:bg-green text-white px-[40px] "
-          : " bg-transparent text-text-black px-[10px]"
+          ? "bg-primary-light hover:bg-green text-white px-[40px] "
+          : " bg-transparent text-text-neutral-800 px-[10px]"
       }  border-none font-medium lg:h-[3.5rem] h-[3rem] text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center  justify-center flex-col text-center`}
       onClick={onClick}
       disabled={disabled}

@@ -7,6 +7,16 @@
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
 
+  /* Original colors */
+  /* --color-primary: #008a4c;
+  --color-primary-light: #289a4a;
+  --color-primary-dark: #155127; */
+
+  --color-hue: 153;
+  --color-primary: var(--color-hue) 100% 27%;
+  --color-primary-light: var(--color-hue) 59% 38%;
+  --color-primary-dark: var(--color-hue) 59% 20%;
+
   --font-manrope: var(--variable_1b340f);
   --font-poppins: var(--variable_e16692);
 }
@@ -24,11 +34,6 @@ input:-internal-autofill-selected {
   background-color: transparent !important;
   color: inherit !important;
   appearance: none;
-}
-
-input[type="checkbox"],
-input[type="radio"] {
-  @apply accent-mid-green;
 }
 
 @layer utilities {
@@ -57,6 +62,10 @@ input[type="radio"] {
   input[type="number"] {
     -moz-appearance: textfield;
     appearance: textfield;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    @apply accent-primary;
   }
 }
 

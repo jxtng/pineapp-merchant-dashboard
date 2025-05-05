@@ -78,15 +78,15 @@ const MerchantNewPasswordPage = () => {
       </form>
 
       {showModal && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur">
+        <div className="fixed inset-0 flex items-center justify-center bg-neutral-800 bg-opacity-50 backdrop-blur">
           <div className="bg-white px-6 py-14 rounded-[1.125rem] shadow-lg text-center w-full max-w-2xl">
-            <div className="bg-light-green p-6 sm:p-10 rounded-full mx-auto mb-10 w-fit">
+            <div className="bg-primary-light p-6 sm:p-10 rounded-full mx-auto mb-10 w-fit">
               <FaCheck className="text-white w-6 sm:w-8 h-auto" />
             </div>
             <h2 className="text-2xl font-bold text-green mb-4 uppercase">
               Password Reset Successful!
             </h2>
-            <p className="text-black mb-6 text-lg">
+            <p className="text-neutral-800 mb-6 text-lg">
               You can now login with your new password
             </p>
             <div className="w-full max-w-sm mx-auto">

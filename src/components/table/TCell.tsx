@@ -12,7 +12,7 @@ const TCell = ({
     <td
       className={classNames(
         className ?? "py-4 px-3 text-sm first-of-type:pl-6",
-        "whitespace-nowrap text-black"
+        "whitespace-nowrap text-neutral-800"
       )}
     >
       {children}

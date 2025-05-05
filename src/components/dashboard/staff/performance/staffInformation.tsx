@@ -46,7 +46,7 @@ const StaffInformation: React.FC<{
 
   if (searchParams.get("staff_id") && singleStaff.isPending) {
     return (
-      <div className="overview-card bg-light-green/20 rounded-2xl p-6 mb-4">
+      <div className="overview-card bg-primary-light/20 rounded-2xl p-6 mb-4">
         <TbLoader2 className="animate-spin size-8 mx-auto text-neutral-700" />
       </div>
     );
@@ -62,12 +62,12 @@ const StaffInformation: React.FC<{
 
   if (!currentStaff) {
     return (
-      <div className="overview-card bg-light-green/20 rounded-2xl p-6 mb-4">
+      <div className="overview-card bg-primary-light/20 rounded-2xl p-6 mb-4">
         <h1 className=" flex gap-2 items-center justify-center font-extrabold text-xl text-secondary mb-4">
           Search/Select staff
         </h1>
 
-        <div className="relative border focus-within:border-2 border-light-green rounded-md">
+        <div className="relative border focus-within:border-2 border-primary-light rounded-md">
           <CgSearch className="absolute top-1/2 -translate-y-1/2 size-6 ml-2" />
           <input
             type="search"
@@ -99,7 +99,7 @@ const StaffInformation: React.FC<{
             <div className="results space-y-2">
               {staffsData.staffs.map((staff: any) => (
                 <div
-                  className="staff grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] justify-between gap-4 flex-wrap p-2 bg-white/90 rounded-lg hover:bg-light-green/20 cursor-pointer transition-colors duration-300"
+                  className="staff grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] justify-between gap-4 flex-wrap p-2 bg-white/90 rounded-lg hover:bg-primary-light/20 cursor-pointer transition-colors duration-300"
                   key={staff._id}
                   onClick={() => setCurrentStaff(staff)}
                 >
@@ -112,7 +112,7 @@ const StaffInformation: React.FC<{
                   <div className="staff-role">
                     Role: <span className="font-bold">{staff.role}</span>
                   </div>
-                  <button className="select-staff px-2 py-1 text-sm border rounded-md border-light-green hover:bg-light-green/40 transition-colors duration-300">
+                  <button className="select-staff px-2 py-1 text-sm border rounded-md border-primary-light hover:bg-primary-light/40 transition-colors duration-300">
                     Select Staff
                   </button>
                 </div>
@@ -125,7 +125,7 @@ const StaffInformation: React.FC<{
   }
 
   return (
-    <div className="overview-card relative bg-light-green/20 rounded-2xl p-6 mb-4">
+    <div className="overview-card relative bg-primary-light/20 rounded-2xl p-6 mb-4">
       {mode === "create" && (
         <button
           className="clear-button absolute right-6 border border-current rounded p-2 w-fit hover:bg-neutral-100 transition-colors duration-300"

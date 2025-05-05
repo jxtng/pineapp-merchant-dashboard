@@ -241,7 +241,7 @@ export const MenuCard = ({
         <button
           type="button"
           onClick={handleClose}
-          className="text-black text-[16px] font-[500] leading-[24px]"
+          className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
         >
           Cancel
         </button>
@@ -323,14 +323,14 @@ export const MenuCartegoryCard = () => {
         <button
           type="button"
           onClick={() => setOpensideBar(!opensideBar)}
-          className="text-black text-[16px] font-[500] leading-[24px]"
+          className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={newProductCategory?.isPending}
-          className="bg-mid-green w-fit px-[50px] py-2.5 rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+          className="bg-primary w-fit px-[50px] py-2.5 rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
         >
           {newProductCategory?.isPending ? <Spinner /> : "Save"}
         </button>

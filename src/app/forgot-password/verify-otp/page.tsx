@@ -46,7 +46,7 @@ export default function VerifyOtp() {
         <span>Haven't Received Code? </span>
         <Link
           href="#"
-          className="hover:underline font-semibold text-light-green"
+          className="hover:underline font-semibold text-primary-light"
         >
           Resend
         </Link>

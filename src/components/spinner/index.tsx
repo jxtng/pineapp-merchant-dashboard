@@ -6,8 +6,8 @@ const Spinner = ({ size, color }: { size?: string; color?: string }) => {
           aria-hidden="true"
           className={`${
             size ?? "w-8 h-8"
-          } text-white animate-spin dark:text-light-green ${
-            color ?? "text-mid-green"
+          } text-white animate-spin dark:text-primary-light ${
+            color ?? "text-primary"
           }`}
           viewBox="0 0 100 101"
           fill="none"

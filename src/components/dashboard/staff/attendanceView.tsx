@@ -62,7 +62,7 @@ const AttendanceView = ({
       accessor: "name",
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
-          <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-[#333333] overflow-hidden">
+          <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-neutral-800 overflow-hidden">
             {row.user.image ? (
               <Image
                 src={row.user.image}
@@ -134,7 +134,7 @@ const AttendanceView = ({
                     type="button"
                     title="Save"
                     onClick={() => handleSaveClick(row)}
-                    className="bg-[#008B4D] text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
+                    className="bg-primary text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
                   >
                     <FaSave />
                   </button>
@@ -144,12 +144,12 @@ const AttendanceView = ({
                   onClick={() => handleEditClick(row)}
                   className={classNames(
                     attendanceStatus === "present"
-                      ? "bg-[#008B4D]"
+                      ? "bg-primary"
                       : attendanceStatus === "absent"
-                      ? "bg-[#E70000]"
+                      ? "bg-red-500"
                       : attendanceStatus === "late"
                       ? "bg-yellowOrange"
-                      : "bg-[#292C2D]",
+                      : "bg-neutral-800",
                     "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
                   )}
                 >
@@ -165,12 +165,12 @@ const AttendanceView = ({
                     onClick={() => handleClick(row, item)}
                     className={classNames(
                       item === "present"
-                        ? "bg-[#008B4D]"
+                        ? "bg-primary"
                         : item === "absent"
-                        ? "bg-[#E70000]"
+                        ? "bg-red-500"
                         : item === "late"
                         ? "bg-yellowOrange"
-                        : "bg-[#292C2D]",
+                        : "bg-neutral-800",
                       "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
                     )}
                   >
@@ -187,7 +187,7 @@ const AttendanceView = ({
   return (
     <div>
       <Table
-        headerClasses={"bg-transparent text-black"}
+        headerClasses={"bg-transparent text-neutral-800"}
         columns={columns}
         data={data?.staffs}
         selectableRows

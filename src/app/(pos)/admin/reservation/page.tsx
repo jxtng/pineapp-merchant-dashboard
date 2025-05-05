@@ -93,8 +93,8 @@ function Reservation() {
           type="button"
           className={classNames(
             activeView === "table"
-              ? "bg-[#008B4D] text-white"
-              : "bg-[#8585851C] text-[#ADAFB5]",
+              ? "bg-primary text-white"
+              : "bg-neutral-200 text-neutral-400",
             "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
           )}
           onClick={() => setActiveView("table")}
@@ -105,8 +105,8 @@ function Reservation() {
           type="button"
           className={classNames(
             activeView === "room"
-              ? "bg-[#008B4D] text-white"
-              : "bg-[#8585851C] text-[#ADAFB5]",
+              ? "bg-primary text-white"
+              : "bg-neutral-200 text-neutral-400",
             "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
           )}
           onClick={() => setActiveView("room")}
@@ -129,7 +129,7 @@ function Reservation() {
                   type="button"
                   className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
                     filterOption?.name === category.name
-                      ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                      ? "shadow-sm border-primary text-primary"
                       : "border-gray-50"
                   }`}
                   key={category._id ?? category.name}
@@ -155,7 +155,7 @@ function Reservation() {
               <PrimaryDatePicker
                 selected={date}
                 setSelected={setDate}
-                className="h-[52px] px-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
+                className="h-[52px] px-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
               />
               <PrimaryButton
                 variant="green"
@@ -176,7 +176,7 @@ function Reservation() {
               placeholder="Search a name or Order"
               type="search"
               disabled={categories?.length === 0}
-              className="h-[52px] w-full px-3  rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
+              className="h-[52px] w-full px-3  rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
               onChange={(e) => {
                 setInputValue(e.target.value);
               }}

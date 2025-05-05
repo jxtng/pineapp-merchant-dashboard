@@ -94,7 +94,7 @@ function Menu() {
           ) : (
             <p
               className={`font-[400] ${
-                row.availability ? "text-[#008B4D]" : "text-red-500"
+                row.availability ? "text-primary" : "text-red-500"
               }`}
             >
               {row.availability ? "In Stock" : "Unavailable"}
@@ -161,7 +161,7 @@ function Menu() {
       >
         <div>
           <Table
-            headerClasses={"bg-transparent text-black"}
+            headerClasses={"bg-transparent text-neutral-800"}
             columns={theader}
             data={filteredOrderCards}
             selectableRows

@@ -213,8 +213,8 @@ const EInvoice = () => {
             type="button"
             className={classNames(
               activeTab === "invoice"
-                ? "bg-[#008B4D] text-white"
-                : "bg-[#8585851C] text-[#ADAFB5]",
+                ? "bg-primary text-white"
+                : "bg-neutral-200 text-neutral-400",
               "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
             )}
             onClick={() => setActiveTab("invoice")}
@@ -225,8 +225,8 @@ const EInvoice = () => {
             type="button"
             className={classNames(
               activeTab === "receipt"
-                ? "bg-[#008B4D] text-white"
-                : "bg-[#8585851C] text-[#ADAFB5]",
+                ? "bg-primary text-white"
+                : "bg-neutral-200 text-neutral-400",
               "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
             )}
             onClick={() => setActiveTab("receipt")}

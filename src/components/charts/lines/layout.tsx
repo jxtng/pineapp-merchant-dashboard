@@ -104,7 +104,7 @@ function LineChartlayout({
   return (
     <div
       className={classNames(
-        containerClass ?? "border-mid-green bg-white",
+        containerClass ?? "border-primary bg-white",
         "p-5 w-full space-y-5 border font-manrope  rounded-md"
       )}
     >

@@ -199,7 +199,7 @@ function ServiceCategoryManagement() {
                     </h4>
                     <button
                       onClick={() => handleAddOption(category)}
-                      className="p-2 text-[#008B4D] hover:bg-green-50 rounded flex items-center gap-1 text-sm"
+                      className="p-2 text-primary hover:bg-green-50 rounded flex items-center gap-1 text-sm"
                     >
                       <FaPlus size={12} />
                       <span>Add Option</span>

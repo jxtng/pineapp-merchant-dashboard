@@ -40,7 +40,7 @@ export const ReservationReports = () => {
   return (
     <div className="w-full">
       <div className="w-full flex flex-col md:flex-row justify-between gap-6">
-        <div className="flex flex-col p-7 flex-1 h-[380px] rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
+        <div className="flex flex-col p-7 flex-1 h-[380px] rounded-[10px] border-[1px] border-primary bg-primary/[4%]">
           <p className="text-lg md:text-2xl font-medium leading-[25.6px] text-[#6E4C31]">
             Total Reservation
           </p>
@@ -55,7 +55,7 @@ export const ReservationReports = () => {
           </div>{" "}
         </div>
 
-        <div className="flex flex-col p-4 w-full h-[380px] flex-1 rounded-[10px] border-[1px] border-[#008B4D] bg-[#008B4D]/[4%]">
+        <div className="flex flex-col p-4 w-full h-[380px] flex-1 rounded-[10px] border-[1px] border-primary bg-primary/[4%]">
           <h3 className="text-lg font-medium text-[#6E4C31] mb-2">
             Reservation Trends
           </h3>
@@ -81,7 +81,7 @@ export const ReservationReports = () => {
       </div>
       <div className="mt-8 w-full">
         <PrimaryInput
-          bg="bg-green-50/50 border-[#008B4D]/[26%]"
+          bg="bg-green-50/50 border-primary/[26%]"
           name="search"
           type="search"
           placeholder="Search for reservation id, customer name, phone number or date"
@@ -180,7 +180,7 @@ const ReportTable = ({
   return (
     <div className="">
       <Table
-        headerClasses={"bg-transparent border-none text-black"}
+        headerClasses={"bg-transparent border-none text-neutral-800"}
         columns={reservation_theader}
         data={tableData || []}
         handleRowSelect={handleRowSelect}
@@ -195,7 +195,7 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className="border-r border-[#5E5E5E] pr-4 lg:pr-0">
-        <p className="text-sm text-[#008B4D] font-light">Reservation Id</p>
+        <p className="text-sm text-primary font-light">Reservation Id</p>
         <p className="text-base font-light">{row.reservation__id}</p>
       </div>
     ),
@@ -205,7 +205,7 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-sm font-light text-[#008B4D]">Customer Name</p>
+        <p className="text-sm font-light text-primary">Customer Name</p>
         <p className="text-base font-light">{row.customer_name}</p>
       </div>
     ),
@@ -215,7 +215,7 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-sm font-light text-[#008B4D]">Phone Number</p>
+        <p className="text-sm font-light text-primary">Phone Number</p>
         <p className="text-base font-light">{row.phoneNumber}</p>
       </div>
     ),
@@ -225,7 +225,7 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-sm font-light text-[#008B4D]">Reservation date</p>
+        <p className="text-sm font-light text-primary">Reservation date</p>
         <p className="text-base font-light">{row.reservation_date}</p>
       </div>
     ),
@@ -235,7 +235,7 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-sm font-light text-[#008B4D]">Check In</p>
+        <p className="text-sm font-light text-primary">Check In</p>
         <p className="text-base font-light">{row.check_in}</p>
       </div>
     ),
@@ -245,7 +245,7 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className="border-r border-[#5E5E5E] pr-4 lg:pr-0">
-        <p className="text-sm font-light text-[#008B4D]">Check Out</p>
+        <p className="text-sm font-light text-primary">Check Out</p>
         <p className="text-base font-light">{row.check_out}</p>
       </div>
     ),
@@ -255,7 +255,7 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className=" ">
-        <p className="text-sm font-light text-[#008B4D]">Total</p>
+        <p className="text-sm font-light text-primary">Total</p>
         <p className="text-base font-light">{row.total}</p>
       </div>
     ),

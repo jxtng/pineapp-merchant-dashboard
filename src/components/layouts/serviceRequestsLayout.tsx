@@ -41,7 +41,7 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
               className={classNames(
                 `font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm`,
                 filterOption === "All"
-                  ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                  ? "shadow-sm border-primary text-primary"
                   : "border-gray-50"
               )}
               onClick={() => setFilterOption("All")}
@@ -55,7 +55,7 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
                 className={classNames(
                   `font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm`,
                   filterOption === category.name
-                    ? "shadow-sm border-[#008B4D] text-[#008B4D]"
+                    ? "shadow-sm border-primary text-primary"
                     : "border-gray-50"
                 )}
                 key={category._id}
@@ -69,7 +69,7 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
               type="button"
               onClick={onAddCategory}
               title="Add New Service Category"
-              className="rounded-full items-center block bg-[#008B4D] w-[35.66px] h-[35.66px] justify-center font-[800] text-2xl text-white"
+              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-[800] text-2xl text-white"
             >
               +
             </button>
@@ -80,7 +80,7 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
           <input
             placeholder="Search for a service..."
             type="search"
-            className="h-[52px] flex-1 lg:flex-initial lg:w-[450px] p-3 rounded-[10px] border-[#008B4D]/[26%] border-[1px] bg-green-50/50"
+            className="h-[52px] flex-1 lg:flex-initial lg:w-[450px] p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
 

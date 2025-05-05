@@ -24,7 +24,7 @@ const ViewModeSwitch = ({
         onClick={() => handleModeChange("card")}
         className={`p-4 flex items-center justify-center transition-all ${
           viewMode === "card"
-            ? "bg-[#E6F7EF] text-[#008B4D]"
+            ? "bg-[#E6F7EF] text-primary"
             : "bg-white text-gray-400"
         }`}
       >
@@ -48,7 +48,7 @@ const ViewModeSwitch = ({
         onClick={() => handleModeChange("table")}
         className={`p-4 flex items-center justify-center transition-all ${
           viewMode === "table"
-            ? "bg-[#E6F7EF] text-[#008B4D]"
+            ? "bg-[#E6F7EF] text-primary"
             : "bg-white text-gray-400"
         }`}
       >

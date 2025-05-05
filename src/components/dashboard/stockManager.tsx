@@ -137,7 +137,7 @@ function StockManager() {
           ) : (
             <p
               className={`font-normal ${
-                row.availability ? "text-[#008B4D]" : "text-red-500"
+                row.availability ? "text-primary" : "text-red-500"
               }`}
             >
               {row.availability ? "In Stock" : "Unavailable"}
@@ -165,7 +165,7 @@ function StockManager() {
               icon: row.availability ? (
                 <TbHomeX className="text-red-500" />
               ) : (
-                <TbHomeCheck className="text-mid-green" />
+                <TbHomeCheck className="text-primary" />
               ),
               onClick: () => {
                 setInventory_id(row._id);
@@ -244,7 +244,7 @@ function StockManager() {
       >
         {/* Inventory Table */}
         <Table
-          headerClasses={"bg-transparent text-black"}
+          headerClasses={"bg-transparent text-neutral-800"}
           columns={header}
           data={filteredProducts}
           selectableRows

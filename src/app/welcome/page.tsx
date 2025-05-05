@@ -38,10 +38,10 @@ export default function Welcome() {
   return (
     <OnBoardingLayout>
       <div className="flex flex-col p-4 items-center w-full font-manrope">
-        <p className="text-[24px] mt-4 font-[400] text-center text-text-black leading-[34px]">
+        <p className="text-[24px] mt-4 font-[400] text-center text-text-neutral-800 leading-[34px]">
           Welcome to
         </p>
-        <p className="font-bold leading-[60px] text-center text-[40px] text-text-black uppercase">
+        <p className="font-bold leading-[60px] text-center text-[40px] text-text-neutral-800 uppercase">
           Pine Business Grow Portal
         </p>
         <p className="text-[24px] w-[65%] px-4 leading-[36px] font-[400] text-[#66676B] text-center">

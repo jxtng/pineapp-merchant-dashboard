@@ -78,10 +78,10 @@ export default function Home() {
             animate="animate"
             transition={{ duration: 0.3 }}
             onClick={handlePosClick}
-            className="p-8 bg-white rounded-xl text-center border-2 border-mid-green/10 transition hover:scale-105 hover:shadow-xl group"
+            className="p-8 bg-white rounded-xl text-center border-2 border-primary/10 transition hover:scale-105 hover:shadow-xl group"
           >
             <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-green-50/50 rounded-xl">
-              <FaCashRegister className="text-3xl text-mid-green" />
+              <FaCashRegister className="text-3xl text-primary" />
             </div>
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">
               Point of Sales
