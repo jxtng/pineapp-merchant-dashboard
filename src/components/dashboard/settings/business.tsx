@@ -44,7 +44,9 @@ export default function Business({}: Props) {
       updateBusinessInfoMutation.mutateAsync(updatePayload);
     }
   };
-  const [toggle, setToggle] = useState(false);
+  const [toggle, setToggle] = useState(
+    merchantDetails?.data?.merchant?.primary_color ? true : false
+  );
   const [toggle2, setToggle2] = useState(false);
   const [base64Image, setBase64Image] = useState<string | null>(null);
 
@@ -61,23 +63,25 @@ export default function Business({}: Props) {
         {({ resetForm, values, setFieldValue, initialValues }) => {
           return (
             <Form>
-              <div className="my-4 w-full flex items-center justify-start gap-4 ">
+              <div className="my-4 w-full flex items-center justify-start gap-4 mb-8">
                 <label
                   htmlFor="business-image-upload"
                   className="relative w-fit cursor-pointer block group"
                 >
-                  <div className="absolute right-3.5 bottom-4 z-30 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center pointer-events-none">
+                  <div className="absolute right-0 bottom-0 z-30 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center pointer-events-none">
                     <FaPen className="w-3.5 h-3.5 text-primary" />
                   </div>
                   <ImageUploader
                     id="business-image-upload"
-                    className="w-[141px] h-[141px] rounded-full object-cover group-hover:opacity-90 transition-opacity"
+                    className="w-[200px] h-[200px] rounded-full object-cover group-hover:opacity-90 transition-opacity bg-primary/10"
                     apiImage={merchantDetails?.data?.merchant?.image || ""}
                     defaultIcon="/default-business-image.jpg"
                     onBase64Change={(base64String: string) => {
                       setBase64Image(base64String);
                       setFieldValue("image", base64String);
                     }}
+                    width={200}
+                    height={200}
                   />
                 </label>
 
@@ -86,20 +90,27 @@ export default function Business({}: Props) {
                     {merchantDetails?.data?.merchant?.name}
                   </p>
                 </div>
-
-                {/* <StaffLoginURL /> */}
               </div>
+
               <div className=" space-y-4">
                 <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
                   <p className="text-[#333333] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
-                    Change Brand Color(Main/Primary Color)
+                    Change Brand Color
                   </p>
 
-                  <Toggle
-                    onChange={() => setToggle(!toggle)}
-                    label=""
-                    checked={toggle}
-                  />
+                  <div className="flex items-center gap-6 mb-4">
+                    <Toggle
+                      onChange={() => setToggle(!toggle)}
+                      label=""
+                      checked={toggle}
+                    />
+                    {toggle && (
+                      <pre className="bg-primary/10 px-2 py-0.5 rounded-md">
+                        {merchantDetails?.data?.merchant?.primary_color}
+                      </pre>
+                    )}
+                  </div>
+
                   {toggle && (
                     <>
                       <Field name="primary_color">

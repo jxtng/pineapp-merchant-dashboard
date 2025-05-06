@@ -39,13 +39,13 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
       className={classNames(
         width ?? "w-full",
         variant === "green"
-          ? "bg-green text-white hover:enabled:bg-primary-light border-none"
+          ? "bg-primary text-white hover:enabled:bg-primary-light border-none"
           : variant === "light-green"
-          ? "bg-primary-light text-white hover:enabled:bg-green border-none"
+          ? "bg-primary-light text-white hover:enabled:bg-primary border-none"
           : variant === "mid-green"
-          ? "bg-primary text-white hover:enabled:bg-green border-none"
+          ? "bg-primary text-white hover:enabled:bg-primary border-none"
           : variant === "transparent"
-          ? "bg-transparent text-primary-light border border-primary-light hover:enabled:bg-green hover:enabled:text-white"
+          ? "bg-transparent text-primary-light border border-primary-light hover:enabled:bg-primary hover:enabled:text-white"
           : variant === "violet"
           ? "border border-primary bg-white text-[#712258]"
           : variant === "red"
@@ -56,7 +56,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
           ? "bg-[#F47A36] hover:enabled:bg-[#904c27]"
           : variant === "fill-red"
           ? "bg-red-500 text-white hover:enabled:bg-red-700 border-none"
-          : "bg-primary-light text-white hover:enabled:bg-green border-none",
+          : "bg-primary-light text-white hover:enabled:bg-primary border-none",
         disabled ? "opacity-70 cursor-not-allowed" : "",
         rounded ? "rounded-full" : "rounded-lg",
         "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center gap-2 text-center",
@@ -104,10 +104,10 @@ export const OperatorButton: React.FC<ButtonProps> = ({
 
 ${
   variant === "transparent"
-    ? "   text-green bg-primary/[27%] border-none "
+    ? "text-green bg-primary/[27%] border-none "
     : variant === "green"
-    ? "    text-white bg-green border-none"
-    : "  text-neutral-800 bg-transparent border-none "
+    ? "text-white bg-primary border-none"
+    : "text-neutral-800 bg-transparent border-none "
 }
   `;
   return (
@@ -137,8 +137,8 @@ export const PlainButton = ({
     <button
       className={` ${
         active
-          ? "bg-primary-light hover:bg-green text-white px-[40px] "
-          : " bg-transparent text-text-neutral-800 px-[10px]"
+          ? "bg-primary-light hover:bg-primary text-white px-[40px] "
+          : "bg-transparent text-text-neutral-800 px-[10px]"
       }  border-none font-medium lg:h-[3.5rem] h-[3rem] text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center  justify-center flex-col text-center`}
       onClick={onClick}
       disabled={disabled}

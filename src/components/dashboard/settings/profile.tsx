@@ -50,18 +50,20 @@ function Profile({}: Props) {
                   htmlFor="profile-image-upload"
                   className="relative w-fit cursor-pointer block group"
                 >
-                  <div className="absolute right-3.5 bottom-4 z-30 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center pointer-events-none">
+                  <div className="absolute right-0 bottom-0 z-30 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center pointer-events-none">
                     <FaPen className="w-3.5 h-3.5 text-primary" />
                   </div>
                   <ImageUploader
                     id="profile-image-upload"
-                    className="w-[100px] h-[100px] rounded-full object-cover group-hover:opacity-90 transition-opacity"
+                    className="w-[200px] h-[200px] rounded-full object-cover group-hover:opacity-90 transition-opacity bg-primary/10"
                     apiImage={user?.data?.image || ""}
                     defaultIcon="/default-business-image.jpg"
                     onBase64Change={(base64String: string) => {
                       setBase64Image(base64String);
                       setFieldValue("image", base64String);
                     }}
+                    width={200}
+                    height={200}
                   />
                 </label>
 

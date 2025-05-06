@@ -5,16 +5,12 @@ import Link from "next/link";
 import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
 
-import { PrimaryButton } from "../button/button";
-import Clock from "../clock";
-
 import { classNames } from "@/src/utils/function";
 
 import adminbgPattern1 from "@/src/assets/admin-pattern.png";
 import adminbgPattern2 from "@/src/assets/admin-pattern2.png";
 import bgPattern1 from "@/src/assets/auth-pattern-1.svg";
 import bgPattern2 from "@/src/assets/auth-pattern-2.png";
-import esirsLogo from "@/src/assets/logo.png";
 import logo from "@/src/assets/logo.svg";
 
 const AuthLayout = ({
@@ -49,10 +45,10 @@ const AuthLayout = ({
       )}
 
       {role !== "admin" && (
-        <section className="relative hidden lg:grid place-items-center text-center bg-gradient-to-tr from-green from-[68.32%] to-[#299B4A] to-[113.48%] px-6 flex-1 min-w-[18.75rem]">
+        <section className="relative hidden lg:grid place-items-center text-center bg-primary-dark px-6 flex-1 min-w-[18.75rem]">
           <div className="absolute top-0 right-0 w-[50%] overflow-hidden">
             <Image
-              className="flex h-auto object-contain  "
+              className="flex h-auto object-contain"
               src={bgPattern2}
               alt=""
             />
@@ -114,7 +110,7 @@ const AuthLayout = ({
             </Link>
 
             {role === "admin" ? (
-              <div className="bg-primary px-[10%] rounded-[3.125rem] text-white py-12">
+              <div className="bg-green-800 px-[10%] rounded-[3.125rem] text-white py-12">
                 <h2 className="font-medium  text-xl lg:text-[2.8125rem] tracking-tight  mb-6 text-center font-poppins">
                   {title}
                 </h2>
