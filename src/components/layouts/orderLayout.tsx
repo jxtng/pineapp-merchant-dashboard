@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { ReactNode } from "react";
 import { PrimaryButton } from "../button/button";
 import Pagination from "../table/Pagination";
+import { usePathname, useRouter } from "next/navigation";
 
 type HeaderProps = {
   setFilterOption: (option: string) => void;
@@ -31,6 +31,14 @@ export const OrderLayout: React.FC<HeaderProps> = ({
   setPage = () => {},
 }) => {
   const totalPages = Math.ceil(totalOrders / 10);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleTakeNewOrder = () => {
+    // Determine the base path from the current URL
+    const basePath = pathname.includes("/merchant") ? "/merchant" : "/admin";
+    router.push(`${basePath}/order/new`);
+  };
 
   return (
     <div className="w-full font-manrope">
@@ -63,8 +71,8 @@ export const OrderLayout: React.FC<HeaderProps> = ({
 
         <div className="flex justify-end flex-col lg:flex-row gap-3">
           {newOrder && (
-            <PrimaryButton size="sm" width="w-fit">
-              <Link href="/admin/order/new">Take New Order</Link>
+            <PrimaryButton size="sm" width="w-fit" onClick={handleTakeNewOrder}>
+              Take New Order
             </PrimaryButton>
           )}
           {!newOrder && (

@@ -23,7 +23,7 @@ export const getToken = () => {
 export const notify = (message: string, options?: ToastOptions): string => {
   options = options || {};
   options.type = options.type || "custom";
-  options.position = "top-right";
+  options.position = "top-center";
 
   switch (options.type) {
     case "success":

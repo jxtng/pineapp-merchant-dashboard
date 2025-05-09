@@ -5,7 +5,9 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
-import { ServiceOption } from "@/src/mocks/serviceRequestsMock";
+import { ServiceOption } from "@/src/api/types";
+import useServiceQueries from "@/src/hooks/dashboardQueries/serviceQueries";
+import Spinner from "../../spinner";
 
 interface ServiceOptionFormProps {
   data?: ServiceOption;
@@ -21,6 +23,7 @@ export const ServiceOptionForm = ({
   onClose,
 }: ServiceOptionFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { addServiceOption, updateServiceOption } = useServiceQueries();
 
   const formik = useFormik({
     initialValues: {
@@ -33,19 +36,32 @@ export const ServiceOptionForm = ({
         .min(0, "Price must be at least 0")
         .required("Price is required"),
     }),
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       setIsSubmitting(true);
-
-      // This is where you would make an API call to save the data
-      setTimeout(() => {
-        console.log("Service option saved:", {
-          ...values,
-          _id: data?._id || `so${Math.floor(Math.random() * 1000)}`,
-          categoryId: categoryId || data?._id?.substring(0, 3) || "",
-        });
-        setIsSubmitting(false);
+      try {
+        if (data?._id && categoryId) {
+          // Update existing option
+          await updateServiceOption.mutateAsync({
+            categoryId,
+            optionId: data._id,
+            ...values,
+          });
+        } else if (categoryId) {
+          // Add new option
+          await addServiceOption.mutateAsync({
+            categoryId,
+            option: {
+              name: values.name,
+              price: Number(values.price),
+            },
+          });
+        }
         onClose();
-      }, 1000);
+      } catch (error) {
+        console.error("Error saving service option:", error);
+      } finally {
+        setIsSubmitting(false);
+      }
     },
   });
 
@@ -97,7 +113,15 @@ export const ServiceOptionForm = ({
         </PrimaryButton>
 
         <PrimaryButton type="submit" disabled={isSubmitting || !formik.isValid}>
-          {isSubmitting ? "Saving..." : data ? "Update Option" : "Add Option"}
+          {isSubmitting ? (
+            <>
+              <Spinner size="size-4" /> Saving...
+            </>
+          ) : data ? (
+            "Update Option"
+          ) : (
+            "Add Option"
+          )}
         </PrimaryButton>
       </div>
     </form>

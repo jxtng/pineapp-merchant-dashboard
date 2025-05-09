@@ -4,32 +4,66 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { FaSearch, FaArrowLeft } from "react-icons/fa";
-import { serviceCategories } from "@/src/mocks/serviceRequestsMock";
 import { PrimaryButton } from "@/src/components/button/button";
 import Empty from "../../Empty";
 import ServicePackageSelector from "./servicePackageSelector";
 import CustomerServiceForm from "./customerServiceForm";
+import useServiceQueries from "@/src/hooks/dashboardQueries/serviceQueries";
+import Spinner from "../../spinner";
+import { notify } from "@/src/utils/function";
+
+// Define interface for category object
+interface ServiceCategory {
+  _id: string;
+  name: string;
+  description: string;
+  icon?: string;
+  options?: Array<any>;
+  [key: string]: any; // For any additional properties
+}
 
 function CustomerServiceRequest() {
   const router = useRouter();
   const [searchKeyword, setSearchKeyword] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
+  const [selectedCategory, setSelectedCategory] =
+    useState<ServiceCategory | null>(null);
   const [selectedPackage, setSelectedPackage] = useState<any | null>(null);
   const [step, setStep] = useState<"categories" | "packages" | "form">(
     "categories"
   );
 
+  // Use service queries hooks
+  const { allServiceCategories, allServices } = useServiceQueries();
+
+  // Create state for the services under the selected category
+  const [categoryServices, setCategoryServices] = useState<any[]>([]);
+
+  // Fetch services under selected category
+  useEffect(() => {
+    if (selectedCategory && allServices.data?.services) {
+      const services = allServices.data.services.filter(
+        (service: any) =>
+          service.category._id === selectedCategory._id && service.availability
+      );
+
+      setCategoryServices(services);
+    }
+  }, [selectedCategory, allServices.data?.services]);
+
   // Filter categories based on search keyword
-  const filteredCategories = serviceCategories.filter((category) => {
-    const matchesSearch =
-      searchKeyword === "" ||
-      category.name.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-      category.description.toLowerCase().includes(searchKeyword.toLowerCase());
-    return matchesSearch;
-  });
+  const filteredCategories =
+    allServiceCategories.data?.filter((category: ServiceCategory) => {
+      const matchesSearch =
+        searchKeyword === "" ||
+        category.name.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+        category.description
+          .toLowerCase()
+          .includes(searchKeyword.toLowerCase());
+      return matchesSearch;
+    }) || [];
 
   // Handle selecting a category
-  const handleCategorySelect = (category: any) => {
+  const handleCategorySelect = (category: ServiceCategory) => {
     setSelectedCategory(category);
     setStep("packages");
   };
@@ -45,6 +79,9 @@ function CustomerServiceRequest() {
     setSelectedCategory(null);
     setSelectedPackage(null);
     setStep("categories");
+
+    // Navigate back to service requests page
+    router.push("/admin/service-requests");
   };
 
   // Go back to the previous step
@@ -78,7 +115,7 @@ function CustomerServiceRequest() {
             size="sm"
             width="w-fit"
             variant="transparent"
-            onClick={() => router.back()}
+            onClick={() => router.push("/admin/service-requests")}
           >
             Back to Service Requests
           </PrimaryButton>
@@ -185,10 +222,13 @@ function CustomerServiceRequest() {
             />
           </div>
 
-          {/* Categories grid */}
-          {filteredCategories.length > 0 ? (
+          {allServiceCategories.isLoading ? (
+            <div className="flex justify-center items-center h-64">
+              <Spinner size="size-12" />
+            </div>
+          ) : filteredCategories.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {filteredCategories.map((category) => (
+              {filteredCategories.map((category: ServiceCategory) => (
                 <div
                   key={category._id}
                   className="border border-gray-200 rounded-lg p-4 bg-white hover:bg-green-50 hover:shadow-md transition-all cursor-pointer"
@@ -218,18 +258,29 @@ function CustomerServiceRequest() {
           ) : (
             <Empty
               title="No categories found"
-              description={`No service categories matching '${searchKeyword}'`}
+              description={
+                searchKeyword
+                  ? `No service categories matching '${searchKeyword}'`
+                  : "No service categories available"
+              }
             />
           )}
         </>
       )}
 
-      {step === "packages" && selectedCategory && (
-        <ServicePackageSelector
-          category={selectedCategory}
-          onSelect={handlePackageSelect}
-        />
-      )}
+      {step === "packages" &&
+        selectedCategory &&
+        (allServices.isLoading ? (
+          <div className="flex justify-center items-center h-64">
+            <Spinner size="size-12" />
+          </div>
+        ) : (
+          <ServicePackageSelector
+            category={selectedCategory}
+            services={categoryServices}
+            onSelect={handlePackageSelect}
+          />
+        ))}
 
       {step === "form" && selectedPackage && selectedCategory && (
         <CustomerServiceForm

@@ -91,17 +91,25 @@ const OrderCard = (props: OrderCardProps) => {
             <HiTrash className="text-red-500 size-5" />
           </button>
           <PrimaryButton
-            disabled={props.payment_status === "COMPLETED"}
+            disabled={
+              props.payment_status === "COMPLETED" ||
+              props.status === "CANCELED"
+            }
             onClick={() => {
               props.onSidebarOpen(<PayTicket orderItems={props} />, "Payment");
             }}
             type="button"
             variant={
-              props.payment_status === "COMPLETED" ? "transparent" : "mid-green"
+              props.payment_status === "COMPLETED" ||
+              props.status === "CANCELED"
+                ? "transparent"
+                : "mid-green"
             }
           >
             {props.payment_status === "COMPLETED"
               ? "Payment Confirmed"
+              : props.status === "CANCELED"
+              ? "Order Cancelled"
               : "Make Payment"}
           </PrimaryButton>
         </div>
@@ -193,6 +201,10 @@ const CardHeader: React.FC<{
         return "bg-gray-200 text-gray-800";
       case "PAID":
         return "bg-[#95F699] text-green-800";
+      case "OPEN":
+        return "bg-purple-100 text-purple-800";
+      case "PREPARING":
+        return "bg-indigo-100 text-indigo-800";
       default:
         return "bg-gray-100 text-gray-800";
     }

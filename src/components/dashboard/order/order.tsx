@@ -58,6 +58,8 @@ function Order() {
 
   const orderChoices = [
     "ALL",
+    "OPEN",
+    "PREPARING",
     "PENDING",
     "READY",
     "COMPLETED",
@@ -139,6 +141,7 @@ function Order() {
             {filteredOrderCards?.map((list: any, index: number) => (
               <OrderCard
                 {...list}
+                order_id={list._id}
                 key={index}
                 number={index}
                 onSidebarOpen={handleSidebarOpen}

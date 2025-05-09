@@ -111,7 +111,7 @@ const Select = ({
         className={classNames(
           "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light min-h-12 lg:min-h-14",
           variant === "coloured"
-            ? "bg-green/[0%] border-primary/10 py-3"
+            ? "bg-green/[0%] border-primary/10 py-2.5"
             : "border-primary py-2.5",
           selected
             ? "text-neutral-800"

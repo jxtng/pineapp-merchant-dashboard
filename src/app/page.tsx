@@ -14,7 +14,7 @@ export default function Home() {
   const [auth, setAuth] = useAtom(authAtom);
 
   const handlePosClick = () => {
-    const role = (auth as any)?.type?.toLowerCase();
+    const role = (auth as any)?.staff_role?.toLowerCase();
     if (role === "admin") {
       router.push("/admin");
     } else {

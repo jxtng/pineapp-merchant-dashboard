@@ -19,7 +19,6 @@ const TokenCheck = () => {
   useEffect(() => {
     // Get current path
     const currentPath = window.location.pathname;
-    const allowedPaths = ["/onBoarding", "/welcome"];
 
     const token = Cookies.get("token");
     const hasAuth =
@@ -34,14 +33,7 @@ const TokenCheck = () => {
       }
       setAuth(null);
 
-      // Determine redirect path based on user type
-      const userType = (auth as any)?.type?.toLowerCase();
-      const redirectPath =
-        userType === "merchant"
-          ? "/sign-in/business"
-          : "/sign-in/";
-
-      router.push(redirectPath);
+      router.push("/sign-in");
       setTimeout(() => {
         router.refresh();
       }, 500);

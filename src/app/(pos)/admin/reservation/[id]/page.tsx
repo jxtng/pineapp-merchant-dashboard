@@ -335,7 +335,7 @@ function Booked() {
                       Make Payment
                     </PrimaryButton>
                   ) : (
-                    <div className="inline-block bg-green-100 text-primary px-4 py-2 rounded-md font-medium">
+                    <div className="inline-block bg-green-100 text-primary px-4 py-3 border-primary/50 border rounded-md font-medium">
                       Free Reservation
                     </div>
                   ))}

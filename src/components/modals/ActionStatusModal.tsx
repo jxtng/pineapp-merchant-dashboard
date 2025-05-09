@@ -17,6 +17,14 @@ export default function ActionsStatusModal({
 }) {
   const options = [
     {
+      label: "Open",
+      name: "OPEN",
+    },
+    {
+      label: "Preparing",
+      name: "PREPARING",
+    },
+    {
       label: "Ready",
       name: "READY",
     },

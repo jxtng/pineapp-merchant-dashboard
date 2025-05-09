@@ -444,3 +444,41 @@ export interface AiAnalyticsResponse {
     };
   };
 }
+
+export type ServiceOption = {
+  _id?: string;
+  name: string;
+  price: number;
+};
+
+export type ServiceCategoryType = {
+  _id: string;
+  merchant: string;
+  name: string;
+  icon: string;
+  description: string;
+  options: ServiceOption[];
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type ServiceCategoryResponse = {
+  message: string;
+  data: {
+    category: ServiceCategoryType;
+  };
+};
+
+export type ServiceCategoriesResponse = {
+  message: string;
+  data: {
+    categories: ServiceCategoryType[];
+  };
+};
+
+export type ServiceOptionResponse = {
+  message: string;
+  data: {
+    option: ServiceOption;
+  };
+};

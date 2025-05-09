@@ -232,4 +232,30 @@ export const APIEndpoints = {
     FETCH_SUBSCRIBED_LOGISTICS: (merchant_id: string) =>
       `/merchants/${merchant_id}/logistics/`,
   },
+
+  services: {
+    CATEGORY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/services/category`,
+    SINGLE_CATEGORY: (merchant_id: string, category_id: string) =>
+      `/merchants/${merchant_id}/services/category/${category_id}`,
+    SERVICE_OPTIONS: (merchant_id: string, category_id: string) =>
+      `/merchants/${merchant_id}/services/category/${category_id}/options`,
+    SINGLE_OPTION: (
+      merchant_id: string,
+      category_id: string,
+      option_id: string
+    ) =>
+      `/merchants/${merchant_id}/services/category/${category_id}/options/${option_id}`,
+    GENERATE_SERVICE_ID: (merchant_id: string) =>
+      `/merchants/${merchant_id}/services/generate_id`,
+    SERVICES: (merchant_id: string) => `/merchants/${merchant_id}/services/`,
+    SINGLE_SERVICE: (merchant_id: string, service_id: string) =>
+      `/merchants/${merchant_id}/services/${service_id}`,
+    SERVICE_REQUESTS: (merchant_id: string) =>
+      `/merchants/${merchant_id}/services-request`,
+    SINGLE_SERVICE_REQUEST: (merchant_id: string, request_id: string) =>
+      `/merchants/${merchant_id}/services-request/${request_id}`,
+    CUSTOMER_SERVICE_REQUEST: (merchant_id: string) =>
+      `/merchants/${merchant_id}/services-request/customer`,
+  },
 };

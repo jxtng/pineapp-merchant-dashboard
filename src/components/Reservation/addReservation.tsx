@@ -54,6 +54,7 @@ const AddReservation = ({
   } | null>(null);
   const [paymentUrl, setPaymentUrl] = useState("");
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [dateTimeError, setDateTimeError] = useState<string | null>(null);
 
   const {
     createReservationMutation,
@@ -100,11 +101,43 @@ const AddReservation = ({
     other_details: reservation?.other_details ?? "",
   };
 
+  const validateDateTimes = (values: typeof initialValues) => {
+    if (
+      values.checkin_date &&
+      values.checkin_time &&
+      values.checkout_date &&
+      values.checkout_time
+    ) {
+      const checkinDateTime = new Date(
+        `${values.checkin_date}T${values.checkin_time}`
+      );
+      const checkoutDateTime = new Date(
+        `${values.checkout_date}T${values.checkout_time}`
+      );
+
+      if (
+        !isNaN(checkinDateTime.getTime()) &&
+        !isNaN(checkoutDateTime.getTime())
+      ) {
+        if (checkoutDateTime <= checkinDateTime) {
+          return "Check-out date and time must be after check-in date and time";
+        }
+      }
+    }
+    return null;
+  };
+
   const formik = useFormik({
     initialValues,
     validationSchema: newReservationSchema,
     enableReinitialize: true,
     onSubmit: () => {
+      const dateTimeValidationError = validateDateTimes(formik.values);
+      if (dateTimeValidationError) {
+        setDateTimeError(dateTimeValidationError);
+        return;
+      }
+
       if (reservation) {
         handleCreateReservation();
       } else {
@@ -113,9 +146,37 @@ const AddReservation = ({
     },
   });
 
+  useEffect(() => {
+    if (
+      formik.values.checkin_date &&
+      formik.values.checkin_time &&
+      formik.values.checkout_date &&
+      formik.values.checkout_time
+    ) {
+      const error = validateDateTimes(formik.values);
+      setDateTimeError(error);
+    } else {
+      setDateTimeError(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    formik.values.checkin_date,
+    formik.values.checkin_time,
+    formik.values.checkout_date,
+    formik.values.checkout_time,
+  ]);
+
   const closeForm = () => {
     setOpensideBar(false);
   };
+
+  const resetForm = () => {
+    formik.resetForm();
+    setShowPreview(false);
+    setDateTimeError(null);
+    setInputValue("");
+  };
+
   const handleCreateReservation = (paymentMethod?: string, amount?: number) => {
     const {
       checkin_date,
@@ -141,6 +202,8 @@ const AddReservation = ({
       });
     } else {
       createReservationMutation.mutateAsync(newData).then((res: any) => {
+        resetForm();
+
         if (paymentMethod !== "Cash") {
           handlePayment(res?.reservation, Number(amount));
         }
@@ -317,6 +380,9 @@ const AddReservation = ({
                   )}
                 </Field>
               </div>
+              {dateTimeError && (
+                <div className="text-red-500 text-sm">{dateTimeError}</div>
+              )}
               <Field name="third_party_contact.name">
                 {({ field, meta }: FieldProps) => (
                   <PrimaryInput
@@ -476,7 +542,9 @@ const AddReservation = ({
 
       <PaymentConfirmationModal
         isOpen={showConfirmModal}
-        onClose={() => setShowConfirmModal(false)}
+        onClose={() => {
+          setShowConfirmModal(false);
+        }}
         onConfirm={confirmPayment}
         amount={paymentData?.amount}
         loading={payment.isPending}
