@@ -15,10 +15,10 @@ export default function MerchantLayout({
   if (
     !auth ||
     !auth?.isAuthenticated ||
-    auth?.type?.toLowerCase() !== "merchant"
+    auth?.staff_role?.toLowerCase() !== "staff"
   ) {
     router.push("/sign-in");
-    notify("You have to be a merchant to access this page", {
+    notify("Unauthorized", {
       type: "error",
     });
     return null;
