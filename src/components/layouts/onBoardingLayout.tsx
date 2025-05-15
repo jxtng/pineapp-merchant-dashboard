@@ -82,13 +82,14 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
       {logo && (
         <Image
           alt=""
-          className="my-[1rem] lg:my-[2.3rem] lg:w-auto h-[80px] w-[80px] lg:h-auto"
+          className="mt-[1rem] lg:mt-[2.3rem] lg:w-auto h-[80px] w-[80px] lg:h-auto"
           src={logo}
         />
       )}
-      <div className="flex mb-[5rem] px-[5%] flex-col w-full items-center h-full overflow-hidden">
+      <div className="flex mb-[5rem] px-[5%] flex-col w-full items-center h-full overflow-hidden lg:max-w-7xl">
         {children}
       </div>
+
       {/* Exit confirmation modal */}
       <Modal
         isOpen={showExitModal}

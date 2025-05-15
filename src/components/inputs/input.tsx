@@ -47,19 +47,17 @@ export const PrimaryInput: React.FC<InputProps> = ({
 
   const inputClasses = classNames(
     variant === "plain"
-      ? `border-[#008B4D42] text-gray bg-transparent ${
+      ? `border-[#008B4D42] bg-transparent ${
           isFocused ? "border-[#008B4D42] " : ""
         }`
       : variant === "white"
-      ? `border-transparent text-gray border-gray bg-white ${
+      ? `border-transparent border-gray bg-white ${
           isFocused ? "border-[##008B4D42]" : ""
         }`
       : variant === "coloured"
-      ? `bg-green/[4%] border-primary/10 text-gray ${
-          isFocused ? "border-[#b3b5bd]" : ""
-        }`
+      ? `bg-green/[4%] border-primary/10 ${isFocused ? "border-[#b3b5bd]" : ""}`
       : variant === "otpCode"
-      ? `border-dark-gray text-gray ${isFocused ? "border-[#666]" : ""}`
+      ? `border-dark-gray ${isFocused ? "border-[#666]" : ""}`
       : `border-neutral-800/30 ${isFocused ? "border-neutral-800/80" : ""}`,
     disabled ? "cursor-not-allowed" : "",
     `border rounded-[10px] w-full py-2 px-4 outline-none min-h-12 lg:min-h-14 relative flex gap-2 transition-all ${

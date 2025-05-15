@@ -113,7 +113,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
 
   return (
     <div className="my-8">
-      <p className="text-[#D0342C] text-center mb-10 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-bold">
+      <p className="text-center mb-10 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-medium max-w-3xl mx-auto">
         To ensure a smooth onboarding experience and avoid any penalties, please
         complete the entire onboarding process once you start.
       </p>
@@ -128,7 +128,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
               label={
                 <div className="flex items-center gap-1">
                   CAC Number
-                  <InfoTooltip message="Corporate Affairs Commission registration number assigned to your business. You will need to provide this identification number later if currently unavailable." />
+                  <InfoTooltip message="Business registration number from CAC. Required but can be provided later if unavailable." />
                 </div>
               }
               placeholder="Enter CAC Number"
@@ -152,8 +152,8 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
               value={values.tin}
               label={
                 <div className="flex items-center gap-1">
-                  Tax Identification Number (TIN)
-                  <InfoTooltip message="Unique identifier issued by tax authorities for tax compliance purposes. You will need to get a TIN later if currently unavailable." />
+                  TIN
+                  <InfoTooltip message="Tax Identification Number - required for tax compliance. Can be provided later if unavailable." />
                 </div>
               }
               placeholder="Enter Tax Identification Number"
@@ -177,8 +177,8 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
               value={values.esbn}
               label={
                 <div className="flex items-center gap-1">
-                  Electronic Serial Batch Number (ESBN)
-                  <InfoTooltip message="ESBN is an optional identifier used for batch tracking and electronic serialization of products or services." />
+                  ESBN
+                  <InfoTooltip message="Electronic Serial Batch Number - optional identifier for batch tracking." />
                 </div>
               }
               placeholder="Enter ESBN (Optional)"
@@ -336,7 +336,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             name="tin_category"
             onChange={handleChange}
             onBlur={handleBlur}
-            required
           />
           {touched.tin_category && errors.tin_category && (
             <div className="text-[#D0342C] font-[400] text-[14px]">

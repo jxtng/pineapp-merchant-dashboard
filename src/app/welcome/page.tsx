@@ -20,16 +20,16 @@ export default function Welcome() {
   const [currentSlide, setCurrentSlide] = useState<number>(0);
 
   // Redirect if onboarding is already completed
-  // useEffect(() => {
-  //   if (auth?.isOnboardingCompleted) {
-  //     router.push("/");
-  //   }
-  // }, [auth?.isOnboardingCompleted, router]);
+  useEffect(() => {
+    if (auth?.isOnboardingCompleted) {
+      router.push("/");
+    }
+  }, [auth?.isOnboardingCompleted, router]);
 
   // If we're checking onboarding status, show nothing
-  // if (auth?.isOnboardingCompleted) {
-  //   return null;
-  // }
+  if (auth?.isOnboardingCompleted) {
+    return null;
+  }
 
   // Function to handle exiting the welcome page
   const handleExit = () => {

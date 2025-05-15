@@ -3,8 +3,6 @@ import { OnBoardingResponse } from "@/src/api/types";
 import logo from "@/src/assets/logo.svg";
 import { PrimaryButton } from "@/src/components/button/button";
 import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
-import Modal, { useModal } from "@/src/components/modals/modal";
-import { ModalCard } from "@/src/components/modals/modalCard";
 import { OnBoardingForm1 } from "@/src/components/onBoarding/onBoarding1";
 import { OnboardingForm2 } from "@/src/components/onBoarding/onBoarding2";
 import { OnBoardingSuccess } from "@/src/components/onBoarding/onBoarding3";
@@ -31,7 +29,6 @@ export default function OnboardingPage() {
   const formData = useAtomValue(formDataAtom);
   const { bankList, merchantCategoryList } = useDataQueries();
   const [currentStep, setCurrentStep] = useState(0);
-  const { isOpen, openModal, closeModal } = useModal();
   const { onBoardingMutation } = useAuth();
   const [responseData, setResponseData] = useState<OnBoardingResponse | null>(
     null
@@ -111,7 +108,6 @@ export default function OnboardingPage() {
         return undefined;
     }
   };
-
   const handleNextClick = async (
     validateForm: any,
     setTouched: any,
@@ -121,19 +117,14 @@ export default function OnboardingPage() {
 
     if (Object.keys(errors).length === 0) {
       if (currentStep === 0) {
-        openModal();
         setBusinessName(values.name.split(" ").join("_"));
+        nextStep();
       } else {
         if (currentStep === 1) await handleSubmit(values);
       }
     } else {
       setTouched(errors);
     }
-  };
-
-  const handleModalConfirm = () => {
-    closeModal();
-    nextStep();
   };
 
   return (
@@ -209,17 +200,12 @@ export default function OnboardingPage() {
                       )}
                     </PrimaryButton>
                   </div>
-                )}
+                )}{" "}
               </div>
             </div>
           </Form>
         )}
       </Formik>
-      {currentStep === 0 && isOpen && (
-        <Modal isOpen={isOpen}>
-          <ModalCard onContinue={handleModalConfirm} onCancel={closeModal} />
-        </Modal>
-      )}
     </OnBoardingLayout>
   );
 }
