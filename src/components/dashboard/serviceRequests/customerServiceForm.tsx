@@ -72,7 +72,6 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
     validationSchema,
     onSubmit: async (values) => {
       setIsSubmitting(true);
-
       try {
         const services = [
           {
@@ -103,16 +102,12 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
             onReset(); // Go back to the main service requests page
           },
           onError: (error: any) => {
-            notify(error.message || "Failed to create service request", {
-              type: "error",
-            });
             setIsSubmitting(false);
+            throw error; // Re-throw the error to be caught by the catch block
           },
         });
       } catch (error: any) {
-        notify(error.message || "Failed to create service request", {
-          type: "error",
-        });
+        console.error("Error creating service request:", error);
         setIsSubmitting(false);
       }
     },
@@ -131,7 +126,6 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
 
   // Prepare services for dropdown
   useEffect(() => {
-    console.log("packageOption._id", packageOption._id);
     if (allServices.data?.services) {
       // Filter services that aren't already selected and are available
       const alreadySelectedIds = [

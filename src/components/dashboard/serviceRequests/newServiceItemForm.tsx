@@ -29,7 +29,6 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
     Array<{ label: string; value: string }>
   >([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [serviceId, setServiceId] = useState("");
 
   const {
     allServiceCategories,
@@ -37,29 +36,6 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
     updateService,
     generateServiceId,
   } = useServiceQueries();
-
-  // Generate a service ID when component mounts (for new services)
-  useEffect(() => {
-    let isMounted = true;
-
-    if (!data && !serviceId) {
-      generateServiceId.mutate(undefined, {
-        onSuccess: (response) => {
-          if (isMounted && response?.service_id) {
-            setServiceId(response.service_id);
-          }
-        },
-        onError: (error) => {
-          console.error("Error generating service ID:", error);
-        },
-      });
-    }
-
-    return () => {
-      isMounted = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // Update available options when category changes
   useEffect(() => {
@@ -111,7 +87,7 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
       image: data?.image || null,
     },
     validationSchema,
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       if (!base64Image) {
         formik.setFieldError("image", "Service image is required");
         return;
@@ -119,18 +95,19 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
 
       setIsSubmitting(true);
 
-      const servicePayload = {
-        category: values.category,
-        service_option: values.service_option,
-        service_id: data?.service_id || serviceId,
-        description: values.description,
-        price: Number(values.price),
-        image: base64Image || "",
-        delivery_time: values.delivery_time,
-        availability: values.availability,
-      };
-
+      // If updating an existing service, use its ID
       if (data?._id) {
+        const servicePayload = {
+          category: values.category,
+          service_option: values.service_option,
+          service_id: data?.service_id,
+          description: values.description,
+          price: Number(values.price),
+          image: base64Image || "",
+          delivery_time: values.delivery_time,
+          availability: values.availability,
+        };
+
         // Update existing service
         updateService.mutate(
           {
@@ -148,16 +125,49 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
           }
         );
       } else {
-        // Create new service
-        createService.mutate(servicePayload, {
-          onSuccess: () => {
-            setIsSubmitting(false);
-            onClose();
-          },
-          onError: () => {
-            setIsSubmitting(false);
-          },
-        });
+        try {
+          // Generate service ID only when creating a new service and form is being submitted
+          const serviceIdResponse = await new Promise((resolve, reject) => {
+            generateServiceId.mutate(undefined, {
+              onSuccess: (response) => {
+                if (response?.service_id) {
+                  resolve(response.service_id);
+                } else {
+                  reject(new Error("Failed to generate service ID"));
+                }
+              },
+              onError: (error) => {
+                console.error("Error generating service ID:", error);
+                reject(error);
+              },
+            });
+          });
+
+          const servicePayload = {
+            category: values.category,
+            service_option: values.service_option,
+            service_id: serviceIdResponse as string,
+            description: values.description,
+            price: Number(values.price),
+            image: base64Image || "",
+            delivery_time: values.delivery_time,
+            availability: values.availability,
+          };
+
+          // Create new service with the freshly generated ID
+          createService.mutate(servicePayload, {
+            onSuccess: () => {
+              setIsSubmitting(false);
+              onClose();
+            },
+            onError: () => {
+              setIsSubmitting(false);
+            },
+          });
+        } catch (error) {
+          console.error("Error during service creation:", error);
+          setIsSubmitting(false);
+        }
       }
     },
   });
