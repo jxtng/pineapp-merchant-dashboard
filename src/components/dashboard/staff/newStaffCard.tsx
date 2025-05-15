@@ -402,7 +402,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                                   end_time: "",
                                 })
                               }
-                              className="bg-blue-500 text-green py-2 px-4 rounded"
+                              className="bg-blue-500 text-primary py-2 px-4 rounded"
                             >
                               Add Another Shift
                             </button>
@@ -466,7 +466,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 updateStaffDetails?.isPending ||
                 (data && isEmpty(findDifferences(formik.values, initialValues)))
               }
-              className="bg-primary w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-green transition-all duration-300"
+              className="bg-primary w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-primary transition-all duration-300"
             >
               {createStaff.isPending || updateStaffDetails?.isPending ? (
                 <Spinner />

@@ -145,7 +145,7 @@ function Reservation() {
                 setOpensideBar(true);
               }}
               title="Add new category"
-              className="rounded-full items-center block bg-green w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
+              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
             >
               +
             </button>

@@ -847,9 +847,9 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
                     <div
                       className={classNames(
                         item.name === paymentMethod
-                          ? "text-green border-green"
+                          ? "text-primary border-green"
                           : "text-[#5E5E5E]",
-                        "rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-green group-hover:text-green h-16 lg:h-[6.27rem] grid place-items-center"
+                        "rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-primary group-hover:text-primary h-16 lg:h-[6.27rem] grid place-items-center"
                       )}
                     >
                       {item.icon}
@@ -857,7 +857,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
                     <p
                       className={classNames(
                         item.name === paymentMethod
-                          ? "text-green font-bold"
+                          ? "text-primary font-bold"
                           : "",
                         "text-center group-hover:text-green"
                       )}
@@ -879,7 +879,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
           <p className="text-gray-600 mb-4">
             There was an error processing your payment. Please try again.
           </p>
-          <button onClick={closeModal} className="text-green hover:underline">
+          <button onClick={closeModal} className="text-primary hover:underline">
             Close
           </button>
         </div>

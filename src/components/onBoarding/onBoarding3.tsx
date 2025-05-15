@@ -22,7 +22,7 @@ export const OnBoardingSuccess = (data: any) => {
         />
       </div>
 
-      <span className="h-auto lg:h-[56px] my-[2rem]  text-[24px] lg:text-[32px]  text-center gap-2 text-green font-bold leading-[35px] lg:leading-[44px] font-poppins">
+      <span className="h-auto lg:h-[56px] my-[2rem]  text-[24px] lg:text-[32px]  text-center gap-2 text-primary font-bold leading-[35px] lg:leading-[44px] font-poppins">
         Congratulations
         <span className="h-auto lg:h-[56px] text-[30px] lg:text-[40px] font-bold leading-[35px] lg:leading-[56px] ml-2">
           {data?.data?.data?.merchant?.name ??

@@ -78,7 +78,7 @@ function FundWallet() {
           </p>
         </div>
 
-        <div className="w-full relative flex-col gap-5 bg-gradient-to-br from-green via-green to-primary  flex items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-green">
+        <div className="w-full relative flex-col gap-5 bg-gradient-to-br from-primary via-primary to-primary  flex items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-green">
           <div className=" text-white">
             <p className="font-manrope text-sm font-normal ">Wallet Balance</p>
             <p className="text-3xl font-bold">

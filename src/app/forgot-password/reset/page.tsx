@@ -83,7 +83,7 @@ const MerchantNewPasswordPage = () => {
             <div className="bg-primary-light p-6 sm:p-10 rounded-full mx-auto mb-10 w-fit">
               <FaCheck className="text-white w-6 sm:w-8 h-auto" />
             </div>
-            <h2 className="text-2xl font-bold text-green mb-4 uppercase">
+            <h2 className="text-2xl font-bold text-primary mb-4 uppercase">
               Password Reset Successful!
             </h2>
             <p className="text-neutral-800 mb-6 text-lg">

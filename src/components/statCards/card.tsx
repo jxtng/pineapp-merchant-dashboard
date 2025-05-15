@@ -352,7 +352,7 @@ const PayCard = ({
               />
             )}
           </Field>
-          <div className="flex w-fit border-green rounded-lg text-green border-[2px] p-4 font-normal text-sm font-manrope">
+          <div className="flex w-fit border-primary rounded-lg text-primary border-[2px] p-4 font-normal text-sm font-manrope">
             Recipient Name: {formik.values.account_details.account_name ?? ""}
           </div>
           <Field name="amount">

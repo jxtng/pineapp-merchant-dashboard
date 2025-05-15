@@ -20,7 +20,7 @@ export const PaymentConfirmationModal: React.FC<
       <div className="p-6">
         <div className="mb-6 text-center">
           <div className="mx-auto size-20 mb-4 rounded-full bg-green/10 flex items-center justify-center">
-            <FaMoneyBillWave className="text-green text-3xl" />
+            <FaMoneyBillWave className="text-primary text-3xl" />
           </div>
           <h3 className="text-lg font-medium mb-4">Confirm Payment</h3>
           <p className="text-gray-600 mb-4">

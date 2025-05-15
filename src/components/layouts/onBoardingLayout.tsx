@@ -9,7 +9,7 @@ import React, { ReactNode, useState } from "react";
 import Modal from "../modals/modal";
 import { PrimaryButton } from "../button/button";
 import Cookies from "js-cookie";
-import { FaArrowLeft, FaSignOutAlt } from "react-icons/fa";
+import { AiOutlineLogout } from "react-icons/ai";
 
 interface OnBoardingLayoutProps {
   children: ReactNode;
@@ -56,7 +56,7 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
         onClick={handleExit}
         className="absolute top-4 right-4 flex items-center gap-2 text-red-600 hover:text-red-800 font-medium px-3 py-1.5 rounded-md hover:bg-red-50 transition-colors z-50"
       >
-        <FaSignOutAlt className="text-sm" />
+        <AiOutlineLogout className="text-xl" />
         <span>Exit Onboarding</span>
       </button>
       <Image
@@ -95,13 +95,13 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
         onClose={() => setShowExitModal(false)}
         className="max-w-md"
       >
-        <div className="p-6">
+        <div className="p-6 text-center">
           <h3 className="text-xl font-bold mb-4">Exit Onboarding?</h3>
           <p className="text-gray-600 mb-6">
             Are you sure you want to exit the onboarding process? You will need
             to sign in again to continue.
           </p>
-          <div className="flex justify-end gap-4">
+          <div className="flex justify-end gap-4 *:!text-sm">
             <PrimaryButton
               variant="transparent"
               onClick={() => setShowExitModal(false)}

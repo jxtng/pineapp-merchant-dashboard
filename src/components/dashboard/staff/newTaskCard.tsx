@@ -169,7 +169,7 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
                 updateTask?.isPending ||
                 (data && isEmpty(findDifferences(formik.values, initialValues)))
               }
-              className="bg-primary w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-green transition-all duration-300"
+              className="bg-primary w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-primary transition-all duration-300"
             >
               {createTask.isPending || updateTask?.isPending ? (
                 <Spinner />

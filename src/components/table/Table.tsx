@@ -38,7 +38,7 @@ const Table: React.FC<TableProps> = ({
   selectableRows = false,
   handleRowSelect,
   tbodyClasses,
-  headerClasses = "bg-green text-white",
+  headerClasses = "bg-primary text-white",
   tableClasses,
   table_topMargin,
   totalPages = 0,

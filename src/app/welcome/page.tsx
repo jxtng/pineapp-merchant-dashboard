@@ -18,17 +18,18 @@ export default function Welcome() {
   const router = useRouter();
   const auth = useAtomValue(authAtom);
   const [currentSlide, setCurrentSlide] = useState<number>(0);
+
   // Redirect if onboarding is already completed
-  useEffect(() => {
-    if (auth?.isOnboardingCompleted) {
-      router.push("/");
-    }
-  }, [auth?.isOnboardingCompleted, router]);
+  // useEffect(() => {
+  //   if (auth?.isOnboardingCompleted) {
+  //     router.push("/");
+  //   }
+  // }, [auth?.isOnboardingCompleted, router]);
 
   // If we're checking onboarding status, show nothing
-  if (auth?.isOnboardingCompleted) {
-    return null;
-  }
+  // if (auth?.isOnboardingCompleted) {
+  //   return null;
+  // }
 
   // Function to handle exiting the welcome page
   const handleExit = () => {
@@ -75,21 +76,6 @@ export default function Welcome() {
           <Link href="/onBoarding" className="w-full">
             <PrimaryButton>Get Started</PrimaryButton>
           </Link>
-          <div className="flex justify-center gap-6 w-full">
-            <button
-              onClick={() => router.push("/")}
-              className="text-green-600 hover:text-green-800 font-medium text-base py-2"
-            >
-              Skip for now
-            </button>
-            <button
-              onClick={handleExit}
-              className="text-red-600 hover:text-red-800 font-medium text-base py-2 flex items-center gap-1"
-            >
-              <FaSignOutAlt size={14} />
-              Exit to Login
-            </button>
-          </div>
         </div>
         <SlideIndicator
           currentSlide={currentSlide}

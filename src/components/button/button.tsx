@@ -83,7 +83,7 @@ export const AddButton: React.FC<ButtonProps> = ({
     <button
       type="button"
       className={classNames(
-        "rounded-md mb-2 flex-col flex items-end justify-end text-green border-b-green border-b hover:bg-primary-light/20 shadow-sm p-3 transition-colors duration-300",
+        "rounded-md mb-2 flex-col flex items-end justify-end text-primary border-b-primary border-b hover:bg-primary-light/20 shadow-sm p-3 transition-colors duration-300",
         className
       )}
       onClick={onClick}
@@ -104,7 +104,7 @@ export const OperatorButton: React.FC<ButtonProps> = ({
 
 ${
   variant === "transparent"
-    ? "text-green bg-primary/[27%] border-none "
+    ? "text-primary bg-primary/[27%] border-none "
     : variant === "green"
     ? "text-white bg-primary border-none"
     : "text-neutral-800 bg-transparent border-none "

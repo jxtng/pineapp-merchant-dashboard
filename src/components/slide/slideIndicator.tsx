@@ -14,7 +14,7 @@ const SlideIndicator: FC<SlideIndicatorProps> = ({
           key={index}
           className={`mx-1 h-3  ${
             currentSlide === index ? "w-6" : "w-3"
-          } rounded-full ${index === currentSlide ? "bg-green" : "bg-gray"}`}
+          } rounded-full ${index === currentSlide ? "bg-primary" : "bg-gray"}`}
         />
       ))}
     </div>

@@ -16,7 +16,7 @@ export const ModalCard = ({ onContinue, onCancel }: ModalCardProps) => {
       >
         <Image src={closeIcon} alt="close" className="size-8" />
       </button>
-      <p className="text-green font-bold text-center text-2xl">
+      <p className="text-primary font-bold text-center text-2xl">
         Dear Business Owner!
       </p>
       <p className=" font-[400] leading-normal text-center text-lg">
