@@ -165,7 +165,7 @@ const EditRoomDetails = ({
             )}
           </Field>
         </div>
-        <div className="w-full overflow-x-auto">
+        {/* <div className="w-full overflow-x-auto">
           <div className="flex gap-3">
             <ImageUploader
               apiImage={base64Image1 || ""}
@@ -219,7 +219,7 @@ const EditRoomDetails = ({
               }}
             />
           </div>
-        </div>
+        </div> */}
 
         <div className="w-full flex gap-4 items-end justify-end">
           <PrimaryButton

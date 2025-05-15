@@ -123,7 +123,8 @@ const EditTableDetails = ({
             />
           )}
         </Field>
-        <div className="w-full overflow-x-auto">
+
+        {/* <div className="w-full overflow-x-auto">
           <div className="flex gap-3">
             <ImageUploader
               apiImage={base64Image1 || ""}
@@ -177,7 +178,8 @@ const EditTableDetails = ({
               }}
             />
           </div>
-        </div>
+        </div> */}
+
         <div className="w-full flex gap-4 items-end justify-end">
           <PrimaryButton
             variant="transparent"
