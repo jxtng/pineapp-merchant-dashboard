@@ -59,10 +59,15 @@ const NewPermission = () => {
       onSubmit={formik.handleSubmit}
       className="w-full border-[1px] rounded-[10px] md:p-6 p-4 lg:p-8 bg-primary/[4%] font-manrope border-primary/[40%] items-start space-y-4"
     >
-      <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-[500] text-neutral-800 pb-2">
-        This feature allows the Business Owner of PGB create permission control
-        for staff
-      </p>
+      <div className="space-y-2">
+        <h2 className="text-2xl font-medium text-neutral-800">
+          Staff Permission Control
+        </h2>
+        <p className="text-sm text-neutral-600">
+          Create and manage access permissions for your staff members. Define
+          roles and control which features they can access within the system.
+        </p>
+      </div>
       <PrimarySelection
         label="Select Staff Category"
         name="category"

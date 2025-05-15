@@ -1,4 +1,4 @@
-import { FaTrash } from "react-icons/fa6";
+import { FaTrash, FaChevronDown, FaChevronUp } from "react-icons/fa6";
 import Toggle from "../../toggle/toggle";
 import {
   PermissionSections,
@@ -22,6 +22,9 @@ const Permissions = () => {
   const { allPermissions, isLoadingPermissions, updatePermissionMutation } =
     usePermissions();
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
+  const [expandedUsers, setExpandedUsers] = useState<Record<string, boolean>>(
+    {}
+  );
   const auth = useAtomValue<any>(authAtom);
   const {
     isOpen: isDeleteModalOpen,
@@ -49,6 +52,13 @@ const Permissions = () => {
         },
       });
     }
+  };
+
+  const toggleUserPermissions = (userId: string) => {
+    setExpandedUsers((prev) => ({
+      ...prev,
+      [userId]: !prev[userId],
+    }));
   };
 
   const handleTogglePermission = (
@@ -79,7 +89,6 @@ const Permissions = () => {
       isAdmin: auth?.type === "ADMIN",
     });
   };
-
   const renderPermissionToggles = (
     permissions: PermissionSectionType,
     section: PermissionType,
@@ -88,29 +97,40 @@ const Permissions = () => {
   ) => {
     if (!permissions) return null;
 
-    return Object.entries(permissions).map(([key, value]) => (
-      <Toggle
-        key={`${userId}-${section}-${key}`}
-        onChange={() =>
-          handleTogglePermission(userId, section, key, value, userType)
-        }
-        label={key.charAt(0).toUpperCase() + key.slice(1).replace("_", " ")}
-        checked={Boolean(value)}
-      />
-    ));
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 w-full">
+        {Object.entries(permissions).map(([key, value]) => (
+          <div
+            key={`${userId}-${section}-${key}`}
+            className="flex items-center bg-slate-50 py-2 px-3 rounded-md"
+          >
+            <Toggle
+              onChange={() =>
+                handleTogglePermission(userId, section, key, value, userType)
+              }
+              label={
+                key.charAt(0).toUpperCase() + key.slice(1).replace("_", " ")
+              }
+              checked={Boolean(value)}
+            />
+          </div>
+        ))}
+      </div>
+    );
   };
 
   if (isLoadingPermissions) {
     return <CustomSpinner size="lg" />;
   }
-
   return (
-    <>
+    <div className="space-y-4">
       {isEmpty(allPermissions) ? (
-        <Empty
-          title="No Staff Members"
-          description="Add staff members to manage their permissions and access levels."
-        />
+        <div className="w-full border rounded-[12px] p-8 bg-white shadow-sm border-slate-200">
+          <Empty
+            title="No Staff Members"
+            description="Add staff members to manage their permissions and access levels."
+          />
+        </div>
       ) : (
         allPermissions?.map((permission) => {
           const permissionType = getPermissionType(permission.user.type);
@@ -118,41 +138,72 @@ const Permissions = () => {
           return (
             <div
               key={permission._id}
-              className="w-full border-[1px] space-y-4 rounded-[10px] p-8 bg-primary/[4%] font-manrope border-primary/[40%] items-start"
+              className="w-full border rounded-[12px] p-4 bg-white/90 font-manrope border-slate-200 shadow-sm"
             >
               <div className="w-full">
-                <div className="flex w-full items-center">
-                  <div className="flex md:flex-row flex-col items-start md:justify-between flex-1 w-full ">
-                    <div className="col">
-                      <p className="lg:text-[25px] text-base md:text-[20px] leading-[37.5px] font-[500] text-neutral-800">
+                <div className="flex w-full items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-primary font-medium text-lg">
+                      {permission.user.name.charAt(0).toUpperCase()}
+                    </div>
+                    <div className="flex flex-col">
+                      <p className="text-lg font-medium text-neutral-800">
                         {permission.user.name}
                       </p>
-                      <p className="font-[300] lg:text-base text-sm leading-[24px] text-neutral-800">
+                      <p className="text-sm text-neutral-600">
                         {permission.user.email}
                       </p>
                     </div>
-                    <p className="bg-primary/[69%] text-white lg:text-base text-sm rounded-[5px] py-[7px] px-[15px] text-center font-[300]">
-                      {permission.user.type}
-                    </p>
                   </div>
-                  <div className="flex flex-1 w-full gap-4 justify-end items-start">
-                    <button
+                  <div className="flex items-center gap-3">
+                    <span className="bg-primary/[69%] text-white text-xs rounded-md py-1 px-2 text-center font-medium">
+                      {permission.user.type}
+                    </span>
+                    <PrimaryButton
+                      onClick={() => toggleUserPermissions(permission.user._id)}
+                      type="button"
+                      variant="transparent"
+                      className="flex items-center gap-2 border border-slate-300 rounded-md px-3 py-2"
+                    >
+                      <span className="text-sm">Manage Permissions</span>
+                      <FaChevronDown className="text-xs" />{" "}
+                    </PrimaryButton>
+                    <PrimaryButton
                       onClick={() => handleDelete(permission.user._id)}
                       type="button"
-                      title="Delete users"
+                      title="Delete user"
+                      variant="red"
+                      className="w-fit px-3 py-3"
                     >
-                      <FaTrash color="#E70000" className="text-xl" />
-                    </button>
+                      <FaTrash className="text-base" />
+                    </PrimaryButton>
                   </div>
                 </div>
-                <div className="flex w-full flex-wrap justify-between my-5">
-                  {renderPermissionToggles(
-                    permission.permissions[permissionType],
-                    permissionType,
-                    permission.user._id,
-                    permission.user.type
-                  )}
-                </div>
+
+                {expandedUsers[permission.user._id] && (
+                  <div className="flex w-full flex-col justify-between mt-4 border border-slate-200 rounded-lg bg-white shadow-sm animate-fadeIn">
+                    <div className="w-full bg-slate-50 border-b border-slate-200 px-4 py-3">
+                      <h3 className="text-sm font-medium text-neutral-700">
+                        Permission Settings
+                        <span className="ml-2 text-xs text-neutral-500">
+                          (
+                          {permission.user.type === "MERCHANT"
+                            ? "Merchant"
+                            : "Staff"}{" "}
+                          permissions)
+                        </span>
+                      </h3>
+                    </div>
+                    <div className="p-4">
+                      {renderPermissionToggles(
+                        permission.permissions[permissionType],
+                        permissionType,
+                        permission.user._id,
+                        permission.user.type
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           );
@@ -184,7 +235,7 @@ const Permissions = () => {
           </div>
         </div>
       </Modal>
-    </>
+    </div>
   );
 };
 
