@@ -7,7 +7,7 @@ import { useAtomValue } from "jotai";
 export const useGetInvoices = (
   page: number = 1,
   query: string = "",
-  type: "INVOICE" | "RECEIPT" = "INVOICE"
+  type: "INVOICE" | "RECEIPT" | "THIRD_PARTY" = "INVOICE"
 ) => {
   const auth: any = useAtomValue(authAtom);
   return useQuery({
@@ -33,7 +33,7 @@ export const useGetInvoices = (
 };
 
 export const useGetInvoiceSummary = (
-  type: "INVOICE" | "RECEIPT" = "INVOICE"
+  type: "INVOICE" | "RECEIPT" | "THIRD_PARTY" = "INVOICE"
 ) => {
   const auth: any = useAtomValue(authAtom);
   return useQuery({
