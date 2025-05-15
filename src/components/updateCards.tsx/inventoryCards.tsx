@@ -327,30 +327,6 @@ export const InventoryCards = ({
           </label>
         </div>
       </div>
-      {/* Backend update needed to accommodate this */}
-      <div className="flex gap-4 justify-between flex-wrap my-5">
-        <div className="flex flex-col gap-3">
-          <p className="text-neutral-800 font-medium whitespace-nowrap text-sm leading-[24px]">
-            Does Purchase Tax Apply to this Item?
-          </p>
-          <Toggle
-            onChange={handlePurchaseTaxToggleChange}
-            label=""
-            checked={purchaseTaxToggle}
-          />
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <p className="text-neutral-800 font-medium whitespace-nowrap text-sm leading-[24px]">
-            Does VAT Apply to this Item?
-          </p>
-          <Toggle
-            onChange={handleVatToggleChange}
-            label=""
-            checked={vatToggle}
-          />
-        </div>
-      </div>
       <div className="flex justify-end items-center gap-4 my-5">
         <PrimaryButton
           variant="transparent"
