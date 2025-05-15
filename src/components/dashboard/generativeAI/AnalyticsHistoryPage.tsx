@@ -70,10 +70,12 @@ const AnalyticsHistoryPage = () => {
         return matchesSearch && matchesTabFilter && matchesFilterBy;
       })
     : [];
-
   const handleViewResult = (id: string) => {
     setSelectedId(id);
-    router.push(`/merchant/generate-analytics/viewResultPage`);
+    const basePath = window.location.pathname.includes("/admin/")
+      ? "/admin/generate-analytics/viewResultPage"
+      : "/merchant/generate-analytics/viewResultPage";
+    router.push(basePath);
   };
 
   return (

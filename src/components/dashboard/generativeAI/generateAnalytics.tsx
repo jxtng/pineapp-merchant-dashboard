@@ -181,17 +181,20 @@ export default function GenerateAnalytics() {
   return (
     <div className="min-h-screen text-neutral-800 bg-gray-100 py-8 px-4">
       <div className="w-full mx-auto bg-white p-6">
+        {" "}
         <div className="flex justify-end mb-4">
           <PrimaryButton
-            onClick={() =>
-              router.push("/merchant/generate-analytics/PredictionResults")
-            }
+            onClick={() => {
+              const basePath = window.location.pathname.includes("/admin/")
+                ? "/admin/generate-analytics/PredictionResults"
+                : "/merchant/generate-analytics/PredictionResults";
+              router.push(basePath);
+            }}
             className="bg-primary text-white px-6 py-2 rounded-full hover:bg-[#006B3D] transition-colors"
           >
             View Predictions
           </PrimaryButton>
         </div>
-
         <h1 className="text-2xl text-center font-semibold text-neutral-800 mb-6 font-manrope">
           Input Business Data for AI Analytics
         </h1>
@@ -199,7 +202,6 @@ export default function GenerateAnalytics() {
           Provide the following data points for accurate predictions and
           solutions tailored to your business
         </p>
-
         <form onSubmit={formik.handleSubmit}>
           <section className="mb-6">
             <h2 className="lg:text-[20px] sm:text-md font-semibold text-primary mb-4 font-poppins">
@@ -497,7 +499,6 @@ export default function GenerateAnalytics() {
             </PrimaryButton>
           </div>
         </form>
-
         {isModalOpen && (
           <div
             className={`${
@@ -511,7 +512,6 @@ export default function GenerateAnalytics() {
             />
           </div>
         )}
-
         {isGenerationCompletedModalOpen && (
           <div
             className={`${

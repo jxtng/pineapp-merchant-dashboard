@@ -21,10 +21,12 @@ const GenerationCompletedModal: FC<GenerationCompletedModalProps> = ({
   const router = useRouter(); // Using  useRouter for navigation
 
   if (!isOpen) return null;
-
   const handleProceedToResults = () => {
     // Navigate to the Analytics History page
-    router.push("/merchant/generate-analytics/PredictionResults");
+    const basePath = window.location.pathname.includes("/admin/")
+      ? "/admin/generate-analytics/PredictionResults"
+      : "/merchant/generate-analytics/PredictionResults";
+    router.push(basePath);
     onClose(); // Close the modal after redirection
   };
 

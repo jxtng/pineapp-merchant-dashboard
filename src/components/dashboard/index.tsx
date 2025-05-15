@@ -16,33 +16,35 @@ import Link from "next/link";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
-  const merchantName = useAtomValue(businessNameAtom);
-  const routeName = useAtomValue(routeNameAtom);
-
-  const router = useRouter();
-
-  const handleGenerateAnalytics = () => {
-    router.push("/merchant/generate-analytics");
-  };
 
   const { statsValues, data, isLoading } = useDashBoardQueries();
+
   return (
     <>
       <div className="flex justify-between items-center mb-6">
-        <PrimaryButton
-          variant="transparent"
-          size="sm"
-          width="w-fit"
-          onClick={handleGenerateAnalytics}
-        >
-          Generate AI Analytics
+        <PrimaryButton variant="transparent" size="sm" width="w-fit">
+          <Link
+            href={
+              window.location.pathname.includes("merchant")
+                ? "/merchant/generate-analytics"
+                : "/admin/generate-analytics"
+            }
+          >
+            Generate AI Analytics
+          </Link>
         </PrimaryButton>
 
-        {routeName === "admin" && (
-          <PrimaryButton size="sm" width="w-fit">
-            <Link href="/admin/order/new">Take New Order</Link>
-          </PrimaryButton>
-        )}
+        <PrimaryButton size="sm" width="w-fit">
+          <Link
+            href={
+              window.location.pathname.includes("merchant")
+                ? "/merchant/order/new"
+                : "/admin/order/new"
+            }
+          >
+            Take New Order
+          </Link>
+        </PrimaryButton>
       </div>
 
       <article className="flex-col flex gap-3">
