@@ -10,13 +10,14 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authAtom } from "@/src/store/authAtoms";
+import { FaSignOutAlt } from "react-icons/fa";
+import Cookies from "js-cookie";
 
 export default function Welcome() {
   const businessName = useAtomValue(businessNameAtom);
   const router = useRouter();
   const auth = useAtomValue(authAtom);
   const [currentSlide, setCurrentSlide] = useState<number>(0);
-
   // Redirect if onboarding is already completed
   useEffect(() => {
     if (auth?.isOnboardingCompleted) {
@@ -28,6 +29,23 @@ export default function Welcome() {
   if (auth?.isOnboardingCompleted) {
     return null;
   }
+
+  // Function to handle exiting the welcome page
+  const handleExit = () => {
+    if (
+      window.confirm(
+        "Are you sure you want to exit and return to login? You'll need to sign in again."
+      )
+    ) {
+      // Clear auth cookies and state
+      localStorage.removeItem("auth");
+      Cookies.remove("token", {
+        path: "/",
+        domain: ".pinebusinessgrow.com",
+      });
+      router.push("/sign-in/business");
+    }
+  };
 
   const slideData = [
     "Follow the guided steps to complete your registration—it's fast, seamless, and completely free.",
@@ -45,21 +63,34 @@ export default function Welcome() {
           Pine Business Grow Portal
         </p>
         <p className="text-[24px] w-[65%] px-4 leading-[36px] font-[400] text-[#66676B] text-center">
-          It is mandatory for all business owners to get their services enrolled
-          and onboarded. <br /> This is to ensure that all businesses are
-          registered and compliant with the tax laws of the state.
+          Kindly complete your onboarding to start managing your business
         </p>
-
         <div className="h-[2px] bg-gray border-gray w-[20%] my-[4rem]"></div>
         <SlideShow
           slides={slideData}
           currentSlide={currentSlide}
           setCurrentSlide={setCurrentSlide}
-        />
-
-        <Link href="/onBoarding" className="flex flex-col mb-[3rem] mt-[2rem]">
-          <PrimaryButton>Get Started</PrimaryButton>
-        </Link>
+        />{" "}
+        <div className="flex flex-col items-center gap-4 mb-[3rem] mt-[2rem]">
+          <Link href="/onBoarding" className="w-full">
+            <PrimaryButton>Get Started</PrimaryButton>
+          </Link>
+          <div className="flex justify-center gap-6 w-full">
+            <button
+              onClick={() => router.push("/")}
+              className="text-green-600 hover:text-green-800 font-medium text-base py-2"
+            >
+              Skip for now
+            </button>
+            <button
+              onClick={handleExit}
+              className="text-red-600 hover:text-red-800 font-medium text-base py-2 flex items-center gap-1"
+            >
+              <FaSignOutAlt size={14} />
+              Exit to Login
+            </button>
+          </div>
+        </div>
         <SlideIndicator
           currentSlide={currentSlide}
           totalSlides={slideData.length}

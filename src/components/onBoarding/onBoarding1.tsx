@@ -23,7 +23,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
     useFormikContext<OnboardingFormData>();
   const { getCac, getTin } = useAuthQueries();
   const [isPopulated, setIsPopulated] = useState(false);
-
   const resetFormFields = () => {
     const fields = [
       "business_owner_name",
@@ -34,12 +33,17 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
       "tin_category",
       "business_phone",
       "business_email",
+      "esbn",
     ];
     fields.forEach((field) => setFieldValue(field, ""));
     setIsPopulated(false);
   };
 
-  useEffect(() => {
+  // useEffect(() => {
+  // CAC auto-population functionality has been temporarily disabled due to reliability issues
+  // The code below was attempting to fetch business details using CAC number and pre-populate form fields
+  // but has been commented out due to frequent failures causing poor user experience
+  /*
     const fetchCacData = async () => {
       if (values.cac && values.cac.length >= 6) {
         try {
@@ -67,10 +71,15 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
     };
 
     fetchCacData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [values.cac]);
+    */
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [values.cac]);
 
-  useEffect(() => {
+  // useEffect(() => {
+  // TIN auto-population functionality has been temporarily disabled due to reliability issues
+  // The code below was attempting to fetch business details using TIN and pre-populate form fields
+  // but has been commented out due to frequent failures causing poor user experience
+  /*
     const fetchTinData = async () => {
       if (!isPopulated && values.tin && values.tin.length >= 7) {
         try {
@@ -98,15 +107,15 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
     };
 
     fetchTinData();
-  }, [values.tin, isPopulated]);
+    */
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [values.tin, isPopulated]);
 
   return (
     <div className="my-8">
       <p className="text-[#D0342C] text-center mb-10 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-bold">
         To ensure a smooth onboarding experience and avoid any penalties, please
-        complete the entire onboarding process once you start. If needed, you
-        can save your progress and resume the process later when you have
-        additional details available.
+        complete the entire onboarding process once you start.
       </p>
       <div className="grid lg:grid-cols-2 gap-4">
         <div className="w-full h-full flex-col flex">
@@ -119,7 +128,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
               label={
                 <div className="flex items-center gap-1">
                   CAC Number
-                  <InfoTooltip message="While CAC registration is optional now, you'll need to provide it later to comply with business regulations." />
+                  <InfoTooltip message="Corporate Affairs Commission registration number assigned to your business. You will need to provide this identification number later if currently unavailable." />
                 </div>
               }
               placeholder="Enter CAC Number"
@@ -133,8 +142,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
               {errors.cac}
             </div>
           )}
-        </div>
-
+        </div>{" "}
         <div className="w-full h-full flex-col flex">
           <div className="flex items-center">
             <PrimaryInput
@@ -145,7 +153,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
               label={
                 <div className="flex items-center gap-1">
                   Tax Identification Number (TIN)
-                  <InfoTooltip message="TIN is optional during registration but will be required later for tax compliance purposes." />
+                  <InfoTooltip message="Unique identifier issued by tax authorities for tax compliance purposes. You will need to get a TIN later if currently unavailable." />
                 </div>
               }
               placeholder="Enter Tax Identification Number"
@@ -160,7 +168,31 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             </div>
           )}
         </div>
-
+        <div className="w-full h-full flex-col flex">
+          <div className="flex items-center">
+            <PrimaryInput
+              size="lg"
+              variant="coloured"
+              type="text"
+              value={values.esbn}
+              label={
+                <div className="flex items-center gap-1">
+                  Electronic Serial Batch Number (ESBN)
+                  <InfoTooltip message="ESBN is an optional identifier used for batch tracking and electronic serialization of products or services." />
+                </div>
+              }
+              placeholder="Enter ESBN (Optional)"
+              name="esbn"
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+          </div>
+          {touched.esbn && errors.esbn && (
+            <div className="text-[#D0342C] font-[400] text-[14px]">
+              {errors.esbn}
+            </div>
+          )}
+        </div>
         <div className="w-full h-full flex-col flex">
           <PrimaryInput
             size="lg"
@@ -179,7 +211,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             </div>
           )}
         </div>
-
         <div className="w-full flex-col flex">
           <PrimaryInput
             size="lg"
@@ -197,7 +228,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             </div>
           )}
         </div>
-
         <div className="w-full h-full flex-col flex">
           <PrimaryInput
             size="lg"

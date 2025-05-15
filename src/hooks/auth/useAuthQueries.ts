@@ -242,7 +242,8 @@ const useAuthQueries = () => {
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message, { type: "error" });
+      // fail silently
+      console.error("CAC verification error:", error);
     },
   });
 
@@ -252,7 +253,8 @@ const useAuthQueries = () => {
       return response.data;
     },
     onError: (error: any) => {
-      notify(error.message, { type: "error" });
+      // fail silently
+      console.error("TIN verification error:", error);
     },
   });
 

@@ -64,6 +64,7 @@ export interface OnboardingFormData {
   number_of_staff: string;
   bvn: string;
   nin: string;
+  esbn?: string;
 }
 
 export interface FormErrors {
@@ -99,6 +100,7 @@ const initialFormData: OnboardingFormData = {
   address: "",
   phone_number: "",
   business_phone: "",
+  esbn: "",
   account_details: [
     {
       account_name: "",

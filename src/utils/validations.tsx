@@ -8,12 +8,14 @@ export const formValidationSchema1 = Yup.object().shape({
   category: Yup.string().required("Merchant category is required"),
   location: Yup.string().required("Merchant location is required"),
   cac: Yup.string().optional(),
+
   tin_category: Yup.string().when("tin", {
     is: (tin: string) => !!tin,
     then: (schema) => schema.required("TIN category is required"),
     otherwise: (schema) => schema.optional(),
   }),
   tin: Yup.string().optional(),
+  esbn: Yup.string().optional(),
   phone_number: Yup.string()
     .required("Phone number is required")
     .matches(/^[0-9]+$/, "Phone number is not valid"),

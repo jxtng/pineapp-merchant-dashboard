@@ -4,10 +4,13 @@ import logo from "@/src/assets/logo.svg";
 import { useRouter } from "next/navigation";
 import { useAtom } from "jotai";
 import { authAtom } from "@/src/store/authAtoms";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FaCashRegister, FaChartPie } from "react-icons/fa6";
 import { HiUsers } from "react-icons/hi2";
+import { FaSignOutAlt } from "react-icons/fa";
+import Cookies from "js-cookie";
+import { notify } from "@/src/utils/function";
 
 export default function Home() {
   const router = useRouter();
@@ -20,6 +23,21 @@ export default function Home() {
     } else {
       router.push("/merchant");
     }
+  };
+
+  const handleLogout = () => {
+    if (typeof window !== "undefined") {
+      window.localStorage.removeItem("auth");
+    }
+
+    Cookies.remove("token", {
+      path: "/",
+      domain: ".pinebusinessgrow.com",
+    });
+
+    setAuth(null);
+    notify("You have been logged out", { type: "success" });
+    router.push("/sign-in/");
   };
 
   useEffect(() => {
@@ -44,15 +62,25 @@ export default function Home() {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
   };
-
   return (
-    <div className="min-h-screen content-center bg-gray-100 p-8">
-      <div className="max-w-4xl mx-auto">
+    <div className="min-h-screen content-center bg-gray-100 p-8 relative">
+      {/* Logout button positioned at the top right of the screen */}
+      <motion.button
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+        onClick={handleLogout}
+        className="absolute top-4 right-4 flex items-center px-4 py-2 bg-white text-red-600 rounded-md shadow-sm hover:bg-red-50 transition-colors z-50"
+      >
+        <FaSignOutAlt className="mr-2" />
+        <span>Sign Out</span>
+      </motion.button>{" "}
+      <div className="max-w-4xl mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex justify-center mb-8"
+          className="flex justify-center mb-8 pt-8 sm:pt-2"
         >
           <Image
             src={logo}
