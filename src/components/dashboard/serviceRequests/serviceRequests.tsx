@@ -22,6 +22,8 @@ import useServiceQueries, {
 import { PrimaryButton } from "../../button/button";
 import { notify } from "@/src/utils/function";
 import Spinner from "../../spinner";
+import ServiceRequestDetailsModal from "./serviceRequestDetailsModal";
+import { FaEye } from "react-icons/fa";
 
 function ServiceRequests() {
   const router = useRouter();
@@ -36,16 +38,23 @@ function ServiceRequests() {
   const [sidebarTitle, setSidebarTitle] = useState<string>("");
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [paymentServiceId, setPaymentServiceId] = useState("");
+  const [selectedRequestData, setSelectedRequestData] = useState<any | null>(
+    null
+  );
+  const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [currentView, setCurrentView] = useState<"services" | "requests">(
     "requests"
   );
   const [currentPage, setCurrentPage] = useState(1);
   const [limit] = useState(20);
   const setOpenSidebar = useSetAtom(sidebarOptionAtom);
-
   // Use service queries hooks
-  const { allServiceCategories, allServices, deleteService } =
-    useServiceQueries();
+  const {
+    allServiceCategories,
+    allServices,
+    deleteService,
+    deleteServiceRequest,
+  } = useServiceQueries();
 
   // Use the proper React Query hook for service requests
   const serviceRequestsQuery = useServiceRequests(currentPage, limit);
@@ -247,6 +256,24 @@ function ServiceRequests() {
       ),
     },
   ];
+  // Handle viewing service request details
+  const handleViewRequestDetails = (request: any) => {
+    setSelectedRequestData(request);
+    setShowDetailsModal(true);
+  };
+
+  // Handle deleting a service request
+  const handleDeleteServiceRequest = async (requestId: string) => {
+    if (
+      window.confirm("Are you sure you want to delete this service request?")
+    ) {
+      try {
+        await deleteServiceRequest.mutateAsync(requestId);
+      } catch (error) {
+        console.error("Error deleting service request:", error);
+      }
+    }
+  };
 
   // Service requests table data
   const serviceRequestsTableData = [
@@ -256,7 +283,9 @@ function ServiceRequests() {
       Cell: (row: any) => (
         <div className="px-4 py-2 rounded-md bg-white flex justify-center items-center w-fit">
           <Image
-            src={row.service?.image || "/images/shopping-bag.png"}
+            src={
+              row?.services?.[0]?.service?.image || "/images/shopping-bag.png"
+            }
             width={28}
             height={28}
             alt="Service"
@@ -277,7 +306,11 @@ function ServiceRequests() {
       Header: "Customer Type",
       accessor: "customer.type",
       Cell: (row: any) => (
-        <p className="capitalize">{row.customer?.type || "N/A"}</p>
+        <p className="capitalize">
+          {row.customer?.type === "INTERNAL"
+            ? "In-house Guest"
+            : "Walk-in Customer"}
+        </p>
       ),
     },
     {
@@ -286,33 +319,23 @@ function ServiceRequests() {
       Cell: (row: any) => <p>{row.customer?.room || "N/A"}</p>,
     },
     {
-      Header: "Service",
-      accessor: "service.name",
-      Cell: (row: any) => <p>{row.service?.name || "N/A"}</p>,
-    },
-    {
-      Header: "Quantity",
-      accessor: "quantity",
-      Cell: (row: any) => <p>{row.quantity}</p>,
-    },
-    {
       Header: "Status",
       accessor: "status",
       Cell: (row: any) => {
-        const status = row.status || "pending";
+        const status = row.status || "PENDING";
         let statusColor = "text-yellow-600";
-        if (status === "completed") statusColor = "text-primary";
-        if (status === "cancelled") statusColor = "text-red-500";
+        if (status === "COMPLETED") statusColor = "text-primary";
+        if (status === "CANCELLED") statusColor = "text-red-500";
 
-        return <p className={statusColor}>{status}</p>;
+        return (
+          <p className={`capitalize ${statusColor}`}>{status.toLowerCase()}</p>
+        );
       },
     },
     {
       Header: "Date",
       accessor: "created_at",
-      Cell: (row: any) => (
-        <p>{new Date(row.created_at).toLocaleDateString()}</p>
-      ),
+      Cell: (row: any) => <p>{new Date(row.createdAt).toLocaleDateString()}</p>,
     },
     {
       Header: "Actions",
@@ -322,17 +345,13 @@ function ServiceRequests() {
           options={[
             {
               label: "View Details",
-              icon: <FaPen />,
-              onClick: () => {
-                notify("This feature is coming soon!");
-              },
+              icon: <FaEye className="text-blue-500" />,
+              onClick: () => handleViewRequestDetails(row),
             },
             {
               label: "Delete Request",
               icon: <HiTrash className="text-red-500" />,
-              onClick: () => {
-                notify("This feature is coming soon!");
-              },
+              onClick: () => handleDeleteServiceRequest(row._id),
             },
           ]}
         />
@@ -427,7 +446,6 @@ function ServiceRequests() {
           />
         )}
       </ServiceRequestsLayout>
-
       {/* Use standalone SidebarOptions instead of nested inside ServiceRequestsLayout */}
       <SidebarOptions
         title={sidebarTitle}
@@ -441,8 +459,7 @@ function ServiceRequests() {
       >
         {sidebarContent}
       </SidebarOptions>
-
-      {/* Payment modal */}
+      {/* Payment modal */}{" "}
       <SuccessfulPaymentModal
         isOpen={showPaymentModal}
         onClose={() => {
@@ -453,6 +470,15 @@ function ServiceRequests() {
           .substring(2, 15)}`}
         message="Please complete the payment for this service request."
         successMessage="After completing your payment, please return to this page and refresh to see your updated payment status."
+      />
+      {/* Service Request Details Modal */}
+      <ServiceRequestDetailsModal
+        isOpen={showDetailsModal}
+        onClose={() => {
+          setShowDetailsModal(false);
+          setSelectedRequestData(null);
+        }}
+        requestData={selectedRequestData}
       />
     </div>
   );

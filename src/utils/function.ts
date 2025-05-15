@@ -241,3 +241,8 @@ export function convertTo24Hour(time12h: string) {
 
   return `${hoursNum.toString().padStart(2, "0")}:${minutes || "00"}`;
 }
+
+export function formatCurrency(amount: number | undefined): string {
+  if (amount === undefined || amount === null) return "₦0";
+  return `₦${amount.toLocaleString()}`;
+}
