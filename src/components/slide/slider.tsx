@@ -18,7 +18,7 @@ const SlideShow = ({
   }, [slides.length, setCurrentSlide]);
   return (
     <div className="relative w-full flex flex-col items-center">
-      <div className="lg:w-[60%] w-full my-2 lg:my-5 overflow-hidden text-center">
+      <div className="lg:max-w-3xl w-full my-2 lg:my-5 overflow-hidden text-center">
         <div
           className="flex transition-transform duration-1000 "
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}

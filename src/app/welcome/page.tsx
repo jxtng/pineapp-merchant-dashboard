@@ -31,27 +31,10 @@ export default function Welcome() {
     return null;
   }
 
-  // Function to handle exiting the welcome page
-  const handleExit = () => {
-    if (
-      window.confirm(
-        "Are you sure you want to exit and return to login? You'll need to sign in again."
-      )
-    ) {
-      // Clear auth cookies and state
-      localStorage.removeItem("auth");
-      Cookies.remove("token", {
-        path: "/",
-        domain: ".pinebusinessgrow.com",
-      });
-      router.push("/sign-in/business");
-    }
-  };
-
   const slideData = [
     "Follow the guided steps to complete your registration—it's fast, seamless, and completely free.",
     "Our platform helps you manage your services efficiently while contributing to your state's economic growth.",
-    "Automate Tax Collection & Reporting, Ensure Effortless Purchase Tax Compliance Streamline Your Business with Ease.",
+    "Automate your business process using Gen AI features and over 10 service applications, comprising of web apps, ERPs, and mobile apps, all at your disposal on our platform-as-a-service!",
   ];
 
   return (
