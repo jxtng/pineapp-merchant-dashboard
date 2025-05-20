@@ -22,9 +22,9 @@ import Modal, { useModal } from "../modals/modal";
 import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "../modals/PaymentConfirmationModal";
-import { SuccessfulPaymentModal } from "../modals/successfulPaymentModal";
 import { FaClipboardList } from "react-icons/fa";
 import { FaTruckMoving } from "react-icons/fa6";
+import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 
 type OrderItems = {
   item: string;
@@ -53,6 +53,7 @@ const OrderCard = (props: OrderCardProps) => {
   const { deleteOrder } = useOrderQueries();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
+  const paystackPopup = usePaystackPopup();
 
   return (
     <div className="p-4 w-full max-w-[381px] h-full font-manrope bg-primary/[4%] border border-primary rounded-lg flex flex-col justify-between gap-4">
@@ -726,8 +727,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   const payment = usePayment();
   const { isOpen, openModal, closeModal } = useModal();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
-  const [paymentUrl, setPaymentUrl] = useState("");
+  const paystackPopup = usePaystackPopup();
 
   const handlePayment = () => {
     setPaymentMethod("Debit Card or Transfer"); // Cash is not allowed by the backend
@@ -756,11 +756,16 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
       {
         onSuccess: (response) => {
           setShowConfirmModal(false);
-          const authorizationUrl =
-            response?.paymentInfo?.data?.authorization_url;
-          if (authorizationUrl) {
-            setPaymentUrl(authorizationUrl);
-            setShowSuccessModal(true);
+          const accessCode = response?.paymentInfo?.data?.access_code;
+          if (accessCode) {
+            paystackPopup(accessCode, {
+              onSuccess: () => {
+                setOpenSidebar(false);
+              },
+              onCancel: () => {
+                setOpenSidebar(false);
+              },
+            });
           } else {
             toast.success("Payment initiated successfully");
             setOpenSidebar(false);
@@ -891,12 +896,6 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
         onConfirm={confirmPayment}
         amount={orderItems?.sub_total + orderItems?.tax}
         loading={payment.isPending}
-      />
-
-      <SuccessfulPaymentModal
-        isOpen={showSuccessModal}
-        onClose={() => setShowSuccessModal(false)}
-        paymentUrl={paymentUrl}
       />
     </>
   );

@@ -5,7 +5,6 @@ import { PrimaryButton } from "@/src/components/button/button";
 import SidebarOptions from "@/src/components/layouts/sidebarOptions";
 import Modal from "@/src/components/modals/modal";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
-import { SuccessfulPaymentModal } from "@/src/components/modals/successfulPaymentModal";
 import Spinner from "@/src/components/spinner";
 import ReservationCards from "@/src/components/statCards/reservationCards";
 import {
@@ -23,6 +22,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
 import { FaCircleQuestion } from "react-icons/fa6";
+import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 
 function Booked() {
   const [isOpen, setIsopen] = useState(false);
@@ -34,8 +34,7 @@ function Booked() {
 
   // Payment related states
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [paymentUrl, setPaymentUrl] = useState("");
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const paystackPopup = usePaystackPopup();
   const payment = usePayment();
   const { updateReservationMutation, checkinCheckoutCancelReservation } =
     useReservationMutations();
@@ -221,11 +220,19 @@ function Booked() {
       {
         onSuccess: (response) => {
           setShowConfirmModal(false);
-          const authorizationUrl =
-            response?.paymentInfo?.data?.authorization_url;
-          if (authorizationUrl) {
-            setPaymentUrl(authorizationUrl);
-            setShowSuccessModal(true);
+          const accessCode = response?.paymentInfo?.data?.access_code;
+          if (accessCode) {
+            paystackPopup(accessCode, {
+              onSuccess: () => {
+                updateReservationMutation.mutateAsync({
+                  id: reservation._id,
+                  status: RESERVATION_STATUS.CONFIRMED,
+                });
+              },
+              onCancel: () => {
+                toast.error("Payment cancelled");
+              },
+            });
           } else {
             toast.success("Payment initiated successfully");
             updateReservationMutation.mutateAsync({
@@ -425,12 +432,6 @@ function Booked() {
         isOpen={showConfirmModal}
         onClose={() => setShowConfirmModal(false)}
         onConfirm={confirmPayment}
-      />
-
-      <SuccessfulPaymentModal
-        isOpen={showSuccessModal}
-        onClose={() => setShowSuccessModal(false)}
-        paymentUrl={paymentUrl}
       />
     </div>
   );

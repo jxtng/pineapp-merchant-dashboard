@@ -14,14 +14,13 @@ import useDebounce from "@/src/hooks/useDebounce";
 import { newReservationSchema } from "@/src/utils/schemas";
 import TimeInput from "../inputs/timeInput";
 import { RESERVATION_STATUS } from "@/src/utils/constants";
-import { notify } from "@/src/utils/function";
 import dayjs from "dayjs";
 import Spinner from "../spinner";
 import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import Modal, { useModal } from "@/src/components/modals/modal";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
-import { SuccessfulPaymentModal } from "../modals/successfulPaymentModal";
+import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 
 const AddReservation = ({
   type,
@@ -52,8 +51,6 @@ const AddReservation = ({
     data: any;
     amount: number;
   } | null>(null);
-  const [paymentUrl, setPaymentUrl] = useState("");
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [dateTimeError, setDateTimeError] = useState<string | null>(null);
 
   const {
@@ -221,8 +218,9 @@ const AddReservation = ({
   const handlePayment = (data: any, amount: number) => {
     setPaymentData({ data, amount });
     setShowConfirmModal(true);
-    setPaymentUrl("");
   };
+
+  const paystackPopup = usePaystackPopup();
 
   const confirmPayment = () => {
     if (!paymentData) return;
@@ -236,11 +234,20 @@ const AddReservation = ({
       {
         onSuccess: (response) => {
           setShowConfirmModal(false);
-          const authorizationUrl =
-            response?.paymentInfo?.data?.authorization_url;
-          if (authorizationUrl) {
-            setPaymentUrl(authorizationUrl);
-            setShowSuccessModal(true);
+          const accessCode = response?.paymentInfo?.data?.access_code;
+          if (accessCode) {
+            paystackPopup(accessCode, {
+              onSuccess: () => {
+                updateReservationMutation.mutateAsync({
+                  id: paymentData.data._id,
+                  status: RESERVATION_STATUS.CONFIRMED,
+                });
+              },
+              onCancel: () => {
+                toast.error("Payment cancelled");
+                openModal();
+              },
+            });
           } else {
             toast.success("Payment initiated successfully");
             updateReservationMutation.mutateAsync({
@@ -272,7 +279,7 @@ const AddReservation = ({
               values={formik.values}
               setShowPreview={setShowPreview}
               type={type}
-              filterOption={filterOption}
+              filterOption={data}
               handlePay={handleCreateReservation}
               isLoading={
                 createReservationMutation.isPending ||
@@ -548,12 +555,6 @@ const AddReservation = ({
         onConfirm={confirmPayment}
         amount={paymentData?.amount}
         loading={payment.isPending}
-      />
-
-      <SuccessfulPaymentModal
-        isOpen={showSuccessModal}
-        onClose={() => setShowSuccessModal(false)}
-        paymentUrl={paymentUrl}
       />
     </>
   );
