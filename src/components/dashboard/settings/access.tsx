@@ -33,7 +33,7 @@ const validationSchema = Yup.object({
   role: Yup.string().oneOf(["STAFF", "ADMIN"]).required("Role is required"),
   password: Yup.string()
     .matches(
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_])[A-Za-z\d@$!%*?&]{8,64}$/,
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_#])[A-Za-z\d@$!%*?&_#]{8,64}$/,
       "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
     )
     .required("Password is required"),
