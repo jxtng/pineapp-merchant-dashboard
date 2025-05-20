@@ -278,7 +278,7 @@ function getRedirectUrl(type: string, staff_role?: string): string {
     return "/onBoarding";
   } else if (type === "merchant") {
     return "/merchant";
-  } else if (type === "staff" && staff_role === "admin") {
+  } else if (type === "staff" && staff_role?.toLowerCase() === "admin") {
     return "/admin";
   }
 

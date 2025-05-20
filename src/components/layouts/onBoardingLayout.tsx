@@ -79,13 +79,7 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
         className="absolute overflow-hidden right-[22%] lg:right-[25%] lg:top-0 -top-8 w-[100px] h-[100px] lg:w-auto lg:h-auto"
         src={bgPattern3}
       />
-      {logo && (
-        <Image
-          alt=""
-          className="mt-[1rem] lg:mt-[2.3rem] lg:w-auto h-[80px] w-[80px] lg:h-auto"
-          src={logo}
-        />
-      )}
+      {logo && <Image alt="" className="mt-20 w-auto h-auto" src={logo} />}
       <div className="flex mb-[5rem] px-[5%] flex-col w-full items-center h-full overflow-hidden lg:max-w-7xl">
         {children}
       </div>

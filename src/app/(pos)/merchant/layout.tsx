@@ -13,12 +13,11 @@ export default function MerchantLayout({
   const router = useRouter();
   const auth: any = useAtomValue(authAtom);
   const notificationShown = useRef(false);
-
   useEffect(() => {
     if (
       !auth ||
       !auth?.isAuthenticated ||
-      auth?.staff_role?.toLowerCase() !== "staff"
+      auth?.type?.toLowerCase() !== "merchant"
     ) {
       router.push("/sign-in");
       if (!notificationShown.current) {
@@ -33,7 +32,7 @@ export default function MerchantLayout({
   if (
     !auth ||
     !auth?.isAuthenticated ||
-    auth?.staff_role?.toLowerCase() !== "staff"
+    auth?.type?.toLowerCase() !== "merchant"
   ) {
     return null;
   }

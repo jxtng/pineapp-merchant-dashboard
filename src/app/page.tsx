@@ -15,13 +15,17 @@ import { notify } from "@/src/utils/function";
 export default function Home() {
   const router = useRouter();
   const [auth, setAuth] = useAtom(authAtom);
-
   const handlePosClick = () => {
-    const role = (auth as any)?.staff_role?.toLowerCase();
-    if (role === "admin") {
+    const type = (auth as any)?.type?.toLowerCase();
+    const staffRole = (auth as any)?.staff_role?.toLowerCase();
+
+    if (type === "merchant") {
+      router.push("/merchant");
+    } else if (staffRole === "admin") {
       router.push("/admin");
     } else {
-      router.push("/merchant");
+      notify("Unauthorized access", { type: "error" });
+      router.push("/");
     }
   };
 

@@ -80,7 +80,7 @@ function Profile({}: Props) {
                 <Field name="name">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-primary/[40%] bg-primary/[4%] text-gray text-sm "
+                      bg="border-primary/[40%] bg-primary/5 text-sm "
                       placeholder="John Doe"
                       type="text"
                       label="Full Name"
@@ -93,7 +93,7 @@ function Profile({}: Props) {
                 <Field name="email">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-primary/[40%] bg-primary/[4%] text-gray text-sm  "
+                      bg="border-primary/[40%] bg-primary/5 text-sm  "
                       placeholder="JohnDoe@johnDoe.doe"
                       type="email"
                       label="Email"
@@ -106,7 +106,7 @@ function Profile({}: Props) {
                 <Field name="address">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-primary/[40%] bg-primary/[4%] text-gray text-sm "
+                      bg="border-primary/[40%] bg-primary/5 text-sm "
                       placeholder="123 Street USA, Chicago"
                       type="text"
                       label="Address"
