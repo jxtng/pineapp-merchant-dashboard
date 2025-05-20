@@ -5,34 +5,35 @@ import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import { useState } from "react";
 
-import { notify, addCommasToNumber } from "@/src/utils/function";
-
+import { addCommasToNumber } from "@/src/utils/function";
 import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
 import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
 import { useGetWalletFundingHistory } from "@/src/hooks/dashboardQueries/usePayments";
 import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
-import { SuccessfulPaymentModal } from "@/src/components/modals/successfulPaymentModal";
 
 import Empty from "../Empty";
 import Spinner from "../spinner";
 import FundWalletModal from "../modals/fundWalletModal";
 import PurchaseHistoryCard from "../statCards/purchaseHistoryCard";
+import PaystackPop from "@paystack/inline-js";
 
 function FundWallet() {
   const payment = usePayment();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [amountToFund, setAmountToFund] = useState<number | null>(null);
-  const [paymentUrl, setPaymentUrl] = useState("");
 
   const { data: merchantDetails } = useGetMerchantDetails();
   const { data } = useGetAccountByReference(
     merchantDetails?.merchant?.account_reference
   );
 
-  const { data: fundWalletHistory, isLoading } = useGetWalletFundingHistory({
+  const {
+    data: fundWalletHistory,
+    isLoading,
+    refetch,
+  } = useGetWalletFundingHistory({
     page: 1,
     limit: 50,
   });
@@ -53,14 +54,34 @@ function FundWallet() {
       {
         onSuccess: (response) => {
           setShowConfirmModal(false);
-          const authorizationUrl =
-            response?.paymentInfo?.data?.authorization_url;
-          if (authorizationUrl) {
-            setPaymentUrl(authorizationUrl);
-            setShowSuccessModal(true);
+          const accessCode = response?.paymentInfo?.data?.access_code;
+          if (accessCode) {
+            toast.success("Payment popup will open. Complete your payment.");
+            const popup = new PaystackPop();
+            // @ts-expect-error: The types do not yet support callbacks as the second argument, but the runtime does
+            popup.resumeTransaction(accessCode, {
+              onSuccess: (transaction: { reference: string }) => {
+                toast.success(
+                  "Payment successful! Ref: " + transaction.reference
+                );
+                refetch();
+              },
+              onCancel: () => {
+                toast("Payment window closed.");
+                refetch();
+              },
+              onError: (error: { message?: string }) => {
+                toast.error(error?.message || "Payment failed");
+              },
+              onLoad: () => {
+                toast("Payment popup loaded.");
+              },
+            } as any);
+          } else {
+            toast.error("No access code received from payment initialization.");
           }
         },
-        onError: (error: any) => {
+        onError: (error) => {
           toast.error(error?.message || "Payment failed");
         },
       }
@@ -133,12 +154,6 @@ function FundWallet() {
         onConfirm={confirmPayment}
         amount={amountToFund || undefined}
         loading={payment.isPending}
-      />
-
-      <SuccessfulPaymentModal
-        isOpen={showSuccessModal}
-        onClose={() => setShowSuccessModal(false)}
-        paymentUrl={paymentUrl}
       />
     </article>
   );

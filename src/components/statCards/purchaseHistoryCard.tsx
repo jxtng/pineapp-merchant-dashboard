@@ -45,9 +45,15 @@ function PurchaseHistoryCard(props: Props) {
 
       <div>
         <p className="text-base font-normal text-neutral-800">
-          {new Date(props.date || "").toLocaleDateString()}
+          {new Date(props.date || "").toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "2-digit",
+          })}
         </p>
-        <p className="text-base font-normal text-neutral-800">{props.time}</p>
+        <p className="text-base font-normal text-neutral-800 text-right">
+          {props.time}
+        </p>
       </div>
     </div>
   );
