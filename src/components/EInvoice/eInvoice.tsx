@@ -78,15 +78,6 @@ const EInvoice = () => {
           ? "Average e-Receipt Value"
           : "Average Third Party Value",
     },
-    {
-      amount: invoiceSummary?.data?.summary?.stats?.completed || 0,
-      tag:
-        activeTab === "invoice"
-          ? "Completed e-Invoices"
-          : activeTab === "receipt"
-          ? "Completed e-Receipts"
-          : "Completed Third Party Invoices",
-    },
   ];
 
   const handleOpenDetails = (details: any) => {
