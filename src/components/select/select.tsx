@@ -82,11 +82,10 @@ const Select = ({
   // Handle button click to toggle options
   const handleClick = () => {
     setShowOptions((prev) => !prev);
-  };
-  // Handle option click
+  }; // Handle option click
   const handleOptionClick = (option: Record<string, any>) => {
     if (isMulti) {
-      // For multi-select, keep dropdown open and manage selectedItems
+      // For multi-select, manage selectedItems and close dropdown after selection
       const alreadySelected = selectedItems.some(
         (item) => item.value === option.value || item._id === option._id
       );
@@ -103,6 +102,8 @@ const Select = ({
       }
 
       setSelectedItems(newSelectedItems);
+      setShowOptions(false);
+
       if (onSelect) {
         onSelect(option);
       }

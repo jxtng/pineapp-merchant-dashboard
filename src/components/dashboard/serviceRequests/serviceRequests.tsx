@@ -388,14 +388,14 @@ function ServiceRequests() {
                 variant={currentView === "requests" ? "green" : "transparent"}
                 onClick={() => setCurrentView("requests")}
               >
-                Service Requests
+                Incoming Requests
               </PrimaryButton>
 
               <PrimaryButton
                 variant={currentView === "services" ? "green" : "transparent"}
                 onClick={() => setCurrentView("services")}
               >
-                Services
+                Our Service Options
               </PrimaryButton>
             </div>
           </div>
