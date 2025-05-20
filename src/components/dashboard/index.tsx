@@ -21,7 +21,8 @@ export default function DashboardContent() {
 
   return (
     <>
-      <div className="flex justify-between items-center mb-6">
+      {" "}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-6">
         <PrimaryButton variant="transparent" size="sm" width="w-fit">
           <Link
             href={
@@ -34,19 +35,25 @@ export default function DashboardContent() {
           </Link>
         </PrimaryButton>
 
-        <PrimaryButton size="sm" width="w-fit">
-          <Link
-            href={
-              window.location.pathname.includes("merchant")
-                ? "/merchant/order/new"
-                : "/admin/order/new"
-            }
-          >
-            Take New Order
-          </Link>
-        </PrimaryButton>
+        <div className="flex flex-wrap gap-2">
+          {window.location.pathname.includes("admin") && (
+            <PrimaryButton size="sm" width="w-fit" variant="transparent">
+              <Link href="/admin/products">Add Products</Link>
+            </PrimaryButton>
+          )}
+          <PrimaryButton size="sm" width="w-fit">
+            <Link
+              href={
+                window.location.pathname.includes("merchant")
+                  ? "/merchant/order/new"
+                  : "/admin/order/new"
+              }
+            >
+              Take New Order
+            </Link>
+          </PrimaryButton>
+        </div>
       </div>
-
       <article className="flex-col flex gap-3">
         <section className="flex gap-8 flex-wrap">
           {/* stat card view */}
