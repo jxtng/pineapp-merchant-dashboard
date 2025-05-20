@@ -1,4 +1,5 @@
 import { useState, ChangeEvent, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { PrimaryInput } from "../inputs/input";
 import useDebounce from "@/src/hooks/useDebounce";
 import { formatTimestamp, classNames } from "@/src/utils/function";
@@ -17,12 +18,21 @@ import {
 } from "@/src/hooks/dashboardQueries/invoiceQueries";
 
 const EInvoice = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const { isOpen, openModal, closeModal } = useModal();
   const [page, setPage] = useState(0);
   const [inputValue, setInputValue] = useState("");
+
+  const tabParam = searchParams.get("tab") as
+    | "invoice"
+    | "receipt"
+    | "third-party"
+    | null;
   const [activeTab, setActiveTab] = useState<
     "invoice" | "receipt" | "third-party"
-  >("invoice");
+  >(tabParam || "invoice");
+
   const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
   const [viewMode, setViewMode] = useState<"card" | "table">("card");
   // Get invoices with the appropriate type based on active tab
@@ -43,12 +53,43 @@ const EInvoice = () => {
       : activeTab === "receipt"
       ? "RECEIPT"
       : "THIRD_PARTY"
-  );
-
-  // Reset page when switching tabs
+  ); // Reset page when switching tabs
   useEffect(() => {
     setPage(0);
   }, [activeTab]);
+
+  // Sync with URL params on initial load and when URL changes
+  useEffect(() => {
+    if (tabParam && tabParam !== activeTab) {
+      setActiveTab(tabParam);
+    }
+  }, [tabParam, activeTab]);
+
+  // Listen for popstate events (browser back/forward navigation)
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get("tab") as
+        | "invoice"
+        | "receipt"
+        | "third-party"
+        | null;
+      if (tab && tab !== activeTab) {
+        setActiveTab(tab);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [activeTab]); // Update URL when tab changes
+  const handleTabChange = (tab: "invoice" | "receipt" | "third-party") => {
+    // Update state first to avoid flickering
+    setActiveTab(tab);
+    // Then update URL without refreshing the page
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", tab);
+    window.history.pushState({}, "", url);
+  };
 
   const stats = [
     {
@@ -238,7 +279,7 @@ const EInvoice = () => {
                   ? "bg-primary text-white font-semibold"
                   : "bg-transparent text-neutral-600 hover:bg-neutral-200/50"
               )}
-              onClick={() => setActiveTab("invoice")}
+              onClick={() => handleTabChange("invoice")}
             >
               <span className="flex items-center justify-center gap-2">
                 <svg
@@ -264,7 +305,7 @@ const EInvoice = () => {
                   ? "bg-primary text-white font-semibold"
                   : "bg-transparent text-neutral-600 hover:bg-neutral-200/50"
               )}
-              onClick={() => setActiveTab("receipt")}
+              onClick={() => handleTabChange("receipt")}
             >
               <span className="flex items-center justify-center gap-2">
                 <svg
@@ -290,7 +331,7 @@ const EInvoice = () => {
                   ? "bg-primary text-white font-semibold"
                   : "bg-transparent text-neutral-600 hover:bg-neutral-200/50"
               )}
-              onClick={() => setActiveTab("third-party")}
+              onClick={() => handleTabChange("third-party")}
             >
               <span className="flex items-center justify-center gap-2">
                 <svg
