@@ -12,12 +12,12 @@ import { useGetWalletFundingHistory } from "@/src/hooks/dashboardQueries/usePaym
 import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
+import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 
 import Empty from "../Empty";
 import Spinner from "../spinner";
 import FundWalletModal from "../modals/fundWalletModal";
 import PurchaseHistoryCard from "../statCards/purchaseHistoryCard";
-import PaystackPop from "@paystack/inline-js";
 
 function FundWallet() {
   const payment = usePayment();
@@ -38,6 +38,8 @@ function FundWallet() {
     limit: 50,
   });
 
+  const paystackPopup = usePaystackPopup();
+
   const handlePay = (amount: number) => {
     setAmountToFund(amount);
     setShowConfirmModal(true);
@@ -56,27 +58,14 @@ function FundWallet() {
           setShowConfirmModal(false);
           const accessCode = response?.paymentInfo?.data?.access_code;
           if (accessCode) {
-            toast.success("Payment popup will open. Complete your payment.");
-            const popup = new PaystackPop();
-            // @ts-expect-error: The types do not yet support callbacks as the second argument, but the runtime does
-            popup.resumeTransaction(accessCode, {
-              onSuccess: (transaction: { reference: string }) => {
-                toast.success(
-                  "Payment successful! Ref: " + transaction.reference
-                );
+            paystackPopup(accessCode, {
+              onSuccess: () => {
                 refetch();
               },
               onCancel: () => {
-                toast("Payment window closed.");
                 refetch();
               },
-              onError: (error: { message?: string }) => {
-                toast.error(error?.message || "Payment failed");
-              },
-              onLoad: () => {
-                toast("Payment popup loaded.");
-              },
-            } as any);
+            });
           } else {
             toast.error("No access code received from payment initialization.");
           }

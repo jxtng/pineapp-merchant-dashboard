@@ -15,12 +15,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
-import { SuccessfulPaymentModal } from "@/src/components/modals/successfulPaymentModal";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
+import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 
 export function PayPurchaseTax() {
-  const { data: merchantDetails, isLoading: isLoadingDetails } =
-    useGetMerchantDetails();
+  const {
+    data: merchantDetails,
+    isLoading: isLoadingDetails,
+    refetch,
+  } = useGetMerchantDetails();
   const [page, setPage] = useState(0);
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
@@ -36,15 +39,12 @@ export function PayPurchaseTax() {
   const payment = usePayment();
   const [selectedItem, setSelectedItem] = useState<any>(null);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [paymentUrl, setPaymentUrl] = useState("");
-  const [paymentInitiated, setPaymentInitiated] = useState(false);
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  const paystackPopup = usePaystackPopup();
 
   const handlePay = (item: any) => {
     setSelectedItem(item);
     setShowConfirmModal(true);
-    setPaymentInitiated(false);
-    setPaymentUrl("");
   };
 
   const confirmPayment = () => {
@@ -59,11 +59,16 @@ export function PayPurchaseTax() {
       {
         onSuccess: (response) => {
           setShowConfirmModal(false);
-          const authorizationUrl =
-            response?.paymentInfo?.data?.authorization_url;
-          if (authorizationUrl) {
-            setPaymentUrl(authorizationUrl);
-            setShowSuccessModal(true);
+          const accessCode = response?.paymentInfo?.data?.access_code;
+          if (accessCode) {
+            paystackPopup(accessCode, {
+              onSuccess: () => {
+                refetch();
+              },
+              onCancel: () => {
+                refetch();
+              },
+            });
           } else {
             toast.success("Payment initiated successfully");
           }
@@ -89,7 +94,7 @@ export function PayPurchaseTax() {
             onChange={(e: any) => setInputValue(e.target.value)}
           />
         </div>
-        <div className="w-full md:max-w-64">
+        {/* <div className="w-full md:max-w-64">
           <Select
             variant="plain"
             placeholder="Filter by"
@@ -102,7 +107,7 @@ export function PayPurchaseTax() {
             name="filter"
             buttonClasses="!py-3.5 "
           />
-        </div>
+        </div> */}
         <Link
           href="/merchant/wallet-and-payment/purchase-tax-history"
           className="text-primary underline underline-offset-1 hover:no-underline transition-colors"
@@ -139,12 +144,6 @@ export function PayPurchaseTax() {
         onConfirm={confirmPayment}
         amount={selectedItem?.amount}
         loading={payment.isPending}
-      />
-
-      <SuccessfulPaymentModal
-        isOpen={showSuccessModal}
-        onClose={() => setShowSuccessModal(false)}
-        paymentUrl={paymentUrl}
       />
     </div>
   );
