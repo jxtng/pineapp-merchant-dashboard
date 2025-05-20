@@ -89,6 +89,7 @@ export const MenuCard = ({
   };
 
   const handleCategoriesChange = (category: any) => {
+    // If the category is already in selectedCategories, don't add it again
     let newData: any[] = selectedCategories;
     if (!newData.some((cat) => cat._id === category._id)) {
       newData = [...newData, category];
@@ -142,7 +143,6 @@ export const MenuCard = ({
         defaultIcon={uploadImageIcon}
         onBase64Change={handleBase64Change}
       />
-
       <PrimaryInput
         name="name"
         placeholder="Product name"
@@ -168,30 +168,34 @@ export const MenuCard = ({
             ? (formik.errors.description as string)
             : ""
         }
-      />
-
+      />{" "}
       <Select
         options={
           categories?.data?.categories?.map((item: any) => ({
             ...item,
             label: item.name,
+            value: item._id,
           })) || []
         }
-        onSelect={(option: { label: string; value: string }) => {
-          handleCategoriesChange(option);
+        onSelect={(option: any) => {
+          if (option.action === "remove") {
+            handleRemove(option.item);
+          } else {
+            handleCategoriesChange(option);
+          }
         }}
         variant="coloured"
         value={formik.values.category}
         label="Product Category"
         placeholder="Select product category"
         name="category"
+        isMulti={true}
         error={
           formik.touched.category && formik.errors.category
             ? formik.errors.category
             : ""
         }
       />
-
       <PrimaryInput
         name="inventory"
         placeholder="Enter stock quantity"
@@ -206,7 +210,6 @@ export const MenuCard = ({
             : ""
         }
       />
-
       <PrimaryInput
         name="cost_price"
         placeholder="NGN 300 per unit"
@@ -221,7 +224,6 @@ export const MenuCard = ({
             : ""
         }
       />
-
       <PrimaryInput
         name="price"
         placeholder="NGN 300 per unit"
@@ -236,7 +238,6 @@ export const MenuCard = ({
             : ""
         }
       />
-
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button
           type="button"
@@ -276,7 +277,6 @@ export const MenuCartegoryCard = () => {
   const { newProductCategory } = useProductQuesries();
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const { data } = useGetUniversalCategories();
-  console.log({ data });
 
   const formik = useFormik({
     initialValues: {
@@ -297,6 +297,7 @@ export const MenuCartegoryCard = () => {
       }}
       className="flex flex-col gap-2"
     >
+      {" "}
       <Select
         options={data?.categories?.map(
           (item: { name: string; _id: string }) => ({
@@ -308,7 +309,7 @@ export const MenuCartegoryCard = () => {
           formik.setFieldValue("tax_category_id", option.value);
         }}
         name="tax_category_id"
-        placeholder="Product name"
+        placeholder="Select category name"
         label="Category Name"
         value={formik.values.tax_category_id}
         searchable
@@ -317,8 +318,8 @@ export const MenuCartegoryCard = () => {
             ? formik.errors.tax_category_id
             : ""
         }
+        variant="coloured"
       />
-
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button
           type="button"

@@ -20,6 +20,7 @@ type selectProp = {
   [anyOtherProp: string]: any;
   buttonClasses?: string;
   searchPlaceholder?: string;
+  isMulti?: boolean;
 };
 
 const Select = ({
@@ -39,6 +40,7 @@ const Select = ({
   isLoading,
   buttonClasses,
   searchPlaceholder,
+  isMulti = false,
   ...props
 }: selectProp) => {
   const divRef = useRef<HTMLDivElement | null>(null);
@@ -47,12 +49,28 @@ const Select = ({
   const [showOptions, setShowOptions] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState(options);
+  const [selectedItems, setSelectedItems] = useState<Record<string, any>[]>([]);
 
-  // Get the selected option's label
-  const selectedOption = options?.find(
-    (option) => option.value === value || option.label === value
-  );
-  const selected = selectedOption?.label || value;
+  // For multi-select, handle array of values
+  useEffect(() => {
+    if (isMulti && Array.isArray(value)) {
+      const selectedOptions =
+        options?.filter(
+          (option) =>
+            value.includes(option.value) ||
+            value.includes(option._id) ||
+            (typeof option === "object" &&
+              value.some((v: any) => v === option._id || v._id === option._id))
+        ) || [];
+      setSelectedItems(selectedOptions);
+    }
+  }, [value, options, isMulti]);
+  // Get the selected option's label for single select
+  const selectedOption =
+    !isMulti &&
+    options?.find((option) => option.value === value || option.label === value);
+  const selected =
+    !isMulti && selectedOption ? selectedOption.label || value : "";
 
   // Handle click outside dropdown
   useOnClickOutside(dropdownRef, (event) => {
@@ -65,12 +83,35 @@ const Select = ({
   const handleClick = () => {
     setShowOptions((prev) => !prev);
   };
-
   // Handle option click
   const handleOptionClick = (option: Record<string, any>) => {
-    setShowOptions(false);
-    if (onSelect) {
-      onSelect(option);
+    if (isMulti) {
+      // For multi-select, keep dropdown open and manage selectedItems
+      const alreadySelected = selectedItems.some(
+        (item) => item.value === option.value || item._id === option._id
+      );
+
+      let newSelectedItems;
+      if (alreadySelected) {
+        // Remove if already selected
+        newSelectedItems = selectedItems.filter(
+          (item) => item.value !== option.value && item._id !== option._id
+        );
+      } else {
+        // Add if not already selected
+        newSelectedItems = [...selectedItems, option];
+      }
+
+      setSelectedItems(newSelectedItems);
+      if (onSelect) {
+        onSelect(option);
+      }
+    } else {
+      // For single select, close dropdown and select the option
+      setShowOptions(false);
+      if (onSelect) {
+        onSelect(option);
+      }
     }
   };
 
@@ -104,8 +145,7 @@ const Select = ({
         >
           {label} {props.required && <sup className="text-[#DD2E44]">*</sup>}
         </small>
-      )}
-
+      )}{" "}
       {/* Select button */}
       <button
         className={classNames(
@@ -113,7 +153,7 @@ const Select = ({
           variant === "coloured"
             ? "bg-green/[0%] border-primary/10 py-2.5"
             : "border-primary py-2.5",
-          selected
+          selected || selectedItems.length > 0
             ? "text-neutral-800"
             : variant === "coloured"
             ? "text-gray"
@@ -127,7 +167,17 @@ const Select = ({
       >
         {props?.icon && <Image src={filterIcon} alt="filter" />}
 
-        <span>{selected || placeholder || `Select ${name}`}</span>
+        {isMulti ? (
+          selectedItems.length === 0 ? (
+            <span>{placeholder || `Select ${name}`}</span>
+          ) : (
+            <span className="sr-only">
+              {selectedItems.length} items selected
+            </span>
+          )
+        ) : (
+          <span>{selected || placeholder || `Select ${name}`}</span>
+        )}
 
         <RxCaretDown
           className={classNames(
@@ -137,9 +187,41 @@ const Select = ({
           )}
         />
       </button>
-
+      {/* Display selected items as tags for multi-select */}
+      {isMulti && selectedItems.length > 0 && (
+        <div className="flex flex-wrap gap-2 mt-2">
+          {selectedItems.map((item, index) => (
+            <div
+              key={index}
+              className="flex items-center gap-1 px-2 py-1 rounded-md bg-primary/10 text-neutral-800"
+            >
+              <span>{item.label || item.name}</span>
+              <button
+                type="button"
+                className="ml-1 text-neutral-800 hover:text-primary"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const newSelectedItems = selectedItems.filter(
+                    (_, i) => i !== index
+                  );
+                  setSelectedItems(newSelectedItems);
+                  // Notify parent component about the removal
+                  if (onSelect) {
+                    onSelect({
+                      action: "remove",
+                      item,
+                      selectedItems: newSelectedItems,
+                    });
+                  }
+                }}
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
       {props?.error && <small className="text-[#DD2E44]">{props?.error}</small>}
-
       {/* Options dropdown */}
       {showOptions && (
         <div
