@@ -4,10 +4,11 @@ import { APIEndpoints } from "@/src/api/endpoints";
 
 interface PaymentPayload {
   amount: number;
-  type: "ORDER" | "FUND_WALLET" | "TAX" | "RESERVATION";
+  type: "ORDER" | "FUND_WALLET" | "TAX" | "RESERVATION" | "SERVICE_REQUEST";
   order_id?: string;
   reservation_id?: string;
   tax_id?: string;
+  service_request_id?: string;
 }
 
 const VALID_PAYMENT_TYPES = [
@@ -15,6 +16,7 @@ const VALID_PAYMENT_TYPES = [
   "FUND_WALLET",
   "TAX",
   "RESERVATION",
+  "SERVICE_REQUEST",
 ] as const;
 
 export const usePayment = () => {
@@ -34,6 +36,11 @@ export const usePayment = () => {
       }
       if (payload.type === "TAX" && !payload.tax_id) {
         throw new Error("Tax ID is required for tax payments");
+      }
+      if (payload.type === "SERVICE_REQUEST" && !payload.service_request_id) {
+        throw new Error(
+          "Service Request ID is required for service request payments"
+        );
       }
 
       try {

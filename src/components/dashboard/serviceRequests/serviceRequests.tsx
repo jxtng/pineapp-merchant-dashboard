@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useSetAtom } from "jotai";
-import { FaPen, FaCreditCard } from "react-icons/fa";
+import { FaPen, FaEye, FaMoneyBillWave } from "react-icons/fa";
 import { HiTrash } from "react-icons/hi2";
 
 import { ServiceRequestsLayout } from "@/src/components/layouts/serviceRequestsLayout";
@@ -15,15 +15,16 @@ import Empty from "../../Empty";
 import { ServiceCategoryForm } from "./serviceCategoryForm";
 import { NewServiceItemForm } from "./newServiceItemForm";
 import SidebarOptions from "../../layouts/sidebarOptions";
-import { SuccessfulPaymentModal } from "../../modals/successfulPaymentModal";
 import useServiceQueries, {
   useServiceRequests,
 } from "@/src/hooks/dashboardQueries/serviceQueries";
 import { PrimaryButton } from "../../button/button";
-import { notify } from "@/src/utils/function";
 import Spinner from "../../spinner";
 import ServiceRequestDetailsModal from "./serviceRequestDetailsModal";
-import { FaEye } from "react-icons/fa";
+import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
+import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
+import { usePayment } from "@/src/hooks/usePayment";
+import toast from "react-hot-toast";
 
 function ServiceRequests() {
   const router = useRouter();
@@ -153,10 +154,50 @@ function ServiceRequests() {
     setOpenSidebar(true);
   };
 
+  const paystackPopup = usePaystackPopup();
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [selectedRequest, setSelectedRequest] = useState<any>(null);
+  const payment = usePayment();
+
   // Handle making a payment for a service
-  const handleMakePayment = (serviceId: string) => {
-    setPaymentServiceId(serviceId);
-    setShowPaymentModal(true);
+  const handleMakePayment = (request: any) => {
+    setSelectedRequest(request);
+    setShowConfirmModal(true);
+  };
+
+  const confirmPayment = () => {
+    if (!selectedRequest) return;
+    payment.mutate(
+      {
+        amount: selectedRequest.total,
+        type: "SERVICE_REQUEST",
+        service_request_id: selectedRequest._id,
+      },
+      {
+        onSuccess: (response) => {
+          setShowConfirmModal(false);
+          const accessCode = response?.paymentInfo?.data?.access_code;
+          if (accessCode) {
+            paystackPopup(accessCode, {
+              onSuccess: () => {
+                serviceRequestsQuery.refetch();
+                toast.success("Payment successful");
+              },
+              onCancel: () => {
+                serviceRequestsQuery.refetch();
+                toast.error("Payment cancelled");
+              },
+            });
+          } else {
+            serviceRequestsQuery.refetch();
+          }
+        },
+        onError: (error: any) => {
+          setShowConfirmModal(false);
+          toast.error("Payment failed");
+        },
+      }
+    );
   };
 
   // Handle deleting a service
@@ -348,6 +389,15 @@ function ServiceRequests() {
               icon: <FaEye className="text-blue-500" />,
               onClick: () => handleViewRequestDetails(row),
             },
+            ...(row.payment_status === "PENDING"
+              ? [
+                  {
+                    label: "Make Payment",
+                    icon: <FaMoneyBillWave className="text-green-500" />,
+                    onClick: () => handleMakePayment(row),
+                  },
+                ]
+              : []),
             {
               label: "Delete Request",
               icon: <HiTrash className="text-red-500" />,
@@ -459,17 +509,13 @@ function ServiceRequests() {
       >
         {sidebarContent}
       </SidebarOptions>
-      {/* Payment modal */}{" "}
-      <SuccessfulPaymentModal
-        isOpen={showPaymentModal}
-        onClose={() => {
-          setShowPaymentModal(false);
-        }}
-        paymentUrl={`https://payment.example.com/service-payment/${Math.random()
-          .toString(36)
-          .substring(2, 15)}`}
-        message="Please complete the payment for this service request."
-        successMessage="After completing your payment, please return to this page and refresh to see your updated payment status."
+      {/* Payment modal */}
+      <PaymentConfirmationModal
+        isOpen={showConfirmModal}
+        onClose={() => setShowConfirmModal(false)}
+        onConfirm={confirmPayment}
+        amount={selectedRequest?.total}
+        loading={payment.isPending}
       />
       {/* Service Request Details Modal */}
       <ServiceRequestDetailsModal
