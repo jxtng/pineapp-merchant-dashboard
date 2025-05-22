@@ -8,7 +8,7 @@ interface PaymentPayload {
   order_id?: string;
   reservation_id?: string;
   tax_id?: string;
-  service_request_id?: string;
+  request_id?: string;
 }
 
 const VALID_PAYMENT_TYPES = [
@@ -37,7 +37,7 @@ export const usePayment = () => {
       if (payload.type === "TAX" && !payload.tax_id) {
         throw new Error("Tax ID is required for tax payments");
       }
-      if (payload.type === "SERVICE_REQUEST" && !payload.service_request_id) {
+      if (payload.type === "SERVICE_REQUEST" && !payload.request_id) {
         throw new Error(
           "Service Request ID is required for service request payments"
         );

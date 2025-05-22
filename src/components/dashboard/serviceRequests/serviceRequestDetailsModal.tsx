@@ -20,6 +20,9 @@ const ServiceRequestDetailsModal: React.FC<ServiceRequestDetailsModalProps> = ({
   // Determine status color
   const getStatusColor = (status: string) => {
     switch (status?.toUpperCase()) {
+      case "CONFIRMED":
+      case "PAID":
+        return "text-primary";
       case "COMPLETED":
         return "text-green-600";
       case "PENDING":

@@ -171,7 +171,7 @@ function ServiceRequests() {
       {
         amount: selectedRequest.total,
         type: "SERVICE_REQUEST",
-        service_request_id: selectedRequest._id,
+        request_id: selectedRequest._id,
       },
       {
         onSuccess: (response) => {
@@ -365,12 +365,15 @@ function ServiceRequests() {
       Cell: (row: any) => {
         const status = row.status || "PENDING";
         let statusColor = "text-yellow-600";
-        if (status === "COMPLETED") statusColor = "text-primary";
+        if (
+          status === "COMPLETED" ||
+          status === "PAID" ||
+          status === "CONFIRMED"
+        )
+          statusColor = "text-primary";
         if (status === "CANCELLED") statusColor = "text-red-500";
 
-        return (
-          <p className={`capitalize ${statusColor}`}>{status.toLowerCase()}</p>
-        );
+        return <p className={statusColor}>{status}</p>;
       },
     },
     {
