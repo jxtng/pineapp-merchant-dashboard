@@ -4,11 +4,7 @@ import Link from "next/link";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import { useState } from "react";
-
-import {
-  addCommasToNumber,
-  calculateServiceCharge,
-} from "@/src/utils/function";
+import { addCommasToNumber } from "@/src/utils/function";
 import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
 import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
 import { useGetWalletFundingHistory } from "@/src/hooks/dashboardQueries/usePayments";
@@ -16,7 +12,6 @@ import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
 import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
-
 import Empty from "../Empty";
 import Spinner from "../spinner";
 import FundWalletModal from "../modals/fundWalletModal";
@@ -44,9 +39,7 @@ function FundWallet() {
   const paystackPopup = usePaystackPopup();
 
   const handlePay = (amount: number) => {
-    const serviceCharge = calculateServiceCharge(amount);
-    const totalWithServiceCharge = amount + serviceCharge;
-    setAmountToFund(totalWithServiceCharge);
+    setAmountToFund(amount);
     setShowConfirmModal(true);
   };
 

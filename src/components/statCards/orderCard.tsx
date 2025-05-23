@@ -27,7 +27,8 @@ import { FaClipboardList } from "react-icons/fa";
 import { FaTruckMoving } from "react-icons/fa6";
 import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 import { TbTruckDelivery } from "react-icons/tb";
-import ServiceChargeTooltip from "../ServiceChargeTooltip";
+import { FiInfo } from "react-icons/fi";
+import { Tooltip } from "@mui/material";
 
 type OrderItems = {
   item: string;
@@ -577,9 +578,6 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   const [isTakeout, setIsTakeout] = useState(false);
   const [isThirdParty, setIsThirdParty] = useState(false);
 
-  const tax = subtotal * 0.05;
-  const serviceCharge = calculateServiceCharge(subtotal, isThirdParty);
-  const total = subtotal + tax + serviceCharge;
   const { createOrder } = useOrderQueries();
 
   const addOrder = () => {
@@ -603,10 +601,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
       customer_name: customerName.trim(),
       items: items,
       sub_total: subtotal,
-      tax: tax,
       discount: 0,
-      tax_percent: 5,
-      total: total,
       tableId: tableId.trim(),
       customer_notes: customerNotes.trim(),
       internal_notes: internalNotes.trim(),
@@ -669,23 +664,22 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
                   ₦{subtotal.toLocaleString()}
                 </span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">Tax (5%)</span>
-                <span className="font-medium">₦{tax.toLocaleString()}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <ServiceChargeTooltip>
-                  <span className="text-sm text-gray-500 whitespace-nowrap">
-                    Service Charge
-                  </span>
-                </ServiceChargeTooltip>
-                <span className="font-medium">
-                  ₦{serviceCharge.toLocaleString()}
-                </span>
-              </div>
               <div className="flex justify-between items-center pt-2 border-t">
-                <span className="font-medium">Total</span>
-                <span className="font-semibold">₦{total.toLocaleString()}</span>
+                <div className="flex items-center gap-2">
+                  <span className="font-medium">Total</span>
+                  <Tooltip
+                    title="Tax and service fee will be added when processing payment"
+                    arrow
+                    placement="top"
+                  >
+                    <span className="cursor-help">
+                      <FiInfo className="text-gray-400 hover:text-gray-600" />
+                    </span>
+                  </Tooltip>
+                </div>
+                <span className="font-semibold">
+                  ₦{subtotal.toLocaleString()}
+                </span>
               </div>
             </div>
           </div>
@@ -917,11 +911,9 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
                 <span>₦{orderItems.tax.toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center">
-                <ServiceChargeTooltip>
-                  <span className="text-gray-600 whitespace-nowrap">
-                    Service Charge
-                  </span>
-                </ServiceChargeTooltip>
+                <span className="text-gray-600 whitespace-nowrap">
+                  Service Charge
+                </span>
                 <span>₦{serviceCharge.toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center pt-2 border-t font-semibold">

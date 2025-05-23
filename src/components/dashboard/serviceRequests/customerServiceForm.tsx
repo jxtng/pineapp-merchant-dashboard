@@ -115,7 +115,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
     },
   });
 
-  // Calculate total cost and service fee
+  // Calculate total cost
   const totalCost = React.useMemo(() => {
     let subtotal = packageOption.price * (formik.values.quantity || 1);
 
@@ -123,13 +123,8 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
       subtotal += service.price * service.quantity;
     });
 
-    const serviceFee = calculateServiceCharge(subtotal);
-    const total = subtotal + serviceFee;
-
     return {
       subtotal,
-      serviceFee,
-      total,
     };
   }, [packageOption.price, formik.values.quantity, additionalServices]);
 
@@ -504,16 +499,11 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
             </>
           )}
 
-          <div className="flex justify-between py-2 border-b">
-            <span>Subtotal</span>
-            <span>₦{totalCost.subtotal.toLocaleString()}</span>
-          </div>
-
-          <div className="flex justify-between py-2 border-b">
+          <div className="flex justify-between py-2 font-bold text-lg">
             <div className="flex items-center gap-2">
-              <span>Service Fee</span>
+              <span>Total</span>
               <Tooltip
-                title="Service fee is calculated based on the subtotal amount"
+                title="Tax and service fee will be added when processing payment"
                 arrow
                 placement="top"
               >
@@ -522,12 +512,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
                 </span>
               </Tooltip>
             </div>
-            <span>₦{totalCost.serviceFee.toLocaleString()}</span>
-          </div>
-
-          <div className="flex justify-between py-2 font-bold text-lg">
-            <span>Total</span>
-            <span>₦{totalCost.total.toLocaleString()}</span>
+            <span>₦{totalCost.subtotal.toLocaleString()}</span>
           </div>
         </div>
       </div>

@@ -29,7 +29,7 @@ export const PaymentConfirmationModal: React.FC<
           <div className="flex items-center gap-2">
             <span className="text-gray-600 text-sm">Total Amount</span>
             <Tooltip
-              title="This amount includes all applicable charges from when the order was created"
+              title="A service fee will be added when processing payment"
               arrow
               placement="top"
             >

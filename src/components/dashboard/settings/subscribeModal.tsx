@@ -20,6 +20,7 @@ export default function SubscribeModal({
     <div className="fixed inset-0 bg-neutral-800 bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white w-[90%] max-w-md rounded-lg p-6 shadow-lg relative text-center">
         <button
+          title="Close"
           className="absolute top-4 right-4 text-primary bg-gray-100 hover:bg-gray-200 rounded-full p-2 shadow"
           onClick={onClose}
         >

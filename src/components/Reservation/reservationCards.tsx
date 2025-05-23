@@ -10,7 +10,8 @@ import {
   calculateServiceCharge,
 } from "@/src/utils/function";
 import { format } from "date-fns";
-import ServiceChargeTooltip from "../ServiceChargeTooltip";
+import { FiInfo } from "react-icons/fi";
+import { Tooltip } from "@mui/material";
 
 export const ReservationCategoryCards = ({
   data,
@@ -147,9 +148,6 @@ export const ReservationPreview = ({
   const subTotal = tableOrRoomDetails?.price
     ? tableOrRoomDetails?.price * duration
     : 1000;
-  const tax = subTotal * 0.05;
-  const serviceCharge = calculateServiceCharge(subTotal);
-  const total = subTotal + tax + serviceCharge; // Include service charge in total
 
   return (
     <div className="flex flex-col gap-5 px-4 divide-y">
@@ -234,21 +232,20 @@ export const ReservationPreview = ({
           <span className="text-gray-600">Subtotal</span>
           <span>₦{addCommasToNumber(subTotal)}</span>
         </div>
-        <div className="flex justify-between items-center">
-          <span className="text-gray-600">Tax (5%)</span>
-          <span>₦{addCommasToNumber(tax)}</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <ServiceChargeTooltip>
-            <span className="text-gray-600 whitespace-nowrap">
-              Service Charge
-            </span>
-          </ServiceChargeTooltip>
-          <span>₦{addCommasToNumber(serviceCharge)}</span>
-        </div>
         <div className="flex justify-between items-center pt-2 border-t">
-          <span className="font-semibold">Total</span>
-          <span className="font-semibold">₦{addCommasToNumber(total)}</span>
+          <div className="flex items-center gap-2">
+            <span className="font-semibold">Total</span>
+            <Tooltip
+              title="Tax and service fee will be added when processing payment"
+              arrow
+              placement="top"
+            >
+              <span className="cursor-help">
+                <FiInfo className="text-gray-400 hover:text-gray-600" />
+              </span>
+            </Tooltip>
+          </div>
+          <span className="font-semibold">₦{addCommasToNumber(subTotal)}</span>
         </div>
       </div>
 
@@ -261,7 +258,7 @@ export const ReservationPreview = ({
         </button>
         <PrimaryButton
           disabled={isLoading}
-          onClick={() => handlePay("CARD", total)}
+          onClick={() => handlePay("CARD", subTotal)}
         >
           {isLoading ? <Spinner /> : "Proceed to Payment"}
         </PrimaryButton>

@@ -6,7 +6,6 @@ import {
   formatIsoDate,
   calculateServiceCharge,
 } from "@/src/utils/function";
-import ServiceChargeTooltip from "../../ServiceChargeTooltip";
 
 interface ServiceRequestDetailsModalProps {
   isOpen: boolean;
@@ -152,16 +151,6 @@ const ServiceRequestDetailsModal: React.FC<ServiceRequestDetailsModalProps> = ({
               <span className="text-gray-600">Purchase Tax</span>
               <span className="font-medium">
                 ₦{requestData.purchase_tax.toLocaleString()}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <ServiceChargeTooltip>
-                <span className="text-gray-600 whitespace-nowrap">
-                  Service Charge
-                </span>
-              </ServiceChargeTooltip>
-              <span className="font-medium">
-                ₦{calculateServiceCharge(requestData.total).toLocaleString()}
               </span>
             </div>
             <div className="flex justify-between pt-2 border-t">
