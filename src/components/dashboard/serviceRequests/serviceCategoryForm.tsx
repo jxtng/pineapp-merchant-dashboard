@@ -85,6 +85,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
   useEffect(() => {
     // Update formik value when base64Image changes
     formik.setFieldValue("icon", base64Image);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base64Image]);
 
   // Add a new option to the category

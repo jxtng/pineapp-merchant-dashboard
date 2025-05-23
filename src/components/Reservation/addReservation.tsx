@@ -1,3 +1,4 @@
+"use client";
 import { useState, useEffect } from "react";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import Select from "@/src/components/select/select";

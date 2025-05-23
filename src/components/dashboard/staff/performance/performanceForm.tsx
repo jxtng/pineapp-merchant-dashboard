@@ -87,6 +87,7 @@ const PerformanceForm: React.FC<{
     if (!currentStaff) return;
 
     formik.setFieldValue("staff_id", currentStaff?.staff_id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentStaff]);
 
   const summaryRating =

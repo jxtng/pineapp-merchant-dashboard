@@ -27,6 +27,7 @@ function Notifications() {
 
   useEffect(() => {
     setCurrentPage("Notifications");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const filteredNotifications = Array.isArray(notifications)

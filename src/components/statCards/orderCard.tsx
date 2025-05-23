@@ -1,3 +1,4 @@
+"use client";
 import { PrimaryInput } from "../inputs/input";
 import useInventoryQueries from "@/src/hooks/dashboardQueries/inventoryQueries";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";

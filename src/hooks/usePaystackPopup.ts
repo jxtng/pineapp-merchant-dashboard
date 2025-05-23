@@ -1,5 +1,5 @@
-import PaystackPop from "@paystack/inline-js";
 import { toast } from "react-hot-toast";
+import { useEffect, useRef } from "react";
 
 export type PaystackPopupOptions = {
   onSuccess?: (transaction: { reference: string }) => void;
@@ -9,14 +9,29 @@ export type PaystackPopupOptions = {
 };
 
 export function usePaystackPopup() {
+  const paystackRef = useRef<any>(null);
+
+  useEffect(() => {
+    // Only initialize Paystack on the client side
+    if (typeof window !== "undefined") {
+      import("@paystack/inline-js").then((PaystackPop) => {
+        paystackRef.current = new PaystackPop.default();
+      });
+    }
+  }, []);
+
   return (accessCode: string, options?: PaystackPopupOptions) => {
     if (!accessCode) {
       toast.error("No access code provided for payment.");
       return;
     }
-    const popup = new PaystackPop();
-    // @ts-expect-error: The types do not yet support callbacks as the second argument, but the runtime does
-    popup.resumeTransaction(accessCode, {
+
+    if (!paystackRef.current) {
+      toast.error("Payment system not initialized.");
+      return;
+    }
+
+    paystackRef.current.resumeTransaction(accessCode, {
       onSuccess: (transaction: { reference: string }) => {
         toast.success("Payment successful! Ref: " + transaction.reference);
         options?.onSuccess?.(transaction);
@@ -33,6 +48,6 @@ export function usePaystackPopup() {
         toast("Payment popup loaded.");
         options?.onLoad?.();
       },
-    } as any);
+    });
   };
 }

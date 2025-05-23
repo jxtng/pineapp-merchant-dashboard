@@ -24,11 +24,20 @@ interface KPIsSectionProps {
 const renderGraph = (graphType: string, kpiData: KPIItem) => {
   switch (graphType) {
     case "lineGraph":
-      return <LineGraph current={kpiData.current} projected={kpiData.projected || ""} />;
+      return (
+        <LineGraph
+          current={kpiData.current}
+          projected={kpiData.projected || ""}
+        />
+      );
     case "barGraph":
-      return <BarGraph current={kpiData.current} target={kpiData.target || ""} />;
+      return (
+        <BarGraph current={kpiData.current} target={kpiData.target || ""} />
+      );
     case "pieChart":
-      return <PieChart current={kpiData.current} target={kpiData.target || ""} />;
+      return (
+        <PieChart current={kpiData.current} target={kpiData.target || ""} />
+      );
     default:
       return <div>No Graph Available</div>;
   }
@@ -104,6 +113,7 @@ const KPIsSection: React.FC<KPIsSectionProps> = ({ validId }) => {
     };
 
     fetchKpis();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [validId, kpis]);
 
   if (loading) {
