@@ -150,10 +150,10 @@ const Select = ({
       {/* Select button */}
       <button
         className={classNames(
-          "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light min-h-12 lg:min-h-14",
+          "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light py-2.5",
           variant === "coloured"
-            ? "bg-green/[0%] border-primary/10 py-2.5"
-            : "border-primary py-2.5",
+            ? "bg-green/[0%] border-primary/10"
+            : "border-primary",
           selected || selectedItems.length > 0
             ? "text-neutral-800"
             : variant === "coloured"

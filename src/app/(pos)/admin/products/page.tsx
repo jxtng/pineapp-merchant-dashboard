@@ -14,10 +14,12 @@ import { FaPen, FaTrash } from "react-icons/fa";
 function Menu() {
   const [filterOption, setFilterOption] = useState("all");
   const [searchKeyword, setSearchKeyword] = useState("");
+  const [stockFilter, setStockFilter] = useState("all");
   const { allProducts, deleteProduct } = useProductQuesries();
   const [isOpen, setIsopen] = useState(false);
   const [selected, setSelected] = useState<any | null>(null);
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
+
   const filteredOrderCards = allProducts?.data?.products?.filter(
     (list: any) => {
       const matchesStatus =
@@ -29,14 +31,19 @@ function Menu() {
 
       const matchesSearch =
         list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-        // list?.category?.filter(
-        //   (item: any) => item.name.includes(searchKeyword.toLowerCase()) && item
-        // ) ||
         list?.order?.some((item: any) =>
           item.item.toLowerCase().includes(searchKeyword.toLowerCase())
         );
 
-      return matchesStatus && matchesSearch;
+      const matchesStock =
+        stockFilter === "all" ||
+        (stockFilter === "in_stock" && list.inventory > 10) ||
+        (stockFilter === "low_stock" &&
+          list.inventory <= 10 &&
+          list.inventory > 0) ||
+        (stockFilter === "out_of_stock" && list.inventory === 0);
+
+      return matchesStatus && matchesSearch && matchesStock;
     }
   );
 
@@ -155,6 +162,7 @@ function Menu() {
         newMenu={true}
         setFilterOption={setFilterOption}
         setSearchKeyword={setSearchKeyword}
+        setStockFilter={setStockFilter}
         filterOption={filterOption}
         selected={selected}
         setSelected={setSelected}

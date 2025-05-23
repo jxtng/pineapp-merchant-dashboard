@@ -6,10 +6,12 @@ import { ReactNode, useState, useCallback, useEffect } from "react";
 import { PrimaryButton } from "../button/button";
 import { MenuCard, MenuCartegoryCard } from "../updateCards.tsx/menuCards";
 import SidebarOptions from "./sidebarOptions";
+import Select from "../select/select";
 
 type HeaderProps = {
   setFilterOption: (option: string) => void;
   setSearchKeyword: (keyword: string) => void;
+  setStockFilter?: (filter: string) => void;
   children: ReactNode;
   filterOption: string;
   newMenu?: boolean;
@@ -20,6 +22,7 @@ type HeaderProps = {
 export const MenuLayout: React.FC<HeaderProps> = ({
   setFilterOption,
   setSearchKeyword,
+  setStockFilter,
   children,
   filterOption,
   newMenu,
@@ -106,20 +109,9 @@ export const MenuLayout: React.FC<HeaderProps> = ({
             >
               +
             </button>
-          </div>
-        </div>
 
-        <div className="flex w-full items-center justify-between gap-3 flex-wrap">
-          <input
-            placeholder="Search for a product..."
-            type="search"
-            className="h-[52px] flex-1 lg:flex-initial lg:w-[450px] p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
-            onChange={(e) => setSearchKeyword(e.target.value)}
-          />
-
-          <div className="flex gap-3">
             {newMenu && (
-              <>
+              <div className="flex gap-3 ml-auto">
                 <PrimaryButton size="sm" width="w-fit" variant="transparent">
                   <Link href="/admin/service-requests">Service Request</Link>
                 </PrimaryButton>
@@ -131,8 +123,39 @@ export const MenuLayout: React.FC<HeaderProps> = ({
                 >
                   Add New Product Item
                 </PrimaryButton>
-              </>
+              </div>
             )}
+          </div>
+        </div>
+
+        <div className="flex w-full items-center gap-3">
+          <div className="flex w-full gap-2 lg:gap-4">
+            <input
+              placeholder="Search for a product..."
+              type="search"
+              className="w-full p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
+              onChange={(e) => setSearchKeyword(e.target.value)}
+            />
+          </div>
+
+          <div className="flex whitespace-nowrap flex-row gap-3">
+            <div className="w-full lg:w-fit">
+              <Select
+                variant="plain"
+                placeholder="Filter"
+                options={[
+                  { label: "All Stock", value: "all" },
+                  { label: "In Stock", value: "in_stock" },
+                  { label: "Low Stock", value: "low_stock" },
+                  { label: "Out of Stock", value: "out_of_stock" },
+                ]}
+                name="stockFilter"
+                buttonClasses="min-w-[175px]"
+                onSelect={(option: { label: string; value: string }) => {
+                  setStockFilter?.(option.value);
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>
