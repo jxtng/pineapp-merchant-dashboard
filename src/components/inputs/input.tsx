@@ -59,7 +59,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
       : variant === "otpCode"
       ? `border-dark-gray ${isFocused ? "border-[#666]" : ""}`
       : `border-neutral-800/30 ${isFocused ? "border-neutral-800/80" : ""}`,
-    disabled ? "cursor-not-allowed" : "",
+    disabled ? "cursor-not-allowed bg-stone-200" : "",
     `border rounded-[10px] w-full py-2 px-4 outline-none min-h-12 lg:min-h-14 relative flex gap-2 transition-all ${
       isFocused ? "border-primary" : ""
     }`,

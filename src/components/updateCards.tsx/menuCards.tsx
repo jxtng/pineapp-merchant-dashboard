@@ -136,39 +136,16 @@ export const MenuCard = ({
   const isFormValid = formik.isValid && Object.keys(formik.touched).length > 0;
 
   return (
-    <form onSubmit={formik.handleSubmit} className="flex flex-col gap-2">
+    <form onSubmit={formik.handleSubmit} className="flex flex-col gap-4">
       <ImageUploader
         className="mb-4 rounded-lg bg-gray-100"
         apiImage={formik.values.image}
         defaultIcon={uploadImageIcon}
         onBase64Change={handleBase64Change}
+        width={200}
+        height={200}
       />
-      <PrimaryInput
-        name="name"
-        placeholder="Product name"
-        label="Product Name *"
-        value={formik.values.name}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
-        error={
-          formik.touched.name && formik.errors.name
-            ? (formik.errors.name as string)
-            : ""
-        }
-      />
-      <PrimaryInput
-        name="description"
-        placeholder="Product description"
-        label="Product Description *"
-        value={formik.values.description}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
-        error={
-          formik.touched.description && formik.errors.description
-            ? (formik.errors.description as string)
-            : ""
-        }
-      />{" "}
+
       <Select
         options={
           categories?.data?.categories?.map((item: any) => ({
@@ -186,8 +163,8 @@ export const MenuCard = ({
         }}
         variant="coloured"
         value={formik.values.category}
-        label="Product Category"
-        placeholder="Select product category"
+        label="Select Product Category"
+        placeholder="e.g. Food Processing & Packaging"
         name="category"
         isMulti={true}
         error={
@@ -197,9 +174,48 @@ export const MenuCard = ({
         }
       />
       <PrimaryInput
+        name="sub_category"
+        placeholder="e.g. Snacks"
+        label="Create Product Sub Category"
+        // value={formik.values.sub_category}
+        // onChange={formik.handleChange}
+        // onBlur={formik.handleBlur}
+        // error={
+        //   formik.touched.name && formik.errors.name
+        //     ? (formik.errors.name as string)
+        //     : ""
+        // }
+      />
+      <PrimaryInput
+        name="name"
+        placeholder="e.g. Pizza"
+        label="Product Name *"
+        value={formik.values.name}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.name && formik.errors.name
+            ? (formik.errors.name as string)
+            : ""
+        }
+      />
+      <PrimaryInput
+        name="description"
+        placeholder="e.g. Pineapple Coated Pizza"
+        label="Product Description *"
+        value={formik.values.description}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.description && formik.errors.description
+            ? (formik.errors.description as string)
+            : ""
+        }
+      />
+      <PrimaryInput
         name="inventory"
-        placeholder="Enter stock quantity"
-        label="Number of stock available *"
+        placeholder="e.g. 100 Cartons"
+        label="Stock quantity (Number of stock available) *"
         type="number"
         value={formik.values.inventory}
         onChange={formik.handleChange}
@@ -212,8 +228,8 @@ export const MenuCard = ({
       />
       <PrimaryInput
         name="cost_price"
-        placeholder="NGN 300 per unit"
-        label="Cost Price per unit"
+        placeholder="e.g. NGN 300 per portion"
+        label="Cost/Base Price"
         type="number"
         value={formik.values.cost_price}
         onChange={formik.handleChange}
@@ -226,7 +242,7 @@ export const MenuCard = ({
       />
       <PrimaryInput
         name="price"
-        placeholder="NGN 300 per unit"
+        placeholder="NGN 300 per portion"
         label="Selling Price per unit *"
         type="number"
         value={formik.values.price}
@@ -237,6 +253,17 @@ export const MenuCard = ({
             ? (formik.errors.price as string)
             : ""
         }
+      />
+      <PrimaryInput
+        name="expected_revenue"
+        placeholder="Automatically calculated"
+        label="Total Expected Revenue"
+        type="number"
+        value={
+          (formik.values.price - formik.values.cost_price) *
+          formik.values.inventory
+        }
+        disabled={true}
       />
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button
