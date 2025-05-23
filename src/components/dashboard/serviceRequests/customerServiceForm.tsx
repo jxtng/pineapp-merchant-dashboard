@@ -9,7 +9,9 @@ import Image from "next/image";
 import { HiTrash } from "react-icons/hi2";
 import { FaPlus } from "react-icons/fa";
 import Spinner from "../../spinner";
-import { notify } from "@/src/utils/function";
+import { notify, calculateServiceCharge } from "@/src/utils/function";
+import { FiInfo } from "react-icons/fi";
+import { Tooltip } from "@mui/material";
 
 interface CustomerServiceFormProps {
   category: any;
@@ -113,15 +115,22 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
     },
   });
 
-  // Calculate total cost
+  // Calculate total cost and service fee
   const totalCost = React.useMemo(() => {
-    let total = packageOption.price * (formik.values.quantity || 1);
+    let subtotal = packageOption.price * (formik.values.quantity || 1);
 
     additionalServices.forEach((service) => {
-      total += service.price * service.quantity;
+      subtotal += service.price * service.quantity;
     });
 
-    return total;
+    const serviceFee = calculateServiceCharge(subtotal);
+    const total = subtotal + serviceFee;
+
+    return {
+      subtotal,
+      serviceFee,
+      total,
+    };
   }, [packageOption.price, formik.values.quantity, additionalServices]);
 
   // Prepare services for dropdown
@@ -495,9 +504,30 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
             </>
           )}
 
+          <div className="flex justify-between py-2 border-b">
+            <span>Subtotal</span>
+            <span>₦{totalCost.subtotal.toLocaleString()}</span>
+          </div>
+
+          <div className="flex justify-between py-2 border-b">
+            <div className="flex items-center gap-2">
+              <span>Service Fee</span>
+              <Tooltip
+                title="Service fee is calculated based on the subtotal amount"
+                arrow
+                placement="top"
+              >
+                <span className="cursor-help">
+                  <FiInfo className="text-gray-400 hover:text-gray-600" />
+                </span>
+              </Tooltip>
+            </div>
+            <span>₦{totalCost.serviceFee.toLocaleString()}</span>
+          </div>
+
           <div className="flex justify-between py-2 font-bold text-lg">
             <span>Total</span>
-            <span>₦{totalCost.toLocaleString()}</span>
+            <span>₦{totalCost.total.toLocaleString()}</span>
           </div>
         </div>
       </div>

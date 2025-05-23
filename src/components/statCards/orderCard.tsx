@@ -8,6 +8,7 @@ import {
   formatIsoDate,
   formattedDate,
   notify,
+  calculateServiceCharge,
 } from "@/src/utils/function";
 import { useAtomValue, useSetAtom } from "jotai";
 import Image from "next/image";
@@ -25,6 +26,8 @@ import { PaymentConfirmationModal } from "../modals/PaymentConfirmationModal";
 import { FaClipboardList } from "react-icons/fa";
 import { FaTruckMoving } from "react-icons/fa6";
 import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
+import { TbTruckDelivery } from "react-icons/tb";
+import ServiceChargeTooltip from "../ServiceChargeTooltip";
 
 type OrderItems = {
   item: string;
@@ -47,13 +50,53 @@ type OrderCardProps = {
   customer_notes?: string;
   internal_notes?: string;
   is_takeout?: boolean;
+  is_third_party?: boolean;
+  total: string;
 };
 
 const OrderCard = (props: OrderCardProps) => {
   const { deleteOrder } = useOrderQueries();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
+  const [showPaymentConfirm, setShowPaymentConfirm] = useState(false);
   const paystackPopup = usePaystackPopup();
+  const payment = usePayment();
+
+  const handlePayment = () => {
+    setShowPaymentConfirm(true);
+  };
+
+  const confirmPayment = () => {
+    const total = parseFloat(props.sub_total) + parseFloat(props.tax);
+    payment.mutate(
+      {
+        amount: total,
+        type: "ORDER",
+        order_id: props.order_id,
+      },
+      {
+        onSuccess: (response) => {
+          setShowPaymentConfirm(false);
+          const accessCode = response?.paymentInfo?.data?.access_code;
+          if (accessCode) {
+            paystackPopup(accessCode, {
+              onSuccess: () => {
+                // Handle success
+              },
+              onCancel: () => {
+                // Handle cancel
+              },
+            });
+          } else {
+            toast.success("Payment initiated successfully");
+          }
+        },
+        onError: (error) => {
+          toast.error(error?.message || "Payment failed");
+        },
+      }
+    );
+  };
 
   return (
     <div className="p-4 w-full max-w-[381px] h-full font-manrope bg-primary/[4%] border border-primary rounded-lg flex flex-col justify-between gap-4">
@@ -68,9 +111,13 @@ const OrderCard = (props: OrderCardProps) => {
         items={props.items}
         sub_total={props.sub_total}
         tax={props.tax}
+        total={props.total}
       />
 
-      {(props.customer_notes || props.internal_notes || props.is_takeout) && (
+      {(props.customer_notes ||
+        props.internal_notes ||
+        props.is_takeout ||
+        props.is_third_party) && (
         <button
           type="button"
           onClick={() => setShowInstructions(true)}
@@ -81,40 +128,34 @@ const OrderCard = (props: OrderCardProps) => {
         </button>
       )}
 
-      {props?.status?.toLowerCase() !== "completed" && (
-        <div className="flex items-center gap-3">
-          <button
-            title="Delete Order"
-            onClick={() => setIsDeleteModalOpen(true)}
-            type="button"
-            className="flex items-center justify-center h-11 w-11 rounded-md border border-red-500 hover:bg-red-50 transition-colors"
-          >
-            <HiTrash className="text-red-500 size-5" />
-          </button>
-          <PrimaryButton
-            disabled={
-              props.payment_status === "COMPLETED" ||
-              props.status === "CANCELED"
-            }
-            onClick={() => {
-              props.onSidebarOpen(<PayTicket orderItems={props} />, "Payment");
-            }}
-            type="button"
-            variant={
-              props.payment_status === "COMPLETED" ||
-              props.status === "CANCELED"
-                ? "transparent"
-                : "mid-green"
-            }
-          >
-            {props.payment_status === "COMPLETED"
-              ? "Payment Confirmed"
-              : props.status === "CANCELED"
-              ? "Order Cancelled"
-              : "Make Payment"}
-          </PrimaryButton>
-        </div>
-      )}
+      <div className="flex items-center gap-3">
+        <button
+          title="Delete Order"
+          onClick={() => setIsDeleteModalOpen(true)}
+          type="button"
+          className="flex items-center justify-center h-11 w-11 rounded-md border border-red-500 hover:bg-red-50 transition-colors"
+        >
+          <HiTrash className="text-red-500 size-5" />
+        </button>
+        <PrimaryButton
+          disabled={
+            props.payment_status === "COMPLETED" || props.status === "CANCELED"
+          }
+          onClick={handlePayment}
+          type="button"
+          variant={
+            props.payment_status === "COMPLETED" || props.status === "CANCELED"
+              ? "transparent"
+              : "mid-green"
+          }
+        >
+          {props.payment_status === "COMPLETED"
+            ? "Payment Confirmed"
+            : props.status === "CANCELED"
+            ? "Order Cancelled"
+            : "Make Payment"}
+        </PrimaryButton>
+      </div>
 
       <Modal
         isOpen={isDeleteModalOpen}
@@ -142,6 +183,12 @@ const OrderCard = (props: OrderCardProps) => {
             <div className="flex items-center gap-2 text-primary">
               <FaTruckMoving size={16} />
               <span className="text-sm font-medium">Takeout Order</span>
+            </div>
+          )}
+          {props.is_third_party && (
+            <div className="flex items-center gap-2 text-primary">
+              <TbTruckDelivery className="text-lg" />
+              <span className="text-sm font-medium">3rd Party Delivery</span>
             </div>
           )}
           {props.customer_notes && (
@@ -174,6 +221,14 @@ const OrderCard = (props: OrderCardProps) => {
           </button>
         </div>
       </Modal>
+
+      <PaymentConfirmationModal
+        isOpen={showPaymentConfirm}
+        onClose={() => setShowPaymentConfirm(false)}
+        onConfirm={confirmPayment}
+        amount={parseFloat(props.sub_total) + parseFloat(props.tax)}
+        loading={payment.isPending}
+      />
     </div>
   );
 };
@@ -262,8 +317,12 @@ const CardTable: React.FC<{
   items?: any[];
   tax: string;
   sub_total: string;
-}> = ({ items, tax, sub_total }) => {
+  total: string;
+}> = ({ items, tax, sub_total, total }) => {
   const Thead = ["Qty", "Items", "Price"];
+  const subtotalNum = parseFloat(sub_total);
+  const taxNum = parseFloat(tax);
+  const totalNum = parseFloat(total);
 
   return (
     <div className="flex flex-col w-full">
@@ -298,22 +357,22 @@ const CardTable: React.FC<{
           </tbody>
         </table>
       </div>
-      <div className="w-full h-[1px] my-3 bg-[#5E5E5E] " />
-      <div className="flex w-full">
-        <p className="text-start w-full flex items-start">Purchase Tax</p>
-        <p className=" text-end flex w-full items-end justify-end">₦{tax}</p>
-      </div>
-      <div className="flex w-full">
-        <p className="text-start w-full flex items-start">Sub Total</p>
-        <p className=" text-end flex w-full items-end justify-end">
-          ₦{sub_total}
-        </p>
-      </div>
-      <div className="flex w-full">
-        <p className="text-start w-full flex items-start">Total</p>
-        <p className=" text-end flex w-full items-end justify-end">
-          ₦{(parseFloat(sub_total) + parseFloat(tax)).toFixed(2)}
-        </p>
+      <hr className="w-full my-4 border-neutral-400" />
+      <div className="space-y-2 text-sm">
+        <div className="flex justify-between items-center">
+          <span className="text-neutral-600">Tax</span>
+          <span className="text-neutral-800">₦{taxNum.toLocaleString()}</span>
+        </div>
+        <div className="flex justify-between items-center">
+          <span className="text-neutral-600">Sub Total</span>
+          <span className="text-neutral-800">
+            ₦{subtotalNum.toLocaleString()}
+          </span>
+        </div>
+        <div className="flex justify-between items-center pt-2 font-semibold text-base">
+          <span>Total</span>
+          <span>₦{totalNum.toLocaleString()}</span>
+        </div>
       </div>
     </div>
   );
@@ -516,9 +575,11 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   const [customerNotes, setCustomerNotes] = useState("");
   const [internalNotes, setInternalNotes] = useState("");
   const [isTakeout, setIsTakeout] = useState(false);
+  const [isThirdParty, setIsThirdParty] = useState(false);
 
   const tax = subtotal * 0.05;
-  const total = subtotal + tax;
+  const serviceCharge = calculateServiceCharge(subtotal, isThirdParty);
+  const total = subtotal + tax + serviceCharge;
   const { createOrder } = useOrderQueries();
 
   const addOrder = () => {
@@ -550,6 +611,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
       customer_notes: customerNotes.trim(),
       internal_notes: internalNotes.trim(),
       is_takeout: isTakeout,
+      is_third_party: isThirdParty,
     };
 
     try {
@@ -600,17 +662,32 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
         </div>
         <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-[10px]">
           <div className="justify-between space-y-4 font-normal text-base w-full items-start">
-            <p className=" w-full flex items-start justify-between text-green">
-              <p>Sub Total</p>{" "}
-              <span>₦{subtotal.toFixed(2).toLocaleString()}</span>
-            </p>
-            <p className=" w-full flex items-start justify-between text-green">
-              Purchase Tax <span>₦{tax.toFixed(2).toLocaleString()}</span>
-            </p>
-            <hr className="my-15 border-t-2 border-dashed border-gray-400" />
-            <p className=" w-full flex items-start justify-between text-green">
-              <p>Total</p> <span>₦{total.toFixed(2).toLocaleString()}</span>
-            </p>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-gray-500">Subtotal</span>
+                <span className="font-medium">
+                  ₦{subtotal.toLocaleString()}
+                </span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-gray-500">Tax (5%)</span>
+                <span className="font-medium">₦{tax.toLocaleString()}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <ServiceChargeTooltip>
+                  <span className="text-sm text-gray-500 whitespace-nowrap">
+                    Service Charge
+                  </span>
+                </ServiceChargeTooltip>
+                <span className="font-medium">
+                  ₦{serviceCharge.toLocaleString()}
+                </span>
+              </div>
+              <div className="flex justify-between items-center pt-2 border-t">
+                <span className="font-medium">Total</span>
+                <span className="font-semibold">₦{total.toLocaleString()}</span>
+              </div>
+            </div>
           </div>
 
           <div className="items-center absolute bottom-4 justify-center h-auto w-[96%] flex flex-col gap-5">
@@ -665,20 +742,32 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
                 />
               </div>
 
-              <div className="flex items-center justify-center w-[80%] mx-auto gap-2">
-                <input
-                  type="checkbox"
-                  id="takeout"
-                  checked={isTakeout}
-                  onChange={(e) => setIsTakeout(e.target.checked)}
-                  className="h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary cursor-pointer"
-                />
-                <label
-                  htmlFor="takeout"
-                  className="text-gray-700 cursor-pointer"
-                >
-                  Takeout Order
-                </label>
+              <div className="flex items-center justify-between gap-6">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="takeout"
+                    checked={isTakeout}
+                    onChange={(e) => setIsTakeout(e.target.checked)}
+                    className="size-4 accent-primary"
+                  />
+                  <label className="text-sm font-medium" htmlFor="takeout">
+                    Takeout Order
+                  </label>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="thirdParty"
+                    checked={isThirdParty}
+                    onChange={(e) => setIsThirdParty(e.target.checked)}
+                    className="size-4 accent-primary"
+                  />
+                  <label className="text-sm font-medium" htmlFor="thirdParty">
+                    3rd Party Delivery
+                  </label>
+                </div>
               </div>
             </div>
 
@@ -721,8 +810,6 @@ export const ListCard: React.FC<{ i?: number; list: List }> = ({ list, i }) => {
 };
 
 export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
-  const [paymentMethod, setPaymentMethod] = useState("");
-  const { payOrder } = useOrderQueries();
   const setOpenSidebar = useSetAtom(sidebarOptionAtom);
   const payment = usePayment();
   const { isOpen, openModal, closeModal } = useModal();
@@ -730,26 +817,20 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   const paystackPopup = usePaystackPopup();
 
   const handlePayment = () => {
-    setPaymentMethod("Debit Card or Transfer"); // Cash is not allowed by the backend
-
-    if (paymentMethod === "Cash") {
-      payOrder
-        .mutateAsync({
-          transaction_id: orderItems.order_id || orderItems._id,
-          payment_method: "CASH",
-        })
-        .then(() => setOpenSidebar(false));
-    } else {
-      setShowConfirmModal(true);
-    }
+    setShowConfirmModal(true);
   };
 
-  const confirmPayment = () => {
-    const amount = orderItems?.sub_total + orderItems?.tax;
+  const serviceCharge = calculateServiceCharge(
+    orderItems.sub_total,
+    orderItems.is_third_party
+  );
+  const total = orderItems.sub_total + orderItems.tax;
+  const totalWithServiceCharge = total + serviceCharge;
 
+  const confirmPayment = () => {
     payment.mutate(
       {
-        amount,
+        amount: totalWithServiceCharge,
         type: "ORDER",
         order_id: orderItems.order_id || orderItems._id,
       },
@@ -827,51 +908,31 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
           </div>
           <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-[10px]">
             <div className="justify-between space-y-4 font-normal text-base w-full items-start">
-              <p className=" w-full flex items-start justify-between text-green">
-                <p>Sub Total</p> <span>₦{orderItems.sub_total}</span>
-              </p>
-              <p className=" w-full flex items-start justify-between text-green">
-                Purchase Tax <span>₦{orderItems.tax.toFixed(3)}</span>
-              </p>
-              <hr className="my-15 border-t-2 border-dashed border-gray-400" />
-              <p className=" w-full flex items-start justify-between text-green">
-                <p>Total</p>{" "}
-                <span>₦{orderItems.sub_total + orderItems.tax}</span>
-              </p>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">Subtotal</span>
+                <span>₦{orderItems.sub_total.toLocaleString()}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">Tax</span>
+                <span>₦{orderItems.tax.toLocaleString()}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <ServiceChargeTooltip>
+                  <span className="text-gray-600 whitespace-nowrap">
+                    Service Charge
+                  </span>
+                </ServiceChargeTooltip>
+                <span>₦{serviceCharge.toLocaleString()}</span>
+              </div>
+              <div className="flex justify-between items-center pt-2 border-t font-semibold">
+                <span>Total</span>
+                <span>
+                  ₦{(orderItems.sub_total + orderItems.tax).toLocaleString()}
+                </span>
+              </div>
             </div>
 
             <div className="items-center absolute bottom-2 justify-center h-auto w-[96%] flex flex-col gap-10">
-              {/* CASH ISN'T ALLOWED BY THE BACKEND, SAYS MANUAL PAYMENT ISN'T ALLOWED */}
-              {/* <div className="grid grid-cols-2 gap-4 w-[80%] mx-auto">
-                {cardDetails.map((item, i) => (
-                  <div
-                    className="group cursor-pointer"
-                    key={i}
-                    onClick={() => setPaymentMethod(item.name)}
-                  >
-                    <div
-                      className={classNames(
-                        item.name === paymentMethod
-                          ? "text-primary border-green"
-                          : "text-[#5E5E5E]",
-                        "rounded-[8px] border-[1px] border-[#D9D9D9] group-hover:border-primary group-hover:text-primary h-16 lg:h-[6.27rem] grid place-items-center"
-                      )}
-                    >
-                      {item.icon}
-                    </div>
-                    <p
-                      className={classNames(
-                        item.name === paymentMethod
-                          ? "text-primary font-bold"
-                          : "",
-                        "text-center group-hover:text-green"
-                      )}
-                    >
-                      {item.name}
-                    </p>
-                  </div>
-                ))}
-              </div> */}
               <PrimaryButton onClick={handlePayment}>Pay Now</PrimaryButton>
             </div>
           </div>
@@ -894,7 +955,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
         isOpen={showConfirmModal}
         onClose={() => setShowConfirmModal(false)}
         onConfirm={confirmPayment}
-        amount={orderItems?.sub_total + orderItems?.tax}
+        amount={totalWithServiceCharge}
         loading={payment.isPending}
       />
     </>

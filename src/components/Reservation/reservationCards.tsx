@@ -5,8 +5,12 @@ import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservatio
 import Spinner from "../spinner";
 import { PrimaryButton } from "../button/button";
 import { FaPen } from "react-icons/fa";
-import { addCommasToNumber } from "@/src/utils/function";
+import {
+  addCommasToNumber,
+  calculateServiceCharge,
+} from "@/src/utils/function";
 import { format } from "date-fns";
+import ServiceChargeTooltip from "../ServiceChargeTooltip";
 
 export const ReservationCategoryCards = ({
   data,
@@ -142,9 +146,10 @@ export const ReservationPreview = ({
 
   const subTotal = tableOrRoomDetails?.price
     ? tableOrRoomDetails?.price * duration
-    : 1000; // Default to 1000 if price is not available
+    : 1000;
   const tax = subTotal * 0.05;
-  const total = subTotal + tax;
+  const serviceCharge = calculateServiceCharge(subTotal);
+  const total = subTotal + tax + serviceCharge; // Include service charge in total
 
   return (
     <div className="flex flex-col gap-5 px-4 divide-y">
@@ -224,28 +229,42 @@ export const ReservationPreview = ({
         </p>
       </div>
 
-      <div className="grid grid-cols-2 pt-4">
-        <p className="font-semibold">Sub Total</p>
-        <p className="text-right">₦{addCommasToNumber(subTotal)}</p>
-
-        <p className="font-semibold">Purchase Tax (5%)</p>
-        <p className="text-right">₦{addCommasToNumber(tax)}</p>
+      <div className="space-y-4 pt-5">
+        <div className="flex justify-between items-center">
+          <span className="text-gray-600">Subtotal</span>
+          <span>₦{addCommasToNumber(subTotal)}</span>
+        </div>
+        <div className="flex justify-between items-center">
+          <span className="text-gray-600">Tax (5%)</span>
+          <span>₦{addCommasToNumber(tax)}</span>
+        </div>
+        <div className="flex justify-between items-center">
+          <ServiceChargeTooltip>
+            <span className="text-gray-600 whitespace-nowrap">
+              Service Charge
+            </span>
+          </ServiceChargeTooltip>
+          <span>₦{addCommasToNumber(serviceCharge)}</span>
+        </div>
+        <div className="flex justify-between items-center pt-2 border-t">
+          <span className="font-semibold">Total</span>
+          <span className="font-semibold">₦{addCommasToNumber(total)}</span>
+        </div>
       </div>
 
-      <div className="flex-1 pt-4">
-        <div className="grid grid-cols-2">
-          <p className="font-semibold text-xl mt-2">Total</p>
-          <p className="text-xl text-right">₦{addCommasToNumber(total)}</p>
-        </div>
-
-        <div className="items-center  justify-center h-auto w-full flex flex-col mt-10 gap-4">
-          <PrimaryButton
-            onClick={() => handlePay(type, total)}
-            disabled={isLoading}
-          >
-            {isLoading ? <Spinner size="size-8" /> : "Make Payment"}
-          </PrimaryButton>
-        </div>
+      <div className="flex justify-between items-center gap-4 mt-4">
+        <button
+          onClick={() => setShowPreview(false)}
+          className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
+        >
+          Back
+        </button>
+        <PrimaryButton
+          disabled={isLoading}
+          onClick={() => handlePay("CARD", total)}
+        >
+          {isLoading ? <Spinner /> : "Proceed to Payment"}
+        </PrimaryButton>
       </div>
     </div>
   );

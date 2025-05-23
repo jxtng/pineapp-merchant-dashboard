@@ -12,8 +12,11 @@ import Spinner from "../../spinner";
 import Modal, { useModal } from "../../modals/modal";
 import OrderTable from "./orderTable";
 import OrderDetails from "./orderDetails";
-import { PayTicket } from "@/src/components/statCards/orderCard";
+import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
 import ViewModeSwitch from "../../table/ViewModeSwitch";
+import { usePayment } from "@/src/hooks/usePayment";
+import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
+import { toast } from "react-hot-toast";
 
 function Order() {
   const [filterOption, setFilterOption] = useState("ALL");
@@ -24,6 +27,10 @@ function Order() {
   const [viewMode, setViewMode] = useState<"card" | "table">("card");
   const [selectedOrder, setSelectedOrder] = useState<any>(null);
   const { isOpen, openModal, closeModal } = useModal();
+  const [showPaymentConfirm, setShowPaymentConfirm] = useState(false);
+  const [orderToPayFor, setOrderToPayFor] = useState<any>(null);
+  const payment = usePayment();
+  const paystackPopup = usePaystackPopup();
 
   const [searchKeyword, setSearchKeyword] = useState("");
 
@@ -85,7 +92,43 @@ function Order() {
   };
 
   const handlePaymentClick = (order: any) => {
-    handleSidebarOpen(<PayTicket orderItems={order} />, "Payment");
+    setOrderToPayFor(order);
+    setShowPaymentConfirm(true);
+  };
+
+  const confirmPayment = () => {
+    if (!orderToPayFor) return;
+
+    const total = orderToPayFor.sub_total + orderToPayFor.tax;
+
+    payment.mutate(
+      {
+        amount: total,
+        type: "ORDER",
+        order_id: orderToPayFor._id,
+      },
+      {
+        onSuccess: (response) => {
+          setShowPaymentConfirm(false);
+          const accessCode = response?.paymentInfo?.data?.access_code;
+          if (accessCode) {
+            paystackPopup(accessCode, {
+              onSuccess: () => {
+                // Handle success
+              },
+              onCancel: () => {
+                // Handle cancel
+              },
+            });
+          } else {
+            toast.success("Payment initiated successfully");
+          }
+        },
+        onError: (error) => {
+          toast.error(error?.message || "Payment failed");
+        },
+      }
+    );
   };
 
   const getEmptyStateMessage = () => {
@@ -162,6 +205,14 @@ function Order() {
       <Modal isOpen={isOpen} onClose={closeModal}>
         {selectedOrder && <OrderDetails order={selectedOrder} />}
       </Modal>
+
+      <PaymentConfirmationModal
+        isOpen={showPaymentConfirm}
+        onClose={() => setShowPaymentConfirm(false)}
+        onConfirm={confirmPayment}
+        amount={orderToPayFor ? orderToPayFor.sub_total + orderToPayFor.tax : 0}
+        loading={payment.isPending}
+      />
     </div>
   );
 }

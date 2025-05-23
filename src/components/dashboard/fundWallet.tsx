@@ -5,7 +5,10 @@ import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import { useState } from "react";
 
-import { addCommasToNumber } from "@/src/utils/function";
+import {
+  addCommasToNumber,
+  calculateServiceCharge,
+} from "@/src/utils/function";
 import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
 import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
 import { useGetWalletFundingHistory } from "@/src/hooks/dashboardQueries/usePayments";
@@ -41,7 +44,9 @@ function FundWallet() {
   const paystackPopup = usePaystackPopup();
 
   const handlePay = (amount: number) => {
-    setAmountToFund(amount);
+    const serviceCharge = calculateServiceCharge(amount);
+    const totalWithServiceCharge = amount + serviceCharge;
+    setAmountToFund(totalWithServiceCharge);
     setShowConfirmModal(true);
   };
 
@@ -96,7 +101,7 @@ function FundWallet() {
             </p>
           </div>
 
-          <div className="max-w-full w-[26.25rem] mx-auto">
+          <div className="max-w-full w-[26.25rem] mx-auto space-y-4">
             <FundWalletModal onProceed={handlePay} />
           </div>
         </div>

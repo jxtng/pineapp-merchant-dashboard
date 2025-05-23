@@ -246,3 +246,42 @@ export function formatCurrency(amount: number | undefined): string {
   if (amount === undefined || amount === null) return "₦0";
   return `₦${amount.toLocaleString()}`;
 }
+
+/**
+ * Calculates the service charge based on the transaction amount and delivery type
+ * @param amount - The transaction amount in Naira (₦)
+ * @param isThirdParty - Whether the service involves third-party delivery
+ * @returns The calculated service charge amount
+ *
+ * Service charge tiers:
+ * - Below ₦500: No charge
+ * - ₦500 to ₦9,999: 2%
+ * - ₦10,000 to ₦49,999: 1.5%
+ * - ₦50,000 and above: 1% (capped at ₦500)
+ *
+ * Additional ₦150 fee for third-party delivery
+ */
+export const calculateServiceCharge = (
+  amount: number,
+  isThirdParty: boolean = false
+): number => {
+  let serviceCharge = 0;
+
+  // Base service charge calculation
+  if (amount < 500) {
+    serviceCharge = 0;
+  } else if (amount >= 500 && amount < 10000) {
+    serviceCharge = amount * 0.02; // 2%
+  } else if (amount >= 10000 && amount < 50000) {
+    serviceCharge = amount * 0.015; // 1.5%
+  } else {
+    serviceCharge = Math.min(amount * 0.01, 500); // 1% capped at ₦500
+  }
+
+  // Add third-party delivery fee if applicable
+  if (isThirdParty) {
+    serviceCharge += 150;
+  }
+
+  return serviceCharge;
+};

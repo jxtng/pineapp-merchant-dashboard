@@ -1,6 +1,7 @@
 import { formatIsoDate } from "@/src/utils/function";
 import { BsCheck } from "react-icons/bs";
 import { FaTruckMoving } from "react-icons/fa6";
+import { TbTruckDelivery } from "react-icons/tb";
 
 interface OrderDetailsProps {
   order: {
@@ -20,6 +21,8 @@ interface OrderDetailsProps {
     customer_notes?: string;
     internal_notes?: string;
     is_takeout?: boolean;
+    is_third_party?: boolean;
+    service_charge: number;
   };
 }
 
@@ -91,12 +94,21 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
         </div>
       </div>
 
-      {(order.customer_notes || order.internal_notes || order.is_takeout) && (
+      {(order.customer_notes ||
+        order.internal_notes ||
+        order.is_takeout ||
+        order.is_third_party) && (
         <div className="mb-6 p-4 bg-[#E6F7EF] rounded-lg space-y-3">
           {order.is_takeout && (
             <div className="flex items-center gap-2 text-primary">
               <FaTruckMoving size={16} />
               <span className="text-sm font-medium">Takeout Order</span>
+            </div>
+          )}
+          {order.is_third_party && (
+            <div className="flex items-center gap-2 text-primary">
+              <TbTruckDelivery size={16} />
+              <span className="text-sm font-medium">3rd Party Delivery</span>
             </div>
           )}
           {order.customer_notes && (
@@ -153,20 +165,34 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
         </table>
       </div>
 
-      <div className="space-y-2 text-sm">
-        <div className="flex justify-between py-2 border-t">
-          <span className="text-gray-600">Subtotal</span>
-          <span className="font-medium">
-            ₦{order.sub_total.toLocaleString()}
-          </span>
-        </div>
-        <div className="flex justify-between py-2">
-          <span className="text-gray-600">Purchase Tax (5%)</span>
-          <span className="font-medium">₦{order.tax.toLocaleString()}</span>
-        </div>
-        <div className="flex justify-between py-2 border-t text-lg font-semibold">
-          <span>Total</span>
-          <span>₦{(order.sub_total + order.tax).toLocaleString()}</span>
+      <div className="bg-white rounded-lg p-6 mb-6">
+        <h3 className="text-lg font-semibold mb-4">Order Summary</h3>
+        <div className="space-y-3">
+          <div className="flex justify-between">
+            <span className="text-gray-600">Subtotal</span>
+            <span>₦{order.sub_total.toLocaleString()}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-gray-600">Tax</span>
+            <span>₦{order.tax.toLocaleString()}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-gray-600 whitespace-nowrap">
+              Service Charge
+            </span>
+            <span>₦{order.service_charge.toLocaleString()}</span>
+          </div>
+          <div className="flex justify-between pt-3 border-t font-semibold">
+            <span>Total</span>
+            <span>
+              ₦
+              {(
+                order.sub_total +
+                order.tax +
+                order.service_charge
+              ).toLocaleString()}
+            </span>
+          </div>
         </div>
       </div>
     </div>

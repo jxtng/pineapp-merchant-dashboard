@@ -23,6 +23,7 @@ import { useState } from "react";
 import { toast } from "react-hot-toast";
 import { FaCircleQuestion } from "react-icons/fa6";
 import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
+import { calculateServiceCharge } from "@/src/utils/function";
 
 function Booked() {
   const [isOpen, setIsopen] = useState(false);
@@ -31,6 +32,12 @@ function Booked() {
   const { data, isLoading } = useSingleReservation(id as string);
   const { merchantDetails } = useMerchantProfile();
   const reservation = data?.reservation;
+
+  // Calculate payment values
+  const subTotal = reservation?.subtotal || 0;
+  const tax = reservation?.vat || 0;
+  const serviceCharge = calculateServiceCharge(subTotal);
+  const total = subTotal + tax + serviceCharge;
 
   // Payment related states
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -213,7 +220,7 @@ function Booked() {
 
     payment.mutate(
       {
-        amount: reservation.total || 1,
+        amount: total,
         type: "RESERVATION",
         reservation_id: reservation._id,
       },
@@ -427,7 +434,7 @@ function Booked() {
       </Modal>
 
       <PaymentConfirmationModal
-        amount={reservation?.total}
+        amount={subTotal + tax + calculateServiceCharge(subTotal)}
         loading={payment.isPending}
         isOpen={showConfirmModal}
         onClose={() => setShowConfirmModal(false)}

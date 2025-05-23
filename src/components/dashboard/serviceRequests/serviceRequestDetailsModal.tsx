@@ -1,7 +1,12 @@
 import React from "react";
 import Modal from "../../modals/modal";
 import Image from "next/image";
-import { formatCurrency, formatIsoDate } from "@/src/utils/function";
+import {
+  formatCurrency,
+  formatIsoDate,
+  calculateServiceCharge,
+} from "@/src/utils/function";
+import ServiceChargeTooltip from "../../ServiceChargeTooltip";
 
 interface ServiceRequestDetailsModalProps {
   isOpen: boolean;
@@ -130,29 +135,39 @@ const ServiceRequestDetailsModal: React.FC<ServiceRequestDetailsModalProps> = ({
         {/* Order Summary */}
         <div className="bg-gray-50 rounded-lg p-4 mb-6">
           <h3 className="font-semibold text-lg mb-2">Order Summary</h3>
-          <div className="flex flex-col gap-2">
-            <div className="flex justify-between border-b pb-2">
-              <span className="text-gray-500">Subtotal</span>
+          <div className="space-y-2">
+            <div className="flex justify-between">
+              <span className="text-gray-600">Subtotal</span>
               <span className="font-medium">
-                {formatCurrency(requestData.sub_total)}
+                ₦{requestData.sub_total.toLocaleString()}
               </span>
             </div>
-            <div className="flex justify-between border-b pb-2">
-              <span className="text-gray-500">Purchase Tax</span>
+            <div className="flex justify-between">
+              <span className="text-gray-600">VAT</span>
               <span className="font-medium">
-                {formatCurrency(requestData.purchase_tax)}
+                ₦{requestData.vat.toLocaleString()}
               </span>
             </div>
-            <div className="flex justify-between border-b pb-2">
-              <span className="text-gray-500">VAT</span>
+            <div className="flex justify-between">
+              <span className="text-gray-600">Purchase Tax</span>
               <span className="font-medium">
-                {formatCurrency(requestData.vat)}
+                ₦{requestData.purchase_tax.toLocaleString()}
               </span>
             </div>
-            <div className="flex justify-between pt-2">
+            <div className="flex justify-between">
+              <ServiceChargeTooltip>
+                <span className="text-gray-600 whitespace-nowrap">
+                  Service Charge
+                </span>
+              </ServiceChargeTooltip>
+              <span className="font-medium">
+                ₦{calculateServiceCharge(requestData.total).toLocaleString()}
+              </span>
+            </div>
+            <div className="flex justify-between pt-2 border-t">
               <span className="font-semibold">Total</span>
               <span className="font-semibold">
-                {formatCurrency(requestData.total)}
+                ₦{requestData.total.toLocaleString()}
               </span>
             </div>
           </div>

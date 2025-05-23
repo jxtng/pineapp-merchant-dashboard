@@ -25,6 +25,7 @@ import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
 import { usePayment } from "@/src/hooks/usePayment";
 import toast from "react-hot-toast";
+import { calculateServiceCharge } from "@/src/utils/function";
 
 function ServiceRequests() {
   const router = useRouter();
@@ -161,7 +162,9 @@ function ServiceRequests() {
 
   // Handle making a payment for a service
   const handleMakePayment = (request: any) => {
-    setSelectedRequest(request);
+    const serviceCharge = calculateServiceCharge(request.total);
+    const totalWithServiceCharge = request.total + serviceCharge;
+    setSelectedRequest({ ...request, serviceCharge, totalWithServiceCharge });
     setShowConfirmModal(true);
   };
 
@@ -169,7 +172,7 @@ function ServiceRequests() {
     if (!selectedRequest) return;
     payment.mutate(
       {
-        amount: selectedRequest.total,
+        amount: selectedRequest.totalWithServiceCharge,
         type: "SERVICE_REQUEST",
         request_id: selectedRequest._id,
       },
@@ -517,7 +520,7 @@ function ServiceRequests() {
         isOpen={showConfirmModal}
         onClose={() => setShowConfirmModal(false)}
         onConfirm={confirmPayment}
-        amount={selectedRequest?.total}
+        amount={selectedRequest?.totalWithServiceCharge || 0}
         loading={payment.isPending}
       />
       {/* Service Request Details Modal */}

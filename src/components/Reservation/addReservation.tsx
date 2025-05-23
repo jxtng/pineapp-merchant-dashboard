@@ -21,6 +21,7 @@ import { toast } from "react-hot-toast";
 import Modal, { useModal } from "@/src/components/modals/modal";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
 import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
+import { calculateServiceCharge } from "@/src/utils/function";
 
 const AddReservation = ({
   type,
@@ -50,6 +51,8 @@ const AddReservation = ({
   const [paymentData, setPaymentData] = useState<{
     data: any;
     amount: number;
+    serviceCharge: number;
+    totalWithServiceCharge: number;
   } | null>(null);
   const [dateTimeError, setDateTimeError] = useState<string | null>(null);
 
@@ -201,22 +204,15 @@ const AddReservation = ({
       createReservationMutation.mutateAsync(newData).then((res: any) => {
         resetForm();
 
-        if (paymentMethod !== "Cash") {
-          handlePayment(res?.reservation, Number(amount));
-        }
-
-        if (paymentMethod === "Cash") {
-          updateReservationMutation.mutateAsync({
-            id: res?.reservation?._id,
-            status: RESERVATION_STATUS.CONFIRMED,
-          });
-        }
+        handlePayment(res?.reservation, Number(amount));
       });
     }
   };
 
   const handlePayment = (data: any, amount: number) => {
-    setPaymentData({ data, amount });
+    const serviceCharge = calculateServiceCharge(amount);
+    const totalWithServiceCharge = amount + serviceCharge;
+    setPaymentData({ data, amount, serviceCharge, totalWithServiceCharge });
     setShowConfirmModal(true);
   };
 
@@ -227,7 +223,7 @@ const AddReservation = ({
 
     payment.mutate(
       {
-        amount: paymentData.amount,
+        amount: paymentData.totalWithServiceCharge,
         type: "RESERVATION",
         reservation_id: paymentData.data._id,
       },
@@ -549,11 +545,9 @@ const AddReservation = ({
 
       <PaymentConfirmationModal
         isOpen={showConfirmModal}
-        onClose={() => {
-          setShowConfirmModal(false);
-        }}
+        onClose={() => setShowConfirmModal(false)}
         onConfirm={confirmPayment}
-        amount={paymentData?.amount}
+        amount={paymentData?.totalWithServiceCharge || 0}
         loading={payment.isPending}
       />
     </>

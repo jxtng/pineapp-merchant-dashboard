@@ -37,7 +37,7 @@ const Modal = ({ children, className, onClose, isOpen }: ModalProps) => {
       {onClose ? (
         <div
           className={classNames(
-            "relative px-4 max-md:max-w-[90vw]  md:px-8 w-full rounded-lg bg-[#FCFCFC] pb-4 pt-12",
+            "relative px-4 max-md:max-w-[90vw]  md:px-8 w-full rounded-2xl bg-[#FCFCFC] pb-4 pt-12",
             className ?? "max-w-[42.75rem]"
           )}
         >
