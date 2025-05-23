@@ -128,6 +128,7 @@ const StaffInformation: React.FC<{
     <div className="overview-card relative bg-primary-light/20 rounded-2xl p-6 mb-4">
       {mode === "create" && (
         <button
+          title="Clear"
           className="clear-button absolute right-6 border border-current rounded p-2 w-fit hover:bg-neutral-100 transition-colors duration-300"
           onClick={() => setCurrentStaff(null)}
         >
