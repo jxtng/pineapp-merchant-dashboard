@@ -8,50 +8,41 @@ import useDashBoardQueries from "@/src/hooks/dashboardQueries/dashBoardQueries";
 import { useState } from "react";
 import Spinner from "../spinner";
 import { useAtomValue } from "jotai";
-import { businessNameAtom, routeNameAtom } from "@/src/store/uiAtoms";
+import { businessNameAtom } from "@/src/store/uiAtoms";
 import { useRouter } from "next/navigation";
 import { DashboardCard } from "../statCards/dashboardCard";
 import { PrimaryButton } from "../button/button";
 import Link from "next/link";
+import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
-
+  const { hasPermission } = usePermissionRedirect();
   const { statsValues, data, isLoading } = useDashBoardQueries();
 
   return (
     <>
       {" "}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-6">
-        <PrimaryButton variant="transparent" size="sm" width="w-fit">
-          <Link
-            href={
-              window.location.pathname.includes("merchant")
-                ? "/merchant/generate-analytics"
-                : "/admin/generate-analytics"
-            }
-          >
-            Generate AI Analytics
-          </Link>
-        </PrimaryButton>
-
-        <div className="flex flex-wrap gap-2">
-          {window.location.pathname.includes("admin") && (
-            <PrimaryButton size="sm" width="w-fit" variant="transparent">
-              <Link href="/admin/products">Add Products</Link>
-            </PrimaryButton>
-          )}
-          <PrimaryButton size="sm" width="w-fit">
-            <Link
-              href={
-                window.location.pathname.includes("merchant")
-                  ? "/merchant/order/new"
-                  : "/admin/order/new"
-              }
-            >
-              Take New Order
+        {hasPermission("/analytics") && (
+          <PrimaryButton variant="transparent" size="sm" width="w-fit">
+            <Link href="/dashboard/generate-analytics">
+              Generate AI Analytics
             </Link>
           </PrimaryButton>
+        )}
+
+        <div className="flex flex-wrap gap-2">
+          {hasPermission("/products") && (
+            <PrimaryButton size="sm" width="w-fit" variant="transparent">
+              <Link href="/dashboard/products">Add Products</Link>
+            </PrimaryButton>
+          )}
+          {hasPermission("/order") && (
+            <PrimaryButton size="sm" width="w-fit">
+              <Link href="/dashboard/order/new">Take New Order</Link>
+            </PrimaryButton>
+          )}
         </div>
       </div>
       <article className="flex-col flex gap-3">

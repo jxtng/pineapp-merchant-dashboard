@@ -81,7 +81,7 @@ function CustomerServiceRequest() {
     setStep("categories");
 
     // Navigate back to service requests page
-    router.push("/admin/service-requests");
+    router.push("/dashboard/service-requests");
   };
 
   // Go back to the previous step
@@ -115,7 +115,7 @@ function CustomerServiceRequest() {
             size="sm"
             width="w-fit"
             variant="transparent"
-            onClick={() => router.push("/admin/service-requests")}
+            onClick={() => router.push("/dashboard/service-requests")}
           >
             Back to Service Requests
           </PrimaryButton>

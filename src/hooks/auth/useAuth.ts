@@ -143,11 +143,6 @@ const useAuth = () => {
     },
   });
 
-  /**
-   *onBoarding steps
-   *
-   */
-
   const onboardingForm1 = useFormik({
     initialValues: {
       name: "",

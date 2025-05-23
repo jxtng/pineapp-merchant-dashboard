@@ -10,8 +10,6 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authAtom } from "@/src/store/authAtoms";
-import { FaSignOutAlt } from "react-icons/fa";
-import Cookies from "js-cookie";
 
 export default function Welcome() {
   const businessName = useAtomValue(businessNameAtom);
@@ -56,7 +54,7 @@ export default function Welcome() {
           setCurrentSlide={setCurrentSlide}
         />{" "}
         <div className="flex flex-col items-center gap-4 mb-[3rem] mt-[2rem]">
-          <Link href="/onBoarding" className="w-full">
+          <Link href="/onboarding" className="w-full">
             <PrimaryButton>Get Started</PrimaryButton>
           </Link>
         </div>

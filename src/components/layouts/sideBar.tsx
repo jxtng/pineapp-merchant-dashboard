@@ -1,105 +1,62 @@
-import logoImg from "@/src/assets/logo.png";
-import logout from "@/src/assets/dashboardIcons/logout.svg";
-import eInvoice from "@/src/assets/dashboardIcons/food-menu.svg";
-import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
-import onBoarded from "@/src/assets/dashboardIcons/material-symbols.svg";
-import {
-  default as consumption,
-  default as payee,
-} from "@/src/assets/dashboardIcons/wallet-fill.svg";
-
-import {
-  businessNameAtom,
-  currentPageAtom,
-  routeNameAtom,
-} from "@/src/store/uiAtoms";
-import {
-  adminSidebarLinksList,
-  merchantSidebarLinksList,
-} from "@/src/utils/posRoutes";
+"use client";
+import { businessNameAtom, currentPageAtom } from "@/src/store/uiAtoms";
 import { sidebarAtom } from "@/src/store/uiAtoms";
 import { classNames } from "@/src/utils/function";
-
 import Link from "next/link";
 import Image from "next/image";
 import { useAtom, useSetAtom } from "jotai";
 import { IoIosClose } from "react-icons/io";
+import { MdLogout } from "react-icons/md";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-
 import LogoutModal from "../modals/logoutModal";
 import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
-
-interface SidebarLink {
-  title: string;
-  href: string;
-  page?: string;
-  icon: any;
-  divider: boolean;
-}
+import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { dashboardRoutes } from "@/src/utils/posRoutes";
 
 interface SidebarProps {
-  rangeNumber?: number | string;
+  rangeNumber?: number;
 }
 
 const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
   const pathname = usePathname();
   const sideBarRef = useRef<HTMLDivElement | null>(null);
   const [currentPage, setCurrentPage] = useAtom(currentPageAtom);
-  const [routeName, setRouteName] = useAtom<string>(routeNameAtom);
-  const [sidebarLinks, setSidebarLinks] = useState<SidebarLink[]>([]);
+  const [sidebarLinks, setSidebarLinks] = useState(dashboardRoutes);
   const [isOpen, setIsOpen] = useState(false);
   const { merchantDetails } = useMerchantProfile();
-
-  // Set route name and sidebar links based on the current path
-  useEffect(() => {
-    if (pathname) {
-      const allPaths = pathname.split("/");
-      const route = allPaths.length > 1 ? allPaths[1] : allPaths[0];
-      const routeFixedName = route === "admin" ? "admin" : "merchant";
-      setRouteName(routeFixedName);
-
-      const links = routeFixedName.includes("admin")
-        ? adminSidebarLinksList
-        : routeFixedName.includes("merchant")
-        ? merchantSidebarLinksList
-        : sidebarLinksList;
-
-      setSidebarLinks(links);
-    }
-  }, [pathname, setRouteName]);
-
-  // Set the current page based on the path and route name
-  useEffect(() => {
-    if (pathname) {
-      let pageName = "";
-      if (routeName === "admin" || routeName === "merchant") {
-        const allPaths = pathname.split("/");
-        const route = allPaths.length > 2 ? allPaths[2] : allPaths[1];
-        pageName =
-          sidebarLinks.find((item) => item.href.includes(route))?.page || "";
-      } else {
-        pageName =
-          sidebarLinks.find((item) => pathname.includes(item.href))?.page || "";
-      }
-
-      if (pageName && currentPage !== pageName) {
-        setCurrentPage(pageName);
-      }
-    }
-  }, [pathname, sidebarLinks, setCurrentPage, routeName, currentPage]);
-
+  const { permissions } = usePermissionRedirect();
   const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
   const setBusinessName = useSetAtom(businessNameAtom);
 
-  // Set the business name from merchant details
   useEffect(() => {
-    if (merchantDetails?.data?.merchant?.name)
+    if (merchantDetails?.data?.merchant?.name) {
       setBusinessName(merchantDetails?.data?.merchant?.name);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [merchantDetails?.data?.merchant?.name]);
+    }
+  }, [merchantDetails?.data?.merchant?.name, setBusinessName]);
 
-  // Get merchant initials for logo placeholder
+  useEffect(() => {
+    if (permissions) {
+      const filteredRoutes = dashboardRoutes.filter(
+        (route) => permissions[route.permission as keyof typeof permissions]
+      );
+      setSidebarLinks(filteredRoutes);
+    }
+  }, [permissions]);
+
+  useEffect(() => {
+    if (pathname) {
+      const currentRoute = sidebarLinks.find((item) =>
+        item.exactMatch
+          ? pathname === item.href
+          : pathname.startsWith(item.href)
+      );
+      if (currentRoute?.page && currentRoute.page !== currentPage) {
+        setCurrentPage(currentRoute.page);
+      }
+    }
+  }, [pathname, sidebarLinks, setCurrentPage, currentPage]);
+
   const getInitials = (name?: string) => {
     if (!name) return "M";
     return name
@@ -112,7 +69,6 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
 
   return (
     <>
-      {/* Sidebar overlay - only shown when sidebar is visible on mobile */}
       {!openSideBar && (
         <div
           className="lg:hidden fixed inset-0 bg-neutral-800/30 z-40 backdrop-blur-sm"
@@ -120,7 +76,6 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
         />
       )}
 
-      {/* Sidebar container - floating design */}
       <aside
         className={`bg-primary fixed z-50 transition-all duration-500 shadow-xl lg:shadow-none lg:translate-x-0 top-0 h-screen w-[220px] sm:w-[240px] lg:w-min px-2 text-white overflow-y-auto py-5 flex flex-col justify-between gap-4 rounded-r-xl ${
           openSideBar
@@ -129,8 +84,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
         }`}
         ref={sideBarRef}
       >
-        {/* Header area with close button positioned at top-right */}
-        <div className="relative mb-6">
+        <div className="relative mb-4">
           <button
             type="button"
             title="Close Sidebar"
@@ -140,10 +94,8 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
             <IoIosClose className="size-6 text-white" />
           </button>
 
-          {/* Company logo or initials */}
           <Link href="/" title="Home" className="mt-4">
-            {(routeName === "admin" || routeName === "merchant") &&
-            !merchantDetails?.data?.merchant?.image ? (
+            {!merchantDetails?.data?.merchant?.image ? (
               <div className="mx-auto size-[80px] rounded-full bg-white text-primary flex items-center justify-center font-bold text-xl">
                 {getInitials(merchantDetails?.data?.merchant?.name)}
               </div>
@@ -152,98 +104,76 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                 className="flex size-20 mx-auto rounded-full object-cover"
                 width={87}
                 height={87}
-                src={
-                  routeName === "admin" || routeName === "merchant"
-                    ? merchantDetails?.data?.merchant?.image ?? ""
-                    : logoImg
-                }
-                alt=""
+                src={merchantDetails?.data?.merchant?.image}
+                alt="Company Logo"
               />
             )}
-            {/* Company name - visible on mobile */}
-            {(routeName === "admin" || routeName === "merchant") && (
-              <p className="text-center mt-2 font-medium text-sm">
-                {merchantDetails?.data?.merchant?.name}
-              </p>
-            )}
+            <p className="text-center mt-2 font-medium text-sm">
+              {merchantDetails?.data?.merchant?.name}
+            </p>
           </Link>
         </div>
 
-        {/* Sidebar content */}
         <div className="flex-1 overflow-auto flex flex-col justify-between gap-6 no-scrollbar">
-          {/* Sidebar links */}
           <div className="space-y-4 lg:space-y-2">
-            {sidebarLinks
-              .filter((link) => link.title !== "Logout")
-              .map((link, index) => (
-                <div className="space-y-2" key={link.title}>
-                  {" "}
+            {sidebarLinks.map((item) => {
+              const Icon = item.icon;
+              const isActive = item.exactMatch
+                ? pathname === item.href
+                : pathname.startsWith(item.href);
+
+              return (
+                <div className="space-y-2" key={item.title}>
                   <div
-                    title={link.title}
                     className={classNames(
-                      currentPage === link.page
-                        ? "bg-white/30"
-                        : "hover:bg-primary-light/80",
+                      isActive ? "bg-white/30" : "hover:bg-primary-light/80",
                       "w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300"
                     )}
-                    onClick={() =>
-                      link.title === "Logout" ? setIsOpen(true) : {}
-                    }
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() =>
-                        window.innerWidth < 1024 && setOpenSideBar(true)
+                    onClick={() => {
+                      if (window.innerWidth < 1024) {
+                        setOpenSideBar(true);
                       }
-                    >
+                    }}
+                  >
+                    <Link href={item.href}>
                       <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-1 text-sm xxl:text-base">
-                        <div
-                          className={`rounded-full size-8 relative p-2 ${
-                            index !== sidebarLinks?.length - 1 && "bg-white"
-                          }`}
-                        >
-                          {rangeNumber && (
+                        <div className="rounded-full size-8 relative p-2 bg-white flex items-center justify-center">
+                          {rangeNumber && item.title === "Orders" && (
                             <div className="absolute top-0 left-[80%] rounded-full w-6 h-6 bg-red-500 items-center text-center text-white">
                               {rangeNumber}
                             </div>
                           )}
-                          <Image
-                            src={link.icon}
-                            alt={link.title}
-                            className="w-auto h-auto"
-                          />
+                          <Icon className="size-5 text-primary" />
                         </div>
-
                         <span className="mt-0.5 text-left lg:text-center text-sm">
-                          {link.title}
+                          {item.title}
                         </span>
                       </div>
                     </Link>
                   </div>
-                  {link.divider && index !== sidebarLinks.length - 1 && (
-                    <div className="h-px w-2/3 mx-auto bg-white/20 max-lg:hidden" />
-                  )}
+                  {item.divider && <hr className="border-white/10" />}
                 </div>
-              ))}
+              );
+            })}
           </div>
 
           <div className="space-y-3">
-            {/* Logout button */}
             <div className="space-y-2">
               <button
                 type="button"
                 title="Logout"
-                className="w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300 hover:bg-primary-light/80"
+                className="w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300 hover:bg-red-400/40"
                 onClick={() => setIsOpen(true)}
               >
                 <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-2 text-sm xxl:text-base">
-                  <Image src={logout} alt="Logout" className="size-6" />
+                  <div className="rounded-full size-8 relative p-2 bg-white flex items-center justify-center">
+                    <MdLogout className="size-5 text-red-500" />
+                  </div>
                   <span className="mt-0.5 text-sm">Logout</span>
                 </div>
               </button>
             </div>
 
-            {/* Footer text */}
             <p className="uppercase text-left lg:text-center text-xs">
               Powered By <br className="hidden lg:block" />
               <span className="font-bold">PineAppTech</span>
@@ -252,60 +182,9 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
         </div>
       </aside>
 
-      {/* Logout modal */}
-      <LogoutModal
-        isOpen={isOpen}
-        closeModal={() => setIsOpen((prev) => !prev)}
-      />
+      <LogoutModal isOpen={isOpen} closeModal={() => setIsOpen(false)} />
     </>
   );
 };
 
 export default SideBar;
-
-// List of sidebar links
-const sidebarLinksList: SidebarLink[] = [
-  {
-    title: "Dashboard",
-    href: "/home",
-    page: "Dashboard",
-    icon: HomeIcon,
-    divider: false,
-  },
-  {
-    title: "Merchant Category",
-    href: "/merchant-category",
-    page: "Merchant Category",
-    icon: eInvoice,
-    divider: false,
-  },
-  {
-    title: "Onboarded Merchants",
-    href: "/onboarded-merchants",
-    page: "Onboarded Merchants",
-    icon: onBoarded,
-    divider: false,
-  },
-  {
-    title: "Purchase Tax Report",
-    href: "/purchase-tax",
-    page: "Report",
-    icon: consumption,
-    divider: false,
-  },
-  {
-    title: "PAYEE Report",
-    href: "/paye-wallet",
-    page: "PAYE Report",
-    icon: payee,
-    divider: false,
-  },
-  {
-    title: "VAT Report",
-    href: "/vat-report",
-    page: "VAT Report",
-    icon: payee,
-    divider: false,
-  },
-  { title: "Logout", href: "#", icon: logout, divider: false },
-];

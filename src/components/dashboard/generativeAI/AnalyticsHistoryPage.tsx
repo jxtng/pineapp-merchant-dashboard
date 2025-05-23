@@ -72,10 +72,7 @@ const AnalyticsHistoryPage = () => {
     : [];
   const handleViewResult = (id: string) => {
     setSelectedId(id);
-    const basePath = window.location.pathname.includes("/admin/")
-      ? "/admin/generate-analytics/viewResultPage"
-      : "/merchant/generate-analytics/viewResultPage";
-    router.push(basePath);
+    router.push("/dashboard/generate-analytics/viewResultPage");
   };
 
   return (

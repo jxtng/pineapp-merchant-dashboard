@@ -10,13 +10,12 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 function useOrderQueries(page: number = 0) {
   const auth: any = useAtomValue(authAtom);
   const router = useRouter();
-  const pathname = usePathname();
   const queryClient = useQueryClient();
   const [order_id, setOrder_id] = useState<string>("");
 
@@ -50,6 +49,7 @@ function useOrderQueries(page: number = 0) {
       return response.data;
     },
   });
+
   const createOrder = useMutation({
     mutationFn: async (credentials: any) => {
       const response = await api.post(
@@ -63,9 +63,7 @@ function useOrderQueries(page: number = 0) {
     },
     onSuccess: (data: OrderQueryTypes["order"]["response"]) => {
       notify(data.message || "Order created successfully", { type: "success" });
-      // Determine the base path from the current URL
-      const basePath = pathname.includes("/merchant") ? "/merchant" : "/admin";
-      router.push(`${basePath}/order`);
+      router.push(`/dashboard/order`);
       invalidateQueries();
     },
   });

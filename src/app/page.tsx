@@ -2,7 +2,7 @@
 import Image from "next/image";
 import logo from "@/src/assets/logo.svg";
 import { useRouter } from "next/navigation";
-import { useAtom } from "jotai";
+import { useAtomValue } from "jotai";
 import { authAtom } from "@/src/store/authAtoms";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -10,22 +10,23 @@ import { FaCashRegister, FaChartPie } from "react-icons/fa6";
 import { HiUsers } from "react-icons/hi2";
 import { FaSignOutAlt } from "react-icons/fa";
 import Cookies from "js-cookie";
-import { notify } from "@/src/utils/function";
+import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import NotPermittedPage from "@/src/components/NotPermittedPage";
 
 export default function Home() {
   const router = useRouter();
-  const [auth, setAuth] = useAtom(authAtom);
-  const handlePosClick = () => {
-    const type = (auth as any)?.type?.toLowerCase();
-    const staffRole = (auth as any)?.staff_role?.toLowerCase();
+  const auth = useAtomValue(authAtom);
+  const { findFirstAvailablePath, permissions } = usePermissionRedirect();
+  const [showNotPermitted, setShowNotPermitted] = useState(false);
 
-    if (type === "merchant") {
-      router.push("/merchant");
-    } else if (staffRole === "admin") {
-      router.push("/admin");
+  console.log(permissions);
+
+  const handlePosClick = () => {
+    const availablePath = findFirstAvailablePath();
+    if (availablePath) {
+      router.push(availablePath);
     } else {
-      notify("Unauthorized access", { type: "error" });
-      router.push("/");
+      setShowNotPermitted(true);
     }
   };
 
@@ -39,18 +40,21 @@ export default function Home() {
       domain: ".pinebusinessgrow.com",
     });
 
-    setAuth(null);
-    notify("You have been logged out", { type: "success" });
     router.push("/sign-in/");
   };
 
   useEffect(() => {
-    if (!(auth as any)?.isAuthenticated) {
+    if (!auth?.isAuthenticated) {
       router.push("/sign-in");
+      return;
     }
-  }, [auth, router]);
+  }, [router, auth]);
 
-  if (!(auth as any)?.isAuthenticated) return null;
+  if (!auth?.isAuthenticated) return null;
+  if (showNotPermitted)
+    return (
+      <NotPermittedPage standalone onBack={() => setShowNotPermitted(false)} />
+    );
 
   const isStaging =
     typeof window !== "undefined" && window.location.href.includes("staging");
@@ -66,6 +70,7 @@ export default function Home() {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
   };
+
   return (
     <div className="min-h-screen content-center bg-gray-100 p-8 relative">
       {/* Logout button positioned at the top right of the screen */}

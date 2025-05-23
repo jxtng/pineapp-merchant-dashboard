@@ -21,6 +21,7 @@ export const APIEndpoints = {
       `/permissions/staff/${permissionId}`,
     UPDATE_ADMIN_PERMISSION: (permissionId: string) =>
       `/permissions/admin/${permissionId}`,
+    UPDATE_PERMISSION: (permissionId: string) => `/permissions/${permissionId}`,
   },
 
   notification: {
@@ -109,6 +110,9 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/tasks/${taskId}/status`,
     QUICK_ADD_STAFF: (merchant_id: string) =>
       `/merchants/${merchant_id}/staff/quick-add/`,
+    GET_STAFF_ATTENDANCE: (staffId: string) => `/staff/attendance/${staffId}`,
+    GET_STAFF_PAYMENT: (staffId: string) => `/staff/payment/${staffId}`,
+    GET_STAFF_SHIFT: (staffId: string) => `/staff/shift/${staffId}`,
   },
 
   staffPerformance: {

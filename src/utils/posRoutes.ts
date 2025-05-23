@@ -1,147 +1,96 @@
-import booking from "@/src/assets/dashboardIcons/booking.svg";
-import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
-import foodIcon from "@/src/assets/dashboardIcons/food-menu.svg";
-import invoice from "@/src/assets/dashboardIcons/invoice.svg";
-import logout from "@/src/assets/dashboardIcons/logout.svg";
-import peopleFill from "@/src/assets/dashboardIcons/people-fill.svg";
-import readyStock from "@/src/assets/dashboardIcons/ready-stock.svg";
-import settingsFill from "@/src/assets/dashboardIcons/settings.svg";
-import teaTime from "@/src/assets/dashboardIcons/tea-time.svg";
-import fileFill from "@/src/assets/dashboardIcons/file.svg";
+import {
+  MdDashboard,
+  MdInventory,
+  MdPeople,
+  MdSettings,
+  MdShoppingCart,
+  MdReceipt,
+  MdEventNote,
+  MdAccountBalance,
+  MdAssessment,
+} from "react-icons/md";
 
-export const adminSidebarLinksList = [
+// Unified dashboard routes list
+export const dashboardRoutes = [
   {
     title: "Dashboard",
-    href: "/admin",
+    href: "/dashboard",
+    exactMatch: true, // Only match exact /dashboard path
     page: "Dashboard",
-    icon: HomeIcon,
+    icon: MdDashboard,
+    permission: "dashboard",
     divider: true,
   },
   {
     title: "Products",
-    href: "/admin/products",
-    page: "Products lists",
-    icon: foodIcon,
+    href: "/dashboard/products",
+    page: "Products",
+    icon: MdShoppingCart,
+    permission: "products",
     divider: true,
   },
   {
-    title: "Order",
-    href: "/admin/order",
-    page: "POS/Order Manager",
-    icon: teaTime,
+    title: "Orders",
+    href: "/dashboard/order",
+    page: "Orders",
+    icon: MdReceipt,
+    permission: "pos",
     divider: true,
   },
   {
     title: "Inventory",
-    href: "/admin/inventory",
+    href: "/dashboard/inventory",
     page: "Inventory",
-    icon: readyStock,
+    icon: MdInventory,
+    permission: "inventory",
     divider: true,
   },
   {
     title: "E-Invoice",
-    href: "/admin/e-invoice",
+    href: "/dashboard/e-invoice",
     page: "E-Invoice",
-    icon: invoice,
+    icon: MdReceipt,
+    permission: "invoices",
     divider: true,
   },
   {
     title: "Reservations",
-    href: "/admin/reservation",
+    href: "/dashboard/reservation",
     page: "Reservations",
-    icon: booking,
+    icon: MdEventNote,
+    permission: "reservation",
     divider: true,
   },
   {
-    title: "Staffs",
-    href: "/admin/staff",
+    title: "Staff",
+    href: "/dashboard/staff",
     page: "Staff Management",
-    icon: peopleFill,
+    icon: MdPeople,
+    permission: "staff",
+    divider: true,
+  },
+  {
+    title: "Wallet & Payments",
+    href: "/dashboard/wallet-and-payment",
+    page: "Wallet and Payments",
+    icon: MdAccountBalance,
+    permission: "wallet",
     divider: true,
   },
   {
     title: "Reports",
-    href: "/admin/reports",
-    icon: fileFill,
+    href: "/dashboard/reports",
     page: "Reports",
+    icon: MdAssessment,
+    permission: "reports",
     divider: true,
   },
   {
     title: "Settings",
-    href: "/admin/settings",
-    icon: settingsFill,
+    href: "/dashboard/settings",
     page: "Settings",
-    divider: false,
-  },
-  {
-    title: "Logout",
-    href: "#",
-    icon: logout,
-    divider: false,
-  },
-];
-
-export const merchantSidebarLinksList = [
-  {
-    title: "Dashboard",
-    href: "/merchant",
-    page: "Dashboard",
-    icon: HomeIcon,
-    divider: true,
-  },
-  {
-    title: "Inventory",
-    href: "/merchant/inventory",
-    page: "Inventory",
-    icon: foodIcon,
-    divider: true,
-  },
-  {
-    title: "Order",
-    href: "/merchant/order",
-    page: "POS/Order Manager",
-    icon: teaTime,
-    divider: true,
-  },
-  {
-    title: "E-Invoice",
-    href: "/merchant/e-invoice",
-    page: "E-Invoice",
-    icon: invoice,
-    divider: true,
-  },
-  {
-    title: "Payments",
-    href: "/merchant/wallet-and-payment",
-    page: "Wallet and Payment",
-    icon: readyStock,
-    divider: true,
-  },
-  {
-    title: "Staffs",
-    href: "/merchant/staff",
-    page: "Staff Management",
-    icon: peopleFill,
-    divider: true,
-  },
-  {
-    title: "Reports",
-    href: "/merchant/reports",
-    page: "Reports",
-    icon: fileFill,
-    divider: true,
-  },
-  {
-    title: "Settings",
-    href: "/merchant/settings",
-    page: "Settings",
-    icon: settingsFill,
-    divider: false,
-  },
-  {
-    title: "Logout",
-    href: "#",
-    icon: logout,
+    icon: MdSettings,
+    permission: "settings",
     divider: false,
   },
 ];

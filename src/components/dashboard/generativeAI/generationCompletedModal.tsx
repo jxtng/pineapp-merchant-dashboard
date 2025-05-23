@@ -22,12 +22,8 @@ const GenerationCompletedModal: FC<GenerationCompletedModalProps> = ({
 
   if (!isOpen) return null;
   const handleProceedToResults = () => {
-    // Navigate to the Analytics History page
-    const basePath = window.location.pathname.includes("/admin/")
-      ? "/admin/generate-analytics/PredictionResults"
-      : "/merchant/generate-analytics/PredictionResults";
-    router.push(basePath);
-    onClose(); // Close the modal after redirection
+    router.push("/dashboard/generate-analytics/PredictionResults");
+    onClose();
   };
 
   return (

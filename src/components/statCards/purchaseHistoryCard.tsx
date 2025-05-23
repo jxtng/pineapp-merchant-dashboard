@@ -27,17 +27,17 @@ function PurchaseHistoryCard(props: Props) {
           />
         </div>
         <div className="flex flex-col gap-1">
-          <p className=" font-[400] text-neutral-800">{props.text}</p>
+          <p className=" font-semibold text-neutral-800">{props.text}</p>
 
-          <p className="text-base font-normal text-neutral-800">
+          <p className="text-base text-neutral-800">
             {props.text2} •{" "}
             <span
               className={classNames(
-                "capitalize",
-                props.status === "PAID" ? "text-green" : "text-red-600"
+                "font-medium",
+                props.status === "PAID" ? "text-primary" : "text-red-600"
               )}
             >
-              {props.status?.toLocaleLowerCase()}
+              {props.status}
             </span>
           </p>
         </div>

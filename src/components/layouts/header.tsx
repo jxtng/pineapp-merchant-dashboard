@@ -109,13 +109,7 @@ const Header = () => {
             </div>
           )}
 
-          <Link
-            href={
-              routeName !== "admin"
-                ? "/merchant/notifications"
-                : "/admin/notifications"
-            }
-          >
+          <Link href="/dashboard/notifications">
             <Image src={bell} alt="notifications" className="size-6" />
           </Link>
         </div>
