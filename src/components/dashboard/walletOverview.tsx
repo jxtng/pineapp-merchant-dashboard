@@ -33,7 +33,7 @@ function WalletOverview() {
         <div className="flex w-full justify-between items-start">
           <p className="">Purchase Tax Transaction History</p>
           <Link
-            href="/merchant/wallet-and-payment/purchase-tax-history"
+            href="/dashboard/wallet-and-payment/purchase-tax-history"
             className="text-primary underline hover:no-underline hover:text-primary transition-colors"
           >
             View All
@@ -43,7 +43,7 @@ function WalletOverview() {
         <div className="flex w-full justify-between items-start">
           <p className="">VAT Transaction History</p>
           <Link
-            href="/merchant/wallet-and-payment/vat-history"
+            href="/dashboard/wallet-and-payment/vat-history"
             className="text-primary underline hover:no-underline hover:text-primary transition-colors"
           >
             View All
@@ -53,7 +53,7 @@ function WalletOverview() {
         <div className="flex  w-full  justify-between items-start">
           <p className="">PAYE History</p>
           <Link
-            href="/merchant/wallet-and-payment/staff"
+            href="/dashboard/wallet-and-payment/staff"
             className="text-primary underline hover:no-underline hover:text-primary transition-colors"
           >
             View All

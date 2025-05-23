@@ -5,6 +5,7 @@ import { useAtom } from "jotai";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import Cookies from "js-cookie";
+import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
 
 /**
  * TokenCheck component handles authentication state and redirects:
@@ -15,6 +16,7 @@ import Cookies from "js-cookie";
 const TokenCheck = () => {
   const [auth, setAuth] = useAtom(authAtom);
   const router = useRouter();
+  const { findFirstAvailablePath } = usePermissionRedirect();
 
   useEffect(() => {
     // Get current path
@@ -45,12 +47,26 @@ const TokenCheck = () => {
       token &&
       hasAuth &&
       !(auth as any)?.isOnboardingCompleted &&
-      !currentPath.startsWith("/onBoarding") &&
+      !currentPath.startsWith("/onboarding") &&
       !currentPath.startsWith("/welcome")
     ) {
       router.push("/welcome");
+      return;
     }
-  }, [auth, setAuth, router]);
+
+    // If authenticated and onboarding completed, redirect to first available path
+    if (
+      token &&
+      hasAuth &&
+      (auth as any)?.isOnboardingCompleted &&
+      currentPath === "/"
+    ) {
+      const availablePath = findFirstAvailablePath();
+      if (availablePath) {
+        router.push(availablePath);
+      }
+    }
+  }, [auth, setAuth, router, findFirstAvailablePath]);
 
   return null;
 };

@@ -185,10 +185,7 @@ export default function GenerateAnalytics() {
         <div className="flex justify-end mb-4">
           <PrimaryButton
             onClick={() => {
-              const basePath = window.location.pathname.includes("/admin/")
-                ? "/admin/generate-analytics/PredictionResults"
-                : "/merchant/generate-analytics/PredictionResults";
-              router.push(basePath);
+              router.push("/dashboard/generate-analytics/PredictionResults");
             }}
             className="bg-primary text-white px-6 py-2 rounded-full hover:bg-[#006B3D] transition-colors"
           >

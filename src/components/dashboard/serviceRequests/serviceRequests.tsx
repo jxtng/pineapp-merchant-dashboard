@@ -425,14 +425,14 @@ function ServiceRequests() {
         onAddCategory={handleAddCategory}
         onAddServiceItem={handleAddServiceItem}
         onRequestCustomerService={() => {
-          router.push("/admin/customer-service-request");
+          router.push("/dashboard/customer-service-request");
         }}
       >
         <div className="mb-4 flex flex-col gap-4">
           <div className="flex justify-between items-center">
             <div className="flex gap-4">
               <a
-                href="/admin/service-categories"
+                href="/dashboard/service-categories"
                 className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
               >
                 View & Edit Service Categories {">>"}

@@ -104,7 +104,7 @@ function FundWallet() {
         <div className="flex font-medium text-lg w-full  justify-between items-start">
           <p className="">Wallet Transaction History</p>
           <Link
-            href="/merchant/wallet-and-payment/history"
+            href="/dashboard/wallet-and-payment/history"
             className="underline text-primary hover:no-underline"
           >
             View All

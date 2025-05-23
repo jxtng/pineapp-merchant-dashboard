@@ -17,7 +17,7 @@ export default function PerformanceTableAction({ row }: { row: any }) {
       icon: <IoMdEye />,
       label: "View",
       onClick(row: any) {
-        router.push(`/admin/staff/performance/${row._id}`);
+        router.push(`/dashboard/staff/performance/${row._id}`);
       },
     },
     {
@@ -25,7 +25,7 @@ export default function PerformanceTableAction({ row }: { row: any }) {
       label: "Edit Review",
       name: "edit",
       onClick(row: any) {
-        router.push(`/admin/staff/performance/edit/${row._id}`);
+        router.push(`/dashboard/staff/performance/edit/${row._id}`);
       },
     },
     {

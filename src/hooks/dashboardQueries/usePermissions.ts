@@ -2,13 +2,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
 import { notify } from "@/src/utils/function";
-import { PermissionSections, UserPermission } from "@/src/types/permissions";
+// import type { Permissions, UserPermission } from "@/src/types/permissions";
 import { useAtomValue } from "jotai";
 import { authAtom } from "@/src/store/authAtoms";
+import { Permissions } from "@/src/types/permissions";
 
 interface PermissionPayload {
   permissionId: string;
-  permissions: PermissionSections;
+  permissions: any;
   isAdmin: boolean;
 }
 
@@ -17,7 +18,7 @@ export const usePermissions = () => {
   const auth = useAtomValue<any>(authAtom);
 
   const { data: allPermissions, isLoading: isLoadingPermissions } = useQuery<
-    UserPermission[]
+    any[]
   >({
     queryKey: ["permissions"],
     queryFn: async () => {
@@ -29,13 +30,13 @@ export const usePermissions = () => {
   });
 
   const { data: currentUserPermissions, isLoading: isLoadingCurrentUser } =
-    useQuery<PermissionSections>({
+    useQuery<Permissions>({
       queryKey: ["currentUserPermissions"],
       queryFn: async () => {
         const response = await api.get(
           APIEndpoints.permissions.GET_CURRENT_USER_PERMISSIONS
         );
-        return response.data.permissions;
+        return response.data.permissions.admin;
       },
     });
 

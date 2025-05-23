@@ -111,13 +111,11 @@ const useAuthQueries = () => {
         const identifier = phoneNumber || email;
 
         try {
-          // Request OTP before redirecting
           await requestOTPMutation.mutateAsync({
             [type]: identifier,
           });
           router.push("/verify?source=login");
         } catch (otpError) {
-          // If OTP request fails, we've already shown the error message
           console.error("Failed to request OTP:", otpError);
         }
       }
@@ -125,7 +123,6 @@ const useAuthQueries = () => {
     onSuccess: (data) => {
       notify(data.message, { type: "success" });
 
-      // Set cookie with appropriate domain
       const cookieOptions = {
         domain: getCookieDomain(),
         secure: !window.location.hostname.includes("localhost"),
@@ -142,12 +139,8 @@ const useAuthQueries = () => {
         isOnboardingCompleted: data.data.is_onboarding_completed,
       });
 
-      router.push(
-        getRedirectUrl(
-          decodedToken?.type?.toLowerCase(),
-          decodedToken?.staff_role?.toLowerCase()
-        )
-      );
+      // Let TokenCheck handle the redirection based on permissions
+      router.push("/");
     },
   });
 
@@ -273,14 +266,3 @@ const useAuthQueries = () => {
 };
 
 export default useAuthQueries;
-function getRedirectUrl(type: string, staff_role?: string): string {
-  if (type === "user") {
-    return "/onBoarding";
-  } else if (type === "merchant") {
-    return "/merchant";
-  } else if (type === "staff" && staff_role?.toLowerCase() === "admin") {
-    return "/admin";
-  }
-
-  return "/";
-}

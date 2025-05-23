@@ -9,7 +9,7 @@ import NewTaskCard from "@/src/components/dashboard/staff/newTaskCard";
 import SidebarOptions from "@/src/components/layouts/sidebarOptions";
 import { useGetStaff } from "@/src/hooks/dashboardQueries/staffQueries";
 import useDebounce from "@/src/hooks/useDebounce";
-import { routeNameAtom, sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { authAtom } from "@/src/store/authAtoms";
 import { classNames } from "@/src/utils/function";
 import { useAtomValue } from "jotai";
@@ -37,16 +37,13 @@ const StaffContent = () => {
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const allStaff = useGetStaff(page + 1, debouncedInputValue);
   const auth = useAtomValue(authAtom);
-  const routeName = useAtomValue(routeNameAtom);
-  const isAdmin = routeName === "admin";
+  const isAdmin = auth?.staff_role === "admin";
 
   // Update URL when tab changes
   const handleTabChange = (
     tab: "staffManagement" | "taskTracker" | "staffAttendance"
   ) => {
-    // Update state first to avoid flickering
     setActiveView(tab);
-    // Then update URL without refreshing the page
     const url = new URL(window.location.href);
     url.searchParams.set("tab", tab);
     window.history.pushState({}, "", url);
@@ -76,6 +73,7 @@ const StaffContent = () => {
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, [activeView]);
+
   return (
     <article>
       {isAdmin && (

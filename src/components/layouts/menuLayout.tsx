@@ -113,7 +113,9 @@ export const MenuLayout: React.FC<HeaderProps> = ({
             {newMenu && (
               <div className="flex gap-3 ml-auto">
                 <PrimaryButton size="sm" width="w-fit" variant="transparent">
-                  <Link href="/admin/service-requests">Service Request</Link>
+                  <Link href="/dashboard/service-requests">
+                    Service Request
+                  </Link>
                 </PrimaryButton>
 
                 <PrimaryButton
