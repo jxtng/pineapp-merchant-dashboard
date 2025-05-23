@@ -1,22 +1,23 @@
-import booking from "@/src/assets/dashboardIcons/booking.svg";
-import HomeIcon from "@/src/assets/dashboardIcons/dashboard-fill.svg";
-import foodIcon from "@/src/assets/dashboardIcons/food-menu.svg";
-import invoice from "@/src/assets/dashboardIcons/invoice.svg";
-import logout from "@/src/assets/dashboardIcons/logout.svg";
-import peopleFill from "@/src/assets/dashboardIcons/people-fill.svg";
-import readyStock from "@/src/assets/dashboardIcons/ready-stock.svg";
-import settingsFill from "@/src/assets/dashboardIcons/settings.svg";
-import teaTime from "@/src/assets/dashboardIcons/tea-time.svg";
-import fileFill from "@/src/assets/dashboardIcons/file.svg";
-import walletIcon from "@/src/assets/dashboardIcons/wallet-fill.svg";
+import {
+  MdDashboard,
+  MdInventory,
+  MdPeople,
+  MdSettings,
+  MdShoppingCart,
+  MdReceipt,
+  MdEventNote,
+  MdAccountBalance,
+  MdAssessment,
+} from "react-icons/md";
 
 // Unified dashboard routes list
 export const dashboardRoutes = [
   {
     title: "Dashboard",
     href: "/dashboard",
+    exactMatch: true, // Only match exact /dashboard path
     page: "Dashboard",
-    icon: HomeIcon,
+    icon: MdDashboard,
     permission: "dashboard",
     divider: true,
   },
@@ -24,7 +25,7 @@ export const dashboardRoutes = [
     title: "Products",
     href: "/dashboard/products",
     page: "Products",
-    icon: foodIcon,
+    icon: MdShoppingCart,
     permission: "products",
     divider: true,
   },
@@ -32,7 +33,7 @@ export const dashboardRoutes = [
     title: "Orders",
     href: "/dashboard/order",
     page: "Orders",
-    icon: teaTime,
+    icon: MdReceipt,
     permission: "pos",
     divider: true,
   },
@@ -40,7 +41,7 @@ export const dashboardRoutes = [
     title: "Inventory",
     href: "/dashboard/inventory",
     page: "Inventory",
-    icon: readyStock,
+    icon: MdInventory,
     permission: "inventory",
     divider: true,
   },
@@ -48,7 +49,7 @@ export const dashboardRoutes = [
     title: "E-Invoice",
     href: "/dashboard/e-invoice",
     page: "E-Invoice",
-    icon: invoice,
+    icon: MdReceipt,
     permission: "invoices",
     divider: true,
   },
@@ -56,7 +57,7 @@ export const dashboardRoutes = [
     title: "Reservations",
     href: "/dashboard/reservation",
     page: "Reservations",
-    icon: booking,
+    icon: MdEventNote,
     permission: "reservation",
     divider: true,
   },
@@ -64,7 +65,7 @@ export const dashboardRoutes = [
     title: "Staff",
     href: "/dashboard/staff",
     page: "Staff Management",
-    icon: peopleFill,
+    icon: MdPeople,
     permission: "staff",
     divider: true,
   },
@@ -72,7 +73,7 @@ export const dashboardRoutes = [
     title: "Wallet & Payments",
     href: "/dashboard/wallet-and-payment",
     page: "Wallet and Payments",
-    icon: walletIcon,
+    icon: MdAccountBalance,
     permission: "wallet",
     divider: true,
   },
@@ -80,7 +81,7 @@ export const dashboardRoutes = [
     title: "Reports",
     href: "/dashboard/reports",
     page: "Reports",
-    icon: fileFill,
+    icon: MdAssessment,
     permission: "reports",
     divider: true,
   },
@@ -88,7 +89,7 @@ export const dashboardRoutes = [
     title: "Settings",
     href: "/dashboard/settings",
     page: "Settings",
-    icon: settingsFill,
+    icon: MdSettings,
     permission: "settings",
     divider: false,
   },

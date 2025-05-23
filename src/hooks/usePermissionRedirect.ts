@@ -17,8 +17,6 @@ export const usePermissionRedirect = () => {
   const { currentUserPermissions } = usePermissions();
   const permissions = (currentUserPermissions || {}) as AdminPermissions;
 
-  console.log(currentUserPermissions);
-
   const pathPermissionMap: Record<string, keyof AdminPermissions> = {
     "/dashboard": "dashboard",
     "/inventory": "inventory",
@@ -29,15 +27,16 @@ export const usePermissionRedirect = () => {
     "/reservation": "reservation",
     "/staff": "staff",
     "/reports": "reports",
+    "/analytics": "reports", // Analytics tied to reports
     "/settings": "settings",
     "/notifications": "dashboard", // Notifications tied to dashboard access
     "/e-invoice": "invoices", // E-invoice tied to invoice permissions
     "/generate-analytics": "reports", // Analytics tied to reports
     "/order": "pos", // Orders tied to POS
-    "/service-requests": "dashboard",
-    "/service-categories": "dashboard",
-    "/customer-service-request": "dashboard",
-    "/wallet-and-payment": "wallet",
+    "/service-requests": "products", // Service requests tied to products
+    "/service-categories": "products", // Service categories tied to products
+    "/customer-service-request": "products", // Customer service request tied to products
+    "/wallet-and-payment": "wallet", // Wallet and payment tied to wallet
   };
 
   const matchPath = (path: string) => {

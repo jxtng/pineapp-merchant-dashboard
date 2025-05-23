@@ -31,13 +31,10 @@ export const OrderLayout: React.FC<HeaderProps> = ({
   setPage = () => {},
 }) => {
   const totalPages = Math.ceil(totalOrders / 10);
-  const pathname = usePathname();
   const router = useRouter();
 
   const handleTakeNewOrder = () => {
-    // Determine the base path from the current URL
-    const basePath = pathname.includes("/merchant") ? "/merchant" : "/admin";
-    router.push(`${basePath}/order/new`);
+    router.push(`/dashboard/order/new`);
   };
 
   return (

@@ -168,7 +168,7 @@ export const TaxAction = () => {
             <div className="max-w-full w-[26.25rem] mx-auto">
               <PrimaryButton
                 onClick={() =>
-                  router.push("/merchant/wallet-and-payment/history")
+                  router.push("/dashboard/wallet-and-payment/history")
                 }
                 variant="transparent"
               >
@@ -329,7 +329,6 @@ const PayCard = ({
             <Select
               onSelect={(option: { label: string; value: string }) => {
                 formik.setFieldValue(`account_details.bank.name`, option.label);
-
                 formik.setFieldValue(`account_details.bank.code`, option.value);
               }}
               variant="coloured"

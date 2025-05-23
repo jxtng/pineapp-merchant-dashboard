@@ -155,10 +155,6 @@ const useAuthQueries = () => {
       action?: string;
       otp: string;
     }): Promise<{ message: string; data: any }> => {
-      if (path === "/forgot-password/admin/verify-otp") {
-        rest.action = "forget_password";
-      }
-
       // Determine which identifier to use in the URL
       const identifier = phone_number || email;
       if (!identifier) {
@@ -172,12 +168,7 @@ const useAuthQueries = () => {
     },
     onSuccess: (data) => {
       notify(data.message, { type: "success" });
-      if (path === "/forgot-password/admin/verify-otp") {
-        setToken(data?.data?.token);
-        router.push("/forgot-password/admin/reset");
-      } else {
-        setView("success");
-      }
+      setView("success");
     },
   });
 
@@ -196,7 +187,7 @@ const useAuthQueries = () => {
     },
     onSuccess: (data) => {
       notify(data.message, { type: "success" });
-      router.push("/forgot-password/admin/verify-otp");
+      router.push("/forgot-password/verify-otp");
     },
   });
 
