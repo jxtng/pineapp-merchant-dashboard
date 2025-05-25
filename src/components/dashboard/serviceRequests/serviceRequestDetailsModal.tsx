@@ -64,10 +64,10 @@ const ServiceRequestDetailsModal: React.FC<ServiceRequestDetailsModalProps> = ({
                 <p className="font-medium">{requestData.customer.room}</p>
               </div>
             )}
-            {requestData.customer?.user?.email && (
+            {requestData.customer?.email && (
               <div>
                 <p className="text-sm text-gray-500">Email</p>
-                <p className="font-medium">{requestData.customer.user.email}</p>
+                <p className="font-medium">{requestData.customer.email}</p>
               </div>
             )}
           </div>

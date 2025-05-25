@@ -74,9 +74,9 @@ const Profile: Component = ({ staff }) => {
   return (
     <div className="flex gap-4 items-center">
       <div className="image-wrapper relative rounded-full border-2 border-orange-900 size-24 flex justify-center items-center overflow-hidden shrink-0">
-        {staff.user.image ? (
+        {staff.image ? (
           <Image
-            src={staff.user.image}
+            src={staff.image}
             fill={true}
             alt="Staff Image"
             className="size-full object-cover"
@@ -86,7 +86,7 @@ const Profile: Component = ({ staff }) => {
         )}
       </div>
       <div className="user-info">
-        <h2 className="text-xl font-bold text-orange-800">{staff.user.name}</h2>
+        <h2 className="text-xl font-bold text-orange-800">{staff.name}</h2>
         <span className="">{staff.staff_id}</span>
         <div className="flex items-center text-sm">
           <span className="text-orange-800 font-semibold capitalize">

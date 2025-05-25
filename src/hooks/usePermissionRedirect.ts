@@ -14,7 +14,7 @@ interface AdminPermissions {
 }
 
 export const usePermissionRedirect = () => {
-  const { currentUserPermissions } = usePermissions();
+  const { currentUserPermissions, isLoadingCurrentUser } = usePermissions();
   const permissions = (currentUserPermissions || {}) as AdminPermissions;
 
   const pathPermissionMap: Record<string, keyof AdminPermissions> = {
@@ -62,5 +62,10 @@ export const usePermissionRedirect = () => {
     return availablePath || null;
   };
 
-  return { hasPermission, findFirstAvailablePath, permissions };
+  return {
+    hasPermission,
+    findFirstAvailablePath,
+    permissions,
+    isLoadingCurrentUser,
+  };
 };

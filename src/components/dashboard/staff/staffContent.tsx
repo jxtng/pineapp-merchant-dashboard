@@ -37,7 +37,7 @@ const StaffContent = () => {
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const allStaff = useGetStaff(page + 1, debouncedInputValue);
   const auth = useAtomValue(authAtom);
-  const isAdmin = auth?.staff_role === "admin";
+  const isAdmin = auth?.staff_role?.toLowerCase() === "admin";
 
   // Update URL when tab changes
   const handleTabChange = (
@@ -185,7 +185,7 @@ const StaffContent = () => {
               className="h-12 w-full md:max-w-lg px-3 rounded-[10px] border-primary/[26%] border bg-green-50/50 outline-none"
             />
 
-            {isAdmin &&
+            {/* {isAdmin &&
               (activeView === "staffManagement" ||
                 activeView === "staffAttendance") && (
                 <PrimaryButton
@@ -194,7 +194,7 @@ const StaffContent = () => {
                 >
                   Add New Staff
                 </PrimaryButton>
-              )}
+              )} */}
             {activeView === "taskTracker" && (
               <PrimaryButton
                 className="h-12 whitespace-nowrap max-w-60"
@@ -217,10 +217,8 @@ const StaffContent = () => {
         )}
       </section>
 
-      <SidebarOptions
-        title={activeView === "taskTracker" ? "Add New Task" : "Add New Staff"}
-      >
-        {activeView === "taskTracker" ? <NewTaskCard /> : <NewStaffCard />}
+      <SidebarOptions title="Add New Task">
+        {activeView === "taskTracker" && <NewTaskCard />}
       </SidebarOptions>
     </article>
   );

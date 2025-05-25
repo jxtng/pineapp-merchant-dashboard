@@ -51,9 +51,9 @@ const ManagementView = ({
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
           <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-neutral-800 overflow-hidden">
-            {row.user.image ? (
+            {row.image ? (
               <Image
-                src={row.user.image}
+                src={row.image}
                 alt="Profile"
                 width={27}
                 height={27}
@@ -61,7 +61,7 @@ const ManagementView = ({
               />
             ) : (
               <div className="h-full w-full bg-gray-200 grid place-items-center text-xs font-medium">
-                {row.user.name
+                {row.name
                   .split(" ")
                   .map((n: any[]) => n[0])
                   .join("")
@@ -70,7 +70,7 @@ const ManagementView = ({
             )}
           </div>
           <div>
-            <p>{row.user.name}</p>
+            <p>{row.name}</p>
             <p className="text-xs text-[#6E4C31] capitalize">
               {String(row?.role).toLowerCase()}
             </p>

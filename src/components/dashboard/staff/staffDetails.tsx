@@ -51,10 +51,10 @@ const StaffDetails = () => {
 
             <div className="flex flex-col gap-4 items-center w-fit">
               <div className="aspect-square w-[9.375rem] md:w-[15.625rem] xxl:w-[20.8125rem] relative rounded-full overflow-hidden border border-primary">
-                {data?.staff?.user?.image ? (
+                {data?.staff?.image ? (
                   <Image
-                    src={data?.staff?.user?.image}
-                    alt={data?.staff?.user?.name}
+                    src={data?.staff?.image}
+                    alt={data?.staff?.name}
                     width={300}
                     height={300}
                     className="size-full object-cover"
@@ -62,7 +62,7 @@ const StaffDetails = () => {
                 ) : (
                   <div className="size-full bg-white border-primary/80 grid place-items-center">
                     <span className="text-primary-neutral-800 text-4xl md:text-6xl">
-                      {data?.staff?.user?.name
+                      {data?.staff?.name
                         ?.split(" ")
                         .map((name: any[]) => name[0])
                         .join("")}
@@ -110,20 +110,14 @@ const StaffDetails = () => {
               </h2>
 
               <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid sm:grid-cols-2 gap-5 p-[1.5625rem]">
-                <TextItem title="Full Name" content={data?.staff?.user?.name} />
-                <TextItem title="Email" content={data?.staff?.user?.email} />
+                <TextItem title="Full Name" content={data?.staff?.name} />
+                <TextItem title="Email" content={data?.staff?.email} />
                 <TextItem
                   title="Phone number"
-                  content={data?.staff?.user?.phone_number}
+                  content={data?.staff?.phone_number}
                 />
-                <TextItem
-                  title="Date of birth"
-                  content={data?.staff?.user?.age}
-                />
-                <TextItem
-                  title="Address"
-                  content={data?.staff?.user?.address}
-                />
+                <TextItem title="Date of birth" content={data?.staff?.age} />
+                <TextItem title="Address" content={data?.staff?.address} />
               </div>
             </div>
 
@@ -205,7 +199,7 @@ const StaffDetails = () => {
           <p>
             Are you sure you want to delete{" "}
             <span className="text-primary font-medium">
-              {data?.staff?.user?.name}
+              {data?.staff?.name}
             </span>
             ?
           </p>

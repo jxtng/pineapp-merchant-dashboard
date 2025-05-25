@@ -32,7 +32,7 @@ const StaffInformation: React.FC<{
 
   const staffDetails = {
     ID: currentStaff?.staff_id,
-    Name: currentStaff?.user?.name,
+    Name: currentStaff?.name,
     Department: currentStaff?.department,
     Role: currentStaff?.role,
     "Employment Date":
@@ -107,7 +107,7 @@ const StaffInformation: React.FC<{
                     ID: <span className="font-bold">{staff.staff_id}</span>
                   </div>
                   <div className="staff-name">
-                    Name: <span className="font-bold">{staff.user.name}</span>
+                    Name: <span className="font-bold">{staff.name}</span>
                   </div>
                   <div className="staff-role">
                     Role: <span className="font-bold">{staff.role}</span>

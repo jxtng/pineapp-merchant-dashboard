@@ -41,7 +41,7 @@ const columns = [
   },
   {
     Header: "Staff Name",
-    accessor: "staff.user.name",
+    accessor: "staff.name",
   },
   {
     Header: "Start Date",
@@ -108,7 +108,7 @@ export default function StaffPerformancePage() {
     const searchFilter =
       !search ||
       review.staff.staff_id.toLowerCase().includes(search) ||
-      review.staff.user.name.toLowerCase().includes(search) ||
+      review.staff.name.toLowerCase().includes(search) ||
       formatDate(review.review_start_date).toLowerCase().includes(search) ||
       formatedEndDate.includes(search) ||
       review.status.toLowerCase().includes(search);

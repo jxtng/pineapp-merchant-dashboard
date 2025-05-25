@@ -31,7 +31,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
 
     return searchTerms.some(
       (term) =>
-        item?.staff?.user?.name.toLowerCase().includes(term) ||
+        item?.staff?.name.toLowerCase().includes(term) ||
         item?.status.toLowerCase().includes(term) ||
         item?.title.toLowerCase().includes(term) ||
         item?.description.toLowerCase().includes(term) ||
@@ -63,7 +63,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
   const columns = [
     {
       Header: "Staff Name",
-      accessor: "staff.user.name",
+      accessor: "staff.name",
     },
     {
       Header: "Task Title",
@@ -211,7 +211,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
           <p>
             Are you sure you want to delete{" "}
             <span className="text-primary font-medium">
-              {data?.staff?.user?.name}
+              {data?.staff?.name}
             </span>
             ?
           </p>

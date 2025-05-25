@@ -28,7 +28,7 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
   };
 
   const initialValues: InferType<typeof newTaskSchema> = {
-    staff_id: data?.staff?.user?._id ?? "",
+    staff_id: data?.staff?._id ?? "",
     title: data?.title ?? "",
     inception_date: formatDateForInput(data?.inception_date) ?? "",
     deadline: formatDateForInput(data?.deadline) ?? "",

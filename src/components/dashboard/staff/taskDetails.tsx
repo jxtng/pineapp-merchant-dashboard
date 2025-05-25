@@ -43,7 +43,7 @@ const TaskDetails = () => {
                 <TextItem title="Title" content={data?.title} />
                 <TextItem
                   title="User assigned current task"
-                  content={data?.staff?.user?.name}
+                  content={data?.staff?.name}
                 />
                 <TextItem
                   title="Inception Date"

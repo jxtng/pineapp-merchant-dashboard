@@ -12,11 +12,13 @@ import { FaSignOutAlt } from "react-icons/fa";
 import Cookies from "js-cookie";
 import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
 import NotPermittedPage from "@/src/components/NotPermittedPage";
+import { CustomSpinner } from "@/src/components/loading/customSpinner";
 
 export default function Home() {
   const router = useRouter();
   const auth = useAtomValue(authAtom);
-  const { findFirstAvailablePath, permissions } = usePermissionRedirect();
+  const { findFirstAvailablePath, permissions, isLoadingCurrentUser } =
+    usePermissionRedirect();
   const [showNotPermitted, setShowNotPermitted] = useState(false);
 
   console.log(permissions);
@@ -49,8 +51,13 @@ export default function Home() {
       return;
     }
   }, [router, auth]);
-
   if (!auth?.isAuthenticated) return null;
+
+  // Show loading while checking permissions
+  if (isLoadingCurrentUser) {
+    return <CustomSpinner size="lg" />;
+  }
+
   if (showNotPermitted)
     return (
       <NotPermittedPage standalone onBack={() => setShowNotPermitted(false)} />

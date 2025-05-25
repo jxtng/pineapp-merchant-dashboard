@@ -38,16 +38,16 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
   const roles = [{ label: "Admin" }, { label: "Staff" }];
 
   const initialValues: StaffQuerries["createStaff"]["payload"] = {
-    name: data?.staff?.user?.name ?? "",
-    phone_number: data?.staff?.user?.phone_number ?? "",
-    email: data?.staff?.user?.email ?? "",
+    name: data?.staff?.name ?? "",
+    phone_number: data?.staff?.phone_number ?? "",
+    email: data?.staff?.email ?? "",
     salary: data?.staff?.salary.basic ?? "",
     details: data?.staff?.details ?? "",
     role: data?.staff?.role ?? "",
     shifts: data?.staff?.shifts ?? [{ day: "", start_time: "", end_time: "" }],
-    address: data?.staff?.user?.address ?? "",
-    image: data?.staff?.user?.image ?? "",
-    image_key: data?.staff?.user?.image_key ?? "",
+    address: data?.staff?.address ?? "",
+    image: data?.staff?.image ?? "",
+    image_key: data?.staff?.image_key ?? "",
     account_details: data?.staff?.account_details ?? {
       account_name: "",
       account_number: "",
@@ -157,7 +157,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
         <div className="flex flex-col gap-5 px-4 pb-8">
           <ImageUploader
             className="mb-4 w-[239px] rounded-lg h-[273px]"
-            apiImage={data?.staff?.user?.image ?? ""}
+            apiImage={data?.staff?.image ?? ""}
             defaultIcon={uploadImageIcon}
             onBase64Change={handleBase64Change}
           />

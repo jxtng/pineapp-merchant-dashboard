@@ -7,6 +7,7 @@ import { DishCard } from "@/src/components/statCards/dishCard";
 import useDashBoardQueries from "@/src/hooks/dashboardQueries/dashBoardQueries";
 import { useState } from "react";
 import Spinner from "../spinner";
+import { CustomSpinner } from "../loading/customSpinner";
 import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
 import { useRouter } from "next/navigation";
@@ -17,8 +18,13 @@ import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
-  const { hasPermission } = usePermissionRedirect();
+  const { hasPermission, isLoadingCurrentUser } = usePermissionRedirect();
   const { statsValues, data, isLoading } = useDashBoardQueries();
+
+  // Show loading while checking permissions
+  if (isLoadingCurrentUser) {
+    return <CustomSpinner size="lg" />;
+  }
 
   return (
     <>
