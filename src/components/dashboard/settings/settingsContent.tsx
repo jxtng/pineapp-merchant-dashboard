@@ -11,9 +11,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Business from "./business";
 import Logistics from "./logistics";
 import Profile from "./profile";
-import AddUser from "./addUser";
-import Permissions from "./permission";
-import NewPermission from "./newPermission";
+import RolesManagement from "./roles/RolesManagement";
+import CreateUserAccess from "./createUserAccess/CreateUserAccess";
 
 type Props = {};
 
@@ -38,7 +37,6 @@ export default function SettingsContent({}: Props) {
         activeicon: settingsLight,
         icon: settingsDark,
         name: "Customize Business Look",
-
         component: <Business />,
       },
       {
@@ -50,19 +48,14 @@ export default function SettingsContent({}: Props) {
       {
         activeicon: settingsLight,
         icon: settingsDark,
-        name: "Permission Control",
-        component: (
-          <div className="w-full space-y-8 container mx-auto">
-            {/* <Permissions /> */}
-            <NewPermission />
-          </div>
-        ),
+        name: "Role Management",
+        component: <RolesManagement />,
       },
       {
         activeicon: settingsLight,
         icon: settingsDark,
-        name: "User Access",
-        component: <AddUser />,
+        name: "Create User Access",
+        component: <CreateUserAccess />,
       },
       {
         activeicon: logoutIcon,

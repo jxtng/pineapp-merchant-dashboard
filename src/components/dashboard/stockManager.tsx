@@ -6,6 +6,7 @@ import { HiTrash } from "react-icons/hi2";
 import { TbHomeCheck, TbHomeX } from "react-icons/tb";
 import { useSetAtom } from "jotai";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { FiCopy } from "react-icons/fi";
 
 import Table from "@/src/components/table/Table";
 
@@ -82,8 +83,8 @@ function StockManager() {
       accessor: "product_Name",
       Cell: (row: any) => (
         <div className="space-y-2">
-          <p>{row.name}</p>
-          <p className="font-light min-w-52 text-wrap w-full">
+          <p className="font-medium">{row.name}</p>
+          <p className="font-light min-w-52 text-wrap w-full line-clamp-2 text-sm">
             {row.description}
           </p>
         </div>
@@ -93,7 +94,19 @@ function StockManager() {
       Header: "Item ID",
       accessor: "id",
       Cell: (row: any) => (
-        <p className="truncate max-w-16 inline-block">{row._id}</p>
+        <div className="group relative flex items-center gap-2">
+          <p className="truncate max-w-16 inline-block">{row._id}</p>
+          <button
+            onClick={() => {
+              navigator.clipboard.writeText(row._id);
+              toast.success("ID copied to clipboard!");
+            }}
+            className="opacity-0 group-hover:opacity-100 transition-opacity"
+            title="Copy ID to clipboard"
+          >
+            <FiCopy className="text-gray-500 hover:text-primary" />
+          </button>
+        </div>
       ),
     },
     {
@@ -113,11 +126,10 @@ function StockManager() {
       Cell: (row: any) => <p>{row.inventory}</p>,
     },
     {
-      Header: "Reorder/Restock Level",
-      accessor: "reorder",
-      Cell: (row: any) => <p>#{row.reorder}</p>,
+      Header: "Unit Price",
+      accessor: "price",
+      Cell: (row: any) => <p>₦{row.price.toLocaleString()}</p>,
     },
-    { Header: "Unit Price", accessor: "price" },
     {
       Header: "Expected Revenue",
       accessor: "revenue",

@@ -184,7 +184,6 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                   name="role"
                   placeholder="e.g Staff"
                   label="Role"
-                  variant="coloured"
                   value={field.value}
                   onSelect={(val: { label: string }) =>
                     formik.setFieldValue(`role`, val.label)
@@ -260,7 +259,6 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
 
                 formik.setFieldValue(`account_details.bank.code`, option.value);
               }}
-              variant="coloured"
               type="text"
               name="account_details.bank"
               searchPlaceholder="Search Bank"
@@ -301,7 +299,6 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                                 name={`shifts.${index}.day`}
                                 placeholder="e.g Monday"
                                 label="Shift Start Day"
-                                variant="coloured"
                                 value={field.value}
                                 onSelect={(val: { label: string }) =>
                                   formik.setFieldValue(
@@ -325,7 +322,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                                 name={`shifts.${index}.day`}
                                 placeholder="e.g Sunday"
                                 label="Shift End Day"
-                                variant="coloured"
+                                
                                 value={field.value}
                                 onSelect={(val: { label: string }) =>
                                   formik.setFieldValue(

@@ -482,3 +482,66 @@ export type ServiceOptionResponse = {
     option: ServiceOption;
   };
 };
+
+export type StaffRolePermissions = {
+  roleManagement: boolean;
+  userManagement: boolean;
+  admin: {
+    dashboard: boolean;
+    inventory: boolean;
+    invoices: boolean;
+    wallet: boolean;
+    products: boolean;
+    pos: boolean;
+    reservation: boolean;
+    staff: boolean;
+    reports: boolean;
+    settings: boolean;
+  };
+  accounting: {
+    dashboard: boolean;
+    invoices: boolean;
+    wallet: boolean;
+    transactions: boolean;
+    cashflow: boolean;
+    bank: boolean;
+    reports: boolean;
+    settings: boolean;
+  };
+  hr: {
+    dashboard: boolean;
+    salary: boolean;
+    staff: boolean;
+    documents: boolean;
+    learning: boolean;
+    self_service: boolean;
+    employee_relations: boolean;
+    settings: boolean;
+  };
+  sales: {
+    orders: boolean;
+    room_reservations: boolean;
+    table_reservations: boolean;
+  };
+  kitchen: {
+    kitchen: boolean;
+    bar: boolean;
+  };
+};
+
+export type StaffRole = {
+  _id: string;
+  name: string;
+  merchant: string;
+  permissions: StaffRolePermissions;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type StaffRoleQueryTypes = {
+  staffRoles: StaffRole[];
+  role: {
+    name: string;
+    permissions: StaffRolePermissions;
+  };
+};

@@ -24,6 +24,13 @@ export const APIEndpoints = {
     UPDATE_PERMISSION: (permissionId: string) => `/permissions/${permissionId}`,
   },
 
+  staffRoles: {
+    GET_ALL_ROLES: "/staff-roles",
+    CREATE_ROLE: "/staff-roles",
+    UPDATE_ROLE: (id: string) => `/staff-roles/${id}`,
+    DELETE_ROLE: (id: string) => `/staff-roles/${id}`,
+  },
+
   notification: {
     ALL_NOTIFICATION: "/notifications",
     MARK_NOTIFICATION: (notification_id: string) =>
@@ -113,6 +120,8 @@ export const APIEndpoints = {
     GET_STAFF_ATTENDANCE: (staffId: string) => `/staff/attendance/${staffId}`,
     GET_STAFF_PAYMENT: (staffId: string) => `/staff/payment/${staffId}`,
     GET_STAFF_SHIFT: (staffId: string) => `/staff/shift/${staffId}`,
+    INVITE_STAFF: (merchant_id: string) =>
+      `/merchants/${merchant_id}/staff/invite`,
   },
 
   staffPerformance: {
@@ -261,5 +270,11 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/services-request/${request_id}`,
     CUSTOMER_SERVICE_REQUEST: (merchant_id: string) =>
       `/merchants/${merchant_id}/services-request/customer`,
+  },
+
+  staffAccess: {
+    GET_ALL_STAFF_ACCESS: "/staff-access",
+    UPDATE_STAFF_ACCESS: (id: string) => `/staff-access/${id}`,
+    DELETE_STAFF_ACCESS: (id: string) => `/staff-access/${id}`,
   },
 };

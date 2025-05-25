@@ -29,7 +29,7 @@ export default function Register() {
       >
         <PrimaryInput
           name="phone_number"
-          labelVariant="coloured"
+          label
           variant="plain"
           size="lg"
           label="Phone Number"
@@ -51,7 +51,7 @@ export default function Register() {
         />
         <PrimaryInput
           name="email"
-          labelVariant="coloured"
+          label
           variant="plain"
           size="lg"
           label="Email"
@@ -69,7 +69,7 @@ export default function Register() {
         />
         <PrimaryInput
           name="businessCategory"
-          labelVariant="coloured"
+          label
           variant="plain"
           size="lg"
           label="Business Category"
@@ -92,7 +92,7 @@ export default function Register() {
         <div>
           <PrimaryInput
             name="password"
-            labelVariant="coloured"
+            label
             variant="plain"
             size="lg"
             type="password"
@@ -111,7 +111,7 @@ export default function Register() {
 
         <PrimaryInput
           name="confirmPassword"
-          labelVariant="coloured"
+          label
           variant="plain"
           size="lg"
           type="password"

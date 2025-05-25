@@ -34,16 +34,6 @@ export const InventoryCards = ({
   const [purchaseTaxToggle, setPurchaseTaxToggle] = useState(false);
   const [vatToggle, setVatToggle] = useState(false);
 
-  const [selectedCategories, setSelectedCategories] = useState<
-    Record<string, any>[]
-  >(
-    data?.category
-      ? Array.isArray(data.category)
-        ? data.category
-        : [data.category]
-      : []
-  );
-
   const handleNameToggleChange = () => {
     formik.setFieldValue("perishable", !formik.values.perishable);
   };
@@ -98,17 +88,6 @@ export const InventoryCards = ({
     formik.setFieldValue("image", base64String);
   };
 
-  const handleCategoriesChange = (category: any) => {
-    let newData: any[] = selectedCategories;
-    if (!newData.some((cat) => cat._id === category._id)) {
-      newData = [...newData, category];
-    }
-    setSelectedCategories(newData);
-    formik.setFieldValue(
-      "category",
-      newData.map((item) => item._id)
-    );
-  };
   const handleSubmit = (values: any) => {
     // Calculate expected_revenue right before submission
     const calculatedExpectedRevenue =
@@ -139,17 +118,6 @@ export const InventoryCards = ({
     } else {
       createNewInventory.mutate(submissionValues);
     }
-  };
-
-  const handleRemove = (category: any) => {
-    const newData: any[] = selectedCategories?.filter(
-      (item) => item._id !== category._id
-    );
-    setSelectedCategories(newData);
-    formik.setFieldValue(
-      "category",
-      newData.map((item) => item._id)
-    );
   };
 
   const handleClose = () => {
@@ -219,14 +187,10 @@ export const InventoryCards = ({
       <div className="space-y-2">
         <Select
           onSelect={(option: { label: string; value: string }) => {
-            formik.setFieldValue(
-              "category",
-              option.value === "all" ? [] : [option.value]
-            );
+            formik.setFieldValue("category", [option.value]);
           }}
-          variant="coloured"
-          value={formik.values.category[0] || "all"}
-          label="Product Category"
+          value={formik.values.category[0] || ""}
+          label="Product Category *"
           placeholder="e.g. Electronics"
           options={
             allCategories?.data.map(

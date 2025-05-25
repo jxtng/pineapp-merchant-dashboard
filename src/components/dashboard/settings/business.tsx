@@ -229,7 +229,7 @@ export default function Business({}: Props) {
                         placeholder="Your Facebook Url"
                         type="text"
                         label="Facebook Url"
-                        labelVariant="coloured"
+                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -243,7 +243,7 @@ export default function Business({}: Props) {
                         placeholder="Your Instagram Url"
                         type="text"
                         label="Instagram Url"
-                        labelVariant="coloured"
+                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -257,7 +257,7 @@ export default function Business({}: Props) {
                         placeholder="Your Twitter Url"
                         type="text"
                         label="Twitter Url"
-                        labelVariant="coloured"
+                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -271,7 +271,7 @@ export default function Business({}: Props) {
                         placeholder="Your Tiktok Url"
                         type="text"
                         label="Tiktok Url"
-                        labelVariant="coloured"
+                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -284,7 +284,7 @@ export default function Business({}: Props) {
                         bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         type="text"
                         label="Number of Staff"
-                        labelVariant="coloured"
+                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -297,7 +297,7 @@ export default function Business({}: Props) {
                         bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         type="text"
                         label="Business Phone"
-                        labelVariant="coloured"
+                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />

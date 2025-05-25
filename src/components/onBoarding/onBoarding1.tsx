@@ -122,7 +122,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <div className="flex items-center w-full">
             <PrimaryInput
               size="lg"
-              variant="coloured"
               type="text"
               value={values.cac}
               label={
@@ -147,7 +146,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <div className="flex items-center">
             <PrimaryInput
               size="lg"
-              variant="coloured"
               type="text/number"
               value={values.tin}
               label={
@@ -172,7 +170,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <div className="flex items-center">
             <PrimaryInput
               size="lg"
-              variant="coloured"
               type="text"
               value={values.esbn}
               label={
@@ -196,7 +193,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         <div className="w-full h-full flex-col flex">
           <PrimaryInput
             size="lg"
-            variant="coloured"
             type="text"
             value={values.name}
             label="Name Of Business"
@@ -215,7 +211,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <PrimaryInput
             size="lg"
             value={values.business_owner_name}
-            variant="coloured"
             label="Business Owners Name"
             placeholder="Enter business owner's name"
             name="business_owner_name"
@@ -231,7 +226,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         <div className="w-full h-full flex-col flex">
           <PrimaryInput
             size="lg"
-            variant="coloured"
             type="text/number"
             value={values.location}
             label="Business Location"
@@ -249,7 +243,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         <div className="w-full flex-col flex">
           <PrimaryInput
             size="lg"
-            variant="coloured"
             type="number"
             value={values.phone_number}
             label="Personal Phone Number"
@@ -267,7 +260,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         <div className="w-full flex-col flex">
           <PrimaryInput
             size="lg"
-            variant="coloured"
             type="text/number"
             value={values.business_email}
             label="Business Email Address"
@@ -285,7 +277,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         <div className="w-full flex-col flex">
           <PrimaryInput
             size="lg"
-            variant="coloured"
             type="number"
             value={values.business_phone}
             label="Business Phone Number"
@@ -305,7 +296,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             onSelect={(option: { label: string; value: string }) => {
               setFieldValue("category", option.value);
             }}
-            variant="coloured"
             value={values?.category}
             label="Business Category"
             placeholder="Select Merchant category"
@@ -325,7 +315,6 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             onSelect={(option: { label: string; value: string }) => {
               setFieldValue("tin_category", option.value);
             }}
-            variant="coloured"
             value={values?.tin_category}
             label="Category of Tax Identification Number (TIN)"
             placeholder="Select Category of Tax Identification Number (TIN)"

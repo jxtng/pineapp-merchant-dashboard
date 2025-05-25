@@ -43,18 +43,21 @@ export const usePermissions = () => {
   const updatePermissionMutation = useMutation({
     mutationFn: async (payload: PermissionPayload) => {
       // Change the endpoint selection to use the user's type
-      const endpoint =
-        auth?.type === "ADMIN"
-          ? APIEndpoints.permissions.UPDATE_ADMIN_PERMISSION(
-              payload.permissionId
-            )
-          : APIEndpoints.permissions.UPDATE_STAFF_PERMISSION(
-              payload.permissionId
-            );
+      // const endpoint =
+      //   auth?.type === "ADMIN"
+      //     ? APIEndpoints.permissions.UPDATE_ADMIN_PERMISSION(
+      //         payload.permissionId
+      //       )
+      //     : APIEndpoints.permissions.UPDATE_STAFF_PERMISSION(
+      //         payload.permissionId
+      //       );
 
-      const response = await api.put(endpoint, {
-        permissions: payload.permissions,
-      });
+      const response = await api.put(
+        APIEndpoints.permissions.UPDATE_STAFF_PERMISSION(payload.permissionId),
+        {
+          permissions: payload.permissions,
+        }
+      );
       return response.data;
     },
     onSuccess: () => {

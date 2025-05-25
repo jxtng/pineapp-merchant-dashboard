@@ -21,7 +21,7 @@ export default function ForgotPassword() {
       >
         <PrimaryInput
           name="phone_number"
-          labelVariant="coloured"
+          label
           variant="plain"
           size="lg"
           type="text"

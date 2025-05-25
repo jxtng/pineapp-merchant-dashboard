@@ -18,13 +18,12 @@ function SettingsLayout({
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="flex flex-col items-start gap-8 justify-start w-full">
-      <div className="flex flex-wrap justify-center rounded-xl p-4 bg-primary/[4%] border-primary border-px whitespace-nowrap mb-3 w-full gap-3 ">
+      <div className="flex flex-wrap sm:justify-center rounded-xl p-4 bg-primary/5 border-primary border-px whitespace-nowrap mb-3 w-full gap-3 ">
         {settingTab?.map((setting, index) => (
           <button
-            className={`font-[500] items-start text-start whitespace-nowrap flex gap-2 text-[16px] leading-[24px] ${
-              settingsOption === setting.name
-                ? "bg-primary px-4 py-2 rounded-[8px] shadow-sm  text-white"
-                : "border-primary px-4 py-2 rounded-[8px] border-[1px]"
+            type="button"
+            className={`font-medium items-center whitespace-nowrap flex gap-2 text-sm rounded-lg border-primary px-4 py-2 border ${
+              settingsOption === setting.name && "bg-primary  text-white"
             }`}
             key={index}
             onClick={() =>

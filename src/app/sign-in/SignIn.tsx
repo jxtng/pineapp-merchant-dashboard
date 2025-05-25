@@ -27,7 +27,7 @@ const SignIn = () => {
       {loginMethod === "phone" ? (
         <PrimaryInput
           name="phone_number"
-          labelVariant="coloured"
+          label
           variant="plain"
           size="lg"
           type="text"
@@ -45,7 +45,7 @@ const SignIn = () => {
       ) : (
         <PrimaryInput
           name="email"
-          labelVariant="coloured"
+          label
           variant="plain"
           size="lg"
           type="email"
@@ -63,7 +63,7 @@ const SignIn = () => {
 
       <PrimaryInput
         name="password"
-        labelVariant="coloured"
+        label
         variant="plain"
         size="lg"
         type="password"
