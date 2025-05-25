@@ -105,7 +105,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
                 isFocused || value
                   ? "text-primary-neutral-800"
                   : "text-gray-500"
-              } bg-gray-200 rounded-lg gap-2 px-2 pr-6`}
+              } gap-2 px-2 pr-6`}
             >
               <Image
                 className="flex h-auto w-5"
