@@ -2,13 +2,15 @@ function Toggle({
   checked,
   onChange,
   label,
+  className = "",
 }: {
   checked: boolean;
   onChange: any;
   label?: string;
+  className?: string;
 }) {
   return (
-    <div>
+    <div className={className}>
       {label && (
         <p className="font-medium my-4 text-base text-neutral-800">{label}</p>
       )}

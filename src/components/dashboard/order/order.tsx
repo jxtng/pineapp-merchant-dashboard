@@ -33,6 +33,7 @@ function Order() {
   const paystackPopup = usePaystackPopup();
 
   const [searchKeyword, setSearchKeyword] = useState("");
+  const [showThirdPartyOnly, setShowThirdPartyOnly] = useState(false);
 
   // Calculate order counts per category
   const orderCounts = useMemo(() => {
@@ -43,7 +44,6 @@ function Order() {
       return acc;
     }, {});
   }, [orders]);
-
   const filteredOrderCards = orders?.filter((list: any) => {
     const matchesStatus =
       filterOption === "ALL" ||
@@ -59,8 +59,10 @@ function Order() {
         list.items.some((item: any) =>
           item?.name?.toLowerCase?.().includes(searchKeyword.toLowerCase())
         ));
+    const matchesThirdParty =
+      !showThirdPartyOnly || list?.is_3rd_party_delivery === true;
 
-    return matchesStatus && matchesSearch;
+    return matchesStatus && matchesSearch && matchesThirdParty;
   });
 
   const orderChoices = [
@@ -130,18 +132,29 @@ function Order() {
       }
     );
   };
-
   const getEmptyStateMessage = () => {
     if (searchKeyword) {
+      const filters = [];
+      if (filterOption !== "ALL")
+        filters.push(`${filterOption.toLowerCase()} status`);
+      if (showThirdPartyOnly) filters.push("3rd party delivery");
+
+      const filterText =
+        filters.length > 0 ? ` with ${filters.join(" and ")}` : "";
       return {
         title: "No matching orders found",
-        description: `No orders found matching '${searchKeyword}'`,
+        description: `No orders found matching '${searchKeyword}'${filterText}`,
       };
     }
-    if (filterOption !== "ALL") {
+    if (filterOption !== "ALL" || showThirdPartyOnly) {
+      const filters = [];
+      if (filterOption !== "ALL")
+        filters.push(`${filterOption.toLowerCase()} status`);
+      if (showThirdPartyOnly) filters.push("3rd party delivery");
+
       return {
-        title: `No ${filterOption.toLowerCase()} orders`,
-        description: `There are no orders with ${filterOption.toLowerCase()} status`,
+        title: `No orders found`,
+        description: `There are no orders with ${filters.join(" and ")}`,
       };
     }
     return {
@@ -152,6 +165,7 @@ function Order() {
 
   return (
     <div className="flex flex-col items-start">
+      {" "}
       <OrderLayout
         newOrder={true}
         headerLink={orderChoices}
@@ -162,6 +176,8 @@ function Order() {
         totalOrders={totalOrders}
         page={page}
         setPage={setPage}
+        showThirdPartyOnly={showThirdPartyOnly}
+        setShowThirdPartyOnly={setShowThirdPartyOnly}
       >
         <div className="flex justify-end mb-4">
           <ViewModeSwitch
@@ -199,13 +215,10 @@ function Order() {
           />
         )}
       </OrderLayout>
-
       <SidebarOptions>{sidebarChildren}</SidebarOptions>
-
       <Modal isOpen={isOpen} onClose={closeModal}>
         {selectedOrder && <OrderDetails order={selectedOrder} />}
       </Modal>
-
       <PaymentConfirmationModal
         isOpen={showPaymentConfirm}
         onClose={() => setShowPaymentConfirm(false)}

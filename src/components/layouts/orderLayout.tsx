@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { PrimaryButton } from "../button/button";
 import Pagination from "../table/Pagination";
 import { usePathname, useRouter } from "next/navigation";
+import Toggle from "../toggle/toggle";
 
 type HeaderProps = {
   setFilterOption: (option: string) => void;
@@ -15,6 +16,8 @@ type HeaderProps = {
   totalOrders?: number;
   page?: number;
   setPage?: (page: number) => void;
+  showThirdPartyOnly?: boolean;
+  setShowThirdPartyOnly?: (show: boolean) => void;
 };
 
 export const OrderLayout: React.FC<HeaderProps> = ({
@@ -29,6 +32,8 @@ export const OrderLayout: React.FC<HeaderProps> = ({
   totalOrders = 0,
   page = 0,
   setPage = () => {},
+  showThirdPartyOnly = false,
+  setShowThirdPartyOnly = () => {},
 }) => {
   const totalPages = Math.ceil(totalOrders / 10);
   const router = useRouter();
@@ -82,7 +87,6 @@ export const OrderLayout: React.FC<HeaderProps> = ({
           )}
         </div>
       </div>
-
       {newOrder && (
         <div className="mb-6">
           <h2 className="text-2xl font-semibold text-neutral-800 capitalize">
@@ -94,19 +98,26 @@ export const OrderLayout: React.FC<HeaderProps> = ({
             {orderCounts[filterOption] !== 1 ? "s" : ""}
           </h2>
         </div>
-      )}
-
+      )}{" "}
       {newOrder && (
-        <input
-          placeholder="Search for an order by order ID or customer name..."
-          type="search"
-          className="w-full p-3 max-w-2xl rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50 mb-8"
-          onChange={(e) => setSearchKeyword(e.target.value)}
-        />
+        <div className="flex flex-col lg:flex-row gap-4 items-start justify-between lg:items-center mb-8">
+          <input
+            placeholder="Search for an order by order ID or customer name..."
+            type="search"
+            className="w-full p-3 max-w-2xl rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
+            onChange={(e) => setSearchKeyword(e.target.value)}
+          />
+          <div className="flex items-center gap-3">
+            <Toggle
+              checked={showThirdPartyOnly}
+              onChange={() => setShowThirdPartyOnly(!showThirdPartyOnly)}
+              label="3rd Party Orders Only"
+              className="flex flex-row-reverse items-center gap-2"
+            />
+          </div>
+        </div>
       )}
-
       {children}
-
       {totalPages > 1 && (
         <div className="mt-6">
           <Pagination page={page} setPage={setPage} totalPages={totalPages} />
