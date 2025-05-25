@@ -51,10 +51,9 @@ export default function Home() {
       return;
     }
   }, [router, auth]);
-  if (!auth?.isAuthenticated) return null;
 
   // Show loading while checking permissions
-  if (isLoadingCurrentUser) {
+  if (isLoadingCurrentUser || !auth?.isAuthenticated) {
     return <CustomSpinner size="lg" />;
   }
 

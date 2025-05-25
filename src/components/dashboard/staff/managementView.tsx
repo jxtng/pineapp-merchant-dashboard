@@ -80,11 +80,11 @@ const ManagementView = ({
     },
     {
       Header: "Email",
-      accessor: "user.email",
+      accessor: "email",
     },
     {
       Header: "Phone",
-      accessor: "user.phone_number",
+      accessor: "phone_number",
     },
     {
       Header: "Salary",
