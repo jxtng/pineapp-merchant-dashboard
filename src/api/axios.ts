@@ -13,11 +13,8 @@ const getCookieDomain = () => {
   return isLocalhost ? "localhost" : ".pinebusinessgrow.com";
 };
 
-// Track if we're already handling a token expiration
-let isHandlingTokenExpiration = false;
-// Track when we last showed the expiration toast
-let lastToastTime = 0;
-const TOAST_COOLDOWN = 10000; // 10 seconds cool down between toasts
+// Track if we're already handled the token expiration
+let hasHandledTokenExpiration = false;
 
 api.interceptors.response.use(
   (response: AxiosResponse) => {
@@ -36,9 +33,10 @@ api.interceptors.response.use(
 
       if (
         (data.message === "Invalid token!" || data.code === 401) &&
-        !isHandlingTokenExpiration
+        !hasHandledTokenExpiration
       ) {
-        isHandlingTokenExpiration = true;
+        // Set flag to true to ensure we only handle expiration once
+        hasHandledTokenExpiration = true;
 
         // Clear auth cookie with proper domain
         Cookies.remove("token", {
@@ -51,27 +49,10 @@ api.interceptors.response.use(
           window.localStorage.removeItem("auth");
         }
 
-        // Show notification only if enough time has passed since the last one
-        const now = Date.now();
-        if (now - lastToastTime > TOAST_COOLDOWN) {
-          notify("Your session has expired. Please log in again.", {
-            type: "error",
-          });
-          lastToastTime = now;
-        }
-
-        // Redirect to login page
-        if (
-          typeof window !== "undefined" &&
-          window.location.pathname !== "/sign-in"
-        ) {
-          window.location.href = "/sign-in";
-        }
-
-        // Reset the flag after a delay
-        setTimeout(() => {
-          isHandlingTokenExpiration = false;
-        }, 1000);
+        // Show notification only once
+        notify("Your session has expired. Please log in again.", {
+          type: "error",
+        });
       }
     }
 
