@@ -87,6 +87,11 @@ export const APIEndpoints = {
       `/merchants/${merchant_id}/products/category`,
     DELETE_CATEGORY: ({ cat_id }: { cat_id: string }) =>
       `/merchants/category/${cat_id}`,
+    // Subcategory endpoints
+    CREATE_SUB_CATEGORY: (merchant_id: string) =>
+      `/merchants/${merchant_id}/products/category/sub`,
+    GET_SUB_CATEGORIES: (merchant_id: string, parent_category_id: string) =>
+      `/merchants/${merchant_id}/products/category/sub/${parent_category_id}`,
     UNIVERSAL_CATEGORIES: "categories",
   },
 

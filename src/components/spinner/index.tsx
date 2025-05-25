@@ -1,14 +1,24 @@
-const Spinner = ({ size, color }: { size?: string; color?: string }) => {
+const Spinner = ({
+  size,
+  color,
+  containerClass,
+}: {
+  size?: string;
+  color?: string;
+  containerClass?: string;
+}) => {
   return (
-    <div className="w-full items-center justify-center flex">
-      <div role="status animate-spin fill-white">
+    <div
+      className={`w-full items-center justify-center flex ${
+        containerClass || ""
+      }`}
+    >
+      <div role="status" className="animate-spin">
         <svg
           aria-hidden="true"
           className={`${
             size ?? "w-8 h-8"
-          } text-white animate-spin dark:text-primary-light ${
-            color ?? "text-primary"
-          }`}
+          } animate-spin dark:text-primary-light ${color ?? "text-primary"}`}
           viewBox="0 0 100 101"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

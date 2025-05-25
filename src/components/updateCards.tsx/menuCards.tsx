@@ -4,15 +4,18 @@ import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useFormik } from "formik";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import * as Yup from "yup";
+import toast from "react-hot-toast";
 
 import useProductQuesries, {
   useGetUniversalCategories,
 } from "@/src/hooks/dashboardQueries/productQueries";
+import useSubCategoryQueries from "@/src/hooks/dashboardQueries/useSubCategoryQueries";
 import { authAtom } from "@/src/store/authAtoms";
 import { isEmpty } from "lodash";
 import ImageUploader from "../imageUpload/imageUpload";
 import { PrimaryInput } from "../inputs/input";
 import Select from "../select/select";
+import SelectWithAddNew from "../select/SelectWithAddNew";
 import Spinner from "../spinner";
 import { findDifferences } from "@/src/utils/function";
 import { PrimaryButton } from "../button/button";
@@ -27,6 +30,8 @@ const menuCardValidationSchema = Yup.object().shape({
   price: Yup.number()
     .required("Price per unit is required")
     .positive("Price must be positive"),
+  category: Yup.array().min(1, "Product category is required"),
+  sub_category: Yup.array().nullable(),
 });
 
 export const MenuCard = ({
@@ -39,8 +44,12 @@ export const MenuCard = ({
   const { createNewProduct, categories, updateProduct } = useProductQuesries();
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<
+    string | undefined
+  >(data?.category?.[0]?._id || data?.category?.[0] || undefined);
+  const { getSubCategories, createSubCategory } =
+    useSubCategoryQueries(selectedCategoryId);
   const auth: any = useAtomValue(authAtom);
-
   const formik = useFormik({
     initialValues: {
       name: data?.name ?? "",
@@ -52,6 +61,7 @@ export const MenuCard = ({
           ? [data.category[0]?._id || data.category[0]]
           : [data.category._id || data.category]
         : [],
+      sub_category: data?.sub_category || [],
       price: data?.price ?? 0,
       image: data?.image ?? "",
       cost_price: data?.cost_price ?? 0,
@@ -78,19 +88,27 @@ export const MenuCard = ({
     setBase64Image(base64String);
     formik.setFieldValue("image", base64String);
   };
-
   const handleSubmit = (values: any) => {
+    // Prepare the payload with category and subcategory
+    const submissionValues = {
+      ...values,
+      category: values?.category?.map((item: any) => item?._id ?? item),
+      sub_category: values?.sub_category?.filter(Boolean) || [],
+    };
+
     if (data) {
-      const updatePayload = findDifferences(values, formik.initialValues);
+      const updatePayload = findDifferences(
+        submissionValues,
+        formik.initialValues
+      );
       if (!isEmpty(updatePayload)) {
         updateProduct.mutateAsync({
-          ...values,
+          ...submissionValues,
           id: data?._id,
-          category: values?.category?.map((item: any) => item?._id ?? item),
         });
       }
     } else {
-      createNewProduct.mutate(values);
+      createNewProduct.mutate(submissionValues);
     }
   };
 
@@ -114,8 +132,7 @@ export const MenuCard = ({
         onBase64Change={handleBase64Change}
         width={200}
         height={200}
-      />
-
+      />{" "}
       <Select
         options={
           categories?.data?.categories?.map((item: any) => ({
@@ -126,6 +143,8 @@ export const MenuCard = ({
         }
         onSelect={(option: any) => {
           formik.setFieldValue("category", [option.value]);
+          formik.setFieldValue("sub_category", []); // Reset subcategory when category changes
+          setSelectedCategoryId(option.value); // Set selected category to trigger subcategory loading
         }}
         value={formik.values.category[0] || ""}
         label="Select Product Category *"
@@ -137,19 +156,87 @@ export const MenuCard = ({
             : ""
         }
       />
-      <PrimaryInput
-        name="sub_category"
-        placeholder="e.g. Snacks"
-        label="Create Product Sub Category"
-        // value={formik.values.sub_category}
-        // onChange={formik.handleChange}
-        // onBlur={formik.handleBlur}
-        // error={
-        //   formik.touched.name && formik.errors.name
-        //     ? (formik.errors.name as string)
-        //     : ""
-        // }
-      />
+      {selectedCategoryId && (
+        <SelectWithAddNew
+          name="sub_category"
+          placeholder="Select or add new subcategory"
+          label="Product Sub Category"
+          options={(getSubCategories.data?.data || []).map((item: any) => ({
+            label: item.name,
+            value: item._id,
+          }))}
+          value={formik.values.sub_category?.[0] || ""}
+          onSelect={(option) => {
+            formik.setFieldValue("sub_category", [option.value]);
+          }}
+          onAddNew={(name) => {
+            // Show a loading notification
+            const loadingToastId = toast.loading(
+              `Creating subcategory "${name}"...`
+            );
+
+            // Keep track of the new subcategory id for highlighting
+            let newSubCategoryId: string | null = null;
+
+            createSubCategory.mutate(
+              {
+                parent_category_id: selectedCategoryId,
+                name,
+              },
+              {
+                onSuccess: (data) => {
+                  // Dismiss loading notification
+                  toast.dismiss(loadingToastId);
+
+                  // Store the new subcategory ID
+                  newSubCategoryId = data?.data?._id || null;
+
+                  // Auto-select the newly created subcategory
+                  if (newSubCategoryId) {
+                    formik.setFieldValue("sub_category", [newSubCategoryId]);
+                    // Highlight the newly created subcategory field briefly
+                    const subCategoryField = document.querySelector(
+                      `[name="sub_category"]`
+                    );
+                    if (subCategoryField) {
+                      subCategoryField.classList.add(
+                        "border-success",
+                        "bg-success-light/20",
+                        "animate-successPulse"
+                      );
+                      setTimeout(() => {
+                        subCategoryField.classList.remove(
+                          "border-success",
+                          "bg-success-light/20",
+                          "animate-successPulse"
+                        );
+                      }, 3000);
+                    }
+                  }
+                },
+                onError: (error) => {
+                  // Dismiss loading notification in case of error
+                  toast.dismiss(loadingToastId);
+
+                  // Show detailed error message
+                  toast.error(
+                    `Failed to create subcategory: ${
+                      error?.message || "Unknown error"
+                    }`
+                  );
+                },
+              }
+            );
+          }}
+          isLoading={getSubCategories.isLoading}
+          isCreating={createSubCategory.isPending}
+          error={
+            formik.touched.sub_category && formik.errors.sub_category
+              ? (formik.errors.sub_category as string)
+              : ""
+          }
+        />
+      )}
       <PrimaryInput
         name="name"
         placeholder="e.g. Pizza"

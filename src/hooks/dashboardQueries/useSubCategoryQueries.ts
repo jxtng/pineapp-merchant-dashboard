@@ -1,0 +1,81 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAtomValue } from "jotai";
+import { authAtom } from "@/src/store/authAtoms";
+import api from "@/src/api/axios";
+import { APIEndpoints } from "@/src/api/endpoints";
+import { notify } from "@/src/utils/function";
+import { useState } from "react";
+
+export type SubCategory = {
+  _id: string;
+  name: string;
+  parent_category_id: string;
+  icon?: string;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+export type CreateSubCategoryPayload = {
+  parent_category_id: string;
+  name: string;
+  icon?: string;
+};
+
+function useSubCategoryQueries(parentCategoryId?: string) {
+  const auth: any = useAtomValue(authAtom);
+  const queryClient = useQueryClient();
+
+  const invalidateQueries = () => {
+    queryClient.invalidateQueries({ queryKey: ["subcategories"] });
+    queryClient.invalidateQueries({ queryKey: ["products"] });
+  };
+
+  // Fetch subcategories for a specific parent category
+  const getSubCategories = useQuery({
+    queryKey: ["subcategories", auth?.merchant, parentCategoryId],
+    queryFn: async () => {
+      if (!parentCategoryId) return { data: [] };
+
+      const response = await api.get(
+        APIEndpoints.products.GET_SUB_CATEGORIES(
+          auth?.merchant,
+          parentCategoryId
+        )
+      );
+      return response.data;
+    },
+    enabled: !!parentCategoryId && !!auth?.merchant,
+  });
+  // Create a new subcategory
+  const createSubCategory = useMutation({
+    mutationFn: async (payload: CreateSubCategoryPayload) => {
+      const response = await api.post(
+        APIEndpoints.products.CREATE_SUB_CATEGORY(auth?.merchant),
+        payload
+      );
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(
+        `Failed to create subcategory: ${error.message || "Unknown error"}`,
+        { type: "error" }
+      );
+    },
+    onSuccess: (data) => {
+      notify(
+        `Subcategory "${
+          data?.data?.name || "New subcategory"
+        }" added successfully`,
+        { type: "success" }
+      );
+      invalidateQueries();
+    },
+  });
+
+  return {
+    getSubCategories,
+    createSubCategory,
+  };
+}
+
+export default useSubCategoryQueries;

@@ -30,6 +30,10 @@ const config: Config = {
           DEFAULT: "#F47A36",
         },
         yellowOrange: "#F99C32",
+        success: {
+          DEFAULT: "#10B981", // Green color for success
+          light: "#D1FAE5", // Light green for backgrounds
+        },
       },
       fontFamily: {
         manrope: ["var(--font-manrope)"],
@@ -48,9 +52,20 @@ const config: Config = {
           "0%": { opacity: "0", transform: "translateY(-10px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        pulse: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.7" },
+        },
+        successPulse: {
+          "0%": { boxShadow: "0 0 0 0 rgba(16, 185, 129, 0.7)" },
+          "70%": { boxShadow: "0 0 0 10px rgba(16, 185, 129, 0)" },
+          "100%": { boxShadow: "0 0 0 0 rgba(16, 185, 129, 0)" },
+        },
       },
       animation: {
         fadeIn: "fadeIn 0.3s ease-in-out",
+        pulse: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        successPulse: "successPulse 1.5s ease-in-out 2",
       },
     },
   },
