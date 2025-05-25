@@ -229,7 +229,6 @@ export default function Business({}: Props) {
                         placeholder="Your Facebook Url"
                         type="text"
                         label="Facebook Url"
-                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -243,7 +242,6 @@ export default function Business({}: Props) {
                         placeholder="Your Instagram Url"
                         type="text"
                         label="Instagram Url"
-                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -257,7 +255,6 @@ export default function Business({}: Props) {
                         placeholder="Your Twitter Url"
                         type="text"
                         label="Twitter Url"
-                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -271,7 +268,6 @@ export default function Business({}: Props) {
                         placeholder="Your Tiktok Url"
                         type="text"
                         label="Tiktok Url"
-                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -284,7 +280,6 @@ export default function Business({}: Props) {
                         bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         type="text"
                         label="Number of Staff"
-                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />
@@ -297,7 +292,6 @@ export default function Business({}: Props) {
                         bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         type="text"
                         label="Business Phone"
-                        label
                         {...field}
                         error={meta.touched && meta.error ? meta.error : ""}
                       />

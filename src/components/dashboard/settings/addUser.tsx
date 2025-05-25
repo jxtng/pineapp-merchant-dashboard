@@ -150,7 +150,6 @@ export default function AddUser() {
           bg="border-primary/[40%] w-full bg-primary/[4%] text-gray"
           type="password"
           label="Password"
-          label
         />
         <PasswordRequirements password={formik.values.password} />
 
@@ -167,7 +166,6 @@ export default function AddUser() {
           bg="border-primary/[40%] w-full bg-primary/[4%] text-gray"
           type="password"
           label="Confirm Password"
-          label
         />
 
         <div className="flex items-end my-12 justify-end w-full">

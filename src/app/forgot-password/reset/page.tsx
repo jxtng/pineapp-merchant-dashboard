@@ -28,7 +28,6 @@ const MerchantNewPasswordPage = () => {
         <div>
           <PrimaryInput
             name="password"
-            label
             variant="plain"
             size="lg"
             type="password"
@@ -47,7 +46,6 @@ const MerchantNewPasswordPage = () => {
 
         <PrimaryInput
           name="confirmPassword"
-          label
           variant="plain"
           size="lg"
           type="password"
