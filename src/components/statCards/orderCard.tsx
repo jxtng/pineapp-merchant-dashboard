@@ -9,7 +9,6 @@ import {
   formatIsoDate,
   formattedDate,
   notify,
-  calculateServiceCharge,
 } from "@/src/utils/function";
 import { useAtomValue, useSetAtom } from "jotai";
 import Image from "next/image";
@@ -815,17 +814,12 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
     setShowConfirmModal(true);
   };
 
-  const serviceCharge = calculateServiceCharge(
-    orderItems.sub_total,
-    orderItems.is_3rd_party_delivery
-  );
   const total = orderItems.sub_total + orderItems.tax;
-  const totalWithServiceCharge = total + serviceCharge;
 
   const confirmPayment = () => {
     payment.mutate(
       {
-        amount: totalWithServiceCharge,
+        amount: total,
         type: "ORDER",
         order_id: orderItems.order_id || orderItems._id,
       },
@@ -911,12 +905,6 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
                 <span className="text-gray-600">Tax</span>
                 <span>₦{orderItems.tax.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600 whitespace-nowrap">
-                  Service Charge
-                </span>
-                <span>₦{serviceCharge.toLocaleString()}</span>
-              </div>
               <div className="flex justify-between items-center pt-2 border-t font-semibold">
                 <span>Total</span>
                 <span>
@@ -948,7 +936,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
         isOpen={showConfirmModal}
         onClose={() => setShowConfirmModal(false)}
         onConfirm={confirmPayment}
-        amount={totalWithServiceCharge}
+        amount={total}
         loading={payment.isPending}
       />
     </>

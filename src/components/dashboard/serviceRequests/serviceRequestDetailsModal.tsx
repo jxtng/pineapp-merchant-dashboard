@@ -4,7 +4,6 @@ import Image from "next/image";
 import {
   formatCurrency,
   formatIsoDate,
-  calculateServiceCharge,
 } from "@/src/utils/function";
 
 interface ServiceRequestDetailsModalProps {

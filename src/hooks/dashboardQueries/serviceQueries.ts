@@ -434,9 +434,6 @@ function useServiceQueries() {
       });
     },
     onSuccess: (data) => {
-      notify(data.message || "Service request created successfully!", {
-        type: "success",
-      });
       queryClient.invalidateQueries({
         queryKey: ["serviceRequests", auth?.merchant],
       });

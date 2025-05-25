@@ -9,7 +9,7 @@ import Image from "next/image";
 import { HiTrash } from "react-icons/hi2";
 import { FaPlus } from "react-icons/fa";
 import Spinner from "../../spinner";
-import { notify, calculateServiceCharge } from "@/src/utils/function";
+import { notify } from "@/src/utils/function";
 import { FiInfo } from "react-icons/fi";
 import { Tooltip } from "@mui/material";
 

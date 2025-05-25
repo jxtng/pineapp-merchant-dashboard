@@ -7,7 +7,6 @@ import { PrimaryButton } from "../button/button";
 import { FaPen } from "react-icons/fa";
 import {
   addCommasToNumber,
-  calculateServiceCharge,
 } from "@/src/utils/function";
 import { format } from "date-fns";
 import { FiInfo } from "react-icons/fi";

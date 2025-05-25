@@ -22,7 +22,6 @@ import { toast } from "react-hot-toast";
 import Modal, { useModal } from "@/src/components/modals/modal";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
 import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
-import { calculateServiceCharge } from "@/src/utils/function";
 
 const AddReservation = ({
   type,
@@ -52,8 +51,6 @@ const AddReservation = ({
   const [paymentData, setPaymentData] = useState<{
     data: any;
     amount: number;
-    serviceCharge: number;
-    totalWithServiceCharge: number;
   } | null>(null);
   const [dateTimeError, setDateTimeError] = useState<string | null>(null);
 
@@ -211,9 +208,7 @@ const AddReservation = ({
   };
 
   const handlePayment = (data: any, amount: number) => {
-    const serviceCharge = calculateServiceCharge(amount);
-    const totalWithServiceCharge = amount + serviceCharge;
-    setPaymentData({ data, amount, serviceCharge, totalWithServiceCharge });
+    setPaymentData({ data, amount });
     setShowConfirmModal(true);
   };
 
@@ -224,7 +219,7 @@ const AddReservation = ({
 
     payment.mutate(
       {
-        amount: paymentData.totalWithServiceCharge,
+        amount: paymentData.amount,
         type: "RESERVATION",
         reservation_id: paymentData.data._id,
       },
@@ -544,7 +539,7 @@ const AddReservation = ({
         isOpen={showConfirmModal}
         onClose={() => setShowConfirmModal(false)}
         onConfirm={confirmPayment}
-        amount={paymentData?.totalWithServiceCharge || 0}
+        amount={paymentData?.amount || 0}
         loading={payment.isPending}
       />
     </>
