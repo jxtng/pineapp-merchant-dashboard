@@ -40,15 +40,6 @@ export const MenuCard = ({
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const [base64Image, setBase64Image] = useState<string | null>(null);
   const auth: any = useAtomValue(authAtom);
-  const [selectedCategories, setSelectedCategories] = React.useState<
-    Record<string, any>[]
-  >(
-    data?.category
-      ? Array.isArray(data.category)
-        ? data.category
-        : [data.category]
-      : []
-  );
 
   const formik = useFormik({
     initialValues: {
@@ -58,7 +49,7 @@ export const MenuCard = ({
       inventory: data?.inventory ?? 0,
       category: data?.category
         ? Array.isArray(data.category)
-          ? data.category.map((cat: any) => cat._id || cat)
+          ? [data.category[0]?._id || data.category[0]]
           : [data.category._id || data.category]
         : [],
       price: data?.price ?? 0,
@@ -88,18 +79,6 @@ export const MenuCard = ({
     formik.setFieldValue("image", base64String);
   };
 
-  const handleCategoriesChange = (category: any) => {
-    // If the category is already in selectedCategories, don't add it again
-    let newData: any[] = selectedCategories;
-    if (!newData.some((cat) => cat._id === category._id)) {
-      newData = [...newData, category];
-    }
-    setSelectedCategories(newData);
-    formik.setFieldValue(
-      "category",
-      newData.map((item) => item._id)
-    );
-  };
   const handleSubmit = (values: any) => {
     if (data) {
       const updatePayload = findDifferences(values, formik.initialValues);
@@ -114,16 +93,7 @@ export const MenuCard = ({
       createNewProduct.mutate(values);
     }
   };
-  const handleRemove = (category: any) => {
-    const newData: any[] = selectedCategories?.filter(
-      (item) => item._id !== category._id
-    );
-    setSelectedCategories(newData);
-    formik.setFieldValue(
-      "category",
-      newData.map((item) => item._id)
-    );
-  };
+
   const handleClose = () => {
     setOpensideBar(false);
     if (setSelected) {
@@ -155,18 +125,12 @@ export const MenuCard = ({
           })) || []
         }
         onSelect={(option: any) => {
-          if (option.action === "remove") {
-            handleRemove(option.item);
-          } else {
-            handleCategoriesChange(option);
-          }
+          formik.setFieldValue("category", [option.value]);
         }}
-        variant="coloured"
-        value={formik.values.category}
-        label="Select Product Category"
+        value={formik.values.category[0] || ""}
+        label="Select Product Category *"
         placeholder="e.g. Food Processing & Packaging"
         name="category"
-        isMulti={true}
         error={
           formik.touched.category && formik.errors.category
             ? formik.errors.category
@@ -345,7 +309,6 @@ export const MenuCartegoryCard = () => {
             ? formik.errors.tax_category_id
             : ""
         }
-        variant="coloured"
       />
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button

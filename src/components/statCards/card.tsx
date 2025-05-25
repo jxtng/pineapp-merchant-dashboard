@@ -331,7 +331,6 @@ const PayCard = ({
                 formik.setFieldValue(`account_details.bank.name`, option.label);
                 formik.setFieldValue(`account_details.bank.code`, option.value);
               }}
-              variant="coloured"
               type="text"
               name={`account_details.bank`}
               label="Select Bank"

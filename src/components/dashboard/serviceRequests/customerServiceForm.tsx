@@ -310,7 +310,6 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
                     setSelectedServiceId(option.value);
                   }}
                   value={selectedServiceId}
-                  variant="coloured"
                   placeholder={
                     availableServices.length === 0
                       ? "No more services available"
@@ -423,7 +422,6 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
                 formik.setFieldValue("roomNumber", "");
               }
             }}
-            variant="coloured"
             value={formik.values.customerType}
             label="Customer Type *"
             placeholder="Select customer type"

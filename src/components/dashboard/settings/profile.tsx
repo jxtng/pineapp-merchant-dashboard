@@ -122,7 +122,7 @@ function Profile({}: Props) {
                   <Field name="password">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        labelVariant="coloured"
+                        label
                         bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         type="password"
                         label="New Password"
@@ -135,7 +135,7 @@ function Profile({}: Props) {
                   <Field name="confirm_password">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        labelVariant="coloured"
+                        label
                         bg="border-primary/[40%] w-full bg-primary/[4%] text-gray text-sm "
                         type="password"
                         label="Confirm Password"

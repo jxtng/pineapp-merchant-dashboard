@@ -272,7 +272,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
           <div className="flex whitespace-nowrap flex-row gap-3">
             <div className="w-full lg:w-fit">
               <Select
-                variant="plain"
+                variant="coloured"
                 value={filterOption}
                 placeholder="Filter By Stock"
                 options={[

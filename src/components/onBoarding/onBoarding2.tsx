@@ -118,7 +118,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                         size="lg"
                         type="text"
                         value={bank?.account_number}
-                        variant="coloured"
                         label="Account Number"
                         placeholder="Enter Account Number"
                         name={`account_details.${index}.account_number`}
@@ -174,7 +173,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                               option.value
                             );
                           }}
-                          variant="coloured"
                           type="text"
                           value={bank?.bank?.name}
                           name={`account_details.${index}.bank`}
@@ -253,7 +251,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
         <div className="grid w-full lg:grid-cols-2 gap-3">
           <div className="w-full flex-col flex">
             <PrimaryInput
-              variant="coloured"
               name="nin"
               label="NIN Number"
               placeholder="Enter NIN"
@@ -270,7 +267,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
           </div>
           <div className="w-full flex-col flex">
             <PrimaryInput
-              variant="coloured"
               name="bvn"
               label="BVN Number"
               placeholder="Enter BVN"
@@ -300,7 +296,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               }}
               type="text/number"
               value={values.work_period.day_from}
-              variant="coloured"
               label="Days (from)"
               placeholder="Select first working day"
               name="work_period.day_from"
@@ -321,7 +316,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onSelect={(option: { label: string; value: string }) => {
                 setFieldValue("work_period.day_to", option.value);
               }}
-              variant="coloured"
               type="text/number"
               value={values.work_period.day_to}
               label="Days (To)"
@@ -342,7 +336,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onSelect={(option: { label: string; value: string }) => {
                 setFieldValue("work_period.open_time", option.value);
               }}
-              variant="coloured"
               label="Opening Time"
               placeholder="Select Opening Time"
               type="text/number"
@@ -365,7 +358,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onSelect={(option: { label: string; value: string }) => {
                 setFieldValue("work_period.close_time", option.value);
               }}
-              variant="coloured"
               name="work_period.close_time"
               label="Closing Time"
               placeholder="Select Closing Time"
@@ -387,7 +379,6 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
         <div className="w-full items-start flex flex-col">
           <div className="w-full flex-col flex">
             <PrimaryInput
-              variant="coloured"
               name="number_of_staff"
               label="Number of Staff"
               placeholder="Enter Number of Staff"

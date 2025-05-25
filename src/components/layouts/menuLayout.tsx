@@ -143,7 +143,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
           <div className="flex whitespace-nowrap flex-row gap-3">
             <div className="w-full lg:w-fit">
               <Select
-                variant="plain"
+                variant="coloured"
                 placeholder="Filter"
                 options={[
                   { label: "All Stock", value: "all" },

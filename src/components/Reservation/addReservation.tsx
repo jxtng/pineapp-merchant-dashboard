@@ -292,7 +292,6 @@ const AddReservation = ({
                   formik.setFieldValue(`reserved_for_name`, option.label);
                   formik.setFieldValue(`reservable`, option.value);
                 }}
-                variant="coloured"
                 type="text"
                 value={formik.values.reserved_for_name}
                 name={`reserved_for_name`}
@@ -329,7 +328,6 @@ const AddReservation = ({
                       type="date"
                       placeholder="Select check-in date"
                       label="Check in date *"
-                      variant="coloured"
                       {...field}
                       disabled={Boolean(reservation)}
                       error={meta.touched && meta.error ? meta.error : ""}
@@ -359,7 +357,6 @@ const AddReservation = ({
                       type="date"
                       placeholder="Select check-out date"
                       label="Check out date *"
-                      variant="coloured"
                       {...field}
                       disabled={Boolean(reservation)}
                       error={meta.touched && meta.error ? meta.error : ""}
@@ -458,7 +455,6 @@ const AddReservation = ({
                     );
                   }}
                   value={formik.values.customer_details.id_type}
-                  variant="coloured"
                   type="text"
                   name={`customer_details.id_type`}
                   label="Customer's ID *"

@@ -210,7 +210,6 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
           })) || []
         }
         onSelect={handleCategoryChange}
-        variant="coloured"
         value={formik.values.category}
         label="Service Category *"
         placeholder={
@@ -235,7 +234,6 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
         onSelect={(option: { label: string; value: string }) => {
           formik.setFieldValue("service_option", option.value);
         }}
-        variant="coloured"
         value={formik.values.service_option}
         label="Service Option *"
         placeholder={

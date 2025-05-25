@@ -95,7 +95,6 @@ export const StockCards = (props: Props) => {
         onSelect={(option: { label: string; value: string }) => {
           formik.setFieldValue("inventory.payload.category", option.value);
         }}
-        variant="coloured"
         value={formik.values.inventory.payload.category}
         label="Inventory Category"
         placeholder="Select Inventory category"

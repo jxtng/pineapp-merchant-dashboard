@@ -152,13 +152,13 @@ const Select = ({
         className={classNames(
           "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light py-2.5",
           variant === "coloured"
-            ? "bg-green/[0%] border-primary/10"
-            : "border-primary",
+            ? "bg-primary/5 border-primary"
+            : "border-gray",
           selected || selectedItems.length > 0
             ? "text-neutral-800"
             : variant === "coloured"
-            ? "text-gray"
-            : "text-primary",
+            ? "text-primary"
+            : "text-gray",
           buttonClasses
         )}
         onClick={handleClick}
@@ -183,7 +183,7 @@ const Select = ({
         <RxCaretDown
           className={classNames(
             "text-xl transition-transform transform ml-auto",
-            variant === "coloured" ? "text-gray" : "text-primary",
+            variant === "coloured" ? "text-primary" : "text-gray",
             showOptions ? "rotate-180" : ""
           )}
         />
