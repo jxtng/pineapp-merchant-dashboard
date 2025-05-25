@@ -52,7 +52,7 @@ type OrderCardProps = {
   customer_notes?: string;
   internal_notes?: string;
   is_takeout?: boolean;
-  is_third_party?: boolean;
+  is_3rd_party_delivery?: boolean;
   total: string;
 };
 
@@ -119,7 +119,7 @@ const OrderCard = (props: OrderCardProps) => {
       {(props.customer_notes ||
         props.internal_notes ||
         props.is_takeout ||
-        props.is_third_party) && (
+        props.is_3rd_party_delivery) && (
         <button
           type="button"
           onClick={() => setShowInstructions(true)}
@@ -187,7 +187,7 @@ const OrderCard = (props: OrderCardProps) => {
               <span className="text-sm font-medium">Takeout Order</span>
             </div>
           )}
-          {props.is_third_party && (
+          {props.is_3rd_party_delivery && (
             <div className="flex items-center gap-2 text-primary">
               <TbTruckDelivery className="text-lg" />
               <span className="text-sm font-medium">3rd Party Delivery</span>
@@ -607,7 +607,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
       customer_notes: customerNotes.trim(),
       internal_notes: internalNotes.trim(),
       is_takeout: isTakeout,
-      is_third_party: isThirdParty,
+      is_3rd_party_delivery: isThirdParty,
     };
 
     try {
@@ -817,7 +817,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
 
   const serviceCharge = calculateServiceCharge(
     orderItems.sub_total,
-    orderItems.is_third_party
+    orderItems.is_3rd_party_delivery
   );
   const total = orderItems.sub_total + orderItems.tax;
   const totalWithServiceCharge = total + serviceCharge;

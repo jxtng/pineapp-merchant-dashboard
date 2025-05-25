@@ -21,7 +21,7 @@ interface OrderDetailsProps {
     customer_notes?: string;
     internal_notes?: string;
     is_takeout?: boolean;
-    is_third_party?: boolean;
+    is_3rd_party_delivery?: boolean;
     service_charge: number;
   };
 }
@@ -97,7 +97,7 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
       {(order.customer_notes ||
         order.internal_notes ||
         order.is_takeout ||
-        order.is_third_party) && (
+        order.is_3rd_party_delivery) && (
         <div className="mb-6 p-4 bg-[#E6F7EF] rounded-lg space-y-3">
           {order.is_takeout && (
             <div className="flex items-center gap-2 text-primary">
@@ -105,7 +105,7 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
               <span className="text-sm font-medium">Takeout Order</span>
             </div>
           )}
-          {order.is_third_party && (
+          {order.is_3rd_party_delivery && (
             <div className="flex items-center gap-2 text-primary">
               <TbTruckDelivery size={16} />
               <span className="text-sm font-medium">3rd Party Delivery</span>
