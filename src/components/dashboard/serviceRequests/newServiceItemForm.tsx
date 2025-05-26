@@ -81,7 +81,7 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
       category: data?.category?._id || "",
       service_option: data?.service_option?._id || "",
       description: data?.description || "",
-      price: data?.price || "",
+      price: data?.price || "", // Price is initialized from data if available
       delivery_time: data?.delivery_time || "",
       availability: data?.availability !== undefined ? data.availability : true,
       image: data?.image || null,
@@ -175,6 +175,7 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
   const handleCategoryChange = (option: { label: string; value: string }) => {
     formik.setFieldValue("category", option.value);
     formik.setFieldValue("service_option", ""); // Reset option when category changes
+    formik.setFieldValue("price", ""); // Reset price when category changes
     setSelectedCategory(option.value);
   };
 
@@ -233,6 +234,18 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
         options={availableOptions}
         onSelect={(option: { label: string; value: string }) => {
           formik.setFieldValue("service_option", option.value);
+          // Find the selected category and option to set the price
+          const currentCategory = allServiceCategories.data?.find(
+            (cat: any) => cat._id === formik.values.category
+          );
+          if (currentCategory && currentCategory.options) {
+            const selectedOpt = currentCategory.options.find(
+              (opt: any) => opt._id === option.value
+            );
+            if (selectedOpt && typeof selectedOpt.price === "number") {
+              formik.setFieldValue("price", selectedOpt.price.toString());
+            }
+          }
         }}
         value={formik.values.service_option}
         label="Service Option *"
@@ -272,11 +285,12 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
       <PrimaryInput
         name="price"
         type="number"
-        placeholder="e.g. 10000"
+        placeholder="Auto-filled based on service option"
         label="Price Per Service *"
         value={formik.values.price}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
+        disabled={!!formik.values.service_option} // Disable if a service option is selected
         error={
           formik.touched.price && formik.errors.price
             ? (formik.errors.price as string)

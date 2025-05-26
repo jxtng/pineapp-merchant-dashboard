@@ -94,14 +94,10 @@ function useServiceQueries() {
         type: "error",
       });
     },
-    onSuccess: (data) => {
-      notify(data.message || "Service category created successfully!", {
-        type: "success",
-      });
+    onSuccess: () => {
       invalidateQueries();
     },
   });
-
   // Update service category
   const updateServiceCategory = useMutation({
     mutationFn: async ({
@@ -125,13 +121,9 @@ function useServiceQueries() {
       });
     },
     onSuccess: (data) => {
-      notify(data.message || "Service category updated successfully!", {
-        type: "success",
-      });
       invalidateQueries();
     },
   });
-
   // Delete service category
   const deleteServiceCategory = useMutation({
     mutationFn: async (categoryId: string) => {
@@ -152,7 +144,6 @@ function useServiceQueries() {
       invalidateQueries();
     },
   });
-
   // Add option to service category
   const addServiceOption = useMutation({
     mutationFn: async ({
@@ -177,14 +168,9 @@ function useServiceQueries() {
       });
     },
     onSuccess: (data) => {
-      notify(data.message || "Service option added successfully!", {
-        type: "success",
-      });
       invalidateQueries();
     },
-  });
-
-  // Update service option
+  }); // Update service option
   const updateServiceOption = useMutation({
     mutationFn: async ({
       categoryId,
@@ -211,10 +197,7 @@ function useServiceQueries() {
         type: "error",
       });
     },
-    onSuccess: (data) => {
-      notify(data.message || "Service option updated successfully!", {
-        type: "success",
-      });
+    onSuccess: () => {
       invalidateQueries();
     },
   });
@@ -242,10 +225,7 @@ function useServiceQueries() {
         type: "error",
       });
     },
-    onSuccess: (data) => {
-      notify(data.message || "Service option deleted successfully!", {
-        type: "success",
-      });
+    onSuccess: () => {
       invalidateQueries();
     },
   });

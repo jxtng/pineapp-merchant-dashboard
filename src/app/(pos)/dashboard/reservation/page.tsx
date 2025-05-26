@@ -173,7 +173,7 @@ function Reservation() {
         <div className="w-full">
           <div className="flex w-full gap-2 lg:gap-4 relative">
             <input
-              placeholder="Search a name or Order"
+              placeholder="Search a name or reservation..."
               type="search"
               disabled={categories?.length === 0}
               className="h-[52px] w-full px-3  rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"

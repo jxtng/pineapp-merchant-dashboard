@@ -5,9 +5,7 @@ import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservatio
 import Spinner from "../spinner";
 import { PrimaryButton } from "../button/button";
 import { FaPen } from "react-icons/fa";
-import {
-  addCommasToNumber,
-} from "@/src/utils/function";
+import { addCommasToNumber } from "@/src/utils/function";
 import { format } from "date-fns";
 import { FiInfo } from "react-icons/fi";
 import { Tooltip } from "@mui/material";
@@ -200,8 +198,12 @@ export const ReservationPreview = ({
         <p className="font-semibold">Reserved Spot</p>
         <p className="capitalize">{values.reserved_for_name}</p>
 
-        <p className="font-semibold">Level/Floor</p>
-        <p className="capitalize">{filterOption.name}</p>
+        {filterOption.name && (
+          <>
+            <p className="font-semibold">Level/Floor</p>
+            <p className="capitalize">{filterOption.name}</p>
+          </>
+        )}
 
         <p className="font-semibold">Check-in Date</p>
         <p>{values.checkin_date}</p>
