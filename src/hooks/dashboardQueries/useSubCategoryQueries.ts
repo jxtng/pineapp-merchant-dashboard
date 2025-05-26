@@ -9,14 +9,15 @@ import { useState } from "react";
 export type SubCategory = {
   _id: string;
   name: string;
-  parent_category_id: string;
-  icon?: string;
-  createdAt?: string;
-  updatedAt?: string;
+  parentCategory: string;
+  for: string;
+  icon: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
 };
 
 export type CreateSubCategoryPayload = {
-  parent_category_id: string;
   name: string;
   icon?: string;
 };
@@ -29,7 +30,6 @@ function useSubCategoryQueries(parentCategoryId?: string) {
     queryClient.invalidateQueries({ queryKey: ["subcategories"] });
     queryClient.invalidateQueries({ queryKey: ["products"] });
   };
-
   // Fetch subcategories for a specific parent category
   const getSubCategories = useQuery({
     queryKey: ["subcategories", auth?.merchant, parentCategoryId],
@@ -45,13 +45,18 @@ function useSubCategoryQueries(parentCategoryId?: string) {
       return response.data;
     },
     enabled: !!parentCategoryId && !!auth?.merchant,
-  });
-  // Create a new subcategory
+  }); // Create a new subcategory
   const createSubCategory = useMutation({
-    mutationFn: async (payload: CreateSubCategoryPayload) => {
+    mutationFn: async ({ name, icon }: CreateSubCategoryPayload) => {
+      if (!parentCategoryId) {
+        throw new Error("Parent category ID is required");
+      }
       const response = await api.post(
-        APIEndpoints.products.CREATE_SUB_CATEGORY(auth?.merchant),
-        payload
+        APIEndpoints.products.CREATE_SUB_CATEGORY(
+          auth?.merchant,
+          parentCategoryId
+        ),
+        { name, icon }
       );
       return response.data;
     },

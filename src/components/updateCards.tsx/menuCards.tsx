@@ -49,6 +49,7 @@ export const MenuCard = ({
   >(data?.category?.[0]?._id || data?.category?.[0] || undefined);
   const { getSubCategories, createSubCategory } =
     useSubCategoryQueries(selectedCategoryId);
+
   const auth: any = useAtomValue(authAtom);
   const formik = useFormik({
     initialValues: {
@@ -161,10 +162,12 @@ export const MenuCard = ({
           name="sub_category"
           placeholder="Select or add new subcategory"
           label="Product Sub Category"
-          options={(getSubCategories.data?.data || []).map((item: any) => ({
-            label: item.name,
-            value: item._id,
-          }))}
+          options={(getSubCategories.data?.sub_categories || []).map(
+            (item: any) => ({
+              label: item.name,
+              value: item._id,
+            })
+          )}
           value={formik.values.sub_category?.[0] || ""}
           onSelect={(option) => {
             formik.setFieldValue("sub_category", [option.value]);
@@ -177,11 +180,10 @@ export const MenuCard = ({
 
             // Keep track of the new subcategory id for highlighting
             let newSubCategoryId: string | null = null;
-
             createSubCategory.mutate(
               {
-                parent_category_id: selectedCategoryId,
                 name,
+                icon: "",
               },
               {
                 onSuccess: (data) => {

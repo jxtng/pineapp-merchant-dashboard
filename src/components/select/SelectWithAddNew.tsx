@@ -169,7 +169,7 @@ const SelectWithAddNew = ({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
-              placeholder="Search or add new..."
+              placeholder="Add new or search subcategory..."
               className="py-2 px-2.5 border rounded-md w-full block border-gray outline-none focus:border-neutral-800"
             />
           </div>
@@ -184,12 +184,12 @@ const SelectWithAddNew = ({
               </div>
             ) : data?.length === 0 ? (
               <>
-                {" "}
                 <div className="px-4 py-2.5 text-gray-500">
-                  No matching subcategories
+                  No matching options found. Type to add a new one.
                 </div>
                 {searchTerm.trim() && (
                   <button
+                    type="button"
                     onClick={handleAddNewClick}
                     disabled={isCreating}
                     className="w-full flex items-center px-4 py-3 text-left border-t border-gray/20 hover:bg-primary/10 transition-colors"
