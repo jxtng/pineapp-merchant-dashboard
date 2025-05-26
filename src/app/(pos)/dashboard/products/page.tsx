@@ -100,6 +100,16 @@ export default function UnifiedProductsPage() {
         </span>
       ),
     },
+    {
+      Header: "Sub Category",
+      accessor: "sub_category",
+      Cell: (row: any) => (
+        <span className="capitalize">
+          {row?.sub_category?.map((item: any) => item.name)?.join(", ") ||
+            "N/A"}
+        </span>
+      ),
+    },
     { Header: "Price", accessor: "price" },
     {
       Header: "Availability",
