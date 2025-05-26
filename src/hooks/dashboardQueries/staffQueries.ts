@@ -68,7 +68,6 @@ function useStaff() {
       invalidateQueries();
     },
   });
-
   const recordStaffAttendance = useMutation({
     mutationFn: async (
       credentials: StaffQuerries["recordStaffAttendance"]["payload"]
@@ -78,7 +77,8 @@ function useStaff() {
       >(
         APIEndpoints.merchantStaff.UPDATE_STAFF_ATTENDANCE(
           credentials?.staffId,
-          auth?.merchant
+          auth?.merchant,
+          credentials.attendance_id
         ),
         { status: credentials.status }
       );

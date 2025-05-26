@@ -120,7 +120,7 @@ export interface StaffQuerries {
     response: { success: boolean; message: string; data: any };
   };
   recordStaffAttendance: {
-    payload: { staffId: string; status: string };
+    payload: { staffId: string; status: string; attendance_id: number };
     response: { success: boolean; message: string; data: any };
   };
 }

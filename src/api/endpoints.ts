@@ -98,8 +98,12 @@ export const APIEndpoints = {
     STAFF: (merchant_id: string) => `/merchants/${merchant_id}/staff`,
     STAFF_ATTENDANCE_HISTORY: (staffId: string) =>
       `/merchant/staff/attendance/${staffId}`,
-    UPDATE_STAFF_ATTENDANCE: (staffId: string, merchant_id: string) =>
-      `/merchants/${merchant_id}/staff/${staffId}/attendance`,
+    UPDATE_STAFF_ATTENDANCE: (
+      staffId: string,
+      merchant_id: string,
+      attendance_id: number
+    ) =>
+      `/merchants/${merchant_id}/staff/${staffId}/attendance/status/${attendance_id}`,
     UPDATE_STAFF_LEAVE_STATUS: (staffId: string, merchant_id: string) =>
       `/merchants/${merchant_id}/staff/${staffId}/leave-status`,
     UPDATE_ACTIVE_STATUS: (staffId: string, merchant_id: string) =>

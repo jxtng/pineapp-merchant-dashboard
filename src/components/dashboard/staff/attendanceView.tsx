@@ -23,20 +23,18 @@ const AttendanceView = ({
   const { staffLeaveStatus, recordStaffAttendance } = useStaff();
   const { data, isLoading, isFetching } = allStaff;
 
-  const handleRowSelect = (selectedRows: any[]) => {
-    console.log("Selected rows:", selectedRows);
-  };
   const handleClick = (row: any, status: string) => {
     setSelected(row);
     if (status === "absent" || status === "present" || status === "late")
       recordStaffAttendance.mutateAsync({
-        staffId: row._id,
+        staffId: row.staff_id,
         status: status.toLocaleUpperCase(),
+        attendance_id: row.attendance?.id,
       });
 
     if (status === "leave")
       staffLeaveStatus.mutateAsync({
-        staffId: row._id,
+        staffId: row.staff_id,
         isOnLeave: !row.is_on_Leave,
       });
   };
@@ -191,7 +189,7 @@ const AttendanceView = ({
         columns={columns}
         data={data?.staffs}
         selectableRows
-        handleRowSelect={handleRowSelect}
+        handleRowSelect={() => {}}
         page={page}
         setPage={setPage}
         totalPages={Math.ceil(data?.meta?.total / data?.meta?.limit) ?? 0}
