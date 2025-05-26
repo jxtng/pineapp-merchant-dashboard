@@ -1,11 +1,14 @@
 "use client";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Spinner from "../../spinner";
 import { useGetTask } from "@/src/hooks/dashboardQueries/taskQueries";
 import { MdOutlineError } from "react-icons/md";
+import { IoArrowBack } from "react-icons/io5";
+import { formatIsoDate } from "@/src/utils/function";
 
 const TaskDetails = () => {
   const params = useParams();
+  const router = useRouter();
 
   const { data, isError, isLoading, error } = useGetTask(
     params?.taskId as string
@@ -37,23 +40,55 @@ const TaskDetails = () => {
         <section className="grid md:grid-cols-3 gap-5 font-poppins">
           <div className="md:col-span-2 space-y-10">
             <div className="space-y-[1.5625rem]">
-              <h2 className="font-medium text-[1.5625rem]">Task Details</h2>
-
-              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid sm:grid-cols-2 gap-5 p-[1.5625rem]">
-                <TextItem title="Title" content={data?.title} />
+              <div className="flex items-center justify-between">
+                <h2 className="font-medium text-[1.5625rem]">Task Details</h2>
+                <button
+                  onClick={() => router.back()}
+                  type="button"
+                  className="flex items-center gap-2 px-4 py-2 text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                >
+                  <IoArrowBack className="text-xl" />
+                  <span>Back to Tasks</span>
+                </button>
+              </div>{" "}
+              <div className="bg-white shadow-sm border border-gray-100 rounded-[0.625rem] grid sm:grid-cols-2 gap-6 p-8">
                 <TextItem
-                  title="User assigned current task"
-                  content={data?.staff?.name}
+                  title="Title"
+                  content={data?.task?.title}
+                  className="col-span-2"
                 />
+                <TextItem
+                  title="Assigned To"
+                  content={data?.task?.staff?.name}
+                />{" "}
                 <TextItem
                   title="Inception Date"
-                  content={data?.inception_date}
+                  content={formatIsoDate(data?.task?.inception_date)}
+                  className="border-t pt-6"
                 />
-                <TextItem title="Deadline" content={data?.deadline} />
-                {data?.description && (
-                  <TextItem title="Description" content={data.description} />
+                <TextItem
+                  title="Deadline"
+                  content={formatIsoDate(data?.task?.deadline)}
+                  className="border-t pt-6"
+                />
+                <TextItem
+                  title="Status"
+                  content={data?.task?.status}
+                  className={`col-span-2 border-t pt-6 ${
+                    data?.task?.status?.toLowerCase() === "completed"
+                      ? "text-green-600"
+                      : data?.task?.status?.toLowerCase() === "pending"
+                      ? "text-yellow-600"
+                      : "text-primary"
+                  }`}
+                />
+                {data?.task?.description && (
+                  <TextItem
+                    title="Description"
+                    content={data.task?.description}
+                    className="col-span-2 border-t pt-6"
+                  />
                 )}
-                <TextItem title="Status" content={data?.status} />
               </div>
             </div>
           </div>
@@ -64,9 +99,17 @@ const TaskDetails = () => {
 };
 
 export default TaskDetails;
-const TextItem = ({ title, content }: { title: string; content: string }) => {
+const TextItem = ({
+  title,
+  content,
+  className = "",
+}: {
+  title: string;
+  content: string;
+  className?: string;
+}) => {
   return (
-    <div className="flex flex-col font-poppins">
+    <div className={`flex flex-col font-poppins ${className}`}>
       <p className="font-medium text-primary text-sm">{title}</p>
       <p className="font-light text-neutral-800">{content}</p>
     </div>

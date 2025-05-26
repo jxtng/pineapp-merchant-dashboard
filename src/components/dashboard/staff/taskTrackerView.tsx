@@ -20,7 +20,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
     "" | "update" | "updateStatus" | "delete"
   >("");
   const [activeRow, setActiveRow] = useState<any>(null);
-  const { deleteTask, updateTaskStaus } = useTask();
+  const { deleteTask, updateTaskStatus } = useTask();
 
   const [newStatus, setNewStatus] = useState("");
 
@@ -79,13 +79,14 @@ const TaskTrackerView = ({ search }: { search: string }) => {
           <p
             className={classNames(
               status === "COMPLETED"
-                ? "text-green"
+                ? "text-green-600"
                 : status === "PENDING"
                 ? "text-yellowOrange"
-                : "text-sky-600"
+                : "text-sky-600",
+              "font-semibold capitalize"
             )}
           >
-            {row.status}
+            {row.status.toLocaleLowerCase()}
           </p>
         );
       },
@@ -137,7 +138,10 @@ const TaskTrackerView = ({ search }: { search: string }) => {
           <div className="flex flex-col items-center sticky top-0 left-0 w-full z-10 bg-white pt-5">
             <button
               type="button"
-              onClick={() => setEditMode("")}
+              onClick={() => {
+                setEditMode("");
+                setActiveRow(null);
+              }}
               className="absolute top-4 left-2 rounded-full items-center text-center size-8 bg-neutral-800 text-white"
             >
               {editMode ? ">" : "<"}
@@ -151,7 +155,14 @@ const TaskTrackerView = ({ search }: { search: string }) => {
           </div>
 
           <div className="pt-6">
-            <NewTaskCard key="updateTask" data={activeRow ?? undefined} />
+            <NewTaskCard
+              key="updateTask"
+              data={activeRow}
+              onCancel={() => {
+                setEditMode("");
+                setActiveRow(null);
+              }}
+            />
           </div>
         </aside>
       </Drawer>
@@ -168,9 +179,9 @@ const TaskTrackerView = ({ search }: { search: string }) => {
             placeholder="Select Status"
             value={newStatus}
             options={[
-              { label: "COMPLETED", value: "COMPLETED" },
-              { label: "PENDING", value: "PENDING" },
-              { label: "PROGRESS", value: "PROGRESS" },
+              { label: "Completed", value: "COMPLETED" },
+              { label: "Pending", value: "PENDING" },
+              { label: "In Progress", value: "PROGRESS" },
             ]}
             name="filter"
             onSelect={({ value }: { value: string }) => setNewStatus(value)}
@@ -180,22 +191,30 @@ const TaskTrackerView = ({ search }: { search: string }) => {
             <PrimaryButton
               variant="transparent"
               onClick={() => setEditMode("")}
-              disabled={updateTaskStaus.isPending}
+              disabled={updateTaskStatus.isPending}
             >
               Cancel
             </PrimaryButton>
             <PrimaryButton
               onClick={async () => {
                 if (!activeRow) return;
-
-                updateTaskStaus.mutate({
-                  taskId: activeRow?._id,
-                  status: newStatus,
-                });
+                updateTaskStatus.mutate(
+                  {
+                    taskId: activeRow?._id,
+                    status: newStatus,
+                  },
+                  {
+                    onSuccess: () => {
+                      setEditMode("");
+                      setActiveRow(null);
+                      setNewStatus("");
+                    },
+                  }
+                );
               }}
-              disabled={updateTaskStaus.isPending}
+              disabled={updateTaskStatus.isPending}
             >
-              {updateTaskStaus.isPending ? <Spinner /> : "Update Status"}
+              {updateTaskStatus.isPending ? <Spinner /> : "Update Status"}
             </PrimaryButton>
           </div>
         </div>

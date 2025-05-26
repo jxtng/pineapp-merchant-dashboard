@@ -71,8 +71,7 @@ export const useTask = () => {
       queryClient.invalidateQueries({ queryKey: ["task"] });
     },
   });
-
-  const updateTaskStaus = useMutation({
+  const updateTaskStatus = useMutation({
     mutationFn: async ({
       status,
       taskId,
@@ -81,7 +80,7 @@ export const useTask = () => {
       taskId: string;
     }) => {
       const response = await api.put(
-        APIEndpoints.merchantStaff.SINGLE_TASK(taskId, auth?.merchant),
+        APIEndpoints.merchantStaff.TASK_STATUS(auth?.merchant, taskId),
         { status }
       );
       return response.data;
@@ -100,7 +99,7 @@ export const useTask = () => {
     createTask,
     updateTask,
     deleteTask,
-    updateTaskStaus,
+    updateTaskStatus,
   };
 };
 

@@ -23,20 +23,28 @@ const AttendanceView = ({
   const { staffLeaveStatus, recordStaffAttendance } = useStaff();
   const { data, isLoading, isFetching } = allStaff;
 
-  const handleClick = (row: any, status: string) => {
+  const handleClick = async (row: any, status: string) => {
     setSelected(row);
-    if (status === "absent" || status === "present" || status === "late")
-      recordStaffAttendance.mutateAsync({
-        staffId: row.staff_id,
-        status: status.toLocaleUpperCase(),
-        attendance_id: row.attendance?.id,
-      });
-
-    if (status === "leave")
-      staffLeaveStatus.mutateAsync({
-        staffId: row.staff_id,
-        isOnLeave: !row.is_on_Leave,
-      });
+    try {
+      if (status === "absent" || status === "present" || status === "late") {
+        await recordStaffAttendance.mutateAsync({
+          staffId: row.staff_id,
+          status: status.toLocaleUpperCase(),
+          attendance_id: row.attendance?.id,
+        });
+      } else if (status === "leave") {
+        await staffLeaveStatus.mutateAsync({
+          staffId: row.staff_id,
+          isOnLeave: !row.is_on_Leave,
+        });
+      }
+      // Clear editing state after successful update
+      setEditing(null);
+      setNewStatus("");
+      setSelected(null);
+    } catch (error) {
+      console.error("Error updating status:", error);
+    }
   };
 
   const handleEditClick = (row: any) => {
@@ -44,9 +52,9 @@ const AttendanceView = ({
     setNewStatus(row.attendance?.status?.toLocaleLowerCase() || "");
   };
 
-  const handleSaveClick = (row: any) => {
-    handleClick(row, newStatus);
-    setEditing(null);
+  const handleSaveClick = async (row: any) => {
+    await handleClick(row, newStatus);
+    // Modal will be closed by handleClick
   };
 
   const columns = [

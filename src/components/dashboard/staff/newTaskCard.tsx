@@ -10,7 +10,12 @@ import { useAtom } from "jotai";
 import { isEmpty } from "lodash";
 import { InferType } from "yup";
 
-const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
+interface NewTaskCardProps {
+  data?: Record<string, any>;
+  onCancel?: () => void;
+}
+
+const NewTaskCard = ({ data, onCancel }: NewTaskCardProps) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const { createTask, updateTask } = useTask();
 
@@ -82,6 +87,7 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
                 value={formik.values.staff_id}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
+                disabled={!!data} // Disable field when editing (data prop exists)
                 error={meta.touched && meta.error ? meta.error : ""}
               />
             )}
@@ -154,8 +160,9 @@ const NewTaskCard = ({ data }: { data?: Record<string, any> }) => {
               type="button"
               disabled={createTask.isPending || updateTask?.isPending}
               onClick={() => {
-                setOpensideBar(!opensideBar);
+                setOpensideBar(false);
                 formik.resetForm();
+                onCancel?.();
               }}
               className="text-neutral-800 font-medium underline underline-offset-2 hover:no-underline"
             >
