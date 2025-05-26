@@ -110,19 +110,17 @@ export const formValidationSchema2 = Yup.object().shape({
 export const inventoryValidationSchema = Yup.object().shape({
   name: Yup.string().required("Product name is required"),
   category: Yup.array().nullable(),
-  price: Yup.number().required("Price is required"),
-  expected_revenue: Yup.number()
-    .transform((value, orig) => (orig === "" ? 0 : value))
-    .default(0), // Auto-calculated, transform empty strings to 0
   description: Yup.string().required("Description is required"),
   availability: Yup.boolean().required("Availability is required"),
   rating: Yup.number(),
   inventory: Yup.number().required("Inventory count is required"),
   image: Yup.string().nullable(),
 });
+
 export const inventoryCategoryValidationSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
 });
+
 export const inventorySettingsValidationSchema = Yup.object().shape({
   inventorySettings: Yup.object().shape({
     name: Yup.string().required("Product name is required"),

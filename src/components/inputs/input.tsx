@@ -21,6 +21,9 @@ interface InputProps {
   disabled?: boolean;
   suffix?: ReactNode;
   options?: { label: string; value: string }[];
+  min?: number;
+  max?: number;
+  step?: number;
   [x: string]: any;
 }
 
@@ -40,6 +43,9 @@ export const PrimaryInput: React.FC<InputProps> = ({
   suffix,
   options,
   loading,
+  min,
+  max,
+  step,
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -76,6 +82,15 @@ export const PrimaryInput: React.FC<InputProps> = ({
         ? "text-white"
         : "text-neutral-800"
     }`;
+
+  const handleNumberInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    if (value === "" || /^[0-9]*\.?[0-9]*$/.test(value)) {
+      if (props.onChange) {
+        props.onChange(e);
+      }
+    }
+  };
 
   return (
     <div className="flex flex-col gap-2 w-full">
@@ -143,6 +158,23 @@ export const PrimaryInput: React.FC<InputProps> = ({
                 </option>
               ))}
             </select>
+          ) : type === "number" ? (
+            <input
+              type="text"
+              inputMode="decimal"
+              pattern="[0-9]*\.?[0-9]*"
+              name={name}
+              disabled={disabled}
+              id={name}
+              min={min}
+              max={max}
+              step={step}
+              placeholder={placeholder}
+              value={value}
+              onChange={handleNumberInput}
+              className="bg-transparent w-full h-auto outline-none text-primary-neutral-800"
+              {...props}
+            />
           ) : (
             <input
               type={showPassword ? "text" : type}

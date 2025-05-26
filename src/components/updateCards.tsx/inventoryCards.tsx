@@ -15,9 +15,6 @@ import ImageUploader from "../imageUpload/imageUpload";
 import { PrimaryInput } from "../inputs/input";
 import Select from "../select/select";
 import Spinner from "../spinner";
-import Toggle from "../toggle/toggle";
-import { allCategoriesMock } from "@/src/mocks/allCategoriesMock";
-import toast from "react-hot-toast";
 import { PrimaryButton } from "../button/button";
 
 export const InventoryCards = ({
@@ -56,13 +53,11 @@ export const InventoryCards = ({
           ? data.category.map((cat: any) => cat._id || cat)
           : [data.category._id || data.category]
         : [""],
-      expected_revenue: data?.expected_revenue ?? "",
       description: data?.description ?? "",
       availability: data?.availability ?? false,
-      price: data?.price ?? "",
       image: data?.image ?? "",
       inventory: data?.inventory ?? "",
-      cost_price: data?.cost_price ?? "",
+      price: data?.price ?? "",
       perishable: data?.perishable ?? false,
     },
     validationSchema: inventoryValidationSchema,
@@ -89,19 +84,24 @@ export const InventoryCards = ({
   };
 
   const handleSubmit = (values: any) => {
-    // Calculate expected_revenue right before submission
-    const calculatedExpectedRevenue =
-      values.inventory && values.price && values.cost_price
-        ? (Number(values.price) - Number(values.cost_price)) *
-          Number(values.inventory)
+    // Ensure price and inventory are sent as numbers
+    const price =
+      values.price !== undefined && values.price !== null && values.price !== ""
+        ? Number(values.price)
         : 0;
-
-    // Create a new values object with the calculated expected_revenue
+    const inventory =
+      values.inventory !== undefined &&
+      values.inventory !== null &&
+      values.inventory !== ""
+        ? Number(values.inventory)
+        : 0;
+    const expected_revenue = price && inventory ? price * inventory : 0;
     const submissionValues = {
       ...values,
-      expected_revenue: calculatedExpectedRevenue,
+      price,
+      inventory,
+      expected_revenue,
     };
-
     if (data) {
       const updatePayload = findDifferences(
         submissionValues,
@@ -216,23 +216,9 @@ export const InventoryCards = ({
         />
       </div>
       <PrimaryInput
-        name="cost_price"
-        placeholder="e.g. NGN 300 per unit"
-        label="Cost/Base Price"
-        type="number"
-        value={formik.values.cost_price}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
-        error={
-          formik.touched.cost_price && formik.errors.cost_price
-            ? (formik.errors.cost_price as string)
-            : ""
-        }
-      />
-      <PrimaryInput
         name="price"
-        placeholder="e.g. NGN 300 per unit"
-        label="Selling Price per unit *"
+        placeholder="e.g. NGN 300"
+        label="Price"
         type="number"
         value={formik.values.price}
         onChange={formik.handleChange}
@@ -240,39 +226,9 @@ export const InventoryCards = ({
         error={
           formik.touched.price && formik.errors.price
             ? (formik.errors.price as string)
-            : undefined
+            : ""
         }
-      />{" "}
-      <div className="mb-6">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Expected Revenue
-        </label>
-        <div className="p-3 bg-gray-100 border rounded-md text-gray-700">
-          #
-          {formik.values.inventory &&
-          formik.values.price &&
-          formik.values.cost_price
-            ? (
-                (Number(formik.values.price) -
-                  Number(formik.values.cost_price)) *
-                Number(formik.values.inventory)
-              ).toLocaleString()
-            : "0"}
-        </div>
-        <input
-          type="hidden"
-          name="expected_revenue"
-          value={
-            formik.values.inventory &&
-            formik.values.price &&
-            formik.values.cost_price
-              ? (Number(formik.values.price) -
-                  Number(formik.values.cost_price)) *
-                Number(formik.values.inventory)
-              : 0
-          }
-        />
-      </div>
+      />
       <div className="flex mt-5 items-center justify-start gap-4">
         <p className="text-primary font-medium whitespace-nowrap text-base">
           Perishable?
@@ -410,20 +366,6 @@ export const InventoryCategoryCards = ({
               : undefined
           }
         />
-
-        {/* <PrimaryInput
-          name="number_of_items"
-          placeholder="Enter number of items"
-          label="Number of Items"
-          value={formik.values.name}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          error={
-            formik.touched.name && formik.errors.name
-              ? (formik.errors.name as string)
-              : undefined
-          }
-        /> */}
       </div>
 
       <div className="flex justify-end items-center gap-6 mt-10">
