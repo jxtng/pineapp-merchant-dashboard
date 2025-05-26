@@ -152,26 +152,33 @@ export function generateTimeSlots(openTime?: string, closeTime?: string) {
       "17:00",
     ];
   }
-
   const parseTime = (timeStr: string) => {
-    // Handle formats like "6AM" or "11PM"
-    const match = timeStr.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i);
-    if (!match) {
-      throw new Error(`Invalid time format: ${timeStr}`);
+    // First try to parse 24-hour format (HH:mm)
+    const match24h = timeStr.match(/^(\d{1,2}):(\d{2})$/);
+    if (match24h) {
+      const hours = parseInt(match24h[1], 10);
+      const minutes = parseInt(match24h[2], 10);
+      return { hours, minutes };
     }
 
-    let hours = parseInt(match[1], 10);
-    const minutes = match[2] ? parseInt(match[2], 10) : 0;
-    const modifier = match[3].toUpperCase();
+    // Then try 12-hour format (e.g., "6AM" or "11PM")
+    const match12h = timeStr.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i);
+    if (match12h) {
+      let hours = parseInt(match12h[1], 10);
+      const minutes = match12h[2] ? parseInt(match12h[2], 10) : 0;
+      const modifier = match12h[3].toUpperCase();
 
-    // Convert to 24-hour format
-    if (modifier === "PM" && hours < 12) {
-      hours += 12;
-    } else if (modifier === "AM" && hours === 12) {
-      hours = 0;
+      // Convert to 24-hour format
+      if (modifier === "PM" && hours < 12) {
+        hours += 12;
+      } else if (modifier === "AM" && hours === 12) {
+        hours = 0;
+      }
+
+      return { hours, minutes };
     }
 
-    return { hours, minutes };
+    throw new Error(`Invalid time format: ${timeStr}`);
   };
 
   const formatTime = (hours: number) => {
@@ -227,10 +234,23 @@ export const transformReservationToEvent = (reservation: any) => {
   };
 };
 
-export function convertTo24Hour(time12h: string) {
-  const [time, modifier] = time12h.split(/(?=[AP]M)/);
-  let [hours, minutes] = time.trim().split(":");
+export function convertTo24Hour(timeStr: string) {
+  // Check if the time is already in 24-hour format
+  const match24h = timeStr.match(/^(\d{1,2}):(\d{2})$/);
+  if (match24h) {
+    const hours = parseInt(match24h[1], 10);
+    return `${hours.toString().padStart(2, "0")}:${match24h[2]}`;
+  }
 
+  // Handle 12-hour format
+  const [time, modifier] = timeStr.split(/(?=[AP]M)/);
+  if (!modifier) {
+    throw new Error(
+      `Invalid time format: ${timeStr}. Expected 12-hour format with AM/PM or 24-hour format.`
+    );
+  }
+
+  let [hours, minutes] = time.trim().split(":");
   let hoursNum = parseInt(hours, 10);
 
   if (hoursNum === 12) {
@@ -239,7 +259,7 @@ export function convertTo24Hour(time12h: string) {
     hoursNum = hoursNum + 12;
   }
 
-  return `${hoursNum.toString().padStart(2, "0")}:${minutes || "00"}`;
+  return `${hoursNum.toString().padStart(2, "0")}:${minutes?.trim() || "00"}`;
 }
 
 export function formatCurrency(amount: number | undefined): string {
