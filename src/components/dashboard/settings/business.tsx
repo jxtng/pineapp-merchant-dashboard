@@ -183,7 +183,6 @@ export default function Business({}: Props) {
                 <Field name="address">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-primary/[40%] bg-primary/[4%] text-gray  "
                       placeholder="123 Street USA, Lion Building Enugu State."
                       type="text"
                       label="Business Physical Address"
@@ -197,7 +196,6 @@ export default function Business({}: Props) {
                 <Field name="business_email">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-primary/[40%] bg-primary/[4%] text-gray  "
                       placeholder="Your Business Email Address"
                       label="Business Email Address"
                       labelVariant="plain"
@@ -210,7 +208,6 @@ export default function Business({}: Props) {
                 <Field name="website_url">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-primary/[40%] bg-primary/[4%] text-gray  "
                       placeholder="Your Business Website Url"
                       type="text"
                       label="Business Website Url"
@@ -225,7 +222,6 @@ export default function Business({}: Props) {
                   <Field name="facebook_url">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         placeholder="Your Facebook Url"
                         type="text"
                         label="Facebook Url"
@@ -238,7 +234,6 @@ export default function Business({}: Props) {
                   <Field name="instagram_url">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         placeholder="Your Instagram Url"
                         type="text"
                         label="Instagram Url"
@@ -251,7 +246,6 @@ export default function Business({}: Props) {
                   <Field name="twitter_url">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         placeholder="Your Twitter Url"
                         type="text"
                         label="Twitter Url"
@@ -264,7 +258,6 @@ export default function Business({}: Props) {
                   <Field name="tiktok_url">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         placeholder="Your Tiktok Url"
                         type="text"
                         label="Tiktok Url"
@@ -277,7 +270,6 @@ export default function Business({}: Props) {
                   <Field name="number_of_staff">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         type="text"
                         label="Number of Staff"
                         {...field}
@@ -289,7 +281,6 @@ export default function Business({}: Props) {
                   <Field name="business_phone">
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
-                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
                         type="text"
                         label="Business Phone"
                         {...field}
