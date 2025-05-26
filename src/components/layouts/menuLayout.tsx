@@ -2,22 +2,23 @@ import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useSetAtom } from "jotai";
 import Link from "next/link";
-import { ReactNode, useState, useCallback, useEffect } from "react";
+import React, { useState, ReactNode, useCallback, useEffect } from "react";
 import { PrimaryButton } from "../button/button";
 import { MenuCard, MenuCartegoryCard } from "../updateCards.tsx/menuCards";
 import SidebarOptions from "./sidebarOptions";
 import Select from "../select/select";
 
-type HeaderProps = {
+interface HeaderProps {
   setFilterOption: (option: string) => void;
   setSearchKeyword: (keyword: string) => void;
   setStockFilter?: (filter: string) => void;
-  children: ReactNode;
+  children?: ReactNode;
   filterOption: string;
   newMenu?: boolean;
   selected?: Record<string, any> | null;
   setSelected: (x: any | null) => void;
-};
+  subCategoriesList?: string[];
+}
 
 export const MenuLayout: React.FC<HeaderProps> = ({
   setFilterOption,
@@ -28,6 +29,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   newMenu,
   selected,
   setSelected,
+  subCategoriesList,
 }) => {
   const { categories } = useProductQuesries();
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
@@ -63,7 +65,6 @@ export const MenuLayout: React.FC<HeaderProps> = ({
     setSidebarTitle("Add New Product");
     setOpensideBar(true);
   }, [setOpensideBar, setSelected]);
-
   return (
     <div className="font-manrope">
       <div className="flex w-full items-start lg:items-center gap-x-5 flex-col lg:flex-row mb-5 justify-between">
@@ -86,20 +87,22 @@ export const MenuLayout: React.FC<HeaderProps> = ({
               All
             </button>
 
-            {categories?.data?.categories?.map((menu: any, index: number) => (
-              <button
-                type="button"
-                className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
-                  filterOption === menu?.name
-                    ? "shadow-sm border-primary text-primary"
-                    : "border-gray-50"
-                }`}
-                key={index}
-                onClick={() => setFilterOption(menu?.name)}
-              >
-                {menu?.name}
-              </button>
-            ))}
+            {subCategoriesList
+              ?.filter((scName) => scName !== "all")
+              .map((subCategoryName: string) => (
+                <button
+                  type="button"
+                  className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
+                    filterOption === subCategoryName
+                      ? "shadow-sm border-primary text-primary"
+                      : "border-gray-50"
+                  }`}
+                  key={subCategoryName}
+                  onClick={() => setFilterOption(subCategoryName)}
+                >
+                  {subCategoryName}
+                </button>
+              ))}
 
             <button
               type="button"

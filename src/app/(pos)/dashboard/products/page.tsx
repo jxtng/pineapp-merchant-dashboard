@@ -2,7 +2,7 @@
 
 import { usePermissions } from "@/src/hooks/dashboardQueries/usePermissions";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react"; // Added useMemo
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import DeleteModal from "@/src/components/modals/DeleteModal";
 import Table from "@/src/components/table/Table";
@@ -32,14 +32,31 @@ export default function UnifiedProductsPage() {
   const [selected, setSelected] = useState<any | null>(null);
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
 
+  const uniqueSubCategories = useMemo(() => {
+    if (!allProducts?.data?.products) {
+      return [];
+    }
+    const subCategoriesSet = new Set<string>();
+    allProducts.data.products.forEach((product: any) => {
+      if (product.sub_category && Array.isArray(product.sub_category)) {
+        product.sub_category.forEach((sc: any) => {
+          if (sc && typeof sc.name === "string") {
+            subCategoriesSet.add(sc.name);
+          }
+        });
+      }
+    });
+
+    return Array.from(subCategoriesSet);
+  }, [allProducts?.data?.products]);
+
   const filteredOrderCards = allProducts?.data?.products?.filter(
     (list: any) => {
       const matchesStatus =
         filterOption === "all" ||
         filterOption === "" ||
-        Boolean(
-          list.category.find((item: any) => item.name.includes(filterOption))
-        );
+        (list.sub_category &&
+          list.sub_category.some((item: any) => item.name === filterOption));
 
       const matchesSearch =
         list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
@@ -188,6 +205,7 @@ export default function UnifiedProductsPage() {
         setSearchKeyword={setSearchKeyword}
         setStockFilter={setStockFilter}
         filterOption={filterOption}
+        subCategoriesList={uniqueSubCategories}
         selected={selected}
         setSelected={setSelected}
       >
