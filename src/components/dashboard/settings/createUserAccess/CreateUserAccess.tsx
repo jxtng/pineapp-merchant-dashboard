@@ -63,7 +63,9 @@ export default function CreateUserAccess() {
       return response.data;
     },
     onSuccess: () => {
-      setSuccessMessage("Staff invited successfully!");
+      setSuccessMessage(
+        "Staff invited successfully!\nLogin details have been sent to their email."
+      );
       setIsSuccessModalOpen(true);
       setIsCreateModalOpen(false);
       fireConfetti();
@@ -374,15 +376,15 @@ export default function CreateUserAccess() {
         onClose={() => setIsSuccessModalOpen(false)}
       >
         <div className="relative pb-10">
-          <div className="w-max mx-auto">{stIcons["successSticker"]()}</div>
+          <div className="w-max mx-auto">{stIcons["successSticker"]()}</div>{" "}
           <div className="text-center">
-            <h2 className="mt-10 text-xl font-bold text-primary">
+            <h2 className="mt-10 text-xl font-bold text-primary whitespace-pre-line">
               {successMessage}
-            </h2>
+            </h2>{" "}
             <p className="text-base font-medium mt-6">
-              The staff has been successfully{" "}
-              {selectedUser ? "updated" : "invited"} with the selected role and
-              permissions.
+              {selectedUser
+                ? "The staff role has been successfully updated with the selected permissions."
+                : "The staff has been successfully invited with the selected role and permissions. Their login credentials have been sent to their email address."}
             </p>
             <button
               type="button"
