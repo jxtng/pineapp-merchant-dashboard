@@ -60,7 +60,8 @@ const EditRoomDetails = ({
       }, {} as Record<string, boolean>);
       formik.setTouched(touchedFields);
     }
-  }, [data, formik]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
 
   useEffect(() => {
     const nonEmptyImages = [
