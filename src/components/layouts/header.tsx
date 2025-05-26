@@ -18,6 +18,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaRegUser } from "react-icons/fa";
 import { HiUsers } from "react-icons/hi2";
 import { FaChartPie, FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { PiGridFourFill } from "react-icons/pi";
 
 interface Notification {
   id: string;
@@ -117,28 +118,8 @@ const Header = () => {
         <span className="text-3xl text-neutral-800 font-extralight">|</span>
 
         <div className="relative" ref={dropdownRef}>
-          <div
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="h-[2.3219rem] w-[2.3219rem] rounded-full bg-[#F3FCFC] grid place-items-center overflow-hidden cursor-pointer hover:bg-[#E5F5F5] transition-colors"
-          >
-            {user?.data?.image ? (
-              <Image
-                src={user.data.image}
-                alt="user avatar"
-                width={37}
-                height={37}
-                className="object-cover w-full h-full"
-              />
-            ) : (
-              <div className="w-full h-full bg-primary flex items-center justify-center text-white text-lg font-bold">
-                {(user?.data?.name || auth?.name)
-                  ?.split(" ")
-                  .map((word: string) => word[0])
-                  .join("")
-                  .slice(0, 2)
-                  .toUpperCase()}
-              </div>
-            )}
+          <div onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
+            <PiGridFourFill className="text-3xl text-primary" />
           </div>
 
           <AnimatePresence>
