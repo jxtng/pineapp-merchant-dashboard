@@ -52,10 +52,9 @@ export const MenuLayout: React.FC<HeaderProps> = ({
       handleClose();
     }
   }, [selected, handleCloseSidebar]);
-
   const handleAddCategory = useCallback(() => {
     setSidebarChildren(<MenuCartegoryCard />);
-    setSidebarTitle("Add New Product Category");
+    setSidebarTitle("Add New Parent Category");
     setOpensideBar(true);
   }, [setOpensideBar]);
 
@@ -67,10 +66,26 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   }, [setOpensideBar, setSelected]);
   return (
     <div className="font-manrope">
-      <div className="flex w-full items-start lg:items-center gap-x-5 flex-col lg:flex-row mb-5 justify-between">
-        <p className="text-[18px] lg:text-[25px] lg:mr-3 leading-[37px] font-semibold">
-          Categories
-        </p>
+      {" "}
+      <div className="flex w-full items-center gap-x-5 flex-wrap lg:flex-nowrap flex-row mb-5 justify-between">
+        <p className="text-lg font-semibold">Sub Categories Filter</p>
+
+        <div className="flex flex-col items-end">
+          <button
+            type="button"
+            onClick={handleAddCategory}
+            title="Add New Product Category"
+            className="flex items-center gap-2 bg-primary text-white px-3 py-1.5 rounded-md hover:bg-primary/90 transition-colors"
+          >
+            <span className="font-semibold">+</span>
+            <span className="text-sm whitespace-nowrap">
+              Add Parent Category
+            </span>
+          </button>
+          <span className="text-xs text-gray-500 mt-1">
+            (Required before adding products)
+          </span>
+        </div>
       </div>
       <div className="flex mb-8 w-full flex-col gap-6">
         <div className="flex flex-row w-full items-start justify-center">
@@ -86,7 +101,6 @@ export const MenuLayout: React.FC<HeaderProps> = ({
             >
               All
             </button>
-
             {subCategoriesList
               ?.filter((scName) => scName !== "all")
               .map((subCategoryName: string) => (
@@ -103,16 +117,6 @@ export const MenuLayout: React.FC<HeaderProps> = ({
                   {subCategoryName}
                 </button>
               ))}
-
-            <button
-              type="button"
-              onClick={handleAddCategory}
-              title="Add New Product Category"
-              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
-            >
-              +
-            </button>
-
             {newMenu && (
               <div className="flex gap-3 ml-auto">
                 <PrimaryButton size="sm" width="w-fit" variant="transparent">
@@ -164,7 +168,6 @@ export const MenuLayout: React.FC<HeaderProps> = ({
           </div>
         </div>
       </div>
-
       {children}
       <SidebarOptions title={selected ? "Edit Product" : sidebarTitle}>
         {selected ? (

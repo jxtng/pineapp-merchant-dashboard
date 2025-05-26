@@ -134,29 +134,37 @@ export const MenuCard = ({
         width={200}
         height={200}
       />{" "}
-      <Select
-        options={
-          categories?.data?.categories?.map((item: any) => ({
-            ...item,
-            label: item.name,
-            value: item._id,
-          })) || []
-        }
-        onSelect={(option: any) => {
-          formik.setFieldValue("category", [option.value]);
-          formik.setFieldValue("sub_category", []); // Reset subcategory when category changes
-          setSelectedCategoryId(option.value); // Set selected category to trigger subcategory loading
-        }}
-        value={formik.values.category[0] || ""}
-        label="Select Product Category *"
-        placeholder="e.g. Food Processing & Packaging"
-        name="category"
-        error={
-          formik.touched.category && formik.errors.category
-            ? formik.errors.category
-            : ""
-        }
-      />
+      <div className="space-y-1">
+        <Select
+          options={
+            categories?.data?.categories?.map((item: any) => ({
+              ...item,
+              label: item.name,
+              value: item._id,
+            })) || []
+          }
+          onSelect={(option: any) => {
+            formik.setFieldValue("category", [option.value]);
+            formik.setFieldValue("sub_category", []); // Reset subcategory when category changes
+            setSelectedCategoryId(option.value); // Set selected category to trigger subcategory loading
+          }}
+          value={formik.values.category[0] || ""}
+          label="Select Parent Category *"
+          placeholder="e.g. Food Processing & Packaging"
+          name="category"
+          error={
+            formik.touched.category && formik.errors.category
+              ? formik.errors.category
+              : ""
+          }
+        />
+        {categories?.data?.categories?.length === 0 && (
+          <p className="text-xs text-amber-600 px-1 mt-1">
+            No parent categories available. Please add a parent category first
+            using the "+ Add Parent Category" button above.
+          </p>
+        )}
+      </div>
       {selectedCategoryId && (
         <SelectWithAddNew
           name="sub_category"
@@ -372,9 +380,16 @@ export const MenuCartegoryCard = () => {
       onSubmit={(e) => {
         formik.handleSubmit(e);
       }}
-      className="flex flex-col gap-2"
+      className="flex flex-col gap-4"
     >
       {" "}
+      <div className="bg-blue-50 p-3 rounded-md mb-2">
+        <p className="text-sm text-blue-700">
+          <strong>Note:</strong> You need to add a parent category before you
+          can create products with it. This step creates the main category in
+          your account that will be available for your products.
+        </p>
+      </div>{" "}
       <Select
         options={data?.categories?.map(
           (item: { name: string; _id: string }) => ({
@@ -386,8 +401,8 @@ export const MenuCartegoryCard = () => {
           formik.setFieldValue("tax_category_id", option.value);
         }}
         name="tax_category_id"
-        placeholder="Select category name"
-        label="Category Name"
+        placeholder="Select parent category"
+        label="Parent Category Name"
         value={formik.values.tax_category_id}
         searchable
         error={
