@@ -30,9 +30,9 @@ export const dashboardRoutes = [
     divider: true,
   },
   {
-    title: "Orders",
+    title: "POS Manager",
     href: "/dashboard/order",
-    page: "Orders",
+    page: "POS Manager",
     icon: MdReceipt,
     permission: "pos",
     divider: true,

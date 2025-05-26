@@ -312,10 +312,7 @@ export const MenuCard = ({
         placeholder="Automatically calculated"
         label="Total Expected Revenue"
         type="number"
-        value={
-          (formik.values.price - formik.values.cost_price) *
-          formik.values.inventory
-        }
+        value={formik.values.price * formik.values.inventory}
         disabled={true}
       />
       <div className="flex justify-end items-center gap-4 mt-[20px]">

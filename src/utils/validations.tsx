@@ -7,15 +7,26 @@ export const formValidationSchema1 = Yup.object().shape({
   ),
   category: Yup.string().required("Merchant category is required"),
   location: Yup.string().required("Merchant location is required"),
-  cac: Yup.string().optional(),
-
+  cac: Yup.string()
+    .optional()
+    .matches(
+      /^[a-zA-Z0-9]{6,8}$/,
+      "CAC number must be 6-8 alphanumeric characters"
+    ),
   tin_category: Yup.string().when("tin", {
     is: (tin: string) => !!tin,
     then: (schema) => schema.required("TIN category is required"),
     otherwise: (schema) => schema.optional(),
   }),
-  tin: Yup.string().optional(),
-  esbn: Yup.string().optional(),
+  tin: Yup.string()
+    .optional()
+    .matches(
+      /^[a-zA-Z0-9]{10,14}$/,
+      "TIN must be 10-14 alphanumeric characters"
+    ),
+  esbn: Yup.string()
+    .optional()
+    .matches(/^[0-9]{11}$/, "ESBN must be 11 digits"),
   phone_number: Yup.string()
     .required("Phone number is required")
     .matches(/^[0-9]+$/, "Phone number is not valid"),
@@ -84,8 +95,12 @@ export const formValidationSchema2 = Yup.object().shape({
     open_time: Yup.string().required("Opening time from is required"),
     close_time: Yup.string().required("Opening time to is required"),
   }),
-  nin: Yup.string().required("NIN is required"),
-  bvn: Yup.string().required("BVN is required"),
+  nin: Yup.string()
+    .required("NIN is required")
+    .matches(/^[0-9]{11}$/, "NIN must be 11 digits"),
+  bvn: Yup.string()
+    .required("BVN is required")
+    .matches(/^[0-9]{11}$/, "BVN must be 11 digits"),
   number_of_staff: Yup.string().required("Number of employees is required"),
   services: Yup.array()
     .of(servicesSchema)
