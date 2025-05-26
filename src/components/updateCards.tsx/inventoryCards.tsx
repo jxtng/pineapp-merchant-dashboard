@@ -91,8 +91,9 @@ export const InventoryCards = ({
   const handleSubmit = (values: any) => {
     // Calculate expected_revenue right before submission
     const calculatedExpectedRevenue =
-      values.inventory && values.price
-        ? Number(values.inventory) * Number(values.price)
+      values.inventory && values.price && values.cost_price
+        ? (Number(values.price) - Number(values.cost_price)) *
+          Number(values.inventory)
         : 0;
 
     // Create a new values object with the calculated expected_revenue
@@ -248,16 +249,26 @@ export const InventoryCards = ({
         </label>
         <div className="p-3 bg-gray-100 border rounded-md text-gray-700">
           #
-          {formik.values.inventory && formik.values.price
-            ? (formik.values.inventory * formik.values.price).toLocaleString()
+          {formik.values.inventory &&
+          formik.values.price &&
+          formik.values.cost_price
+            ? (
+                (Number(formik.values.price) -
+                  Number(formik.values.cost_price)) *
+                Number(formik.values.inventory)
+              ).toLocaleString()
             : "0"}
         </div>
         <input
           type="hidden"
           name="expected_revenue"
           value={
-            formik.values.inventory && formik.values.price
-              ? formik.values.inventory * formik.values.price
+            formik.values.inventory &&
+            formik.values.price &&
+            formik.values.cost_price
+              ? (Number(formik.values.price) -
+                  Number(formik.values.cost_price)) *
+                Number(formik.values.inventory)
               : 0
           }
         />
