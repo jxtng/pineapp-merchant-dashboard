@@ -91,7 +91,7 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
               width="w-fit"
               onClick={onAddServiceItem}
             >
-              Upload Service Request
+              Upload Service Option
             </PrimaryButton>
 
             <PrimaryButton
