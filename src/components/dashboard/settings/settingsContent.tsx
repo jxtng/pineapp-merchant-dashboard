@@ -20,9 +20,32 @@ export default function SettingsContent({}: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
-  const [settingsOption, setSettingsOption] = useState(
-    tabParam || "My Profile"
+
+  // Map URL-friendly IDs to display names
+  const tabNameMap = useMemo(
+    () => ({
+      profile: "My Profile",
+      business: "Customize Business Look",
+      logistics: "Subscribe to logistics",
+      roles: "Role Management",
+      users: "Create User Access",
+      logout: "Logout",
+    }),
+    []
   );
+
+  // Get initial tab state, converting from display name to ID if needed
+  const getInitialTab = () => {
+    if (!tabParam) return "profile";
+    // Handle both ID and display name in URL for backwards compatibility
+    return (
+      Object.entries(tabNameMap).find(
+        ([id, name]) => id === tabParam || name === tabParam
+      )?.[0] || "profile"
+    );
+  };
+
+  const [settingsOption, setSettingsOption] = useState(getInitialTab());
 
   // Wrap reports array in useMemo to prevent recreation on each render
   const reports = useMemo(
@@ -30,59 +53,73 @@ export default function SettingsContent({}: Props) {
       {
         activeicon: profileLight,
         icon: profileDark,
-        name: "My Profile",
+        id: "profile",
+        name: tabNameMap.profile,
         component: <Profile />,
       },
       {
         activeicon: settingsLight,
         icon: settingsDark,
-        name: "Customize Business Look",
+        id: "business",
+        name: tabNameMap.business,
         component: <Business />,
       },
       {
         activeicon: settingsLight,
         icon: settingsDark,
-        name: "Subscribe to logistics",
+        id: "logistics",
+        name: tabNameMap.logistics,
         component: <Logistics />,
       },
       {
         activeicon: settingsLight,
         icon: settingsDark,
-        name: "Role Management",
+        id: "roles",
+        name: tabNameMap.roles,
         component: <RolesManagement />,
       },
       {
         activeicon: settingsLight,
         icon: settingsDark,
-        name: "Create User Access",
+        id: "users",
+        name: tabNameMap.users,
         component: <CreateUserAccess />,
       },
       {
         activeicon: logoutIcon,
         icon: logoutIcon,
-        name: "Logout",
+        id: "logout",
+        name: tabNameMap.logout,
         component: null,
       },
     ],
-    []
-  ); // Function to handle tab changes
+    [tabNameMap]
+  );
+
+  // Function to handle tab changes
   const handleTabChange = (tab: string) => {
-    // Update state first to avoid flickering
-    setSettingsOption(tab);
-    // Then update URL without refreshing the page
+    // Find the report by display name
+    const report = reports.find((r) => r.name === tab);
+    if (!report) return;
+
+    // Use the URL-friendly ID for the URL
+    setSettingsOption(report.id);
+
+    // Update URL without refreshing the page
     const url = new URL(window.location.href);
-    url.searchParams.set("tab", encodeURIComponent(tab));
+    url.searchParams.set("tab", report.id);
     window.history.pushState({}, "", url);
   };
 
   // Sync with URL params on changes
   useEffect(() => {
-    if (
-      tabParam &&
-      tabParam !== settingsOption &&
-      reports.some((report) => report.name === tabParam)
-    ) {
-      setSettingsOption(tabParam);
+    if (tabParam && tabParam !== settingsOption) {
+      const report = reports.find(
+        (r) => r.id === tabParam || r.name === tabParam
+      );
+      if (report) {
+        setSettingsOption(report.id);
+      }
     }
   }, [tabParam, settingsOption, reports]);
 
@@ -91,26 +128,29 @@ export default function SettingsContent({}: Props) {
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
       const tab = params.get("tab");
-      if (
-        tab &&
-        tab !== settingsOption &&
-        reports.some((report) => report.name === tab)
-      ) {
-        setSettingsOption(tab);
+      if (tab && tab !== settingsOption) {
+        const report = reports.find((r) => r.id === tab || r.name === tab);
+        if (report) {
+          setSettingsOption(report.id);
+        }
       }
     };
 
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, [settingsOption, reports]);
+
+  // Find the current report using the ID
+  const currentReport = reports.find((report) => report.id === settingsOption);
+
   return (
     <div>
       <SettingsLayout
         setSettingsOption={handleTabChange}
-        settingsOption={settingsOption}
+        settingsOption={currentReport?.name || reports[0].name}
         settingTab={reports}
       >
-        {reports.find((report) => report.name === settingsOption)?.component}
+        {currentReport?.component}
       </SettingsLayout>
     </div>
   );
