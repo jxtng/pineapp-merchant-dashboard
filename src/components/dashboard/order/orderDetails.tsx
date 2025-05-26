@@ -2,6 +2,11 @@ import { formatIsoDate } from "@/src/utils/function";
 import { BsCheck } from "react-icons/bs";
 import { FaTruckMoving } from "react-icons/fa6";
 import { TbTruckDelivery } from "react-icons/tb";
+import {
+  mapToDisplayStatus,
+  getDisplayStatusColor,
+  getDisplayStatusLabel,
+} from "@/src/utils/orderStatusMapper";
 
 interface OrderDetailsProps {
   order: {
@@ -27,25 +32,6 @@ interface OrderDetailsProps {
 }
 
 const OrderDetails = ({ order }: OrderDetailsProps) => {
-  const getStatusColor = (status: string = "") => {
-    switch (status.toUpperCase()) {
-      case "READY":
-        return "bg-[#95F699] text-green-800";
-      case "PENDING":
-        return "bg-[#FFEDBE] text-amber-800";
-      case "CANCELED":
-        return "bg-red-100 text-red-800";
-      case "COMPLETED":
-        return "bg-[#B2E8FF] text-blue-800";
-      case "CLOSED":
-        return "bg-gray-200 text-gray-800";
-      case "PAID":
-        return "bg-[#95F699] text-green-800";
-      default:
-        return "bg-gray-100 text-gray-800";
-    }
-  };
-
   return (
     <div className="bg-white p-6 rounded-lg max-w-2xl mx-auto">
       <div className="flex justify-between items-start mb-6">
@@ -65,13 +51,13 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
           <div className="flex flex-col items-end gap-1">
             <span className="text-xs text-gray-500 font-medium">
               Order Status
-            </span>
+            </span>{" "}
             <span
-              className={`inline-block px-3 py-1.5 text-sm font-medium rounded-full capitalize ${getStatusColor(
-                order.status
+              className={`inline-block px-3 py-1.5 text-sm font-medium rounded-full ${getDisplayStatusColor(
+                mapToDisplayStatus(order.status)
               )}`}
             >
-              {order.status?.toLowerCase()}
+              {getDisplayStatusLabel(mapToDisplayStatus(order.status))}
             </span>
           </div>
           <div className="flex flex-col items-end gap-1">

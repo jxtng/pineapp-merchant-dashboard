@@ -3,6 +3,12 @@ import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { FaPen } from "react-icons/fa6";
 import { FaCheck } from "react-icons/fa";
 import { useState } from "react";
+import {
+  mapToDisplayStatus,
+  mapToBackendStatus,
+  getDisplayStatusLabel,
+  type DisplayStatus,
+} from "@/src/utils/orderStatusMapper";
 
 export default function ActionsStatusModal({
   order_id,
@@ -17,40 +23,40 @@ export default function ActionsStatusModal({
 }) {
   const options = [
     {
-      label: "Open",
-      name: "OPEN",
+      label: "New",
+      name: "NEW" as DisplayStatus,
     },
     {
       label: "Preparing",
-      name: "PREPARING",
+      name: "PREPARING" as DisplayStatus,
     },
     {
       label: "Ready",
-      name: "READY",
+      name: "READY" as DisplayStatus,
     },
     {
       label: "Completed",
-      name: "COMPLETED",
+      name: "COMPLETED" as DisplayStatus,
     },
     {
       label: "Cancelled",
-      name: "CANCELED",
+      name: "CANCELLED" as DisplayStatus,
     },
-    {
-      label: "Closed",
-      name: "CLOSED",
-    },
-    // no paid option in the list because it's updated from the backend
   ];
-
   const { updateOrder } = useOrderQueries();
   const [isOpen, setIsOpen] = useState(false);
 
-  const updateOrderStatus = (status: string) => {
-    if (status === currentStatus) return;
+  // Convert current backend status to display status for comparison
+  const currentDisplayStatus = mapToDisplayStatus(currentStatus);
+
+  const updateOrderStatus = (displayStatus: DisplayStatus) => {
+    if (displayStatus === currentDisplayStatus) return;
+
+    // Convert display status back to backend status for API call
+    const backendStatus = mapToBackendStatus(displayStatus);
 
     const values = {
-      status,
+      status: backendStatus,
       order_id,
     };
 
@@ -75,9 +81,10 @@ export default function ActionsStatusModal({
         transition
         className="origin-top transition duration-200 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 bg-white rounded-lg px-2 py-1 shadow-lg space-y-3 min-w-[13.4375rem]"
       >
+        {" "}
         <div className="py-2">
           {options?.map((option) => {
-            const isCurrentStatus = currentStatus === option.name;
+            const isCurrentStatus = currentDisplayStatus === option.name;
             return (
               <MenuItem
                 key={option.name}

@@ -29,6 +29,11 @@ import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 import { TbTruckDelivery } from "react-icons/tb";
 import { FiInfo } from "react-icons/fi";
 import { Tooltip } from "@mui/material";
+import {
+  mapToDisplayStatus,
+  getDisplayStatusColor,
+  getDisplayStatusLabel,
+} from "@/src/utils/orderStatusMapper";
 
 type OrderItems = {
   item: string;
@@ -244,28 +249,10 @@ const CardHeader: React.FC<{
   date: string;
   customer_name?: string;
 }> = ({ status, name, number, order_id, date, customer_name }) => {
-  const getStatusColor = (status: string = "") => {
-    switch (status.toUpperCase()) {
-      case "READY":
-        return "bg-[#95F699] text-green-800";
-      case "PENDING":
-        return "bg-[#FFEDBE] text-amber-800";
-      case "CANCELED":
-        return "bg-red-100 text-red-800";
-      case "COMPLETED":
-        return "bg-[#B2E8FF] text-blue-800";
-      case "CLOSED":
-        return "bg-gray-200 text-gray-800";
-      case "PAID":
-        return "bg-[#95F699] text-green-800";
-      case "OPEN":
-        return "bg-purple-100 text-purple-800";
-      case "PREPARING":
-        return "bg-indigo-100 text-indigo-800";
-      default:
-        return "bg-gray-100 text-gray-800";
-    }
-  };
+  // Convert backend status to display status for consistent UI
+  const displayStatus = mapToDisplayStatus(status);
+  const statusColor = getDisplayStatusColor(displayStatus);
+  const statusLabel = getDisplayStatusLabel(displayStatus);
 
   return (
     <div className="flex flex-col w-full">
@@ -285,15 +272,13 @@ const CardHeader: React.FC<{
               ID: {order_id ?? "No ID"}
             </p>
           </div>
-        </div>
+        </div>{" "}
         <div className="flex flex-col items-end gap-3">
           <div className="flex items-center gap-2">
             <div
-              className={`px-2 py-1.5 rounded-md font-medium text-sm ${getStatusColor(
-                status
-              )}`}
+              className={`px-2 py-1.5 rounded-md font-medium text-sm ${statusColor}`}
             >
-              {status}
+              {statusLabel}
             </div>
             <ActionsStatusModal
               order_id={order_id}

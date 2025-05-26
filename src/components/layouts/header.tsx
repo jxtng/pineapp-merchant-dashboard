@@ -164,7 +164,7 @@ const Header = () => {
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-lg bg-orange/10 grid place-items-center group-hover:bg-orange/20 transition-colors">
-                        <HiUsers className="text-xl text-orange" />
+                        <HiUsers className="text-xl text-primary" />
                       </div>
                       <div className="flex flex-col">
                         <span className="font-medium text-gray-900">
@@ -176,7 +176,7 @@ const Header = () => {
                       </div>
                     </div>
                     <motion.div
-                      className="text-gray-400 group-hover:text-orange transition-colors"
+                      className="text-gray-400 group-hover:text-primary transition-colors"
                       whileHover={{ scale: 1.1 }}
                     >
                       <FaArrowUpRightFromSquare />
@@ -196,7 +196,7 @@ const Header = () => {
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-lg bg-yellowOrange/10 grid place-items-center group-hover:bg-yellowOrange/20 transition-colors">
-                        <FaChartPie className="text-xl text-yellowOrange" />
+                        <FaChartPie className="text-xl text-primary" />
                       </div>
                       <div className="flex flex-col">
                         <span className="font-medium text-gray-900">
@@ -208,7 +208,7 @@ const Header = () => {
                       </div>
                     </div>
                     <motion.div
-                      className="text-gray-400 group-hover:text-yellowOrange transition-colors"
+                      className="text-gray-400 group-hover:text-primary transition-colors"
                       whileHover={{ scale: 1.1 }}
                     >
                       <FaArrowUpRightFromSquare />

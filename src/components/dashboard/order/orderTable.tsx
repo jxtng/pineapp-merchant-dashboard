@@ -3,6 +3,11 @@ import { MdOutlineReceipt } from "react-icons/md";
 import { formatIsoDate } from "@/src/utils/function";
 import { PrimaryButton } from "@/src/components/button/button";
 import ActionsStatusModal from "@/src/components/modals/ActionStatusModal";
+import {
+  mapToDisplayStatus,
+  getDisplayStatusColor,
+  getDisplayStatusLabel,
+} from "@/src/utils/orderStatusMapper";
 
 interface Order {
   _id: string;
@@ -28,25 +33,6 @@ const OrderTable: FC<OrderTableProps> = ({
   onRowClick,
   onPaymentClick,
 }) => {
-  const getStatusColor = (status: string = "") => {
-    switch (status.toUpperCase()) {
-      case "READY":
-        return "bg-[#95F699] text-green-800";
-      case "PENDING":
-        return "bg-[#FFEDBE] text-amber-800";
-      case "CANCELED":
-        return "bg-red-100 text-red-800";
-      case "COMPLETED":
-        return "bg-[#B2E8FF] text-blue-800";
-      case "CLOSED":
-        return "bg-gray-200 text-gray-800";
-      case "PAID":
-        return "bg-[#95F699] text-green-800";
-      default:
-        return "bg-gray-100 text-gray-800";
-    }
-  };
-
   return (
     <div className="overflow-x-auto rounded-lg shadow-md bg-white">
       <table className="min-w-full table-auto border-collapse">
@@ -107,14 +93,16 @@ const OrderTable: FC<OrderTableProps> = ({
               </td>
               <td className="px-4 py-3 align-middle">
                 ₦{((order.sub_total || 0) + (order.tax || 0)).toLocaleString()}
-              </td>
+              </td>{" "}
               <td className="px-4 py-3 align-middle">
                 <span
-                  className={`inline-block px-2 py-1 text-xs font-medium rounded capitalize ${getStatusColor(
-                    order.status
+                  className={`inline-block px-2 py-1 text-xs font-medium rounded capitalize ${getDisplayStatusColor(
+                    mapToDisplayStatus(order.status)
                   )}`}
                 >
-                  {order.status?.toLowerCase()}
+                  {getDisplayStatusLabel(
+                    mapToDisplayStatus(order.status)
+                  ).toLowerCase()}
                 </span>
               </td>
               <td className="px-4 py-3 align-middle">

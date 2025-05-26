@@ -17,6 +17,10 @@ import ViewModeSwitch from "../../table/ViewModeSwitch";
 import { usePayment } from "@/src/hooks/usePayment";
 import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 import { toast } from "react-hot-toast";
+import {
+  mapToDisplayStatus,
+  getDisplayStatuses,
+} from "@/src/utils/orderStatusMapper";
 
 function Order() {
   const [filterOption, setFilterOption] = useState("ALL");
@@ -34,21 +38,22 @@ function Order() {
 
   const [searchKeyword, setSearchKeyword] = useState("");
   const [showThirdPartyOnly, setShowThirdPartyOnly] = useState(false);
-
-  // Calculate order counts per category
+  // Calculate order counts per category using display statuses
   const orderCounts = useMemo(() => {
     if (!orders) return {};
     return orders.reduce((acc: { [key: string]: number }, order: any) => {
-      acc[order.status] = (acc[order.status] || 0) + 1;
+      const displayStatus = mapToDisplayStatus(order.status);
+      acc[displayStatus] = (acc[displayStatus] || 0) + 1;
       acc["ALL"] = (acc["ALL"] || 0) + 1;
       return acc;
     }, {});
   }, [orders]);
   const filteredOrderCards = orders?.filter((list: any) => {
+    const displayStatus = mapToDisplayStatus(list?.status);
     const matchesStatus =
       filterOption === "ALL" ||
       filterOption === "" ||
-      list?.status === filterOption;
+      displayStatus === filterOption;
     const matchesSearch =
       searchKeyword === "" ||
       list?.customer_name
@@ -64,18 +69,7 @@ function Order() {
 
     return matchesStatus && matchesSearch && matchesThirdParty;
   });
-
-  const orderChoices = [
-    "ALL",
-    "OPEN",
-    "PREPARING",
-    "PENDING",
-    "READY",
-    "COMPLETED",
-    "CANCELED",
-    "CLOSED",
-    "PAID",
-  ];
+  const orderChoices = ["ALL", ...getDisplayStatuses()];
 
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
