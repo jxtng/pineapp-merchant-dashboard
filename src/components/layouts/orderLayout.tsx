@@ -2,7 +2,6 @@ import { ReactNode } from "react";
 import { PrimaryButton } from "../button/button";
 import Pagination from "../table/Pagination";
 import { usePathname, useRouter } from "next/navigation";
-import Toggle from "../toggle/toggle";
 
 type HeaderProps = {
   setFilterOption: (option: string) => void;
@@ -16,8 +15,8 @@ type HeaderProps = {
   totalOrders?: number;
   page?: number;
   setPage?: (page: number) => void;
-  showThirdPartyOnly?: boolean;
-  setShowThirdPartyOnly?: (show: boolean) => void;
+  deliveryTypeFilter?: string;
+  setDeliveryTypeFilter?: (type: string) => void;
 };
 
 export const OrderLayout: React.FC<HeaderProps> = ({
@@ -32,8 +31,8 @@ export const OrderLayout: React.FC<HeaderProps> = ({
   totalOrders = 0,
   page = 0,
   setPage = () => {},
-  showThirdPartyOnly = false,
-  setShowThirdPartyOnly = () => {},
+  deliveryTypeFilter = "ALL",
+  setDeliveryTypeFilter = () => {},
 }) => {
   const totalPages = Math.ceil(totalOrders / 10);
   const router = useRouter();
@@ -41,7 +40,6 @@ export const OrderLayout: React.FC<HeaderProps> = ({
   const handleTakeNewOrder = () => {
     router.push(`/dashboard/order/new`);
   };
-
   return (
     <div className="w-full font-manrope">
       <div className="flex mb-[24px] w-full flex-col sm:flex-row items-start justify-between">
@@ -87,6 +85,27 @@ export const OrderLayout: React.FC<HeaderProps> = ({
           )}
         </div>
       </div>
+      {/* Delivery Type Filter - Only show for newOrder */}
+      {newOrder && (
+        <div className="flex mb-6 w-full">
+          <div className="flex flex-wrap whitespace-nowrap gap-4 items-start">
+            {["ALL", "In-House Request", "3rd Party"].map((deliveryType) => (
+              <button
+                type="button"
+                className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
+                  deliveryTypeFilter === deliveryType
+                    ? "shadow-sm border-primary text-primary"
+                    : "border-gray-50"
+                }`}
+                key={deliveryType}
+                onClick={() => setDeliveryTypeFilter(deliveryType)}
+              >
+                {deliveryType}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {newOrder && (
         <div className="mb-6">
           <h2 className="text-2xl font-semibold text-neutral-800 capitalize">
@@ -107,14 +126,6 @@ export const OrderLayout: React.FC<HeaderProps> = ({
             className="w-full p-3 max-w-2xl rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
-          <div className="flex items-center gap-3">
-            <Toggle
-              checked={showThirdPartyOnly}
-              onChange={() => setShowThirdPartyOnly(!showThirdPartyOnly)}
-              label="3rd Party Orders Only"
-              className="flex flex-row-reverse items-center gap-2"
-            />
-          </div>
         </div>
       )}
       {children}

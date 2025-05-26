@@ -35,9 +35,8 @@ function Order() {
   const [orderToPayFor, setOrderToPayFor] = useState<any>(null);
   const payment = usePayment();
   const paystackPopup = usePaystackPopup();
-
   const [searchKeyword, setSearchKeyword] = useState("");
-  const [showThirdPartyOnly, setShowThirdPartyOnly] = useState(false);
+  const [deliveryTypeFilter, setDeliveryTypeFilter] = useState("ALL");
   // Calculate order counts per category using display statuses
   const orderCounts = useMemo(() => {
     if (!orders) return {};
@@ -64,10 +63,14 @@ function Order() {
         list.items.some((item: any) =>
           item?.name?.toLowerCase?.().includes(searchKeyword.toLowerCase())
         ));
-    const matchesThirdParty =
-      !showThirdPartyOnly || list?.is_3rd_party_delivery === true;
+    const matchesDeliveryType =
+      deliveryTypeFilter === "ALL" ||
+      (deliveryTypeFilter === "3rd Party" &&
+        list?.is_3rd_party_delivery === true) ||
+      (deliveryTypeFilter === "In-House Request" &&
+        list?.is_3rd_party_delivery !== true);
 
-    return matchesStatus && matchesSearch && matchesThirdParty;
+    return matchesStatus && matchesSearch && matchesDeliveryType;
   });
   const orderChoices = ["ALL", ...getDisplayStatuses()];
 
@@ -131,7 +134,8 @@ function Order() {
       const filters = [];
       if (filterOption !== "ALL")
         filters.push(`${filterOption.toLowerCase()} status`);
-      if (showThirdPartyOnly) filters.push("3rd party delivery");
+      if (deliveryTypeFilter !== "ALL")
+        filters.push(`${deliveryTypeFilter.toLowerCase()} delivery`);
 
       const filterText =
         filters.length > 0 ? ` with ${filters.join(" and ")}` : "";
@@ -140,11 +144,12 @@ function Order() {
         description: `No orders found matching '${searchKeyword}'${filterText}`,
       };
     }
-    if (filterOption !== "ALL" || showThirdPartyOnly) {
+    if (filterOption !== "ALL" || deliveryTypeFilter !== "ALL") {
       const filters = [];
       if (filterOption !== "ALL")
         filters.push(`${filterOption.toLowerCase()} status`);
-      if (showThirdPartyOnly) filters.push("3rd party delivery");
+      if (deliveryTypeFilter !== "ALL")
+        filters.push(`${deliveryTypeFilter.toLowerCase()} delivery`);
 
       return {
         title: `No orders found`,
@@ -170,8 +175,8 @@ function Order() {
         totalOrders={totalOrders}
         page={page}
         setPage={setPage}
-        showThirdPartyOnly={showThirdPartyOnly}
-        setShowThirdPartyOnly={setShowThirdPartyOnly}
+        deliveryTypeFilter={deliveryTypeFilter}
+        setDeliveryTypeFilter={setDeliveryTypeFilter}
       >
         <div className="flex justify-end mb-4">
           <ViewModeSwitch

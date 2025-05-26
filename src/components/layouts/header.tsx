@@ -118,8 +118,11 @@ const Header = () => {
         <span className="text-3xl text-neutral-800 font-extralight">|</span>
 
         <div className="relative" ref={dropdownRef}>
-          <div onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
-            <PiGridFourFill className="text-3xl text-primary" />
+          <div
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            className="cursor-pointer"
+          >
+            <PiGridFourFill className="text-3xl text-primary hover:text-primary-dark" />
           </div>
 
           <AnimatePresence>
