@@ -12,6 +12,8 @@ type ServiceRequestsLayoutProps = {
   onAddCategory?: () => void;
   onAddServiceItem?: () => void;
   onRequestCustomerService?: () => void;
+  currentView: "services" | "requests"; // Added
+  onSetCurrentView: (view: "services" | "requests") => void; // Added
 };
 
 export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
@@ -24,84 +26,113 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
   onAddCategory,
   onAddServiceItem,
   onRequestCustomerService,
+  currentView,
+  onSetCurrentView,
 }) => {
   return (
     <div className="w-full font-manrope">
+      {/* ...Page Title... */}
       <div className="flex w-full items-start lg:items-center gap-x-5 flex-col lg:flex-row mb-5 justify-between">
         <p className="text-[18px] lg:text-[25px] lg:mr-3 leading-[37px] font-semibold">
           Service Requests
         </p>
       </div>
 
-      <div className="flex mb-8 w-full flex-col gap-6">
-        <div className="flex flex-row w-full items-start justify-center">
-          <div className="flex flex-wrap w-full gap-3 items-center justify-start">
+      <div className="flex mb-8 w-full flex-col gap-4">
+        {/* Row 1: Category Filters */}
+        <div className="flex flex-wrap w-full gap-3 items-center">
+          {/* Category Filter Buttons */}
+          <button
+            type="button"
+            className={classNames(
+              `font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm`,
+              filterOption === "All"
+                ? "shadow-sm border-primary text-primary" // Assuming these styles are correct for category filters
+                : "border-gray-50"
+            )}
+            onClick={() => setFilterOption("All")}
+          >
+            All
+          </button>
+
+          {categories.map((category) => (
             <button
               type="button"
               className={classNames(
                 `font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm`,
-                filterOption === "All"
-                  ? "shadow-sm border-primary text-primary"
+                filterOption === category.name
+                  ? "shadow-sm border-primary text-primary" // Assuming these styles are correct for category filters
                   : "border-gray-50"
               )}
-              onClick={() => setFilterOption("All")}
+              key={category._id}
+              onClick={() => setFilterOption(category.name)}
             >
-              All
+              {category.name}
             </button>
+          ))}
 
-            {categories.map((category) => (
-              <button
-                type="button"
-                className={classNames(
-                  `font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm`,
-                  filterOption === category.name
-                    ? "shadow-sm border-primary text-primary"
-                    : "border-gray-50"
-                )}
-                key={category._id}
-                onClick={() => setFilterOption(category.name)}
-              >
-                {category.name}
-              </button>
-            ))}
-
-            <button
-              type="button"
-              onClick={onAddCategory}
-              title="Add New Service Category"
-              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-[800] text-2xl text-white"
-            >
-              +
-            </button>
-          </div>
+          {/* Add New Service Category Button */}
+          <button
+            type="button"
+            onClick={onAddCategory}
+            title="Add New Service Category"
+            className="rounded-full items-center flex justify-center bg-primary w-[35.66px] h-[35.66px] font-[800] text-2xl text-white shrink-0" // Added shrink-0
+          >
+            +
+          </button>
         </div>
 
-        <div className="flex w-full items-center justify-between gap-3 flex-wrap">
+        {/* Row 2: View Toggle Buttons & Action Buttons */}
+        <div className="flex flex-wrap w-full gap-3 items-center mt-3">
+          <PrimaryButton
+            size="sm"
+            variant={currentView === "requests" ? "green" : "transparent"} // Use 'green' for active
+            width="w-fit"
+            onClick={() => onSetCurrentView("requests")}
+            className="whitespace-nowrap"
+          >
+            Incoming Requests
+          </PrimaryButton>
+
+          <PrimaryButton
+            size="sm"
+            variant={currentView === "services" ? "green" : "transparent"} // Use 'green' for active
+            width="w-fit"
+            onClick={() => onSetCurrentView("services")}
+            className="whitespace-nowrap"
+          >
+            Our Service Options
+          </PrimaryButton>
+
+          <PrimaryButton
+            size="sm"
+            variant="transparent"
+            width="w-fit"
+            onClick={onAddServiceItem}
+            className="whitespace-nowrap"
+          >
+            Upload Service Option
+          </PrimaryButton>
+
+          <PrimaryButton
+            size="sm"
+            variant="transparent"
+            width="w-fit"
+            onClick={onRequestCustomerService}
+            className="whitespace-nowrap"
+          >
+            Request Service for Customers
+          </PrimaryButton>
+        </div>
+
+        {/* Row 3: Search Bar */}
+        <div className="flex w-full mt-3">
           <input
-            placeholder="Search for a service..."
+            placeholder="Search for a service or customer request..."
             type="search"
-            className="h-[52px] flex-1 lg:flex-initial lg:w-[450px] p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
+            className="h-[52px] w-full p-3 rounded-[10px] border-primary/25 border bg-green-50/50"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
-
-          <div className="flex gap-3">
-            <PrimaryButton
-              size="sm"
-              variant="transparent"
-              width="w-fit"
-              onClick={onAddServiceItem}
-            >
-              Upload Service Option
-            </PrimaryButton>
-
-            <PrimaryButton
-              size="sm"
-              width="w-fit"
-              onClick={onRequestCustomerService}
-            >
-              Request Service for Customers
-            </PrimaryButton>
-          </div>
         </div>
       </div>
 

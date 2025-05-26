@@ -424,6 +424,8 @@ function ServiceRequests() {
         onRequestCustomerService={() => {
           router.push("/dashboard/customer-service-request");
         }}
+        currentView={currentView}
+        onSetCurrentView={setCurrentView}
       >
         <div className="mb-4 flex flex-col gap-4">
           <div className="flex justify-between items-center">
@@ -434,22 +436,6 @@ function ServiceRequests() {
               >
                 View & Edit Service Categories {">>"}
               </a>
-            </div>
-
-            <div className="flex space-x-4">
-              <PrimaryButton
-                variant={currentView === "requests" ? "green" : "transparent"}
-                onClick={() => setCurrentView("requests")}
-              >
-                Incoming Requests
-              </PrimaryButton>
-
-              <PrimaryButton
-                variant={currentView === "services" ? "green" : "transparent"}
-                onClick={() => setCurrentView("services")}
-              >
-                Our Service Options
-              </PrimaryButton>
             </div>
           </div>
 
