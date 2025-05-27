@@ -49,9 +49,6 @@ api.interceptors.response.use(
           window.localStorage.removeItem("auth");
         }
 
-        // redirect to sign-in page
-        window.location.href = "/sign-in";
-
         // Show notification only once
         notify("Session has expired. Please log in again.", {
           type: "error",
