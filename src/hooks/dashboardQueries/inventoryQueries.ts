@@ -11,7 +11,6 @@ function useInventoryQueries() {
   const auth: any = useAtomValue(authAtom);
   const [inventory_id, setInventory_id] = React.useState("");
   const queryClient = useQueryClient();
-
   const singleInventory = useQuery({
     queryKey: ["singlInventory", auth?.merchant],
     queryFn: async () => {
@@ -23,6 +22,8 @@ function useInventoryQueries() {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant && !!inventory_id,
+    retry: false,
   });
 
   const createNewInventory = useMutation({
@@ -132,7 +133,6 @@ function useInventoryQueries() {
       invalidateQueries();
     },
   });
-
   const allCategories = useQuery({
     queryKey: ["allInventoryCategories", auth?.merchant],
     queryFn: async () => {
@@ -150,6 +150,8 @@ function useInventoryQueries() {
       }
       return [];
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 
   const createCategory = useMutation({
@@ -170,7 +172,6 @@ function useInventoryQueries() {
       invalidateQueries();
     },
   });
-
   const inventorySummary = useQuery({
     queryKey: ["inventorySummary", auth?.merchant],
     queryFn: async () => {
@@ -179,6 +180,8 @@ function useInventoryQueries() {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 
   const invalidateQueries = () => {

@@ -15,7 +15,6 @@ import { useAtomValue } from "jotai";
 function useStaffRoleQueries() {
   const auth: any = useAtomValue(authAtom);
   const queryClient = useQueryClient();
-
   // Get all roles
   const getAllRoles: UseQueryResult<StaffRoleQueryTypes, Error> = useQuery({
     queryKey: ["staffRoles"],
@@ -23,6 +22,8 @@ function useStaffRoleQueries() {
       const response = await api.get(APIEndpoints.staffRoles.GET_ALL_ROLES);
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated,
+    retry: false,
   });
 
   // Create role

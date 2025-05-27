@@ -2,19 +2,31 @@ import {
   QueryClient,
   defaultShouldDehydrateQuery,
   isServer,
-} from '@tanstack/react-query';
+} from "@tanstack/react-query";
 
 function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
         staleTime: 60 * 1000,
+        retry: (failureCount, error) => {
+          // Don't retry on 401 (unauthorized) or 403 (forbidden) errors
+          if (error && typeof error === "object" && "status" in error) {
+            const status = (error as any).status;
+            if (status === 401 || status === 403) {
+              return false;
+            }
+          }
+          // Default retry logic for other errors (max 3 retries)
+          return failureCount < 3;
+        },
+        retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
       },
       dehydrate: {
         // include pending queries in dehydration
         shouldDehydrateQuery: (query) =>
           defaultShouldDehydrateQuery(query) ||
-          query.state.status === 'pending',
+          query.state.status === "pending",
       },
     },
   });

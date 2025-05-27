@@ -13,7 +13,6 @@ export const useGetWalletFundingHistory = ({
   limit?: number;
 }) => {
   const auth: any = useAtomValue(authAtom);
-
   return useQuery({
     queryKey: ["walletFundingHistory", auth?.merchant, page, limit],
     queryFn: async () => {
@@ -28,5 +27,7 @@ export const useGetWalletFundingHistory = ({
       );
       return response.data.transactions;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 };

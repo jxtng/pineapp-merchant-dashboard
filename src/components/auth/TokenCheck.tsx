@@ -5,18 +5,15 @@ import { useAtom } from "jotai";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import Cookies from "js-cookie";
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
 
 /**
  * TokenCheck component handles authentication state and redirects:
  * - Redirects to sign-in when token is missing but auth state exists
  * - Redirects to welcome page for users who haven't completed onboarding
- * - Handles different redirect paths based on user type
  */
 const TokenCheck = () => {
   const [auth, setAuth] = useAtom(authAtom);
   const router = useRouter();
-  const { findFirstAvailablePath } = usePermissionRedirect();
   useEffect(() => {
     // Get current path
     const currentPath = window.location.pathname;
@@ -60,7 +57,7 @@ const TokenCheck = () => {
       router.push("/welcome");
       return;
     }
-  }, [auth, setAuth, router, findFirstAvailablePath]);
+  }, [auth, setAuth, router]);
 
   return null;
 };

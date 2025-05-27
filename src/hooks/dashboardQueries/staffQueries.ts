@@ -16,7 +16,6 @@ function useStaff() {
   const [staffId, setStaffId] = React.useState("");
   const auth: any = useAtomValue(authAtom);
   const queryClient = useQueryClient();
-
   const staffHistory = useQuery({
     queryKey: ["staffHistory", staffId],
     queryFn: async () => {
@@ -25,9 +24,9 @@ function useStaff() {
       );
       return response.data;
     },
-    enabled: !!staffId,
+    enabled: !!auth?.isAuthenticated && !!staffId,
+    retry: false,
   });
-
   const staffAttendance = useQuery({
     queryKey: ["staffAttendance", staffId],
     queryFn: async () => {
@@ -36,9 +35,9 @@ function useStaff() {
       );
       return response.data;
     },
-    enabled: !!staffId,
+    enabled: !!auth?.isAuthenticated && !!staffId,
+    retry: false,
   });
-
   const staffPaymentHistory = useQuery({
     queryKey: ["staffPaymentHistory", staffId],
     queryFn: async () => {
@@ -47,7 +46,8 @@ function useStaff() {
       );
       return response.data;
     },
-    enabled: !!staffId,
+    enabled: !!auth?.isAuthenticated && !!staffId,
+    retry: false,
   });
 
   const createStaff = useMutation({

@@ -18,6 +18,8 @@ const useUserProfile = () => {
     },
     staleTime: 60 * 60 * 1000,
     refetchInterval: 60 * 60 * 1000,
+    enabled: !!auth?.isAuthenticated && !!auth?.id,
+    retry: false,
   });
   const updateProfileMutation = useMutation({
     mutationFn: async (credentials: any): Promise<any> => {
@@ -49,6 +51,8 @@ export const useMerchantProfile = () => {
     },
     staleTime: 60 * 60 * 1000,
     refetchInterval: 60 * 60 * 1000,
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 
   const updateBusinessInfoMutation = useMutation({

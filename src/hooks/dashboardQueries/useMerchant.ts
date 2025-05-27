@@ -12,5 +12,7 @@ export const useGetMerchantDetails = () => {
       return response.data;
     },
     staleTime: Infinity,
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant, // Only run when authenticated and merchant ID exists
+    retry: false, // Don't retry on failed requests
   });
 };

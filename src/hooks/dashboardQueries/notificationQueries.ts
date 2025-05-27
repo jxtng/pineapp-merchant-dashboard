@@ -1,9 +1,13 @@
 import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
+import { authAtom } from "@/src/store/authAtoms";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAtomValue } from "jotai";
 
 export const useGetAllNotification = () => {
+  const auth = useAtomValue<any>(authAtom);
+
   return useQuery({
     queryKey: ["allNotification"],
     queryFn: async () => {
@@ -12,6 +16,8 @@ export const useGetAllNotification = () => {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated,
+    retry: false,
   });
 };
 

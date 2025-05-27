@@ -44,8 +44,10 @@ function useSubCategoryQueries(parentCategoryId?: string) {
       );
       return response.data;
     },
-    enabled: !!parentCategoryId && !!auth?.merchant,
-  }); // Create a new subcategory
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant && !!parentCategoryId,
+    retry: false,
+  });
+  // Create a new subcategory
   const createSubCategory = useMutation({
     mutationFn: async ({ name, icon }: CreateSubCategoryPayload) => {
       if (!parentCategoryId) {

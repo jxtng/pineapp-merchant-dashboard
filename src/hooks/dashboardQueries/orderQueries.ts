@@ -18,7 +18,6 @@ function useOrderQueries(page: number = 0) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [order_id, setOrder_id] = useState<string>("");
-
   const allOrders = useQuery({
     queryKey: ["allOrders", auth?.merchant, page],
     queryFn: async () => {
@@ -35,8 +34,9 @@ function useOrderQueries(page: number = 0) {
       return response.data;
     },
     placeholderData: keepPreviousData,
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
-
   const singleOrder = useQuery({
     queryKey: ["singleOrder", auth?.merchant],
     queryFn: async () => {
@@ -48,6 +48,8 @@ function useOrderQueries(page: number = 0) {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant && !!order_id,
+    retry: false,
   });
 
   const createOrder = useMutation({

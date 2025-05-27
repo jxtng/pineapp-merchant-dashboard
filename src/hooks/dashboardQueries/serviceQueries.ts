@@ -40,7 +40,6 @@ interface ServiceQueryParams {
 function useServiceQueries() {
   const auth: any = useAtomValue(authAtom);
   const queryClient = useQueryClient();
-
   // Get all service categories
   const allServiceCategories = useQuery({
     queryKey: ["serviceCategories", auth?.merchant],
@@ -59,6 +58,8 @@ function useServiceQueries() {
       }
       return [];
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 
   // Get single service category - using a query factory pattern
@@ -542,7 +543,6 @@ function useServiceQueries() {
 // Custom hook for fetching a single service category
 export function useServiceCategory(categoryId: string | undefined) {
   const auth: any = useAtomValue(authAtom);
-
   return useQuery({
     queryKey: ["serviceCategory", auth?.merchant, categoryId],
     queryFn: async () => {
@@ -552,7 +552,8 @@ export function useServiceCategory(categoryId: string | undefined) {
       );
       return response.data;
     },
-    enabled: !!categoryId && !!auth?.merchant,
+    enabled: !!categoryId && !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 }
 
@@ -560,7 +561,6 @@ export function useServiceCategory(categoryId: string | undefined) {
 export function useServicesWithFilters(params: ServiceQueryParams = {}) {
   const auth: any = useAtomValue(authAtom);
   const { page = 1, limit = 20, category, availability } = params;
-
   return useQuery({
     queryKey: [
       "servicesWithFilters",
@@ -581,6 +581,8 @@ export function useServicesWithFilters(params: ServiceQueryParams = {}) {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 }
 

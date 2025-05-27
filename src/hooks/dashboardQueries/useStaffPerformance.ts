@@ -66,7 +66,6 @@ export const useStaffPerformance = () => {
       queryClient.invalidateQueries({ queryKey: ["allStaffPerformance"] });
     },
   });
-
   const reviews = useQuery({
     queryKey: ["allStaffPerformance"],
     queryFn: async () => {
@@ -75,6 +74,8 @@ export const useStaffPerformance = () => {
       );
       return response.data.reviews;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 
   return {
@@ -87,7 +88,6 @@ export const useStaffPerformance = () => {
 
 export const useSingleStaffPerformance = (staff_id: string) => {
   const auth = useAtomValue<any>(authAtom);
-
   return useQuery({
     queryKey: ["staffPerformance", staff_id],
     queryFn: async () => {
@@ -96,5 +96,7 @@ export const useSingleStaffPerformance = (staff_id: string) => {
       );
       return response.data.review;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant && !!staff_id,
+    retry: false,
   });
 };

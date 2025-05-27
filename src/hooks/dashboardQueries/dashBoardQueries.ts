@@ -22,6 +22,8 @@ const useDashBoardQueries = () => {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant, // Only run when authenticated and merchant ID exists
+    retry: false, // Don't retry on failed requests
   });
   // console.log(" check here ", data)
 
@@ -74,6 +76,7 @@ const useDashBoardQueries = () => {
 export default useDashBoardQueries;
 
 export const useGetProfile = () => {
+  const auth = useAtomValue<any>(authAtom);
   return useQuery({
     queryKey: ["profile"],
     queryFn: async () => {
@@ -82,5 +85,7 @@ export const useGetProfile = () => {
     },
     staleTime: 0,
     refetchInterval: 0,
+    enabled: !!auth?.isAuthenticated, // Only run when authenticated
+    retry: false, // Don't retry on failed requests
   });
 };

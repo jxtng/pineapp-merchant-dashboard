@@ -27,6 +27,8 @@ export const usePermissions = () => {
       );
       return response.data.permissions;
     },
+    enabled: !!auth?.isAuthenticated, // Only run when authenticated
+    retry: false, // Don't retry on failed requests
   });
 
   const { data: currentUserPermissions, isLoading: isLoadingCurrentUser } =
@@ -38,6 +40,8 @@ export const usePermissions = () => {
         );
         return response.data.permissions.admin;
       },
+      enabled: !!auth?.isAuthenticated, // Only run when authenticated
+      retry: false, // Don't retry on failed requests
     });
 
   const updatePermissionMutation = useMutation({

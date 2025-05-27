@@ -6,7 +6,6 @@ import { useAtomValue } from "jotai";
 
 const useGetMerchantTaxType = () => {
   const auth: any = useAtomValue(authAtom);
-
   return useQuery({
     queryKey: ["merchant tax type", auth?.merchant],
     queryFn: async () => {
@@ -15,6 +14,8 @@ const useGetMerchantTaxType = () => {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 };
 
@@ -30,7 +31,6 @@ export const useListMerchantTaxes = (
   const taxTypeId = taxType
     ? taxTypes?.find((type: any) => type.name === taxType)?._id
     : undefined;
-
   return useQuery({
     queryKey: ["listMerchantTaxes", auth?.merchant, taxTypeId, page, limit],
     queryFn: async () => {
@@ -45,13 +45,16 @@ export const useListMerchantTaxes = (
       );
       return response.data;
     },
-    enabled: !taxType || (!!taxTypeId && isTaxTypesFetched),
+    enabled:
+      !!auth?.isAuthenticated &&
+      !!auth?.merchant &&
+      (!taxType || (!!taxTypeId && isTaxTypesFetched)),
+    retry: false,
   });
 };
 
 export const useGetMerchantTax = (page: number = 1, query: string = "") => {
   const auth: any = useAtomValue(authAtom);
-
   return useQuery({
     queryKey: ["allInventories", auth?.merchant, page, query],
     queryFn: async () => {
@@ -67,12 +70,13 @@ export const useGetMerchantTax = (page: number = 1, query: string = "") => {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 };
 
 export const useGetMerchantTaxSummary = () => {
   const auth: any = useAtomValue(authAtom);
-
   const taxSummary = useQuery({
     queryKey: ["merchant tax summary", auth?.merchant],
     queryFn: async () => {
@@ -81,6 +85,8 @@ export const useGetMerchantTaxSummary = () => {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
   const purchaseCardData = [
     {

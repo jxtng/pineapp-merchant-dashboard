@@ -29,6 +29,8 @@ export const useGetInvoices = (
       return response.data;
     },
     placeholderData: keepPreviousData,
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 };
 
@@ -47,5 +49,7 @@ export const useGetInvoiceSummary = (
       return response.data;
     },
     placeholderData: keepPreviousData,
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 };

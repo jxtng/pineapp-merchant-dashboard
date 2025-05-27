@@ -11,7 +11,6 @@ function useProductQuesries() {
   const [product_id, setProduct_id] = React.useState("");
   const queryClient = useQueryClient();
   const auth: any = useAtomValue(authAtom);
-
   const allProducts = useQuery({
     queryKey: ["allProducts"],
     queryFn: async () => {
@@ -22,6 +21,8 @@ function useProductQuesries() {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 
   const singleMerchantProduct = useMutation({
@@ -140,6 +141,8 @@ function useProductQuesries() {
       );
       return response.data;
     },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
   });
 
   const invalidateQueries = () => {
