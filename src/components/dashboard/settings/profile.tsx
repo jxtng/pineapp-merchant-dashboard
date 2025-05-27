@@ -21,6 +21,7 @@ function Profile({}: Props) {
     address: user?.data?.address ?? "",
     password: user?.data?.password ?? "",
     image: user?.data?.image ?? "",
+    phone_number: user?.data?.phone_number ?? "",
   };
   const handleSubmit = async (values: any) => {
     const updatePayload = findDifferences(values, initialValues);
@@ -77,6 +78,7 @@ function Profile({}: Props) {
                 </div>
               </div>
               <div className=" space-y-4 w-full">
+                {" "}
                 <Field name="name">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
@@ -90,19 +92,42 @@ function Profile({}: Props) {
                     />
                   )}
                 </Field>
-                <Field name="email">
-                  {({ field, meta }: FieldProps) => (
-                    <PrimaryInput
-                      bg="border-primary/[40%] bg-primary/5 text-sm  "
-                      placeholder="JohnDoe@johnDoe.doe"
-                      type="email"
-                      label="Email"
-                      labelVariant="plain"
-                      {...field}
-                      error={meta.touched && meta.error ? meta.error : ""}
-                    />
-                  )}
-                </Field>
+                <div className="space-y-1">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Field name="email">
+                      {({ field, meta }: FieldProps) => (
+                        <PrimaryInput
+                          bg="border-primary/[40%] bg-primary/5 text-sm"
+                          placeholder="JohnDoe@johnDoe.doe"
+                          type="email"
+                          label="Email"
+                          labelVariant="plain"
+                          {...field}
+                          error={meta.touched && meta.error ? meta.error : ""}
+                          disabled
+                        />
+                      )}
+                    </Field>
+                    <Field name="phone_number">
+                      {({ field, meta }: FieldProps) => (
+                        <PrimaryInput
+                          bg="border-primary/[40%] bg-primary/5 text-sm"
+                          placeholder="123-456-7890"
+                          type="tel"
+                          label="Phone Number"
+                          labelVariant="plain"
+                          {...field}
+                          error={meta.touched && meta.error ? meta.error : ""}
+                          disabled
+                        />
+                      )}
+                    </Field>
+                  </div>
+                  <div className="text-xs text-amber-600 mb-2">
+                    Contact details cannot be changed. Please contact support if
+                    you need to update these.
+                  </div>
+                </div>
                 <Field name="address">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
@@ -116,7 +141,6 @@ function Profile({}: Props) {
                     />
                   )}
                 </Field>
-
                 {/* Not fully ready on the backend - no otp or verification of any sort before pw is changed */}
                 {/* <div className="grid grid-cols-2 gap-3 text-sm">
                   <Field name="password">

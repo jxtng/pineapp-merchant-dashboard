@@ -28,7 +28,8 @@ export const ReservationCategoryCards = ({
   const handleSubmit = async (values: any) => {
     createCategoryMutation.mutateAsync({
       ...values,
-      name: values.name.toLowerCase(),
+      name: values.name,
+      columns: parseInt(values.columns, 10),
     });
   };
   if (createCategoryMutation.isSuccess) {

@@ -64,7 +64,7 @@ export default function CreateUserAccess() {
     },
     onSuccess: () => {
       setSuccessMessage(
-        "Staff invited successfully!\nLogin details have been sent to their email."
+        "Staff invited successfully!\nAccount setup details have been sent to their email."
       );
       setIsSuccessModalOpen(true);
       setIsCreateModalOpen(false);

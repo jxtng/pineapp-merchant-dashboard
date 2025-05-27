@@ -75,8 +75,12 @@ const EditRoomDetails = ({
   }, [base64Image1, base64Image2, base64Image3, base64Image4]);
 
   const handleSubmit = async (values: any) => {
-    // Uncomment this part when you're done so that you can create new staff
-    slotReservableMutation.mutateAsync({ _id: data?._id, ...values });
+    slotReservableMutation.mutateAsync({
+      _id: data?._id,
+      ...values,
+      price: parseFloat(values.price),
+      capacity: parseInt(values.capacity, 10),
+    });
   };
 
   const closeForm = () => {
