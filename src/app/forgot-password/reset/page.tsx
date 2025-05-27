@@ -20,7 +20,7 @@ const MerchantNewPasswordPage = () => {
   };
 
   return (
-    <AuthLayout title="Change Password" role="merchant">
+    <AuthLayout title="Change Password">
       <form
         onSubmit={handleSubmit}
         className="flex-col flex gap-6 mb-6 text-white"

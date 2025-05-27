@@ -11,12 +11,10 @@ import OTPInput from "react-otp-input";
 export default function VerifyOtp() {
   const { handleOtpChange, handleVerify, OTP, verifyMutation } = useAuth();
   const [otp, setOtp] = useState(new Array(6).fill(""));
-
   return (
     <AuthLayout
       title="Forgot Password"
       subTitle="Please enter the OTP sent to your phone number"
-      role="merchant"
     >
       <div className="flex-col flex gap-6 mb-6">
         <label className="text-green">Input Reset Code</label>

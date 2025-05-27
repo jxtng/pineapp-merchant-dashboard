@@ -48,7 +48,9 @@ const TokenCheck = () => {
       hasAuth &&
       !(auth as any)?.isOnboardingCompleted &&
       !currentPath.startsWith("/onboarding") &&
-      !currentPath.startsWith("/welcome")
+      !currentPath.startsWith("/welcome") &&
+      !currentPath.startsWith("/sign-in") &&
+      !currentPath.startsWith("/setup")
     ) {
       router.push("/welcome");
       return;

@@ -33,12 +33,10 @@ export default function Page({ params }: { params: { slug: string } }) {
       }
     }
   }, [auth, router]);
-
   return (
     <AuthLayout
       title="Log into your account"
       subTitle="Kindly enter your credentials below to continue"
-      role={role}
       params={params}
     >
       <SignIn />

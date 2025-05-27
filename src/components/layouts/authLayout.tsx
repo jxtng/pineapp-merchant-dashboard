@@ -1,14 +1,11 @@
 import { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { useAtomValue } from "jotai";
 import { businessNameAtom } from "@/src/store/uiAtoms";
 
-import { classNames } from "@/src/utils/function";
-
-import adminbgPattern1 from "@/src/assets/admin-pattern.png";
-import adminbgPattern2 from "@/src/assets/admin-pattern2.png";
 import bgPattern1 from "@/src/assets/auth-pattern-1.svg";
 import bgPattern2 from "@/src/assets/auth-pattern-2.png";
 import logo from "@/src/assets/logo.svg";
@@ -17,87 +14,67 @@ const AuthLayout = ({
   children,
   title = "Register here",
   subTitle,
-  role,
   params,
 }: {
   children: ReactNode;
   title?: string;
-  role?: string;
   params?: { slug: any };
   subTitle?: string;
 }) => {
+  const pathname = usePathname();
   const businessName = useAtomValue(businessNameAtom);
   const name =
     params?.slug?.length >= 2
       ? params?.slug[1]?.replace(/_/g, " ")
       : businessName;
 
+  // Show business name platform text only on sign-in pages
+  const isLoginPage = pathname?.startsWith("/sign-in");
+
   return (
     <main className="flex h-screen w-full">
-      {role === "admin" && (
-        <div className="fixed top-0 right-0 overflow-hidden">
+      <section className="relative hidden lg:grid place-items-center text-center bg-primary-dark px-6 flex-1 min-w-[18.75rem]">
+        <div className="absolute top-0 right-0 w-[50%] overflow-hidden">
           <Image
-            className="flex h-auto object-contain  "
-            src={adminbgPattern2}
+            className="flex h-auto object-contain"
+            src={bgPattern2}
             alt=""
           />
         </div>
-      )}
 
-      {role !== "admin" && (
-        <section className="relative hidden lg:grid place-items-center text-center bg-primary-dark px-6 flex-1 min-w-[18.75rem]">
-          <div className="absolute top-0 right-0 w-[50%] overflow-hidden">
-            <Image
-              className="flex h-auto object-contain"
-              src={bgPattern2}
-              alt=""
-            />
-          </div>
+        <div className="max-w-2xl mx-auto text-2xl xl:text-[2rem] leading-normal">
+          <span className="text-white font-manrope">Welcome to the</span>
 
-          <div className="max-w-2xl mx-auto text-2xl xl:text-[2rem] leading-normal">
-            <span className="text-white font-manrope">Welcome to the</span>
+          <h1 className="text-[#FFD235] font-bold capitalize">
+            {isLoginPage && name
+              ? `${name} Platform`
+              : "Business Owner Onboarding Platform"}
+          </h1>
 
-            <h1 className="text-[#FFD235] font-bold capitalize">
-              {name ? `${name} Platform` : "Business Owner Onboarding Platform"}
-            </h1>
+          <p className="text-xl xl:text-2xl text-[#FAFBFF] mt-6 max-w-xl mx-auto font-normal">
+            Onboard and manage your businesses across your locality. Create
+            profiles and generate essential data to monitor sales activities
+            effortlessly
+          </p>
+        </div>
 
-            <p className="text-xl xl:text-2xl text-[#FAFBFF] mt-6 max-w-xl mx-auto font-normal">
-              Onboard and manage your businesses across your locality. Create
-              profiles and generate essential data to monitor sales activities
-              effortlessly
-            </p>
-          </div>
+        <div className="absolute bottom-0 left-0 w-[60%] overflow-hidden">
+          <Image
+            className="flex h-full w-auto object-contain"
+            src={bgPattern1}
+            alt="Enugu SIRS"
+          />
+        </div>
+      </section>
 
-          <div className="absolute bottom-0 left-0 w-[60%] overflow-hidden">
-            <Image
-              className="flex h-full w-auto object-contain"
-              src={bgPattern1}
-              alt="Enugu SIRS"
-            />
-          </div>
-        </section>
-      )}
-
-      <section
-        className={classNames(
-          role === "admin" ? "" : "lg:max-w-[41.125rem] flex flex-col",
-          "items-center justify-center w-full overflow-y-auto overflow-x-hidden px-[40px] md:px-[80px] h-screen"
-        )}
-      >
+      <section className="lg:max-w-[41.125rem] flex flex-col items-center justify-center w-full overflow-y-auto overflow-x-hidden px-[40px] md:px-[80px] h-screen">
         <div className="w-full">
-          <div
-            className={classNames(
-              role === "admin"
-                ? "max-w-[48rem] flex-1"
-                : "max-w-[23.875rem] flex-1",
-              "flex flex-col w-full mx-auto mt-[5rem]"
-            )}
-          >
+          <div className="max-w-[23.875rem] flex-1 flex flex-col w-full mx-auto mt-[5rem]">
             <Link href={"/"}>
               <div className="items-center justify-center flex flex-col w-full">
-                {name ? (
-                  <span className="text-lg font-extrabold uppercase font-poppins lg:text-xl">
-                    {name}
+                {name && isLoginPage ? (
+                  <span className="text-lg font-semibold capitalize font-poppins lg:text-xl">
+                    {name.toLowerCase()}
                   </span>
                 ) : (
                   <Image
@@ -109,51 +86,13 @@ const AuthLayout = ({
               </div>
             </Link>
 
-            {role === "admin" ? (
-              <div className="bg-green-800 px-[10%] rounded-[3.125rem] text-white py-12">
-                <h2 className="font-medium  text-xl lg:text-[2.8125rem] tracking-tight  mb-6 text-center font-poppins">
-                  {title}
-                </h2>
-                <p className="text-center font-poppins mt-6">{subTitle}</p>
-                <div className="w-full mt-3 ">{children}</div>
-              </div>
-            ) : (
-              <>
-                <h2 className="font-extrabold text-neutral-800 mt-12 text-xl mb-4">
-                  {title}
-                </h2>
-                <div className="w-full mt-3 ">{children}</div>
-              </>
-            )}
+            <h2 className="font-bold text-neutral-800 mt-12 text-xl mb-4 text-center">
+              {title}
+            </h2>
+            <div className="w-full mt-3">{children}</div>
           </div>
-
-          {role === "admin" && (
-            <div className="flex justify-end items-center mt-[2rem]">
-              <div className="flex flex-col items-center">
-                <span className="text-[#6E4C31] font-medium tracking-tight italic text-[0.625rem]">
-                  Powered By
-                </span>
-                <span className="text-[#6E4C31] font-medium tracking-tight italic text-[0.625rem]">
-                  PineAppTech
-                </span>
-                <span className="text-[#6E4C31] font-medium tracking-tight italic text-[0.625rem]">
-                  All Rights Reserved
-                </span>
-              </div>
-            </div>
-          )}
         </div>
       </section>
-
-      {role === "admin" && (
-        <div className="fixed bottom-0 left-0 w-[50%] overflow-hidden">
-          <Image
-            className="flex h-auto object-contain  "
-            src={adminbgPattern1}
-            alt="Pine"
-          />
-        </div>
-      )}
     </main>
   );
 };

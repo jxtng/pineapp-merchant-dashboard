@@ -8,12 +8,10 @@ import Link from "next/link";
 
 export default function ForgotPassword() {
   const { forgotPasswordPhoneForm, forgotPasswordMutation } = useAuth();
-
   return (
     <AuthLayout
       title="Forgot Password?"
       subTitle="Please enter your phone number to recover your password"
-      role="merchant"
     >
       <form
         onSubmit={forgotPasswordPhoneForm.handleSubmit}
