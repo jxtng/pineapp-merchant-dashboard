@@ -9,10 +9,7 @@ export const formValidationSchema1 = Yup.object().shape({
   location: Yup.string().required("Merchant location is required"),
   cac: Yup.string()
     .optional()
-    .matches(
-      /^[a-zA-Z0-9]{6,8}$/,
-      "CAC number must be 6-8 alphanumeric characters"
-    ),
+    .matches(/^[0-9]{3,15}$/, "CAC number must be 3-15 digits"),
   tin_category: Yup.string().when("tin", {
     is: (tin: string) => !!tin,
     then: (schema) => schema.required("TIN category is required"),
@@ -20,13 +17,10 @@ export const formValidationSchema1 = Yup.object().shape({
   }),
   tin: Yup.string()
     .optional()
-    .matches(
-      /^[a-zA-Z0-9]{10,14}$/,
-      "TIN must be 10-14 alphanumeric characters"
-    ),
+    .matches(/^[0-9]{6,15}$/, "TIN must be 6-15 digits"),
   esbn: Yup.string()
     .optional()
-    .matches(/^[0-9]{11}$/, "ESBN must be 11 digits"),
+    .matches(/^[0-9]{3,15}$/, "ESBN must be 3-15 digits"),
   phone_number: Yup.string()
     .required("Phone number is required")
     .matches(/^[0-9]+$/, "Phone number is not valid"),
