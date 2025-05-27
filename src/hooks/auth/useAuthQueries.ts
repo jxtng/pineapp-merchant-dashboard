@@ -1,4 +1,4 @@
-import api from "@/src/api/axios";
+import api, { resetExpirationFlag } from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
 import {
   LoginPayload,
@@ -130,6 +130,9 @@ const useAuthQueries = () => {
       };
 
       Cookies.set("token", data.data.token, cookieOptions);
+
+      // Reset the token expiration flag since we have a new valid session
+      resetExpirationFlag();
 
       const decodedToken: any = getDecodedJwtToken(data.data.token);
 

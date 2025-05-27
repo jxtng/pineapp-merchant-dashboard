@@ -13,6 +13,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { BsCheckCircle } from "react-icons/bs";
 import Link from "next/link";
+import Cookies from "js-cookie";
 
 const passwordValidationSchema = Yup.object({
   password: Yup.string()
@@ -40,9 +41,28 @@ export default function StaffSetup() {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const { completeStaffSetup } = useStaffSetup();
-
   // Check token validity on component mount
   useEffect(() => {
+    // Clear any existing auth state that might conflict with setup
+    if (token && source) {
+      // Clear any existing session cookies/storage to prevent conflicts
+      const existingToken = Cookies.get("token");
+      if (existingToken && existingToken !== token) {
+        Cookies.remove("token", {
+          path: "/",
+          domain: ".pinebusinessgrow.com",
+        });
+      }
+
+      // Clear any conflicting auth state
+      if (typeof window !== "undefined") {
+        const existingAuth = window.localStorage.getItem("auth");
+        if (existingAuth) {
+          window.localStorage.removeItem("auth");
+        }
+      }
+    }
+
     if (!token) {
       setIsCheckingToken(false);
       setIsTokenValid(false);
@@ -69,7 +89,7 @@ export default function StaffSetup() {
     } finally {
       setIsCheckingToken(false);
     }
-  }, [token]);
+  }, [token, source]);
 
   const formik = useFormik({
     initialValues: {

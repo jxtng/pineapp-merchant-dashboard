@@ -17,18 +17,25 @@ const TokenCheck = () => {
   const [auth, setAuth] = useAtom(authAtom);
   const router = useRouter();
   const { findFirstAvailablePath } = usePermissionRedirect();
-
   useEffect(() => {
     // Get current path
     const currentPath = window.location.pathname;
+    const searchParams = new URLSearchParams(window.location.search);
+    const hasSetupToken =
+      searchParams.get("token") && searchParams.get("source");
+
+    // Skip token check for setup pages with valid tokens
+    if (currentPath.startsWith("/setup") && hasSetupToken) {
+      return;
+    }
 
     const token = Cookies.get("token");
     const hasAuth =
       auth ||
       (typeof window !== "undefined" && window.localStorage.getItem("auth"));
 
-    // Handle authentication checks
-    if (!token && hasAuth) {
+    // Handle authentication checks - but skip for new users on setup flow
+    if (!token && hasAuth && !hasSetupToken) {
       // Clear all auth related data
       if (typeof window !== "undefined") {
         window.localStorage.removeItem("auth");

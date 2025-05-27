@@ -13,8 +13,13 @@ const getCookieDomain = () => {
   return isLocalhost ? "localhost" : ".pinebusinessgrow.com";
 };
 
-// Track if we're already handled the token expiration
+// Track if we're already handled the token expiration per session
 let hasHandledTokenExpiration = false;
+
+// Reset the flag when a new session starts (when token is set)
+const resetExpirationFlag = () => {
+  hasHandledTokenExpiration = false;
+};
 
 api.interceptors.response.use(
   (response: AxiosResponse) => {
@@ -31,9 +36,15 @@ api.interceptors.response.use(
     ) {
       const data = response.data as { message?: string; code?: number };
 
+      // Only handle token expiration if we actually have a token stored
+      const currentToken = Cookies.get("token");
+
       if (
         (data.message === "Invalid token!" || data.code === 401) &&
-        !hasHandledTokenExpiration
+        !hasHandledTokenExpiration &&
+        currentToken && // Only handle if user actually has a token
+        currentToken !== "null" &&
+        currentToken !== "undefined"
       ) {
         // Set flag to true to ensure we only handle expiration once
         hasHandledTokenExpiration = true;
@@ -49,10 +60,25 @@ api.interceptors.response.use(
           window.localStorage.removeItem("auth");
         }
 
-        // Show notification only once
-        notify("Session has expired. Please log in again.", {
-          type: "error",
-        });
+        // Show notification only once and only if we're not on auth-related pages
+        const currentPath = window.location.pathname;
+        const isAuthPage =
+          currentPath.startsWith("/sign-in") ||
+          currentPath.startsWith("/register") ||
+          currentPath.startsWith("/setup") ||
+          currentPath.startsWith("/verify") ||
+          currentPath.startsWith("/forgot-password");
+
+        if (!isAuthPage) {
+          notify("Session has expired. Please log in again.", {
+            type: "error",
+          });
+        }
+
+        // Redirect to login only if not already on an auth page
+        if (!isAuthPage && typeof window !== "undefined") {
+          window.location.href = "/sign-in";
+        }
       }
     }
 
@@ -67,13 +93,20 @@ api.interceptors.request.use(async (req) => {
     authorization === undefined ||
     authorization === "Bearer null" ||
     authorization === "Bearer undefined" ||
-    "null"
+    authorization === "null"
   ) {
     const token = Cookies.get("token");
-    req.headers["Authorization"] = `Bearer ${token}`;
+    if (token && token !== "null" && token !== "undefined") {
+      req.headers["Authorization"] = `Bearer ${token}`;
+      // Reset expiration flag when a valid token is being used
+      resetExpirationFlag();
+    }
   }
 
   return req;
 });
+
+// Export the reset function for use in auth flows
+export { resetExpirationFlag };
 
 export default api;
