@@ -47,9 +47,7 @@ const TokenCheck = () => {
         router.refresh();
       }, 500);
       return;
-    }
-
-    // Handle onboarding redirect - but skip if we're already on allowed paths
+    } // Handle onboarding redirect - but skip if we're already on allowed paths
     if (
       token &&
       hasAuth &&
@@ -61,19 +59,6 @@ const TokenCheck = () => {
     ) {
       router.push("/welcome");
       return;
-    }
-
-    // If authenticated and onboarding completed, redirect to first available path
-    if (
-      token &&
-      hasAuth &&
-      (auth as any)?.isOnboardingCompleted &&
-      currentPath === "/"
-    ) {
-      const availablePath = findFirstAvailablePath();
-      if (availablePath) {
-        router.push(availablePath);
-      }
     }
   }, [auth, setAuth, router, findFirstAvailablePath]);
 
