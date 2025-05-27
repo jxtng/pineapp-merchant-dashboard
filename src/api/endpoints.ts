@@ -130,7 +130,7 @@ export const APIEndpoints = {
     GET_STAFF_SHIFT: (staffId: string) => `/staff/shift/${staffId}`,
     INVITE_STAFF: (merchant_id: string) =>
       `/merchants/${merchant_id}/staff/invite`,
-    COMPLETE_SETUP: "/merchants/complete_staff_setup",
+    COMPLETE_SETUP: "/merchants/staff/complete_staff_setup",
   },
 
   staffPerformance: {
