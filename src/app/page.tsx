@@ -14,6 +14,12 @@ import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
 import NotPermittedPage from "@/src/components/NotPermittedPage";
 import { CustomSpinner } from "@/src/components/loading/customSpinner";
 
+const getCookieDomain = () => {
+  if (typeof window === "undefined") return "";
+  const isLocalhost = window.location.hostname === "localhost";
+  return isLocalhost ? "localhost" : ".pinebusinessgrow.com";
+};
+
 export default function Home() {
   const router = useRouter();
   const auth = useAtomValue(authAtom);
@@ -39,7 +45,7 @@ export default function Home() {
 
     Cookies.remove("token", {
       path: "/",
-      domain: ".pinebusinessgrow.com",
+      domain: getCookieDomain(),
     });
 
     router.push("/sign-in/");

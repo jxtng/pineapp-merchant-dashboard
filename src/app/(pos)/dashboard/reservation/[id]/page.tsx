@@ -111,6 +111,13 @@ function Booked() {
           : `₦${reservation?.vat?.toLocaleString() || "0"}`,
     },
     {
+      key: "Service Fee",
+      value:
+        reservation?.service_fee === 0
+          ? "Free"
+          : `₦${reservation?.service_fee?.toLocaleString() || "0"}`,
+    },
+    {
       key: "Purchase Tax",
       value:
         reservation?.purchase_tax === 0

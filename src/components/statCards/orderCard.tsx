@@ -57,6 +57,7 @@ type OrderCardProps = {
   internal_notes?: string;
   is_takeout?: boolean;
   is_3rd_party_delivery?: boolean;
+  service_fee: string;
   total: string;
 };
 
@@ -118,6 +119,7 @@ const OrderCard = (props: OrderCardProps) => {
         sub_total={props.sub_total}
         tax={props.tax}
         total={props.total}
+        service_fee={props.service_fee}
       />
 
       {(props.customer_notes ||
@@ -304,11 +306,13 @@ const CardTable: React.FC<{
   tax: string;
   sub_total: string;
   total: string;
-}> = ({ items, tax, sub_total, total }) => {
+  service_fee: string;
+}> = ({ items, tax, sub_total, total, service_fee }) => {
   const Thead = ["Qty", "Items", "Price"];
   const subtotalNum = parseFloat(sub_total);
   const taxNum = parseFloat(tax);
   const totalNum = parseFloat(total);
+  const serviceFee = parseFloat(service_fee);
 
   return (
     <div className="flex flex-col w-full">
@@ -349,6 +353,14 @@ const CardTable: React.FC<{
           <span className="text-neutral-600">Tax</span>
           <span className="text-neutral-800">₦{taxNum.toLocaleString()}</span>
         </div>
+        {serviceFee > 0 && (
+          <div className="flex justify-between items-center">
+            <span className="text-neutral-600">Service Fee</span>
+            <span className="text-neutral-800">
+              ₦{serviceFee.toLocaleString()}
+            </span>
+          </div>
+        )}
         <div className="flex justify-between items-center">
           <span className="text-neutral-600">Sub Total</span>
           <span className="text-neutral-800">

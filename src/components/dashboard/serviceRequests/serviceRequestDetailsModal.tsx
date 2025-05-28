@@ -1,10 +1,7 @@
 import React from "react";
 import Modal from "../../modals/modal";
 import Image from "next/image";
-import {
-  formatCurrency,
-  formatIsoDate,
-} from "@/src/utils/function";
+import { formatCurrency, formatIsoDate } from "@/src/utils/function";
 
 interface ServiceRequestDetailsModalProps {
   isOpen: boolean;
@@ -146,6 +143,14 @@ const ServiceRequestDetailsModal: React.FC<ServiceRequestDetailsModalProps> = ({
                 ₦{requestData.vat.toLocaleString()}
               </span>
             </div>
+            {requestData.service_fee > 0 && (
+              <div className="flex justify-between">
+                <span className="text-gray-600">Service Fee</span>
+                <span className="font-medium">
+                  ₦{requestData.service_fee.toLocaleString()}
+                </span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span className="text-gray-600">Purchase Tax</span>
               <span className="font-medium">

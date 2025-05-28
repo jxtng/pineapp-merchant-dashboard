@@ -27,7 +27,8 @@ interface OrderDetailsProps {
     internal_notes?: string;
     is_takeout?: boolean;
     is_3rd_party_delivery?: boolean;
-    service_charge: number;
+    service_fee: number;
+    total: number;
   };
 }
 
@@ -163,21 +164,12 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
             <span>₦{order.tax.toLocaleString()}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-600 whitespace-nowrap">
-              Service Charge
-            </span>
-            <span>₦{order.service_charge.toLocaleString()}</span>
+            <span className="text-gray-600 whitespace-nowrap">Service Fee</span>
+            <span>₦{order.service_fee.toLocaleString()}</span>
           </div>
           <div className="flex justify-between pt-3 border-t font-semibold">
             <span>Total</span>
-            <span>
-              ₦
-              {(
-                order.sub_total +
-                order.tax +
-                order.service_charge
-              ).toLocaleString()}
-            </span>
+            <span>₦{order.total.toLocaleString()}</span>
           </div>
         </div>
       </div>

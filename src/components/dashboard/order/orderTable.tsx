@@ -40,17 +40,11 @@ const OrderTable: FC<OrderTableProps> = ({
           <tr className="border-b">
             <th className="px-4 py-3 text-left text-gray-600">View Details</th>
             <th className="px-4 py-3 text-left text-gray-600">Customer Name</th>
-            <th className="px-4 py-3 text-left text-gray-600">Order ID</th>
             <th className="px-4 py-3 text-left text-gray-600">Order Date</th>
             <th className="px-4 py-3 text-left text-gray-600">Table ID</th>
-            <th className="px-4 py-3 text-left text-gray-600">Items</th>
-            <th className="px-4 py-3 text-left text-gray-600">Sub Total</th>
-            <th className="px-4 py-3 text-left text-gray-600">Tax</th>
             <th className="px-4 py-3 text-left text-gray-600">Total Amount</th>
             <th className="px-4 py-3 text-left text-gray-600">Order Status</th>
-            <th className="px-4 py-3 text-left text-gray-600">
-              Payment Status
-            </th>
+            <th className="px-4 py-3 text-left text-gray-600">Payment</th>
             <th className="px-4 py-3 text-left text-gray-600">Actions</th>
           </tr>
         </thead>
@@ -75,25 +69,13 @@ const OrderTable: FC<OrderTableProps> = ({
               <td className="px-4 py-3 align-middle capitalize">
                 {order.customer_name?.toLowerCase() || "Not provided"}
               </td>
-              <td className="px-4 py-3 align-middle">{order._id}</td>
               <td className="px-4 py-3 align-middle">
-                {formatIsoDate(order.date)}
+                {new Date(order.date).toLocaleDateString()}
               </td>
               <td className="px-4 py-3 align-middle">
                 {order.tableId || "N/A"}
               </td>
-              <td className="px-4 py-3 align-middle">
-                {order.items?.length || 0} items
-              </td>
-              <td className="px-4 py-3 align-middle">
-                ₦{order.sub_total?.toLocaleString()}
-              </td>
-              <td className="px-4 py-3 align-middle">
-                ₦{order.tax?.toLocaleString()}
-              </td>
-              <td className="px-4 py-3 align-middle">
-                ₦{((order.sub_total || 0) + (order.tax || 0)).toLocaleString()}
-              </td>{" "}
+              <td className="px-4 py-3 align-middle">₦{order.total}</td>
               <td className="px-4 py-3 align-middle">
                 <span
                   className={`inline-block px-2 py-1 text-xs font-medium rounded capitalize ${getDisplayStatusColor(
