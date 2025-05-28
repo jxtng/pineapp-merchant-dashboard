@@ -58,7 +58,15 @@ export const usePermissionRedirect = () => {
     const availablePath = Object.keys(pathPermissionMap).find((path) =>
       hasPermission(path)
     );
-    return availablePath ? `/dashboard${availablePath}` : null;
+    if (!availablePath) return null;
+
+    // If the path is already /dashboard, return it as is
+    if (availablePath === "/dashboard") {
+      return availablePath;
+    }
+
+    // Otherwise, prepend /dashboard to the path
+    return `/dashboard${availablePath}`;
   };
 
   return {
