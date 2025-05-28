@@ -2,7 +2,7 @@
 import Image from "next/image";
 import logo from "@/src/assets/logo.svg";
 import { useRouter } from "next/navigation";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { authAtom } from "@/src/store/authAtoms";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -14,20 +14,13 @@ import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
 import NotPermittedPage from "@/src/components/NotPermittedPage";
 import { CustomSpinner } from "@/src/components/loading/customSpinner";
 
-const getCookieDomain = () => {
-  if (typeof window === "undefined") return "";
-  const isLocalhost = window.location.hostname === "localhost";
-  return isLocalhost ? "localhost" : ".pinebusinessgrow.com";
-};
-
 export default function Home() {
   const router = useRouter();
-  const auth = useAtomValue(authAtom);
   const { findFirstAvailablePath, permissions, isLoadingCurrentUser } =
     usePermissionRedirect();
   const [showNotPermitted, setShowNotPermitted] = useState(false);
 
-  console.log(permissions);
+  const [auth, setAuth] = useAtom(authAtom);
 
   const handlePosClick = () => {
     const availablePath = findFirstAvailablePath();
@@ -45,10 +38,16 @@ export default function Home() {
 
     Cookies.remove("token", {
       path: "/",
-      domain: getCookieDomain(),
+      domain: ".pinebusinessgrow.com",
     });
 
     router.push("/sign-in/");
+
+    setTimeout(() => {
+      router.refresh();
+    }, 500);
+
+    setAuth(null);
   };
 
   useEffect(() => {
