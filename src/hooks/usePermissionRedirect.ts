@@ -54,12 +54,11 @@ export const usePermissionRedirect = () => {
     const requiredPermission = pathPermissionMap[matchedPath];
     return Boolean(permissions[requiredPermission]);
   };
-
   const findFirstAvailablePath = (): string | null => {
     const availablePath = Object.keys(pathPermissionMap).find((path) =>
       hasPermission(path)
     );
-    return availablePath || null;
+    return availablePath ? `/dashboard${availablePath}` : null;
   };
 
   return {
