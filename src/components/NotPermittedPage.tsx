@@ -1,15 +1,18 @@
 import { useRouter } from "next/navigation";
+import DashBoardLayout from "@/src/components/layouts/DashBoardLayout";
 
 interface NotPermittedPageProps {
   standalone?: boolean;
   onBack?: () => void;
+  useDashboardLayout?: boolean;
 }
 
 export default function NotPermittedPage({
   standalone,
   onBack,
+  useDashboardLayout = true,
 }: NotPermittedPageProps) {
-  return (
+  const content = (
     <div className="flex flex-col items-center justify-center min-h-[60vh] p-6">
       <div className="max-w-2xl w-full py-6 bg-white rounded-lg shadow-md">
         <div className="px-8 py-6">
@@ -55,5 +58,12 @@ export default function NotPermittedPage({
         </div>
       </div>
     </div>
+  );
+
+  // Return content wrapped in dashboard layout if useDashboardLayout is true
+  return useDashboardLayout ? (
+    <DashBoardLayout>{content}</DashBoardLayout>
+  ) : (
+    content
   );
 }

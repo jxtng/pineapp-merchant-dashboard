@@ -38,9 +38,22 @@ export const usePermissionRedirect = () => {
     "/customer-service-request": "products", // Customer service request tied to products
     "/wallet-and-payment": "wallet", // Wallet and payment tied to wallet
   };
-
   const matchPath = (path: string) => {
-    const normalizedPath = path.replace(/\/$/, "").toLowerCase();
+    // Normalize by removing trailing slash and converting to lowercase
+    let normalizedPath = path.replace(/\/$/, "").toLowerCase();
+
+    // Handle /dashboard and /dashboard/ paths specifically
+    if (normalizedPath === "/dashboard" || normalizedPath === "/dashboard/") {
+      return "/dashboard";
+    }
+
+    // For other paths that start with /dashboard, remove the prefix
+    // Example: /dashboard/staff becomes /staff for permission checking
+    if (normalizedPath.startsWith("/dashboard/")) {
+      normalizedPath = normalizedPath.replace("/dashboard", "");
+    }
+
+    // Then find the matching permission path
     return (
       Object.keys(pathPermissionMap)
         .filter((basePath) => normalizedPath.startsWith(basePath.toLowerCase()))

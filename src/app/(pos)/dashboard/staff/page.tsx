@@ -13,7 +13,6 @@ export default function StaffPage() {
   if (isLoadingCurrentUser) {
     return <CustomSpinner size="lg" />;
   }
-
   if (!hasAccess) {
     return <NotPermittedPage />;
   }

@@ -44,11 +44,9 @@ export default function UnifiedDashboardLayout({
 
   if (!auth || !auth?.isAuthenticated) {
     return null;
-  }
-
-  // If user doesn't have permission for current page
+  } // If user doesn't have permission for current page
   if (!hasPermission(pathname)) {
-    return <NotPermittedPage />;
+    return <NotPermittedPage useDashboardLayout={true} />;
   }
 
   return <DashBoardLayout>{children}</DashBoardLayout>;

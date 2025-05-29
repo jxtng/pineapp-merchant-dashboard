@@ -19,6 +19,7 @@ import { FaRegUser } from "react-icons/fa";
 import { HiUsers } from "react-icons/hi2";
 import { FaChartPie, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { PiGridFourFill } from "react-icons/pi";
+import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
 
 interface Notification {
   id: string;
@@ -35,11 +36,15 @@ const Header = () => {
   const [routeName] = useAtom(routeNameAtom);
   const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const { hasPermission } = usePermissionRedirect();
+
+  // Check if user has access to notifications page
+  const canAccessNotifications = hasPermission("/notifications");
 
   const { data: notifications, isLoading: loading } = useGetAllNotification();
 
   const unreadCount: number =
-    !loading && Array.isArray(notifications)
+    canAccessNotifications && !loading && Array.isArray(notifications)
       ? notifications.filter(
           (notification: Notification) => notification.readStatus === "unread"
         ).length
@@ -89,7 +94,6 @@ const Header = () => {
       >
         <IoIosMenu className="size-7" />
       </button>
-
       <h2 className="font-bold flex items-center gap-2 text-2xl">
         <button
           type="button"
@@ -100,22 +104,25 @@ const Header = () => {
           <FaAngleLeft />
         </button>
         {currentPage}
-      </h2>
-
+      </h2>{" "}
       <div className="flex items-center gap-2 font-medium">
-        <div className="relative">
-          {unreadCount > 0 && !loading && (
-            <div className="absolute -top-0.5 -right-0.5 min-w-4 h-4 bg-primary rounded-full text-[0.5rem] text-white grid place-content-center">
-              <span className="pt-px">{unreadCount}</span>
+        {canAccessNotifications && (
+          <>
+            <div className="relative">
+              {unreadCount > 0 && !loading && (
+                <div className="absolute -top-0.5 -right-0.5 min-w-4 h-4 bg-primary rounded-full text-[0.5rem] text-white grid place-content-center">
+                  <span className="pt-px">{unreadCount}</span>
+                </div>
+              )}
+
+              <Link href="/dashboard/notifications">
+                <Image src={bell} alt="notifications" className="size-6" />
+              </Link>
             </div>
-          )}
 
-          <Link href="/dashboard/notifications">
-            <Image src={bell} alt="notifications" className="size-6" />
-          </Link>
-        </div>
-
-        <span className="text-3xl text-neutral-800 font-extralight">|</span>
+            <span className="text-3xl text-neutral-800 font-extralight">|</span>
+          </>
+        )}
 
         <div className="relative" ref={dropdownRef}>
           <div
