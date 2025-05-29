@@ -123,9 +123,8 @@ const KPIsSection: React.FC<KPIsSectionProps> = ({ validId }) => {
   if (error) {
     return <div>{error}</div>;
   }
-
   if (!kpis) {
-    return <div>No KPIs available.</div>;
+    return null;
   }
 
   return (

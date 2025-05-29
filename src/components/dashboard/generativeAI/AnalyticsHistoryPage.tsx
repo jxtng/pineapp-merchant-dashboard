@@ -8,6 +8,9 @@ import aiMessageIcon from "@/src/assets/dashboardIcons/aiMessageIcon.png";
 import noResult from "@/src/assets/dashboardIcons/aiNoResult.svg";
 import dayjs from "dayjs";
 import Empty from "@/src/components/Empty";
+import { formatData, formatIsoDate } from "@/src/utils/function";
+import DateFilterDropdown from "@/src/components/select/DateFilterDropdown";
+import { IoArrowBack } from "react-icons/io5";
 
 interface Result {
   id: string;
@@ -23,7 +26,7 @@ export const setSelectedId = (id: string) => {
 export const getSelectedId = () => storedId;
 
 const AnalyticsHistoryPage = () => {
-  const [activeTab, setActiveTab] = useState<string>("New");
+  const [activeTab, setActiveTab] = useState<string>("All AI Predictions");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [filterBy, setFilterBy] = useState<string>("All");
   const router = useRouter();
@@ -72,37 +75,51 @@ const AnalyticsHistoryPage = () => {
     : [];
   const handleViewResult = (id: string) => {
     setSelectedId(id);
-    router.push("/dashboard/generate-analytics/viewResultPage");
+    router.push(`/dashboard/generate-analytics/${id}`);
   };
-
   return (
-    <div className="flex flex-col items-center w-full min-h-screen bg-gray-100 p-6">
-      <div className="bg-white p-8 w-full">
-        <div className="flex justify-start mb-6">
+    <div className="flex flex-col items-center w-full">
+      <div className="bg-white p-8 w-full max-w-7xl mx-auto rounded-lg shadow-sm">
+        <div className="flex items-center mb-6">
           <button
-            onClick={() => setActiveTab("New")}
-            className={`py-2 px-6 rounded-l-md ${
-              activeTab === "New"
-                ? "text-primary border-b border-primary rounded-md"
-                : "text-neutral-800"
-            }`}
+            type="button"
+            onClick={() => router.push("/dashboard/generate-analytics")}
+            className="flex items-center text-primary hover:text-green-700 transition-colors mr-4"
           >
-            New
+            <IoArrowBack className="mr-1" size={20} />
+            <span className="font-medium">Back</span>
           </button>
+        </div>
+        <h1 className="text-2xl font-semibold text-neutral-800 mb-6 font-manrope">
+          AI Analytics Predictions
+        </h1>
+        <div className="flex justify-start mb-6 border-b">
           <button
+            type="button"
             onClick={() => setActiveTab("All AI Predictions")}
-            className={`py-2 px-6 rounded-r-md ${
+            className={`py-3 px-8 ${
               activeTab === "All AI Predictions"
-                ? "text-primary border-b border-primary rounded-md"
-                : "text-neutral-800"
+                ? "text-primary border-b-2 border-primary font-medium"
+                : "text-neutral-600 hover:text-neutral-800"
             }`}
           >
             All AI Predictions
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("New")}
+            className={`py-3 px-8 ${
+              activeTab === "New"
+                ? "text-primary border-b-2 border-primary font-medium"
+                : "text-neutral-600 hover:text-neutral-800"
+            }`}
+          >
+            New Today
+          </button>
         </div>
-        <div className="flex items-center mb-6 space-x-4">
-          <div className="flex flex-grow items-center h-[52px] border border-[#008B4D3D] bg-green-50/50 rounded-md px-4 py-2">
-            <FiSearch className="text-gray-500 mr-2" />
+        <div className="flex flex-col md:flex-row items-center gap-4 mb-6">
+          <div className="flex flex-grow items-center h-[52px] border border-[#008B4D3D] bg-green-50/50 rounded-[10px] px-4 py-2 w-full">
+            <FiSearch className="text-gray-500 mr-2 text-lg" />
             <input
               type="text"
               placeholder="Search by ID..."
@@ -112,69 +129,63 @@ const AnalyticsHistoryPage = () => {
             />
           </div>
           {activeTab !== "New" && (
-            <div className="relative flex flex-between">
-              <select
-                title="Filter Results"
-                value={filterBy}
-                onChange={(e) => setFilterBy(e.target.value)}
-                className="flex items-center text-primary border border-primary h-[52px] w-[240px] rounded-md bg-white px-4 py-2 hover:bg-gray-200 transition duration-300"
-              >
-                <option value="All">All</option>
-                <option value="Today">Today</option>
-                <option value="Week">Last 7 Days</option>
-                <option value="Month">Last 30 Days</option>
-              </select>
-            </div>
+            <DateFilterDropdown
+              value={filterBy}
+              onSelect={setFilterBy}
+              placeholder="Filter by date"
+              className="flex-shrink-0 w-full md:w-auto"
+            />
           )}
         </div>
-
         {isResultsLoading && (
           <div className="text-center text-gray-500">Loading results...</div>
-        )}
-
+        )}{" "}
         <div className="overflow-x-auto">
-          <div className="space-y-4">
+          <div>
             {!isResultsLoading && filteredResults?.length === 0 ? (
               activeTab === "New" ? (
-                <Empty
-                  title="No Recent AI Predictions"
-                  description="No AI predictions from today. Check All AI Predictions to view your history."
-                />
+                <div className="bg-white p-8 rounded-lg shadow-sm text-center my-8">
+                  <Empty
+                    title="No Recent AI Predictions"
+                    description="No AI predictions from today. Check All AI Predictions to view your history."
+                  />
+                </div>
               ) : (
-                <Empty
-                  title="No AI Prediction Results Found"
-                  description="It seems there are no AI prediction results available at the moment. Start a new analysis to generate predictions."
-                />
+                <div className="bg-white p-8 rounded-lg shadow-sm text-center my-8">
+                  <Empty
+                    title="No AI Prediction Results Found"
+                    description="It seems there are no AI prediction results available at the moment. Start a new analysis to generate predictions."
+                  />
+                </div>
               )
             ) : (
               filteredResults.map((result: Result, index: number) => (
                 <div
                   key={result.id}
-                  className={`flex items-center p-4 h-[91px] border-b border-[#5E5E5E] ${
-                    index % 2 === 0 ? "bg-white" : "bg-gray-100"
-                  } hover:bg-gray-200 transition-colors`}
+                  className={`flex flex-col sm:flex-row items-center p-4 sm:h-[91px] border border-gray-200 rounded-lg mb-4 ${
+                    index % 2 === 0 ? "bg-white" : "bg-gray-50"
+                  } hover:bg-gray-100 transition-colors shadow-sm`}
                 >
-                  <div className="flex-shrink-0 text-primary text-2xl bg-[#F99C321A] pt-[13px] pb-[13px] pr-[27px] pl-[27px] rounded-[5px]">
+                  <div className="flex-shrink-0 text-primary text-2xl bg-[#F99C321A] p-3 rounded-full mb-3 sm:mb-0">
                     <Image
                       src={aiMessageIcon}
                       alt="AI Message Icon"
-                      width={24}
-                      height={24}
+                      width={28}
+                      height={28}
                     />
                   </div>
-                  <div className="flex flex-col ml-4 flex-grow">
-                    <span className="font-semibold text-neutral-800 text-[16px] sm:text-sm">
+                  <div className="flex flex-col sm:ml-4 flex-grow text-center sm:text-left mb-3 sm:mb-0">
+                    <span className="font-semibold text-neutral-800 text-[16px]">
                       {result.id}
                     </span>
-                    <span className="text-neutral-800 text-[16px] font-light">
-                      Created At:{" "}
-                      {dayjs(result.createdAt).format("DD MMM YYYY")}
+                    <span className="text-neutral-600 text-sm">
+                      Created: {formatIsoDate(result.createdAt.toISOString())}
                     </span>
                   </div>
                   <div>
                     <button
                       onClick={() => handleViewResult(result.id)}
-                      className="border border-primary text-primary h-[52.18px] pr-[22.14px] pl-[22.14px] font-semibold py-2 px-6 rounded-md hover:bg-primary hover:text-white transition duration-300"
+                      className="border border-primary text-primary h-[52px] px-6 font-medium py-2 rounded-[10px] hover:bg-primary hover:text-white transition duration-300 w-full sm:w-auto"
                     >
                       View Result
                     </button>

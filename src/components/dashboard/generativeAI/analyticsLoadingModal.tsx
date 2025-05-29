@@ -6,15 +6,15 @@ import Image from "next/image";
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
-  iconPath: string; 
+  iconPath: string;
 }
 
 const Modal: FC<ModalProps> = ({ isOpen, onClose, iconPath }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-md p-6 w-150 text-center relative">
+    <div className="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 backdrop-blur-sm">
+      <div className="bg-white rounded-lg shadow-md p-6 sm:p-10 text-center relative">
         <button
           className="absolute top-2 right-2 text-gray-500 hover:text-gray-800"
           onClick={onClose}
@@ -28,10 +28,12 @@ const Modal: FC<ModalProps> = ({ isOpen, onClose, iconPath }) => {
           height={128}
           className="mx-auto mb-4"
         />
-        <h3 className="text-lg font-semibold text-gray-800 mb-2">
+        <h3 className="text-2xl font-semibold text-gray-800 mb-2">
           Analyzing data and generating insights...
         </h3>
-        <p className="text-sm text-gray-600">This may take up to 1-2 minutes.</p>
+        <p className="text-sm text-gray-600">
+          This may take up to 1-2 minutes.
+        </p>
         <p className="text-sm text-gray-600 mt-2">
           AI uses predictive modeling to identify growth opportunities.
         </p>

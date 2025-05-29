@@ -58,7 +58,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
           ? "bg-red-500 text-white hover:enabled:bg-red-700 border-none"
           : "bg-primary-light text-white hover:enabled:bg-primary border-none",
         disabled ? "opacity-70 cursor-not-allowed" : "",
-        rounded ? "rounded-full" : "rounded-lg",
+        rounded ? "rounded-full" : "rounded-[10px]",
         "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center gap-2 text-center",
         padding ?? "px-10",
         "transition-all py-2.5",

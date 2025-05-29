@@ -19,7 +19,7 @@ function useAiAnalyticsQueries() {
         const response = await api.get(
           APIEndpoints.analytics.GET_AI_ANALYTICS(analysis_id)
         );
-        console.log("GET_AI_ANALYTICS Response:", response.data);
+        
         return response.data;
       }
       return null;
@@ -33,7 +33,7 @@ function useAiAnalyticsQueries() {
       const response = await api.get(
         APIEndpoints.analytics.GET_ALL_AI_ANALYTICS
       );
-      console.log("All AI Analytics Response:", response.data);
+
       return response.data;
     },
     enabled: !!auth?.isAuthenticated && !analysis_id,
