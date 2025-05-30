@@ -79,6 +79,7 @@ const EditRoomDetails = ({
       _id: data?._id,
       ...values,
       price: parseFloat(values.price),
+      size: parseFloat(values.size),
       capacity: parseInt(values.capacity, 10),
     });
   };
