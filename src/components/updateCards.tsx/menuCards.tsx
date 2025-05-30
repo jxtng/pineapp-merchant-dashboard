@@ -29,7 +29,12 @@ const menuCardValidationSchema = Yup.object().shape({
     .integer("Stock must be a whole number"),
   price: Yup.number()
     .required("Price per unit is required")
-    .positive("Price must be positive"),
+    .positive("Price must be positive")
+    .typeError("Price must be a number"),
+  cost_price: Yup.number()
+    .nullable()
+    .transform((value) => (isNaN(value) ? null : value))
+    .typeError("Cost price must be a number"),
   category: Yup.array().min(1, "Product category is required"),
   sub_category: Yup.array().nullable(),
 });
@@ -90,9 +95,11 @@ export const MenuCard = ({
     formik.setFieldValue("image", base64String);
   };
   const handleSubmit = (values: any) => {
-    // Prepare the payload with category and subcategory
     const submissionValues = {
       ...values,
+      price: Number(values.price),
+      cost_price: Number(values.cost_price),
+      inventory: Number(values.inventory),
       category: values?.category?.map((item: any) => item?._id ?? item),
       sub_category: values?.sub_category?.filter(Boolean) || [],
     };
