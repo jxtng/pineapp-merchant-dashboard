@@ -181,13 +181,13 @@ const AddReservation = ({
       checkin_time,
       checkout_date,
       checkout_time,
+      expected_number_of_guests,
       ...rest
     } = formik.values;
 
     const newData = {
       ...rest,
-      expected_number_of_guests: formik.values
-        .expected_number_of_guests as unknown as number,
+      expected_number_of_guests: Number(expected_number_of_guests),
       start_time: `${checkin_date}T${checkin_time}`,
       end_time: `${checkout_date}T${checkout_time}`,
       payment_method: paymentMethod,
