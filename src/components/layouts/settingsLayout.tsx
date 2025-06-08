@@ -23,24 +23,17 @@ function SettingsLayout({
           <button
             type="button"
             className={`font-medium items-center whitespace-nowrap flex gap-2 text-sm rounded-lg border-primary px-4 py-2 border ${
-              settingsOption === setting.name && "bg-primary  text-white"
+              settingsOption === setting.id && "bg-primary  text-white"
             }`}
             key={index}
             onClick={() =>
-              setting.name === "Logout"
+              setting.id === "logout"
                 ? setIsOpen(true)
-                : setSettingsOption(setting.name)
+                : setSettingsOption(setting.id)
             }
           >
-            <Image
-              alt="icon"
-              src={
-                settingsOption === setting.name
-                  ? setting.activeicon
-                  : setting.icon
-              }
-            />
-            {setting.name}
+            <setting.icon className="text-xl" />
+            {setting.label}
           </button>
         ))}
       </div>

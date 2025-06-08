@@ -24,6 +24,7 @@ export default function Home() {
 
   const handlePosClick = () => {
     const availablePath = findFirstAvailablePath();
+    console.log(availablePath);
     if (availablePath) {
       router.push(availablePath);
     } else {
@@ -62,10 +63,12 @@ export default function Home() {
     return <CustomSpinner size="lg" />;
   }
 
-  if (showNotPermitted)
+  if (showNotPermitted) {
+    console.log("Not permitted");
     return (
       <NotPermittedPage standalone onBack={() => setShowNotPermitted(false)} />
     );
+  }
 
   const isStaging =
     typeof window !== "undefined" && window.location.href.includes("staging");

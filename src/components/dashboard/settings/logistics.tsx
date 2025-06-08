@@ -106,20 +106,10 @@ export default function Logistics(): JSX.Element {
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [unsubscribingId, setUnsubscribingId] = useState<string | null>(null);
 
   // API Hooks
   const { data: logisticsData, isPending: isLogisticsLoading } =
     useGetLogistics();
-  const { data: merchantDetails } = useGetMerchantDetails();
-  const merchantId = merchantDetails?.merchant._id;
-
-  const {
-    data: subscribedLogisticsData,
-    isPending: isSubscribedLogisticsLoading,
-  } = useFetchSubscribedLogistics(merchantId);
-
-  const { mutate: unsubscribeFromLogistics } = useUnsubscribeLogistics();
 
   // Filter logistics companies based on search query
   const filteredLogisticsCompanies = logisticsData?.logistics?.filter(
@@ -131,21 +121,6 @@ export default function Logistics(): JSX.Element {
     setSidebarChildren(<LogisticsSignupCard companyDetails={company} />);
     setSidebarTitle("Logistics Signup Details");
     setIsSidebarOpen(!isSidebarOpen);
-  };
-
-  const handleUnsubscribe = (logisticsId: string) => {
-    setUnsubscribingId(logisticsId);
-    unsubscribeFromLogistics(
-      {
-        merchantId,
-        logisticsId,
-      },
-      {
-        onSettled: () => {
-          setUnsubscribingId(null);
-        },
-      }
-    );
   };
 
   const handleSearchChange = (e: {
@@ -182,25 +157,6 @@ export default function Logistics(): JSX.Element {
     ));
   };
 
-  const renderSubscribedLogistics = () => {
-    if (isSubscribedLogisticsLoading) return <Spinner />;
-
-    if (isEmpty(subscribedLogisticsData?.companies)) return <Empty />;
-
-    return (
-      <div className="w-full flex flex-col items-center space-y-6">
-        {subscribedLogisticsData?.companies.map((company: LogisticsCompany) => (
-          <SubscribedLogisticsCard
-            key={company._id}
-            company={company}
-            onUnsubscribe={handleUnsubscribe}
-            isUnsubscribing={unsubscribingId === company._id}
-          />
-        ))}
-      </div>
-    );
-  };
-
   return (
     <div className="w-full flex-col">
       {/* Header and Search Section */}
@@ -235,20 +191,66 @@ export default function Logistics(): JSX.Element {
         </div>
       </div>
 
-      {/* Subscribed Logistics Section */}
-      <div className="bg-[#008B4D0A] rounded-2xl p-6 mt-10 shadow-[0px_24px_32px_0px_rgba(0,0,0,0.14)]">
-        <div className="mt-10 flex flex-col items-center w-full">
-          <p className="text-center text-2xl font-semibold text-[#333] mb-6">
-            Subscribed Logistics
-          </p>
-          <div className="w-full flex flex-col items-center space-y-6">
-            {renderSubscribedLogistics()}
-          </div>
-        </div>
-      </div>
-
       {/* Sidebar Component */}
       <SidebarOptions title={sidebarTitle}>{sidebarChildren}</SidebarOptions>
+    </div>
+  );
+}
+
+export function SubscribedLogistics() {
+  const [unsubscribingId, setUnsubscribingId] = useState<string | null>(null);
+  const { data: merchantDetails } = useGetMerchantDetails();
+  const merchantId = merchantDetails?.merchant._id;
+
+  const {
+    data: subscribedLogisticsData,
+    isPending: isSubscribedLogisticsLoading,
+  } = useFetchSubscribedLogistics(merchantId);
+
+  const { mutate: unsubscribeFromLogistics } = useUnsubscribeLogistics();
+
+  const handleUnsubscribe = (logisticsId: string) => {
+    setUnsubscribingId(logisticsId);
+    unsubscribeFromLogistics(
+      {
+        merchantId,
+        logisticsId,
+      },
+      {
+        onSettled: () => {
+          setUnsubscribingId(null);
+        },
+      }
+    );
+  };
+
+  return (
+    <div className="bg-[#008B4D0A] rounded-2xl p-6 mx-auto shadow-[0px_24px_32px_0px_rgba(0,0,0,0.14)]">
+      <div className="mt-10 flex flex-col items-center w-full">
+        <p className="text-center text-2xl font-semibold text-[#333] mb-6">
+          Subscribed Logistics
+        </p>
+        <div className="w-full flex flex-col items-center space-y-6">
+          {isSubscribedLogisticsLoading ? (
+            <Spinner />
+          ) : isEmpty(subscribedLogisticsData?.companies) ? (
+            <Empty />
+          ) : (
+            <div className="w-full flex flex-col items-center space-y-6">
+              {subscribedLogisticsData?.companies.map(
+                (company: LogisticsCompany) => (
+                  <SubscribedLogisticsCard
+                    key={company._id}
+                    company={company}
+                    onUnsubscribe={handleUnsubscribe}
+                    isUnsubscribing={unsubscribingId === company._id}
+                  />
+                )
+              )}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
