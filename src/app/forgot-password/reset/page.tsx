@@ -4,74 +4,100 @@ import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import AuthLayout from "@/src/components/layouts/authLayout";
 import Spinner from "@/src/components/spinner";
-import useAuth from "@/src/hooks/auth/useAuth";
 import Link from "next/link";
 import { FaCheck } from "react-icons/fa6";
 import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
+import OTPInput from "react-otp-input";
+import { useFormik } from "formik";
+import { resetPasswordSchema } from "@/src/utils/schemas";
+import useAuthQueries from "@/src/hooks/auth/useAuthQueries";
+import { useSearchParams } from "next/navigation";
 
 const MerchantNewPasswordPage = () => {
-  const { resetForm, resetMutation } = useAuth();
+  const { resetPasswordMutation } = useAuthQueries();
+  const searchParams = useSearchParams();
   const [showModal, setShowModal] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    resetForm.handleSubmit(e);
-    setShowModal(true);
-  };
+  const form = useFormik({
+    initialValues: {
+      otp: "",
+      new_password: "",
+      confirm_password: "",
+      identifier: searchParams.get("identifier") ?? "",
+    },
+    validationSchema: resetPasswordSchema,
+    async onSubmit(values) {
+      await resetPasswordMutation.mutateAsync(values);
+      setShowModal(true);
+    },
+  });
 
   return (
     <AuthLayout title="Change Password">
       <form
-        onSubmit={handleSubmit}
+        onSubmit={form.handleSubmit}
         className="flex-col flex gap-6 mb-6 text-white"
       >
         <div>
+          <label className="font-medium text-base text-neutral-800 mb-2">
+            OTP
+          </label>
+          <div className="flex gap-2">
+            <OTPInput
+              onChange={(otp) => form.setFieldValue("otp", otp)}
+              value={form.values.otp}
+              inputStyle="!w-[2.6875rem] mx-auto h-[3rem] border border-dark-gray rounded text-2xl text-neutral-800"
+              numInputs={6}
+              renderSeparator={<span className="w-2 inline-block"></span>}
+              renderInput={(props) => <input {...props} />}
+            />
+          </div>
+        </div>
+        <div>
           <PrimaryInput
-            name="password"
+            name="new_password"
             variant="plain"
             size="lg"
             type="password"
             label="New Password"
-            value={resetForm.values.password}
-            onChange={resetForm.handleChange}
-            onBlur={resetForm.handleBlur}
+            value={form.values.new_password}
+            onChange={form.handleChange}
+            onBlur={form.handleBlur}
             error={
-              resetForm.touched.password && !!resetForm.errors.password
-                ? resetForm.errors.password
+              form.touched.new_password && !!form.errors.new_password
+                ? form.errors.new_password
                 : ""
             }
           />
-          <PasswordRequirements password={resetForm.values.password} />
+          <PasswordRequirements password={form.values.new_password} />
         </div>
 
         <PrimaryInput
-          name="confirmPassword"
+          name="confirm_password"
           variant="plain"
           size="lg"
           type="password"
           label="Confirm Password"
-          value={resetForm.values.confirmPassword}
-          onChange={resetForm.handleChange}
-          onBlur={resetForm.handleBlur}
+          value={form.values.confirm_password}
+          onChange={form.handleChange}
+          onBlur={form.handleBlur}
           error={
-            resetForm.touched.confirmPassword &&
-            !!resetForm.errors.confirmPassword
-              ? resetForm.errors.confirmPassword
+            form.touched.confirm_password && !!form.errors.confirm_password
+              ? form.errors.confirm_password
               : ""
           }
         />
 
         <PrimaryButton
           disabled={
-            !resetForm.values.password ||
-            !resetForm.values.confirmPassword ||
-            resetForm.isSubmitting
+            !form.values.new_password ||
+            !form.values.confirm_password ||
+            form.isSubmitting
           }
           variant="green"
           size="sm"
           type="submit"
         >
-          {resetMutation.isPending ? <Spinner /> : "Submit"}
+          {form.isSubmitting ? <Spinner /> : "Submit"}
         </PrimaryButton>
       </form>
 
@@ -88,7 +114,7 @@ const MerchantNewPasswordPage = () => {
               You can now login with your new password
             </p>
             <div className="w-full max-w-sm mx-auto">
-              <Link href="/login">
+              <Link href="/sign-in">
                 <PrimaryButton variant="green" size="sm">
                   Proceed to Login
                 </PrimaryButton>

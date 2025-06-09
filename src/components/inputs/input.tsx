@@ -109,7 +109,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
           onBlur={() => setIsFocused(false)}
         >
           {suffix && (
-            <span className="grid place-items-center text-base font-light leading-5 text-primary-neutral-800 mr-[1.3125rem]">
+            <span className="grid place-items-center text-base font-light leading-5 text-neutral-800 mr-[1.3125rem]">
               {suffix}
             </span>
           )}
@@ -117,9 +117,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
           {flag && (
             <span
               className={`inline-flex items-center text-base font-medium leading-5 ${
-                isFocused || value
-                  ? "text-primary-neutral-800"
-                  : "text-gray-500"
+                isFocused || value ? "text-neutral-800" : "text-gray-500"
               } gap-2 px-2 pr-6`}
             >
               <Image
@@ -137,7 +135,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
               id={name}
               placeholder={placeholder}
               value={value}
-              className="bg-transparent w-full h-auto outline-none text-primary-neutral-800"
+              className="bg-transparent w-full h-auto outline-none text-neutral-800"
               {...props}
             />
           ) : type === "select" && options ? (
@@ -172,7 +170,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
               placeholder={placeholder}
               value={value}
               onChange={handleNumberInput}
-              className="bg-transparent w-full h-auto outline-none text-primary-neutral-800"
+              className="bg-transparent w-full h-auto outline-none text-neutral-800"
               {...props}
             />
           ) : (
@@ -183,7 +181,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
               id={name}
               placeholder={placeholder}
               value={value}
-              className="bg-transparent w-full h-auto outline-none text-primary-neutral-800"
+              className="bg-transparent w-full h-auto outline-none text-neutral-800"
               {...props}
             />
           )}

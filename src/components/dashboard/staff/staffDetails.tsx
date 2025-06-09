@@ -61,7 +61,7 @@ const StaffDetails = () => {
                   />
                 ) : (
                   <div className="size-full bg-white border-primary/80 grid place-items-center">
-                    <span className="text-primary-neutral-800 text-4xl md:text-6xl">
+                    <span className="text-neutral-800 text-4xl md:text-6xl">
                       {data?.staff?.name
                         ?.split(" ")
                         .map((name: any[]) => name[0])

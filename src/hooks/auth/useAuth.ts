@@ -1,10 +1,4 @@
-import {
-  forgotPasswordFormSchema,
-  forgotPasswordPhoneFormSchema,
-  loginFormSchema,
-  registerFormSchema,
-  resetFormSchema,
-} from "@/src/utils/schemas";
+import { loginFormSchema, registerFormSchema } from "@/src/utils/schemas";
 import {
   formValidationSchema1,
   formValidationSchema2,
@@ -30,11 +24,9 @@ const useAuth = () => {
   const [onboardingStep, setOnboardingStep] = useState(1);
   const {
     registerMutation,
-    forgotPasswordMutation,
     loginMutation,
     verifyMutation,
     onBoardingMutation,
-    resetMutation,
     requestOTPMutation,
   } = useAuthQueries();
 
@@ -56,20 +48,6 @@ const useAuth = () => {
       setPhoneNumber(values.phone_number);
       setEmail(values.email);
       await registerMutation.mutateAsync(values);
-    },
-  });
-
-  /**
-   * Reset  functions
-   */
-  const resetForm = useFormik({
-    initialValues: {
-      password: "",
-      confirmPassword: "",
-    },
-    validationSchema: resetFormSchema,
-    onSubmit: async (values) => {
-      await resetMutation.mutateAsync({ ...values, token: OTP });
     },
   });
 
@@ -122,26 +100,6 @@ const useAuth = () => {
   /**
    * Registeration functions
    */
-  const forgotPasswordForm = useFormik({
-    initialValues: {
-      email: "",
-    },
-    validationSchema: forgotPasswordFormSchema,
-    onSubmit: async (values) => {
-      setEmail(values.email);
-      await forgotPasswordMutation.mutateAsync(values.email);
-    },
-  });
-
-  const forgotPasswordPhoneForm = useFormik({
-    initialValues: {
-      phone_number: "",
-    },
-    validationSchema: forgotPasswordPhoneFormSchema,
-    onSubmit: async (values) => {
-      await forgotPasswordMutation.mutateAsync(values.phone_number);
-    },
-  });
 
   const onboardingForm1 = useFormik({
     initialValues: {
@@ -210,12 +168,7 @@ const useAuth = () => {
     onBoardingMutation,
     onboardingForm1,
     onboardingForm2,
-    forgotPasswordForm,
-    forgotPasswordPhoneForm,
-    forgotPasswordMutation,
     verifyMutation,
-    resetForm,
-    resetMutation,
     businessName,
     setBusinessName,
     requestOTPMutation,
