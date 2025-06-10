@@ -9,9 +9,17 @@ import { FaInfoCircle } from "react-icons/fa";
 
 type Props = { merchantCategoryOptions: { label: string; value: string }[] };
 
-const InfoTooltip = ({ message }: { message: string }) => (
-  <div className="group relative inline-block ml-2">
+const InfoTooltip = ({
+  message,
+  children = (
     <FaInfoCircle className="text-gray-500 hover:text-gray-700 cursor-pointer" />
+  ),
+}: {
+  message: string;
+  children: React.ReactNode;
+}) => (
+  <div className="group relative inline-block">
+    {children}
     <div className="absolute z-10 invisible group-hover:visible bg-gray-800 text-white text-sm rounded p-2 bottom-full mb-1 w-64">
       {message}
     </div>
@@ -114,8 +122,8 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   return (
     <div className="my-8">
       <p className="text-center mb-10 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-medium max-w-3xl mx-auto">
-        To ensure a smooth onboarding experience and avoid any penalties, please
-        complete the entire onboarding process once you start.
+        To ensure a smooth onboarding experience, please complete the entire
+        onboarding process once you start.
       </p>
       <div className="grid lg:grid-cols-2 gap-4">
         <div className="w-full h-full flex-col flex">
@@ -125,10 +133,12 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
               type="text"
               value={values.cac}
               label={
-                <div className="flex items-center gap-1">
-                  CAC Number
-                  <InfoTooltip message="Business registration number from CAC. Required but can be provided later if unavailable." />
-                </div>
+                <InfoTooltip message="Business registration number from CAC. Required but can be provided later if unavailable.">
+                  <div className="flex items-center gap-1">
+                    CAC Number
+                    <FaInfoCircle className="text-gray-500 hover:text-gray-700 cursor-pointer" />
+                  </div>
+                </InfoTooltip>
               }
               placeholder="Enter CAC Number"
               name="cac"
@@ -149,10 +159,12 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
               type="text/number"
               value={values.tin}
               label={
-                <div className="flex items-center gap-1">
-                  TIN
-                  <InfoTooltip message="Tax Identification Number - required for tax compliance. Can be provided later if unavailable." />
-                </div>
+                <InfoTooltip message="Tax Identification Number - required for tax compliance. Can be provided later if unavailable.">
+                  <div className="flex items-center gap-1">
+                    Tax Identification Number (TIN)
+                    <FaInfoCircle className="text-gray-500 hover:text-gray-700 cursor-pointer" />
+                  </div>
+                </InfoTooltip>
               }
               placeholder="Enter Tax Identification Number"
               name="tin"
@@ -173,10 +185,12 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
               type="text"
               value={values.esbn}
               label={
-                <div className="flex items-center gap-1">
-                  ESBN
-                  <InfoTooltip message="Electronic Serial Batch Number - optional identifier for batch tracking." />
-                </div>
+                <InfoTooltip message="Electronic Serial Batch Number - optional identifier for batch tracking.">
+                  <div className="flex items-center gap-1">
+                    ESBN
+                    <FaInfoCircle className="text-gray-500 hover:text-gray-700 cursor-pointer" />
+                  </div>
+                </InfoTooltip>
               }
               placeholder="Enter ESBN (Optional)"
               name="esbn"
@@ -320,7 +334,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
             placeholder="Select Category of Tax Identification Number (TIN)"
             options={[
               { label: "Individual TIN", value: "Individual TIN" },
-              { label: "Co-Operate TIN", value: "Co-Operate TIN" },
+              { label: "Corporate TIN", value: "Corporate TIN" },
             ]}
             name="tin_category"
             onChange={handleChange}

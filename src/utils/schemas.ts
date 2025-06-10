@@ -1,12 +1,13 @@
 import * as Yup from "yup";
 
+export const phoneNumberSchema = Yup.string()
+  .matches(/^[0-9]+$/, "Must be only digits")
+  .min(10, "Must be 10 or 11 digits")
+  .max(11, "Must should not exceed 11 digits")
+  .transform((val) => (val.length === 10 ? "0" + val : val));
+
 export const registerFormSchema = Yup.object().shape({
-  phone_number: Yup.string()
-    .required()
-    .matches(/^[0-9]+$/, "Must be only digits")
-    .min(11, "Must be exactly 11 digits")
-    .max(11, "Must be exactly 11 digits")
-    .required("Phone Number is required"),
+  phone_number: phoneNumberSchema.required("Phone Number is required"),
   password: Yup.string()
     .required("Password is required")
     .matches(
@@ -22,15 +23,21 @@ export const registerFormSchema = Yup.object().shape({
   businessCategory: Yup.string().required("Business category is required"),
 });
 
-export const resetFormSchema = Yup.object().shape({
-  password: Yup.string()
+export const resetPasswordSchema = Yup.object().shape({
+  otp: Yup.string()
+    .matches(/\d{6}/, "OTP must be a 6 digit input")
+    .required("OTP is required"),
+  identifier: Yup.string().required(
+    "User email or phone_number missing. Fill out forgot passowrd form before resetting password"
+  ),
+  new_password: Yup.string()
     .required("Password is required")
     .matches(
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_#])[A-Za-z\d@$!%*?&_#]{8,64}$/,
       "Password requirements not met."
     ),
-  confirmPassword: Yup.string()
-    .oneOf([Yup.ref("password")], "Passwords must match")
+  confirm_password: Yup.string()
+    .oneOf([Yup.ref("new_password")], "Passwords must match")
     .required("Please confirm your password"),
 });
 

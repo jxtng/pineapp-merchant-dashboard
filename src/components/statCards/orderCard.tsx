@@ -12,7 +12,7 @@ import {
 } from "@/src/utils/function";
 import { useAtomValue, useSetAtom } from "jotai";
 import Image from "next/image";
-import { useState } from "react";
+import React, { useState } from "react";
 import { FaPen } from "react-icons/fa";
 import ActionsStatusModal from "../modals/ActionStatusModal";
 import DeleteModal from "../modals/DeleteModal";
@@ -34,34 +34,14 @@ import {
   getDisplayStatusColor,
   getDisplayStatusLabel,
 } from "@/src/utils/orderStatusMapper";
+import Select from "../select/select";
+import { Order } from "@/src/api/types";
 
-type OrderItems = {
-  item: string;
-  qty: number;
-  price: string;
-};
-
-type OrderCardProps = {
-  onSidebarOpen: any;
-  status: string;
-  customer_name: string;
-  items: OrderItems[];
-  order_id: string;
-  sub_total: string;
-  tax: string;
-  key: number;
+const OrderCard: React.FC<{
+  order: Order;
+  onSidebarOpen: Function;
   number: number;
-  date: string;
-  payment_status: string;
-  customer_notes?: string;
-  internal_notes?: string;
-  is_takeout?: boolean;
-  is_3rd_party_delivery?: boolean;
-  service_fee: string;
-  total: string;
-};
-
-const OrderCard = (props: OrderCardProps) => {
+}> = ({ number, order, onSidebarOpen }) => {
   const { deleteOrder } = useOrderQueries();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
@@ -74,12 +54,12 @@ const OrderCard = (props: OrderCardProps) => {
   };
 
   const confirmPayment = () => {
-    const total = parseFloat(props.sub_total) + parseFloat(props.tax);
+    const total = order.sub_total + order.tax;
     payment.mutate(
       {
         amount: total,
         type: "ORDER",
-        order_id: props.order_id,
+        order_id: order._id,
       },
       {
         onSuccess: (response) => {
@@ -108,24 +88,18 @@ const OrderCard = (props: OrderCardProps) => {
   return (
     <div className="p-4 w-full max-w-[381px] h-full font-manrope bg-primary/[4%] border border-primary rounded-lg flex flex-col justify-between gap-4">
       <CardHeader
-        number={props.number}
-        name={props.customer_name}
-        status={props.status}
-        order_id={props.order_id}
-        date={props.date}
+        number={number}
+        name={order.customer_name}
+        status={order.status}
+        order_id={order._id}
+        date={order.date}
       />
-      <CardTable
-        items={props.items}
-        sub_total={props.sub_total}
-        tax={props.tax}
-        total={props.total}
-        service_fee={props.service_fee}
-      />
+      <CardTable {...order} />
 
-      {(props.customer_notes ||
-        props.internal_notes ||
-        props.is_takeout ||
-        props.is_3rd_party_delivery) && (
+      {(order.customer_notes ||
+        order.internal_notes ||
+        order.is_takeout ||
+        order.is_3rd_party_delivery) && (
         <button
           type="button"
           onClick={() => setShowInstructions(true)}
@@ -147,19 +121,19 @@ const OrderCard = (props: OrderCardProps) => {
         </button>
         <PrimaryButton
           disabled={
-            props.payment_status === "COMPLETED" || props.status === "CANCELED"
+            order.payment_status === "COMPLETED" || order.status === "CANCELED"
           }
           onClick={handlePayment}
           type="button"
           variant={
-            props.payment_status === "COMPLETED" || props.status === "CANCELED"
+            order.payment_status === "COMPLETED" || order.status === "CANCELED"
               ? "transparent"
               : "mid-green"
           }
         >
-          {props.payment_status === "COMPLETED"
+          {order.payment_status === "COMPLETED"
             ? "Payment Confirmed"
-            : props.status === "CANCELED"
+            : order.status === "CANCELED"
             ? "Order Cancelled"
             : "Make Payment"}
         </PrimaryButton>
@@ -173,9 +147,9 @@ const OrderCard = (props: OrderCardProps) => {
         <DeleteModal
           isOpen={isDeleteModalOpen}
           setIsOpen={setIsDeleteModalOpen}
-          selected={{ name: `Order #${props.order_id}` }}
+          selected={{ name: `Order #${order._id}` }}
           handleClose={() => setIsDeleteModalOpen(false)}
-          handleDelete={() => deleteOrder.mutate(props.order_id)}
+          handleDelete={() => deleteOrder.mutate(order._id)}
           isLoading={deleteOrder.isPending}
         />
       </Modal>
@@ -187,35 +161,35 @@ const OrderCard = (props: OrderCardProps) => {
       >
         <h3 className="text-lg font-semibold mb-4">Order Instructions</h3>
         <div className="space-y-4">
-          {props.is_takeout && (
+          {order.is_takeout && (
             <div className="flex items-center gap-2 text-primary">
               <FaTruckMoving size={16} />
               <span className="text-sm font-medium">Takeout Order</span>
             </div>
           )}
-          {props.is_3rd_party_delivery && (
+          {order.is_3rd_party_delivery && (
             <div className="flex items-center gap-2 text-primary">
               <TbTruckDelivery className="text-lg" />
               <span className="text-sm font-medium">3rd Party Delivery</span>
             </div>
           )}
-          {props.customer_notes && (
+          {order.customer_notes && (
             <div>
               <h4 className="text-sm font-medium text-gray-600 mb-1">
                 Customer Notes
               </h4>
               <p className="text-sm text-gray-700 bg-gray-50 p-3 rounded">
-                {props.customer_notes}
+                {order.customer_notes}
               </p>
             </div>
           )}
-          {props.internal_notes && (
+          {order.internal_notes && (
             <div>
               <h4 className="text-sm font-medium text-gray-600 mb-1">
                 Internal Notes
               </h4>
               <p className="text-sm text-gray-700 bg-gray-50 p-3 rounded">
-                {props.internal_notes}
+                {order.internal_notes}
               </p>
             </div>
           )}
@@ -234,7 +208,7 @@ const OrderCard = (props: OrderCardProps) => {
         isOpen={showPaymentConfirm}
         onClose={() => setShowPaymentConfirm(false)}
         onConfirm={confirmPayment}
-        amount={parseFloat(props.sub_total) + parseFloat(props.tax)}
+        amount={order.sub_total + order.tax}
         loading={payment.isPending}
       />
     </div>
@@ -301,18 +275,12 @@ const CardHeader: React.FC<{
   );
 };
 
-const CardTable: React.FC<{
-  items?: any[];
-  tax: string;
-  sub_total: string;
-  total: string;
-  service_fee: string;
-}> = ({ items, tax, sub_total, total, service_fee }) => {
+const CardTable: React.FC<Order> = (order) => {
   const Thead = ["Qty", "Items", "Price"];
-  const subtotalNum = parseFloat(sub_total);
-  const taxNum = parseFloat(tax);
-  const totalNum = parseFloat(total);
-  const serviceFee = parseFloat(service_fee);
+  const subtotalNum = order.sub_total;
+  const taxNum = order.tax;
+  const totalNum = order.total;
+  const serviceFee = order.service_fee;
 
   return (
     <div className="flex flex-col w-full">
@@ -331,7 +299,7 @@ const CardTable: React.FC<{
             </tr>
           </thead>
           <tbody className="">
-            {items?.map((item, index) => (
+            {order.items?.map((item, index) => (
               <tr key={index}>
                 <td className="px-2 py-2 whitespace-nowrap text-sm text-gray-900">
                   {item.quantity}
@@ -358,6 +326,14 @@ const CardTable: React.FC<{
             <span className="text-neutral-600">Service Fee</span>
             <span className="text-neutral-800">
               ₦{serviceFee.toLocaleString()}
+            </span>
+          </div>
+        )}
+        {order.third_party_delivery_fee > 0 && (
+          <div className="flex justify-between items-center">
+            <span className="text-neutral-600">3rd Party Delivery Fee</span>
+            <span className="text-neutral-800">
+              ₦{order.third_party_delivery_fee.toLocaleString()}
             </span>
           </div>
         )}
@@ -574,6 +550,9 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   const [internalNotes, setInternalNotes] = useState("");
   const [isTakeout, setIsTakeout] = useState(false);
   const [isThirdParty, setIsThirdParty] = useState(false);
+  const [thirdPartyDelivery, setthirdPartyDelivery] = useState<string | null>(
+    null
+  );
 
   const { createOrder } = useOrderQueries();
 
@@ -604,6 +583,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
       internal_notes: internalNotes.trim(),
       is_takeout: isTakeout,
       is_3rd_party_delivery: isThirdParty,
+      third_party_delivery: thirdPartyDelivery,
     };
 
     try {
@@ -752,7 +732,10 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
                     type="checkbox"
                     id="thirdParty"
                     checked={isThirdParty}
-                    onChange={(e) => setIsThirdParty(e.target.checked)}
+                    onChange={(e) => {
+                      setIsThirdParty(e.target.checked);
+                      if (!e.target.checked) setthirdPartyDelivery(null);
+                    }}
                     className="size-4 accent-primary"
                   />
                   <label className="text-sm font-medium" htmlFor="thirdParty">
@@ -761,6 +744,34 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
                 </div>
               </div>
             </div>
+
+            {isThirdParty && (
+              <Select
+                name="date"
+                placeholder="Select 3rd Party Delivery Region"
+                options={[
+                  {
+                    label: "Metropolis (Within the main town or city )",
+                    value: "metropolis",
+                  },
+                  { label: "Suburban(Nearby Towns)", value: "suburban" },
+                  {
+                    label: "Outstate(Outside the City,Same State)",
+                    value: "outstate",
+                  },
+                  {
+                    label: "Inter State(to a Different State)",
+                    value: "inter_state",
+                  },
+                ]}
+                icon={true}
+                onSelect={(option: { value: string }) =>
+                  setthirdPartyDelivery(option.value)
+                }
+                value={thirdPartyDelivery}
+                className="w-full"
+              />
+            )}
 
             <PrimaryButton
               disabled={createOrder.isPending || selectedItems?.length < 1}

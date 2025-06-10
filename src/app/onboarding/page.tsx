@@ -49,15 +49,15 @@ export default function OnboardingPage() {
 
   // Redirect if onboarding is already completed
   useEffect(() => {
-    if (auth?.isOnboardingCompleted && currentStep !== 2) {
-      router.push("/");
-    }
+    // if (auth?.isOnboardingCompleted && currentStep !== 2) {
+    //   router.push("/");
+    // }
   }, [auth?.isOnboardingCompleted, router, currentStep]);
 
   // If we're checking onboarding status, show nothing - but allow step 3
-  if (auth?.isOnboardingCompleted && currentStep !== 2) {
-    return null;
-  }
+  // if (auth?.isOnboardingCompleted && currentStep !== 2) {
+  //   return null;
+  // }
 
   const handleSubmit = async (values: OnboardingFormData) => {
     setIsSubmitting(true);

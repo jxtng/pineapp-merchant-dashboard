@@ -12,7 +12,7 @@ import { notify } from "@/src/utils/function";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSetAtom, useAtom } from "jotai";
 import Cookies from "js-cookie";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { getDecodedJwtToken } from "./useDecodedJwtToken";
 import {
   registerToken,
@@ -20,9 +20,10 @@ import {
   registerEmail,
   registerNumber,
 } from "@/src/store/uiAtoms";
+import * as Yup from "yup";
+import { resetPasswordSchema } from "@/src/utils/schemas";
 
 const useAuthQueries = () => {
-  const path = usePathname();
   const queryClient = useQueryClient();
   const setAuth = useSetAtom(authAtom);
   const setToken = useSetAtom(registerToken);
@@ -55,16 +56,11 @@ const useAuthQueries = () => {
     },
   });
 
-  const resetMutation = useMutation({
-    mutationFn: async (credentials: {
-      password: string;
-      confirmPassword: string;
-      token: string;
-    }): Promise<{ message: string }> => {
-      return api.post(`/auth/reset`, {
-        new_password: credentials?.password,
-        token: credentials?.token,
-      });
+  const resetPasswordMutation = useMutation({
+    mutationFn: async (
+      data: Yup.InferType<typeof resetPasswordSchema>
+    ): Promise<{ message: string }> => {
+      return api.post(`/auth/reset`, data);
     },
     onError: (error) => {
       notify(error.message, { type: "error" });
@@ -182,15 +178,18 @@ const useAuthQueries = () => {
   });
 
   const forgotPasswordMutation = useMutation({
-    mutationFn: async (email: string): Promise<{ message: string }> => {
-      return api.post(`/auth/forgot`, { email });
+    mutationFn: async (data: {
+      email?: string;
+      phone_number?: string;
+    }): Promise<{ message: string }> => {
+      return api.post(`/auth/forgot`, data);
     },
     onError: (error) => {
       notify(error.message, { type: "error" });
     },
-    onSuccess: (data) => {
+    onSuccess: (data, { email, phone_number }) => {
       notify(data.message, { type: "success" });
-      router.push("/forgot-password/verify-otp");
+      router.push(`/forgot-password/reset?identifier=${email || phone_number}`);
     },
   });
 
@@ -254,7 +253,7 @@ const useAuthQueries = () => {
     verifyMutation,
     logoutMutation,
     onBoardingMutation,
-    resetMutation,
+    resetPasswordMutation,
     requestOTPMutation,
   };
 };

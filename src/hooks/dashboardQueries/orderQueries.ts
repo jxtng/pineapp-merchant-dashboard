@@ -1,6 +1,6 @@
 import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
-import { OrderQueryTypes } from "@/src/api/types";
+import { Order, OrderQueryTypes } from "@/src/api/types";
 import { authAtom } from "@/src/store/authAtoms";
 import { notify } from "@/src/utils/function";
 import {
@@ -18,7 +18,14 @@ function useOrderQueries(page: number = 0) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [order_id, setOrder_id] = useState<string>("");
-  const allOrders = useQuery({
+  const allOrders = useQuery<{
+    orders: Order[];
+    meta: {
+      total: number;
+      page: number;
+      limit: number;
+    };
+  }>({
     queryKey: ["allOrders", auth?.merchant, page],
     queryFn: async () => {
       const params: any = {

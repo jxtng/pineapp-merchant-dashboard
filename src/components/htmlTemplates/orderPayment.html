@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pine Business Grow - Payment Notification</title>
+    <style>
+      @media only screen and (max-width: 600px) {
+        .container {
+          width: 100% !important;
+          padding: 10px !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    "
+  >
+    <table
+      width="100%"
+      border="0"
+      cellpadding="0"
+      cellspacing="0"
+      style="background-color: #f4f4f4"
+    >
+      <tr>
+        <td align="center">
+          <table
+            class="container"
+            width="600"
+            cellpadding="20"
+            cellspacing="0"
+            border="0"
+            style="
+              background-color: #ffffff;
+              margin: 20px auto;
+              border-radius: 6px;
+              overflow: hidden;
+            "
+          >
+            <!-- Header -->
+            <tr>
+              <td align="center">
+                <img src="logo.svg" alt="Pine Business Grow Logo" width="200" />
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <hr style="border-color: rgba(0, 0, 0, 0.1)" />
+                <h2 style="margin: 0; font-size: 20px">
+                  New Online Payment Received for Order
+                </h2>
+              </td>
+            </tr>
+
+            <!-- Greeting -->
+            <tr>
+              <td style="padding: 0 20px">
+                <p style="font-size: 16px">
+                  Hi {{name}}, <br />
+
+                  Great news! 🎉
+                </p>
+                <hr style="border-color: rgba(0, 0, 0, 0.1)" />
+              </td>
+            </tr>
+
+            <!-- Transaction Summary -->
+            <tr>
+              <td style="padding: 0 20px">
+                <p style="font-size: 15px">
+                  An order has just been successfully paid online via
+                  Flutterwave Payment Gateway. Here are the details:
+                </p>
+                📝Transaction Summary:
+                <ul style="font-size: 15px; color: #555">
+                  <li style="margin-bottom: 4px">
+                    <strong>Order ID:</strong> {{order_id}}
+                  </li>
+                  <li style="margin-bottom: 4px">
+                    <strong>Customer Name:</strong> {{customer_name}}
+                  </li>
+                  <li style="margin-bottom: 4px">
+                    <strong>Payment Method:</strong> {{payment_method}}
+                  </li>
+                  <li style="margin-bottom: 4px">
+                    <strong>Payment Gateway:</strong> {{payment_gateway}}
+                  </li>
+                  <li style="margin-bottom: 4px">
+                    <strong>Amount Paid:</strong> {{amount_paid}}
+                  </li>
+                  <li style="margin-bottom: 4px">
+                    <strong>Date & Time:</strong> {{payment_date}}
+                  </li>
+                </ul>
+              </td>
+            </tr>
+
+            <!-- Notes -->
+            <tr>
+              <td style="padding: 20px">
+                <strong>Note:</strong>
+                <p>
+                  Please note that the total online transaction revenue for the
+                  day will be credited to your registered bank account the
+                  following day by the Flutterwave payment gateway. You can
+                  track and manage all your transactions in real-time via your
+                  Pine Business Grow dashboard:
+                </p>
+                <a
+                  href="#"
+                  style="
+                    display: inline-block;
+                    text-decoration: underline;
+                    font-weight: bold;
+                    color: inherit;
+                  "
+                >
+                  🔗 Access Your Dashboard
+                </a>
+                <p>
+                  If you have any questions or notice any discrepancies, feel
+                  free to reach out to our support team. Thank you for choosing
+                  Pine Business Grow to manage and grow your business.
+                </p>
+                Warm regards,The Pine Business Grow Team
+                <div style="font-size: 14px; margin-top: 4px">
+                  📧 pineappsolutions@gmail.com <br />
+                  📞 07063775413, 08087049471 <br />
+                  🌐www.pinebusinessgrow.com <br />
+                </div>
+              </td>
+            </tr>
+
+            <!-- Dashboard Link -->
+
+            <!-- Footer -->
+            <tr>
+              <td
+                align="center"
+                style="
+                  background-color: #008b4d;
+                  color: #fff;
+                  padding: 15px 10px;
+                  font-size: 13px;
+                "
+              >
+                Office Address: No 8 Emmanuel Ngwu Street, Thinkers corner Enugu
+                State
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

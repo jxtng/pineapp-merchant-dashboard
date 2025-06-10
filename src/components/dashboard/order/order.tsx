@@ -26,8 +26,6 @@ function Order() {
   const [filterOption, setFilterOption] = useState("ALL");
   const [page, setPage] = useState(0);
   const { allOrders } = useOrderQueries(page);
-  const orders = allOrders?.data?.orders;
-  const totalOrders = allOrders?.data?.meta?.total || 0;
   const [viewMode, setViewMode] = useState<"card" | "table">("card");
   const [selectedOrder, setSelectedOrder] = useState<any>(null);
   const { isOpen, openModal, closeModal } = useModal();
@@ -37,6 +35,10 @@ function Order() {
   const paystackPopup = usePaystackPopup();
   const [searchKeyword, setSearchKeyword] = useState("");
   const [deliveryTypeFilter, setDeliveryTypeFilter] = useState("ALL");
+
+  const orders = allOrders?.data?.orders;
+  const totalOrders = allOrders?.data?.meta?.total || 0;
+
   // Calculate order counts per category using display statuses
   const orderCounts = useMemo(() => {
     if (!orders) return {};
@@ -164,7 +166,6 @@ function Order() {
 
   return (
     <div className="flex flex-col items-start">
-      {" "}
       <OrderLayout
         newOrder={true}
         headerLink={orderChoices}
@@ -196,11 +197,10 @@ function Order() {
           </div>
         ) : viewMode === "card" ? (
           <div className="flex flex-wrap w-full gap-8">
-            {filteredOrderCards?.map((list: any, index: number) => (
+            {filteredOrderCards?.map((order, index: number) => (
               <OrderCard
-                {...list}
-                order_id={list._id}
                 key={index}
+                order={order}
                 number={index}
                 onSidebarOpen={handleSidebarOpen}
               />

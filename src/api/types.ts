@@ -190,6 +190,42 @@ export type InventoryQueryTypes = {
   };
 };
 
+export interface OrderItem {
+  name: "Testing Product";
+  product: "6846eaf3665e22cb15af9725";
+  quantity: 2;
+  price: 500;
+}
+
+export interface Order {
+  _id: string;
+  merchant: string;
+  created_by: string;
+  staff: string;
+  customer_name: string;
+  date: string;
+  status: string;
+  reference: string;
+  items: OrderItem[];
+  sub_total: number;
+  tax: number;
+  purchase_tax: number;
+  vat: number;
+  discount: number;
+  take_out_fee: number;
+  total: number;
+  service_fee: number;
+  third_party_delivery_fee: number;
+  payment_status: string;
+  customer_notes: string;
+  internal_notes: string;
+  closed_at: string;
+  canceled_at: string;
+  tableId: string;
+  is_takeout: boolean;
+  is_3rd_party_delivery: boolean;
+}
+
 export type OrderQueryTypes = {
   order: {
     payload: {
