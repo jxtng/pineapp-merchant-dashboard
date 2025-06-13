@@ -36,6 +36,10 @@ import {
 } from "@/src/utils/orderStatusMapper";
 import Select from "../select/select";
 import { Order } from "@/src/api/types";
+import DeliveryDetailsForm from "../dashboard/order/DeliveryDetailsForm";
+import { useFormik } from "formik";
+import * as yup from "yup";
+import { NewOrderTicket, newOrderTicketSchema } from "@/src/utils/schemas";
 
 const OrderCard: React.FC<{
   order: Order;
@@ -540,64 +544,24 @@ type List = {
 export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
   selectedItems,
 }) => {
-  const header = ["S/N", "Items", "QTY(pcs)", "Price"];
-  const auth: any = useAtomValue(authAtom);
+  const { createOrder } = useOrderQueries();
+  const form = useFormik<NewOrderTicket>({
+    initialValues: {
+      customerName: "",
+      tableId: "",
+      customerNotes: "",
+      internalNotes: "",
+      deliveryMode: "takeout",
+    },
+    onSubmit: (values) => {
+      console.log(values);
+    },
+  });
+
   const subtotal = selectedItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   );
-
-  const [customerName, setCustomerName] = useState("");
-  const [customerNameError, setCustomerNameError] = useState("");
-  const [tableId, setTableId] = useState("");
-  const [customerNotes, setCustomerNotes] = useState("");
-  const [internalNotes, setInternalNotes] = useState("");
-  const [isTakeout, setIsTakeout] = useState(false);
-  const [isThirdParty, setIsThirdParty] = useState(false);
-  const [thirdPartyDelivery, setthirdPartyDelivery] = useState<string | null>(
-    null
-  );
-
-  const { createOrder } = useOrderQueries();
-
-  const addOrder = () => {
-    let hasError = false;
-
-    if (!customerName.trim()) {
-      setCustomerNameError("Customer name is required");
-      hasError = true;
-    }
-
-    if (hasError) return;
-
-    const items = selectedItems.map((item) => ({
-      name: item.name,
-      quantity: item.quantity,
-      price: item.price,
-      product: item?._id,
-    }));
-
-    const values = {
-      customer_name: customerName.trim(),
-      items: items,
-      sub_total: subtotal,
-      discount: 0,
-      tableId: tableId.trim(),
-      customer_notes: customerNotes.trim(),
-      internal_notes: internalNotes.trim(),
-      is_takeout: isTakeout,
-      is_3rd_party_delivery: isThirdParty,
-      third_party_delivery: thirdPartyDelivery,
-    };
-
-    try {
-      createOrder.mutate(values);
-    } catch (error) {
-      notify("Error creating order", {
-        type: "error",
-      });
-    }
-  };
 
   return (
     <div className="w-full lg:w-[604px] bg-primary font-manrope rounded-[10px] px-4 py-4">
@@ -636,155 +600,107 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
             )}
           </div>
         </div>
-        <div className="h-[697px] relative flex-col justify-between px-2 py-3 w-full mt-[15px] bg-white rounded-[10px]">
-          <div className="justify-between space-y-4 font-normal text-base w-full items-start">
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">Subtotal</span>
-                <span className="font-medium">
-                  ₦{subtotal.toLocaleString()}
+        <form
+          className="h-[697px] flex flex-col justify-between overflow-y-auto px-2 py-3 w-full mt-[15px] bg-white rounded-[10px]"
+          onSubmit={form.handleSubmit}
+        >
+          <div className="flex justify-between items-center">
+            <span className="text-sm text-gray-500">Subtotal</span>
+            <span className="font-medium">₦{subtotal.toLocaleString()}</span>
+          </div>
+          <div className="flex justify-between items-center py-2 mb-2 border-y">
+            <div className="flex items-center gap-2">
+              <span className="font-medium">Total</span>
+              <Tooltip
+                title="Tax and service fee will be added when processing payment"
+                arrow
+                placement="top"
+              >
+                <span className="cursor-help">
+                  <FiInfo className="text-gray-400 hover:text-gray-600" />
                 </span>
-              </div>
-              <div className="flex justify-between items-center pt-2 border-t">
-                <div className="flex items-center gap-2">
-                  <span className="font-medium">Total</span>
-                  <Tooltip
-                    title="Tax and service fee will be added when processing payment"
-                    arrow
-                    placement="top"
-                  >
-                    <span className="cursor-help">
-                      <FiInfo className="text-gray-400 hover:text-gray-600" />
-                    </span>
-                  </Tooltip>
-                </div>
-                <span className="font-semibold">
-                  ₦{subtotal.toLocaleString()}
-                </span>
-              </div>
+              </Tooltip>
             </div>
+            <span className="font-semibold">₦{subtotal.toLocaleString()}</span>
           </div>
 
-          <div className="items-center absolute bottom-4 justify-center h-auto w-[96%] flex flex-col gap-5">
-            <div className="space-y-4 w-full text-center">
-              <div className="space-y-1 w-full">
-                <PrimaryInput
-                  type="text"
-                  name="customerName"
-                  placeholder="Enter Customer Name"
-                  value={customerName}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                    setCustomerName(e.target.value);
-                    setCustomerNameError("");
-                  }}
-                  error={customerNameError}
-                />
-              </div>
+          <div className="mt-auto items-center justify-center h-auto w-[96%] flex flex-col gap-5">
+            <PrimaryInput
+              type="text"
+              name="customerName"
+              placeholder="Enter Customer Name"
+              value={form.values.customerName}
+              onChange={form.handleChange}
+              error={form.errors.customerName}
+            />
 
-              <div className="space-y-1 w-full">
-                <PrimaryInput
-                  type="text"
-                  name="tableId"
-                  placeholder="Enter Table ID (If any)"
-                  value={tableId}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                    setTableId(e.target.value);
-                  }}
-                />
-              </div>
+            <PrimaryInput
+              type="text"
+              name="tableId"
+              placeholder="Enter Table ID (If any)"
+              value={form.values.tableId}
+              onChange={form.handleChange}
+              error={form.errors.tableId}
+            />
 
-              <div className="space-y-1 w-full">
-                <PrimaryInput
-                  type="textarea"
-                  name="customerNotes"
-                  placeholder="Customer Notes (Optional)"
-                  value={customerNotes}
-                  onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                    setCustomerNotes(e.target.value)
-                  }
-                />
-              </div>
+            <PrimaryInput
+              type="textarea"
+              name="customerNotes"
+              placeholder="Customer Notes (Optional)"
+              value={form.values.customerNotes}
+              onChange={form.handleChange}
+              error={form.errors.customerNotes}
+            />
 
-              <div className="space-y-1 w-full">
-                <PrimaryInput
-                  type="textarea"
-                  name="internalNotes"
-                  placeholder="Internal Notes (Optional)"
-                  value={internalNotes}
-                  onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                    setInternalNotes(e.target.value)
-                  }
-                />
-              </div>
+            <PrimaryInput
+              type="textarea"
+              name="internalNotes"
+              placeholder="Internal Notes (Optional)"
+              value={form.values.internalNotes}
+              onChange={form.handleChange}
+              error={form.errors.internalNotes}
+            />
 
-              <div className="flex items-center justify-between gap-6">
-                <div className="flex items-center gap-2">
+            <div className="w-full">
+              <div className="flex items-center justify-between text-primary gap-2">
+                <label className="flex items-center gap-1 cursor-pointer">
                   <input
-                    type="checkbox"
-                    id="takeout"
-                    checked={isTakeout}
-                    onChange={(e) => setIsTakeout(e.target.checked)}
+                    type="radio"
+                    name="deliveryMode"
+                    value="takeout"
+                    checked={form.values.deliveryMode === "takeout"}
+                    onChange={form.handleChange}
                     className="size-4 accent-primary"
                   />
-                  <label className="text-sm font-medium" htmlFor="takeout">
-                    Takeout Order
-                  </label>
-                </div>
-
-                <div className="flex items-center gap-2">
+                  Takeout Order
+                </label>
+                <label className="flex items-center gap-1 cursor-pointer">
                   <input
-                    type="checkbox"
-                    id="thirdParty"
-                    checked={isThirdParty}
-                    onChange={(e) => {
-                      setIsThirdParty(e.target.checked);
-                      if (!e.target.checked) setthirdPartyDelivery(null);
-                    }}
+                    type="radio"
+                    name="deliveryMode"
+                    value="thirdParty"
+                    checked={form.values.deliveryMode === "thirdParty"}
+                    onChange={form.handleChange}
                     className="size-4 accent-primary"
                   />
-                  <label className="text-sm font-medium" htmlFor="thirdParty">
-                    3rd Party Delivery
-                  </label>
-                </div>
+                  3rd Party Delivery
+                </label>
               </div>
+              <p className="text-red-500">{form.errors.deliveryMode}</p>
             </div>
 
-            {isThirdParty && (
-              <Select
-                name="date"
-                placeholder="Select 3rd Party Delivery Region"
-                options={[
-                  {
-                    label: "Metropolis (Within the main town or city )",
-                    value: "metropolis",
-                  },
-                  { label: "Suburban(Nearby Towns)", value: "suburban" },
-                  {
-                    label: "Outstate(Outside the City,Same State)",
-                    value: "outstate",
-                  },
-                  {
-                    label: "Inter State(to a Different State)",
-                    value: "inter_state",
-                  },
-                ]}
-                icon={true}
-                onSelect={(option: { value: string }) =>
-                  setthirdPartyDelivery(option.value)
-                }
-                value={thirdPartyDelivery}
-                className="w-full"
-              />
+            {form.values.deliveryMode === "thirdParty" && (
+              <DeliveryDetailsForm form={form} />
             )}
 
             <PrimaryButton
+              type="submit"
               disabled={createOrder.isPending || selectedItems?.length < 1}
-              onClick={addOrder}
             >
               {createOrder.isPending ? <Spinner /> : "Start Processing Order"}
             </PrimaryButton>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );

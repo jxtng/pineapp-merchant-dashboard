@@ -6,6 +6,7 @@ import { OnboardingFormData } from "@/src/utils/formData";
 import { useFormikContext } from "formik";
 import { useEffect, useState } from "react";
 import { FaInfoCircle } from "react-icons/fa";
+import statesAndLgas from "../../../public/data/area.json";
 
 type Props = { merchantCategoryOptions: { label: string; value: string }[] };
 
@@ -375,25 +376,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         value={values?.lga}
         label="Select LGA of Business Operations"
         placeholder="Select LGA"
-        options={[
-          { label: "Aninri", value: "Aninri" },
-          { label: "Awgu", value: "Awgu" },
-          { label: "Enugu East", value: "Enugu East" },
-          { label: "Enugu North", value: "Enugu North" },
-          { label: "Enugu South", value: "Enugu South" },
-          { label: "Ezeagu", value: "Ezeagu" },
-          { label: "Igbo Etiti", value: "Igbo Etiti" },
-          { label: "Igbo Eze North", value: "Igbo Eze North" },
-          { label: "Igbo Eze South", value: "Igbo Eze South" },
-          { label: "Isi Uzo", value: "Isi Uzo" },
-          { label: "Nkanu East", value: "Nkanu East" },
-          { label: "Nkanu West", value: "Nkanu West" },
-          { label: "Nsukka", value: "Nsukka" },
-          { label: "Oji River", value: "Oji River" },
-          { label: "Udenu", value: "Udenu" },
-          { label: "Udi", value: "Udi" },
-          { label: "Uzo-Uwani", value: "Uzo-Uwani" },
-        ]}
+        options={statesAndLgas["Enugu"]}
         name="lga"
         onChange={handleChange}
         onBlur={handleBlur}
