@@ -10,31 +10,37 @@ import ImageUploader from "../../imageUpload/imageUpload";
 import Spinner from "../../spinner";
 import Toggle from "../../toggle/toggle";
 import { DEFAULT_THEME_HUE, setThemeHue } from "@/src/utils/theme.utils";
+import Select from "../../select/select";
+
+import lga from "../../../../public/data/area.json";
 
 type Props = {};
 
 export default function Business({}: Props) {
   const { merchantDetails, updateBusinessInfoMutation } = useMerchantProfile();
+
+  const merchantData = merchantDetails?.data?.merchant;
   const initialValues = {
-    name: merchantDetails?.data?.merchant?.name ?? "",
-    category: merchantDetails?.data?.merchant?.category ?? "",
-    address: merchantDetails?.data?.merchant?.location ?? "",
-    cac: merchantDetails?.data?.merchant?.cac ?? "",
-    tin: merchantDetails?.data?.merchant?.tin ?? "",
-    number_of_staff: merchantDetails?.data?.merchant?.number_of_staff ?? "",
-    business_phone: merchantDetails?.data?.merchant?.business_phone ?? "",
-    phone_number: merchantDetails?.data?.merchant?.phone_number ?? "",
-    business_owner_name:
-      merchantDetails?.data?.merchant?.business_owner_name ?? "",
-    business_email: merchantDetails?.data?.merchant?.business_email ?? "",
-    image: merchantDetails?.data?.merchant?.image ?? "",
-    primary_color: merchantDetails?.data?.merchant?.primary_color ?? "",
-    secondary_color: merchantDetails?.data?.merchant?.secondary_color ?? "",
-    website_url: merchantDetails?.data?.merchant?.website_url ?? "",
-    facebook_url: merchantDetails?.data?.merchant?.facebook_url ?? "",
-    instagram_url: merchantDetails?.data?.merchant?.instagram_url ?? "",
-    twitter_url: merchantDetails?.data?.merchant?.twitter_url ?? "",
-    tiktok_url: merchantDetails?.data?.merchant?.tiktok_url ?? "",
+    name: merchantData?.name ?? "",
+    category: merchantData?.category ?? "",
+    address: merchantData?.location ?? "",
+    cac: merchantData?.cac ?? "",
+    tin: merchantData?.tin ?? "",
+    number_of_staff: merchantData?.number_of_staff ?? "",
+    business_phone: merchantData?.business_phone ?? "",
+    phone_number: merchantData?.phone_number ?? "",
+    business_owner_name: merchantData?.business_owner_name ?? "",
+    business_email: merchantData?.business_email ?? "",
+    business_state: merchantData?.business_state ?? "Enugu",
+    business_lga: merchantData?.business_lga ?? "",
+    image: merchantData?.image ?? "",
+    primary_color: merchantData?.primary_color ?? "",
+    secondary_color: merchantData?.secondary_color ?? "",
+    website_url: merchantData?.website_url ?? "",
+    facebook_url: merchantData?.facebook_url ?? "",
+    instagram_url: merchantData?.instagram_url ?? "",
+    twitter_url: merchantData?.twitter_url ?? "",
+    tiktok_url: merchantData?.tiktok_url ?? "",
   };
 
   const handleSubmit = async (values: any) => {
@@ -45,7 +51,7 @@ export default function Business({}: Props) {
     }
   };
   const [toggle, setToggle] = useState(
-    merchantDetails?.data?.merchant?.primary_color ? true : false
+    merchantData?.primary_color ? true : false
   );
   const [toggle2, setToggle2] = useState(false);
   const [base64Image, setBase64Image] = useState<string | null>(null);
@@ -61,6 +67,14 @@ export default function Business({}: Props) {
         enableReinitialize={true}
       >
         {({ resetForm, values, setFieldValue, initialValues }) => {
+          const states = Object.keys(lga).map((state) => ({
+            label: state,
+            value: state,
+          }));
+          const lgas = (
+            (lga as Record<string, string[]>)[values.business_state] || []
+          ).map((lga) => ({ label: lga, value: lga }));
+
           return (
             <Form>
               <div className="my-4 w-full flex items-center justify-start gap-4 mb-8">
@@ -74,7 +88,7 @@ export default function Business({}: Props) {
                   <ImageUploader
                     id="business-image-upload"
                     className="w-[200px] h-[200px] rounded-full object-cover group-hover:opacity-90 transition-opacity bg-primary/10"
-                    apiImage={merchantDetails?.data?.merchant?.image || ""}
+                    apiImage={merchantData?.image || ""}
                     defaultIcon="/default-business-image.jpg"
                     onBase64Change={(base64String: string) => {
                       setBase64Image(base64String);
@@ -87,7 +101,7 @@ export default function Business({}: Props) {
 
                 <div>
                   <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
-                    {merchantDetails?.data?.merchant?.name}
+                    {merchantData?.name}
                   </p>
                 </div>
               </div>
@@ -106,7 +120,7 @@ export default function Business({}: Props) {
                     />
                     {toggle && (
                       <pre className="bg-primary/10 px-2 py-0.5 rounded-md">
-                        {merchantDetails?.data?.merchant?.primary_color}
+                        {merchantData?.primary_color}
                       </pre>
                     )}
                   </div>
@@ -180,16 +194,54 @@ export default function Business({}: Props) {
                   )}
                 </div> */}
 
-                <Field name="address">
+                <Field name="business_state">
                   {({ field, meta }: FieldProps) => (
-                    <PrimaryInput
-                      placeholder="123 Street USA, Lion Building Enugu State."
-                      type="text"
-                      label="Business Physical Address"
-                      labelVariant="plain"
-                      {...field}
-                      error={meta.touched && meta.error ? meta.error : ""}
-                    />
+                    <div className="w-full h-full flex-col flex">
+                      <Select
+                        onSelect={(option: {
+                          label: string;
+                          value: string;
+                        }) => {
+                          setFieldValue("business_state", option.value);
+                        }}
+                        value={field.value}
+                        label="Business State Location"
+                        placeholder="Select State"
+                        options={states}
+                        name="business_state"
+                        disabled
+                      />
+                      {meta.touched && meta.error && (
+                        <div className="text-[#D0342C] font-[400] text-[14px]">
+                          {meta.error}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </Field>
+
+                <Field name="business_lga">
+                  {({ field, meta }: FieldProps) => (
+                    <div className="w-full h-full flex-col flex">
+                      <Select
+                        onSelect={(option: {
+                          label: string;
+                          value: string;
+                        }) => {
+                          setFieldValue("lga", option.value);
+                        }}
+                        value={field.value}
+                        label="Select LGA of Business Operations"
+                        placeholder="Select LGA"
+                        options={lgas}
+                        name="business_lga"
+                      />
+                      {meta.touched && meta.error && (
+                        <div className="text-[#D0342C] font-[400] text-[14px]">
+                          {meta.error}
+                        </div>
+                      )}
+                    </div>
                   )}
                 </Field>
 

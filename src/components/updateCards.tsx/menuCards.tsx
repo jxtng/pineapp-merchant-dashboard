@@ -71,6 +71,7 @@ export const MenuCard = ({
       price: data?.price ?? 0,
       image: data?.image ?? "",
       cost_price: data?.cost_price ?? 0,
+      metric: data?.metric ?? "",
     },
     validationSchema: menuCardValidationSchema,
     enableReinitialize: true,
@@ -292,6 +293,19 @@ export const MenuCard = ({
           formik.touched.inventory && formik.errors.inventory
             ? (formik.errors.inventory as string)
             : ""
+        }
+      />
+      <PrimaryInput
+        name="metric"
+        placeholder="e.g. 100 Cartons"
+        label="Stock Metric Unit (e.g. Cartons, KG) *"
+        value={formik.values.metric}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.metric && formik.errors.metric
+            ? (formik.errors.metric as string)
+            : undefined
         }
       />
       <PrimaryInput

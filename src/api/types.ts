@@ -191,10 +191,10 @@ export type InventoryQueryTypes = {
 };
 
 export interface OrderItem {
-  name: "Testing Product";
-  product: "6846eaf3665e22cb15af9725";
-  quantity: 2;
-  price: 500;
+  name: string;
+  product: string;
+  quantity: number;
+  price: number;
 }
 
 export interface Order {

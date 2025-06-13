@@ -41,7 +41,7 @@ function NewOrder({}: Props) {
       return {
         title: "No matching products found",
         description: `No products found matching '${searchKeyword}'${
-          filterOption !== "All" ? ` in ${filterOption} category` : ""
+          filterOption !== "All" ? " in " + filterOption + " category" : ""
         }`,
       };
     }

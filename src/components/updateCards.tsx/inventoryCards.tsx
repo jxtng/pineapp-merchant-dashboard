@@ -59,6 +59,7 @@ export const InventoryCards = ({
       inventory: data?.inventory ?? "",
       price: data?.price ?? "",
       perishable: data?.perishable ?? false,
+      metric: data?.metric ?? "",
     },
     validationSchema: inventoryValidationSchema,
     enableReinitialize: true,
@@ -182,6 +183,19 @@ export const InventoryCards = ({
         error={
           formik.touched.inventory && formik.errors.inventory
             ? (formik.errors.inventory as string)
+            : undefined
+        }
+      />
+      <PrimaryInput
+        name="metric"
+        placeholder="e.g. 100 Cartons"
+        label="Stock Metric Unit (e.g. Cartons, KG) *"
+        value={formik.values.metric}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.metric && formik.errors.metric
+            ? (formik.errors.metric as string)
             : undefined
         }
       />
