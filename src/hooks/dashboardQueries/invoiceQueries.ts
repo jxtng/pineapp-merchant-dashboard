@@ -4,10 +4,24 @@ import { authAtom } from "@/src/store/authAtoms";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
+export type InvoiceTabs = "invoice" | "receipt" | "onlineTransaction";
+
+export const invoiceTabMap: Record<InvoiceTabs, string> = {
+  invoice: "Invoice",
+  receipt: "Receipt",
+  onlineTransaction: "Online Transaction",
+};
+
+const invoiceTypeMap: Record<InvoiceTabs, string> = {
+  invoice: "INVOICE",
+  receipt: "RECEIPT",
+  onlineTransaction: "THIRD_PARTY",
+};
+
 export const useGetInvoices = (
   page: number = 1,
   query: string = "",
-  type: "INVOICE" | "RECEIPT" | "THIRD_PARTY" = "INVOICE"
+  type: InvoiceTabs = "invoice"
 ) => {
   const auth: any = useAtomValue(authAtom);
   return useQuery({
@@ -15,16 +29,14 @@ export const useGetInvoices = (
     queryFn: async () => {
       const params: any = {
         page,
-        type,
+        type: invoiceTypeMap[type],
       };
       if (query) {
         params.query = query;
       }
       const response = await api.get(
         APIEndpoints.order.GET_ALL_INVOICES(auth?.merchant),
-        {
-          params,
-        }
+        { params }
       );
       return response.data;
     },
@@ -34,14 +46,12 @@ export const useGetInvoices = (
   });
 };
 
-export const useGetInvoiceSummary = (
-  type: "INVOICE" | "RECEIPT" | "THIRD_PARTY" = "INVOICE"
-) => {
+export const useGetInvoiceSummary = (type: InvoiceTabs = "invoice") => {
   const auth: any = useAtomValue(authAtom);
   return useQuery({
     queryKey: ["invoice summary", auth?.merchant, type],
     queryFn: async () => {
-      const params = { type };
+      const params = { type: invoiceTypeMap[type] };
       const response = await api.get(
         APIEndpoints.order.GET_INVOICE_SUMMARY(auth?.merchant),
         { params }

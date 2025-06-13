@@ -1,5 +1,5 @@
 import { useState, ChangeEvent, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PrimaryInput } from "../inputs/input";
 import useDebounce from "@/src/hooks/useDebounce";
 import { formatTimestamp, classNames } from "@/src/utils/function";
@@ -13,67 +13,98 @@ import InvoiceTable from "./invoiceTable";
 import { DashboardCard } from "../statCards/dashboardCard";
 import ViewModeSwitch from "../table/ViewModeSwitch";
 import {
+  invoiceTabMap,
+  type InvoiceTabs,
   useGetInvoices,
   useGetInvoiceSummary,
 } from "@/src/hooks/dashboardQueries/invoiceQueries";
 
+const tabs: { id: InvoiceTabs; icon: React.ReactNode }[] = [
+  {
+    id: "invoice",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-5 w-5"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fillRule="evenodd"
+          d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+          clipRule="evenodd"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: "receipt",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-5 w-5"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fillRule="evenodd"
+          d="M5 2a2 2 0 00-2 2v14l3.5-2 3.5 2 3.5-2 3.5 2V4a2 2 0 00-2-2H5zm4.707 3.707a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L8.414 9H10a3 3 0 013 3v1a1 1 0 102 0v-1a5 5 0 00-5-5H8.414l1.293-1.293z"
+          clipRule="evenodd"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: "onlineTransaction",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-5 w-5"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path
+          fillRule="evenodd"
+          d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z"
+          clipRule="evenodd"
+        />
+      </svg>
+    ),
+  },
+];
+
 const EInvoice = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
+
   const { isOpen, openModal, closeModal } = useModal();
   const [page, setPage] = useState(0);
   const [inputValue, setInputValue] = useState("");
 
-  const tabParam = searchParams.get("tab") as
-    | "invoice"
-    | "receipt"
-    | "third-party"
-    | null;
-  const [activeTab, setActiveTab] = useState<
-    "invoice" | "receipt" | "third-party"
-  >(tabParam || "invoice");
+  const tabParam = (searchParams.get("tab") ?? "invoice") as InvoiceTabs;
+
+  const [activeTab, setActiveTab] = useState<InvoiceTabs>(tabParam);
 
   const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
   const [viewMode, setViewMode] = useState<"card" | "table">("card");
+
   // Get invoices with the appropriate type based on active tab
-  const { data, isLoading, error } = useGetInvoices(
-    page + 1,
-    "",
-    activeTab === "invoice"
-      ? "INVOICE"
-      : activeTab === "receipt"
-      ? "RECEIPT"
-      : "THIRD_PARTY"
-  );
+  const { data, isLoading, error } = useGetInvoices(page + 1, "", activeTab);
 
   // Get summary with the appropriate type based on active tab
-  const invoiceSummary = useGetInvoiceSummary(
-    activeTab === "invoice"
-      ? "INVOICE"
-      : activeTab === "receipt"
-      ? "RECEIPT"
-      : "THIRD_PARTY"
-  ); // Reset page when switching tabs
+  const invoiceSummary = useGetInvoiceSummary(activeTab);
+
+  // Reset page when switching tabs
   useEffect(() => {
     setPage(0);
   }, [activeTab]);
-
-  // Sync with URL params on initial load and when URL changes
-  useEffect(() => {
-    if (tabParam && tabParam !== activeTab) {
-      setActiveTab(tabParam);
-    }
-  }, [tabParam, activeTab]);
 
   // Listen for popstate events (browser back/forward navigation)
   useEffect(() => {
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
-      const tab = params.get("tab") as
-        | "invoice"
-        | "receipt"
-        | "third-party"
-        | null;
+      const tab = params.get("tab") as InvoiceTabs | null;
       if (tab && tab !== activeTab) {
         setActiveTab(tab);
       }
@@ -81,15 +112,7 @@ const EInvoice = () => {
 
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, [activeTab]); // Update URL when tab changes
-  const handleTabChange = (tab: "invoice" | "receipt" | "third-party") => {
-    // Update state first to avoid flickering
-    setActiveTab(tab);
-    // Then update URL without refreshing the page
-    const url = new URL(window.location.href);
-    url.searchParams.set("tab", tab);
-    window.history.pushState({}, "", url);
-  };
+  }, [activeTab]);
 
   const stats = [
     {
@@ -99,7 +122,7 @@ const EInvoice = () => {
           ? "Total Number of Invoices Generated"
           : activeTab === "receipt"
           ? "Total Number of Receipts Generated"
-          : "Total Number of Third Party Invoices",
+          : "Total Number of Transaction Invoices",
     },
     {
       amount: invoiceSummary?.data?.summary?.totalSales,
@@ -108,7 +131,7 @@ const EInvoice = () => {
           ? "Total e-Invoice Revenue"
           : activeTab === "receipt"
           ? "Total e-Receipt Revenue"
-          : "Total Third Party Revenue",
+          : "Total Transaction Revenue",
     },
     {
       amount: invoiceSummary?.data?.summary?.averageOrderValue,
@@ -117,7 +140,7 @@ const EInvoice = () => {
           ? "Average e-Invoice Value"
           : activeTab === "receipt"
           ? "Average e-Receipt Value"
-          : "Average Third Party Value",
+          : "Average Transaction Value",
     },
   ];
 
@@ -145,12 +168,7 @@ const EInvoice = () => {
       paymentMethod: order.payment_method,
       invoiceSource: `${order.reference}`,
       invoiceId: order._id,
-      invoiceType:
-        activeTab === "invoice"
-          ? "Invoice"
-          : activeTab === "receipt"
-          ? "Receipt"
-          : "Third Party",
+      invoiceType: invoiceTabMap[activeTab],
       subTotal: order.sub_total,
       tax: order.tax,
       vat: order.vat,
@@ -193,13 +211,7 @@ const EInvoice = () => {
         <PrimaryInput
           variant="plain"
           type="search"
-          placeholder={`Search ${
-            activeTab === "invoice"
-              ? "invoice"
-              : activeTab === "receipt"
-              ? "receipt"
-              : "third party invoice"
-          } by customer name or ID...`}
+          placeholder={`Filter by customer name or ID...`}
           name="search"
           value={inputValue}
           onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -229,13 +241,7 @@ const EInvoice = () => {
       return (
         <div className="my-4 w-full grid place-items-center">
           <p>
-            Error fetching{" "}
-            {activeTab === "invoice"
-              ? "invoices"
-              : activeTab === "receipt"
-              ? "receipts"
-              : "third party invoices"}
-            : {error.message}
+            Error fetching {invoiceTabMap[activeTab]}: {error.message}
           </p>
         </div>
       );
@@ -270,85 +276,27 @@ const EInvoice = () => {
     <>
       <article className="space-y-8">
         <div className="w-full max-w-[90%] mx-auto bg-neutral-100 p-1.5 rounded-xl shadow-sm">
-          <div className="grid grid-cols-3 relative">
-            <button
-              type="button"
-              className={classNames(
-                "relative py-3 px-2 transition-all duration-300 rounded-lg",
-                activeTab === "invoice"
-                  ? "bg-primary text-white font-semibold"
-                  : "bg-transparent text-neutral-600 hover:bg-neutral-200/50"
-              )}
-              onClick={() => handleTabChange("invoice")}
-            >
-              <span className="flex items-center justify-center gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span className="max-sm:text-xs md:text-base">E-Invoice</span>
-              </span>
-            </button>
-            <button
-              type="button"
-              className={classNames(
-                "relative py-3 px-2 transition-all duration-300 rounded-lg",
-                activeTab === "receipt"
-                  ? "bg-primary text-white font-semibold"
-                  : "bg-transparent text-neutral-600 hover:bg-neutral-200/50"
-              )}
-              onClick={() => handleTabChange("receipt")}
-            >
-              <span className="flex items-center justify-center gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M5 2a2 2 0 00-2 2v14l3.5-2 3.5 2 3.5-2 3.5 2V4a2 2 0 00-2-2H5zm4.707 3.707a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L8.414 9H10a3 3 0 013 3v1a1 1 0 102 0v-1a5 5 0 00-5-5H8.414l1.293-1.293z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span className="max-sm:text-xs md:text-base">E-Receipt</span>
-              </span>
-            </button>
-            <button
-              type="button"
-              className={classNames(
-                "relative py-3 px-2 transition-all duration-300 rounded-lg",
-                activeTab === "third-party"
-                  ? "bg-primary text-white font-semibold"
-                  : "bg-transparent text-neutral-600 hover:bg-neutral-200/50"
-              )}
-              onClick={() => handleTabChange("third-party")}
-            >
-              <span className="flex items-center justify-center gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span className="max-sm:text-xs md:text-base">Third Party</span>
-              </span>
-            </button>
+          <div className="grid grid-cols-3 gap-2 relative">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                className={classNames(
+                  "relative py-3 px-2 transition-all duration-300 rounded-lg",
+                  activeTab === tab.id
+                    ? "bg-primary text-white font-semibold"
+                    : "bg-transparent text-neutral-600 hover:bg-neutral-200/50"
+                )}
+                onClick={() => router.push(`${pathname}?tab=${tab.id}`)}
+              >
+                <span className="flex items-center justify-center gap-2">
+                  {tab.icon}
+                  <span className="max-sm:text-xs md:text-base">
+                    {invoiceTabMap[tab.id]}
+                  </span>
+                </span>
+              </button>
+            ))}
           </div>
         </div>
         {renderStats()}
