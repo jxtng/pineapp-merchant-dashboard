@@ -60,10 +60,10 @@ const AddReservation = ({
     updateReservationTableOrRoomMutation,
   } = useReservationMutations();
 
-  const options =
-    data?.reservables?.map((reservable: any) => ({
-      label: reservable.name,
-      value: reservable._id,
+  const options: { label: string; value: string }[] =
+    data?.reservables?.map((reservable: { name: string; _id: string }) => ({
+      label: reservable.name as string,
+      value: reservable._id as string,
     })) || [];
 
   const initialValues = {
@@ -283,11 +283,10 @@ const AddReservation = ({
           <FormikProvider value={formik}>
             <Form className="flex flex-col gap-5">
               <Select
-                onSelect={(option: { label: string; value: string }) => {
+                onSelect={(option) => {
                   formik.setFieldValue(`reserved_for_name`, option.label);
                   formik.setFieldValue(`reservable`, option.value);
                 }}
-                type="text"
                 value={formik.values.reserved_for_name}
                 name={`reserved_for_name`}
                 label={`${type === "table" ? "Select Table" : "Select Room"} *`}
@@ -297,7 +296,6 @@ const AddReservation = ({
                     : "Select a room (e.g., Executive Suite 101)"
                 }
                 options={options}
-                onBlur={formik.handleBlur}
                 apiSearch={true}
                 setApiSearchTerm={setInputValue}
                 apiSearchTerm={inputValue}
@@ -443,14 +441,13 @@ const AddReservation = ({
                   )}
                 </Field>
                 <Select
-                  onSelect={(option: { label: string; value: string }) => {
+                  onSelect={(option) => {
                     formik.setFieldValue(
                       `customer_details.id_type`,
                       option.value
                     );
                   }}
                   value={formik.values.customer_details.id_type}
-                  type="text"
                   name={`customer_details.id_type`}
                   label="Customer's ID *"
                   placeholder="Select an ID type"
@@ -461,7 +458,6 @@ const AddReservation = ({
                     { label: "National ID", value: "national_id" },
                     { label: "Passport", value: "passport" },
                   ]}
-                  onBlur={formik.handleBlur}
                 />
                 <Field name="customer_details.id_number">
                   {({ field, meta }: FieldProps) => (

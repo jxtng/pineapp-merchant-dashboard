@@ -47,6 +47,7 @@
     "react-tailwindcss-datepicker": "^1.6.6",
     "sharp": "^0.33.5",
     "styled-components": "^6.1.12",
+    "tailwind-merge": "^3.3.1",
     "yup": "^1.4.0"
   },
   "devDependencies": {

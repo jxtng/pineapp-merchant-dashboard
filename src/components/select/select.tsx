@@ -3,34 +3,60 @@ import filterIcon from "@/src/assets/dashboardIcons/filter.svg";
 import { useOnClickOutside } from "@/src/hooks/useClickoutside";
 import { classNames } from "@/src/utils/function";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import {
+  Dispatch,
+  SetStateAction,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { RxCaretDown } from "react-icons/rx";
 import Spinner from "../spinner";
 
-type selectProp = {
-  label?: string;
+interface OptionBase {
+  label: React.ReactNode;
+  value: string;
+  _id?: unknown;
+}
+
+interface SelectProp<TOption extends OptionBase, IsMulti extends boolean> {
+  options: TOption[];
   name: string;
+  label?: React.ReactNode;
+  value?: TOption["value"] | TOption["value"][];
+  defaultValue?: TOption["value"] | TOption["value"][];
   searchable?: boolean;
-  shouldFloat?: boolean;
   placeholder?: string;
   variant?: "plain" | "coloured";
   labelVariant?: "plain" | "coloured";
-  size?: "sm" | "md" | "lg";
-  options: Record<string, any>[];
-  [anyOtherProp: string]: any;
   buttonClasses?: string;
+  mainClasses?: string;
   searchPlaceholder?: string;
-  isMulti?: boolean;
-};
+  LabelFormatter?: React.FC<{ options: TOption[]; selectedOptions: TOption[] }>;
+  required?: boolean;
+  isLoading?: boolean;
+  disabled?: boolean;
+  icon?: boolean;
+  error?: string;
+  apiSearch?: boolean;
+  apiSearchTerm?: string;
+  setApiSearchTerm?: Dispatch<SetStateAction<string>>;
 
-const Select = ({
+  isMulti?: IsMulti;
+  onSelect?: IsMulti extends true
+    ? (options: TOption[]) => void
+    : (option: TOption) => void;
+}
+
+const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
   options,
   label,
   name,
-  value,
-  placeholder,
+  value: controlledValue,
+  defaultValue = [],
+  placeholder: defaultPlaceholder,
   variant,
-  size,
   labelVariant,
   onSelect,
   searchable,
@@ -39,38 +65,99 @@ const Select = ({
   setApiSearchTerm,
   isLoading,
   buttonClasses,
+  mainClasses,
   searchPlaceholder,
-  isMulti = false,
+  isMulti,
+  LabelFormatter,
+  disabled,
+  error,
   ...props
-}: selectProp) => {
+}: SelectProp<TOption, IsMulti>) => {
   const divRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const [showOptions, setShowOptions] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [data, setData] = useState(options);
-  const [selectedItems, setSelectedItems] = useState<Record<string, any>[]>([]);
+  const [_selectedOptions, _setSelectedOptions] = useState<TOption[]>(() =>
+    options.filter((option) =>
+      (Array.isArray(defaultValue) ? defaultValue : [defaultValue]).includes(
+        option.value
+      )
+    )
+  );
 
-  // For multi-select, handle array of values
-  useEffect(() => {
-    if (isMulti && Array.isArray(value)) {
-      const selectedOptions =
-        options?.filter(
-          (option) =>
-            value.includes(option.value) ||
-            value.includes(option._id) ||
-            (typeof option === "object" &&
-              value.some((v: any) => v === option._id || v._id === option._id))
-        ) || [];
-      setSelectedItems(selectedOptions);
-    }
-  }, [value, options, isMulti]);
-  // Get the selected option's label for single select
-  const selectedOption =
-    !isMulti &&
-    options?.find((option) => option.value === value || option.label === value);
-  const selected =
-    !isMulti && selectedOption ? selectedOption.label || value : "";
+  // To prevent the dropdown content from moving off the screen
+  useEffect(
+    function adjustDropdownBoundary() {
+      const dropdownElement = dropdownRef.current;
+      const triggerElement = divRef.current?.querySelector<HTMLButtonElement>(
+        "button[data-select-trigger]"
+      );
+      if (!dropdownElement || !showOptions || !triggerElement) return;
+
+      const dropdownWidth = dropdownElement.offsetWidth;
+      const triggerWidth = triggerElement.offsetWidth;
+      const triggerHeight = triggerElement.offsetHeight;
+      const windowWidth = document.documentElement.clientWidth;
+      const windowHeight = document.documentElement.clientHeight;
+
+      // Default styles
+      dropdownElement.style.left = `${(triggerWidth - dropdownWidth) / 2}px`;
+
+      const { top, left, bottom, right } =
+        dropdownElement.getBoundingClientRect();
+
+      if (right > windowWidth) {
+        console.log(right, windowWidth);
+        dropdownElement.style.left = "";
+        dropdownElement.style.right = "0px";
+      }
+
+      if (left < 0) {
+        dropdownElement.style.right = "";
+        dropdownElement.style.left = `${
+          (triggerWidth - dropdownWidth) / 2 - left + 5
+        }px`;
+      }
+
+      if (bottom > windowHeight) {
+        dropdownElement.style.top = "";
+        dropdownElement.style.bottom = `${triggerHeight + 5}px`;
+      }
+
+      if (top < 0) {
+        dropdownElement.style.bottom = "";
+        dropdownElement.style.top = `${triggerHeight + 5}px`;
+      }
+    },
+    [showOptions]
+  );
+
+  const controlledOptions = useMemo(
+    () =>
+      options.filter((option) =>
+        (Array.isArray(controlledValue)
+          ? controlledValue
+          : [controlledValue]
+        ).includes(option.value)
+      ),
+    [controlledValue, options]
+  );
+
+  // Supporting controlled values
+  const selectedOptions = controlledValue
+    ? controlledOptions
+    : _selectedOptions;
+
+  const setSelectedOptions = (options: TOption[]) => {
+    _setSelectedOptions(options);
+    onSelect?.((isMulti ? options : options[0]) as TOption & TOption[]);
+  };
+
+  const formattedLabel = LabelFormatter && (
+    <LabelFormatter selectedOptions={selectedOptions} options={options} />
+  );
+  const placeholder = defaultPlaceholder || `Select ${name}`;
 
   // Handle click outside dropdown
   useOnClickOutside(dropdownRef, (event) => {
@@ -79,60 +166,52 @@ const Select = ({
     }
   });
 
+  // Option actions
+  const handleDeselectOption = (deselectedOption: TOption) => {
+    const newSelectedOptions = selectedOptions.filter(
+      (option) => option.value !== deselectedOption.value
+    );
+    setSelectedOptions(newSelectedOptions);
+  };
+
+  // Handle option click
+  const handleSelectOption = (selectedOption: TOption) => {
+    if (isMulti === false) {
+      // This deselectes an option if already selected else it selects the option if NOT already selected
+      const newSelectedOptions = selectedOptions.filter(
+        (option) => option.value !== selectedOption.value
+      );
+      const wasOptionRemoved =
+        newSelectedOptions.length !== selectedOptions.length;
+
+      if (!wasOptionRemoved) {
+        newSelectedOptions.push(selectedOption);
+      }
+
+      setSelectedOptions(newSelectedOptions);
+    } else {
+      setSelectedOptions([selectedOption]);
+    }
+
+    setShowOptions(false);
+  };
+
   // Handle button click to toggle options
   const handleClick = () => {
     setShowOptions((prev) => !prev);
-  }; // Handle option click
-  const handleOptionClick = (option: Record<string, any>) => {
-    if (isMulti) {
-      // For multi-select, manage selectedItems and close dropdown after selection
-      const alreadySelected = selectedItems.some(
-        (item) => item.value === option.value || item._id === option._id
-      );
-
-      let newSelectedItems;
-      if (alreadySelected) {
-        // Remove if already selected
-        newSelectedItems = selectedItems.filter(
-          (item) => item.value !== option.value && item._id !== option._id
-        );
-      } else {
-        // Add if not already selected
-        newSelectedItems = [...selectedItems, option];
-      }
-
-      setSelectedItems(newSelectedItems);
-      setShowOptions(false);
-
-      if (onSelect) {
-        onSelect(option);
-      }
-    } else {
-      // For single select, close dropdown and select the option
-      setShowOptions(false);
-      if (onSelect) {
-        onSelect(option);
-      }
-    }
   };
 
-  // Effect to filter options based on search term
-  useEffect(() => {
-    if (searchTerm) {
-      const newOptions =
-        options?.filter((option) =>
-          option.label?.toLowerCase().includes(searchTerm.toLowerCase())
-        ) || [];
-      setData(newOptions);
-    } else {
-      setData(options || []);
-    }
-  }, [searchTerm, options]);
+  const filteredOptions = options.filter((option) => {
+    if (!searchTerm) return true;
 
-  // Effect to update data when options change
-  useEffect(() => {
-    setData(options || []);
-  }, [options]);
+    const stringLabel = typeof option.label === "string" ? option.label : "";
+    const search = searchTerm.toLowerCase();
+
+    return (
+      stringLabel.toLowerCase().includes(search) ||
+      option.value.toLowerCase().includes(search)
+    );
+  });
 
   return (
     <div ref={divRef} className="relative flex-1 space-y-2.5">
@@ -146,7 +225,7 @@ const Select = ({
         >
           {label} {props.required && <sup className="text-[#DD2E44]">*</sup>}
         </small>
-      )}{" "}
+      )}
       {/* Select button */}
       <button
         className={classNames(
@@ -154,7 +233,7 @@ const Select = ({
           variant === "coloured"
             ? "bg-primary/5 border-primary"
             : "border-gray",
-          selected || selectedItems.length > 0
+          selectedOptions.length > 0
             ? "text-neutral-800"
             : variant === "coloured"
             ? "text-primary"
@@ -164,21 +243,23 @@ const Select = ({
         onClick={handleClick}
         type="button"
         name={name}
-        disabled={props.disabled}
+        disabled={disabled}
+        data-select-trigger
       >
         {props?.icon && <Image src={filterIcon} alt="filter" />}
+        {selectedOptions.length === 0 && <span>{placeholder}</span>}
 
-        {isMulti ? (
-          selectedItems.length === 0 ? (
-            <span>{placeholder || `Select ${name}`}</span>
-          ) : (
-            <span className="sr-only">
-              {selectedItems.length} items selected
-            </span>
-          )
-        ) : (
-          <span>{selected || placeholder || `Select ${name}`}</span>
-        )}
+        {selectedOptions.length > 0 &&
+          (isMulti
+            ? formattedLabel || (
+                <span className="sr-only">
+                  {selectedOptions.length} items selected
+                </span>
+              )
+            : formattedLabel ||
+              selectedOptions[0].label ||
+              selectedOptions[0].value ||
+              placeholder)}
 
         <RxCaretDown
           className={classNames(
@@ -188,32 +269,22 @@ const Select = ({
           )}
         />
       </button>
+
       {/* Display selected items as tags for multi-select */}
-      {isMulti && selectedItems.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-2">
-          {selectedItems.map((item, index) => (
+      {isMulti && (
+        <div className="flex flex-wrap gap-2">
+          {selectedOptions.map((option, index) => (
             <div
               key={index}
               className="flex items-center gap-1 px-2 py-1 rounded-md bg-primary/10 text-neutral-800"
             >
-              <span>{item.label || item.name}</span>
+              <span>{option.label || option.value}</span>
               <button
                 type="button"
                 className="ml-1 text-neutral-800 hover:text-primary"
                 onClick={(e) => {
                   e.stopPropagation();
-                  const newSelectedItems = selectedItems.filter(
-                    (_, i) => i !== index
-                  );
-                  setSelectedItems(newSelectedItems);
-                  // Notify parent component about the removal
-                  if (onSelect) {
-                    onSelect({
-                      action: "remove",
-                      item,
-                      selectedItems: newSelectedItems,
-                    });
-                  }
+                  handleDeselectOption(option);
                 }}
               >
                 ✕
@@ -222,11 +293,14 @@ const Select = ({
           ))}
         </div>
       )}
-      {props?.error && <small className="text-[#DD2E44]">{props?.error}</small>}
+
+      {error && <small className="text-[#DD2E44]">{error}</small>}
+
       {/* Options dropdown */}
       {showOptions && (
         <div
-          className="absolute top-full right-0 mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray/20 no-scrollbar"
+          className="absolute mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray/20 no-scrollbar"
+          data-select-content
           ref={dropdownRef}
         >
           {/* Search input */}
@@ -245,7 +319,7 @@ const Select = ({
             <input
               type="text"
               value={apiSearchTerm}
-              onChange={(e) => setApiSearchTerm(e.target.value)}
+              onChange={(e) => setApiSearchTerm?.(e.target.value)}
               name="searchterm"
               placeholder={`Type to at least 3 letter to search list`}
               className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray my-2"
@@ -256,19 +330,18 @@ const Select = ({
           <div className="max-h-60 overflow-y-auto">
             {isLoading ? (
               <Spinner />
-            ) : data?.length === 0 ? (
+            ) : filteredOptions.length === 0 ? (
               <div className="px-4 py-2.5 text-gray-500">
                 No options available
               </div>
             ) : (
-              data?.map((option, index) => (
+              filteredOptions.map((option, index) => (
                 <div
                   key={index}
-                  className="px-4 py-2.5 cursor-pointer text-base last:border-0 text-neutral-800/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
-                  onClick={() => handleOptionClick(option)}
+                  className="px-4 py-2.5 cursor-pointer capitalize text-base last:border-0 text-neutral-800/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
+                  onClick={() => handleSelectOption(option)}
                 >
-                  {String(option.label).charAt(0).toUpperCase() +
-                    String(option.label).slice(1).toLowerCase()}
+                  {option.label}
                 </div>
               ))
             )}

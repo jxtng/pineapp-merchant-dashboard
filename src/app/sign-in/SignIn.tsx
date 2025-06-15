@@ -1,5 +1,6 @@
 import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
+import PhoneNumberInput from "@/src/components/inputs/PhoneNumberInput";
 import Spinner from "@/src/components/spinner";
 import useAuth from "@/src/hooks/auth/useAuth";
 import Link from "next/link";
@@ -25,21 +26,15 @@ const SignIn = () => {
       className="flex-col flex gap-6 mb-6"
     >
       {loginMethod === "phone" ? (
-        <PrimaryInput
-          name="phone_number"
-          variant="plain"
-          size="lg"
-          type="text"
+        <PhoneNumberInput
           label="Phone Number"
-          value={loginForm.values.phone_number}
-          onChange={loginForm.handleChange}
           onBlur={loginForm.handleBlur}
+          onChange={(val) => loginForm.setFieldValue("phone_number", val)}
           error={
             loginForm.touched.phone_number && !!loginForm.errors.phone_number
               ? loginForm.errors.phone_number
               : ""
           }
-          flag
         />
       ) : (
         <PrimaryInput

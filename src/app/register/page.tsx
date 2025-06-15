@@ -8,6 +8,7 @@ import useAuth from "@/src/hooks/auth/useAuth";
 import { useDataQueries } from "@/src/hooks/useDataQueries";
 import { useRouter } from "next/navigation";
 import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
+import PhoneNumberInput from "@/src/components/inputs/PhoneNumberInput";
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
@@ -27,20 +28,11 @@ export default function Register() {
         onSubmit={registerForm.handleSubmit}
         className="flex-col flex gap-3 mb-4"
       >
-        <PrimaryInput
-          name="phone_number"
-          variant="plain"
-          size="lg"
+        <PhoneNumberInput
           label="Phone Number"
-          type="string"
-          maxLength="11"
-          placeholder="9012345678"
-          value={registerForm.values.phone_number}
-          min={9}
-          onChange={registerForm.handleChange}
           onBlur={registerForm.handleBlur}
-          flag
-          required={true}
+          onChange={(val) => registerForm.setFieldValue("phone_number", val)}
+          placeholder="9012345678"
           error={
             registerForm.touched.phone_number &&
             !!registerForm.errors.phone_number

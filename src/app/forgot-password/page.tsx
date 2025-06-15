@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { phoneNumberSchema } from "@/src/utils/schemas";
 import useAuthQueries from "@/src/hooks/auth/useAuthQueries";
+import PhoneNumberInput from "@/src/components/inputs/PhoneNumberInput";
 
 export default function ForgotPassword() {
   const { forgotPasswordMutation } = useAuthQueries();
@@ -48,21 +49,15 @@ export default function ForgotPassword() {
             }
           />
         ) : (
-          <PrimaryInput
-            name="phone_number"
-            variant="plain"
-            size="lg"
-            type="text"
+          <PhoneNumberInput
             label="Phone Number"
-            value={form.values.phone_number}
-            onChange={form.handleChange}
             onBlur={form.handleBlur}
+            onChange={(val) => form.setFieldValue("phone_number", val)}
             error={
               form.touched.phone_number && !!form.errors.phone_number
                 ? form.errors.phone_number
                 : ""
             }
-            flag
           />
         )}
 

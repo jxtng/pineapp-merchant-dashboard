@@ -67,6 +67,10 @@ input:-internal-autofill-selected {
   input[type="radio"] {
     @apply accent-primary;
   }
+
+  :disabled {
+    @apply cursor-not-allowed;
+  }
 }
 
 /* Hide scrollbar */

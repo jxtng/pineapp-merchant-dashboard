@@ -151,9 +151,7 @@ export default function StaffPerformancePage() {
               placeholder="None"
               options={[{ label: "None", value: "" }].concat(months)}
               icon={true}
-              onSelect={(option: { value: string }) =>
-                setDueMonth(option.value)
-              }
+              onSelect={(option) => setDueMonth(option.value)}
             />
           </div>
           <div className="w-fit flex items-center gap-4">
@@ -168,7 +166,7 @@ export default function StaffPerformancePage() {
                 }))
               )}
               icon={true}
-              onSelect={(option: { value: string }) => setDueYear(option.value)}
+              onSelect={(option) => setDueYear(option.value)}
             />
           </div>
           <input
