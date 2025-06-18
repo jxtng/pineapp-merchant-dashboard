@@ -35,7 +35,10 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
       label: bank.name,
       value: bank.code,
     })) || [];
-  const roles = [{ label: "Admin" }, { label: "Staff" }];
+  const roles = [
+    { label: "Admin", value: "admin" },
+    { label: "Staff", value: "staff" },
+  ];
 
   const initialValues: StaffQuerries["createStaff"]["payload"] = {
     name: data?.staff?.name ?? "",
@@ -67,13 +70,13 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
   });
 
   const shiftDate = [
-    { label: "Monday" },
-    { label: "Tuesday" },
-    { label: "Wednesday" },
-    { label: "Thursday" },
-    { label: "Friday" },
-    { label: "Saturday" },
-    { label: "Sunday" },
+    { label: "Monday", value: "monday" },
+    { label: "Tuesday", value: "tuesday" },
+    { label: "Wednesday", value: "wednesday" },
+    { label: "Thursday", value: "thursday" },
+    { label: "Friday", value: "friday" },
+    { label: "Saturday", value: "saturday" },
+    { label: "Sunday", value: "sunday" },
   ];
 
   const handleSubmit = async (
@@ -185,9 +188,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                   placeholder="e.g Staff"
                   label="Role"
                   value={field.value}
-                  onSelect={(val: { label: string }) =>
-                    formik.setFieldValue(`role`, val.label)
-                  }
+                  onSelect={(val) => formik.setFieldValue(`role`, val.value)}
                   error={meta.touched && meta.error ? meta.error : ""}
                 />
               );
@@ -256,16 +257,13 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
             <Select
               onSelect={(option: { label: string; value: string }) => {
                 formik.setFieldValue(`account_details.bank.name`, option.label);
-
                 formik.setFieldValue(`account_details.bank.code`, option.value);
               }}
-              type="text"
               name="account_details.bank"
               searchPlaceholder="Search Bank"
               label="Select Bank"
               placeholder="e.g. GTBank"
               options={bankOptions || []}
-              onBlur={formik.handleBlur}
               searchable={true}
             />
           </div>
@@ -300,10 +298,10 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                                 placeholder="e.g Monday"
                                 label="Shift Start Day"
                                 value={field.value}
-                                onSelect={(val: { label: string }) =>
+                                onSelect={(val) =>
                                   formik.setFieldValue(
                                     `shifts.${index}.day`,
-                                    val.label
+                                    val.value
                                   )
                                 }
                                 error={

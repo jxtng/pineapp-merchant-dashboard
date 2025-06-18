@@ -448,7 +448,7 @@ export const CustomerCategoryCard: React.FC<{
   price?: number;
   image?: string;
   value?: number;
-  metrics?: string;
+  unit_of_measure?: string;
 }> = ({
   name,
   description,
@@ -458,7 +458,7 @@ export const CustomerCategoryCard: React.FC<{
   inventory,
   price,
   image,
-  metrics,
+  unit_of_measure,
 }) => {
   const isOutOfStock = !inventory || inventory <= 0;
   const hasReachedMaxStock = value === inventory;
@@ -499,7 +499,7 @@ export const CustomerCategoryCard: React.FC<{
           ₦{price?.toFixed(2)}
         </p>
         <p className="text-[14px] text-gray-600">
-          Stock: {inventory} {metrics && `(${metrics})`}
+          Stock: {inventory} {unit_of_measure && `(${unit_of_measure})`}
         </p>
         <div className="flex w-full gap-3 justify-end items-center">
           <button

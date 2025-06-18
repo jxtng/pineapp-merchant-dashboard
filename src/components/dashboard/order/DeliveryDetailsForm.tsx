@@ -47,7 +47,7 @@ const DeliveryDetailsForm: React.FC<{
         {/* State of Delivery */}
         <div>
           <Select
-            onSelect={(option: { label: string; value: string }) => {
+            onSelect={(option) => {
               form.setFieldValue("state", option.value);
               form.setFieldValue("lga", "");
             }}
@@ -56,8 +56,6 @@ const DeliveryDetailsForm: React.FC<{
             placeholder="Select State"
             options={states}
             name="state"
-            onChange={form.handleChange}
-            onBlur={form.handleBlur}
           />
           {form.touched.state && form.errors.state && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
@@ -83,8 +81,6 @@ const DeliveryDetailsForm: React.FC<{
               value: lga,
             }))}
             name="lga"
-            onChange={form.handleChange}
-            onBlur={form.handleBlur}
           />
           {form.touched.lga && form.errors.lga && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
@@ -132,8 +128,6 @@ const DeliveryDetailsForm: React.FC<{
               { label: "Third Party", value: "third_party" },
             ]}
             name="deliveryProvider"
-            onChange={form.handleChange}
-            onBlur={form.handleBlur}
           />
           {form.touched.deliveryProvider && form.errors.deliveryProvider && (
             <div className="text-[#D0342C] font-[400] text-[14px]">
