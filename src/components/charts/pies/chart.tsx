@@ -2,7 +2,7 @@ import { styled } from "@mui/material/styles";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { useDrawingArea } from "@mui/x-charts/hooks";
 import * as React from "react";
-import { ReservationStatusCounts } from "@/src/types/reservation";
+import { ReservationStatusCounts } from "@/src/schemas/reservation";
 
 interface ChartProps {
   statusCounts?: ReservationStatusCounts;

@@ -1,4 +1,4 @@
-import { loginFormSchema, registerFormSchema } from "@/src/utils/schemas";
+import { registerFormSchema } from "@/src/utils/schemas";
 import {
   formValidationSchema1,
   formValidationSchema2,
@@ -72,31 +72,6 @@ const useAuth = () => {
     }
     await verifyMutation.mutateAsync(data);
   };
-
-  /**
-   * Login functions
-   */
-
-  const loginForm = useFormik({
-    initialValues: {
-      phone_number: "",
-      password: "",
-      email: "",
-    },
-    validationSchema: loginFormSchema,
-    onSubmit: async (values) => {
-      const loginData = {
-        password: values.password,
-        ...(values.email
-          ? { email: values.email }
-          : { phone_number: values.phone_number }),
-      };
-      setPhoneNumber(values.phone_number);
-      setEmail(values.email);
-      await loginMutation.mutateAsync(loginData);
-    },
-  });
-
   /**
    * Registeration functions
    */
@@ -155,7 +130,6 @@ const useAuth = () => {
     registerForm,
     registerMutation,
     loginMutation,
-    loginForm,
     phoneNumber,
     email,
     view,

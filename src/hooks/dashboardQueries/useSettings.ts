@@ -1,6 +1,6 @@
 import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
-import { QuickAddStaffPayload } from "@/src/types/staff";
+import { QuickAddStaffPayload } from "@/src/schemas/staff";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtom, useAtomValue } from "jotai";

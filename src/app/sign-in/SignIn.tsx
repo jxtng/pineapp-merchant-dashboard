@@ -1,38 +1,42 @@
+"use client";
 import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import PhoneNumberInput from "@/src/components/inputs/PhoneNumberInput";
 import Spinner from "@/src/components/spinner";
 import useAuth from "@/src/hooks/auth/useAuth";
+import { loginFormSchema } from "@/src/schemas/auth.schema";
+import { useFormik } from "formik";
 import Link from "next/link";
 import { useState } from "react";
 
-const SignIn = () => {
-  const { loginForm, loginMutation } = useAuth();
-  const [loginMethod, setLoginMethod] = useState("phone");
+import { withZodSchema } from "@/src/schemas/schema";
 
-  const switchLoginMethod = () => {
-    loginForm.setValues({
-      ...loginForm.values,
-      email: "",
+const SignIn = () => {
+  const { loginMutation } = useAuth();
+  const [loginMethod, setLoginMethod] = useState("phone");
+  const form = useFormik({
+    initialValues: {
       phone_number: "",
-      password: loginForm.values.password,
-    });
-    setLoginMethod(loginMethod === "phone" ? "email" : "phone");
-  };
+      password: "",
+      email: "",
+    },
+    validate: withZodSchema(loginFormSchema),
+    onSubmit: async (values) => {
+      const loginData = loginFormSchema.parse(values);
+      await loginMutation.mutateAsync(loginData);
+    },
+  });
 
   return (
-    <form
-      onSubmit={loginForm.handleSubmit}
-      className="flex-col flex gap-6 mb-6"
-    >
+    <form onSubmit={form.handleSubmit} className="flex-col flex gap-6 mb-6">
       {loginMethod === "phone" ? (
         <PhoneNumberInput
           label="Phone Number"
-          onBlur={loginForm.handleBlur}
-          onChange={(val) => loginForm.setFieldValue("phone_number", val)}
+          onBlur={form.handleBlur}
+          onChange={(val) => form.setFieldValue("phone_number", val)}
           error={
-            loginForm.touched.phone_number && !!loginForm.errors.phone_number
-              ? loginForm.errors.phone_number
+            form.touched.phone_number && !!form.errors.phone_number
+              ? form.errors.phone_number
               : ""
           }
         />
@@ -43,13 +47,11 @@ const SignIn = () => {
           size="lg"
           type="email"
           label="Email"
-          value={loginForm.values.email}
-          onChange={loginForm.handleChange}
-          onBlur={loginForm.handleBlur}
+          value={form.values.email}
+          onChange={form.handleChange}
+          onBlur={form.handleBlur}
           error={
-            loginForm.touched.email && !!loginForm.errors.email
-              ? loginForm.errors.email
-              : ""
+            form.touched.email && !!form.errors.email ? form.errors.email : ""
           }
         />
       )}
@@ -60,12 +62,12 @@ const SignIn = () => {
         size="lg"
         type="password"
         label="Password"
-        value={loginForm.values.password}
-        onChange={loginForm.handleChange}
-        onBlur={loginForm.handleBlur}
+        value={form.values.password}
+        onChange={form.handleChange}
+        onBlur={form.handleBlur}
         error={
-          loginForm.touched.password && !!loginForm.errors.password
-            ? loginForm.errors.password
+          form.touched.password && !!form.errors.password
+            ? form.errors.password
             : ""
         }
       />
@@ -73,7 +75,10 @@ const SignIn = () => {
       <div className="flex justify-between items-center">
         <button
           type="button"
-          onClick={switchLoginMethod}
+          onClick={() => {
+            setLoginMethod(loginMethod === "phone" ? "email" : "phone");
+            form.resetForm();
+          }}
           className="text-sm text-gray-500 hover:text-gray-700"
         >
           Use {loginMethod === "phone" ? "email" : "phone number"} instead
@@ -84,19 +89,12 @@ const SignIn = () => {
       </div>
 
       <PrimaryButton
-        disabled={
-          !loginForm.values.password ||
-          (loginMethod === "phone"
-            ? !loginForm.values.phone_number
-            : !loginForm.values.email) ||
-          loginMutation.isPending ||
-          Object.keys(loginForm.errors).length > 0
-        }
+        disabled={form.isSubmitting}
         variant="green"
         size="sm"
         type="submit"
       >
-        {loginMutation.isPending ? <Spinner /> : "Login"}
+        {form.isSubmitting ? <Spinner /> : "Login"}
       </PrimaryButton>
 
       <p className="text-center mt-4">
