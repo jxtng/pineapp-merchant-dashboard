@@ -148,6 +148,7 @@ export default function Home() {
             href={hrUrl}
             rel="noopener noreferrer"
             className="p-8 bg-white rounded-xl text-center border-2 border-orange/10 transition hover:scale-105 hover:shadow-xl group"
+            data-slot="button"
           >
             <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-orange/10 rounded-xl">
               <HiUsers className="text-3xl text-orange" />
@@ -166,6 +167,7 @@ export default function Home() {
             href={accountingUrl}
             rel="noopener noreferrer"
             className="p-8 bg-white rounded-xl text-center border-2 border-yellowOrange/10 transition hover:scale-105 hover:shadow-xl group"
+            data-slot="button"
           >
             <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-yellowOrange/10 rounded-xl">
               <FaChartPie className="text-3xl text-yellowOrange" />

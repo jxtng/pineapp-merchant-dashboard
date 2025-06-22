@@ -89,7 +89,7 @@ const AuthLayout = ({
             <h2 className="font-bold text-neutral-800 mt-12 text-xl mb-4 text-center">
               {title}
             </h2>
-            <div className="w-full mt-3">{children}</div>
+            <div className="w-full mt-3 pb-4">{children}</div>
           </div>
         </div>
       </section>

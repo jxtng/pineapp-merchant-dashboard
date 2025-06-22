@@ -71,7 +71,11 @@ export const OrderLayout: React.FC<HeaderProps> = ({
 
         <div className="flex justify-end flex-col lg:flex-row gap-3">
           {newOrder && (
-            <PrimaryButton size="sm" width="w-fit" onClick={handleTakeNewOrder}>
+            <PrimaryButton
+              size="sm"
+              className="w-fit"
+              onClick={handleTakeNewOrder}
+            >
               Take New Order
             </PrimaryButton>
           )}

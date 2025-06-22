@@ -13,7 +13,6 @@ interface ButtonProps {
     | "light-green"
     | "mid-green";
   size?: "sm" | "md" | "lg";
-  width?: string;
   disabled?: boolean;
   onClick?: () => void;
   children: React.ReactNode;
@@ -24,7 +23,6 @@ interface ButtonProps {
 export const PrimaryButton: React.FC<ButtonProps> = ({
   variant,
   size,
-  width,
   disabled,
   onClick,
   children,
@@ -37,27 +35,25 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
     <button
       type={props.type ?? "button"}
       className={classNames(
-        width ?? "w-full",
         variant === "green"
-          ? "bg-primary text-white hover:enabled:bg-primary-light border-none"
+          ? "bg-primary text-white hover:bg-primary-light border-none"
           : variant === "light-green"
-          ? "bg-primary-light text-white hover:enabled:bg-primary border-none"
+          ? "bg-primary-light text-white hover:bg-primary border-none"
           : variant === "mid-green"
-          ? "bg-primary text-white hover:enabled:bg-primary border-none"
+          ? "bg-primary text-white hover:bg-primary border-none"
           : variant === "transparent"
-          ? "bg-transparent text-primary-light border border-primary-light hover:enabled:bg-primary hover:enabled:text-white"
+          ? "bg-transparent text-primary-light border border-primary-light hover:bg-primary hover:text-white"
           : variant === "violet"
           ? "border border-primary bg-white text-[#712258]"
           : variant === "red"
-          ? "border border-[#CD7F32] bg-white text-red-500 hover:enabled:bg-red-500 hover:enabled:text-white"
+          ? "border border-[#CD7F32] bg-white text-red-500 hover:bg-red-500 hover:text-white"
           : variant === "black"
           ? "border border-[#CD7F32] bg-neutral-800 text-red-500"
           : variant === "orange"
-          ? "bg-[#F47A36] hover:enabled:bg-[#904c27]"
+          ? "bg-[#F47A36] hover:bg-[#904c27]"
           : variant === "fill-red"
-          ? "bg-red-500 text-white hover:enabled:bg-red-700 border-none"
-          : "bg-primary-light text-white hover:enabled:bg-primary border-none",
-        disabled ? "opacity-70 cursor-not-allowed" : "",
+          ? "bg-red-500 text-white hover:bg-red-700 border-none"
+          : "bg-primary-light text-white hover:bg-primary border-none disabled:opacity-70 disabled:cursor-not-allowed",
         rounded ? "rounded-full" : "rounded-[10px]",
         "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center gap-2 text-center",
         padding ?? "px-10",

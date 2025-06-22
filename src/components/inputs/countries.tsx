@@ -1,6 +1,6 @@
 export const nigeria = {
   name: "Nigeria",
-  code: "+234",
+  code: "234",
   flag: () => (
     <svg viewBox="0 0 24 16" className="w-6 h-4">
       <rect width="8" height="16" fill="#008751" />
@@ -13,7 +13,7 @@ export const nigeria = {
 export const countries = [
   {
     name: "United States",
-    code: "+1",
+    code: "1",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#B22234" />
@@ -41,7 +41,7 @@ export const countries = [
   },
   {
     name: "Canada",
-    code: "+1",
+    code: "1",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="8" height="16" fill="#FF0000" />
@@ -56,7 +56,7 @@ export const countries = [
   },
   {
     name: "United Kingdom",
-    code: "+44",
+    code: "44",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#012169" />
@@ -71,7 +71,7 @@ export const countries = [
   },
   {
     name: "Germany",
-    code: "+49",
+    code: "49",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="5.33" fill="#000" />
@@ -82,7 +82,7 @@ export const countries = [
   },
   {
     name: "France",
-    code: "+33",
+    code: "33",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="8" height="16" fill="#0055A4" />
@@ -93,7 +93,7 @@ export const countries = [
   },
   {
     name: "Italy",
-    code: "+39",
+    code: "39",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="8" height="16" fill="#009246" />
@@ -104,7 +104,7 @@ export const countries = [
   },
   {
     name: "Spain",
-    code: "+34",
+    code: "34",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="4" fill="#AA151B" />
@@ -115,7 +115,7 @@ export const countries = [
   },
   {
     name: "Netherlands",
-    code: "+31",
+    code: "31",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="5.33" fill="#AE1C28" />
@@ -126,7 +126,7 @@ export const countries = [
   },
   {
     name: "Japan",
-    code: "+81",
+    code: "81",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="white" />
@@ -136,7 +136,7 @@ export const countries = [
   },
   {
     name: "China",
-    code: "+86",
+    code: "86",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#DE2910" />
@@ -152,7 +152,7 @@ export const countries = [
   },
   {
     name: "India",
-    code: "+91",
+    code: "91",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="5.33" fill="#FF9933" />
@@ -172,7 +172,7 @@ export const countries = [
   },
   {
     name: "Australia",
-    code: "+61",
+    code: "61",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#012169" />
@@ -193,7 +193,7 @@ export const countries = [
   },
   {
     name: "Brazil",
-    code: "+55",
+    code: "55",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#009639" />
@@ -210,7 +210,7 @@ export const countries = [
   },
   {
     name: "Mexico",
-    code: "+52",
+    code: "52",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="8" height="16" fill="#006847" />
@@ -223,7 +223,7 @@ export const countries = [
   },
   {
     name: "Russia",
-    code: "+7",
+    code: "7",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="5.33" fill="white" />
@@ -234,7 +234,7 @@ export const countries = [
   },
   {
     name: "South Korea",
-    code: "+82",
+    code: "82",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="white" />
@@ -259,7 +259,7 @@ export const countries = [
   },
   {
     name: "Turkey",
-    code: "+90",
+    code: "90",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#E30A17" />
@@ -275,7 +275,7 @@ export const countries = [
   nigeria,
   {
     name: "South Africa",
-    code: "+27",
+    code: "27",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#000C8A" />
@@ -291,7 +291,7 @@ export const countries = [
   },
   {
     name: "Egypt",
-    code: "+20",
+    code: "20",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="5.33" fill="#CE1126" />
@@ -304,7 +304,7 @@ export const countries = [
   },
   {
     name: "Saudi Arabia",
-    code: "+966",
+    code: "966",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#006C35" />
@@ -324,7 +324,7 @@ export const countries = [
   },
   {
     name: "Argentina",
-    code: "+54",
+    code: "54",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="5.33" fill="#75AADB" />
@@ -344,7 +344,7 @@ export const countries = [
   },
   {
     name: "Thailand",
-    code: "+66",
+    code: "66",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="2.67" fill="#ED1C24" />
@@ -357,7 +357,7 @@ export const countries = [
   },
   {
     name: "Vietnam",
-    code: "+84",
+    code: "84",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#DA020E" />
@@ -370,7 +370,7 @@ export const countries = [
   },
   {
     name: "Malaysia",
-    code: "+60",
+    code: "60",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <g>
@@ -400,7 +400,7 @@ export const countries = [
   },
   {
     name: "Singapore",
-    code: "+65",
+    code: "65",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="8" fill="#ED2939" />
@@ -419,7 +419,7 @@ export const countries = [
   },
   {
     name: "Philippines",
-    code: "+63",
+    code: "63",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <polygon points="0,0 10,8 0,16" fill="#0038A8" />
@@ -436,7 +436,7 @@ export const countries = [
   },
   {
     name: "Indonesia",
-    code: "+62",
+    code: "62",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="8" fill="#FF0000" />
@@ -446,7 +446,7 @@ export const countries = [
   },
   {
     name: "Poland",
-    code: "+48",
+    code: "48",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="8" fill="white" />
@@ -456,7 +456,7 @@ export const countries = [
   },
   {
     name: "Sweden",
-    code: "+46",
+    code: "46",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#006AA7" />
@@ -467,7 +467,7 @@ export const countries = [
   },
   {
     name: "Norway",
-    code: "+47",
+    code: "47",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#EF2B2D" />
@@ -480,7 +480,7 @@ export const countries = [
   },
   {
     name: "Denmark",
-    code: "+45",
+    code: "45",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#C60C30" />
@@ -491,7 +491,7 @@ export const countries = [
   },
   {
     name: "Finland",
-    code: "+358",
+    code: "358",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="white" />
@@ -502,7 +502,7 @@ export const countries = [
   },
   {
     name: "Belgium",
-    code: "+32",
+    code: "32",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="8" height="16" fill="#000" />
@@ -513,7 +513,7 @@ export const countries = [
   },
   {
     name: "Switzerland",
-    code: "+41",
+    code: "41",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="#FF0000" />
@@ -524,7 +524,7 @@ export const countries = [
   },
   {
     name: "Austria",
-    code: "+43",
+    code: "43",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="5.33" fill="#ED2939" />
@@ -535,7 +535,7 @@ export const countries = [
   },
   {
     name: "Portugal",
-    code: "+351",
+    code: "351",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="10" height="16" fill="#046A38" />
@@ -553,7 +553,7 @@ export const countries = [
   },
   {
     name: "Greece",
-    code: "+30",
+    code: "30",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <g>
@@ -575,7 +575,7 @@ export const countries = [
   },
   {
     name: "Israel",
-    code: "+972",
+    code: "972",
     flag: () => (
       <svg viewBox="0 0 24 16" className="w-6 h-4">
         <rect width="24" height="16" fill="white" />

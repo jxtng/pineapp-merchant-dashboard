@@ -73,7 +73,7 @@ const columns = [
     Cell: (row: any) => (
       <Link
         href={`/dashboard/staff/performance/${row._id}`}
-        className="w-fit px-2 py-1 rounded flex justify-center items-center text-primary-light hover:underline text-sx tracking-wider"
+        className="w-fit px-2 py-1 rounded flex justify-center items-center text-sx tracking-wider"
       >
         View
       </Link>
@@ -129,7 +129,7 @@ export default function StaffPerformancePage() {
       <div className="w-full md:px-8 mx-auto flex gap-4 justify-between sm:h-12 xxl:h-[4.4063rem] overflow-hidden">
         <h1 className="text-2xl font-bold">Staff Performance Review</h1>
         <Link href="/dashboard/staff/performance/new">
-          <PrimaryButton className="h-12 whitespace-nowrap " width="w-fit">
+          <PrimaryButton className="h-12 whitespace-nowrap " className="w-fit">
             New Performance Review
           </PrimaryButton>
         </Link>

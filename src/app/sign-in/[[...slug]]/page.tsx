@@ -1,10 +1,5 @@
 "use client";
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
 import AuthLayout from "@/src/components/layouts/authLayout";
-import Spinner from "@/src/components/spinner";
-import useAuth from "@/src/hooks/auth/useAuth";
-import Link from "next/link";
 import SignIn from "../SignIn";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -12,7 +7,6 @@ import { useAtomValue } from "jotai";
 import { authAtom } from "@/src/store/authAtoms";
 
 export default function Page({ params }: { params: { slug: string } }) {
-  const { loginForm, loginMutation } = useAuth();
   const router = useRouter();
   const auth: any = useAtomValue(authAtom);
 

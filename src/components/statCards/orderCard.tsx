@@ -624,7 +624,7 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
             <span className="font-semibold">₦{subtotal.toLocaleString()}</span>
           </div>
 
-          <div className="mt-auto items-center justify-center h-auto w-[96%] flex flex-col gap-5">
+          <div className="mt-auto justify-center h-auto w-[96%] flex flex-col gap-5">
             <PrimaryInput
               type="text"
               name="customerName"
@@ -854,7 +854,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
           <p className="text-gray-600 mb-4">
             There was an error processing your payment. Please try again.
           </p>
-          <button onClick={closeModal} className="text-primary hover:underline">
+          <button onClick={closeModal} className="link">
             Close
           </button>
         </div>

@@ -1,20 +1,31 @@
+import { useState } from "react";
 import { useFormik } from "formik";
-import { FiChevronDown, FiX } from "react-icons/fi";
 import Select from "../../select/select";
 import statesAndLgas from "../../../../public/data/area.json";
 import { PrimaryInput } from "../../inputs/input";
 import { type NewOrderTicket } from "@/src/utils/schemas";
+import { PrimaryButton } from "../../button/button";
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+} from "@mui/material";
+import Spinner from "../../spinner";
 
 const DeliveryDetailsForm: React.FC<{
   form: ReturnType<typeof useFormik<NewOrderTicket>>;
 }> = ({ form }) => {
+  const [isDeliveryModalOpen, setIsDeliveryModalOpen] = useState(false);
+
   const states = Object.keys(statesAndLgas).map((state) => ({
     label: state,
     value: state,
   }));
 
   return (
-    <div className="max-w-md mx-auto bg-white rounded-lg shadow-sm overflow-hidden">
+    <div className="mx-auto bg-white rounded-lg shadow-sm overflow-hidden">
       {/* Header */}
       <div className="bg-green-50 p-4">
         <h2 className="text-lg font-medium text-gray-800">Delivery Details</h2>
@@ -115,26 +126,33 @@ const DeliveryDetailsForm: React.FC<{
             </button>
           </div>
         </div> */}
-        <div className="w-full h-full flex-col flex">
-          <Select
-            onSelect={(option: { label: string; value: string }) => {
-              form.setFieldValue("deliveryProvider", option.value);
-            }}
-            value={form.values.deliveryProvider}
-            label="Select Delivery Provider"
-            placeholder="Pick a Delivery Provider"
-            options={[
-              { label: "Lucky Riders", value: "lucky_riders" },
-              { label: "Third Party", value: "third_party" },
-            ]}
-            name="deliveryProvider"
-          />
-          {form.touched.deliveryProvider && form.errors.deliveryProvider && (
-            <div className="text-[#D0342C] font-[400] text-[14px]">
-              {form.errors.deliveryProvider}
-            </div>
-          )}
-        </div>
+        <PrimaryButton
+          variant="transparent"
+          className="w-full"
+          onClick={() => setIsDeliveryModalOpen(true)}
+        >
+          Select Delivery Provider
+        </PrimaryButton>
+        <Dialog
+          open={isDeliveryModalOpen}
+          onClose={() => setIsDeliveryModalOpen(false)}
+        >
+          <DialogTitle>Select a delivery provider</DialogTitle>
+          <DialogContent>
+            <Spinner />
+          </DialogContent>
+          <DialogActions>
+            <PrimaryButton
+              variant="transparent"
+              onClick={() => setIsDeliveryModalOpen(false)}
+            >
+              Cancel
+            </PrimaryButton>
+            <PrimaryButton onClick={() => setIsDeliveryModalOpen(false)}>
+              Select
+            </PrimaryButton>
+          </DialogActions>
+        </Dialog>
 
         {/* 3rd Party Recipient Name */}
         <PrimaryInput

@@ -171,7 +171,7 @@ export default function AddUser() {
         <div className="flex items-end my-12 justify-end w-full">
           <PrimaryButton
             type="submit"
-            width="w-full lg:h-[2.5rem] h-[2rem]"
+            className="w-full lg:h-[2.5rem] h-[2rem]"
             disabled={quickAddStaff.isPending}
           >
             {quickAddStaff.isPending ? "Adding..." : "Add User"}

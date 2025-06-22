@@ -73,6 +73,13 @@ input:-internal-autofill-selected {
   }
 }
 
+@layer components {
+  a:not(:is(button > a), [data-slot="button"]),
+  .link {
+    @apply underline underline-offset-2 decoration-[2px] text-primary hover:decoration-1 hover:decoration-double font-medium;
+  }
+}
+
 /* Hide scrollbar */
 .no-scrollbar::-webkit-scrollbar,
 body::-webkit-scrollbar {

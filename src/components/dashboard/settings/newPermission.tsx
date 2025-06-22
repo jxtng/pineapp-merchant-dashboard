@@ -123,7 +123,7 @@ const NewPermission = () => {
       <div className="flex items-end my-12 justify-end w-full">
         <PrimaryButton
           type="submit"
-          width="w-full"
+          className="w-full"
           disabled={formik.isSubmitting}
         >
           {formik.isSubmitting ? "Adding..." : "Add"}

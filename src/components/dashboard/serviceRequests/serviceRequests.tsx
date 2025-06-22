@@ -432,7 +432,7 @@ function ServiceRequests() {
             <div className="flex gap-4">
               <a
                 href="/dashboard/service-categories"
-                className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
+                className="inline-flex items-center gap-2"
               >
                 View & Edit Service Categories {">>"}
               </a>

@@ -83,13 +83,7 @@ export default function ForgotPassword() {
 
       <div className="text-center mt-11">
         <span>
-          Don't have an account?{" "}
-          <Link
-            href="/register"
-            className="hover:underline font-semibold text-green"
-          >
-            Register Here
-          </Link>
+          Don't have an account? <Link href="/register">Register Here</Link>
         </span>
       </div>
     </AuthLayout>

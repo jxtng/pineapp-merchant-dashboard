@@ -9,6 +9,7 @@ import { useDataQueries } from "@/src/hooks/useDataQueries";
 import { useRouter } from "next/navigation";
 import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
 import PhoneNumberInput from "@/src/components/inputs/PhoneNumberInput";
+import Link from "next/link";
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
@@ -129,13 +130,7 @@ export default function Register() {
 
       <div className="mt-4 text-center mb-4">
         <span>Already have an account? </span>
-        <button
-          type="button"
-          className="text-green-600 hover:underline"
-          onClick={() => router.push("/sign-in/business")}
-        >
-          Login
-        </button>
+        <Link href="/sign-in/business">Login</Link>
       </div>
     </AuthLayout>
   );

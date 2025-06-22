@@ -83,9 +83,7 @@ const SignIn = () => {
         >
           Use {loginMethod === "phone" ? "email" : "phone number"} instead
         </button>
-        <Link href="/forgot-password" className="hover:underline">
-          Forgot Password
-        </Link>
+        <Link href="/forgot-password">Forgot Password</Link>
       </div>
 
       <PrimaryButton
@@ -98,13 +96,7 @@ const SignIn = () => {
       </PrimaryButton>
 
       <p className="text-center mt-4">
-        Don't have an account?{" "}
-        <Link
-          href="/register"
-          className="hover:underline font-semibold text-green"
-        >
-          Register Here
-        </Link>
+        Don't have an account? <Link href="/register">Register Here</Link>
       </p>
     </form>
   );
