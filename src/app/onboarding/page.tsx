@@ -10,23 +10,25 @@ import Spinner from "@/src/components/spinner";
 import useAuth from "@/src/hooks/auth/useAuth";
 import { useDataQueries } from "@/src/hooks/useDataQueries";
 import { businessNameAtom } from "@/src/store/uiAtoms";
-import { formDataAtom, OnboardingFormData } from "@/src/utils/formData";
-import {
-  formValidationSchema1,
-  formValidationSchema2,
-} from "@/src/utils/validations";
 import { Form, Formik } from "formik";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useState, useEffect } from "react";
 import { authAtom } from "@/src/store/authAtoms";
 import { useRouter } from "next/navigation";
+import { getInitialValues, withZodSchema } from "@/src/utils/zod";
+import {
+  NewMerchant,
+  newMerchantSchema,
+  newMerchantSchemaOne,
+  newMerchantSchemaTwo,
+} from "@/src/schemas/merchant.schema";
+import { z } from "zod/v4";
 
 export default function OnboardingPage() {
   const setBusinessName = useSetAtom(businessNameAtom);
   const setAuth = useSetAtom(authAtom);
   const auth = useAtomValue(authAtom);
   const router = useRouter();
-  const formData = useAtomValue(formDataAtom);
   const { bankList, merchantCategoryList } = useDataQueries();
   const [currentStep, setCurrentStep] = useState(0);
   const { onBoardingMutation } = useAuth();
@@ -49,9 +51,9 @@ export default function OnboardingPage() {
 
   // Redirect if onboarding is already completed
   useEffect(() => {
-    // if (auth?.isOnboardingCompleted && currentStep !== 2) {
-    //   router.push("/");
-    // }
+    if (auth?.isOnboardingCompleted && currentStep !== 2) {
+      router.push("/");
+    }
   }, [auth?.isOnboardingCompleted, router, currentStep]);
 
   // If we're checking onboarding status, show nothing - but allow step 3
@@ -59,19 +61,10 @@ export default function OnboardingPage() {
   //   return null;
   // }
 
-  const handleSubmit = async (values: OnboardingFormData) => {
+  const handleSubmit = async (values: NewMerchant) => {
     setIsSubmitting(true);
-    // Ensure the required fields are sent as strings
-    const payload = {
-      ...values,
-      nin: values.nin.toString(),
-      bvn: values.bvn.toString(),
-      cac: values.cac.toString(),
-      number_of_staff: values.number_of_staff.toString(),
-      phone_number: values.phone_number.toString(),
-      tin: values.tin.toString(),
-      business_phone: values.business_phone.toString(),
-    };
+    // parse values to match schema
+    const payload = newMerchantSchema.parse(values);
 
     try {
       const response = await onBoardingMutation.mutateAsync(payload);
@@ -88,7 +81,7 @@ export default function OnboardingPage() {
         merchant: response.data.merchant._id,
       });
 
-      nextStep();
+      setCurrentStep(currentStep + 1);
     } catch (error) {
       console.error("Submission error:", error);
     } finally {
@@ -96,29 +89,27 @@ export default function OnboardingPage() {
     }
   };
 
-  const nextStep = () => setCurrentStep((prev) => prev + 1);
-
-  const getValidationSchema = () => {
-    switch (currentStep) {
-      case 0:
-        return formValidationSchema1;
-      case 1:
-        return formValidationSchema2;
-      default:
-        return undefined;
-    }
+  const getValidationFunction = () => {
+    return withZodSchema(
+      currentStep === 0
+        ? newMerchantSchemaOne
+        : currentStep === 1
+        ? newMerchantSchemaTwo
+        : z.object({})
+    );
   };
+
   const handleNextClick = async (
     validateForm: any,
     setTouched: any,
-    values: OnboardingFormData
+    values: NewMerchant
   ) => {
     const errors = await validateForm(values);
 
     if (Object.keys(errors).length === 0) {
       if (currentStep === 0) {
         setBusinessName(values.name.split(" ").join("_"));
-        nextStep();
+        setCurrentStep(currentStep + 1);
       } else {
         if (currentStep === 1) await handleSubmit(values);
       }
@@ -130,8 +121,8 @@ export default function OnboardingPage() {
   return (
     <OnBoardingLayout logo={logo}>
       <Formik
-        initialValues={formData}
-        validationSchema={getValidationSchema()}
+        initialValues={getInitialValues(newMerchantSchema)}
+        validate={getValidationFunction()}
         onSubmit={handleSubmit}
       >
         {({ validateForm, setTouched, values, errors }) => (
@@ -167,40 +158,40 @@ export default function OnboardingPage() {
                   </div>
                 )}
 
-              <div className="flex gap-2">
+              {Object.keys(errors).length > 0 && (
+                <p className="text-red-600">Some fields have errors... </p>
+              )}
+              {/* Action Buttons */}
+              <div className="flex gap-2 justify-end *:grow">
                 {currentStep === 1 && (
-                  <div className="flex justify-end mt-4 w-full items-center ">
-                    <PrimaryButton
-                      type="button"
-                      variant="transparent"
-                      onClick={() => setCurrentStep((prev) => prev - 1)}
-                      className="btn btn-primary z-30 lg:h-14 h-12"
-                    >
-                      Back
-                    </PrimaryButton>
-                  </div>
+                  <PrimaryButton
+                    type="button"
+                    variant="transparent"
+                    onClick={() => setCurrentStep((prev) => prev - 1)}
+                    className="btn btn-primary z-30 lg:h-14 h-12"
+                  >
+                    Back
+                  </PrimaryButton>
                 )}
                 {currentStep <= 1 && (
-                  <div className="flex justify-end mt-4 w-full items-center ">
-                    <PrimaryButton
-                      type="button"
-                      variant="green"
-                      onClick={() =>
-                        handleNextClick(validateForm, setTouched, values)
-                      }
-                      disabled={isSubmitting}
-                      className="btn btn-primary z-30 lg:h-14 h-12"
-                    >
-                      {isSubmitting ? (
-                        <Spinner size="size-5" />
-                      ) : currentStep < 1 ? (
-                        "Click to Proceed"
-                      ) : (
-                        "Proceed"
-                      )}
-                    </PrimaryButton>
-                  </div>
-                )}{" "}
+                  <PrimaryButton
+                    type="button"
+                    variant="green"
+                    onClick={() =>
+                      handleNextClick(validateForm, setTouched, values)
+                    }
+                    disabled={isSubmitting}
+                    className="btn btn-primary z-30 lg:h-14 h-12"
+                  >
+                    {isSubmitting ? (
+                      <Spinner size="size-5" />
+                    ) : currentStep < 1 ? (
+                      "Click to Proceed"
+                    ) : (
+                      "Proceed"
+                    )}
+                  </PrimaryButton>
+                )}
               </div>
             </div>
           </Form>

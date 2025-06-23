@@ -7,7 +7,6 @@ import {
   RegisterPayload,
 } from "@/src/api/types";
 import { authAtom } from "@/src/store/authAtoms";
-import { OnboardingFormData } from "@/src/utils/formData";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSetAtom, useAtom } from "jotai";
@@ -22,6 +21,7 @@ import {
 } from "@/src/store/uiAtoms";
 import * as Yup from "yup";
 import { resetPasswordSchema } from "@/src/utils/schemas";
+import { NewMerchant } from "@/src/schemas/merchant.schema";
 
 const useAuthQueries = () => {
   const queryClient = useQueryClient();
@@ -195,7 +195,7 @@ const useAuthQueries = () => {
 
   const onBoardingMutation = useMutation({
     mutationFn: async (
-      credentials: OnboardingFormData
+      credentials: NewMerchant
     ): Promise<OnBoardingResponse> => {
       return api.post(APIEndpoints.auth.MERCHANTS, credentials, {
         headers: {

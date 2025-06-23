@@ -28,7 +28,6 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
   children,
   className,
   rounded,
-  padding,
   ...props
 }) => {
   return (
@@ -55,8 +54,7 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
           ? "bg-red-500 text-white hover:bg-red-700 border-none"
           : "bg-primary-light text-white hover:bg-primary border-none disabled:opacity-70 disabled:cursor-not-allowed",
         rounded ? "rounded-full" : "rounded-[10px]",
-        "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center gap-2 text-center",
-        padding ?? "px-10",
+        "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center gap-2 text-center px-4",
         "transition-all py-2.5",
         className
       )}

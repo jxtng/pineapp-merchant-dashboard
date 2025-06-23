@@ -9,7 +9,7 @@ import { useFormik } from "formik";
 import Link from "next/link";
 import { useState } from "react";
 
-import { withZodSchema } from "@/src/schemas/schema";
+import { withZodSchema } from "@/src/utils/zod";
 
 const SignIn = () => {
   const { loginMutation } = useAuth();

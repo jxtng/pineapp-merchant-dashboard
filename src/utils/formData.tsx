@@ -47,26 +47,6 @@ interface WorkDaysErrors {
   close_time: string | number;
 }
 
-export interface OnboardingFormData {
-  name: string;
-  business_owner_name: string;
-  category: string;
-  tin_category: string | number;
-  location: string;
-  cac: string;
-  tin: string;
-  address: string;
-  phone_number: string;
-  business_phone: string;
-  business_email: string;
-  account_details: BankData[];
-  work_period: WorkDays;
-  number_of_staff: string;
-  bvn: string;
-  nin: string;
-  esbn?: string;
-}
-
 export interface FormErrors {
   account_details?: BankErrors[];
   name?: string;
@@ -85,39 +65,3 @@ export interface FormErrors {
   bvn: string;
   // products: ServiceDataErrors[];
 }
-
-const initialFormData: OnboardingFormData = {
-  name: "",
-  category: "",
-  tin_category: "",
-  location: "",
-  cac: "",
-  tin: "",
-  bvn: "",
-  nin: "",
-  business_email: "",
-  business_owner_name: "",
-  address: "",
-  phone_number: "",
-  business_phone: "",
-  esbn: "",
-  account_details: [
-    {
-      account_name: "",
-      account_number: "",
-      bank: {
-        name: "",
-        code: "",
-      },
-    },
-  ],
-  work_period: {
-    day_from: "",
-    day_to: "",
-    open_time: "",
-    close_time: "",
-  },
-  number_of_staff: "",
-};
-
-export const formDataAtom = atom<OnboardingFormData>(initialFormData);

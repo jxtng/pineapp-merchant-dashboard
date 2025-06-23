@@ -65,6 +65,7 @@ const PhoneNumberInput: React.FC<PhoneNumberInputProps> = ({
 
         <input
           type="text"
+          name={name}
           className={classNames(
             "bg-transparent w-full h-auto outline-none text-neutral-800",
             classes?.input

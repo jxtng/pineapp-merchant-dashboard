@@ -1,9 +1,8 @@
 // @ts-nocheck
-import { AddButton } from "@/src/components/button/button";
+import { AddButton, PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import Select from "@/src/components/select/select";
 import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { BankErrors, OnboardingFormData } from "@/src/utils/formData";
 import { notify } from "@/src/utils/function";
 import {
   closingTime,
@@ -11,12 +10,21 @@ import {
   workingDaysFrom,
   workingDaysTo,
 } from "@/src/utils/mockdata";
-import { FieldArray, FormikErrors, useFormikContext } from "formik";
+import {
+  Field,
+  FieldArray,
+  FieldProps,
+  FormikErrors,
+  useFormikContext,
+} from "formik";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { FaTrash } from "react-icons/fa";
 import plus from "../../../public/onboardingIcons/plus.svg";
 import Spinner from "../spinner";
+import { BiPlus } from "react-icons/bi";
+import { BsTrash } from "react-icons/bs";
+import { NewMerchant } from "@/src/schemas/merchant.schema";
 
 type Props = {
   bankOptions: { label: string; value: string }[];
@@ -32,7 +40,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
     touched,
     setFieldValue,
     setFieldError,
-  } = useFormikContext<OnboardingFormData>();
+  } = useFormikContext<NewMerchant>();
 
   const bankIndex = index ?? 0;
   const { bankDetails, bankList, isBankListError } = useDataQueries();
@@ -159,10 +167,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                       {" "}
                       <div className="w-full flex-col">
                         <Select
-                          onSelect={(option: {
-                            label: string;
-                            value: string;
-                          }) => {
+                          onSelect={(option) => {
                             setFieldValue(
                               `account_details.${index}.bank.name`,
                               option.label
@@ -173,13 +178,11 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                               option.value
                             );
                           }}
-                          type="text"
-                          value={bank?.bank?.name}
+                          value={values.account_details[index].bank.code}
                           name={`account_details.${index}.bank`}
                           label="Select Bank"
                           placeholder="Select Bank"
                           options={bankOptions || []}
-                          onBlur={handleBlur}
                           searchable={true}
                           error={
                             touched.account_details?.[index]?.bank &&
@@ -294,13 +297,10 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onSelect={(option: { label: string; value: string }) => {
                 setFieldValue("work_period.day_from", option.value);
               }}
-              type="text/number"
               value={values.work_period.day_from}
               label="Days (from)"
               placeholder="Select first working day"
               name="work_period.day_from"
-              onChange={handleChange}
-              onBlur={handleBlur}
             />
 
             {touched.work_period?.day_from && errors.work_period?.day_from && (
@@ -316,13 +316,10 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onSelect={(option: { label: string; value: string }) => {
                 setFieldValue("work_period.day_to", option.value);
               }}
-              type="text/number"
               value={values.work_period.day_to}
               label="Days (To)"
               placeholder="Select last working day"
               name="work_period.day_to"
-              onChange={handleChange}
-              onBlur={handleBlur}
             />
             {touched.work_period?.day_to && errors.work_period?.day_to && (
               <div className="text-[#D0342C] font-[400] text-[14px]">
@@ -333,17 +330,14 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
 
           <div className="w-full flex-col flex">
             <Select
-              onSelect={(option: { label: string; value: string }) => {
+              onSelect={(option) => {
                 setFieldValue("work_period.open_time", option.value);
               }}
               label="Opening Time"
               placeholder="Select Opening Time"
-              type="text/number"
               name="work_period.open_time"
               value={values.work_period.open_time}
               options={openingTime}
-              onChange={handleChange}
-              onBlur={handleBlur}
             />
             {touched.work_period?.open_time &&
               errors.work_period?.open_time && (
@@ -361,11 +355,8 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               name="work_period.close_time"
               label="Closing Time"
               placeholder="Select Closing Time"
-              type="text/number"
               value={values.work_period.close_time}
               options={closingTime}
-              onChange={handleChange}
-              onBlur={handleBlur}
             />
             {touched.work_period?.close_time &&
               errors.work_period?.close_time && (
@@ -393,7 +384,99 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               </div>
             )}
           </div>
+          <div className="w-full flex-col flex">
+            <PrimaryInput
+              name="takeout_fee"
+              label="Takeout Fee"
+              placeholder="Enter Takeout Fee"
+              type="number"
+              value={values.takeout_fee}
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {touched.takeout_fee && errors.takeout_fee && (
+              <div className="text-[#D0342C] font-[400] text-[14px]">
+                {errors.takeout_fee}
+              </div>
+            )}
+          </div>
         </div>
+
+        <FieldArray name="store_locations">
+          {({ push, remove }) => (
+            <fieldset className="space-y-4 border rounded-lg p-4 w-full">
+              <legend>Store Locations</legend>
+              {values.store_locations.map((location, index) => (
+                <div
+                  key={index}
+                  className="grid md:grid-cols-2 gap-2 border-black [&:not(:last-of-type)]:border-b"
+                >
+                  <Field name={`store_locations.${index}.name`}>
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        placeholder="Store Location Name"
+                        type="text"
+                        label="Name of Location"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ""}
+                      />
+                    )}
+                  </Field>
+                  <Field name={`store_locations.${index}.state`}>
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        placeholder="Store Location State"
+                        type="text"
+                        label="State"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ""}
+                      />
+                    )}
+                  </Field>
+                  <Field name={`store_locations.${index}.lga`}>
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        placeholder="Store Location LGA"
+                        type="text"
+                        label="LGA"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ""}
+                      />
+                    )}
+                  </Field>
+                  <Field name={`store_locations.${index}.address`}>
+                    {({ field, meta }: FieldProps) => (
+                      <PrimaryInput
+                        type="text"
+                        label="Address"
+                        {...field}
+                        error={meta.touched && meta.error ? meta.error : ""}
+                      />
+                    )}
+                  </Field>
+
+                  <AddButton
+                    className="w-fit text-red-500 border-red-500 hover:bg-red-100"
+                    variant="red"
+                    onClick={() => remove(index)}
+                  >
+                    <BsTrash />
+                  </AddButton>
+                </div>
+              ))}
+
+              <PrimaryButton
+                variant="transparent"
+                onClick={() =>
+                  push({ name: "", address: "", state: "", lga: "" })
+                }
+              >
+                <BiPlus />
+                Add Store Location
+              </PrimaryButton>
+            </fieldset>
+          )}
+        </FieldArray>
       </div>
     </div>
   );

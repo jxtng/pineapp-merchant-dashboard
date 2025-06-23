@@ -12,22 +12,23 @@ import {
 import { stIcons } from "@/src/assets/icons";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import { AddButton, PrimaryButton } from "@/src/components/button/button";
-import { classNames, formatIsoDate } from "@/src/utils/function";
+import { classNames } from "@/src/utils/function";
 import { MdEdit, MdSave } from "react-icons/md";
 import { staffPerformanceSchema } from "@/src/utils/schemas";
 import { FaPlus } from "react-icons/fa6";
 import * as Yup from "yup";
 import { TbLoader2 } from "react-icons/tb";
-import {
-  Description,
-  Dialog,
-  DialogPanel,
-  DialogTitle,
-} from "@headlessui/react";
 import StarRating, { ratings } from "./rating";
 import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
 import StaffInformation from "./staffInformation";
 import { isEmpty } from "lodash";
+import {
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+} from "@mui/material";
 
 const getCompatibleDateFormat = (isoDateString: string | undefined) => {
   if (!isoDateString) return "";
@@ -106,6 +107,11 @@ const PerformanceForm: React.FC<{
   if (attendanceMetrics.Date === "Invalid Date") {
     attendanceMetrics.Date = "NONE";
   }
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false);
+    if (mode === "create") formik.resetForm();
+  };
 
   return (
     <div className="p-8 pt-0">
@@ -270,47 +276,30 @@ const PerformanceForm: React.FC<{
         </Form>
       </FormikProvider>
 
-      <Dialog
-        open={isDialogOpen}
-        onClose={() => setIsDialogOpen(false)}
-        className="relative z-50"
-      >
-        <div className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-neutral-800/80">
-          <DialogPanel className="max-w-lg space-y-4 rounded shadow bg-white p-8">
-            <div className="flex justify-center">
-              {stIcons["successSticker"]()}
-            </div>
-            <DialogTitle className="font-bold text-xl text-center">
-              Staff Performance Review{" "}
-              {mode === "update" ? "Update" : "Creation"} Successful
-            </DialogTitle>
-            <Description>
-              Staff ID: {formik.values.staff_id} performance review has been{" "}
-              {mode === "update" ? "updated" : "created"}. Click the &apos;Send
-              to Staff&apos;s Email&apos; button to share the review results
-              with the staff.
-            </Description>
-            <div className="flex gap-4">
-              <PrimaryButton
-                variant="transparent"
-                onClick={() => {
-                  if (mode === "create") formik.resetForm();
-                  setIsDialogOpen(false);
-                }}
-              >
-                Close
-              </PrimaryButton>
-              <PrimaryButton
-                onClick={() => {
-                  if (mode === "create") formik.resetForm();
-                  setIsDialogOpen(false);
-                }}
-              >
-                Send to Staff
-              </PrimaryButton>
-            </div>
-          </DialogPanel>
-        </div>
+      <Dialog open={isDialogOpen} onClose={() => setIsDialogOpen(false)}>
+        <DialogTitle className="text-center">
+          <div className="flex justify-center mb-2">
+            {stIcons["successSticker"]()}
+          </div>
+          Staff Performance Review {mode === "update" ? "Update" : "Creation"}{" "}
+          Successful
+        </DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            Staff ID: {formik.values.staff_id} performance review has been{" "}
+            {mode === "update" ? "updated" : "created"}. Click the &apos;Send to
+            Staff&apos;s Email&apos; button to share the review results with the
+            staff.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <PrimaryButton variant="transparent" onClick={handleDialogClose}>
+            Close
+          </PrimaryButton>
+          <PrimaryButton onClick={handleDialogClose}>
+            Send to Staff
+          </PrimaryButton>
+        </DialogActions>
       </Dialog>
     </div>
   );

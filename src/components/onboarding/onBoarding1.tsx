@@ -2,11 +2,12 @@
 import { PrimaryInput } from "@/src/components/inputs/input";
 import Select from "@/src/components/select/select";
 import useAuthQueries from "@/src/hooks/auth/useAuthQueries";
-import { OnboardingFormData } from "@/src/utils/formData";
 import { useFormikContext } from "formik";
 import { useEffect, useState } from "react";
 import { FaInfoCircle } from "react-icons/fa";
 import statesAndLgas from "../../../public/data/area.json";
+import PhoneNumberInput from "../inputs/PhoneNumberInput";
+import { NewMerchant } from "@/src/schemas/merchant.schema";
 
 type Props = { merchantCategoryOptions: { label: string; value: string }[] };
 
@@ -29,7 +30,7 @@ const InfoTooltip = ({
 
 export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   const { values, handleChange, handleBlur, errors, touched, setFieldValue } =
-    useFormikContext<OnboardingFormData>();
+    useFormikContext<NewMerchant>();
   const { getCac, getTin } = useAuthQueries();
   const [isPopulated, setIsPopulated] = useState(false);
   const resetFormFields = () => {
@@ -268,8 +269,8 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         size="lg"
         type="text/number"
         value={values.location}
-        label="Business Location"
-        placeholder="Enter Merchant Location"
+        label="Business State Location"
+        placeholder="Enter Merchant State"
         name="location"
         onChange={handleChange}
         onBlur={handleBlur}
@@ -284,21 +285,14 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
 
   const phoneNumber = (
     <div className="w-full flex-col flex">
-      <PrimaryInput
-        size="lg"
-        type="number"
-        value={values.phone_number}
+      <PhoneNumberInput
         label="Personal Phone Number"
         placeholder="Enter Phone Number"
         name="phone_number"
-        onChange={handleChange}
+        onChange={(value) => setFieldValue("phone_number", value)}
         onBlur={handleBlur}
+        error={errors.phone_number}
       />
-      {touched.phone_number && errors.phone_number && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
-          {errors.phone_number}
-        </div>
-      )}
     </div>
   );
 
@@ -367,23 +361,21 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
     </div>
   );
 
-  const lga = (
+  const address = (
     <div className="w-full h-full flex-col flex">
-      <Select
-        onSelect={(option: { label: string; value: string }) => {
-          setFieldValue("lga", option.value);
-        }}
-        value={values?.lga}
-        label="Select LGA of Business Operations"
-        placeholder="Select LGA"
-        options={statesAndLgas["Enugu"]}
-        name="lga"
+      <PrimaryInput
+        size="lg"
+        type="number"
+        value={values.address}
+        label="Business Address"
+        placeholder="Enter Business Address"
+        name="address"
         onChange={handleChange}
         onBlur={handleBlur}
       />
-      {touched.lga && errors.lga && (
+      {touched.address && errors.address && (
         <div className="text-[#D0342C] font-[400] text-[14px]">
-          {errors.lga}
+          {errors.address}
         </div>
       )}
     </div>
@@ -406,7 +398,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         {businessPhoneNumber}
 
         {businessLocation}
-        {lga}
+        {address}
 
         {esbn}
         {tinCategory}
