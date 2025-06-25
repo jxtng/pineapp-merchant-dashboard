@@ -18,12 +18,22 @@ export const useGetMerchantDetails = () => {
 };
 
 export const useStatesAndLgas = () => {
-  return useQuery({
+  return useQuery<{ [key: string]: string[] }>({
     queryKey: ["states"],
     queryFn: async () => {
       const response = await api.get("/logistics/nigerian-states-and-lgas");
-      console.log(response.data);
-      return response.data;
+      const statesArray = response.data.statesAndLgas;
+      const statesAsObject = statesArray?.reduce(
+        (
+          acc: Record<string, string[]>,
+          state: { state: string; lgas: string[] }
+        ) => {
+          acc[state.state] = state.lgas;
+          return acc;
+        },
+        {} as Record<string, string[]>
+      );
+      return statesAsObject;
     },
     staleTime: Infinity,
   });

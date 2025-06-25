@@ -49,7 +49,7 @@ export const newMerchantSchema = z.object({
     z.string().regex(/^[0-9]{3,15}$/, "CAC must be 3-15 digits")
   ),
   tin: optionalField(
-    z.string().regex(/^[0-9]{6,15}$/, "TIN must be 6-15 digits")
+    z.string().regex(/^(?!-)(?!.*--)(?!.*-$)[0-9A-Za-z-]+$/, "Invalid TIN")
   ),
   nin: optionalField(z.string().min(1, "Business NIN is required")),
   bvn: optionalField(z.string().min(1, "Business BVN is required")),
@@ -66,7 +66,8 @@ export const newMerchantSchema = z.object({
   takeout_fee: optionalField(
     z.coerce
       .number("Takeout fee must be a number")
-      .min(1, "Takeout fee must be greater than or equal to 1")
+      .min(1, "Takeout fee must be greater than or equal to 1"),
+    ["", 0]
   ),
   products: z.array(productSchema),
 });

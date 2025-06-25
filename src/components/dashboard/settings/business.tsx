@@ -25,7 +25,7 @@ import { BiPlus } from "react-icons/bi";
 
 export default function Business() {
   const { merchantDetails, updateBusinessInfoMutation } = useMerchantProfile();
-  // const states = useStatesAndLgas();
+  const states = useStatesAndLgas();
 
   const merchantData = merchantDetails?.data?.merchant;
   const initialValues: Merchant = {
@@ -86,6 +86,7 @@ export default function Business() {
           setFieldValue,
           initialValues,
           isSubmitting,
+          errors,
         }) => {
           return (
             <Form>
@@ -319,72 +320,101 @@ export default function Business() {
                   {({ push, remove }) => (
                     <fieldset className="space-y-4 border rounded-lg p-4">
                       <legend>Store Locations</legend>
-                      {values.store_locations.map((location, index) => (
-                        <div
-                          key={index}
-                          className="grid grid-cols-2 gap-2 border-black [&:not(:last-of-type)]:border-b"
-                        >
-                          <Field name={`store_locations.${index}.name`}>
-                            {({ field, meta }: FieldProps) => (
-                              <PrimaryInput
-                                placeholder="Store Location Name"
-                                type="text"
-                                label="Name of Location"
-                                {...field}
-                                error={
-                                  meta.touched && meta.error ? meta.error : ""
-                                }
-                              />
-                            )}
-                          </Field>
-                          <Field name={`store_locations.${index}.state`}>
-                            {({ field, meta }: FieldProps) => (
-                              <PrimaryInput
-                                placeholder="Store Location State"
-                                type="text"
-                                label="State"
-                                {...field}
-                                error={
-                                  meta.touched && meta.error ? meta.error : ""
-                                }
-                              />
-                            )}
-                          </Field>
-                          <Field name={`store_locations.${index}.lga`}>
-                            {({ field, meta }: FieldProps) => (
-                              <PrimaryInput
-                                placeholder="Store Location LGA"
-                                type="text"
-                                label="LGA"
-                                {...field}
-                                error={
-                                  meta.touched && meta.error ? meta.error : ""
-                                }
-                              />
-                            )}
-                          </Field>
-                          <Field name={`store_locations.${index}.address`}>
-                            {({ field, meta }: FieldProps) => (
-                              <PrimaryInput
-                                type="text"
-                                label="Address"
-                                {...field}
-                                error={
-                                  meta.touched && meta.error ? meta.error : ""
-                                }
-                              />
-                            )}
-                          </Field>
-
-                          <AddButton
-                            className="w-fit text-red-500 border-red-500 hover:bg-red-100"
-                            variant="red"
-                            onClick={() => remove(index)}
+                      {values.store_locations.map((location, index) => {
+                        return (
+                          <div
+                            key={index}
+                            className="grid grid-cols-2 gap-2 border-black [&:not(:last-of-type)]:border-b"
                           >
-                            <BsTrash />
-                          </AddButton>
-                        </div>
-                      ))}
+                            <Field name={`store_locations.${index}.name`}>
+                              {({ field, meta }: FieldProps) => (
+                                <PrimaryInput
+                                  placeholder="Store Location Name"
+                                  type="text"
+                                  label="Name of Location"
+                                  {...field}
+                                  error={
+                                    meta.touched && meta.error ? meta.error : ""
+                                  }
+                                />
+                              )}
+                            </Field>
+                            <Field name={`store_locations.${index}.state`}>
+                              {({ field, meta }: FieldProps) => (
+                                <Select
+                                  placeholder="Store Location State"
+                                  label="State"
+                                  isLoading={states.isPending}
+                                  searchable
+                                  {...field}
+                                  options={Object.keys(states?.data ?? []).map(
+                                    (state) => ({ label: state, value: state })
+                                  )}
+                                  onSelect={(option) => {
+                                    setFieldValue(
+                                      `store_locations.${index}.state`,
+                                      option.value
+                                    );
+                                    setFieldValue(
+                                      `store_locations.${index}.lga`,
+                                      ""
+                                    );
+                                  }}
+                                  error={
+                                    meta.touched && meta.error ? meta.error : ""
+                                  }
+                                />
+                              )}
+                            </Field>
+                            <Field name={`store_locations.${index}.lga`}>
+                              {({ field, meta }: FieldProps) => (
+                                <Select
+                                  placeholder="Store Location LGA"
+                                  label="LGA"
+                                  isLoading={states.isPending}
+                                  disabled={!location.state}
+                                  searchable
+                                  {...field}
+                                  options={
+                                    states.data?.[location.state]?.map(
+                                      (lga) => ({ label: lga, value: lga })
+                                    ) ?? []
+                                  }
+                                  onSelect={(option) => {
+                                    setFieldValue(
+                                      `store_locations.${index}.lga`,
+                                      option.value
+                                    );
+                                  }}
+                                  error={
+                                    meta.touched && meta.error ? meta.error : ""
+                                  }
+                                />
+                              )}
+                            </Field>
+                            <Field name={`store_locations.${index}.address`}>
+                              {({ field, meta }: FieldProps) => (
+                                <PrimaryInput
+                                  type="text"
+                                  label="Address"
+                                  {...field}
+                                  error={
+                                    meta.touched && meta.error ? meta.error : ""
+                                  }
+                                />
+                              )}
+                            </Field>
+
+                            <AddButton
+                              className="w-fit text-red-500 border-red-500 hover:bg-red-100"
+                              variant="red"
+                              onClick={() => remove(index)}
+                            >
+                              <BsTrash />
+                            </AddButton>
+                          </div>
+                        );
+                      })}
 
                       <PrimaryButton
                         variant="transparent"
@@ -400,7 +430,13 @@ export default function Business() {
                 </FieldArray>
               </div>
 
-              <div className="flex gap-2 items-end my-12 justify-center  md:justify-end w-full">
+              <div className="flex flex-col gap-2 items-end my-12 justify-center  md:justify-end w-full">
+                {Object.keys(errors).length > 0 && (
+                  <p className="text-red-500">
+                    Some fields are invalid &mdash;{" "}
+                    {Object.keys(errors).join(", ")}
+                  </p>
+                )}
                 <div className="flex gap-3 md:flex-row flex-col  items-center md:items-end w-fit h-auto">
                   <PrimaryButton
                     variant="transparent"
