@@ -6,6 +6,7 @@ import { Provider as JotaiProvider } from "jotai";
 import { getQueryClient } from "../api/getQueryClient";
 import { Toaster } from "react-hot-toast";
 import ThemeProvider from "../components/providers/themeProvider";
+import { PaymentProvider } from "../components/providers/paymentProvider";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const queryClient = getQueryClient();
@@ -13,7 +14,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     <>
       <QueryClientProvider client={queryClient}>
         <JotaiProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <PaymentProvider>{children}</PaymentProvider>
+          </ThemeProvider>
         </JotaiProvider>
         <ReactQueryDevtools initialIsOpen={false} />
       </QueryClientProvider>

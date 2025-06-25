@@ -11,7 +11,6 @@ import { useGetWalletFundingHistory } from "@/src/hooks/dashboardQueries/usePaym
 import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
-import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 import Empty from "../Empty";
 import Spinner from "../spinner";
 import FundWalletModal from "../modals/fundWalletModal";
@@ -36,8 +35,6 @@ function FundWallet() {
     limit: 50,
   });
 
-  const paystackPopup = usePaystackPopup();
-
   const handlePay = (amount: number) => {
     setAmountToFund(amount);
     setShowConfirmModal(true);
@@ -46,33 +43,10 @@ function FundWallet() {
   const confirmPayment = () => {
     if (!amountToFund) return;
 
-    payment.mutate(
-      {
-        amount: amountToFund,
-        type: "FUND_WALLET",
-      },
-      {
-        onSuccess: (response) => {
-          setShowConfirmModal(false);
-          const accessCode = response?.paymentInfo?.data?.access_code;
-          if (accessCode) {
-            paystackPopup(accessCode, {
-              onSuccess: () => {
-                refetch();
-              },
-              onCancel: () => {
-                refetch();
-              },
-            });
-          } else {
-            toast.error("No access code received from payment initialization.");
-          }
-        },
-        onError: (error) => {
-          toast.error(error?.message || "Payment failed");
-        },
-      }
-    );
+    payment.mutate({
+      amount: amountToFund,
+      type: "FUND_WALLET",
+    });
   };
 
   return (

@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
+import toast from "react-hot-toast";
 
 interface PaymentPayload {
   amount: number;
@@ -46,15 +47,28 @@ export const usePayment = () => {
       try {
         const response = await api.post(APIEndpoints.payments.PROCESS_PAYMENT, {
           ...payload,
-          callback_url: "https://app.pinebusinessgrow.com", // not necessary, users should return to the page and refresh to see payment status
+          callback_url: window.location.href, // Users should be redirected to the page that initiated the payment after payment
         });
         return response.data;
       } catch (error: any) {
         // Handle API error responses
-        const errorMessage =
-          error.response?.data?.message || error.message || "Payment failed";
-        throw new Error(errorMessage);
+        throw new Error(error.response?.data?.message || error.message);
       }
+    },
+    onSuccess(response) {
+      const paymentLink = response?.paymentInfo?.data?.link;
+      if (!paymentLink) return;
+
+      toast.success(
+        "Payment initiated successfully. Redirecting to payment gateway...",
+        { duration: Infinity }
+      );
+
+      // Redirect to the payment URL using windows.location.href directly after 1 second. The user will be redirected back after payment
+      setTimeout(() => (window.location.href = paymentLink), 1000);
+    },
+    onError(error) {
+      toast.error(error?.message || "Payment failed");
     },
   });
 };

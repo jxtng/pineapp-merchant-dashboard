@@ -21,7 +21,6 @@ import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import Modal, { useModal } from "@/src/components/modals/modal";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
-import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 
 const AddReservation = ({
   type,
@@ -212,8 +211,6 @@ const AddReservation = ({
     setShowConfirmModal(true);
   };
 
-  const paystackPopup = usePaystackPopup();
-
   const confirmPayment = () => {
     if (!paymentData) return;
 
@@ -226,30 +223,28 @@ const AddReservation = ({
       {
         onSuccess: (response) => {
           setShowConfirmModal(false);
-          const accessCode = response?.paymentInfo?.data?.access_code;
-          if (accessCode) {
-            paystackPopup(accessCode, {
-              onSuccess: () => {
-                updateReservationMutation.mutateAsync({
-                  id: paymentData.data._id,
-                  status: RESERVATION_STATUS.CONFIRMED,
-                });
-              },
-              onCancel: () => {
-                toast.error("Payment cancelled");
-                openModal();
-              },
-            });
-          } else {
-            toast.success("Payment initiated successfully");
-            updateReservationMutation.mutateAsync({
-              id: paymentData.data._id,
-              status: RESERVATION_STATUS.CONFIRMED,
-            });
-          }
+          // const accessCode = response?.paymentInfo?.data?.access_code;
+          // if (accessCode) {
+          //   paystackPopup(accessCode, {
+          //     onSuccess: () => {
+          //       updateReservationMutation.mutateAsync({
+          //         id: paymentData.data._id,
+          //         status: RESERVATION_STATUS.CONFIRMED,
+          //       });
+          //     },
+          //     onCancel: () => {
+          //       toast.error("Payment cancelled");
+          //       openModal();
+          //     },
+          //   });
+          // } else {
+          //   updateReservationMutation.mutateAsync({
+          //     id: paymentData.data._id,
+          //     status: RESERVATION_STATUS.CONFIRMED,
+          //   });
+          // }
         },
         onError: (error: any) => {
-          toast.error(error?.message || "Payment failed");
           openModal();
         },
       }

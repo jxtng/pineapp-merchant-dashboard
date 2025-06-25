@@ -1,7 +1,6 @@
 "use client";
 import Empty from "@/src/components/Empty";
 import { PrimaryInput } from "@/src/components/inputs/input";
-import Select from "@/src/components/select/select";
 import Spinner from "@/src/components/spinner";
 import PurchaseTaxCard from "@/src/components/statCards/purchaseTaxCard";
 import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
@@ -16,7 +15,6 @@ import { useState } from "react";
 import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
-import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 
 export function PayVatHistory() {
   const { data: merchantDetails, isLoading: isLoadingDetails } =
@@ -37,8 +35,6 @@ export function PayVatHistory() {
   const [selectedItem, setSelectedItem] = useState<any>(null);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
-  const paystackPopup = usePaystackPopup();
-
   const handlePay = (item: any) => {
     setSelectedItem(item);
     setShowConfirmModal(true);
@@ -47,34 +43,11 @@ export function PayVatHistory() {
   const confirmPayment = () => {
     if (!selectedItem) return;
 
-    payment.mutate(
-      {
-        amount: selectedItem.amount,
-        type: "TAX",
-        tax_id: selectedItem._id,
-      },
-      {
-        onSuccess: (response) => {
-          setShowConfirmModal(false);
-          const accessCode = response?.paymentInfo?.data?.access_code;
-          if (accessCode) {
-            paystackPopup(accessCode, {
-              onSuccess: () => {
-                refetch();
-              },
-              onCancel: () => {
-                refetch();
-              },
-            });
-          } else {
-            toast.success("Payment initiated successfully");
-          }
-        },
-        onError: (error: any) => {
-          toast.error(error?.message || "Payment failed");
-        },
-      }
-    );
+    payment.mutate({
+      amount: selectedItem.amount,
+      type: "TAX",
+      tax_id: selectedItem._id,
+    });
   };
 
   return (

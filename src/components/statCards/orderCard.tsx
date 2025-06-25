@@ -25,7 +25,6 @@ import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "../modals/PaymentConfirmationModal";
 import { FaClipboardList } from "react-icons/fa";
 import { FaTruckMoving } from "react-icons/fa6";
-import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 import { TbTruckDelivery } from "react-icons/tb";
 import { FiInfo } from "react-icons/fi";
 import { Tooltip } from "@mui/material";
@@ -50,7 +49,6 @@ const OrderCard: React.FC<{
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
   const [showPaymentConfirm, setShowPaymentConfirm] = useState(false);
-  const paystackPopup = usePaystackPopup();
   const payment = usePayment();
 
   const handlePayment = () => {
@@ -59,34 +57,11 @@ const OrderCard: React.FC<{
 
   const confirmPayment = () => {
     const total = order.sub_total + order.tax;
-    payment.mutate(
-      {
-        amount: total,
-        type: "ORDER",
-        order_id: order._id,
-      },
-      {
-        onSuccess: (response) => {
-          setShowPaymentConfirm(false);
-          const accessCode = response?.paymentInfo?.data?.access_code;
-          if (accessCode) {
-            paystackPopup(accessCode, {
-              onSuccess: () => {
-                // Handle success
-              },
-              onCancel: () => {
-                // Handle cancel
-              },
-            });
-          } else {
-            toast.success("Payment initiated successfully");
-          }
-        },
-        onError: (error) => {
-          toast.error(error?.message || "Payment failed");
-        },
-      }
-    );
+    payment.mutate({
+      amount: total,
+      type: "ORDER",
+      order_id: order._id,
+    });
   };
 
   return (
@@ -736,7 +711,6 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
   const payment = usePayment();
   const { isOpen, openModal, closeModal } = useModal();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const paystackPopup = usePaystackPopup();
 
   const handlePayment = () => {
     setShowConfirmModal(true);
@@ -752,25 +726,7 @@ export const PayTicket: React.FC<{ orderItems: any }> = ({ orderItems }) => {
         order_id: orderItems.order_id || orderItems._id,
       },
       {
-        onSuccess: (response) => {
-          setShowConfirmModal(false);
-          const accessCode = response?.paymentInfo?.data?.access_code;
-          if (accessCode) {
-            paystackPopup(accessCode, {
-              onSuccess: () => {
-                setOpenSidebar(false);
-              },
-              onCancel: () => {
-                setOpenSidebar(false);
-              },
-            });
-          } else {
-            toast.success("Payment initiated successfully");
-            setOpenSidebar(false);
-          }
-        },
         onError: (error: any) => {
-          toast.error(error?.message || "Payment failed");
           openModal();
         },
       }

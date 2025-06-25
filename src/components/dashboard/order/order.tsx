@@ -3,7 +3,7 @@ import { OrderLayout } from "@/src/components/layouts/orderLayout";
 import OrderCard from "@/src/components/statCards/orderCard";
 import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { useAtom } from "jotai";
+import { useSetAtom } from "jotai";
 import { isEmpty } from "lodash";
 import { ReactNode, useMemo, useState } from "react";
 import Empty from "../../Empty";
@@ -15,7 +15,6 @@ import OrderDetails from "./orderDetails";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
 import ViewModeSwitch from "../../table/ViewModeSwitch";
 import { usePayment } from "@/src/hooks/usePayment";
-import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 import { toast } from "react-hot-toast";
 import {
   mapToDisplayStatus,
@@ -32,7 +31,6 @@ function Order() {
   const [showPaymentConfirm, setShowPaymentConfirm] = useState(false);
   const [orderToPayFor, setOrderToPayFor] = useState<any>(null);
   const payment = usePayment();
-  const paystackPopup = usePaystackPopup();
   const [searchKeyword, setSearchKeyword] = useState("");
   const [deliveryTypeFilter, setDeliveryTypeFilter] = useState("ALL");
 
@@ -76,7 +74,7 @@ function Order() {
   });
   const orderChoices = ["ALL", ...getDisplayStatuses()];
 
-  const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
+  const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
   const handleSidebarOpen = (children: ReactNode, title: string) => {
@@ -111,19 +109,19 @@ function Order() {
       {
         onSuccess: (response) => {
           setShowPaymentConfirm(false);
-          const accessCode = response?.paymentInfo?.data?.access_code;
-          if (accessCode) {
-            paystackPopup(accessCode, {
-              onSuccess: () => {
-                // Handle success
-              },
-              onCancel: () => {
-                // Handle cancel
-              },
-            });
-          } else {
-            toast.success("Payment initiated successfully");
-          }
+          // const accessCode = response?.paymentInfo?.data?.access_code;
+          // if (accessCode) {
+          //   paystackPopup(accessCode, {
+          //     onSuccess: () => {
+          //       // Handle success
+          //     },
+          //     onCancel: () => {
+          //       // Handle cancel
+          //     },
+          //   });
+          // } else {
+          //   toast.success("Payment initiated successfully");
+          // }
         },
         onError: (error) => {
           toast.error(error?.message || "Payment failed");
