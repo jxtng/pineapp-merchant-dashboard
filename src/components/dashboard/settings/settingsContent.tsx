@@ -93,7 +93,7 @@ export default function SettingsContent() {
         setSettingsOption(report.id);
       }
     }
-  }, [tabParam, settingsOption, tabs]);
+  }, [tabParam, settingsOption]);
 
   // Listen for popstate events (browser back/forward navigation)
   useEffect(() => {
@@ -110,7 +110,7 @@ export default function SettingsContent() {
 
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, [settingsOption, tabs]);
+  }, [settingsOption]);
 
   // Find the current report using the ID
   const currentReport = tabs.find((report) => report.id === settingsOption);

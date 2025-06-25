@@ -129,7 +129,7 @@ export default function StaffPerformancePage() {
       <div className="w-full md:px-8 mx-auto flex gap-4 justify-between sm:h-12 xxl:h-[4.4063rem] overflow-hidden">
         <h1 className="text-2xl font-bold">Staff Performance Review</h1>
         <Link href="/dashboard/staff/performance/new">
-          <PrimaryButton className="h-12 whitespace-nowrap " className="w-fit">
+          <PrimaryButton className="h-12 whitespace-nowrap">
             New Performance Review
           </PrimaryButton>
         </Link>
