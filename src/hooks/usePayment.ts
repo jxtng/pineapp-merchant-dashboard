@@ -64,8 +64,8 @@ export const usePayment = () => {
         { duration: Infinity }
       );
 
-      // Redirect to the payment URL using windows.location.href directly after 1 second. The user will be redirected back after payment
-      setTimeout(() => (window.location.href = paymentLink), 1000);
+      // Redirect to the payment URL using windows.location.href directly. The user will be redirected back after payment
+      window.location.href = paymentLink;
     },
     onError(error) {
       toast.error(error?.message || "Payment failed");
