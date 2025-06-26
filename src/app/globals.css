@@ -67,6 +67,17 @@ input:-internal-autofill-selected {
   input[type="radio"] {
     @apply accent-primary;
   }
+
+  :disabled {
+    @apply cursor-not-allowed;
+  }
+}
+
+@layer components {
+  a:not(:is(button > a), [data-slot="button"]),
+  .link {
+    @apply underline underline-offset-2 decoration-[2px] text-primary hover:decoration-1 hover:decoration-double font-medium;
+  }
 }
 
 /* Hide scrollbar */

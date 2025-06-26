@@ -1,8 +1,6 @@
 "use client";
-import nigerianFlag from "@/src/assets/flag.png";
 import { classNames } from "@/src/utils/function";
-import Image from "next/image";
-import React, { ReactNode, useState } from "react";
+import { ReactNode, useState } from "react";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
 import Spinner from "../spinner";
 
@@ -15,7 +13,6 @@ interface InputProps {
   placeholder?: string;
   name: string;
   value?: string | number;
-  flag?: boolean;
   error?: string;
   bg?: string;
   disabled?: boolean;
@@ -27,6 +24,21 @@ interface InputProps {
   [x: string]: any;
 }
 
+export const getInputClassName = (variant: InputProps["variant"] = "plain") =>
+  classNames(
+    variant === "plain"
+      ? "border-primary/30 bg-transparent"
+      : variant === "white"
+      ? "border-transparent border-gray bg-white"
+      : variant === "coloured"
+      ? "bg-green/[4%] border-primary/10"
+      : variant === "otpCode"
+      ? "border-dark-gray"
+      : "border-neutral-800/30 focus-within:border-neutral-800/80",
+    "focus-within:border-primary/80 border rounded-[10px] w-full py-2.5 px-4 outline-none relative flex gap-2 transition-all",
+    "has-[:disabled]:cursor-not-allowed has-[:disabled]:bg-stone-200 disabled:cursor-not-allowed disabled:bg-stone-200"
+  );
+
 export const PrimaryInput: React.FC<InputProps> = ({
   label,
   type = "text",
@@ -36,7 +48,6 @@ export const PrimaryInput: React.FC<InputProps> = ({
   variant,
   labelVariant,
   name,
-  flag,
   bg,
   error,
   disabled,
@@ -50,29 +61,6 @@ export const PrimaryInput: React.FC<InputProps> = ({
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
-
-  const inputClasses = classNames(
-    variant === "plain"
-      ? `border-primary/30 bg-transparent ${
-          isFocused ? "border-primary/80" : ""
-        }`
-      : variant === "white"
-      ? `border-transparent border-gray bg-white ${
-          isFocused ? "border-primary/80" : ""
-        }`
-      : variant === "coloured"
-      ? `bg-green/[4%] border-primary/10 ${
-          isFocused ? "border-primary/80" : ""
-        }`
-      : variant === "otpCode"
-      ? `border-dark-gray ${isFocused ? "border-primary/80" : ""}`
-      : `border-neutral-800/30 ${isFocused ? "border-neutral-800/80" : ""}`,
-    disabled ? "cursor-not-allowed bg-stone-200" : "",
-    `border rounded-[10px] w-full py-2.5 px-4 outline-none relative flex gap-2 transition-all ${
-      isFocused ? "border-primary" : ""
-    }`,
-    bg ?? "bg-transparent"
-  );
 
   const labelClasses = `font-medium text-base
     ${
@@ -104,28 +92,16 @@ export const PrimaryInput: React.FC<InputProps> = ({
         <Spinner />
       ) : (
         <div
-          className={inputClasses}
+          className={classNames(
+            getInputClassName(variant),
+            bg ?? "bg-transparent"
+          )}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
         >
           {suffix && (
             <span className="grid place-items-center text-base font-light leading-5 text-neutral-800 mr-[1.3125rem]">
               {suffix}
-            </span>
-          )}
-
-          {flag && (
-            <span
-              className={`inline-flex items-center text-base font-medium leading-5 ${
-                isFocused || value ? "text-neutral-800" : "text-gray-500"
-              } gap-2 px-2 pr-6`}
-            >
-              <Image
-                className="flex h-auto w-5"
-                src={nigerianFlag}
-                alt="Nigerian Flag"
-              />
-              +234
             </span>
           )}
 
@@ -189,9 +165,7 @@ export const PrimaryInput: React.FC<InputProps> = ({
           {type === "password" && (
             <div
               onClick={() => setShowPassword(!showPassword)}
-              className={`inline-flex items-center px-1.5 py-1 cursor-pointer ${
-                isFocused ? "text-[#333]" : "text-[#666]"
-              }`}
+              className="inline-flex items-center px-1.5 py-1 cursor-pointer text-[#333]"
             >
               {showPassword ? <BsEye /> : <BsEyeSlash />}
             </div>

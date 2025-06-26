@@ -22,7 +22,6 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
 import { FaCircleQuestion } from "react-icons/fa6";
-import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 
 function Booked() {
   const [isOpen, setIsopen] = useState(false);
@@ -39,7 +38,6 @@ function Booked() {
 
   // Payment related states
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const paystackPopup = usePaystackPopup();
   const payment = usePayment();
   const { updateReservationMutation, checkinCheckoutCancelReservation } =
     useReservationMutations();
@@ -232,29 +230,26 @@ function Booked() {
       {
         onSuccess: (response) => {
           setShowConfirmModal(false);
-          const accessCode = response?.paymentInfo?.data?.access_code;
-          if (accessCode) {
-            paystackPopup(accessCode, {
-              onSuccess: () => {
-                updateReservationMutation.mutateAsync({
-                  id: reservation._id,
-                  status: RESERVATION_STATUS.CONFIRMED,
-                });
-              },
-              onCancel: () => {
-                toast.error("Payment cancelled");
-              },
-            });
-          } else {
-            toast.success("Payment initiated successfully");
-            updateReservationMutation.mutateAsync({
-              id: reservation._id,
-              status: RESERVATION_STATUS.CONFIRMED,
-            });
-          }
-        },
-        onError: (error: any) => {
-          toast.error(error?.message || "Payment failed");
+          // const accessCode = response?.paymentInfo?.data?.access_code;
+          // if (accessCode) {
+          //   paystackPopup(accessCode, {
+          //     onSuccess: () => {
+          //       updateReservationMutation.mutateAsync({
+          //         id: reservation._id,
+          //         status: RESERVATION_STATUS.CONFIRMED,
+          //       });
+          //     },
+          //     onCancel: () => {
+          //       toast.error("Payment cancelled");
+          //     },
+          //   });
+          // } else {
+          //   toast.success("Payment initiated successfully");
+          //   updateReservationMutation.mutateAsync({
+          //     id: reservation._id,
+          //     status: RESERVATION_STATUS.CONFIRMED,
+          //   });
+          // }
         },
       }
     );

@@ -18,10 +18,8 @@ import SidebarOptions from "../../layouts/sidebarOptions";
 import useServiceQueries, {
   useServiceRequests,
 } from "@/src/hooks/dashboardQueries/serviceQueries";
-import { PrimaryButton } from "../../button/button";
 import Spinner from "../../spinner";
 import ServiceRequestDetailsModal from "./serviceRequestDetailsModal";
-import { usePaystackPopup } from "@/src/hooks/usePaystackPopup";
 import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
 import { usePayment } from "@/src/hooks/usePayment";
 import toast from "react-hot-toast";
@@ -136,25 +134,6 @@ function ServiceRequests() {
     setOpenSidebar(true);
   };
 
-  // Handle editing a category
-  const handleEditCategory = (category: any) => {
-    setSelectedCategory(category);
-    setSidebarContent(
-      <ServiceCategoryForm
-        data={category}
-        onClose={() => {
-          setSelectedCategory(null);
-          setSidebarContent(null);
-          setSidebarTitle("");
-          setOpenSidebar(false);
-        }}
-      />
-    );
-    setSidebarTitle("Edit Service Category");
-    setOpenSidebar(true);
-  };
-
-  const paystackPopup = usePaystackPopup();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [selectedRequest, setSelectedRequest] = useState<any>(null);
   const payment = usePayment();
@@ -167,37 +146,11 @@ function ServiceRequests() {
 
   const confirmPayment = () => {
     if (!selectedRequest) return;
-    payment.mutate(
-      {
-        amount: selectedRequest.total,
-        type: "SERVICE_REQUEST",
-        request_id: selectedRequest._id,
-      },
-      {
-        onSuccess: (response) => {
-          setShowConfirmModal(false);
-          const accessCode = response?.paymentInfo?.data?.access_code;
-          if (accessCode) {
-            paystackPopup(accessCode, {
-              onSuccess: () => {
-                serviceRequestsQuery.refetch();
-                toast.success("Payment successful");
-              },
-              onCancel: () => {
-                serviceRequestsQuery.refetch();
-                toast.error("Payment cancelled");
-              },
-            });
-          } else {
-            serviceRequestsQuery.refetch();
-          }
-        },
-        onError: (error: any) => {
-          setShowConfirmModal(false);
-          toast.error("Payment failed");
-        },
-      }
-    );
+    payment.mutate({
+      amount: selectedRequest.total,
+      type: "SERVICE_REQUEST",
+      request_id: selectedRequest._id,
+    });
   };
 
   // Handle deleting a service
@@ -432,7 +385,7 @@ function ServiceRequests() {
             <div className="flex gap-4">
               <a
                 href="/dashboard/service-categories"
-                className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
+                className="inline-flex items-center gap-2"
               >
                 View & Edit Service Categories {">>"}
               </a>

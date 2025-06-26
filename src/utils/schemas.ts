@@ -1,49 +1,60 @@
-import * as Yup from "yup";
+import * as yup from "yup";
 
-export const phoneNumberSchema = Yup.string()
+export const phoneNumberSchema = yup
+  .string()
   .matches(/^[0-9]+$/, "Must be only digits")
   .min(10, "Must be 10 or 11 digits")
   .max(11, "Must should not exceed 11 digits")
   .transform((val) => (val.length === 10 ? "0" + val : val));
 
-export const registerFormSchema = Yup.object().shape({
+export const registerFormSchema = yup.object().shape({
   phone_number: phoneNumberSchema.required("Phone Number is required"),
-  password: Yup.string()
+  password: yup
+    .string()
     .required("Password is required")
     .matches(
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_#])[A-Za-z\d@$!%*?&_#]{8,64}$/,
       "Password requirements not met."
     ),
-  confirmPassword: Yup.string()
-    .oneOf([Yup.ref("password")], "Passwords must match")
+  confirmPassword: yup
+    .string()
+    .oneOf([yup.ref("password")], "Passwords must match")
     .required("Please confirm your password"),
-  email: Yup.string()
+  email: yup
+    .string()
     .email("Invalid email address")
     .required("Email is required"),
-  businessCategory: Yup.string().required("Business category is required"),
+  businessCategory: yup.string().required("Business category is required"),
 });
 
-export const resetPasswordSchema = Yup.object().shape({
-  otp: Yup.string()
+export const resetPasswordSchema = yup.object().shape({
+  otp: yup
+    .string()
     .matches(/\d{6}/, "OTP must be a 6 digit input")
     .required("OTP is required"),
-  identifier: Yup.string().required(
-    "User email or phone_number missing. Fill out forgot passowrd form before resetting password"
-  ),
-  new_password: Yup.string()
+  identifier: yup
+    .string()
+    .required(
+      "User email or phone_number missing. Fill out forgot passowrd form before resetting password"
+    ),
+  new_password: yup
+    .string()
     .required("Password is required")
     .matches(
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_#])[A-Za-z\d@$!%*?&_#]{8,64}$/,
       "Password requirements not met."
     ),
-  confirm_password: Yup.string()
-    .oneOf([Yup.ref("new_password")], "Passwords must match")
+  confirm_password: yup
+    .string()
+    .oneOf([yup.ref("new_password")], "Passwords must match")
     .required("Please confirm your password"),
 });
 
-export const loginFormSchema = Yup.object()
+export const loginFormSchema = yup
+  .object()
   .shape({
-    phone_number: Yup.string()
+    phone_number: yup
+      .string()
       .test(
         "phone-or-email",
         "Phone number or email is required",
@@ -62,7 +73,8 @@ export const loginFormSchema = Yup.object()
           return true;
         }
       ),
-    email: Yup.string()
+    email: yup
+      .string()
       .test(
         "phone-or-email",
         "Phone number or email is required",
@@ -77,7 +89,8 @@ export const loginFormSchema = Yup.object()
         }
         return true;
       }),
-    password: Yup.string()
+    password: yup
+      .string()
       .required("Password is required")
       .min(8, "Password must be at least 8 characters"),
   })
@@ -92,50 +105,58 @@ export const loginFormSchema = Yup.object()
     }
   );
 
-export const forgotPasswordFormSchema = Yup.object().shape({
-  email: Yup.string().email().required("Email is required"),
+export const forgotPasswordFormSchema = yup.object().shape({
+  email: yup.string().email().required("Email is required"),
 });
 
-export const forgotPasswordPhoneFormSchema = Yup.object().shape({
-  phone_number: Yup.string()
+export const forgotPasswordPhoneFormSchema = yup.object().shape({
+  phone_number: yup
+    .string()
     .matches(/^[0-9]{10,11}$/, "Phone number is not valid")
     .required("Phone number is required"),
 });
 
-export const newStaffSchema = Yup.object().shape({
-  name: Yup.string().required("Staff name is required"),
-  phone_number: Yup.string()
+export const newStaffSchema = yup.object().shape({
+  name: yup.string().required("Staff name is required"),
+  phone_number: yup
+    .string()
     .required("Phone number is required")
     .matches(/^[0-9]+$/, "Phone number is not valid"),
-  email: Yup.string()
+  email: yup
+    .string()
     .email("Invalid email address")
     .required("Email is required"),
-  salary: Yup.number()
+  salary: yup
+    .number()
     .min(10000, "Salary must be a number greater than 10,000")
     .required("Salary is required"),
-  details: Yup.string(),
-  shifts: Yup.array()
+  details: yup.string(),
+  shifts: yup
+    .array()
     .of(
-      Yup.object().shape({
-        day: Yup.string().required("Shift day is required"),
-        start_time: Yup.string().required("Start time is required"),
-        end_time: Yup.string().required("Close time is required"),
+      yup.object().shape({
+        day: yup.string().required("Shift day is required"),
+        start_time: yup.string().required("Start time is required"),
+        end_time: yup.string().required("Close time is required"),
       })
     )
     .required("Must have shift")
     .min(1, "Minimum of 1 shifts required"),
-  image: Yup.string(),
-  role: Yup.string().required("Role is required"),
-  account_details: Yup.object()
+  image: yup.string(),
+  role: yup.string().required("Role is required"),
+  account_details: yup
+    .object()
     .shape({
-      account_name: Yup.string(),
-      account_number: Yup.string()
+      account_name: yup.string(),
+      account_number: yup
+        .string()
         // .required("Account number is required")
         .matches(/^[0-9]+$/, "Account number is not valid"),
-      bank: Yup.object()
+      bank: yup
+        .object()
         .shape({
-          name: Yup.string(),
-          code: Yup.string(),
+          name: yup.string(),
+          code: yup.string(),
         })
         .nullable(),
       // .required("This field is required."),
@@ -143,98 +164,131 @@ export const newStaffSchema = Yup.object().shape({
     .required("Must have account details"),
 });
 
-export const staffPerformanceSchema = Yup.object().shape({
-  staff_id: Yup.string().required("Selecting a staff is required"),
-  review_start_date: Yup.string().required("Review start date is required"),
-  review_end_date: Yup.string().required("Review end date is required"),
-  metrics: Yup.array()
+export const staffPerformanceSchema = yup.object().shape({
+  staff_id: yup.string().required("Selecting a staff is required"),
+  review_start_date: yup.string().required("Review start date is required"),
+  review_end_date: yup.string().required("Review end date is required"),
+  metrics: yup
+    .array()
     .of(
-      Yup.object().shape({
-        name: Yup.string().required("Metric name is required"),
-        score: Yup.number().required("Metric score is required"),
-        status: Yup.string()
+      yup.object().shape({
+        name: yup.string().required("Metric name is required"),
+        score: yup.number().required("Metric score is required"),
+        status: yup
+          .string()
           .uppercase()
           .oneOf(["POOR", "FAIR", "GOOD", "VERY_GOOD", "EXCELLENT"]),
       })
     )
     .min(1, "You need to create at least one metric"),
-  next_steps: Yup.string(),
+  next_steps: yup.string(),
 });
 
-export const newTaskSchema = Yup.object().shape({
-  staff_id: Yup.string().required("Staff ID is required"),
-  title: Yup.string().required("Task title is required"),
-  inception_date: Yup.string().required("Inception date is required"),
-  deadline: Yup.string().required("Deadline is required"),
-  description: Yup.string().optional(),
+export const newTaskSchema = yup.object().shape({
+  staff_id: yup.string().required("Staff ID is required"),
+  title: yup.string().required("Task title is required"),
+  inception_date: yup.string().required("Inception date is required"),
+  deadline: yup.string().required("Deadline is required"),
+  description: yup.string().optional(),
 });
 
-export const merchantCategorySchema = Yup.object().shape({
-  name: Yup.string().required("category name is required"),
-  tax_percentage: Yup.string().required("tax percentage is required"),
+export const merchantCategorySchema = yup.object().shape({
+  name: yup.string().required("category name is required"),
+  tax_percentage: yup.string().required("tax percentage is required"),
 });
 
-export const reservationCategorySchema = Yup.object().shape({
-  name: Yup.string().required("category name is required"),
-  columns: Yup.number()
+export const reservationCategorySchema = yup.object().shape({
+  name: yup.string().required("category name is required"),
+  columns: yup
+    .number()
     .min(1, "cannot be less than 1")
     .required("This field is required"),
 });
 
-export const newReservationSchema = Yup.object().shape({
-  reserved_for: Yup.string().required("Field is required"),
-  reserved_for_name: Yup.string().required("Field is required"),
-  reservable: Yup.string().required("Field is required"),
-  checkin_date: Yup.string().required("Field is required"),
-  checkin_time: Yup.string().required("Field is required"),
-  checkout_date: Yup.string().required("Field is required"),
-  checkout_time: Yup.string().required("Field is required"),
+export const newReservationSchema = yup.object().shape({
+  reserved_for: yup.string().required("Field is required"),
+  reserved_for_name: yup.string().required("Field is required"),
+  reservable: yup.string().required("Field is required"),
+  checkin_date: yup.string().required("Field is required"),
+  checkin_time: yup.string().required("Field is required"),
+  checkout_date: yup.string().required("Field is required"),
+  checkout_time: yup.string().required("Field is required"),
   // Custom validation to ensure checkout is after checkin
-  test: Yup.string().test(
-    "chronological-order",
-    "Checkout must be after checkin",
-    function () {
+  test: yup
+    .string()
+    .test("chronological-order", "Checkout must be after checkin", function () {
       const { checkin_date, checkin_time, checkout_date, checkout_time } =
         this.parent;
       const checkinDateTime = new Date(`${checkin_date}T${checkin_time}`);
       const checkoutDateTime = new Date(`${checkout_date}T${checkout_time}`);
       return checkoutDateTime > checkinDateTime;
-    }
-  ),
-  expected_number_of_guests: Yup.number().required("Field is required"),
-  third_party_contact: Yup.object().shape({
-    name: Yup.string(),
-    phone_number: Yup.string()
+    }),
+  expected_number_of_guests: yup.number().required("Field is required"),
+  third_party_contact: yup.object().shape({
+    name: yup.string(),
+    phone_number: yup
+      .string()
       .matches(/^[0-9]{11}$/, "Phone number must be exactly 11 digits")
       .nullable(),
   }),
-  customer_details: Yup.object()
+  customer_details: yup
+    .object()
     .shape({
-      title: Yup.string().required("Field is required"),
-      full_name: Yup.string().required("Field is required"),
-      id_type: Yup.string().required("Field is required"),
-      id_number: Yup.string().required("Field is required"),
-      phone_number: Yup.string()
+      title: yup.string().required("Field is required"),
+      full_name: yup.string().required("Field is required"),
+      id_type: yup.string().required("Field is required"),
+      id_number: yup.string().required("Field is required"),
+      phone_number: yup
+        .string()
         .required("Phone number is required")
         .matches(/^[0-9]{11}$/, "Phone number must be exactly 11 digits"),
-      email_address: Yup.string()
+      email_address: yup
+        .string()
         .required("Email is required")
         .email("Please enter a valid email address"),
     })
     .required(),
-  other_details: Yup.string(),
+  other_details: yup.string(),
 });
 
-export const reservableSchema = Yup.object().shape({
-  name: Yup.string().required("Field is required"),
-  price: Yup.number().required("Field is required"),
-  capacity: Yup.number().required("Field is required"),
-  size: Yup.number().when("type", {
+export const reservableSchema = yup.object().shape({
+  name: yup.string().required("Field is required"),
+  price: yup.number().required("Field is required"),
+  capacity: yup.number().required("Field is required"),
+  size: yup.number().when("type", {
     is: "room",
     then: (schema) => schema.required("Room size is required"),
     otherwise: (schema) => schema.optional(),
   }),
-  description: Yup.string(),
-  amenity: Yup.string(),
-  type: Yup.string(),
+  description: yup.string(),
+  amenity: yup.string(),
+  type: yup.string(),
 });
+
+export const newOrderTicketThirdPartySchema = yup.object({
+  state: yup.string().required("State is required"),
+  lga: yup.string().required("LGA is required"),
+  address: yup.string().required("Address is required"),
+  recipientName: yup.string().required("Recipient name is required"),
+  recipientContact: yup.string().required("Recipient contact is required"),
+  deliveryProvider: yup.string().required("Delivery provider is required"),
+});
+
+export const newOrderTicketSchema = yup
+  .object({
+    customerName: yup.string().required("Customer name is required"),
+    tableId: yup.string().required("Table ID is required"),
+    customerNotes: yup.string(),
+    internalNotes: yup.string(),
+    deliveryMode: yup
+      .string()
+      .oneOf(["takeout", "thirdParty"])
+      .required("Delivery mode is required"),
+  })
+  .when("deliveryMode", {
+    is: "thirdParty",
+    then: (schema) => schema.concat(newOrderTicketThirdPartySchema),
+  });
+
+export type NewOrderTicket = yup.InferType<typeof newOrderTicketSchema> &
+  Partial<yup.InferType<typeof newOrderTicketThirdPartySchema>>;

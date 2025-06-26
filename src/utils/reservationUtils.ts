@@ -1,4 +1,7 @@
-import { ReservationStatusCounts, Reservation } from "@/src/types/reservation";
+import {
+  ReservationStatusCounts,
+  Reservation,
+} from "@/src/schemas/reservation";
 
 // A utility to calculate reservation status counts from the reservation data
 export const calculateReservationStatusCounts = (

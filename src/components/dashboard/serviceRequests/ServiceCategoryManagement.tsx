@@ -180,7 +180,7 @@ function ServiceCategoryManagement() {
     <div className="p-4">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold text-gray-800">Service Categories</h2>
-        <PrimaryButton size="sm" width="w-fit" onClick={handleAddCategory}>
+        <PrimaryButton size="sm" className="w-fit" onClick={handleAddCategory}>
           <div className="flex items-center gap-2">
             <FaPlus className="text-sm" />
             Add New Category

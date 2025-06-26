@@ -135,7 +135,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                       }
                     }}
                   >
-                    <Link href={item.href}>
+                    <Link href={item.href} data-slot="button">
                       <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-1 text-sm xxl:text-base">
                         <div className="rounded-full size-8 relative p-2 bg-white flex items-center justify-center">
                           {rangeNumber && item.title === "Orders" && (

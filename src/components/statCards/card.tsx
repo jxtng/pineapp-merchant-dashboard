@@ -331,12 +331,10 @@ const PayCard = ({
                 formik.setFieldValue(`account_details.bank.name`, option.label);
                 formik.setFieldValue(`account_details.bank.code`, option.value);
               }}
-              type="text"
               name={`account_details.bank`}
               label="Select Bank"
               placeholder="Select Bank"
               options={bankOptions || []}
-              onBlur={formik.handleBlur}
               searchable={true}
             />
           </div>

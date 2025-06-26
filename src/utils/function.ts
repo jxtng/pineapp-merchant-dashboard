@@ -1,13 +1,14 @@
 import Cookies from "js-cookie";
 import { DefaultToastOptions, ToastType, toast } from "react-hot-toast";
 import { FormatedUpdateStaffPayload, StaffUserPayloadData } from "../api/types";
+import { twMerge } from "tailwind-merge";
 
 interface ToastOptions extends DefaultToastOptions {
   type?: ToastType;
 }
 
 export function classNames(...classes: any) {
-  return classes.filter(Boolean).join(" ");
+  return twMerge(classes.filter(Boolean).join(" "));
 }
 
 export const addCommasToNumber = (number: number) => {

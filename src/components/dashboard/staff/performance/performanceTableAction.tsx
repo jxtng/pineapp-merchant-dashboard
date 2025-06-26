@@ -1,7 +1,7 @@
 import { stIcons } from "@/src/assets/icons";
 import DeleteModal from "@/src/components/modals/DeleteModal";
 import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
-import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import { ListItemIcon, Menu, MenuItem } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { BsThreeDotsVertical } from "react-icons/bs";
@@ -11,6 +11,8 @@ export default function PerformanceTableAction({ row }: { row: any }) {
   const router = useRouter();
   const [rowToDelete, setRowToDelete] = useState<any>(null);
   const { deleteReview } = useStaffPerformance();
+
+  const [anchorElement, setAnchorElement] = useState<null | HTMLElement>(null);
 
   const options = [
     {
@@ -38,34 +40,51 @@ export default function PerformanceTableAction({ row }: { row: any }) {
     },
   ];
 
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorElement(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorElement(null);
+  };
+
   return (
     <>
-      <Menu>
-        <MenuButton className="h-[1.375rem] w-[1.375rem">
+      <div>
+        <button
+          aria-haspopup="true"
+          aria-expanded={!!anchorElement ? "true" : undefined}
+          onClick={(e) => setAnchorElement(e.currentTarget)}
+        >
           <BsThreeDotsVertical />
-        </MenuButton>
-        <MenuItems
-          anchor="bottom"
-          transition
-          className="origin-top transition duration-200 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 bg-white rounded-lg px-4 py-3 space-y-3 min-w-[13.4375rem] pb-[1.375rem]"
+        </button>
+        <Menu
+          open={!!anchorElement}
+          onClose={() => setAnchorElement(null)}
+          anchorEl={anchorElement}
+          slotProps={{
+            paper: {
+              sx: {
+                width: "fit-content",
+              },
+            },
+          }}
         >
           {options?.map((option) => (
             <MenuItem
               key={option.label}
-              as={"button"}
-              className={
-                "flex gap-1 py-1 items-center text-sm border-b-[1.5px] border-[#008B4D17] w-full"
-              }
-              onClick={() => option.onClick(row)}
+              onClick={() => {
+                handleClose();
+                option.onClick(row);
+              }}
+              data-slot="menu-item"
             >
-              {option.icon}
-              <span className="block data-[focus]:bg-blue-100">
-                {option.label}
-              </span>
+              <ListItemIcon>{option.icon}</ListItemIcon>
+              {option.label}
             </MenuItem>
           ))}
-        </MenuItems>
-      </Menu>
+        </Menu>
+      </div>
+
       <DeleteModal
         isOpen={!!rowToDelete}
         setIsOpen={() => setRowToDelete(null)}

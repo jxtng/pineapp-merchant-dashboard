@@ -42,12 +42,7 @@ export default function VerifyOtp() {
 
       <div className="flex flex-col items-center mt-12 gap-4">
         <span>Haven't Received Code? </span>
-        <Link
-          href="#"
-          className="hover:underline font-semibold text-primary-light"
-        >
-          Resend
-        </Link>
+        <Link href="#">Resend</Link>
       </div>
     </AuthLayout>
   );

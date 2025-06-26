@@ -79,7 +79,7 @@ export const InventoryLayout: React.FC<HeaderProps> = ({
             className="h-[54px] w-[80%] px-3  rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
-          <Select options={fiterValue} placeholder="Filter" name="" size="sm" />
+          <Select options={fiterValue} placeholder="Filter" name="" />
         </div>
         <div className="flex whitespace-nowrap flex-row gap-3"></div>
       </div>

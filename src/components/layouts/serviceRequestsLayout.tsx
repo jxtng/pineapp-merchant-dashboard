@@ -87,9 +87,8 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
           <PrimaryButton
             size="sm"
             variant={currentView === "requests" ? "green" : "transparent"} // Use 'green' for active
-            width="w-fit"
-            onClick={() => onSetCurrentView("requests")}
             className="whitespace-nowrap"
+            onClick={() => onSetCurrentView("requests")}
           >
             Incoming Requests
           </PrimaryButton>
@@ -97,7 +96,6 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
           <PrimaryButton
             size="sm"
             variant={currentView === "services" ? "green" : "transparent"} // Use 'green' for active
-            width="w-fit"
             onClick={() => onSetCurrentView("services")}
             className="whitespace-nowrap"
           >
@@ -107,7 +105,6 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
           <PrimaryButton
             size="sm"
             variant="transparent"
-            width="w-fit"
             onClick={onAddServiceItem}
             className="whitespace-nowrap"
           >
@@ -117,7 +114,6 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
           <PrimaryButton
             size="sm"
             variant="transparent"
-            width="w-fit"
             onClick={onRequestCustomerService}
             className="whitespace-nowrap"
           >

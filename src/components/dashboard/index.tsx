@@ -31,7 +31,7 @@ export default function DashboardContent() {
       {" "}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-6">
         {hasPermission("/analytics") && (
-          <PrimaryButton variant="transparent" size="sm" width="w-fit">
+          <PrimaryButton variant="transparent" size="sm" className="w-fit">
             <Link href="/dashboard/generate-analytics">
               Generate AI Analytics
             </Link>
@@ -40,12 +40,12 @@ export default function DashboardContent() {
 
         <div className="flex flex-wrap gap-2">
           {hasPermission("/products") && (
-            <PrimaryButton size="sm" width="w-fit" variant="transparent">
+            <PrimaryButton size="sm" className="w-fit" variant="transparent">
               <Link href="/dashboard/products">Add Products</Link>
             </PrimaryButton>
           )}
           {hasPermission("/order") && (
-            <PrimaryButton size="sm" width="w-fit">
+            <PrimaryButton size="sm" className="w-fit">
               <Link href="/dashboard/order/new">Take New Order</Link>
             </PrimaryButton>
           )}

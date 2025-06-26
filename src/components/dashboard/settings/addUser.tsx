@@ -3,7 +3,7 @@ import { PrimaryInput } from "@/src/components/inputs/input";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useQuickAddStaff } from "@/src/hooks/dashboardQueries/useSettings";
-import { QuickAddStaffPayload } from "@/src/types/staff";
+import { QuickAddStaffPayload } from "@/src/schemas/staff";
 import { PrimarySelection } from "@/src/components/inputs/select";
 import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
 
@@ -171,7 +171,7 @@ export default function AddUser() {
         <div className="flex items-end my-12 justify-end w-full">
           <PrimaryButton
             type="submit"
-            width="w-full lg:h-[2.5rem] h-[2rem]"
+            className="w-full lg:h-[2.5rem] h-[2rem]"
             disabled={quickAddStaff.isPending}
           >
             {quickAddStaff.isPending ? "Adding..." : "Add User"}

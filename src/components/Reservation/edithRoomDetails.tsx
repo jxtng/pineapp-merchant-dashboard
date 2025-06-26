@@ -230,14 +230,14 @@ const EditRoomDetails = ({
         <div className="w-full flex gap-4 items-end justify-end">
           <PrimaryButton
             variant="transparent"
-            width="w-auto"
+            className="w-auto"
             onClick={closeForm}
           >
             Cancel
           </PrimaryButton>
           <PrimaryButton
             variant="mid-green"
-            width="w-auto"
+            className="w-auto"
             type="submit"
             disabled={slotReservableMutation.isPending || !isFormValid}
           >

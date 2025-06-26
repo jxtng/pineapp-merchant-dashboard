@@ -5,7 +5,7 @@ import { notify } from "@/src/utils/function";
 // import type { Permissions, UserPermission } from "@/src/types/permissions";
 import { useAtomValue } from "jotai";
 import { authAtom } from "@/src/store/authAtoms";
-import { Permissions } from "@/src/types/permissions";
+import { Permissions } from "@/src/schemas/permissions";
 
 interface PermissionPayload {
   permissionId: string;

@@ -113,7 +113,7 @@ function CustomerServiceRequest() {
         {step === "categories" && (
           <PrimaryButton
             size="sm"
-            width="w-fit"
+            className="w-fit"
             variant="transparent"
             onClick={() => router.push("/dashboard/service-requests")}
           >
@@ -199,7 +199,7 @@ function CustomerServiceRequest() {
           <button
             type="button"
             onClick={handleBack}
-            className="flex items-center gap-2 text-primary hover:underline"
+            className="link flex items-center gap-2"
           >
             <FaArrowLeft size={12} /> Back to{" "}
             {step === "packages" ? "Categories" : "Packages"}

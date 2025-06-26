@@ -16,3 +16,25 @@ export const useGetMerchantDetails = () => {
     retry: false, // Don't retry on failed requests
   });
 };
+
+export const useStatesAndLgas = () => {
+  return useQuery<{ [key: string]: string[] }>({
+    queryKey: ["states"],
+    queryFn: async () => {
+      const response = await api.get("/logistics/nigerian-states-and-lgas");
+      const statesArray = response.data.statesAndLgas;
+      const statesAsObject = statesArray?.reduce(
+        (
+          acc: Record<string, string[]>,
+          state: { state: string; lgas: string[] }
+        ) => {
+          acc[state.state] = state.lgas;
+          return acc;
+        },
+        {} as Record<string, string[]>
+      );
+      return statesAsObject;
+    },
+    staleTime: Infinity,
+  });
+};

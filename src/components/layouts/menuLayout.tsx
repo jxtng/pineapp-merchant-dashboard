@@ -119,7 +119,11 @@ export const MenuLayout: React.FC<HeaderProps> = ({
               ))}
             {newMenu && (
               <div className="flex gap-3 ml-auto">
-                <PrimaryButton size="sm" width="w-fit" variant="transparent">
+                <PrimaryButton
+                  size="sm"
+                  className="w-fit"
+                  variant="transparent"
+                >
                   <Link href="/dashboard/service-requests">
                     Service Request
                   </Link>
@@ -127,7 +131,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
 
                 <PrimaryButton
                   size="sm"
-                  width="w-fit"
+                  className="w-fit"
                   onClick={handleAddProduct}
                 >
                   Add New Product Item

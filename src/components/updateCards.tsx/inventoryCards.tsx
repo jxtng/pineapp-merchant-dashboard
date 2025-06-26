@@ -28,22 +28,6 @@ export const InventoryCards = ({
   const [base64Image, setBase64Image] = useState<string | null>(null);
   const { createNewInventory, updateInventory, allCategories } =
     useInventoryQueries();
-  const [purchaseTaxToggle, setPurchaseTaxToggle] = useState(false);
-  const [vatToggle, setVatToggle] = useState(false);
-
-  const handleNameToggleChange = () => {
-    formik.setFieldValue("perishable", !formik.values.perishable);
-  };
-
-  const handlePurchaseTaxToggleChange = () => {
-    setPurchaseTaxToggle(!purchaseTaxToggle);
-  };
-
-  const handleVatToggleChange = () => {
-    setVatToggle(!vatToggle);
-  };
-
-  const {} = useInventoryQueries();
 
   const formik = useFormik({
     initialValues: {
@@ -59,6 +43,7 @@ export const InventoryCards = ({
       inventory: data?.inventory ?? "",
       price: data?.price ?? "",
       perishable: data?.perishable ?? false,
+      unit_of_measure: data?.unit_of_measure ?? "",
     },
     validationSchema: inventoryValidationSchema,
     enableReinitialize: true,
@@ -182,6 +167,19 @@ export const InventoryCards = ({
         error={
           formik.touched.inventory && formik.errors.inventory
             ? (formik.errors.inventory as string)
+            : undefined
+        }
+      />
+      <PrimaryInput
+        name="unit_of_measure"
+        placeholder="e.g. 100 Cartons"
+        label="Stock Metric Unit (e.g. Cartons, KG) *"
+        value={formik.values.unit_of_measure}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.unit_of_measure && formik.errors.unit_of_measure
+            ? (formik.errors.unit_of_measure as string)
             : undefined
         }
       />

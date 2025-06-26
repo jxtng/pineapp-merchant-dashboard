@@ -19,6 +19,7 @@ import SelectWithAddNew from "../select/SelectWithAddNew";
 import Spinner from "../spinner";
 import { findDifferences } from "@/src/utils/function";
 import { PrimaryButton } from "../button/button";
+
 const menuCardValidationSchema = Yup.object().shape({
   name: Yup.string().required("Product name is required"),
   description: Yup.string().required("Product description is required"),
@@ -32,11 +33,12 @@ const menuCardValidationSchema = Yup.object().shape({
     .positive("Price must be positive")
     .typeError("Price must be a number"),
   cost_price: Yup.number()
-    .nullable()
     .transform((value) => (isNaN(value) ? null : value))
     .typeError("Cost price must be a number"),
-  category: Yup.array().min(1, "Product category is required"),
+  category: Yup.array(Yup.string()).min(1, "Product category is required"),
   sub_category: Yup.array().nullable(),
+  unit_of_measure: Yup.string(),
+  image: Yup.string(),
 });
 
 export const MenuCard = ({
@@ -56,7 +58,7 @@ export const MenuCard = ({
     useSubCategoryQueries(selectedCategoryId);
 
   const auth: any = useAtomValue(authAtom);
-  const formik = useFormik({
+  const formik = useFormik<Yup.InferType<typeof menuCardValidationSchema>>({
     initialValues: {
       name: data?.name ?? "",
       description: data?.description ?? "",
@@ -71,6 +73,7 @@ export const MenuCard = ({
       price: data?.price ?? 0,
       image: data?.image ?? "",
       cost_price: data?.cost_price ?? 0,
+      unit_of_measure: data?.unit_of_measure ?? "",
     },
     validationSchema: menuCardValidationSchema,
     enableReinitialize: true,
@@ -155,13 +158,13 @@ export const MenuCard = ({
             formik.setFieldValue("sub_category", []); // Reset subcategory when category changes
             setSelectedCategoryId(option.value); // Set selected category to trigger subcategory loading
           }}
-          value={formik.values.category[0] || ""}
+          value={formik.values.category?.[0] || ""}
           label="Select Parent Category *"
           placeholder="e.g. Food Processing & Packaging"
           name="category"
           error={
             formik.touched.category && formik.errors.category
-              ? formik.errors.category
+              ? formik.errors.category[0]
               : ""
           }
         />
@@ -292,6 +295,19 @@ export const MenuCard = ({
           formik.touched.inventory && formik.errors.inventory
             ? (formik.errors.inventory as string)
             : ""
+        }
+      />
+      <PrimaryInput
+        name="unit_of_measure"
+        placeholder="e.g. 100 Cartons"
+        label="Stock Metric Unit (e.g. Cartons, KG) *"
+        value={formik.values.unit_of_measure}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={
+          formik.touched.unit_of_measure && formik.errors.unit_of_measure
+            ? (formik.errors.unit_of_measure as string)
+            : undefined
         }
       />
       <PrimaryInput
