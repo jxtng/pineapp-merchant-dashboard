@@ -414,12 +414,12 @@ export const MenuCartegoryCard = () => {
         </p>
       </div>{" "}
       <Select
-        options={data?.categories?.map(
-          (item: { name: string; _id: string }) => ({
+        options={
+          data?.categories?.map((item: { name: string; _id: string }) => ({
             label: item.name,
             value: item._id,
-          })
-        )}
+          })) ?? []
+        }
         onSelect={(option: { label: string; value: string }) => {
           formik.setFieldValue("tax_category_id", option.value);
         }}
