@@ -158,7 +158,7 @@ export const InventoryCards = ({
       />
       <PrimaryInput
         name="inventory"
-        placeholder="e.g. 100 Cartons"
+        placeholder="e.g. 100"
         type="number"
         label="Stock Quantity *"
         value={formik.values.inventory}
@@ -172,7 +172,7 @@ export const InventoryCards = ({
       />
       <PrimaryInput
         name="unit_of_measure"
-        placeholder="e.g. 100 Cartons"
+        placeholder="e.g. carton, litre or kg"
         label="Stock Metric Unit (e.g. Cartons, KG) *"
         value={formik.values.unit_of_measure}
         onChange={formik.handleChange}
