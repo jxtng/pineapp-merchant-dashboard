@@ -384,7 +384,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               </div>
             )}
           </div>
-          <div className="w-full flex-col flex">
+          {/* <div className="w-full flex-col flex">
             <PrimaryInput
               name="takeout_fee"
               label="Takeout Fee"
@@ -399,7 +399,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                 {errors.takeout_fee}
               </div>
             )}
-          </div>
+          </div> */}
         </div>
 
         <FieldArray name="store_locations">

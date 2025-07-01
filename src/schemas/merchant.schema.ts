@@ -107,7 +107,7 @@ export const newMerchantSchemaOne = newMerchantSchema.pick({
 export const newMerchantSchemaTwo = newMerchantSchema.pick({
   account_details: true,
   work_period: true,
-  takeout_fee: true,
+  // takeout_fee: true,
   nin: true,
   bvn: true,
   number_of_staff: true,
