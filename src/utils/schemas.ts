@@ -3,9 +3,9 @@ import * as yup from "yup";
 export const phoneNumberSchema = yup
   .string()
   .matches(/^[0-9]+$/, "Must be only digits")
-  .min(10, "Must be 10 or 11 digits")
-  .max(11, "Must should not exceed 11 digits")
-  .transform((val) => (val.length === 10 ? "0" + val : val));
+  .min(10, "Number must be 10 or 11 digits")
+  .max(15, "Number should not exceed 15 digits.");
+// .transform((val) => (val.length === 10 ? "0" + val : val));
 
 export const registerFormSchema = yup.object().shape({
   phone_number: phoneNumberSchema.required("Phone Number is required"),
