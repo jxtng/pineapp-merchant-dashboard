@@ -6,12 +6,16 @@ import { useEffect, useMemo } from "react"; // Added useMemo
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import DeleteModal from "@/src/components/modals/DeleteModal";
 import Table from "@/src/components/table/Table";
-import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
+import useProductQuesries, {
+  useProducts,
+} from "@/src/hooks/dashboardQueries/productQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useSetAtom } from "jotai";
 import Image from "next/image";
 import { useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
+// import Pagination from "@/src/components/table/Pagination";
+import { Pagination } from "@mui/material";
 
 export default function UnifiedProductsPage() {
   const { currentUserPermissions } = usePermissions();
@@ -27,7 +31,14 @@ export default function UnifiedProductsPage() {
   const [filterOption, setFilterOption] = useState("all");
   const [searchKeyword, setSearchKeyword] = useState("");
   const [stockFilter, setStockFilter] = useState("all");
-  const { allProducts, deleteProduct } = useProductQuesries();
+  const { deleteProduct } = useProductQuesries();
+
+  const [productPage, setProductPage] = useState(1);
+  const allProducts = useProducts({ page: productPage });
+
+  const totalPages =
+    Math.ceil(allProducts.data?.meta.total / allProducts.data?.meta.limit) || 0;
+
   const [isOpen, setIsopen] = useState(false);
   const [selected, setSelected] = useState<any | null>(null);
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
@@ -217,6 +228,14 @@ export default function UnifiedProductsPage() {
             selectableRows
             handleRowSelect={handleRowSelect}
           />
+          {totalPages > 1 && (
+            <Pagination
+              className="w-fit mx-auto my-4"
+              page={productPage}
+              count={totalPages}
+              onChange={(e, value) => setProductPage(value)}
+            />
+          )}
         </div>
       </MenuLayout>
       <DeleteModal
