@@ -1,29 +1,37 @@
 import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
 import { MerchantProductQueries } from "@/src/api/types";
+import { ProductQueryParams } from "@/src/schemas/product.schema";
 import { authAtom } from "@/src/store/authAtoms";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
 import React from "react";
-function useProductQuesries() {
-  const [product_id, setProduct_id] = React.useState("");
-  const queryClient = useQueryClient();
+
+export const useProducts = (queryParams: ProductQueryParams = {}) => {
   const auth: any = useAtomValue(authAtom);
-  const allProducts = useQuery({
-    queryKey: ["allProducts"],
+
+  return useQuery({
+    queryKey: ["allProducts", queryParams],
     queryFn: async () => {
       const response = await api.get(
         APIEndpoints.products.GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT(
           auth?.merchant
-        )
+        ),
+        { params: queryParams }
       );
       return response.data;
     },
     enabled: !!auth?.isAuthenticated && !!auth?.merchant,
     retry: false,
   });
+};
+
+function useProductQuesries() {
+  const [product_id, setProduct_id] = React.useState("");
+  const queryClient = useQueryClient();
+  const auth: any = useAtomValue(authAtom);
 
   const singleMerchantProduct = useMutation({
     mutationFn: async (_id: string) => {
@@ -156,7 +164,6 @@ function useProductQuesries() {
     });
   };
   return {
-    allProducts,
     singleMerchantProduct,
     createNewProduct,
     updateProduct,

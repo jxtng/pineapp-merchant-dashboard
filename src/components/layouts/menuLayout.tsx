@@ -1,4 +1,3 @@
-import useProductQuesries from "@/src/hooks/dashboardQueries/productQueries";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useSetAtom } from "jotai";
 import Link from "next/link";
@@ -31,7 +30,6 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   setSelected,
   subCategoriesList,
 }) => {
-  const { categories } = useProductQuesries();
   const setOpensideBar = useSetAtom(sidebarOptionAtom);
   const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
   const [sidebarTitle, setSidebarTitle] = useState("");
