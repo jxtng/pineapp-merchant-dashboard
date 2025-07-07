@@ -1,22 +1,20 @@
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { useSetAtom } from "jotai";
 import Link from "next/link";
-import React, { useState, ReactNode, useCallback, useEffect } from "react";
+import React, { useState, ReactNode } from "react";
 import { PrimaryButton } from "../button/button";
-import { MenuCard, MenuCartegoryCard } from "../updateCards.tsx/menuCards";
-import SidebarOptions from "./sidebarOptions";
 import Select from "../select/select";
+import { CategoryButton } from "../dashboard/products/CategoryButton";
+import { FaPlus } from "react-icons/fa6";
+import { SidebarDrawer } from "./sidebarDrawer";
+import { NewCategoryForm, ProductForm } from "../updateCards.tsx/ProductForm";
+import { useProductCategories } from "@/src/hooks/dashboardQueries/productQueries";
+import { ProductQueryParams } from "@/src/schemas/product.schema";
 
 interface HeaderProps {
-  setFilterOption: (option: string) => void;
   setSearchKeyword: (keyword: string) => void;
   setStockFilter?: (filter: string) => void;
   children?: ReactNode;
-  filterOption: string;
-  newMenu?: boolean;
-  selected?: Record<string, any> | null;
-  setSelected: (x: any | null) => void;
-  subCategoriesList?: string[];
+  setFilterOption: React.Dispatch<React.SetStateAction<ProductQueryParams>>;
+  filterOption: ProductQueryParams;
 }
 
 export const MenuLayout: React.FC<HeaderProps> = ({
@@ -25,61 +23,26 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   setStockFilter,
   children,
   filterOption,
-  newMenu,
-  selected,
-  setSelected,
-  subCategoriesList,
 }) => {
-  const setOpensideBar = useSetAtom(sidebarOptionAtom);
-  const [sidebarChildren, setSidebarChildren] = useState<ReactNode>(null);
-  const [sidebarTitle, setSidebarTitle] = useState("");
+  const [drawerContent, setDrawerContent] = useState<
+    null | "addCategory" | "addProduct"
+  >(null);
+  const productCategories = useProductCategories();
 
-  const handleCloseSidebar = useCallback(() => {
-    setOpensideBar(false);
-    setSidebarChildren(null);
-    setSidebarTitle("");
-    setSelected(null);
-  }, [setOpensideBar, setSelected]);
-
-  useEffect(() => {
-    const handleClose = () => {
-      handleCloseSidebar();
-    };
-
-    if (!selected) {
-      handleClose();
-    }
-  }, [selected, handleCloseSidebar]);
-  const handleAddCategory = useCallback(() => {
-    setSidebarChildren(<MenuCartegoryCard />);
-    setSidebarTitle("Add New Parent Category");
-    setOpensideBar(true);
-  }, [setOpensideBar]);
-
-  const handleAddProduct = useCallback(() => {
-    setSelected(null);
-    setSidebarChildren(<MenuCard />);
-    setSidebarTitle("Add New Product");
-    setOpensideBar(true);
-  }, [setOpensideBar, setSelected]);
   return (
     <div className="font-manrope">
-      {" "}
       <div className="flex w-full items-center gap-x-5 flex-wrap lg:flex-nowrap flex-row mb-5 justify-between">
-        <p className="text-lg font-semibold">Sub Categories Filter</p>
+        <p className="text-lg font-semibold">Categories Filter</p>
 
         <div className="flex flex-col items-end">
-          <button
-            type="button"
-            onClick={handleAddCategory}
+          <PrimaryButton
+            size="sm"
+            onClick={() => setDrawerContent("addCategory")}
             title="Add New Product Category"
-            className="flex items-center gap-2 bg-primary text-white px-3 py-1.5 rounded-md hover:bg-primary/90 transition-colors"
           >
-            <span className="font-semibold">+</span>
-            <span className="text-sm whitespace-nowrap">
-              Add Parent Category
-            </span>
-          </button>
+            <FaPlus />
+            Add Parent Category
+          </PrimaryButton>
           <span className="text-xs text-gray-500 mt-1">
             (Required before adding products)
           </span>
@@ -91,51 +54,41 @@ export const MenuLayout: React.FC<HeaderProps> = ({
             <button
               type="button"
               className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
-                filterOption === "all"
+                !filterOption.category
                   ? "shadow-sm border-primary text-primary"
                   : "border-gray-50"
               }`}
-              onClick={() => setFilterOption("all")}
+              onClick={() =>
+                setFilterOption((fo) => {
+                  const { category, ...filterWithoutCategory } = fo;
+                  return filterWithoutCategory;
+                })
+              }
             >
               All
             </button>
-            {subCategoriesList
-              ?.filter((scName) => scName !== "all")
-              .map((subCategoryName: string) => (
-                <button
-                  type="button"
-                  className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
-                    filterOption === subCategoryName
-                      ? "shadow-sm border-primary text-primary"
-                      : "border-gray-50"
-                  }`}
-                  key={subCategoryName}
-                  onClick={() => setFilterOption(subCategoryName)}
-                >
-                  {subCategoryName}
-                </button>
-              ))}
-            {newMenu && (
-              <div className="flex gap-3 ml-auto">
-                <PrimaryButton
-                  size="sm"
-                  className="w-fit"
-                  variant="transparent"
-                >
-                  <Link href="/dashboard/service-requests">
-                    Service Request
-                  </Link>
-                </PrimaryButton>
+            {productCategories.data?.categories?.map((category) => (
+              <CategoryButton
+                key={category._id}
+                categoryId={category._id}
+                onClick={() =>
+                  setFilterOption((fo) => ({ ...fo, category: category._id }))
+                }
+                isActive={filterOption.category === category._id}
+              >
+                {category.name}
+              </CategoryButton>
+            ))}
 
-                <PrimaryButton
-                  size="sm"
-                  className="w-fit"
-                  onClick={handleAddProduct}
-                >
-                  Add New Product Item
-                </PrimaryButton>
-              </div>
-            )}
+            <div className="flex gap-3 ml-auto">
+              <PrimaryButton variant="transparent">
+                <Link href="/dashboard/service-requests">Service Request</Link>
+              </PrimaryButton>
+
+              <PrimaryButton onClick={() => setDrawerContent("addProduct")}>
+                Add New Product Item
+              </PrimaryButton>
+            </div>
           </div>
         </div>
 
@@ -171,13 +124,23 @@ export const MenuLayout: React.FC<HeaderProps> = ({
         </div>
       </div>
       {children}
-      <SidebarOptions title={selected ? "Edit Product" : sidebarTitle}>
-        {selected ? (
-          <MenuCard data={selected} setSelected={setSelected} />
-        ) : (
-          sidebarChildren
+
+      <SidebarDrawer
+        open={!!drawerContent}
+        onOpenChange={() => setDrawerContent(null)}
+        title={
+          drawerContent === "addCategory"
+            ? "Add New Parent Category"
+            : drawerContent === "addProduct"
+            ? '"Add New Product"'
+            : ""
+        }
+      >
+        {drawerContent === "addCategory" && (
+          <NewCategoryForm handleDrawerClose={() => setDrawerContent(null)} />
         )}
-      </SidebarOptions>
+        {drawerContent === "addProduct" && <ProductForm />}
+      </SidebarDrawer>
     </div>
   );
 };

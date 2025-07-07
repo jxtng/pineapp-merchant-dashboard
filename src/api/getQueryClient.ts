@@ -8,7 +8,7 @@ function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 60 * 1000,
+        staleTime: 3 * 60 * 1000,
         retry: (failureCount, error) => {
           // Don't retry on 401 (unauthorized) or 403 (forbidden) errors
           if (error && typeof error === "object" && "status" in error) {
@@ -21,6 +21,7 @@ function makeQueryClient() {
           return failureCount < 3;
         },
         retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+        refetchOnWindowFocus: false,
       },
       dehydrate: {
         // include pending queries in dehydration

@@ -275,7 +275,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 label="Account Name"
                 variant="plain"
                 disabled
-                loading={bankDetails?.isPending}
+                isLoading={bankDetails?.isPending}
                 {...field}
                 error={meta.touched && meta.error ? meta.error : ""}
               />

@@ -1,19 +1,24 @@
 "use client";
 import { classNames } from "@/src/utils/function";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import { RxCaretDown } from "react-icons/rx";
 import { useOnClickOutside } from "@/src/hooks/useClickoutside";
 import { FaPlus } from "react-icons/fa";
 import Spinner from "../spinner";
 
-type SelectWithAddNewProps = {
+interface OptionBase {
+  label: string;
+  value: string;
+}
+
+type SelectWithAddNewProps<TOption extends OptionBase> = {
   label?: string;
   name: string;
   placeholder?: string;
   variant?: "plain" | "coloured";
   labelVariant?: "plain" | "coloured";
-  options: Record<string, any>[];
-  onSelect: (option: any) => void;
+  options: TOption[];
+  onSelect?: (option: TOption) => void;
   onAddNew: (value: string) => void;
   isLoading?: boolean;
   isCreating?: boolean;
@@ -24,35 +29,44 @@ type SelectWithAddNewProps = {
   disabled?: boolean;
 };
 
-const SelectWithAddNew = ({
+const SelectWithAddNew = <TOption extends OptionBase>({
   options,
+  value: controlledValue,
+  onSelect,
   label,
   name,
   placeholder,
   variant,
   labelVariant,
-  onSelect,
   onAddNew,
   isLoading,
   isCreating,
-  value,
   buttonClasses,
   error,
   required,
   ...props
-}: SelectWithAddNewProps) => {
+}: SelectWithAddNewProps<TOption>) => {
   const divRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const [showOptions, setShowOptions] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [data, setData] = useState(options);
-  const [selected, setSelected] = useState<string | undefined>(
-    value ? options?.find((option) => option.value === value)?.label : undefined
+  const [_selectedOption, _setSelectedOption] = useState<TOption | null>(null);
+
+  // handle controlled and uncontrolled inputs
+  const controlledOptions = useMemo(
+    () => options.find((option) => option.value === controlledValue),
+    [controlledValue, options]
   );
+  const selected = controlledOptions ?? _selectedOption;
+  const setSelected = (option: TOption) => {
+    _setSelectedOption(option);
+    onSelect?.(option);
+  };
+
   // Close dropdown when clicking outside
-  useOnClickOutside([divRef, dropdownRef] as any, () => {
+  useOnClickOutside(divRef, () => {
     setShowOptions(false);
   });
 
@@ -67,11 +81,10 @@ const SelectWithAddNew = ({
   };
 
   // Handle option selection
-  const handleOptionClick = (option: any) => {
-    setSelected(option.label);
+  const handleOptionClick = (option: TOption) => {
+    setSelected(option);
     setShowOptions(false);
     setSearchTerm("");
-    onSelect(option);
   };
 
   // Handle adding a new option
@@ -82,29 +95,11 @@ const SelectWithAddNew = ({
     }
   };
 
-  // Effect to filter options based on search term
-  useEffect(() => {
-    if (!options) return;
-
-    if (searchTerm) {
-      const filteredOptions = options.filter((option) =>
+  const filteredOptions = searchTerm
+    ? options.filter((option) =>
         option.label?.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-      setData(filteredOptions);
-    } else {
-      setData(options);
-    }
-  }, [searchTerm, options]);
-
-  // Update selected when value changes externally
-  useEffect(() => {
-    if (value && options) {
-      const selectedOption = options.find((option) => option.value === value);
-      setSelected(selectedOption?.label);
-    } else if (value === "") {
-      setSelected(undefined);
-    }
-  }, [value, options]);
+      )
+    : options;
 
   return (
     <div ref={divRef} className="relative flex-1 space-y-2.5">
@@ -144,7 +139,7 @@ const SelectWithAddNew = ({
             <Spinner size="w-4 h-4" containerClass="w-auto mr-2" /> Creating...
           </span>
         ) : (
-          <span>{selected || placeholder || `Select ${name}`}</span>
+          <span>{selected?.label || placeholder || `Select ${name}`}</span>
         )}
         <RxCaretDown
           className={classNames(
@@ -182,7 +177,7 @@ const SelectWithAddNew = ({
                   Loading subcategories...
                 </p>
               </div>
-            ) : data?.length === 0 ? (
+            ) : filteredOptions?.length === 0 ? (
               <>
                 <div className="px-4 py-2.5 text-gray-500">
                   No matching options found. Type to add a new one.
@@ -210,7 +205,7 @@ const SelectWithAddNew = ({
               </>
             ) : (
               <>
-                {data?.map((option, index) => (
+                {filteredOptions?.map((option, index) => (
                   <div
                     key={index}
                     className="px-4 py-2.5 cursor-pointer text-base last:border-0 text-neutral-800/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
@@ -222,7 +217,7 @@ const SelectWithAddNew = ({
                 ))}
                 {/* If typed text doesn't match any option exactly, show "Add new" button */}
                 {searchTerm.trim() &&
-                  !data.some(
+                  !filteredOptions.some(
                     (option) =>
                       option.label.toLowerCase() === searchTerm.toLowerCase()
                   ) && (

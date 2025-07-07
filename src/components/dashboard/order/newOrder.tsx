@@ -4,7 +4,8 @@ import {
   CustomerCategoryCard,
   OrderTicket,
 } from "@/src/components/statCards/orderCard";
-import useProductQuesries, {
+import {
+  useProductCategories,
   useProducts,
 } from "@/src/hooks/dashboardQueries/productQueries";
 import { useState } from "react";
@@ -14,7 +15,7 @@ type Props = {};
 
 function NewOrder({}: Props) {
   const [filterOption, setFilterOption] = useState("All");
-  const { categories } = useProductQuesries();
+  const productCategories = useProductCategories();
   const allProducts = useProducts();
   const [searchKeyword, setSearchKeyword] = useState("");
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
@@ -36,7 +37,7 @@ function NewOrder({}: Props) {
 
   const categoryChoices = [
     "All",
-    ...(categories?.data?.categories?.map((cat: any) => cat.name) || []),
+    ...(productCategories?.data?.categories?.map((cat: any) => cat.name) || []),
   ];
 
   const getEmptyStateMessage = () => {

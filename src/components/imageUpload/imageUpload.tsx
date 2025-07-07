@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Spinner from "../spinner";
 import { stIcons } from "@/src/assets/icons";
 import toast from "react-hot-toast";
+import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
 
 interface ImageUploaderProps {
   apiImage?: string;
@@ -23,7 +24,7 @@ const CLOUDINARY_CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
 const ImageUploader = ({
   apiImage,
-  defaultIcon,
+  defaultIcon = uploadImageIcon,
   onBase64Change,
   className,
   variant = "black",
@@ -111,10 +112,9 @@ const ImageUploader = ({
           {displayedImage ? (
             <Image
               src={displayedImage}
-              layout="fill"
-              objectFit="contain"
+              fill={true}
               alt="Uploaded Icon"
-              className="hover:opacity-90 transition-opacity"
+              className="hover:opacity-90 transition-opacity h-auto object-contain"
             />
           ) : (
             variant === "green" && (

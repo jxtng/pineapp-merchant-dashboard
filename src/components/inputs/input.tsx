@@ -1,27 +1,19 @@
 "use client";
 import { classNames } from "@/src/utils/function";
-import { ReactNode, useState } from "react";
+import React, { ReactNode, useState, forwardRef, useId } from "react";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
 import Spinner from "../spinner";
 
-interface InputProps {
+interface InputProps extends Omit<React.ComponentProps<"input">, "size"> {
   label?: string;
   variant?: "plain" | "coloured" | "otpCode" | "white";
   labelVariant?: "plain" | "coloured" | "white";
-  type?: string;
   size?: "sm" | "md" | "lg";
-  placeholder?: string;
-  name: string;
-  value?: string | number;
   error?: string;
   bg?: string;
-  disabled?: boolean;
   suffix?: ReactNode;
-  options?: { label: string; value: string }[];
-  min?: number;
-  max?: number;
-  step?: number;
-  [x: string]: any;
+  isLoading?: boolean;
+  // [x: string]: any;
 }
 
 export const getInputClassName = (variant: InputProps["variant"] = "plain") =>
@@ -39,147 +31,113 @@ export const getInputClassName = (variant: InputProps["variant"] = "plain") =>
     "has-[:disabled]:cursor-not-allowed has-[:disabled]:bg-stone-200 disabled:cursor-not-allowed disabled:bg-stone-200"
   );
 
-export const PrimaryInput: React.FC<InputProps> = ({
-  label,
-  type = "text",
-  placeholder,
-  value,
-  size,
-  variant,
-  labelVariant,
-  name,
-  bg,
-  error,
-  disabled,
-  suffix,
-  options,
-  loading,
-  min,
-  max,
-  step,
-  ...props
-}) => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
+export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
+  (
+    {
+      label,
+      type = "text",
+      id: controlledId,
+      size,
+      variant,
+      labelVariant,
+      bg,
+      error,
+      suffix,
+      isLoading,
+      ...props
+    },
+    ref
+  ) => {
+    const [showPassword, setShowPassword] = useState(false);
+    const _id = useId();
+    const id = controlledId ?? _id;
 
-  const labelClasses = `font-medium text-base
-    ${
-      labelVariant === "coloured"
-        ? "text-green"
-        : labelVariant === "white"
-        ? "text-white"
-        : "text-neutral-800"
-    }`;
-
-  const handleNumberInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    if (value === "" || /^[0-9]*\.?[0-9]*$/.test(value)) {
-      if (props.onChange) {
-        props.onChange(e);
+    const handleNumberInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const value = e.target.value;
+      if (value === "" || /^-?\d+(?:\.\d+)?$/i.test(value)) {
+        props.onChange?.(e);
       }
-    }
-  };
+    };
 
-  return (
-    <div className="flex flex-col gap-2 w-full">
-      {label && (
-        <label className={labelClasses} htmlFor={name}>
-          {label}
-        </label>
-      )}
+    return (
+      <div className="flex flex-col gap-2 w-full">
+        {label && (
+          <label
+            className={classNames(
+              "font-medium text-base text-neutral-800",
+              labelVariant === "coloured" && "text-green",
+              labelVariant === "white" && "text-white"
+            )}
+            htmlFor={id}
+          >
+            {label}
+          </label>
+        )}
 
-      {loading ? (
-        <Spinner />
-      ) : (
-        <div
-          className={classNames(
-            getInputClassName(variant),
-            bg ?? "bg-transparent"
-          )}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-        >
-          {suffix && (
-            <span className="grid place-items-center text-base font-light leading-5 text-neutral-800 mr-[1.3125rem]">
-              {suffix}
-            </span>
-          )}
+        {isLoading ? (
+          <Spinner />
+        ) : (
+          <div
+            className={classNames(
+              getInputClassName(variant),
+              bg ?? "bg-transparent"
+            )}
+          >
+            {suffix && (
+              <span className="grid place-items-center text-base font-light leading-5 text-neutral-800 mr-[1.3125rem]">
+                {suffix}
+              </span>
+            )}
 
-          {type === "textarea" ? (
-            <textarea
-              name={name}
-              id={name}
-              placeholder={placeholder}
-              value={value}
-              className="bg-transparent w-full h-auto outline-none text-neutral-800"
-              {...props}
-            />
-          ) : type === "select" && options ? (
-            <select
-              name={name}
-              id={name}
-              value={value}
-              className="bg-transparent w-full h-auto outline-none text-neutral-800"
-              {...props}
-            >
-              <option value="" disabled>
-                {placeholder}
-              </option>
+            {type === "textarea" ? (
+              <textarea
+                id={id}
+                ref={ref as React.LegacyRef<HTMLTextAreaElement>}
+                className="bg-transparent w-full h-auto outline-none text-neutral-800"
+                {...(props as React.ComponentProps<"textarea">)}
+              />
+            ) : type === "number" ? (
+              <input
+                type="text"
+                inputMode="decimal"
+                pattern="[0-9]*\.?[0-9]*"
+                id={id}
+                ref={ref}
+                className="bg-transparent w-full h-auto outline-none text-neutral-800"
+                {...props}
+                onChange={handleNumberInput}
+              />
+            ) : (
+              <input
+                type={showPassword ? "text" : type}
+                id={id}
+                ref={ref}
+                className="bg-transparent w-full h-auto outline-none text-neutral-800"
+                {...props}
+              />
+            )}
 
-              {options.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          ) : type === "number" ? (
-            <input
-              type="text"
-              inputMode="decimal"
-              pattern="[0-9]*\.?[0-9]*"
-              name={name}
-              disabled={disabled}
-              id={name}
-              min={min}
-              max={max}
-              step={step}
-              placeholder={placeholder}
-              value={value}
-              onChange={handleNumberInput}
-              className="bg-transparent w-full h-auto outline-none text-neutral-800"
-              {...props}
-            />
-          ) : (
-            <input
-              type={showPassword ? "text" : type}
-              name={name}
-              disabled={disabled}
-              id={name}
-              placeholder={placeholder}
-              value={value}
-              className="bg-transparent w-full h-auto outline-none text-neutral-800"
-              {...props}
-            />
-          )}
+            {type === "password" && (
+              <div
+                onClick={() => setShowPassword(!showPassword)}
+                className="inline-flex items-center px-1.5 py-1 cursor-pointer text-[#333]"
+              >
+                {showPassword ? <BsEye /> : <BsEyeSlash />}
+              </div>
+            )}
+          </div>
+        )}
 
-          {type === "password" && (
-            <div
-              onClick={() => setShowPassword(!showPassword)}
-              className="inline-flex items-center px-1.5 py-1 cursor-pointer text-[#333]"
-            >
-              {showPassword ? <BsEye /> : <BsEyeSlash />}
-            </div>
-          )}
-        </div>
-      )}
+        {error && (
+          <small
+            className={variant === "white" ? "text-red-700" : "text-red-400"}
+          >
+            {error}
+          </small>
+        )}
+      </div>
+    );
+  }
+);
 
-      {error && (
-        <small
-          className={variant === "white" ? "text-red-700" : "text-red-400"}
-        >
-          {error}
-        </small>
-      )}
-    </div>
-  );
-};
+PrimaryInput.displayName = "PrimaryInput";

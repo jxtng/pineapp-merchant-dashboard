@@ -1,13 +1,11 @@
 import { useState, ChangeEvent, useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PrimaryInput } from "../inputs/input";
-import useDebounce from "@/src/hooks/useDebounce";
 import { formatTimestamp, classNames } from "@/src/utils/function";
 import Empty from "../Empty";
 import Modal, { useModal } from "../modals/modal";
 import SelectedItemModal from "../modals/SelectedItemModal";
 import Spinner from "../spinner";
-import Pagination from "../table/Pagination";
 import InvoiceCard from "./invoiceCard";
 import InvoiceTable from "./invoiceTable";
 import { DashboardCard } from "../statCards/dashboardCard";
@@ -18,6 +16,7 @@ import {
   useGetInvoices,
   useGetInvoiceSummary,
 } from "@/src/hooks/dashboardQueries/invoiceQueries";
+import { Pagination } from "@mui/material";
 
 const tabs: { id: InvoiceTabs; icon: React.ReactNode }[] = [
   {
@@ -303,7 +302,12 @@ const EInvoice = () => {
         {renderSearchAndViewMode()}
         {renderContent()}
         {totalPages > 1 && (filteredInvoices.length >= 20 || page > 0) && (
-          <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+          <Pagination
+            className="w-fit mx-auto my-4"
+            page={page}
+            count={totalPages}
+            onChange={(_, page) => setPage(page)}
+          />
         )}
       </article>
 

@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
 import PhoneNumberInput from "@/src/components/inputs/PhoneNumberInput";
 import Link from "next/link";
+import Select from "@/src/components/select/select";
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
@@ -58,17 +59,15 @@ export default function Register() {
               : ""
           }
         />
-        <PrimaryInput
+        <Select
           name="businessCategory"
-          variant="plain"
-          size="lg"
           label="Business Category"
           placeholder="Choose Business Category"
-          type="select"
-          value={registerForm.values.businessCategory}
-          onChange={registerForm.handleChange}
-          onBlur={registerForm.handleBlur}
           options={merchantCategoryOptions}
+          onSelect={(option) =>
+            registerForm.setFieldValue("businessCategory", option.value)
+          }
+          value={registerForm.values.businessCategory}
           disabled={isMerchantCategoryListLoading}
           required={true}
           error={

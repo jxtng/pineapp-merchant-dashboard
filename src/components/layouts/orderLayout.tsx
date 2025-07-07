@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { PrimaryButton } from "../button/button";
-import Pagination from "../table/Pagination";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { Pagination } from "@mui/material";
 
 type HeaderProps = {
   setFilterOption: (option: string) => void;
@@ -29,8 +29,8 @@ export const OrderLayout: React.FC<HeaderProps> = ({
   setOpen,
   orderCounts = {},
   totalOrders = 0,
-  page = 0,
-  setPage = () => {},
+  page = 1,
+  setPage,
   deliveryTypeFilter = "ALL",
   setDeliveryTypeFilter = () => {},
 }) => {
@@ -134,9 +134,12 @@ export const OrderLayout: React.FC<HeaderProps> = ({
       )}
       {children}
       {totalPages > 1 && (
-        <div className="mt-6">
-          <Pagination page={page} setPage={setPage} totalPages={totalPages} />
-        </div>
+        <Pagination
+          className="w-fit mx-auto mt-6"
+          page={page}
+          count={totalPages}
+          onChange={(_, page) => setPage?.(page)}
+        />
       )}
     </div>
   );
