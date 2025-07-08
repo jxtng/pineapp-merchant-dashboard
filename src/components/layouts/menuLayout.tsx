@@ -3,11 +3,12 @@ import React, { useState, ReactNode } from "react";
 import { PrimaryButton } from "../button/button";
 import Select from "../select/select";
 import { CategoryButton } from "../dashboard/products/CategoryButton";
-import { FaPlus } from "react-icons/fa6";
+import { FaPlus, FaUpload } from "react-icons/fa6";
 import { SidebarDrawer } from "./sidebarDrawer";
 import { NewCategoryForm, ProductForm } from "../updateCards.tsx/ProductForm";
 import { useProductCategories } from "@/src/hooks/dashboardQueries/productQueries";
 import { ProductQueryParams } from "@/src/schemas/product.schema";
+import { BulkProductUploadDialog } from "../dashboard/products/BulkProductsUploadDialog";
 
 interface HeaderProps {
   setSearchKeyword: (keyword: string) => void;
@@ -34,18 +35,32 @@ export const MenuLayout: React.FC<HeaderProps> = ({
       <div className="flex w-full items-center gap-x-5 flex-wrap lg:flex-nowrap flex-row mb-5 justify-between">
         <p className="text-lg font-semibold">Categories Filter</p>
 
-        <div className="flex flex-col items-end">
-          <PrimaryButton
-            size="sm"
-            onClick={() => setDrawerContent("addCategory")}
-            title="Add New Product Category"
-          >
-            <FaPlus />
-            Add Parent Category
-          </PrimaryButton>
-          <span className="text-xs text-gray-500 mt-1">
-            (Required before adding products)
-          </span>
+        <div className="flex items-start">
+          <BulkProductUploadDialog>
+            {(openDialog) => (
+              <PrimaryButton
+                size="sm"
+                onClick={openDialog}
+                title="Upload bulk products using csv"
+              >
+                <FaUpload />
+                Upload Bulk Products (CSV)
+              </PrimaryButton>
+            )}
+          </BulkProductUploadDialog>
+          <div className="flex flex-col items-end">
+            <PrimaryButton
+              size="sm"
+              onClick={() => setDrawerContent("addCategory")}
+              title="Add New Product Category"
+            >
+              <FaPlus />
+              Add Parent Category
+            </PrimaryButton>
+            <span className="text-xs text-gray-500 mt-1">
+              (Required before adding products)
+            </span>
+          </div>
         </div>
       </div>
       <div className="flex mb-8 w-full flex-col gap-6">

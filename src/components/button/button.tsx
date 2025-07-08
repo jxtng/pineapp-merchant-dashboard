@@ -1,6 +1,6 @@
 import { classNames } from "@/src/utils/function";
 
-interface ButtonProps {
+interface ButtonProps extends React.ComponentProps<"button"> {
   variant?:
     | "green"
     | "transparent"
@@ -13,17 +13,15 @@ interface ButtonProps {
     | "mid-green";
   size?: "sm" | "md" | "lg";
   disabled?: boolean;
-  onClick?: () => void;
   children: React.ReactNode;
   className?: string;
-  [x: string]: any;
+  // [x: string]: any;
 }
 
 export const PrimaryButton: React.FC<ButtonProps> = ({
   variant,
   size,
   disabled,
-  onClick,
   children,
   className,
   ...props
@@ -61,7 +59,6 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
         size === "lg" && "px-6 py-3",
         className
       )}
-      onClick={onClick}
       disabled={disabled}
       {...props}
     >

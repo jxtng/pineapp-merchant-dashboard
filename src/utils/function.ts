@@ -306,3 +306,15 @@ export const calculateServiceCharge = (
 
   return serviceCharge;
 };
+
+export const stringToProperty = (string: string) => {
+  return string.trim().replace(/\s+/g, "_").toLowerCase();
+};
+
+export const propertyToString = (string: string) => {
+  return string
+    .trim()
+    .split("_")
+    .map((word) => word[0].toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+};

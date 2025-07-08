@@ -6,7 +6,6 @@ import { PrimaryButton } from "../../button/button";
 import Select from "../../select/select";
 import ImageUploader from "../../imageUpload/imageUpload";
 import Toggle from "../../toggle/toggle";
-import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
 import useServiceQueries from "@/src/hooks/dashboardQueries/serviceQueries";
 import Spinner from "../../spinner";
 
@@ -193,7 +192,6 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
           placeholderText="Upload Service Image *"
           width={150}
           height={150}
-          defaultIcon={uploadImageIcon}
         />
         {formik.touched.image && formik.errors.image && (
           <div className="text-red-500 text-sm absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-6">

@@ -4,36 +4,47 @@ export const newProductSchema = z.object({
   name: z.string().min(1, "Product name is required"),
   description: z.string().min(1, "Product description is required"),
   merchant: z.string().min(1, "Product merchant is required"),
-  unit_of_measure: z.string(),
+  unit_of_measure: z.string().optional(),
   sub_category: z.array(z.string()).transform((val) => val.filter(Boolean)),
   category: z.array(z.string()).min(1, "Product category is required"),
   image: z.string(),
   inventory: z
-    .string()
-    .transform((arg) => Number(arg))
+    .union([z.string().transform((arg) => Number(arg)), z.number()])
     .pipe(z.int().min(1, "Product inventory should be at least 1 or more")),
   price: z
-    .string()
-    .transform((arg) => Number(arg))
+    .union([z.string().transform((arg) => Number(arg)), z.number()])
     .pipe(
       z
         .number()
         .min(1, "Product price must be positive and greater than or equal to 1")
     ),
   cost_price: z
-    .string()
-    .transform((arg) => Number(arg))
+    .union([z.string().transform((arg) => Number(arg)), z.number()])
     .pipe(z.number().min(1, "Cost price must be at least 1 or more")),
   discount: z
-    .string()
-    .transform((arg) => Number(arg))
+    .union([z.string().transform((arg) => Number(arg)), z.number()])
     .pipe(
       z
         .number()
         .min(0, "Discount must be a positive number")
         .max(100, "Discount cannot be more than 100 percent")
     ),
-  availability: z.stringbool(),
+  availability: z.union([z.stringbool(), z.boolean()]).default(true),
+});
+
+export const bulkProductsUploadSchema = z.object({
+  products: z.array(
+    z
+      .object({
+        ...newProductSchema.shape,
+        image: z.preprocess((image) => {
+          return image instanceof FileList ? image[0] : image;
+        }, z.file().optional()),
+      })
+
+      .omit({ sub_category: true, merchant: true })
+  ),
+  fields: z.array(z.object({ value: z.string() })),
 });
 
 export const newCategorySchema = z.object({
@@ -50,6 +61,15 @@ export type NewCategory = z.infer<typeof newCategorySchema>;
 export interface Product extends NewProductOutput {
   _id: string;
 }
+
+export type BulkProductsUploadInput = z.input<typeof bulkProductsUploadSchema>;
+export type BulkProductsUploadOutput = z.output<
+  typeof bulkProductsUploadSchema
+>;
+export type ParsedCsvBulkProduct = {
+  products: unknown[];
+  fields: { value: string }[];
+};
 
 export interface ProductQueryParams {
   page?: number;

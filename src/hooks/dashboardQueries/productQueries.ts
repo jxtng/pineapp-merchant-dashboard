@@ -97,6 +97,22 @@ export const useProductCategories = () => {
   });
 };
 
+export const useProductSubCategories = (categoryId: string) => {
+  const auth: any = useAtomValue(authAtom);
+
+  return useQuery<{ categories: ProductCategory[] }>({
+    queryKey: ["subCategories", categoryId],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.products.GET_SUB_CATEGORIES(auth?.merchant, categoryId)
+      );
+      return response.data;
+    },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant && !!categoryId,
+    retry: false,
+  });
+};
+
 function useProductQuesries() {
   const [product_id, setProduct_id] = React.useState("");
   const queryClient = useQueryClient();
