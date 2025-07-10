@@ -6,7 +6,7 @@ import { useEffect, useMemo } from "react"; // Added useMemo
 import { MenuLayout } from "@/src/components/layouts/menuLayout";
 import DeleteModal from "@/src/components/modals/DeleteModal";
 import Table from "@/src/components/table/Table";
-import useProductQuesries, {
+import useProductMutations, {
   useProducts,
 } from "@/src/hooks/dashboardQueries/productQueries";
 import Image from "next/image";
@@ -30,7 +30,7 @@ export default function UnifiedProductsPage() {
   const [filterOption, setFilterOption] = useState<ProductQueryParams>({});
   const [searchKeyword, setSearchKeyword] = useState("");
   const [stockFilter, setStockFilter] = useState("all");
-  const { deleteProduct } = useProductQuesries();
+  const { deleteProduct } = useProductMutations();
 
   const allProducts = useProducts(filterOption);
 

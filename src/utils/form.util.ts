@@ -1,3 +1,4 @@
+import React, { ChangeEvent } from "react";
 import toast from "react-hot-toast";
 
 const CLOUDINARY_UPLOAD_PRESET =
@@ -29,4 +30,29 @@ export const uploadImageToCloudinary = async (file: File) => {
     toast(`Error uploading file "${file.name}": ${error}`);
     return { error };
   }
+};
+
+export const openFileDialog = (
+  accept = "*",
+  multiple = false
+): Promise<File[]> => {
+  return new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = accept;
+    input.multiple = multiple;
+    input.style.display = "none";
+
+    input.addEventListener("change", (event) => {
+      const inputElement = event.target as HTMLInputElement;
+      if (!inputElement) return;
+
+      const files = Array.from(inputElement.files ?? []);
+      resolve(files);
+      document.body.removeChild(input);
+    });
+
+    document.body.appendChild(input);
+    input.click();
+  });
 };

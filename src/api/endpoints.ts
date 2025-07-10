@@ -72,6 +72,8 @@ export const APIEndpoints = {
     }) => `/merchants/${merchant_id}/products/${product_id}`,
     CREATE_NEW_PRODUCTS: (merchant_id: string) =>
       `/merchants/${merchant_id}/products/`,
+    CREATE_BULK_PRODUCTS: (merchant_id: string) =>
+      `/merchants/${merchant_id}/products/bulk`,
     UPDATE_PRODUCT_OF_A_MERCHANT: (merchant_id: string, product_id: string) =>
       `/merchants/${merchant_id}/products/${product_id}`,
     DELETE_SINGLE_MERCHANT_PRODUCT: ({

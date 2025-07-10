@@ -12,7 +12,7 @@ import { authAtom } from "@/src/store/authAtoms";
 import { useAtomValue } from "jotai";
 import { Controller, useForm } from "react-hook-form";
 import ImageUploader from "../imageUpload/imageUpload";
-import useProductQuesries, {
+import useProductMutations, {
   useGetUniversalCategories,
   useProductCategories,
 } from "@/src/hooks/dashboardQueries/productQueries";
@@ -42,7 +42,7 @@ export const ProductForm = ({
 }) => {
   const auth = useAtomValue(authAtom);
   const productCategories = useProductCategories();
-  const { createNewProduct, updateProduct } = useProductQuesries();
+  const { createNewProduct, updateProduct } = useProductMutations();
   const form = useForm<NewProductInput, unknown, NewProductOutput>({
     defaultValues: getProductDefaultValues({
       ...data,
@@ -327,7 +327,7 @@ export const NewCategoryForm = ({
 }: {
   handleDrawerClose: () => void;
 }) => {
-  const { newProductCategory } = useProductQuesries();
+  const { newProductCategory } = useProductMutations();
   const { data } = useGetUniversalCategories();
 
   const form = useForm<NewCategory>({

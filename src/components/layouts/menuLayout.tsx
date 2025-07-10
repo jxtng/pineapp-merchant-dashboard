@@ -6,9 +6,12 @@ import { CategoryButton } from "../dashboard/products/CategoryButton";
 import { FaPlus, FaUpload } from "react-icons/fa6";
 import { SidebarDrawer } from "./sidebarDrawer";
 import { NewCategoryForm, ProductForm } from "../updateCards.tsx/ProductForm";
-import { useProductCategories } from "@/src/hooks/dashboardQueries/productQueries";
+import useProductMutations, {
+  useProductCategories,
+} from "@/src/hooks/dashboardQueries/productQueries";
 import { ProductQueryParams } from "@/src/schemas/product.schema";
-import { BulkProductUploadDialog } from "../dashboard/products/BulkProductsUploadDialog";
+import { openFileDialog } from "@/src/utils/form.util";
+import toast from "react-hot-toast";
 
 interface HeaderProps {
   setSearchKeyword: (keyword: string) => void;
@@ -29,6 +32,16 @@ export const MenuLayout: React.FC<HeaderProps> = ({
     null | "addCategory" | "addProduct"
   >(null);
   const productCategories = useProductCategories();
+  const { uploadBulkProducts } = useProductMutations();
+
+  const handleBulkProductsUpload = async () => {
+    const files = await openFileDialog(
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.csv,.xlsx"
+    );
+    if (files.length === 0) return toast("No file selected");
+
+    uploadBulkProducts.mutateWithToast(files[0]);
+  };
 
   return (
     <div className="font-manrope">
@@ -36,18 +49,14 @@ export const MenuLayout: React.FC<HeaderProps> = ({
         <p className="text-lg font-semibold">Categories Filter</p>
 
         <div className="flex items-start">
-          <BulkProductUploadDialog>
-            {(openDialog) => (
-              <PrimaryButton
-                size="sm"
-                onClick={openDialog}
-                title="Upload bulk products using csv"
-              >
-                <FaUpload />
-                Upload Bulk Products (CSV)
-              </PrimaryButton>
-            )}
-          </BulkProductUploadDialog>
+          <PrimaryButton
+            size="sm"
+            onClick={handleBulkProductsUpload}
+            title="Upload bulk products using csv"
+          >
+            <FaUpload />
+            Upload Bulk Products (CSV)
+          </PrimaryButton>
           <div className="flex flex-col items-end">
             <PrimaryButton
               size="sm"

@@ -7,7 +7,7 @@ import {
   NewProductInput,
   ParsedCsvBulkProduct,
 } from "@/src/schemas/product.schema";
-import { BulkProductsForm } from "./BulkProductsForm";
+import { BulkProductsForm } from "./_BulkProductsForm";
 import Spinner from "../../spinner";
 import { useProductCategories } from "@/src/hooks/dashboardQueries/productQueries";
 import { stringToProperty } from "@/src/utils/function";
