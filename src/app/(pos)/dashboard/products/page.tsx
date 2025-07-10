@@ -15,6 +15,7 @@ import { FaPen, FaTrash } from "react-icons/fa";
 import { SidebarDrawer } from "@/src/components/layouts/sidebarDrawer";
 import { ProductForm } from "@/src/components/updateCards.tsx/ProductForm";
 import { ProductQueryParams } from "@/src/schemas/product.schema";
+import useDebounce from "@/src/hooks/useDebounce";
 
 export default function UnifiedProductsPage() {
   const { currentUserPermissions } = usePermissions();
@@ -29,10 +30,14 @@ export default function UnifiedProductsPage() {
 
   const [filterOption, setFilterOption] = useState<ProductQueryParams>({});
   const [searchKeyword, setSearchKeyword] = useState("");
+  const productSearchQuery = useDebounce(searchKeyword, 800);
   const [stockFilter, setStockFilter] = useState("all");
   const { deleteProduct } = useProductMutations();
 
-  const allProducts = useProducts(filterOption);
+  const allProducts = useProducts({
+    ...filterOption,
+    query: productSearchQuery,
+  });
 
   const totalPages =
     Math.ceil(allProducts.data?.meta.total / allProducts.data?.meta.limit) || 0;
@@ -42,12 +47,6 @@ export default function UnifiedProductsPage() {
 
   const filteredOrderCards = allProducts?.data?.products?.filter(
     (list: any) => {
-      const matchesSearch =
-        list?.name?.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-        list?.order?.some((item: any) =>
-          item.item.toLowerCase().includes(searchKeyword.toLowerCase())
-        );
-
       const matchesStock =
         stockFilter === "all" ||
         (stockFilter === "in_stock" && list.inventory > 10) ||
@@ -56,7 +55,7 @@ export default function UnifiedProductsPage() {
           list.inventory > 0) ||
         (stockFilter === "out_of_stock" && list.inventory === 0);
 
-      return matchesSearch && matchesStock;
+      return matchesStock;
     }
   );
 
