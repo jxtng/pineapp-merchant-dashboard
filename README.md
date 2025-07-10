@@ -7,21 +7,25 @@ A comprehensive sales tax management dashboard built for merchants and admins to
 ### Technologies Used
 
 - **Framework & Language**:
+
   - Next.js 14
   - TypeScript
 
 - **Frontend Stack**:
+
   - Tailwind CSS
   - Material UI
   - Headless UI
   - React Icons
 
 - **State & Data Management**:
+
   - Jotai
   - React Query
   - Axios
 
 - **Form Management**:
+
   - Formik
   - Yup
 
@@ -33,26 +37,26 @@ A comprehensive sales tax management dashboard built for merchants and admins to
 
 ### Folder Structure
 
-  ```plaintext
-  src/
-  ├── pos/                        # POS routes
-  │   ├── admin/                  # Admin dashboard routes
-  │   ├── merchant/               # Merchant dashboard routes
-  ├── merchant/                   # Merchant dashboard routes
-  ├── forgot-password/            # Forgot password routes
-  │   ├── verify-otp/             # Verify OTP routes for merchants
-  │   ├── reset/                  # Merchant enter new password routes
-  │   ├── admin/                  # Admin forgot password routes
-  │   │   ├── verify-otp/         # Admin verify OTP routes
-  │   │   ├── reset/              # Admin enter new password routes
-  ├── sign-in/                    # Authentication routes
-  ├── layout.tsx                  # Root layout
-  └── page.tsx                    # Home page
+```plaintext
+src/
+├── pos/                        # POS routes
+│   ├── admin/                  # Admin dashboard routes
+│   ├── merchant/               # Merchant dashboard routes
+├── merchant/                   # Merchant dashboard routes
+├── forgot-password/            # Forgot password routes
+│   ├── verify-otp/             # Verify OTP routes for merchants
+│   ├── reset/                  # Merchant enter new password routes
+│   ├── admin/                  # Admin forgot password routes
+│   │   ├── verify-otp/         # Admin verify OTP routes
+│   │   ├── reset/              # Admin enter new password routes
+├── sign-in/                    # Authentication routes
+├── layout.tsx                  # Root layout
+└── page.tsx                    # Home page
 
-  components/                     # Reusable UI components
+components/                     # Reusable UI components
 
-  public/                         # Static assets and images
-  ```
+public/                         # Static assets and images
+```
 
 ## Getting Started
 
@@ -87,7 +91,7 @@ A comprehensive sales tax management dashboard built for merchants and admins to
 2. Install dependencies
 
    ```bash
-   npm install
+   npm install --legacy-peer-deps
    ```
 
 3. Configure environment
