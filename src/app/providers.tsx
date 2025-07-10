@@ -7,6 +7,7 @@ import { getQueryClient } from "../api/getQueryClient";
 import { Toaster } from "react-hot-toast";
 import ThemeProvider from "../components/providers/themeProvider";
 import { PaymentProvider } from "../components/providers/paymentProvider";
+import { StyledEngineProvider } from "@mui/material";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const queryClient = getQueryClient();
@@ -15,7 +16,12 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <JotaiProvider>
           <ThemeProvider>
-            <PaymentProvider>{children}</PaymentProvider>
+            <PaymentProvider>
+              {/* Might not be necessary. Used to make tailwindcss overide mui styles */}
+              <StyledEngineProvider injectFirst>
+                {children}
+              </StyledEngineProvider>
+            </PaymentProvider>
           </ThemeProvider>
         </JotaiProvider>
         <ReactQueryDevtools initialIsOpen={false} />

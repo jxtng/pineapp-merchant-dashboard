@@ -140,13 +140,13 @@ export default function RolesManagement() {
 
       <DeleteConfirmationModal
         isOpen={isDeleteModalOpen}
-        onClose={() => {
+        onCancel={() => {
           setIsDeleteModalOpen(false);
           setSelectedRole(null);
         }}
         onConfirm={handleDeleteRole}
         title="Delete Role"
-        message={`Are you sure you want to delete the role "${selectedRole?.name}"? This action cannot be undone.`}
+        description={`Are you sure you want to delete the role "${selectedRole?.name}"? This action cannot be undone.`}
       />
 
       <Modal

@@ -400,13 +400,13 @@ export default function CreateUserAccess() {
       {/* Delete Confirmation Modal */}
       <DeleteConfirmationModal
         isOpen={isDeleteModalOpen}
-        onClose={() => {
+        onCancel={() => {
           setIsDeleteModalOpen(false);
           setSelectedUser(null);
         }}
         onConfirm={handleDeleteAccess}
         title="Remove Staff Access"
-        message={`Are you sure you want to remove access for "${selectedUser?.name}"? This action cannot be undone.`}
+        description={`Are you sure you want to remove access for "${selectedUser?.name}"? This action cannot be undone.`}
       />
     </div>
   );

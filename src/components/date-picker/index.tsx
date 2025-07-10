@@ -1,9 +1,10 @@
-import { format } from 'date-fns';
-import { forwardRef } from 'react';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
-import { CgChevronDown } from 'react-icons/cg';
-import { PrimaryButton } from '../button/button';
+import { format } from "date-fns";
+import { forwardRef } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import { CgChevronDown } from "react-icons/cg";
+import { PrimaryButton } from "../button/button";
+import { classNames } from "@/src/utils/function";
 
 const PrimaryDatePicker = ({
   selected,
@@ -15,20 +16,19 @@ const PrimaryDatePicker = ({
   setSelected: (x: Date) => void;
 }) => {
   // eslint-disable-next-line react/display-name
-  const CustomInput = forwardRef(
+  const CustomInput = forwardRef<HTMLButtonElement>(
     ({ value, onClick }: { value?: string; onClick?: () => void }, ref) => {
       return (
         <PrimaryButton
           variant="transparent"
-          padding={'px-5'}
           onClick={onClick}
           ref={ref}
-          className={className}
+          className={classNames("px-5", className)}
           title="Click to View schedules for other days"
         >
           <span className="flex items-center gap-5 w-full">
             <span>
-              {value === format(new Date(), 'MM/dd/yyyy') ? 'Today' : value}{' '}
+              {value === format(new Date(), "MM/dd/yyyy") ? "Today" : value}{" "}
             </span>
             <CgChevronDown />
           </span>

@@ -1,66 +1,91 @@
-import Modal from "./modal";
+"use client";
+import { useState, Fragment } from "react";
+import {
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+} from "@mui/material";
+import { PrimaryButton } from "../button/button";
+import { TbAlertTriangle } from "react-icons/tb";
+import Spinner from "../spinner";
 
 interface DeleteConfirmationModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
-  title: string;
-  message: string;
+  isOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+  onCancel?: () => void;
+  /** Return @type {true} to prevent the dialog from closing */
+  onConfirm?: () => Promise<unknown> | boolean | void;
+  title?: string;
+  description?: string;
+  isLoading?: boolean;
 }
 
 export default function DeleteConfirmationModal({
-  isOpen,
-  onClose,
+  isOpen: isControlledOpen,
+  onOpenChange,
+  onCancel,
   onConfirm,
-  title,
-  message,
+  isLoading: isControlledLoading,
+  title = "Are you sure you want to delete this?",
+  description = "This action is irreversible",
 }: DeleteConfirmationModalProps) {
+  const [_isOpen, _setIsOpen] = useState(false);
+  const [_isLoading, _setIsLoading] = useState(false);
+
+  const isOpen = isControlledOpen || _isOpen;
+  const setIsOpen = (newOpenState: boolean) => {
+    onOpenChange?.(newOpenState);
+    _setIsOpen(newOpenState);
+  };
+
+  const isLoading = isControlledLoading || _isLoading;
+
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
-      <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-        <div className="sm:flex sm:items-start">
-          <div className="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
-            <svg
-              className="h-6 w-6 text-red-600"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.5"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
-              />
-            </svg>
+    <Fragment>
+      <Dialog open={isOpen} onClose={setIsOpen}>
+        <DialogContent className="flex gap-2">
+          <TbAlertTriangle className="size-12 p-2 text-red-500 shrink-0 rounded-full bg-red-100" />
+          <div>
+            <DialogTitle className="p-0">{title}</DialogTitle>
+            <DialogContentText>{description}</DialogContentText>
           </div>
-          <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
-            <h3 className="text-lg font-medium leading-6 text-gray-900">
-              {title}
-            </h3>
-            <div className="mt-2">
-              <p className="text-sm text-gray-500">{message}</p>
-            </div>
-          </div>
-        </div>
-        <div className="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
-          <button
-            type="button"
-            className="inline-flex w-full justify-center rounded-md border border-transparent bg-red-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 sm:ml-3 sm:w-auto sm:text-sm"
-            onClick={onConfirm}
-          >
-            Delete
-          </button>
-          <button
-            type="button"
-            className="mt-3 inline-flex w-full justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-base font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:mt-0 sm:w-auto sm:text-sm"
-            onClick={onClose}
+        </DialogContent>
+        <DialogActions className="p-4">
+          <PrimaryButton
+            variant="transparent"
+            size="sm"
+            onClick={() => {
+              onCancel?.();
+              setIsOpen(false);
+            }}
+            disabled={isLoading}
           >
             Cancel
-          </button>
-        </div>
-      </div>
-    </Modal>
+          </PrimaryButton>
+          <PrimaryButton
+            variant="red"
+            size="sm"
+            onClick={async () => {
+              _setIsLoading(true);
+              const shouldStayOpen = await onConfirm?.();
+              setIsOpen(!!shouldStayOpen);
+              _setIsLoading(false);
+            }}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <Spinner size="size-4" color="text-red-500" />
+                Deleting...
+              </>
+            ) : (
+              "Delete"
+            )}
+          </PrimaryButton>
+        </DialogActions>
+      </Dialog>
+    </Fragment>
   );
 }

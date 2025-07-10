@@ -54,7 +54,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${poppins.variable}`}>
+    <html
+      lang="en"
+      id="__next"
+      className={`${manrope.variable} ${poppins.variable}`}
+    >
       <body>
         <Providers>
           <TokenCheck />

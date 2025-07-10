@@ -2,10 +2,10 @@ import type React from "react";
 import { useState } from "react";
 import TCell from "./TCell";
 import Thead from "./Thead";
-import Pagination from "./Pagination";
 import Spinner from "../spinner";
 import Empty from "../Empty";
 import { isEmpty } from "lodash";
+import { Pagination } from "@mui/material";
 
 interface Column {
   Header: string;
@@ -24,7 +24,7 @@ interface TableProps {
   table_topMargin?: string;
   totalPages?: number;
   page?: number;
-  setPage?: (x: number) => void;
+  setPage?: (page: number) => void;
   loading?: boolean;
 }
 
@@ -41,9 +41,11 @@ const Table: React.FC<TableProps> = ({
   headerClasses = "bg-primary text-white",
   tableClasses,
   table_topMargin,
+
   totalPages = 0,
   page = 0,
   setPage,
+
   loading,
 }) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
@@ -99,7 +101,7 @@ const Table: React.FC<TableProps> = ({
               <tbody>
                 <tr>
                   <td colSpan={columns?.length}>
-                    <div className="w-full relative mx-auto py-40">
+                    <div className="w-full relative mx-auto py-20">
                       <Spinner />
                     </div>
                   </td>
@@ -151,9 +153,13 @@ const Table: React.FC<TableProps> = ({
           </table>
         </div>
       </div>
-
-      {data?.length > 0 && (
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+      {data?.length > 0 && totalPages > 1 && (
+        <Pagination
+          className="w-fit mx-auto my-4"
+          page={page ?? 1}
+          count={totalPages}
+          onChange={(_, page) => setPage?.(page)}
+        />
       )}
     </>
   );

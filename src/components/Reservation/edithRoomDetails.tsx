@@ -151,7 +151,7 @@ const EditRoomDetails = ({
               <PrimaryInput
                 placeholder="Enter room description (e.g., Luxury suite with city view and private balcony)"
                 label="Description"
-                type={"textarea"}
+                type="textarea"
                 variant="plain"
                 {...field}
                 error={meta.touched && meta.error ? meta.error : ""}

@@ -1,14 +1,9 @@
 "use client";
-import { useAtom } from "jotai";
-import { ReactNode } from "react";
-import { sidebarAtom } from "@/src/store/uiAtoms";
 
 import Header from "./header";
 import SideBar from "./sideBar";
 
-const DashBoardLayout = ({ children }: { children: ReactNode }) => {
-  const [openSidebar] = useAtom(sidebarAtom);
-
+const DashBoardLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="block w-full">
       <Header />

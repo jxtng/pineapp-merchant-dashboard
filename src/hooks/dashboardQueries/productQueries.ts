@@ -1,13 +1,17 @@
 import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
 import { MerchantProductQueries } from "@/src/api/types";
-import { ProductQueryParams } from "@/src/schemas/product.schema";
+import {
+  ProductCategory,
+  ProductQueryParams,
+} from "@/src/schemas/product.schema";
 import { authAtom } from "@/src/store/authAtoms";
 import { notify } from "@/src/utils/function";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
 import React from "react";
+import toast from "react-hot-toast";
 
 export const useProducts = (queryParams: ProductQueryParams = {}) => {
   const auth: any = useAtomValue(authAtom);
@@ -28,7 +32,89 @@ export const useProducts = (queryParams: ProductQueryParams = {}) => {
   });
 };
 
-function useProductQuesries() {
+export const useDeleteProductCategory = () => {
+  const auth: any = useAtomValue(authAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (cat_id: string) => {
+      const response = await api.delete(
+        APIEndpoints.products.DELETE_CATEGORY({
+          merchant_id: auth?.merchant,
+          cat_id,
+        })
+      );
+      return response.data;
+    },
+    onError: (error) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["allProductCategories"] });
+      notify("Product category deleted successfully", { type: "success" });
+    },
+  });
+};
+
+export const useDeleteProductSubCategory = () => {
+  const auth: any = useAtomValue(authAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (payload: { cat_id: string; sub_cat_id: string }) => {
+      const response = await api.post(
+        APIEndpoints.products.DELETE_CATEGORY({
+          merchant_id: auth?.merchant,
+          ...payload,
+        })
+      );
+      return response.data;
+    },
+    onError: (error) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: (data, { cat_id }) => {
+      queryClient.invalidateQueries({
+        queryKey: ["allProductCategories", cat_id],
+      });
+      notify("Product sub category deleted successfully", { type: "success" });
+    },
+  });
+};
+
+export const useProductCategories = () => {
+  const auth: any = useAtomValue(authAtom);
+
+  return useQuery<{ categories: ProductCategory[] }>({
+    queryKey: ["allProductCategories", auth?.merchant],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.products.CATEGORY(auth?.merchant)
+      );
+      return response.data;
+    },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
+  });
+};
+
+export const useProductSubCategories = (categoryId: string) => {
+  const auth: any = useAtomValue(authAtom);
+
+  return useQuery<{ categories: ProductCategory[] }>({
+    queryKey: ["subCategories", categoryId],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.products.GET_SUB_CATEGORIES(auth?.merchant, categoryId)
+      );
+      return response.data;
+    },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant && !!categoryId,
+    retry: false,
+  });
+};
+
+function useProductMutations() {
   const [product_id, setProduct_id] = React.useState("");
   const queryClient = useQueryClient();
   const auth: any = useAtomValue(authAtom);
@@ -62,6 +148,37 @@ function useProductQuesries() {
       invalidateQueries();
     },
   });
+
+  const _uploadBulkProducts = useMutation({
+    mutationFn: async function uploadBulkProductsMutationFn(file: File) {
+      const formData = new FormData();
+      formData.append("file", file);
+      const response = await api.post(
+        APIEndpoints.products.CREATE_BULK_PRODUCTS(auth?.merchant),
+        formData,
+        { headers: { "Content-Type": "multipart/formdata" } }
+      );
+      return response.data;
+    },
+    onSuccess: () => {
+      invalidateQueries();
+    },
+  });
+
+  const uploadBulkProducts = {
+    ..._uploadBulkProducts,
+    mutateWithToast: (
+      ...args: Parameters<typeof _uploadBulkProducts.mutate>
+    ) => {
+      const promise = _uploadBulkProducts.mutateAsync(...args);
+      toast.promise(promise, {
+        loading: "Uploading products...",
+        success: (data) =>
+          data?.message || "Bulk products uploaded successfully",
+        error: (error) => error.message || "Error uploading bulk products",
+      });
+    },
+  };
 
   const updateProduct = useMutation({
     mutationFn: async ({
@@ -128,6 +245,7 @@ function useProductQuesries() {
     mutationFn: async (cat_id: string) => {
       const response = await api.delete(
         APIEndpoints.products.DELETE_CATEGORY({
+          merchant_id: auth?.merchant,
           cat_id,
         })
       );
@@ -138,19 +256,8 @@ function useProductQuesries() {
     },
     onSuccess: () => {
       invalidateQueries();
-      notify("Product deleted successfully", { type: "success" });
+      notify("Product category deleted successfully", { type: "success" });
     },
-  });
-  const categories = useQuery({
-    queryKey: ["allProductCategories", auth?.merchant],
-    queryFn: async () => {
-      const response = await api.get(
-        APIEndpoints.products.CATEGORY(auth?.merchant)
-      );
-      return response.data;
-    },
-    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
-    retry: false,
   });
 
   const invalidateQueries = () => {
@@ -163,19 +270,20 @@ function useProductQuesries() {
       queryClient.invalidateQueries({ queryKey: key });
     });
   };
+
   return {
     singleMerchantProduct,
     createNewProduct,
     updateProduct,
-    categories,
     deleteProduct,
     deleteCategory,
     newProductCategory,
     setProduct_id,
+    uploadBulkProducts,
   };
 }
 
-export default useProductQuesries;
+export default useProductMutations;
 
 export const useGetUniversalCategories = () => {
   return useQuery({

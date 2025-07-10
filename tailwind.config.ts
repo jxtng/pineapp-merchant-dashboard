@@ -70,5 +70,6 @@ const config: Config = {
     },
   },
   plugins: [],
+  important: "#__next",
 };
 export default config;

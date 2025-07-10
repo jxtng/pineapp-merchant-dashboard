@@ -1,8 +1,10 @@
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Spinner from "../spinner";
 import { stIcons } from "@/src/assets/icons";
 import toast from "react-hot-toast";
+import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
+import { uploadImageToCloudinary } from "@/src/utils/form.util";
 
 interface ImageUploaderProps {
   apiImage?: string;
@@ -17,13 +19,9 @@ interface ImageUploaderProps {
   id?: string;
 }
 
-const CLOUDINARY_UPLOAD_PRESET =
-  process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
-const CLOUDINARY_CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
-
 const ImageUploader = ({
   apiImage,
-  defaultIcon,
+  defaultIcon = uploadImageIcon,
   onBase64Change,
   className,
   variant = "black",
@@ -46,29 +44,12 @@ const ImageUploader = ({
 
       try {
         setUploading(true);
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET as string);
-        formData.append("cloud_name", CLOUDINARY_CLOUD_NAME as string);
-
-        const response = await fetch(
-          `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-          {
-            method: "POST",
-            body: formData,
-          }
-        );
-        const res = await response.json();
-
-        const imageUrl = res.secure_url ? `${res.secure_url}?q=100` : null;
-        const publicId = res.public_id;
+        const { imageUrl, publicId } = await uploadImageToCloudinary(file);
 
         if (onBase64Change && imageUrl && publicId) {
           onBase64Change(imageUrl, publicId);
         }
       } catch (error) {
-        console.error("Error uploading image to Cloudinary: ", error);
-        toast.error("Error uploading image. Please try again later.");
       } finally {
         setUploading(false);
       }
@@ -111,10 +92,9 @@ const ImageUploader = ({
           {displayedImage ? (
             <Image
               src={displayedImage}
-              layout="fill"
-              objectFit="contain"
+              fill={true}
               alt="Uploaded Icon"
-              className="hover:opacity-90 transition-opacity"
+              className="hover:opacity-90 transition-opacity h-auto object-contain"
             />
           ) : (
             variant === "green" && (

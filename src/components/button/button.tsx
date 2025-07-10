@@ -1,7 +1,6 @@
 import { classNames } from "@/src/utils/function";
-import React from "react";
 
-interface ButtonProps {
+interface ButtonProps extends React.ComponentProps<"button"> {
   variant?:
     | "green"
     | "transparent"
@@ -14,20 +13,17 @@ interface ButtonProps {
     | "mid-green";
   size?: "sm" | "md" | "lg";
   disabled?: boolean;
-  onClick?: () => void;
   children: React.ReactNode;
   className?: string;
-  [x: string]: any;
+  // [x: string]: any;
 }
 
 export const PrimaryButton: React.FC<ButtonProps> = ({
   variant,
   size,
   disabled,
-  onClick,
   children,
   className,
-  rounded,
   ...props
 }) => {
   return (
@@ -35,30 +31,34 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
       type={props.type ?? "button"}
       className={classNames(
         variant === "green"
-          ? "bg-primary text-white hover:bg-primary-light border-none"
+          ? "bg-primary text-white [&:not(:disabled)]:hover:bg-primary-light border-none"
           : variant === "light-green"
-          ? "bg-primary-light text-white hover:bg-primary border-none"
+          ? "bg-primary-light text-white [&:not(:disabled)]:hover:bg-primary border-none"
           : variant === "mid-green"
-          ? "bg-primary text-white hover:bg-primary border-none"
+          ? "bg-primary text-white [&:not(:disabled)]:hover:bg-primary border-none"
           : variant === "transparent"
-          ? "bg-transparent text-primary-light border border-primary-light hover:bg-primary hover:text-white"
+          ? "bg-transparent text-primary-light border border-primary-light [&:not(:disabled)]:hover:bg-primary [&:not(:disabled)]:hover:text-white"
           : variant === "violet"
           ? "border border-primary bg-white text-[#712258]"
           : variant === "red"
-          ? "border border-[#CD7F32] bg-white text-red-500 hover:bg-red-500 hover:text-white"
+          ? "border border-[#CD7F32] bg-white text-red-500 [&:not(:disabled)]:hover:bg-red-500 [&:not(:disabled)]:hover:text-white"
           : variant === "black"
           ? "border border-[#CD7F32] bg-neutral-800 text-red-500"
           : variant === "orange"
-          ? "bg-[#F47A36] hover:bg-[#904c27]"
+          ? "bg-[#F47A36] [&:not(:disabled)]:hover:bg-[#904c27]"
           : variant === "fill-red"
-          ? "bg-red-500 text-white hover:bg-red-700 border-none"
-          : "bg-primary-light text-white hover:bg-primary border-none disabled:opacity-70 disabled:cursor-not-allowed",
-        rounded ? "rounded-full" : "rounded-[10px]",
-        "font-medium text-sm md:text-base whitespace-nowrap lg:text-lg rounded-lg flex font-manrope items-center justify-center gap-2 text-center px-4",
-        "transition-all py-2.5",
+          ? "bg-red-500 text-white [&:not(:disabled)]:hover:bg-red-700 border-none"
+          : "bg-primary-light text-white [&:not(:disabled)]:hover:bg-primary border-none",
+        "disabled:opacity-70 disabled:cursor-not-allowed",
+        "font-medium whitespace-nowrap rounded-lg flex font-manrope items-center justify-center gap-2 text-center",
+        "transition-all",
+
+        // sizes
+        "px-4 py-2.5 text-sm md:text-base lg:text-lg",
+        size === "sm" && "text-sm px-2 py-1.5 md:text-sm lg:text-sm",
+        size === "lg" && "px-6 py-3",
         className
       )}
-      onClick={onClick}
       disabled={disabled}
       {...props}
     >
