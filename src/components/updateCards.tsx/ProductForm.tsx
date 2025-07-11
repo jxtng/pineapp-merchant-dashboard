@@ -16,7 +16,6 @@ import useProductMutations, {
   useGetUniversalCategories,
   useProductCategories,
 } from "@/src/hooks/dashboardQueries/productQueries";
-import Select from "../select/select";
 import SelectWithAddNew from "../select/SelectWithAddNew";
 import toast from "react-hot-toast";
 import useSubCategoryQueries from "@/src/hooks/dashboardQueries/useSubCategoryQueries";
@@ -32,6 +31,9 @@ import {
   Radio,
   RadioGroup,
 } from "@mui/material";
+import Select from "../select/select";
+import { CategoryAction } from "../dashboard/products/CategoryActions";
+import { FaEllipsisV } from "react-icons/fa";
 
 export const ProductForm = ({
   data,
@@ -98,6 +100,62 @@ export const ProductForm = ({
     }
   };
 
+  const productCategoryOptions =
+    productCategories?.data?.categories?.map((item: any) => ({
+      ...item,
+      label: item.name,
+      value: item._id,
+      render: () => {
+        return (
+          <div className="flex gap-4 justify-between">
+            {item.name}
+            <CategoryAction
+              categoryId={item._id}
+              render={({ openMenu }) => (
+                <button
+                  type="button"
+                  className="hover:bg-gray-50 p-2 rounded-md"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openMenu();
+                  }}
+                >
+                  <FaEllipsisV />
+                </button>
+              )}
+            />
+          </div>
+        );
+      },
+    })) || [];
+
+  const subCategoryOptions =
+    getSubCategories.data?.sub_categories.map((item: any) => ({
+      label: item.name,
+      value: item._id,
+      render: () => (
+        <div className="flex gap-4 justify-between">
+          {item.name}
+          <CategoryAction
+            categoryId={form.getValues("category")[0]}
+            subCategoryId={item._id}
+            render={({ openMenu }) => (
+              <button
+                type="button"
+                className="hover:bg-gray-50 p-2 rounded-md"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openMenu();
+                }}
+              >
+                <FaEllipsisV />
+              </button>
+            )}
+          />
+        </div>
+      ),
+    })) || [];
+
   return (
     <div>
       <form
@@ -124,13 +182,7 @@ export const ProductForm = ({
             control={form.control}
             render={({ field, fieldState }) => (
               <Select
-                options={
-                  productCategories?.data?.categories?.map((item: any) => ({
-                    ...item,
-                    label: item.name,
-                    value: item._id,
-                  })) || []
-                }
+                options={productCategoryOptions}
                 onSelect={(option) => {
                   field.onChange([option.value]);
                   form.setValue("sub_category", []);
@@ -161,12 +213,7 @@ export const ProductForm = ({
                 name="sub_category"
                 placeholder="Select or add new subcategory"
                 label="Product Sub Category"
-                options={(getSubCategories.data?.sub_categories || []).map(
-                  (item: any) => ({
-                    label: item.name,
-                    value: item._id,
-                  })
-                )}
+                options={subCategoryOptions}
                 value={field.value[0] || ""}
                 onSelect={(option) => field.onChange([option.value])}
                 onAddNew={handleAddSubCategory}

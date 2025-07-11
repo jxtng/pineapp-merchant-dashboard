@@ -17,6 +17,7 @@ import Spinner from "../spinner";
 interface OptionBase {
   label: React.ReactNode;
   value: string;
+  render?: (option: OptionBase) => React.ReactNode;
   _id?: unknown;
 }
 
@@ -341,7 +342,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
                   className="px-4 py-2.5 cursor-pointer capitalize text-base last:border-0 text-neutral-800/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
                   onClick={() => handleSelectOption(option)}
                 >
-                  {option.label}
+                  {option.render ? option.render(option) : option.label}
                 </div>
               ))
             )}

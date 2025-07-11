@@ -1,6 +1,6 @@
 "use client";
 import { classNames } from "@/src/utils/function";
-import { useRef, useState, useEffect, useMemo } from "react";
+import { useRef, useState, useMemo } from "react";
 import { RxCaretDown } from "react-icons/rx";
 import { useOnClickOutside } from "@/src/hooks/useClickoutside";
 import { FaPlus } from "react-icons/fa";
@@ -9,6 +9,7 @@ import Spinner from "../spinner";
 interface OptionBase {
   label: string;
   value: string;
+  render: (option: OptionBase) => React.ReactNode;
 }
 
 type SelectWithAddNewProps<TOption extends OptionBase> = {
@@ -65,9 +66,14 @@ const SelectWithAddNew = <TOption extends OptionBase>({
     onSelect?.(option);
   };
 
+  const handleCloseDropdown = () => {
+    setShowOptions(false);
+    setSearchTerm("");
+  };
+
   // Close dropdown when clicking outside
   useOnClickOutside(divRef, () => {
-    setShowOptions(false);
+    handleCloseDropdown();
   });
 
   const handleClick = () => {
@@ -83,8 +89,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
   // Handle option selection
   const handleOptionClick = (option: TOption) => {
     setSelected(option);
-    setShowOptions(false);
-    setSearchTerm("");
+    handleCloseDropdown();
   };
 
   // Handle adding a new option
@@ -208,11 +213,10 @@ const SelectWithAddNew = <TOption extends OptionBase>({
                 {filteredOptions?.map((option, index) => (
                   <div
                     key={index}
-                    className="px-4 py-2.5 cursor-pointer text-base last:border-0 text-neutral-800/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
+                    className="px-4 py-2.5 capitalize cursor-pointer text-base last:border-0 text-neutral-800/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
                     onClick={() => handleOptionClick(option)}
                   >
-                    {String(option.label).charAt(0).toUpperCase() +
-                      String(option.label).slice(1).toLowerCase()}
+                    {option?.render ? option.render(option) : option.label}
                   </div>
                 ))}
                 {/* If typed text doesn't match any option exactly, show "Add new" button */}

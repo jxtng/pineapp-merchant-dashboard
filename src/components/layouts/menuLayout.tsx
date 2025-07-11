@@ -2,7 +2,7 @@ import Link from "next/link";
 import React, { useState, ReactNode } from "react";
 import { PrimaryButton } from "../button/button";
 import Select from "../select/select";
-import { CategoryButton } from "../dashboard/products/CategoryButton";
+import { CategoryAction } from "../dashboard/products/CategoryActions";
 import { FaChevronDown, FaPlus, FaUpload } from "react-icons/fa6";
 import { SidebarDrawer } from "./sidebarDrawer";
 import { NewCategoryForm, ProductForm } from "../updateCards.tsx/ProductForm";
@@ -71,16 +71,28 @@ const ProductCategoryFilters = ({
           All
         </button>
         {productCategories.data?.categories?.map((category) => (
-          <CategoryButton
+          <CategoryAction
             key={category._id}
             categoryId={category._id}
-            onClick={() =>
-              setFilterOption((fo) => ({ ...fo, category: category._id }))
-            }
-            isActive={filterOption.category === category._id}
-          >
-            {category.name}
-          </CategoryButton>
+            render={({ openMenu }) => (
+              <button
+                className={`font-medium capitalize px-4 py-2 text-sm transition-all duration-300 border-b-2 rounded-sm ${
+                  filterOption.category === category._id
+                    ? "shadow-sm border-primary text-primary"
+                    : "border-gray-50"
+                }`}
+                onClick={() =>
+                  setFilterOption((fo) => ({ ...fo, category: category._id }))
+                }
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  openMenu();
+                }}
+              >
+                {category.name}
+              </button>
+            )}
+          />
         ))}
       </div>
     </>

@@ -14,9 +14,8 @@ import Spinner from "../spinner";
 interface DeleteConfirmationModalProps {
   isOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
-  onCancel?: () => void;
-  /** Return @type {true} to prevent the dialog from closing */
-  onConfirm?: () => Promise<unknown> | boolean | void;
+  onCancel?: (e: React.MouseEvent) => void;
+  onConfirm?: (e: React.MouseEvent) => Promise<unknown> | boolean | void;
   title?: string;
   description?: string;
   isLoading?: boolean;
@@ -54,32 +53,31 @@ export default function DeleteConfirmationModal({
         </DialogContent>
         <DialogActions className="p-4">
           <PrimaryButton
+            type="button"
             variant="transparent"
             size="sm"
-            onClick={() => {
-              onCancel?.();
-              setIsOpen(false);
+            onClick={(e) => {
+              onCancel?.(e);
+              if (!e.defaultPrevented) setIsOpen(false);
             }}
             disabled={isLoading}
           >
             Cancel
           </PrimaryButton>
           <PrimaryButton
+            type="button"
             variant="red"
             size="sm"
-            onClick={async () => {
+            onClick={async (e) => {
               _setIsLoading(true);
-              const shouldStayOpen = await onConfirm?.();
-              setIsOpen(!!shouldStayOpen);
+              await onConfirm?.(e);
+              if (!e.defaultPrevented) setIsOpen(false);
               _setIsLoading(false);
             }}
             disabled={isLoading}
           >
             {isLoading ? (
-              <>
-                <Spinner size="size-4" color="text-red-500" />
-                Deleting...
-              </>
+              <Spinner size="size-4" color="text-red-500" />
             ) : (
               "Delete"
             )}

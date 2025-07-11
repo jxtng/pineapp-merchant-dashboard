@@ -32,11 +32,11 @@ export const useProducts = (queryParams: ProductQueryParams = {}) => {
   });
 };
 
-export const useDeleteProductCategory = () => {
+export const useProductCategoryMutations = () => {
   const auth: any = useAtomValue(authAtom);
   const queryClient = useQueryClient();
 
-  return useMutation({
+  const deleteProductCategory = useMutation({
     mutationFn: async (cat_id: string) => {
       const response = await api.delete(
         APIEndpoints.products.DELETE_CATEGORY({
@@ -46,40 +46,40 @@ export const useDeleteProductCategory = () => {
       );
       return response.data;
     },
-    onError: (error) => {
-      notify(error.message, { type: "error" });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["allProductCategories"] });
-      notify("Product category deleted successfully", { type: "success" });
-    },
+    // onError: (error) => {
+    //   notify(error.message, { type: "error" });
+    // },
+    // onSuccess: () => {
+    //   queryClient.invalidateQueries({ queryKey: ["allProductCategories"] });
+    //   notify("Product category deleted successfully", { type: "success" });
+    // },
   });
-};
 
-export const useDeleteProductSubCategory = () => {
-  const auth: any = useAtomValue(authAtom);
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  const deleteProductSubCategory = useMutation({
     mutationFn: async (payload: { cat_id: string; sub_cat_id: string }) => {
       const response = await api.post(
-        APIEndpoints.products.DELETE_CATEGORY({
+        APIEndpoints.products.DELETE_SUB_CATEGORY({
           merchant_id: auth?.merchant,
           ...payload,
         })
       );
       return response.data;
     },
-    onError: (error) => {
-      notify(error.message, { type: "error" });
-    },
-    onSuccess: (data, { cat_id }) => {
-      queryClient.invalidateQueries({
-        queryKey: ["allProductCategories", cat_id],
-      });
-      notify("Product sub category deleted successfully", { type: "success" });
-    },
+    // onError: (error) => {
+    //   notify(error.message, { type: "error" });
+    // },
+    // onSuccess: (data, { cat_id }) => {
+    //   queryClient.invalidateQueries({
+    //     queryKey: ["allProductCategories", cat_id],
+    //   });
+    //   notify("Product sub category deleted successfully", { type: "success" });
+    // },
   });
+
+  return {
+    deleteProductCategory,
+    deleteProductSubCategory,
+  };
 };
 
 export const useProductCategories = () => {
