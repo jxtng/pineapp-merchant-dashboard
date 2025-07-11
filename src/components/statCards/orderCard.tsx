@@ -33,11 +33,9 @@ import {
   getDisplayStatusColor,
   getDisplayStatusLabel,
 } from "@/src/utils/orderStatusMapper";
-import Select from "../select/select";
 import { Order } from "@/src/api/types";
 import DeliveryDetailsForm from "../dashboard/order/DeliveryDetailsForm";
 import { useFormik } from "formik";
-import * as yup from "yup";
 import { NewOrderTicket, newOrderTicketSchema } from "@/src/utils/schemas";
 
 const OrderCard: React.FC<{

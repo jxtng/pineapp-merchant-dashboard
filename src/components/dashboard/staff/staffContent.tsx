@@ -14,7 +14,6 @@ import { authAtom } from "@/src/store/authAtoms";
 import { classNames } from "@/src/utils/function";
 import { useAtomValue } from "jotai";
 import { useSetAtom } from "jotai";
-import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 
@@ -22,7 +21,6 @@ const StaffContent = () => {
   const [page, setPage] = useState<number>(0);
   const [inputValue, setInputValue] = useState("");
   const debouncedInputValue = useDebounce(inputValue, 700);
-  const router = useRouter();
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab") as
     | "staffManagement"

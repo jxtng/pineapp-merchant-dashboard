@@ -1,4 +1,3 @@
-import ActionsPopupModal from "@/src/components/modals/ActionsPopupModal";
 import Table from "@/src/components/table/Table";
 import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
 import { formatTo12Hour } from "@/src/utils/function";
@@ -138,10 +137,6 @@ const ManagementView = ({
           >
             <IoMdEye />
           </button>
-          {/* <ActionsPopupModal
-            active={row?.is_active}
-            onClick={(type) => handleClick(row, type)}
-          /> */}
         </div>
       ),
     },

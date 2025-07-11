@@ -3,6 +3,7 @@ import { classNames } from "@/src/utils/function";
 import React, { ReactNode, useState, forwardRef, useId } from "react";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
 import Spinner from "../spinner";
+import { replace } from "lodash";
 
 interface InputProps extends Omit<React.ComponentProps<"input">, "size"> {
   label?: string;
@@ -97,15 +98,14 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
                 {...(props as React.ComponentProps<"textarea">)}
               />
             ) : type === "number" ? (
-              <input
-                type="text"
-                inputMode="decimal"
-                pattern="[0-9]*\.?[0-9]*"
-                id={id}
+              <FormattedNumberInput
                 ref={ref}
+                id={id}
                 className="bg-transparent w-full h-auto outline-none text-neutral-800"
                 {...props}
-                onChange={handleNumberInput}
+                value={
+                  Array.isArray(props.value) ? props.value[0] : props.value
+                }
               />
             ) : (
               <input
@@ -141,3 +141,34 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
 );
 
 PrimaryInput.displayName = "PrimaryInput";
+
+const toFormattedInput = (value: string | number) => {
+  return (
+    String(value)
+      // Remove unwanted characters
+      .replace(/(?<=.+)-|[^\d-.]|(?<=\..*)\./g, "")
+      // Format value by separating each 3 digits with , eg 1000 = 1,000
+      .replace(/(?<!\.\d*)(\d)(?=(\d{3})+(?!\d))/g, "$1,")
+  );
+};
+const toRawInput = (input: string) => input.replace(/,/g, "");
+
+const FormattedNumberInput = ({
+  value: controlledValue,
+  onChange,
+  ...props
+}: React.ComponentProps<"input"> & { value?: string | number }) => {
+  const [_value, _setValue] = useState("");
+
+  // Handling controlled and uncontrolled inputs
+  const value = toFormattedInput(controlledValue ?? _value);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = toRawInput(e.target.value);
+
+    _setValue(rawValue);
+    onChange?.({ ...e, target: { ...e.target, value: rawValue } });
+  };
+
+  return <input type="text" {...props} value={value} onChange={handleChange} />;
+};

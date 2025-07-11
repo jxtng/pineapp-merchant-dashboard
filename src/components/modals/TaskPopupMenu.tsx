@@ -1,5 +1,7 @@
+"use client";
+import { useState } from "react";
 import { stIcons } from "@/src/assets/icons";
-import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import { Menu, MenuItem } from "@mui/material";
 import { BsThreeDotsVertical } from "react-icons/bs";
 
 export default function TaskPopupMenu({
@@ -7,6 +9,7 @@ export default function TaskPopupMenu({
 }: {
   onClick: (x: string) => void;
 }) {
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const options = [
     {
       icon: stIcons["edit"](),
@@ -26,23 +29,27 @@ export default function TaskPopupMenu({
   ];
 
   return (
-    <Menu>
-      <MenuButton className="h-[1.375rem] w-[1.375rem] text-[#B9C0D4]">
+    <div>
+      <button
+        className="h-[1.375rem] w-[1.375rem] text-[#B9C0D4]"
+        onClick={(event) => setAnchorEl(event.currentTarget)}
+      >
         <BsThreeDotsVertical />
-      </MenuButton>
-      <MenuItems
-        anchor="bottom"
-        transition
-        className="origin-top transition duration-200 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 bg-white rounded-lg px-4 py-3 space-y-3 min-w-[13.4375rem] pb-[1.375rem]"
+      </button>
+      <Menu
+        anchorEl={anchorEl}
+        open={Boolean(anchorEl)}
+        onClose={() => setAnchorEl(null)}
+        className="w-fit min-w-52"
       >
         {options?.map((option) => (
           <MenuItem
             key={option.name}
-            as={"button"}
-            className={
-              "flex gap-1 py-1 items-center text-sm border-b-[1.5px] border-[#008B4D17] w-full"
-            }
-            onClick={() => onClick(option.name)}
+            className="flex gap-1 items-center"
+            onClick={() => {
+              onClick(option.name);
+              setAnchorEl(null);
+            }}
           >
             {option.icon}
             <span className="block data-[focus]:bg-blue-100">
@@ -50,7 +57,7 @@ export default function TaskPopupMenu({
             </span>
           </MenuItem>
         ))}
-      </MenuItems>
-    </Menu>
+      </Menu>
+    </div>
   );
 }

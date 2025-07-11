@@ -37,15 +37,13 @@ export const metadata: Metadata = {
 };
 
 const Providers = dynamic(
-  () => import("./providers").then((ctx) => ctx.default),
-  {
-    ssr: false,
-  }
+  () => import("./providers").then((ctx) => ctx.default)
+  // { ssr: false }
 );
 
 const TokenCheck = dynamic(
-  () => import("../components/auth/TokenCheck").then((mod) => mod.default),
-  { ssr: false }
+  () => import("../components/auth/TokenCheck").then((mod) => mod.default)
+  // { ssr: false }
 );
 
 export default function RootLayout({

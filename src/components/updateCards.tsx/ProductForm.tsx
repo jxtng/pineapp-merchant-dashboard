@@ -249,6 +249,10 @@ export const ProductForm = ({
               label="Selling Price per unit *"
               type="number"
               {...field}
+              onChange={(e) => {
+                field.onChange(e.target.value);
+                console.log(e.target.value);
+              }}
               error={fieldState.error?.message}
             />
           )}
