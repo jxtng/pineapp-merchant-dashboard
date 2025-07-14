@@ -2,12 +2,13 @@
 import AuthLayout from "@/src/components/layouts/authLayout";
 import SignIn from "../SignIn";
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useAtomValue } from "jotai";
 import { authAtom } from "@/src/store/authAtoms";
 
-export default function Page({ params }: { params: { slug: string } }) {
+export default function Page() {
   const router = useRouter();
+  const params = useParams<{ slug: string[] }>();
   const auth: any = useAtomValue(authAtom);
 
   const slug = params.slug;

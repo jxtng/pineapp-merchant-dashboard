@@ -11,8 +11,18 @@ import OTPInput from "react-otp-input";
 import { useSearchParams } from "next/navigation";
 import { useAtomValue } from "jotai";
 import { viewAtom } from "@/src/store/uiAtoms";
+import { Suspense } from "react";
+import Spinner from "@/src/components/spinner";
 
-export default function Test() {
+export default function TestWrapper() {
+  return (
+    <Suspense fallback={<Spinner />}>
+      <Test />
+    </Suspense>
+  );
+}
+
+function Test() {
   const {
     phoneNumber,
     email,

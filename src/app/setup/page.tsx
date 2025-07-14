@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
@@ -31,7 +31,15 @@ const passwordValidationSchema = Yup.object({
     .required("Please confirm your password"),
 });
 
-export default function StaffSetup() {
+export default function StaffSetupWrapper() {
+  return (
+    <Suspense fallback={<Spinner />}>
+      <StaffSetup />
+    </Suspense>
+  );
+}
+
+function StaffSetup() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   const source = searchParams.get("source");

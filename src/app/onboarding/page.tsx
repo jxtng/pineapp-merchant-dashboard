@@ -12,7 +12,7 @@ import { useDataQueries } from "@/src/hooks/useDataQueries";
 import { businessNameAtom } from "@/src/store/uiAtoms";
 import { Form, Formik } from "formik";
 import { useAtomValue, useSetAtom } from "jotai";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { authAtom } from "@/src/store/authAtoms";
 import { useRouter } from "next/navigation";
 import { getInitialValues, withZodSchema } from "@/src/utils/zod";
@@ -24,7 +24,15 @@ import {
 } from "@/src/schemas/merchant.schema";
 import { z } from "zod/v4";
 
-export default function OnboardingPage() {
+export default function OnboardingPageWrapper() {
+  return (
+    <Suspense fallback={<Spinner />}>
+      <OnboardingPage />
+    </Suspense>
+  );
+}
+
+function OnboardingPage() {
   const setBusinessName = useSetAtom(businessNameAtom);
   const setAuth = useSetAtom(authAtom);
   const auth = useAtomValue(authAtom);

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { PrimaryButton } from "@/src/components/button/button";
 import { PrimaryInput } from "@/src/components/inputs/input";
 import AuthLayout from "@/src/components/layouts/authLayout";
@@ -127,4 +127,10 @@ const MerchantNewPasswordPage = () => {
   );
 };
 
-export default MerchantNewPasswordPage;
+export default function MerchantNewPasswordPageWrapper() {
+  return (
+    <Suspense fallback={<Spinner />}>
+      <MerchantNewPasswordPage />
+    </Suspense>
+  );
+}

@@ -1,9 +1,7 @@
 "use client";
-import settingsIcon from "@/src/assets/dashboardIcons/settings2.svg";
 import { PrimaryButton } from "@/src/components/button/button";
 import AttendanceView from "@/src/components/dashboard/staff/attendanceView";
 import ManagementView from "@/src/components/dashboard/staff/managementView";
-import NewStaffCard from "@/src/components/dashboard/staff/newStaffCard";
 import TaskTrackerView from "@/src/components/dashboard/staff/taskTrackerView";
 import NewTaskCard from "@/src/components/dashboard/staff/newTaskCard";
 import SidebarOptions from "@/src/components/layouts/sidebarOptions";
@@ -14,7 +12,7 @@ import { authAtom } from "@/src/store/authAtoms";
 import { classNames } from "@/src/utils/function";
 import { useAtomValue } from "jotai";
 import { useSetAtom } from "jotai";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const StaffContent = () => {
