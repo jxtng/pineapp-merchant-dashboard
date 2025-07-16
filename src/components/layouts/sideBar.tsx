@@ -22,27 +22,21 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
   const pathname = usePathname();
   const sideBarRef = useRef<HTMLDivElement | null>(null);
   const [currentPage, setCurrentPage] = useAtom(currentPageAtom);
-  const [sidebarLinks, setSidebarLinks] = useState(dashboardRoutes);
   const [isOpen, setIsOpen] = useState(false);
   const { merchantDetails } = useMerchantProfile();
   const { permissions } = usePermissionRedirect();
   const [openSideBar, setOpenSideBar] = useAtom(sidebarAtom);
   const setBusinessName = useSetAtom(businessNameAtom);
 
+  const sidebarLinks = dashboardRoutes.filter(
+    (route) => permissions[route.permission as keyof typeof permissions]
+  );
+
   useEffect(() => {
     if (merchantDetails?.data?.merchant?.name) {
       setBusinessName(merchantDetails?.data?.merchant?.name);
     }
   }, [merchantDetails?.data?.merchant?.name, setBusinessName]);
-
-  useEffect(() => {
-    if (permissions) {
-      const filteredRoutes = dashboardRoutes.filter(
-        (route) => permissions[route.permission as keyof typeof permissions]
-      );
-      setSidebarLinks(filteredRoutes);
-    }
-  }, [permissions]);
 
   useEffect(() => {
     if (pathname) {

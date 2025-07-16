@@ -93,7 +93,10 @@ export const ProductForm = ({
       );
 
       if (!isEmpty(updatePayload)) {
-        updateProduct.mutateAsync({ ...values, id: data?._id }, { onSuccess });
+        updateProduct.mutateAsync(
+          { ...values, id: data?._id || "" },
+          { onSuccess }
+        );
       }
     } else {
       createNewProduct.mutate(values, { onSuccess });

@@ -1,4 +1,5 @@
 import { classNames } from "@/src/utils/function";
+import Spinner from "../spinner";
 
 interface ButtonProps extends React.ComponentProps<"button"> {
   variant?:
@@ -15,15 +16,19 @@ interface ButtonProps extends React.ComponentProps<"button"> {
   disabled?: boolean;
   children: React.ReactNode;
   className?: string;
+  isLoading?: boolean;
+  loadingText?: string;
   // [x: string]: any;
 }
 
 export const PrimaryButton: React.FC<ButtonProps> = ({
   variant,
-  size,
+  size = "md",
   disabled,
   children,
   className,
+  isLoading,
+  loadingText,
   ...props
 }) => {
   return (
@@ -59,10 +64,21 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
         size === "lg" && "px-6 py-3",
         className
       )}
-      disabled={disabled}
+      disabled={disabled || isLoading}
       {...props}
     >
-      {children}
+      {isLoading ? (
+        <>
+          <Spinner
+            size={
+              size === "sm" ? "size-4" : size === "lg" ? "size-8" : "size-6"
+            }
+          />
+          {loadingText}
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 };

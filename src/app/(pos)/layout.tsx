@@ -16,9 +16,9 @@ export default function PosLayout({ children }: { children: ReactNode }) {
   }
 
   // Check if user has permission for current path
-  if (!hasPermission(pathname)) {
-    return <NotPermittedPage />;
-  }
+  // if (!hasPermission(pathname)) {
+  //   return <NotPermittedPage />;
+  // }
 
   return <>{children}</>;
 }

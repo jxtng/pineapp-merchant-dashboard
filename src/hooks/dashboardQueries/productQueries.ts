@@ -2,8 +2,10 @@ import api from "@/src/api/axios";
 import { APIEndpoints } from "@/src/api/endpoints";
 import { MerchantProductQueries } from "@/src/api/types";
 import {
+  NewProductOutput,
   ProductCategory,
   ProductQueryParams,
+  ProductUpdate,
 } from "@/src/schemas/product.schema";
 import { authAtom } from "@/src/store/authAtoms";
 import { notify } from "@/src/utils/function";
@@ -132,9 +134,7 @@ function useProductMutations() {
   });
 
   const createNewProduct = useMutation({
-    mutationFn: async (
-      credentials: MerchantProductQueries["product"]["payload"]
-    ) => {
+    mutationFn: async (credentials: NewProductOutput) => {
       const response = await api.post<
         MerchantProductQueries["product"]["response"]
       >(APIEndpoints.products.CREATE_NEW_PRODUCTS(auth?.merchant), credentials);
@@ -152,11 +152,11 @@ function useProductMutations() {
   const _uploadBulkProducts = useMutation({
     mutationFn: async function uploadBulkProductsMutationFn(file: File) {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", file, "bulk-product.csv");
       const response = await api.post(
         APIEndpoints.products.CREATE_BULK_PRODUCTS(auth?.merchant),
         formData,
-        { headers: { "Content-Type": "multipart/formdata" } }
+        { headers: { "Content-Type": "multipart/form-data" } }
       );
       return response.data;
     },
@@ -167,7 +167,7 @@ function useProductMutations() {
 
   const uploadBulkProducts = {
     ..._uploadBulkProducts,
-    mutateWithToast: (
+    mutateWithToast: async (
       ...args: Parameters<typeof _uploadBulkProducts.mutate>
     ) => {
       const promise = _uploadBulkProducts.mutateAsync(...args);
@@ -181,10 +181,7 @@ function useProductMutations() {
   };
 
   const updateProduct = useMutation({
-    mutationFn: async ({
-      id,
-      ...credentials
-    }: MerchantProductQueries["product"]["payload"]) => {
+    mutationFn: async ({ id, ...credentials }: ProductUpdate) => {
       const response = await api.put<
         MerchantProductQueries["product"]["response"]
       >(

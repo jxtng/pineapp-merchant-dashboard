@@ -16,12 +16,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <JotaiProvider>
           <ThemeProvider>
-            <PaymentProvider>
-              {/* Might not be necessary. Used to make tailwindcss overide mui styles */}
-              <StyledEngineProvider injectFirst>
-                {children}
-              </StyledEngineProvider>
-            </PaymentProvider>
+            <PaymentProvider>{children}</PaymentProvider>
           </ThemeProvider>
         </JotaiProvider>
         <ReactQueryDevtools initialIsOpen={false} />

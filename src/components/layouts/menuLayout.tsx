@@ -10,9 +10,8 @@ import useProductMutations, {
   useProductCategories,
 } from "@/src/hooks/dashboardQueries/productQueries";
 import { ProductQueryParams } from "@/src/schemas/product.schema";
-import { openFileDialog } from "@/src/utils/form.util";
-import toast from "react-hot-toast";
 import { classNames } from "@/src/utils/function";
+import { BulkProductUploadDialog } from "../dashboard/products/BulkProductsUploadDialog";
 
 interface HeaderProps {
   setSearchKeyword: (keyword: string) => void;
@@ -109,28 +108,24 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   const [drawerContent, setDrawerContent] = useState<
     null | "addCategory" | "addProduct"
   >(null);
-  const { uploadBulkProducts } = useProductMutations();
-
-  const handleBulkProductsUpload = async () => {
-    const files = await openFileDialog(
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.csv,.xlsx"
-    );
-    if (files.length === 0) return toast("No file selected");
-
-    uploadBulkProducts.mutateWithToast(files[0]);
-  };
 
   return (
     <div className="font-manrope relative">
       <div className="flex items-start justify-end">
-        <PrimaryButton
-          size="sm"
-          onClick={handleBulkProductsUpload}
-          title="Upload bulk products using csv"
-        >
-          <FaUpload />
-          Upload Bulk Products (CSV)
-        </PrimaryButton>
+        <BulkProductUploadDialog
+          render={(openDialog) => (
+            <PrimaryButton
+              size="sm"
+              onClick={openDialog}
+              // onClick={handleBulkProductsUpload}
+              title="Upload bulk products using csv"
+            >
+              <FaUpload />
+              Upload Bulk Products (CSV or Excel)
+            </PrimaryButton>
+          )}
+        />
+
         <div className="flex flex-col items-end">
           <PrimaryButton
             size="sm"
