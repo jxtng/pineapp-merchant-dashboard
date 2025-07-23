@@ -53,7 +53,7 @@ const DateFilterDropdown = ({
         </span>
         <RxCaretDown
           className={classNames(
-            "w-5 h-5 transition-transform duration-200 flex-shrink-0 ml-2",
+            "w-5 h-5 transition-transform duration-200 shrink-0 ml-2",
             showOptions ? "rotate-180" : ""
           )}
         />

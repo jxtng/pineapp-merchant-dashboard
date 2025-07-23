@@ -50,7 +50,7 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
   }
 
   return (
-    <div className="flex flex-col min-h-screen h-full font-manrope items-center justify-center overflow-hidden w-full relative bg-[#F3FCFC]">
+    <div className="flex flex-col min-h-screen h-full  items-center justify-center overflow-hidden w-full relative bg-[#F3FCFC]">
       {/* Exit button positioned at the top right */}
       <button
         onClick={handleExit}
@@ -80,7 +80,7 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
         src={bgPattern3}
       />
       {logo && <Image alt="" className="mt-20 w-auto h-auto" src={logo} />}
-      <div className="flex mb-[5rem] px-[5%] flex-col w-full items-center h-full overflow-hidden lg:max-w-7xl">
+      <div className="flex mb-20 px-[5%] flex-col w-full items-center h-full overflow-hidden lg:max-w-7xl">
         {children}
       </div>
 
@@ -96,7 +96,7 @@ export const OnBoardingLayout: React.FC<OnBoardingLayoutProps> = ({
             Are you sure you want to exit the onboarding process? You will need
             to sign in again to continue.
           </p>
-          <div className="flex justify-end gap-4 *:!text-sm">
+          <div className="flex justify-end gap-4 *:text-sm!">
             <PrimaryButton
               variant="transparent"
               onClick={() => setShowExitModal(false)}

@@ -134,7 +134,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.name && errors.name && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.name}
         </div>
       )}
@@ -156,7 +156,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.category && errors.category && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.category}
         </div>
       )}
@@ -183,7 +183,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.cac && errors.cac && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.cac}
         </div>
       )}
@@ -210,7 +210,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.tin && errors.tin && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.tin}
         </div>
       )}
@@ -237,7 +237,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.esbn && errors.esbn && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.esbn}
         </div>
       )}
@@ -256,7 +256,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.business_owner_name && errors.business_owner_name && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.business_owner_name}
         </div>
       )}
@@ -276,7 +276,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.location && errors.location && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.location}
         </div>
       )}
@@ -309,7 +309,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.business_email && errors.business_email && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.business_email}
         </div>
       )}
@@ -329,7 +329,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.business_phone && errors.business_phone && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.business_phone}
         </div>
       )}
@@ -354,7 +354,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.tin_category && errors.tin_category && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.tin_category}
         </div>
       )}
@@ -374,7 +374,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.address && errors.address && (
-        <div className="text-[#D0342C] font-[400] text-[14px]">
+        <div className="text-[#D0342C] font-normal text-[14px]">
           {errors.address}
         </div>
       )}

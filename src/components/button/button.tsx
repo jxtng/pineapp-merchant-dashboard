@@ -36,27 +36,26 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
       type={props.type ?? "button"}
       className={classNames(
         variant === "green"
-          ? "bg-primary text-white [&:not(:disabled)]:hover:bg-primary-light border-none"
+          ? "bg-primary text-white not-disabled:hover:bg-primary-light border-none"
           : variant === "light-green"
-          ? "bg-primary-light text-white [&:not(:disabled)]:hover:bg-primary border-none"
-          : variant === "mid-green"
-          ? "bg-primary text-white [&:not(:disabled)]:hover:bg-primary border-none"
-          : variant === "transparent"
-          ? "bg-transparent text-primary-light border border-primary-light [&:not(:disabled)]:hover:bg-primary [&:not(:disabled)]:hover:text-white"
-          : variant === "violet"
-          ? "border border-primary bg-white text-[#712258]"
-          : variant === "red"
-          ? "border border-[#CD7F32] bg-white text-red-500 [&:not(:disabled)]:hover:bg-red-500 [&:not(:disabled)]:hover:text-white"
-          : variant === "black"
-          ? "border border-[#CD7F32] bg-neutral-800 text-red-500"
-          : variant === "orange"
-          ? "bg-[#F47A36] [&:not(:disabled)]:hover:bg-[#904c27]"
-          : variant === "fill-red"
-          ? "bg-red-500 text-white [&:not(:disabled)]:hover:bg-red-700 border-none"
-          : "bg-primary-light text-white [&:not(:disabled)]:hover:bg-primary border-none",
+            ? "bg-primary-light text-white not-disabled:hover:bg-primary border-none"
+            : variant === "mid-green"
+              ? "bg-primary text-white not-disabled:hover:bg-primary border-none"
+              : variant === "transparent"
+                ? "bg-transparent text-primary-light border border-primary-light not-disabled:hover:bg-primary not-disabled:hover:text-white"
+                : variant === "violet"
+                  ? "border border-primary bg-white text-[#712258]"
+                  : variant === "red"
+                    ? "border border-[#CD7F32] bg-white text-red-500 not-disabled:hover:bg-red-500 not-disabled:hover:text-white"
+                    : variant === "black"
+                      ? "border border-[#CD7F32] bg-neutral-800 text-red-500"
+                      : variant === "orange"
+                        ? "bg-[#F47A36] not-disabled:hover:bg-[#904c27]"
+                        : variant === "fill-red"
+                          ? "bg-red-500 text-white not-disabled:hover:bg-red-700 border-none"
+                          : "bg-primary-light text-white not-disabled:hover:bg-primary border-none",
         "disabled:opacity-70 disabled:cursor-not-allowed",
-        "font-medium whitespace-nowrap rounded-lg flex font-manrope items-center justify-center gap-2 text-center",
-        "transition-all",
+        "font-medium whitespace-nowrap rounded-lg flex  items-center justify-center gap-2 text-center cursor-pointer transition-all",
 
         // sizes
         "px-4 py-2.5 text-sm md:text-base lg:text-lg",
@@ -114,10 +113,10 @@ export const OperatorButton: React.FC<ButtonProps> = ({
 
 ${
   variant === "transparent"
-    ? "text-primary bg-primary/[27%] border-none "
+    ? "text-primary bg-primary/27 border-none "
     : variant === "green"
-    ? "text-white bg-primary border-none"
-    : "text-neutral-800 bg-transparent border-none "
+      ? "text-white bg-primary border-none"
+      : "text-neutral-800 bg-transparent border-none "
 }
   `;
   return (
@@ -149,7 +148,7 @@ export const PlainButton = ({
         active
           ? "bg-primary-light hover:bg-primary text-white px-[40px] "
           : "bg-transparent text-text-neutral-800 px-[10px]"
-      }  border-none font-medium lg:h-[3.5rem] h-[3rem] text-sm md:text-base lg:text-lg rounded-[8px] flex font-manrope items-center  justify-center flex-col text-center`}
+      }  border-none font-medium lg:h-14 h-12 text-sm md:text-base lg:text-lg rounded-[8px] flex  items-center  justify-center flex-col text-center`}
       onClick={onClick}
       disabled={disabled}
     >

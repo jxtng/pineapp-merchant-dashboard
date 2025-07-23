@@ -46,7 +46,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
       {!value ? (
         <label
           htmlFor={id}
-          className="relative w-full flex justify-between items-center gap-0 border border-gray border-opacity-30 rounded-[10px] cursor-pointer hover:border-primary transition-colors group h-16"
+          className="relative w-full flex justify-between items-center gap-0 border border-gray-400 border-opacity-30 rounded-[10px] cursor-pointer hover:border-primary transition-colors group h-16"
         >
           <input
             id={id}

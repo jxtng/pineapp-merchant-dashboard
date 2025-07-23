@@ -144,7 +144,7 @@ export const StockCards = (props: Props) => {
         }
       />
       <div className="flex mt-[20px] items-center justify-start gap-3">
-        <p className="text-primary font-[500] whitespace-nowrap text-[16px] leading-[24px]">
+        <p className="text-primary font-medium whitespace-nowrap text-[16px] leading-[24px]">
           Perishables ?
         </p>
         <div className="flex gap-3 leading-relaxed items-center justify-center">
@@ -158,13 +158,13 @@ export const StockCards = (props: Props) => {
         <button
           type="button"
           onClick={() => setOpensideBar(!opensideBar)}
-          className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
+          className="text-neutral-800 text-[16px] font-medium leading-[24px]"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="bg-primary w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+          className="bg-primary w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-medium leading-[24px]"
         >
           Save
         </button>
@@ -227,13 +227,13 @@ export const StockCategoryCards = () => {
         <button
           type="button"
           onClick={() => setOpensideBar(!opensideBar)}
-          className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
+          className="text-neutral-800 text-[16px] font-medium leading-[24px]"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="bg-primary w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]"
+          className="bg-primary w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-medium leading-[24px]"
         >
           Save
         </button>
@@ -315,11 +315,11 @@ export const StockSettingsCards = () => {
       <div className="flex justify-end items-center gap-4 mt-[20px]">
         <button
           onClick={() => setOpensideBar(!opensideBar)}
-          className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
+          className="text-neutral-800 text-[16px] font-medium leading-[24px]"
         >
           Cancel
         </button>
-        <button className="bg-primary w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-[500] leading-[24px]">
+        <button className="bg-primary w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-medium leading-[24px]">
           Save
         </button>
       </div>

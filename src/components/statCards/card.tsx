@@ -62,7 +62,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
     <div
       className={`w-full relative ${
         color ? color : "bg-transparent"
-      }  flex flex-col items-start font-manrope justify-between  p-4 ${
+      }  flex flex-col items-start  justify-between  p-4 ${
         styles ? styles : "min-h-[140.03px] "
       }   rounded-[7.4px] border-[0.81px] border-primary `}
     >
@@ -75,7 +75,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
       </div>
 
       <div
-        className={`font-manrope font-bold text-[23.68px] leading-[32.5px] mt-4 ${
+        className={` font-bold text-[23.68px] leading-[32.5px] mt-4 ${
           amountColor ? amountColor : "text-text-neutral-800"
         }`}
       >
@@ -92,7 +92,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           </div>
           {amountSecondary && (
             <div
-              className={`font-manrope font-bold text-[23.68px] leading-[32.5px] ${
+              className={` font-bold text-[23.68px] leading-[32.5px] ${
                 amountColor ? amountColor : "text-text-neutral-800"
               }`}
             >
@@ -101,7 +101,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           )}
         </>
       )}
-      <div className="mt-auto font-manrope font-medium flex w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
+      <div className="mt-auto  font-medium flex w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
         <p
           className={classNames(
             uData && label ? "py-4 font-light" : "pt-4",
@@ -144,7 +144,7 @@ export const TaxAction = () => {
       <div className="lg:flex fex-col gap-8 items-start w-full">
         <div className="flex flex-col flex-1 gap-8">
           <div className="space-y-4">
-            <p className="text-3xl font-semibold font-manrope">
+            <p className="text-3xl font-semibold ">
               Welcome to Pine Business Grow Wallet
             </p>
             <p className="text-sm font-normal font-poppins text-neutral-500">
@@ -155,17 +155,15 @@ export const TaxAction = () => {
             </p>
           </div>
 
-          <div className="w-full relative flex-col gap-5 bg-transparent items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-primary space-y-8">
+          <div className="w-full relative flex-col gap-5 bg-transparent items-start  justify-between p-6 rounded-[1.25rem] border border-primary space-y-8">
             <div className="text-neutral-800 space-y-2">
-              <p className="font-manrope text-sm font-normal">
-                Total Revenue Generated
-              </p>
+              <p className=" text-sm font-normal">Total Revenue Generated</p>
               <p className="text-3xl font-bold">
                 ₦ {addCommasToNumber(data?.account?.balance)}
               </p>
             </div>
 
-            <div className="max-w-full w-[26.25rem] mx-auto">
+            <div className="max-w-full w-105 mx-auto">
               <PrimaryButton
                 onClick={() =>
                   router.push("/dashboard/wallet-and-payment/history")
@@ -294,20 +292,20 @@ const PayCard = ({
       <div className="mb-16 items-center justify-between flex relative h-auto">
         <button
           onClick={() => closeModal()}
-          className="w-[35.66px] hidden lg:block rounded-full items-center text-center text-md h-[35.66px] bg-neutral-800 text-white font-[500]"
+          className="w-[35.66px] hidden lg:block rounded-full items-center text-center text-md h-[35.66px] bg-neutral-800 text-white font-medium"
         >
           {!isOpen ? ">" : "<"}
         </button>
         <button
           onClick={() => closeModal()}
-          className=" border-[2px] border-[#333] text-neutral-800 left-2 w-[35.66px] rounded-full items-center text-center h-[35.66px] bg-transparent text-md font-[500]"
+          className=" border-2 border-[#333] text-neutral-800 left-2 w-[35.66px] rounded-full items-center text-center h-[35.66px] bg-transparent text-md font-medium"
         >
           x
         </button>
       </div>
       <div className="flex flex-row items-center justify-between">
         <div>
-          <p className="font-semibold text-xl lg:text-3xl text-[#01002E] font-manrope">
+          <p className="font-semibold text-xl lg:text-3xl text-[#01002E] ">
             Pay Purchase Tax
           </p>
           <p className="text-[#050404] font-semibold text-xs  ">
@@ -349,7 +347,7 @@ const PayCard = ({
               />
             )}
           </Field>
-          <div className="flex w-fit border-primary rounded-lg text-primary border-[2px] p-4 font-normal text-sm font-manrope">
+          <div className="flex w-fit border-primary rounded-lg text-primary border-2 p-4 font-normal text-sm ">
             Recipient Name: {formik.values.account_details.account_name ?? ""}
           </div>
           <Field name="amount">

@@ -83,7 +83,7 @@ export default function PieChartWithCenterLabel({ statusCounts }: ChartProps) {
                     backgroundColor: customColors[index],
                   }}
                 />
-                <span className="text-[16px] font-[400] leading-[24px] text-neutral-800">
+                <span className="text-[16px] font-normal leading-[24px] text-neutral-800">
                   {item.label}: {item.value}
                 </span>
               </div>

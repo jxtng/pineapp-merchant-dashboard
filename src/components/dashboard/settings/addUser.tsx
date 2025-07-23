@@ -61,9 +61,9 @@ export default function AddUser() {
     <div className="w-full space-y-8">
       <form
         onSubmit={formik.handleSubmit}
-        className="w-full border-[1px] rounded-[10px] md:p-6 p-4 lg:p-8 bg-primary/[4%] font-manrope border-primary/[40%] items-start space-y-4"
+        className="w-full border rounded-[10px] md:p-6 p-4 lg:p-8 bg-primary/4  border-primary/40 items-start space-y-4"
       >
-        <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-[500] text-neutral-800 pb-2">
+        <p className="text-base md:text-lg lg:text-[25px] leading-[37.5px] font-medium text-neutral-800 pb-2">
           Add new user
         </p>
 
@@ -73,7 +73,7 @@ export default function AddUser() {
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           error={formik.touched.name ? formik.errors.name : undefined}
-          bg="border-primary/[40%] bg-primary/[4%] text-gray"
+          bg="border-primary/40 bg-primary/4 text-gray-400"
           placeholder="John Doe"
           type="text"
           label="Full Name"
@@ -85,7 +85,7 @@ export default function AddUser() {
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           error={formik.touched.email ? formik.errors.email : undefined}
-          bg="border-primary/[40%] bg-primary/[4%] text-gray"
+          bg="border-primary/40 bg-primary/4 text-gray-400"
           placeholder="johndoe@example.com"
           type="email"
           label="Email"
@@ -100,7 +100,7 @@ export default function AddUser() {
           error={
             formik.touched.phone_number ? formik.errors.phone_number : undefined
           }
-          bg="border-primary/[40%] bg-primary/[4%] text-gray"
+          bg="border-primary/40 bg-primary/4 text-gray-400"
           placeholder="+234..."
           type="tel"
           label="Phone Number"
@@ -147,7 +147,7 @@ export default function AddUser() {
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           error={formik.touched.password ? formik.errors.password : undefined}
-          bg="border-primary/[40%] w-full bg-primary/[4%] text-gray"
+          bg="border-primary/40 w-full bg-primary/4 text-gray-400"
           type="password"
           label="Password"
         />
@@ -163,7 +163,7 @@ export default function AddUser() {
               ? formik.errors.confirm_password
               : undefined
           }
-          bg="border-primary/[40%] w-full bg-primary/[4%] text-gray"
+          bg="border-primary/40 w-full bg-primary/4 text-gray-400"
           type="password"
           label="Confirm Password"
         />
@@ -171,7 +171,7 @@ export default function AddUser() {
         <div className="flex items-end my-12 justify-end w-full">
           <PrimaryButton
             type="submit"
-            className="w-full lg:h-[2.5rem] h-[2rem]"
+            className="w-full lg:h-10 h-8"
             disabled={quickAddStaff.isPending}
           >
             {quickAddStaff.isPending ? "Adding..." : "Add User"}

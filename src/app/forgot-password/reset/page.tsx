@@ -45,7 +45,7 @@ const MerchantNewPasswordPage = () => {
             <OTPInput
               onChange={(otp) => form.setFieldValue("otp", otp)}
               value={form.values.otp}
-              inputStyle="!w-[2.6875rem] mx-auto h-[3rem] border border-dark-gray rounded text-2xl text-neutral-800"
+              inputStyle="w-10.75! mx-auto h-12 border border-gray-500 rounded text-2xl text-neutral-800"
               numInputs={6}
               renderSeparator={<span className="w-2 inline-block"></span>}
               renderInput={(props) => <input {...props} />}

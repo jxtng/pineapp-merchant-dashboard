@@ -41,7 +41,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
     router.push(`/dashboard/order/new`);
   };
   return (
-    <div className="w-full font-manrope">
+    <div className="w-full ">
       <div className="flex mb-[24px] w-full flex-col sm:flex-row items-start justify-between">
         <div className="flex w-full items-start justify-start flex-1">
           <div className="flex flex-wrap whitespace-nowrap mb-3 gap-4 items-start">
@@ -83,7 +83,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
             <input
               placeholder="Search products..."
               type="search"
-              className="w-full lg:w-[450px] p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
+              className="w-full lg:w-[450px] p-3 rounded-[10px] border-primary/26 border bg-green-50/50"
               onChange={(e) => setSearchKeyword(e.target.value)}
             />
           )}
@@ -127,7 +127,7 @@ export const OrderLayout: React.FC<HeaderProps> = ({
           <input
             placeholder="Search for an order by order ID or customer name..."
             type="search"
-            className="w-full p-3 max-w-2xl rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
+            className="w-full p-3 max-w-2xl rounded-[10px] border-primary/26 border bg-green-50/50"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
         </div>

@@ -26,10 +26,10 @@ const SlideShow = ({
           {slides.map((slide, index) => (
             <div
               key={index}
-              className="w-full flex-shrink-0 inline-block"
+              className="w-full shrink-0 inline-block"
               style={{ minWidth: "100%" }}
             >
-              <p className="lg:text-[24px] text-[20px] leading-[24px] lg:leading-[48px] break-words font-[400] text-text-neutral-800">
+              <p className="lg:text-[24px] text-[20px] leading-[24px] lg:leading-[48px] break-words font-normal text-text-neutral-800">
                 {slide}
               </p>
             </div>

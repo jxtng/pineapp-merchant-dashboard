@@ -40,7 +40,7 @@ export const ReservationReports = () => {
   return (
     <div className="w-full">
       <div className="w-full flex flex-col md:flex-row justify-between gap-6">
-        <div className="flex flex-col p-7 flex-1 h-[380px] rounded-[10px] border-[1px] border-primary bg-primary/[4%]">
+        <div className="flex flex-col p-7 flex-1 h-[380px] rounded-[10px] border border-primary bg-primary/4">
           <p className="text-lg md:text-2xl font-medium leading-[25.6px] text-[#6E4C31]">
             Total Reservation
           </p>
@@ -55,7 +55,7 @@ export const ReservationReports = () => {
           </div>{" "}
         </div>
 
-        <div className="flex flex-col p-4 w-full h-[380px] flex-1 rounded-[10px] border-[1px] border-primary bg-primary/[4%]">
+        <div className="flex flex-col p-4 w-full h-[380px] flex-1 rounded-[10px] border border-primary bg-primary/4">
           <h3 className="text-lg font-medium text-[#6E4C31] mb-2">
             Reservation Trends
           </h3>
@@ -81,7 +81,7 @@ export const ReservationReports = () => {
       </div>
       <div className="mt-8 w-full">
         <PrimaryInput
-          bg="bg-green-50/50 border-primary/[26%]"
+          bg="bg-green-50/50 border-primary/26"
           name="search"
           type="search"
           placeholder="Search for reservation id, customer name, phone number or date"

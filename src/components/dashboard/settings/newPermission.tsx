@@ -57,7 +57,7 @@ const NewPermission = () => {
   return (
     <form
       onSubmit={formik.handleSubmit}
-      className="w-full border-[1px] rounded-[10px] md:p-6 p-4 lg:p-8 bg-primary/[4%] font-manrope border-primary/[40%] items-start space-y-4"
+      className="w-full border rounded-[10px] md:p-6 p-4 lg:p-8 bg-primary/4  border-primary/40 items-start space-y-4"
     >
       <div className="space-y-2">
         <h2 className="text-2xl font-medium text-neutral-800">
@@ -95,7 +95,7 @@ const NewPermission = () => {
 
       <div className="permissions">
         <div className="">Permission Control</div>
-        <div className="rounded-lg border border-gray p-4 bg-white space-y-2">
+        <div className="rounded-lg border border-gray-400 p-4 bg-white space-y-2">
           {permissionOptions.map(({ label, value }) => (
             <div
               className="flex items-center gap-4 p-2 border rounded-lg"

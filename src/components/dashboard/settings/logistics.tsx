@@ -161,17 +161,17 @@ export default function Logistics(): JSX.Element {
     <div className="w-full flex-col">
       {/* Header and Search Section */}
       <div className="items-center space-y-3 justify-center w-full">
-        <p className="lg:text-[25px] md:text-[20px] text-base leading-[30px] font-[500] font-manrope text-center text-neutral-800">
+        <p className="lg:text-[25px] md:text-[20px] text-base leading-[30px] font-medium  text-center text-neutral-800">
           Verified Logistics Companies in Enugu State
         </p>
-        <p className="text-center font-[400] md:text-[15px] text-sm lg:text-[18px] font-manrope leading-[24px]">
+        <p className="text-center font-normal md:text-[15px] text-sm lg:text-[18px]  leading-[24px]">
           Our platform provides a curated list of top-tier logistics providers,
           empowering businesses to seamlessly deliver orders to customers.
         </p>
         <PrimaryInput
           placeholder="Search"
           name="search"
-          bg="border-primary/[26%] bg-[#FFFFF0]"
+          bg="border-primary/26 bg-[#FFFFF0]"
           type="search"
           value={searchQuery}
           onChange={handleSearchChange}

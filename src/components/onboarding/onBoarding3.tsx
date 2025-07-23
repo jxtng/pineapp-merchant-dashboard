@@ -12,7 +12,7 @@ export const OnBoardingSuccess = (data: any) => {
 
   const router = useRouter();
   return (
-    <div className="flex flex-col h-full  font-manrope justify-center items-center w-full">
+    <div className="flex flex-col h-full   justify-center items-center w-full">
       <div className="flex flex-col my-8 h-full w-full items-center lg:my-6">
         <Image
           src={successTick}
@@ -21,7 +21,7 @@ export const OnBoardingSuccess = (data: any) => {
         />
       </div>
 
-      <span className="h-auto lg:h-[56px] my-[2rem]  text-[24px] lg:text-[32px]  text-center gap-2 text-primary font-bold leading-[35px] lg:leading-[44px] font-poppins">
+      <span className="h-auto lg:h-[56px] my-8  text-[24px] lg:text-[32px]  text-center gap-2 text-primary font-bold leading-[35px] lg:leading-[44px] font-poppins">
         Congratulations
         <span className="h-auto lg:h-[56px] text-[30px] lg:text-[40px] font-bold leading-[35px] lg:leading-[56px] ml-2">
           {data?.data?.data?.merchant?.name ??
@@ -45,14 +45,14 @@ export const OnBoardingSuccess = (data: any) => {
         </p>
       </div>
 
-      <div className="flex flex-col mt-[5rem] mb-[3rem] w-fit ">
+      <div className="flex flex-col mt-20 mb-12 w-fit ">
         <PrimaryButton variant="transparent" onClick={() => router.push("/")}>
           Go to Dashboard
         </PrimaryButton>
       </div>
 
       {/* DISABLED, no need... for now. */}
-      {/* <div className="flex flex-col gap-[2rem] lg:gap-[4rem] lg:flex-row w-full justify-center items-center ">
+      {/* <div className="flex flex-col gap-8 lg:gap-16 lg:flex-row w-full justify-center items-center ">
         <OnboardingCard
           featureText="This includes a simpler versions of:"
           title="Basic/Simple ERP Package"

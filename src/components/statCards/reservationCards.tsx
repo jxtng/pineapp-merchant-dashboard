@@ -8,7 +8,7 @@ type Props = {
 
 function ReservationCards({ data, className }: Props) {
   return (
-    <div className="w-full rounded-[10px] lg:p-8 border-[1px] md:p-3 p-2 border-primary bg-primary/[4%]">
+    <div className="w-full rounded-[10px] lg:p-8 border md:p-3 p-2 border-primary bg-primary/4">
       <div className="overflow-x-scroll">
         <div className={`grid gap-x-4 whitespace-nowrap ${className}`}>
           {data?.map((item) => (

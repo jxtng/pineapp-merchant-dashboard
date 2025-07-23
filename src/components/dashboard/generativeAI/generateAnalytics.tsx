@@ -209,13 +209,13 @@ export default function GenerateAnalytics() {
             onClick={() => {
               router.push("/dashboard/generate-analytics/PredictionResults");
             }}
-            className="bg-primary text-white px-6 py-2 rounded-full hover:bg-[#006B3D] transition-colors flex items-center gap-2 !w-fit"
+            className="bg-primary text-white px-6 py-2 rounded-full hover:bg-[#006B3D] transition-colors flex items-center gap-2 w-fit!"
           >
             <BiCalendar className="text-lg" />
             View Past Predictions
           </PrimaryButton>
         </div>
-        <h1 className="text-2xl text-center font-semibold text-neutral-800 mb-6 font-manrope">
+        <h1 className="text-2xl text-center font-semibold text-neutral-800 mb-6 ">
           Input Business Data for AI Analytics
         </h1>
         <p className="text-center sm:text-md text-primary mb-4">
@@ -415,7 +415,7 @@ export default function GenerateAnalytics() {
           <div
             className={`${
               isModalOpen ? "block" : "hidden"
-            } fixed inset-0 bg-[#00000090] z-[9999]`}
+            } fixed inset-0 bg-[#00000090] z-9999`}
           >
             <Modal
               isOpen={isModalOpen}
@@ -428,7 +428,7 @@ export default function GenerateAnalytics() {
           <div
             className={`${
               isGenerationCompletedModalOpen ? "block" : "hidden"
-            } fixed inset-0 bg-[#00000090] z-[9999]`}
+            } fixed inset-0 bg-[#00000090] z-9999`}
           >
             {" "}
             <GenerationCompletedModal

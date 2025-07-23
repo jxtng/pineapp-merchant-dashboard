@@ -204,7 +204,7 @@ const PerformanceForm: React.FC<{
                   />
                 ))}
                 <AddButton
-                  className="self-end !flex-row !items-center !gap-2"
+                  className="self-end flex-row! items-center! gap-2!"
                   onClick={() => {
                     arrayHelpers.push({
                       name: "",

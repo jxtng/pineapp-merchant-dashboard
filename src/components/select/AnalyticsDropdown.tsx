@@ -151,12 +151,12 @@ const AnalyticsDropdown = ({
             "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light py-2.5 h-[65px]",
             variant === "coloured"
               ? "bg-primary/5 border-primary"
-              : "border-gray border-opacity-30",
+              : "border-gray-400 border-opacity-30",
             value
               ? "text-neutral-800"
               : variant === "coloured"
-              ? "text-primary"
-              : "text-gray-600",
+                ? "text-primary"
+                : "text-gray-600",
             isCreating ? "bg-gray-50" : "",
             buttonClasses
           )}
@@ -201,11 +201,11 @@ const AnalyticsDropdown = ({
       {/* Options dropdown */}
       {showOptions && (
         <div
-          className="absolute top-full right-0 mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray/20 no-scrollbar animate-fadeIn"
+          className="absolute top-full right-0 mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray-400/20 no-scrollbar animate-in fade-in"
           ref={dropdownRef}
         >
           {/* Search input */}
-          <div className="p-2 border-b border-gray/20">
+          <div className="p-2 border-b border-gray-400/20">
             <input
               ref={inputRef}
               type="text"
@@ -213,7 +213,7 @@ const AnalyticsDropdown = ({
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
               placeholder={`Add new or search ${name.toLowerCase()}...`}
-              className="py-2 px-2.5 border rounded-md w-full block border-gray outline-none focus:border-neutral-800"
+              className="py-2 px-2.5 border rounded-md w-full block border-gray-400 outline-none focus:border-neutral-800"
             />
           </div>
 
@@ -229,7 +229,7 @@ const AnalyticsDropdown = ({
                     type="button"
                     onClick={handleAddNewClick}
                     disabled={isCreating}
-                    className="w-full flex items-center px-4 py-3 text-left border-t border-gray/20 hover:bg-primary/10 transition-colors"
+                    className="w-full flex items-center px-4 py-3 text-left border-t border-gray-400/20 hover:bg-primary/10 transition-colors"
                   >
                     {isCreating ? (
                       <div className="mr-2 flex items-center justify-center">
@@ -251,7 +251,7 @@ const AnalyticsDropdown = ({
                     key={index}
                     type="button"
                     onClick={() => handleOptionClick(option)}
-                    className="w-full px-4 py-3 text-left hover:bg-primary/10 transition-colors border-b border-gray/10 last:border-b-0"
+                    className="w-full px-4 py-3 text-left hover:bg-primary/10 transition-colors border-b border-gray-400/10 last:border-b-0"
                   >
                     <span className="text-neutral-800">{option}</span>
                     {customOptions.includes(option) && (
@@ -270,7 +270,7 @@ const AnalyticsDropdown = ({
                       type="button"
                       onClick={handleAddNewClick}
                       disabled={isCreating}
-                      className="w-full flex items-center px-4 py-3 text-left border-t border-gray/20 hover:bg-primary/10 transition-colors"
+                      className="w-full flex items-center px-4 py-3 text-left border-t border-gray-400/20 hover:bg-primary/10 transition-colors"
                     >
                       {isCreating ? (
                         <div className="mr-2 flex items-center justify-center">

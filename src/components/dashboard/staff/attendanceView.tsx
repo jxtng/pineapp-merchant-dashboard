@@ -68,7 +68,7 @@ const AttendanceView = ({
       accessor: "name",
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
-          <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-neutral-800 overflow-hidden">
+          <div className="h-6.75 w-6.75 rounded-[50%] border-[1.5px] border-neutral-800 overflow-hidden">
             {row.image ? (
               <Image
                 src={row.image}
@@ -124,7 +124,7 @@ const AttendanceView = ({
                     title="Status"
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value)}
-                    className="text-xs py-2.5 px-[1.3125rem] rounded-[0.4675rem] capitalize cursor-pointer"
+                    className="text-xs py-2.5 px-5.25 rounded-[0.4675rem] capitalize cursor-pointer"
                   >
                     {statuses.map((status) => (
                       <option
@@ -140,7 +140,7 @@ const AttendanceView = ({
                     type="button"
                     title="Save"
                     onClick={() => handleSaveClick(row)}
-                    className="bg-primary text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
+                    className="bg-primary text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-5.25"
                   >
                     <FaSave />
                   </button>
@@ -156,7 +156,7 @@ const AttendanceView = ({
                       : attendanceStatus === "late"
                       ? "bg-yellowOrange"
                       : "bg-neutral-800",
-                    "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
+                    "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-5.25"
                   )}
                 >
                   <span className="capitalize">{attendanceStatus}</span>
@@ -177,7 +177,7 @@ const AttendanceView = ({
                         : item === "late"
                         ? "bg-yellowOrange"
                         : "bg-neutral-800",
-                      "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-[1.3125rem]"
+                      "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-5.25"
                     )}
                   >
                     <span className="capitalize">{item}</span>

@@ -34,8 +34,8 @@ function Profile({}: Props) {
   const [base64Image, setBase64Image] = useState<string | null>(null);
 
   return (
-    <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-primary/[4%] font-manrope border-primary/[40%] items-start">
-      <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-neutral-800 ">
+    <div className="w-full border rounded-[10px] md:p-4 p-2 lg:p-8 bg-primary/4  border-primary/40 items-start">
+      <p className="font-medium text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-neutral-800 ">
         Personal Information
       </p>
       <Formik
@@ -72,7 +72,7 @@ function Profile({}: Props) {
                   <p className=" text-[18px] md:text-[15px] lg:text-[20px] leading-[30.6px] text-neutral-800 ">
                     {user?.data?.name ?? "John Doe"}
                   </p>
-                  <p className="font-[300] text-sm leading-[20.6px] text-neutral-800 ">
+                  <p className="font-light text-sm leading-[20.6px] text-neutral-800 ">
                     {user?.data?.type ?? "manager"}
                   </p>
                 </div>
@@ -82,7 +82,7 @@ function Profile({}: Props) {
                 <Field name="name">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-primary/[40%] bg-primary/5 text-sm "
+                      bg="border-primary/40 bg-primary/5 text-sm "
                       placeholder="John Doe"
                       type="text"
                       label="Full Name"
@@ -97,7 +97,7 @@ function Profile({}: Props) {
                     <Field name="email">
                       {({ field, meta }: FieldProps) => (
                         <PrimaryInput
-                          bg="border-primary/[40%] bg-primary/5 text-sm"
+                          bg="border-primary/40 bg-primary/5 text-sm"
                           placeholder="JohnDoe@johnDoe.doe"
                           type="email"
                           label="Email"
@@ -111,7 +111,7 @@ function Profile({}: Props) {
                     <Field name="phone_number">
                       {({ field, meta }: FieldProps) => (
                         <PrimaryInput
-                          bg="border-primary/[40%] bg-primary/5 text-sm"
+                          bg="border-primary/40 bg-primary/5 text-sm"
                           placeholder="123-456-7890"
                           type="tel"
                           label="Phone Number"
@@ -131,7 +131,7 @@ function Profile({}: Props) {
                 <Field name="address">
                   {({ field, meta }: FieldProps) => (
                     <PrimaryInput
-                      bg="border-primary/[40%] bg-primary/5 text-sm "
+                      bg="border-primary/40 bg-primary/5 text-sm "
                       placeholder="123 Street USA, Chicago"
                       type="text"
                       label="Address"
@@ -147,7 +147,7 @@ function Profile({}: Props) {
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
                         label
-                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray  "
+                        bg="border-primary/40 w-full bg-primary/4 text-gray-400  "
                         type="password"
                         label="New Password"
                         {...field}
@@ -160,7 +160,7 @@ function Profile({}: Props) {
                     {({ field, meta }: FieldProps) => (
                       <PrimaryInput
                         label
-                        bg="border-primary/[40%] w-full bg-primary/[4%] text-gray text-sm "
+                        bg="border-primary/40 w-full bg-primary/4 text-gray-400 text-sm "
                         type="password"
                         label="Confirm Password"
                         {...field}

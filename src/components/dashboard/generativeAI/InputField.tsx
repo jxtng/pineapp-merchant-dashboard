@@ -35,7 +35,7 @@ export const InputField = ({
         id={id}
         type={type === "textarea" ? undefined : type}
         placeholder={placeholder}
-        className="block w-full border border-opacity-50 border-gray bg-opacity-30 rounded-[10px] text-sm px-4 py-3 text-black outline-none focus:border-primary transition duration-300 placeholder-gray-400 placeholder-opacity-50"
+        className="block w-full border border-opacity-50 border-gray-400 bg-opacity-30 rounded-[10px] text-sm px-4 py-3 text-black outline-none focus:border-primary transition duration-300 placeholder-gray-400 placeholder-opacity-50"
         {...props}
       />
       {touched && error && (

@@ -24,8 +24,8 @@ export const PrimarySelection: React.FC<SelectProps> = ({
   ...props
 }) => {
   const inputClasses = `
-    border-[1px] rounded-xl my-[6px] font-manrope p-2 outline-none cursor-pointer
-    ${variant === "plain" ? "w-full h-[56px] border-gray bg-white" : ""}
+    border rounded-xl my-[6px]  p-2 outline-none cursor-pointer
+    ${variant === "plain" ? "w-full h-[56px] border-gray-400 bg-white" : ""}
     ${
       variant === "coloured"
         ? "w-full lg:w-[610px] h-[48px] h-auto bg-green-50/50"

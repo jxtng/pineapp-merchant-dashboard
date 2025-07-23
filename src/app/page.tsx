@@ -137,7 +137,7 @@ export default function Home() {
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">
               Point of Sales
             </h2>
-            <p className="text-dark-gray text-sm">Access your POS system</p>
+            <p className="text-gray-500 text-sm">Access your POS system</p>
           </motion.button>
 
           <motion.a
@@ -156,7 +156,7 @@ export default function Home() {
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">
               HR Manager
             </h2>
-            <p className="text-dark-gray text-sm">Manage your HR operations</p>
+            <p className="text-gray-500 text-sm">Manage your HR operations</p>
           </motion.a>
 
           <motion.a
@@ -175,7 +175,7 @@ export default function Home() {
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">
               Accounting
             </h2>
-            <p className="text-dark-gray text-sm">Access accounting tools</p>
+            <p className="text-gray-500 text-sm">Access accounting tools</p>
           </motion.a>
         </div>
       </div>

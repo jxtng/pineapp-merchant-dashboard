@@ -22,7 +22,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                 : "bg-primary text-white"
             } ${
               index !== currentStep
-                ? "border-[2px] border-primary"
+                ? "border-2 border-primary"
                 : "border-none"
             } lg:h-[40px] w-[20px] h-[20px] lg:w-[40px] lg:text-base text-xs rounded-[50%] flex items-center justify-center text-center  relative`}
           >
@@ -37,7 +37,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
             )}
           </div>
           {index < totalSteps - 1 && (
-            <div className="flex-grow border-t-2 h-[2px] bg-primary border-green" />
+            <div className="grow border-t-2 h-[2px] bg-primary border-green" />
           )}
         </React.Fragment>
       ))}

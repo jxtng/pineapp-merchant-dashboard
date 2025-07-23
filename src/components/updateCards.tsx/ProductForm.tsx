@@ -354,7 +354,7 @@ export const ProductForm = ({
           {/* <button
             type="button"
             onClick={handleClose}
-            className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
+            className="text-neutral-800 text-[16px] font-medium leading-[24px]"
           >
             Cancel
           </button> */}
@@ -431,7 +431,7 @@ export const NewCategoryForm = ({
         <button
           type="button"
           onClick={handleDrawerClose}
-          className="text-neutral-800 text-[16px] font-[500] leading-[24px]"
+          className="text-neutral-800 text-[16px] font-medium leading-[24px]"
         >
           Cancel
         </button>

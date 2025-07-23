@@ -5,7 +5,7 @@ const SuccessBox = ({ closeModal }: { closeModal: () => void }) => {
   const router = useRouter();
   return (
     <div>
-      <div className="h-[6.5625rem] w-[6.5625rem] rounded-full grid place-items-center bg-[#2B9A23] text-white mx-auto mt-14">
+      <div className="h-26.25 w-26.25 rounded-full grid place-items-center bg-[#2B9A23] text-white mx-auto mt-14">
         <FaCheck className="text-[2.1875rem]" />
       </div>
       <div className="text-center">

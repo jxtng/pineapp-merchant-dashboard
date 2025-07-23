@@ -70,8 +70,8 @@ export default function Business() {
   const [base64Image, setBase64Image] = useState<string | null>(null);
 
   return (
-    <div className="w-full border-[1px] rounded-[10px] md:p-4 p-2 lg:p-8 bg-primary/[4%] font-manrope border-primary/[40%] items-start">
-      <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
+    <div className="w-full border rounded-[10px] md:p-4 p-2 lg:p-8 bg-primary/4  border-primary/40 items-start">
+      <p className="font-medium text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
         Business Information
       </p>
       <Formik
@@ -113,7 +113,7 @@ export default function Business() {
                 </label>
 
                 <div>
-                  <p className="font-[500] text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
+                  <p className="font-medium text-[18px] md:text-[20px] lg:text-[25px] leading-[35.6px] text-[#333333] ">
                     {merchantData?.name}
                   </p>
                 </div>
@@ -121,7 +121,7 @@ export default function Business() {
 
               <div className=" space-y-4">
                 <div className="flex flex-col mt-[20px] items-start justify-start gap-3">
-                  <p className="text-[#333333] font-[500] whitespace-nowrap text-[16px] leading-[24px]">
+                  <p className="text-[#333333] font-medium whitespace-nowrap text-[16px] leading-[24px]">
                     Change Brand Color
                   </p>
 
@@ -188,7 +188,7 @@ export default function Business() {
                         name="location"
                       />
                       {meta.touched && meta.error && (
-                        <div className="text-[#D0342C] font-[400] text-[14px]">
+                        <div className="text-[#D0342C] font-normal text-[14px]">
                           {meta.error}
                         </div>
                       )}
@@ -324,7 +324,7 @@ export default function Business() {
                         return (
                           <div
                             key={index}
-                            className="grid grid-cols-2 gap-2 border-black [&:not(:last-of-type)]:border-b"
+                            className="grid grid-cols-2 gap-2 border-black not-last-of-type:border-b"
                           >
                             <Field name={`store_locations.${index}.name`}>
                               {({ field, meta }: FieldProps) => (

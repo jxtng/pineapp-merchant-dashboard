@@ -23,7 +23,7 @@ export default function VerifyOtp() {
           <OTPInput
             onChange={handleOtpChange}
             value={OTP}
-            inputStyle="!w-[2.6875rem] h-[3rem] border border-dark-gray rounded text-2xl"
+            inputStyle="w-10.75! h-12 border border-gray-500 rounded text-2xl"
             numInputs={6}
             renderSeparator={<span className="w-2 inline-block"></span>}
             renderInput={(props) => <input {...props} />}

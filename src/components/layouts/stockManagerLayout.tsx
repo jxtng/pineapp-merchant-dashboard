@@ -113,7 +113,6 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             value={values.value}
             icon={values.icon}
             cta="VIEW STOCK"
-            status="pending"
           />
         ))}
       </div>
@@ -268,7 +267,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
                 setSidebarTitle("Add New Category");
                 setOpenSidebar(true);
               }}
-              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-[800] text-white ml-4"
+              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-extrabold text-white ml-4"
             >
               +
             </button>
@@ -280,7 +279,7 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
             <input
               placeholder="Search Inventory"
               type="search"
-              className="w-full p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
+              className="w-full p-3 rounded-[10px] border-primary/26 border bg-green-50/50"
               onChange={(e) => setSearchKeyword(e.target.value)}
             />
           </div>
@@ -327,8 +326,8 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
           selected
             ? "Edit Product"
             : selectedCategory
-            ? "Edit Category"
-            : sidebarTitle
+              ? "Edit Category"
+              : sidebarTitle
         }
       >
         {selected ? (

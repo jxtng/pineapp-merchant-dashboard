@@ -271,7 +271,7 @@ function Booked() {
       ) : (
         <>
           <div className="w-full mb-8">
-            <p className="text-[25px] font-[500] leading-[35.7px] text-neutral-800 font-manrope mb-4">
+            <p className="text-[25px] font-medium leading-[35.7px] text-neutral-800  mb-4">
               Reservation Details
             </p>
             <ReservationCards
@@ -280,7 +280,7 @@ function Booked() {
             />
           </div>
           <div className="w-full mb-8">
-            <p className="text-[25px] font-[500] leading-[35.7px] text-neutral-800 font-manrope mb-4">
+            <p className="text-[25px] font-medium leading-[35.7px] text-neutral-800  mb-4">
               Customer Details
             </p>
             <ReservationCards
@@ -289,25 +289,25 @@ function Booked() {
             />
           </div>
           <div className="w-full mb-8">
-            <p className="text-[25px] font-[500] leading-[35.7px] text-neutral-800 font-manrope mb-4">
+            <p className="text-[25px] font-medium leading-[35.7px] text-neutral-800  mb-4">
               Additional Information
             </p>
-            <div className="bg-primary/[4%] py-6 px-4 overflow-auto no-scrollbar rounded-[10px] w-full h-auto border-[1px] border-primary/[4%]">
+            <div className="bg-primary/4 py-6 px-4 overflow-auto no-scrollbar rounded-[10px] w-full h-auto border border-primary/4">
               {additional_info?.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {additional_info.map((info, i) => (
                     <div className="w-full" key={i}>
-                      <p className="text-[14px] leading-[21px] font-[500] text-primary mb-2">
+                      <p className="text-[14px] leading-[21px] font-medium text-primary mb-2">
                         {info.title}
                       </p>
-                      <p className="text-neutral-800 text-[14px] leading-[21px] font-[300]">
+                      <p className="text-neutral-800 text-[14px] leading-[21px] font-light">
                         {info.text}
                       </p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-neutral-800 text-[14px] leading-[21px] font-[300]">
+                <p className="text-neutral-800 text-[14px] leading-[21px] font-light">
                   No additional information available
                 </p>
               )}
@@ -400,10 +400,10 @@ function Booked() {
               {type === "check-in"
                 ? "check in"
                 : type === "check-out"
-                ? "check out"
-                : type === "cancel"
-                ? "cancel"
-                : "make payment for"}
+                  ? "check out"
+                  : type === "cancel"
+                    ? "cancel"
+                    : "make payment for"}
             </span>{" "}
             this reservation?
           </p>

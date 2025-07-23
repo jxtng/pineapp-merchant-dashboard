@@ -17,7 +17,7 @@ const LegendItem = ({ legendColor, text, className }: Props) => {
       <p
         className={classNames(
           className ??
-            "text-[16.11px] leading-[24.3px] font-[300] text-neutral-800"
+            "text-[16.11px] leading-[24.3px] font-light text-neutral-800"
         )}
       >
         {text}

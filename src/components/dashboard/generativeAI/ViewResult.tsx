@@ -83,10 +83,10 @@ const ViewResultPageComponent = () => {
       <div className="w-full flex flex-col items-center min-h-screen bg-[#EDFEF60D] p-6">
         {" "}
         <div className="p-8 w-full max-w-6xl">
-          <h1 className="font-[500] text-[24px] leading-[36px] tracking-[-0.005em] text-center">
+          <h1 className="font-medium text-[24px] leading-[36px] tracking-[-0.005em] text-center">
             AI-Powered Business Insights for {merchant?.name || "Your Business"}
           </h1>
-          <p className="font-[500] text-[16px] italic leading-[24px] text-center text-gray-600 mt-4">
+          <p className="font-medium text-[16px] italic leading-[24px] text-center text-gray-600 mt-4">
             Date: {createdAt ? new Date(createdAt).toLocaleDateString() : "N/A"}
           </p>
         </div>{" "}

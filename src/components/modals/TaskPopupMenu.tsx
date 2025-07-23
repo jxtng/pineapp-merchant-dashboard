@@ -31,7 +31,7 @@ export default function TaskPopupMenu({
   return (
     <div>
       <button
-        className="h-[1.375rem] w-[1.375rem] text-[#B9C0D4]"
+        className="h-5.5 w-5.5 text-[#B9C0D4]"
         onClick={(event) => setAnchorEl(event.currentTarget)}
       >
         <BsThreeDotsVertical />
@@ -52,7 +52,7 @@ export default function TaskPopupMenu({
             }}
           >
             {option.icon}
-            <span className="block data-[focus]:bg-blue-100">
+            <span className="block data-focus:bg-blue-100">
               {option.label}
             </span>
           </MenuItem>

@@ -39,7 +39,7 @@ const TaskDetails = () => {
       ) : (
         <section className="grid md:grid-cols-3 gap-5 font-poppins">
           <div className="md:col-span-2 space-y-10">
-            <div className="space-y-[1.5625rem]">
+            <div className="space-y-6.25">
               <div className="flex items-center justify-between">
                 <h2 className="font-medium text-[1.5625rem]">Task Details</h2>
                 <button

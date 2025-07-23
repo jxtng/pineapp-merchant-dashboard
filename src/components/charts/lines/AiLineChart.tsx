@@ -23,7 +23,7 @@ export function AiLinesChart() {
   const series4 = [2, 2.5, 3, 7.5, 3.5, 8, 7, 8, 3, 6, 8, 2];
 
   return (
-    // <div className="relative bg-gradient-to-r from-red-500 via-[#50CD89] to-[#50CD89] p-4 rounded-lg">
+    // <div className="relative bg-linear-to-r from-red-500 via-[#50CD89] to-[#50CD89] p-4 rounded-lg">
     <LineChart
       yAxis={[
         {

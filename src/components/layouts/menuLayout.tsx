@@ -110,7 +110,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
   >(null);
 
   return (
-    <div className="font-manrope relative">
+    <div className=" relative">
       <div className="flex items-start justify-end">
         <BulkProductUploadDialog
           render={(openDialog) => (
@@ -159,7 +159,7 @@ export const MenuLayout: React.FC<HeaderProps> = ({
           <input
             placeholder="Search for a product..."
             type="search"
-            className="w-full p-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
+            className="w-full p-3 rounded-[10px] border-primary/26 border bg-green-50/50"
             onChange={(e) => setSearchKeyword(e.target.value)}
           />
         </div>
@@ -193,8 +193,8 @@ export const MenuLayout: React.FC<HeaderProps> = ({
           drawerContent === "addCategory"
             ? "Add New Parent Category"
             : drawerContent === "addProduct"
-            ? '"Add New Product"'
-            : ""
+              ? '"Add New Product"'
+              : ""
         }
       >
         {drawerContent === "addCategory" && (

@@ -54,7 +54,7 @@ export function PayPayeHistory() {
   return (
     <div>
       <div className="flex items-center w-full flex-col sm:flex-row gap-8 mb-10">
-        <div className="flex-grow">
+        <div className="grow">
           <PrimaryInput
             name="search"
             type="search"
@@ -76,7 +76,7 @@ export function PayPayeHistory() {
               { label: "Last month", value: "last-month" },
             ]}
             name="filter"
-            buttonClasses="!py-3.5 "
+            buttonClasses="py-3.5! "
           />
         </div> */}
         <Link

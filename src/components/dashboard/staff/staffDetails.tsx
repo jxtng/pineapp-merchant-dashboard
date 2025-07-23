@@ -50,7 +50,7 @@ const StaffDetails = () => {
             <h2 className="font-medium text-[1.5625rem]">Profile image</h2>
 
             <div className="flex flex-col gap-4 items-center w-fit">
-              <div className="aspect-square w-[9.375rem] md:w-[15.625rem] xxl:w-[20.8125rem] relative rounded-full overflow-hidden border border-primary">
+              <div className="aspect-square w-37.5 md:w-62.5 xl:w-83.25 relative rounded-full overflow-hidden border border-primary">
                 {data?.staff?.image ? (
                   <Image
                     src={data?.staff?.image}
@@ -104,12 +104,12 @@ const StaffDetails = () => {
           </div>
 
           <div className="space-y-10">
-            <div className="space-y-[1.5625rem] pt-4">
+            <div className="space-y-6.25 pt-4">
               <h2 className="font-medium text-[1.5625rem]">
                 Employee Personal Details
               </h2>
 
-              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid sm:grid-cols-2 gap-5 p-[1.5625rem]">
+              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid sm:grid-cols-2 gap-5 p-6.25">
                 <TextItem title="Full Name" content={data?.staff?.name} />
                 <TextItem title="Email" content={data?.staff?.email} />
                 <TextItem
@@ -121,11 +121,11 @@ const StaffDetails = () => {
               </div>
             </div>
 
-            <div className="space-y-[1.5625rem]">
+            <div className="space-y-6.25">
               <h2 className="font-medium text-[1.5625rem]">
                 Employee Job Details
               </h2>
-              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid grid-cols-2 auto-cols-max gap-5 p-[1.5625rem]">
+              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid grid-cols-2 auto-cols-max gap-5 p-6.25">
                 <TextItem
                   title="Role"
                   content={
@@ -152,9 +152,9 @@ const StaffDetails = () => {
               </div>
             </div>
 
-            <div className="space-y-[1.5625rem]">
+            <div className="space-y-6.25">
               <h2 className="font-medium text-[1.5625rem]">Salary Details</h2>
-              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid grid-cols-2 auto-cols-max gap-5 p-[1.5625rem]">
+              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid grid-cols-2 auto-cols-max gap-5 p-6.25">
                 <TextItem
                   title="Account Number"
                   content={

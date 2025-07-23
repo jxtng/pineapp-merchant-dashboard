@@ -88,7 +88,7 @@ function Reservation() {
   return (
     <div className="flex flex-col items-start">
       {/* Table | Room Reservation Tab */}
-      <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xxl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
+      <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
         <button
           type="button"
           className={classNames(
@@ -145,7 +145,7 @@ function Reservation() {
                 setOpensideBar(true);
               }}
               title="Add new category"
-              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-[800] text-white"
+              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-extrabold text-white"
             >
               +
             </button>
@@ -155,7 +155,7 @@ function Reservation() {
               <PrimaryDatePicker
                 selected={date}
                 setSelected={setDate}
-                className="h-[52px] px-3 rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
+                className="h-[52px] px-3 rounded-[10px] border-primary/26 border bg-green-50/50"
               />
               <PrimaryButton
                 variant="green"
@@ -176,7 +176,7 @@ function Reservation() {
               placeholder="Search a name or reservation..."
               type="search"
               disabled={categories?.length === 0}
-              className="h-[52px] w-full px-3  rounded-[10px] border-primary/[26%] border-[1px] bg-green-50/50"
+              className="h-[52px] w-full px-3  rounded-[10px] border-primary/26 border bg-green-50/50"
               onChange={(e) => {
                 setInputValue(e.target.value);
               }}

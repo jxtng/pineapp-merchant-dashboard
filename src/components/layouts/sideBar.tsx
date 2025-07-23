@@ -121,7 +121,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                   <div
                     className={classNames(
                       isActive ? "bg-white/30" : "hover:bg-primary-light/80",
-                      "w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300"
+                      "w-full py-2 xl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300"
                     )}
                     onClick={() => {
                       if (window.innerWidth < 1024) {
@@ -130,7 +130,7 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
                     }}
                   >
                     <Link href={item.href} data-slot="button">
-                      <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-1 text-sm xxl:text-base">
+                      <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-1 text-sm xl:text-base">
                         <div className="rounded-full size-8 relative p-2 bg-white flex items-center justify-center">
                           {rangeNumber && item.title === "Orders" && (
                             <div className="absolute top-0 left-[80%] rounded-full w-6 h-6 bg-red-500 items-center text-center text-white">
@@ -156,10 +156,10 @@ const SideBar: React.FC<SidebarProps> = ({ rangeNumber }) => {
               <button
                 type="button"
                 title="Logout"
-                className="w-full py-2 xxl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300 hover:bg-red-400/40"
+                className="w-full py-2 xl:py-2.5 text-center px-2 rounded-lg transition-colors duration-300 hover:bg-red-400/40"
                 onClick={() => setIsOpen(true)}
               >
-                <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-2 text-sm xxl:text-base">
+                <div className="flex items-center lg:flex-col flex-row gap-3 lg:gap-2 text-sm xl:text-base">
                   <div className="rounded-full size-8 relative p-2 bg-white flex items-center justify-center">
                     <MdLogout className="size-5 text-red-500" />
                   </div>

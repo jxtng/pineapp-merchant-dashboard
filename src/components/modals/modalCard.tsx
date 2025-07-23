@@ -19,7 +19,7 @@ export const ModalCard = ({ onContinue, onCancel }: ModalCardProps) => {
       <p className="text-primary font-bold text-center text-2xl">
         Dear Business Owner!
       </p>
-      <p className=" font-[400] leading-normal text-center text-lg">
+      <p className=" font-normal leading-normal text-center text-lg">
         Please note that it is highly mandatory to complete this onboarding
         process once it is started, the next phase of the process requires some
         secondary details, and it is required for you to input the details

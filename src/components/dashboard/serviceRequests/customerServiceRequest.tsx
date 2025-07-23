@@ -96,7 +96,7 @@ function CustomerServiceRequest() {
   };
 
   return (
-    <div className="font-manrope p-4">
+    <div className=" p-4">
       {/* Header section */}
       <div className="flex justify-between items-start mb-6">
         <div className="space-y-10">
@@ -105,8 +105,8 @@ function CustomerServiceRequest() {
             {step === "categories"
               ? "Select a service category to get started."
               : step === "packages"
-              ? "Select a service package for the selected category."
-              : "Fill in the customer details to complete the service request."}
+                ? "Select a service package for the selected category."
+                : "Fill in the customer details to complete the service request."}
           </p>
         </div>
 
@@ -126,7 +126,7 @@ function CustomerServiceRequest() {
       <div className="mb-6">
         <div className="flex items-center w-full">
           <div
-            className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${
+            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center ${
               step === "categories"
                 ? "bg-primary text-white"
                 : "bg-green-100 text-primary"
@@ -135,28 +135,28 @@ function CustomerServiceRequest() {
             1
           </div>
           <div
-            className={`h-0.5 flex-grow ${
+            className={`h-0.5 grow ${
               step === "categories" ? "bg-gray-300" : "bg-primary"
             }`}
           ></div>
           <div
-            className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${
+            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center ${
               step === "packages"
                 ? "bg-primary text-white"
                 : step === "form"
-                ? "bg-green-100 text-primary"
-                : "bg-gray-200 text-gray-600"
+                  ? "bg-green-100 text-primary"
+                  : "bg-gray-200 text-gray-600"
             }`}
           >
             2
           </div>
           <div
-            className={`h-0.5 flex-grow ${
+            className={`h-0.5 grow ${
               step === "form" ? "bg-primary" : "bg-gray-300"
             }`}
           ></div>
           <div
-            className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${
+            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center ${
               step === "form"
                 ? "bg-primary text-white"
                 : "bg-gray-200 text-gray-600"

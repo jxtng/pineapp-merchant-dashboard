@@ -80,7 +80,7 @@ function Test() {
           <OTPInput
             onChange={handleOtpChange}
             value={OTP}
-            inputStyle="!w-[2.6875rem] h-[3rem] border border-[#5F7992] rounded-[4px]"
+            inputStyle="w-10.75! h-12 border border-[#5F7992] rounded-[4px]"
             numInputs={6}
             renderSeparator={<span className="w-2 inline-block"></span>}
             renderInput={(props) => <input {...props} />}
@@ -133,12 +133,12 @@ function Test() {
 
       <div className="h-screen pt-[60px] flex flex-col justify-between items-center gap-20">
         <Image
-          className="flex h-[5.9375rem] w-auto mx-auto z-40"
+          className="flex h-23.75 w-auto mx-auto z-40"
           src={logo}
           alt="Pine Business Grow"
         />
         <div className="text-center space-y-6 mb-auto">
-          <div className="h-[6.5625rem] w-[6.5625rem] rounded-full flex items-center justify-center bg-primary-light mx-auto">
+          <div className="h-26.25 w-26.25 rounded-full flex items-center justify-center bg-primary-light mx-auto">
             <FaCheck className="text-[34.42px] text-white" />
           </div>
           <h1 className="font-extrabold text-[2rem] leading-[2.8rem]">

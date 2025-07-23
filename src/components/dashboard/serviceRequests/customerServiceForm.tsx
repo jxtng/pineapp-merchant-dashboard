@@ -201,7 +201,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
         <h2 className="text-xl font-bold mb-4">Selected Service</h2>
 
         <div className="flex items-start mb-4 bg-gray-50 p-4 rounded-md">
-          <div className="w-16 h-16 flex-shrink-0 rounded-md bg-gray-100 flex justify-center items-center overflow-hidden mr-4">
+          <div className="w-16 h-16 shrink-0 rounded-md bg-gray-100 flex justify-center items-center overflow-hidden mr-4">
             <Image
               src={packageOption.image || "/images/shopping-bag.png"}
               width={48}
@@ -214,7 +214,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
             />
           </div>
 
-          <div className="flex-grow">
+          <div className="grow">
             <span className="text-sm text-gray-500">
               Category: {category.name}
             </span>
@@ -284,7 +284,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
             size="sm"
             onClick={() => setShowAddForm(!showAddForm)}
             disabled={availableServices.length === 0}
-            className="!w-fit ml-auto"
+            className="w-fit! ml-auto"
           >
             <FaPlus /> {showAddForm ? "Cancel" : "Add Service"}
           </PrimaryButton>
@@ -293,7 +293,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
         {showAddForm && (
           <div className="bg-gray-50 p-4 rounded-md mb-4">
             <div className="flex flex-wrap gap-4 items-end">
-              <div className="flex-grow min-w-[200px]">
+              <div className="grow min-w-[200px]">
                 <label
                   className="text-sm text-gray-700 mb-1 block"
                   htmlFor="service-select"

@@ -23,17 +23,17 @@ export const DishCard: React.FC<CardProps> = ({
     status === "Out of Stock"
       ? "#D20606"
       : status === "Low Stock"
-      ? "#FF7043"
-      : "#008B4D";
+        ? "#FF7043"
+        : "#008B4D";
   return (
     <div
-      className={`flex font-manrope my-4  p-[6px] rounded-md  ${
+      className={`flex  my-4  p-[6px] rounded-md  ${
         color ? color : " text-neutral-800"
       } bg-green-50/50/[40%] border-[0.5px] border-primary/50 flex-row items-start w-full `}
     >
       <div className="flex flex-wrap md:flex-nowrap w-full flex-1 gap-x-3 flex-row  items-start ">
         <div
-          className="rounded-md border-[1px] border-primary/50"
+          className="rounded-md border border-primary/50"
           style={{ padding: " 9px 19px" }}
         >
           <Image
@@ -45,22 +45,22 @@ export const DishCard: React.FC<CardProps> = ({
           />
         </div>
         <div className="flex flex-col justify-center text-neutral-800 w-full items-start">
-          <p className="text-[16px] leading-[24px] text-neutral-800 font-[500]">
+          <p className="text-[16px] leading-[24px] text-neutral-800 font-medium">
             {name}
           </p>
-          <p className="text-[14px] leading-[21px] text-neutral-800 justify-end items-start font-[400] capitalize">
+          <p className="text-[14px] leading-[21px] text-neutral-800 justify-end items-start font-normal capitalize">
             {description}
           </p>
         </div>
       </div>
       <div className="flex flex-col flex-1 w-full items-end justify-center">
         <p
-          className="text-[16px] text-end leading-[24px] font-[400]"
+          className="text-[16px] text-end leading-[24px] font-normal"
           style={{ color: statusColor }}
         >
           {status}
         </p>
-        <p className="text-[14px] text-[#6E4C31] text-end leading-[21px] font-[400]">
+        <p className="text-[14px] text-[#6E4C31] text-end leading-[21px] font-normal">
           Unit Price: #{price}
         </p>
       </div>

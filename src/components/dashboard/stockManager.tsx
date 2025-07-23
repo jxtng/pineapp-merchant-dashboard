@@ -113,7 +113,7 @@ function StockManager() {
       Header: "Category",
       accessor: "category",
       Cell: (row: any) => (
-        <p className="truncate max-w-[15rem]">
+        <p className="truncate max-w-60">
           {row?.category?.length > 0
             ? row.category.map((item: any) => item.name).join(", ")
             : "None"}

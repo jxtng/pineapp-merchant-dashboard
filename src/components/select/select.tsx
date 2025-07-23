@@ -233,12 +233,12 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
           "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light py-2.5 disabled:cursor-not-allowed disabled:opacity-50",
           variant === "coloured"
             ? "bg-primary/5 border-primary"
-            : "border-gray",
+            : "border-gray-400",
           selectedOptions.length > 0
             ? "text-neutral-800"
             : variant === "coloured"
-            ? "text-primary"
-            : "text-gray",
+              ? "text-primary"
+              : "text-gray-400",
           buttonClasses
         )}
         onClick={handleClick}
@@ -265,7 +265,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
         <RxCaretDown
           className={classNames(
             "text-xl transition-transform transform ml-auto",
-            variant === "coloured" ? "text-primary" : "text-gray",
+            variant === "coloured" ? "text-primary" : "text-gray-400",
             showOptions ? "rotate-180" : ""
           )}
         />
@@ -300,7 +300,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
       {/* Options dropdown */}
       {showOptions && (
         <div
-          className="absolute mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray/20 no-scrollbar"
+          className="absolute mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray-400/20 no-scrollbar"
           data-select-content
           ref={dropdownRef}
         >
@@ -312,7 +312,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
               placeholder={searchPlaceholder ?? "Search list"}
-              className="py-2 px-2.5 border rounded-md w-[95%] block mx-auto border-gray my-2 outline-none focus:border-neutral-800"
+              className="py-2 px-2.5 border rounded-md w-[95%] block mx-auto border-gray-400 my-2 outline-none focus:border-neutral-800"
             />
           )}
 
@@ -323,7 +323,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
               onChange={(e) => setApiSearchTerm?.(e.target.value)}
               name="searchterm"
               placeholder={`Type to at least 3 letter to search list`}
-              className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray my-2"
+              className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray-400 my-2"
             />
           )}
 
@@ -339,7 +339,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
               filteredOptions.map((option, index) => (
                 <div
                   key={index}
-                  className="px-4 py-2.5 cursor-pointer capitalize text-base last:border-0 text-neutral-800/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
+                  className="px-4 py-2.5 cursor-pointer capitalize text-base last:border-0 text-neutral-800/80 border-b border-gray-400/20 hover:bg-gray-400/30 transition-colors truncate"
                   onClick={() => handleSelectOption(option)}
                 >
                   {option.render ? option.render(option) : option.label}

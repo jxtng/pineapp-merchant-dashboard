@@ -37,23 +37,23 @@ export default function Welcome() {
 
   return (
     <OnBoardingLayout>
-      <div className="flex flex-col p-4 items-center w-full font-manrope">
-        <p className="text-[24px] mt-4 font-[400] text-center text-text-neutral-800 leading-[34px]">
+      <div className="flex flex-col p-4 items-center w-full ">
+        <p className="text-[24px] mt-4 font-normal text-center text-text-neutral-800 leading-[34px]">
           Welcome to
         </p>
         <p className="font-bold leading-[60px] text-center text-[40px] text-text-neutral-800 uppercase">
           Pine Business Grow Portal
         </p>
-        <p className="text-[24px] w-[65%] px-4 leading-[36px] font-[400] text-[#66676B] text-center">
+        <p className="text-[24px] w-[65%] px-4 leading-[36px] font-normal text-[#66676B] text-center">
           Kindly complete your onboarding to start managing your business
         </p>
-        <div className="h-[2px] bg-gray border-gray w-[20%] my-[4rem]"></div>
+        <div className="h-[2px] bg-gray-400 border-gray-400 w-[20%] my-16"></div>
         <SlideShow
           slides={slideData}
           currentSlide={currentSlide}
           setCurrentSlide={setCurrentSlide}
         />{" "}
-        <div className="flex flex-col items-center gap-4 mb-[3rem] mt-[2rem]">
+        <div className="flex flex-col items-center gap-4 mb-12 mt-8">
           <Link href="/onboarding" className="w-full">
             <PrimaryButton>Get Started</PrimaryButton>
           </Link>

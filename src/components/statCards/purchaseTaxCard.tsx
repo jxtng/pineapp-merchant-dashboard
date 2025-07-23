@@ -15,7 +15,7 @@ type Props = {
 
 function PurchaseTaxCard(props: Props) {
   return (
-    <div className="md:flex max-md:space-y-7 p-4 border-b-[1px] justify-between gap-2 border-neutral-800 w-full">
+    <div className="md:flex max-md:space-y-7 p-4 border-b justify-between gap-2 border-neutral-800 w-full">
       <div className="flex items-center gap-9">
         <div className="md:w-[65px] items-center justify-center flex md:h-[65px]">
           {props.isPaid ? stIcons["paid"]() : stIcons["unPaid"]()}

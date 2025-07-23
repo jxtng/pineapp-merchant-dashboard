@@ -11,8 +11,8 @@ const DateRangePicker = ({ ...props }) => {
   return (
     <div
       className={classNames(
-        props?.variant === "coloured" ? " bg-primary/10 " : "border-gray ",
-        "relative border-[1px] h-[3rem] lg:h-[3.5rem] rounded-[4px] w-full text-gray p-2 outline-none text-left flex items-center gap-2"
+        props?.variant === "coloured" ? " bg-primary/10 " : "border-gray-400 ",
+        "relative border h-12 lg:h-14 rounded-[4px] w-full text-gray-400 p-2 outline-none text-left flex items-center gap-2"
       )}
     >
       {<Image src={filterIcon} alt="filter" />}

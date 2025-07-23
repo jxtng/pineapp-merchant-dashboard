@@ -90,7 +90,7 @@ const AnalyticsHistoryPage = () => {
             <span className="font-medium">Back</span>
           </button>
         </div>
-        <h1 className="text-2xl font-semibold text-neutral-800 mb-6 font-manrope">
+        <h1 className="text-2xl font-semibold text-neutral-800 mb-6 ">
           AI Analytics Predictions
         </h1>
         <div className="flex justify-start mb-6 border-b">
@@ -118,14 +118,14 @@ const AnalyticsHistoryPage = () => {
           </button>
         </div>
         <div className="flex flex-col md:flex-row items-center gap-4 mb-6">
-          <div className="flex flex-grow items-center h-[52px] border border-[#008B4D3D] bg-green-50/50 rounded-[10px] px-4 py-2 w-full">
+          <div className="flex grow items-center h-[52px] border border-[#008B4D3D] bg-green-50/50 rounded-[10px] px-4 py-2 w-full">
             <FiSearch className="text-gray-500 mr-2 text-lg" />
             <input
               type="text"
               placeholder="Search by ID..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="flex-grow bg-transparent outline-none text-gray-700"
+              className="grow bg-transparent outline-none text-gray-700"
             />
           </div>
           {activeTab !== "New" && (
@@ -133,7 +133,7 @@ const AnalyticsHistoryPage = () => {
               value={filterBy}
               onSelect={setFilterBy}
               placeholder="Filter by date"
-              className="flex-shrink-0 w-full md:w-auto"
+              className="shrink-0 w-full md:w-auto"
             />
           )}
         </div>
@@ -166,7 +166,7 @@ const AnalyticsHistoryPage = () => {
                     index % 2 === 0 ? "bg-white" : "bg-gray-50"
                   } hover:bg-gray-100 transition-colors shadow-sm`}
                 >
-                  <div className="flex-shrink-0 text-primary text-2xl bg-[#F99C321A] p-3 rounded-full mb-3 sm:mb-0">
+                  <div className="shrink-0 text-primary text-2xl bg-[#F99C321A] p-3 rounded-full mb-3 sm:mb-0">
                     <Image
                       src={aiMessageIcon}
                       alt="AI Message Icon"
@@ -174,7 +174,7 @@ const AnalyticsHistoryPage = () => {
                       height={28}
                     />
                   </div>
-                  <div className="flex flex-col sm:ml-4 flex-grow text-center sm:text-left mb-3 sm:mb-0">
+                  <div className="flex flex-col sm:ml-4 grow text-center sm:text-left mb-3 sm:mb-0">
                     <span className="font-semibold text-neutral-800 text-[16px]">
                       {result.id}
                     </span>

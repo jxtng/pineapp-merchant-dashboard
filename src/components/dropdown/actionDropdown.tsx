@@ -33,7 +33,7 @@ const ActionDropdown: React.FC<ActionDropdownProps> = ({ options }) => {
             <button
               key={index}
               type="button"
-              className={`flex items-center gap-2 px-4 py-2.5 hover:bg-gray/10 w-full text-left ${
+              className={`flex items-center gap-2 px-4 py-2.5 hover:bg-gray-400/10 w-full text-left ${
                 index !== options.length - 1 ? "border-b border-primary/10" : ""
               } ${index === 0 ? "rounded-t-md" : ""} ${
                 index === options.length - 1 ? "rounded-b-md" : ""

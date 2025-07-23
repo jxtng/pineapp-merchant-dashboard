@@ -53,22 +53,22 @@ function FundWallet() {
     <article className="flex-col flex gap-10 w-full">
       <div className="flex flex-col flex-1 gap-8">
         <div className="space-y-4">
-          <p className="text-3xl font-semibold font-manrope">Fund Wallet 👌🏼</p>
+          <p className="text-3xl font-semibold ">Fund Wallet 👌🏼</p>
           <p className="text-sm font-normal font-poppins text-neutral-500">
             Fund your Pine Business Grow Wallet and easily make your business
             purchase tax fee and also make staff salary from this wallet.
           </p>
         </div>
 
-        <div className="w-full relative flex-col gap-5 bg-gradient-to-br from-primary via-primary to-primary  flex items-start font-manrope justify-between p-6 rounded-[1.25rem] border border-green">
+        <div className="w-full relative flex-col gap-5 bg-linear-to-br from-primary via-primary to-primary  flex items-start  justify-between p-6 rounded-[1.25rem] border border-green">
           <div className=" text-white">
-            <p className="font-manrope text-sm font-normal ">Wallet Balance</p>
+            <p className=" text-sm font-normal ">Wallet Balance</p>
             <p className="text-3xl font-bold">
               ₦ {addCommasToNumber(data?.account?.balance)}
             </p>
           </div>
 
-          <div className="max-w-full w-[26.25rem] mx-auto space-y-4">
+          <div className="max-w-full w-105 mx-auto space-y-4">
             <FundWalletModal onProceed={handlePay} />
           </div>
         </div>

@@ -33,7 +33,7 @@ const AuthLayout = ({
 
   return (
     <main className="flex h-screen w-full">
-      <section className="relative hidden lg:grid place-items-center text-center bg-primary-dark px-6 flex-1 min-w-[18.75rem]">
+      <section className="relative hidden lg:grid place-items-center text-center bg-primary-dark px-6 flex-1 min-w-75">
         <div className="absolute top-0 right-0 w-[50%] overflow-hidden">
           <Image
             className="flex h-auto object-contain"
@@ -43,7 +43,7 @@ const AuthLayout = ({
         </div>
 
         <div className="max-w-2xl mx-auto text-2xl xl:text-[2rem] leading-normal">
-          <span className="text-white font-manrope">Welcome to the</span>
+          <span className="text-white ">Welcome to the</span>
 
           <h1 className="text-[#FFD235] font-bold capitalize">
             {isLoginPage && name
@@ -67,9 +67,9 @@ const AuthLayout = ({
         </div>
       </section>
 
-      <section className="lg:max-w-[41.125rem] flex flex-col items-center justify-center w-full overflow-y-auto overflow-x-hidden px-[40px] md:px-[80px] h-screen">
+      <section className="lg:max-w-164.5 flex flex-col items-center justify-center w-full overflow-y-auto overflow-x-hidden px-[40px] md:px-[80px] h-screen">
         <div className="w-full">
-          <div className="max-w-[23.875rem] flex-1 flex flex-col w-full mx-auto mt-[5rem]">
+          <div className="max-w-95.5 flex-1 flex flex-col w-full mx-auto mt-20">
             <Link href={"/"}>
               <div className="items-center justify-center flex flex-col w-full">
                 {name && isLoginPage ? (

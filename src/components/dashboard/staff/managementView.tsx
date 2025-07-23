@@ -49,7 +49,7 @@ const ManagementView = ({
       accessor: "name",
       Cell: (row: any) => (
         <div className="flex gap-2 items-center">
-          <div className="h-[1.6875rem] w-[1.6875rem] rounded-[50%] border-[1.5px] border-neutral-800 overflow-hidden">
+          <div className="h-6.75 w-6.75 rounded-[50%] border-[1.5px] border-neutral-800 overflow-hidden">
             {row.image ? (
               <Image
                 src={row.image}

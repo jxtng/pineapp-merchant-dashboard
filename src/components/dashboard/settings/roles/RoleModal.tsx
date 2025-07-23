@@ -112,7 +112,7 @@ export default function RoleModal({
                 error={formik.touched.name ? formik.errors.name : undefined}
                 placeholder="Enter Role Name"
                 variant="plain"
-                bg="bg-primary/[4%]"
+                bg="bg-primary/4"
               />
             </div>
 

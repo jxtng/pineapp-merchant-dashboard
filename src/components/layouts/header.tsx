@@ -83,7 +83,7 @@ const Header = () => {
   return (
     <header
       className={classNames(
-        "fixed top-0 w-full bg-white/70 z-10 lg:pl-32 xxl:pl-36 flex justify-between items-center px-6 lg:pr-5 py-6 backdrop-blur-lg backdrop-filter"
+        "fixed top-0 w-full bg-white/70 z-10 lg:pl-32 xl:pl-36 flex justify-between items-center px-6 lg:pr-5 py-6 backdrop-blur-lg backdrop-filter"
       )}
     >
       <button

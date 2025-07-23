@@ -49,7 +49,7 @@ function ReportLayout({
                   { label: "Last month", value: "category" },
                 ]}
                 name="filter"
-                buttonClasses="!py-3.5"
+                buttonClasses="py-3.5!"
               />
             </div> */}
             {/* <PrimaryButton>Generate Report</PrimaryButton> */}

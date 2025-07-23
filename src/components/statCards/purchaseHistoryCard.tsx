@@ -13,9 +13,9 @@ type Props = {
 
 function PurchaseHistoryCard(props: Props) {
   return (
-    <div className="flex p-4 border-b justify-between  border-gray flex-row items-start w-full">
+    <div className="flex p-4 border-b justify-between  border-gray-400 flex-row items-start w-full">
       <div className="flex flex-row  items-center gap-6">
-        <div className="md:w-16 items-center justify-center flex md:h-16 rounded-md bg-primary/[10%]">
+        <div className="md:w-16 items-center justify-center flex md:h-16 rounded-md bg-primary/10">
           <Image
             src={outArrow}
             alt=""

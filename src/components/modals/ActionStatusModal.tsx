@@ -71,7 +71,7 @@ export default function ActionsStatusModal({
   return (
     <div>
       <button
-        className="h-[1.375rem] w-[1.375rem] text-neutral-800 hover:text-primary transition-colors duration-200"
+        className="h-5.5 w-5.5 text-neutral-800 hover:text-primary transition-colors duration-200"
         onClick={(event) => setAnchorEl(event.currentTarget)}
       >
         <FaPen className="size-3.5" />

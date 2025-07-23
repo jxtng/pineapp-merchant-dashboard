@@ -22,14 +22,14 @@ export const getInputClassName = (variant: InputProps["variant"] = "plain") =>
     variant === "plain"
       ? "border-primary/30 bg-transparent"
       : variant === "white"
-      ? "border-transparent border-gray bg-white"
-      : variant === "coloured"
-      ? "bg-green/[4%] border-primary/10"
-      : variant === "otpCode"
-      ? "border-dark-gray"
-      : "border-neutral-800/30 focus-within:border-neutral-800/80",
+        ? "border-transparent border-gray-400 bg-white"
+        : variant === "coloured"
+          ? "bg-green/[4%] border-primary/10"
+          : variant === "otpCode"
+            ? "border-gray-500"
+            : "border-neutral-800/30 focus-within:border-neutral-800/80",
     "focus-within:border-primary/80 border rounded-[10px] w-full py-2.5 px-4 outline-none relative flex gap-2 transition-all",
-    "has-[:disabled]:cursor-not-allowed has-[:disabled]:bg-stone-200 disabled:cursor-not-allowed disabled:bg-stone-200"
+    "has-disabled:cursor-not-allowed has-disabled:bg-stone-200 disabled:cursor-not-allowed disabled:bg-stone-200"
   );
 
 export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
@@ -85,7 +85,7 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
             )}
           >
             {suffix && (
-              <span className="grid place-items-center text-base font-light leading-5 text-neutral-800 mr-[1.3125rem]">
+              <span className="grid place-items-center text-base font-light leading-5 text-neutral-800 mr-5.25">
                 {suffix}
               </span>
             )}

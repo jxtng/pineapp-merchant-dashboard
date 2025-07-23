@@ -110,9 +110,9 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
   }, [values.account_details, setFieldValue, setFieldError, bankFetchedArray]);
 
   return (
-    <div className="flex my-4 font-manrope flex-col justify-start items-start w-full h-auto overflow-y-auto no-scrollbar">
+    <div className="flex my-4  flex-col justify-start items-start w-full h-auto overflow-y-auto no-scrollbar">
       <div className="flex p-3 flex-col h-full items-start justify-start w-full">
-        <p className="w-full text-start items-start my-3 font-manrope font-bold text-[#050404] text-[20px] leading-[27.31px]">
+        <p className="w-full text-start items-start my-3  font-bold text-[#050404] text-[20px] leading-[27.31px]">
           Business Account Details
         </p>
         <FieldArray name="account_details">
@@ -158,7 +158,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                       )}
                       {touched.account_details?.[index]?.account_number &&
                         errors.account_details?.[index]?.account_number && (
-                          <div className="text-[#D0342C] font-[400] text-[14px]">
+                          <div className="text-[#D0342C] font-normal text-[14px]">
                             {errors.account_details[index].account_number}
                           </div>
                         )}
@@ -190,7 +190,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                           }
                         />
                         {isBankListError && (
-                          <div className="text-[#D0342C] font-[400] text-[14px] mt-1">
+                          <div className="text-[#D0342C] font-normal text-[14px] mt-1">
                             Failed to load bank list. Please try again later.
                           </div>
                         )}
@@ -217,7 +217,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                       <button
                         type="button"
                         onClick={() => remove(index)}
-                        className="flex gap-2 items-center text-red-500 border-[1px] border-red-500 lg:h-[3rem] h-[2.5rem] px-[20px] w-fit rounded-md"
+                        className="flex gap-2 items-center text-red-500 border border-red-500 lg:h-12 h-10 px-[20px] w-fit rounded-md"
                       >
                         <FaTrash /> Remove
                       </button>
@@ -248,7 +248,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
         </FieldArray>
       </div>
       <div className="flex p-3 flex-col items-start justify-start w-full ">
-        <p className="w-full text-start items-start my-3 font-manrope font-[700] text-[#050404] text-[20px] leading-[27.31px]">
+        <p className="w-full text-start items-start my-3  font-bold text-[#050404] text-[20px] leading-[27.31px]">
           Identification Details
         </p>
         <div className="grid w-full lg:grid-cols-2 gap-3">
@@ -263,7 +263,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onBlur={handleBlur}
             />
             {touched.nin && errors.nin && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
+              <div className="text-[#D0342C] font-normal text-[14px]">
                 {errors.nin}
               </div>
             )}
@@ -279,7 +279,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onBlur={handleBlur}
             />
             {touched.bvn && errors.bvn && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
+              <div className="text-[#D0342C] font-normal text-[14px]">
                 {errors.bvn}
               </div>
             )}
@@ -287,7 +287,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
         </div>
       </div>
       <div className="flex p-3 flex-col items-start justify-start w-full space-y-4">
-        <p className="w-full text-start items-start font-manrope font-[700] text-[#050404] text-[20px] leading-[27.31px]">
+        <p className="w-full text-start items-start  font-bold text-[#050404] text-[20px] leading-[27.31px]">
           Business Working Days
         </p>
         <div className="grid w-full lg:grid-cols-2 gap-3">
@@ -304,7 +304,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             />
 
             {touched.work_period?.day_from && errors.work_period?.day_from && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
+              <div className="text-[#D0342C] font-normal text-[14px]">
                 {errors.work_period?.day_from}
               </div>
             )}
@@ -322,7 +322,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               name="work_period.day_to"
             />
             {touched.work_period?.day_to && errors.work_period?.day_to && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
+              <div className="text-[#D0342C] font-normal text-[14px]">
                 {errors.work_period?.day_to}
               </div>
             )}
@@ -341,7 +341,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             />
             {touched.work_period?.open_time &&
               errors.work_period?.open_time && (
-                <div className="text-[#D0342C] font-[400] text-[14px]">
+                <div className="text-[#D0342C] font-normal text-[14px]">
                   {errors.work_period?.open_time}
                 </div>
               )}
@@ -360,7 +360,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             />
             {touched.work_period?.close_time &&
               errors.work_period?.close_time && (
-                <div className="text-[#D0342C] font-[400] text-[14px]">
+                <div className="text-[#D0342C] font-normal text-[14px]">
                   {errors.work_period?.close_time}
                 </div>
               )}
@@ -379,7 +379,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onBlur={handleBlur}
             />
             {touched.number_of_staff && errors.number_of_staff && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
+              <div className="text-[#D0342C] font-normal text-[14px]">
                 {errors.number_of_staff}
               </div>
             )}
@@ -395,7 +395,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onBlur={handleBlur}
             />
             {touched.takeout_fee && errors.takeout_fee && (
-              <div className="text-[#D0342C] font-[400] text-[14px]">
+              <div className="text-[#D0342C] font-normal text-[14px]">
                 {errors.takeout_fee}
               </div>
             )}
@@ -409,7 +409,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               {values.store_locations.map((location, index) => (
                 <div
                   key={index}
-                  className="grid md:grid-cols-2 gap-2 border-black [&:not(:last-of-type)]:border-b"
+                  className="grid md:grid-cols-2 gap-2 border-black not-last-of-type:border-b"
                 >
                   <Field name={`store_locations.${index}.name`}>
                     {({ field, meta }: FieldProps) => (

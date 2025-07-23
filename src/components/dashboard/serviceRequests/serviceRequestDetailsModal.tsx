@@ -77,7 +77,7 @@ const ServiceRequestDetailsModal: React.FC<ServiceRequestDetailsModalProps> = ({
               key={index}
               className="flex items-start p-4 bg-gray-50 rounded-lg mb-2"
             >
-              <div className="w-16 h-16 flex-shrink-0 rounded-md bg-white flex justify-center items-center overflow-hidden mr-4">
+              <div className="w-16 h-16 shrink-0 rounded-md bg-white flex justify-center items-center overflow-hidden mr-4">
                 <Image
                   src={serviceItem.service?.image || "/images/shopping-bag.png"}
                   width={48}
@@ -90,7 +90,7 @@ const ServiceRequestDetailsModal: React.FC<ServiceRequestDetailsModalProps> = ({
                 />
               </div>
 
-              <div className="flex-grow">
+              <div className="grow">
                 <h4 className="font-medium">{serviceItem.service_name}</h4>
                 <p className="text-sm text-gray-500 mb-2">
                   {serviceItem.service?.description ||

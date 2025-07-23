@@ -22,7 +22,9 @@ const StarRating: React.FC<RatingProp> = ({
           type="button"
           className={classNames(
             "p-0.5 rounded-md *:transition-all *:duration-500",
-            value && value > ratingIndex ? "text-yellowOrange" : "text-gray",
+            value && value > ratingIndex
+              ? "text-yellowOrange"
+              : "text-gray-400",
             onValueChange &&
               "[&>svg]:hover:text-yellowOrange/60 [&>svg]:hover:scale-125"
           )}

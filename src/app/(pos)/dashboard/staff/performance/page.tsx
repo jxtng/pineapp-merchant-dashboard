@@ -126,7 +126,7 @@ export default function StaffPerformancePage() {
 
   return (
     <article>
-      <div className="w-full md:px-8 mx-auto flex gap-4 justify-between sm:h-12 xxl:h-[4.4063rem] overflow-hidden">
+      <div className="w-full md:px-8 mx-auto flex gap-4 justify-between sm:h-12 xl:h-[4.4063rem] overflow-hidden">
         <h1 className="text-2xl font-bold">Staff Performance Review</h1>
         <Link href="/dashboard/staff/performance/new">
           <PrimaryButton className="h-12 whitespace-nowrap">
@@ -174,7 +174,7 @@ export default function StaffPerformancePage() {
             type="search"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            className="h-12 grow md:max-w-96 px-3 rounded-[10px] border-primary/[26%] border bg-green-50/50 outline-none"
+            className="h-12 grow md:max-w-96 px-3 rounded-[10px] border-primary/26 border bg-green-50/50 outline-none"
           />
         </div>
       </section>

@@ -125,12 +125,12 @@ const SelectWithAddNew = <TOption extends OptionBase>({
           "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light py-2.5",
           variant === "coloured"
             ? "bg-primary/5 border-primary"
-            : "border-gray",
+            : "border-gray-400",
           selected
             ? "text-neutral-800"
             : variant === "coloured"
-            ? "text-primary"
-            : "text-gray",
+              ? "text-primary"
+              : "text-gray-400",
           isCreating ? "bg-gray-50" : "",
           buttonClasses
         )}
@@ -149,7 +149,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
         <RxCaretDown
           className={classNames(
             "text-xl transition-transform transform ml-auto",
-            variant === "coloured" ? "text-primary" : "text-gray",
+            variant === "coloured" ? "text-primary" : "text-gray-400",
             showOptions ? "rotate-180" : ""
           )}
         />
@@ -158,11 +158,11 @@ const SelectWithAddNew = <TOption extends OptionBase>({
       {/* Options dropdown */}
       {showOptions && (
         <div
-          className="absolute top-full right-0 mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray/20 no-scrollbar animate-fadeIn"
+          className="absolute top-full right-0 mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray-400/20 no-scrollbar animate-in fade-in"
           ref={dropdownRef}
         >
           {/* Search input */}
-          <div className="p-2 border-b border-gray/20">
+          <div className="p-2 border-b border-gray-400/20">
             <input
               ref={inputRef}
               type="text"
@@ -170,7 +170,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
               placeholder="Add new or search subcategory..."
-              className="py-2 px-2.5 border rounded-md w-full block border-gray outline-none focus:border-neutral-800"
+              className="py-2 px-2.5 border rounded-md w-full block border-gray-400 outline-none focus:border-neutral-800"
             />
           </div>
           {/* Options list */}{" "}
@@ -192,7 +192,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
                     type="button"
                     onClick={handleAddNewClick}
                     disabled={isCreating}
-                    className="w-full flex items-center px-4 py-3 text-left border-t border-gray/20 hover:bg-primary/10 transition-colors"
+                    className="w-full flex items-center px-4 py-3 text-left border-t border-gray-400/20 hover:bg-primary/10 transition-colors"
                   >
                     {isCreating ? (
                       <div className="mr-2 flex items-center justify-center">
@@ -213,7 +213,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
                 {filteredOptions?.map((option, index) => (
                   <div
                     key={index}
-                    className="px-4 py-2.5 capitalize cursor-pointer text-base last:border-0 text-neutral-800/80 border-b border-gray/20 hover:bg-gray/30 transition-colors truncate"
+                    className="px-4 py-2.5 capitalize cursor-pointer text-base last:border-0 text-neutral-800/80 border-b border-gray-400/20 hover:bg-gray-400/30 transition-colors truncate"
                     onClick={() => handleOptionClick(option)}
                   >
                     {option?.render ? option.render(option) : option.label}
@@ -228,7 +228,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
                     <button
                       onClick={handleAddNewClick}
                       disabled={isCreating}
-                      className="w-full flex items-center px-4 py-3 text-left border-t border-gray/20 hover:bg-primary/10 transition-colors"
+                      className="w-full flex items-center px-4 py-3 text-left border-t border-gray-400/20 hover:bg-primary/10 transition-colors"
                     >
                       {isCreating ? (
                         <div className="mr-2 flex items-center justify-center">

@@ -178,7 +178,7 @@ const StaffContent = () => {
               type="search"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              className="h-12 w-full md:max-w-lg px-3 rounded-[10px] border-primary/[26%] border bg-green-50/50 outline-none"
+              className="h-12 w-full md:max-w-lg px-3 rounded-[10px] border-primary/26 border bg-green-50/50 outline-none"
             />
 
             {/* {isAdmin &&

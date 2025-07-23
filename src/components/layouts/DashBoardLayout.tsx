@@ -8,7 +8,7 @@ const DashBoardLayout = ({ children }: { children: React.ReactNode }) => {
     <div className="block w-full">
       <Header />
       <SideBar />
-      <main className="relative lg:pl-32 lg:pr-6 xxl:pl-36 px-6 pt-28 pb-10 h-screen overflow-x-hidden">
+      <main className="relative lg:pl-32 lg:pr-6 xl:pl-36 px-6 pt-28 pb-10 h-screen overflow-x-hidden">
         {children}
       </main>
     </div>

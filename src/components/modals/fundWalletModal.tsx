@@ -67,11 +67,7 @@ const FundWalletModal = ({
         Fund Wallet →
       </PrimaryButton>
 
-      <Dialog
-        open={open}
-        onClose={handleClose}
-        className="*:font-manrope !rounded-full"
-      >
+      <Dialog open={open} onClose={handleClose} className="*: rounded-full!">
         <div className="px-10 py-16 space-y-10">
           <div className="space-y-6">
             <h3 className="font-semibold text-3xl">Fund Wallet</h3>

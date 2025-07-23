@@ -106,7 +106,7 @@ const OrderTable: FC<OrderTableProps> = ({
                         variant="mid-green"
                         onClick={() => onPaymentClick?.(order)}
                         size="sm"
-                        className="!py-1 !px-3 !text-sm"
+                        className="py-1! px-3! text-sm!"
                       >
                         Pay Now
                       </PrimaryButton>

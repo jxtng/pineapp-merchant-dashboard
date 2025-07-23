@@ -105,7 +105,7 @@ function LineChartlayout({
     <div
       className={classNames(
         containerClass ?? "border-primary bg-white",
-        "p-5 w-full space-y-5 border font-manrope  rounded-md"
+        "p-5 w-full space-y-5 border   rounded-md"
       )}
     >
       <div className="flex gap-y-3 flex-col lg:flex-row items-start justify-between">

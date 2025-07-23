@@ -171,7 +171,7 @@ function StaffSetup() {
           </div>
 
           <Link href="/sign-in">
-            <PrimaryButton size="sm" className="w-full !text-sm">
+            <PrimaryButton size="sm" className="w-full text-sm!">
               Proceed to Login
             </PrimaryButton>
           </Link>

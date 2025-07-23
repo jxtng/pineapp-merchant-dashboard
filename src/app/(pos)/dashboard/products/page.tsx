@@ -117,12 +117,12 @@ export default function UnifiedProductsPage() {
       Cell: (row: any) => (
         <>
           {row.inventory === 0 ? (
-            <p className="text-red-500 font-[400]">Out of Stock</p>
+            <p className="text-red-500 font-normal">Out of Stock</p>
           ) : row.inventory <= 10 ? (
-            <p className="text-[#FF7043] font-[400]">Low Stock</p>
+            <p className="text-[#FF7043] font-normal">Low Stock</p>
           ) : (
             <p
-              className={`font-[400] ${
+              className={`font-normal ${
                 row.availability ? "text-primary" : "text-red-500"
               }`}
             >

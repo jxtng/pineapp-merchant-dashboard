@@ -30,7 +30,7 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
   onSetCurrentView,
 }) => {
   return (
-    <div className="w-full font-manrope">
+    <div className="w-full ">
       {/* ...Page Title... */}
       <div className="flex w-full items-start lg:items-center gap-x-5 flex-col lg:flex-row mb-5 justify-between">
         <p className="text-[18px] lg:text-[25px] lg:mr-3 leading-[37px] font-semibold">
@@ -76,7 +76,7 @@ export const ServiceRequestsLayout: React.FC<ServiceRequestsLayoutProps> = ({
             type="button"
             onClick={onAddCategory}
             title="Add New Service Category"
-            className="rounded-full items-center flex justify-center bg-primary w-[35.66px] h-[35.66px] font-[800] text-2xl text-white shrink-0" // Added shrink-0
+            className="rounded-full items-center flex justify-center bg-primary w-[35.66px] h-[35.66px] font-extrabold text-2xl text-white shrink-0" // Added shrink-0
           >
             +
           </button>

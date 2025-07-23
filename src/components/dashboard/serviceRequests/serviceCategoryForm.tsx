@@ -430,7 +430,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
                   type="button"
                   size="sm"
                   onClick={handleAddOption}
-                  className="py-2 px-4 !text-sm"
+                  className="py-2 px-4 text-sm!"
                   variant="transparent"
                 >
                   <FaPlus className="size-3" /> Save Option

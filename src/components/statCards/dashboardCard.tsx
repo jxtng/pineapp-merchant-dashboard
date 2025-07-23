@@ -30,7 +30,7 @@ export const DashboardCard = (props: DashboardCardProps) => {
       className="rounded-lg p-4 pb-0 border shadow-md w-full bg-primary-light/5 text-neutral-800 space-y-5 flex"
       style={{ maxWidth }}
     >
-      <div className="flex flex-col gap-2 grow pb-2">
+      <div className="flex flex-col gap-2 grow">
         <p className="text-lg">{title}</p>
         <p className="text-2xl font-semibold">{value.toLocaleString()}</p>
 
