@@ -11,6 +11,8 @@ export function classNames(...classes: any) {
   return twMerge(classes.filter(Boolean).join(" "));
 }
 
+export {classNames as cn}
+
 export const addCommasToNumber = (number: number) => {
   if (!number && number !== 0) return;
   if (number === 0) return 0;

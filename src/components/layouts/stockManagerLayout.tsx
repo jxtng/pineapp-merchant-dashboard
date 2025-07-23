@@ -2,7 +2,6 @@ import squareIcon from "@/src/assets/4squareIcon.svg";
 import settingsIcon from "@/src/assets/dashboardIcons/settings2.svg";
 import { sidebarOptionAtom } from "@/src/store/uiAtoms";
 import { useAtom } from "jotai";
-import Image from "next/image";
 import { ReactNode, useCallback, useEffect, useState } from "react";
 import { PrimaryButton } from "../button/button";
 import Select from "../select/select";
@@ -16,6 +15,14 @@ import { DashboardCard } from "../statCards/dashboardCard";
 import useInventoryQueries, {
   useGetInventories,
 } from "@/src/hooks/dashboardQueries/inventoryQueries";
+import {
+  FaCube,
+  FaDownload,
+  FaList,
+  FaPlus,
+  FaShare,
+  FaUpload,
+} from "react-icons/fa6";
 
 type HeaderProps = {
   setFilterOption: (option: any) => void;
@@ -74,28 +81,24 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 
   const summaryCardValues = [
     {
-      title: "In Stock",
+      title: "Total products in stock",
       value: inventorySummary.data?.summary?.in_stock || 0,
-      icon: "/icons/dinner-table-icon.svg",
-      cta: "View Details",
+      icon: FaCube,
     },
     {
       title: "Low Stock",
       value: inventorySummary.data?.summary?.low_stock || 0,
-      icon: "/icons/dinner-table-icon.svg",
-      cta: "View Details",
+      icon: FaCube,
     },
     {
       title: "No Stock",
       value: inventorySummary.data?.summary?.no_stock || 0,
-      icon: "/icons/dinner-table-icon.svg",
-      cta: "View Details",
+      icon: FaCube,
     },
     {
       title: "Inventory Value",
       value: inventorySummary.data?.summary?.inventory_value || 0,
-      icon: "/icons/cash-icon.svg",
-      cta: "View Details",
+      icon: FaCube,
     },
   ];
 
@@ -103,20 +106,34 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
     <div className="w-full font-poppins">
       {/* Summary cards section */}
       <div className="flex gap-7 items-center flex-wrap pt-6 pb-12">
-        {summaryCardValues.map(
-          (
-            values: { title: string; value: number; icon: string; cta: string },
-            i: number
-          ) => (
-            <DashboardCard
-              key={i}
-              title={values.title}
-              value={values.value}
-              icon={values.icon}
-              cta={values.cta}
-            />
-          )
-        )}
+        {summaryCardValues.map((values, i) => (
+          <DashboardCard
+            key={i}
+            title={values.title}
+            value={values.value}
+            icon={values.icon}
+            cta="VIEW STOCK"
+            status="pending"
+          />
+        ))}
+      </div>
+
+      {/* Quick actions */}
+      <div className="flex gap-2 *:grow *:h-16">
+        <PrimaryButton variant="transparent">
+          <FaList /> Transfer logs
+        </PrimaryButton>
+        <PrimaryButton variant="transparent">
+          <FaUpload />
+          Export products
+        </PrimaryButton>
+        <PrimaryButton variant="transparent">
+          <FaDownload />
+          Import products
+        </PrimaryButton>
+        <PrimaryButton>
+          <FaPlus /> Add product
+        </PrimaryButton>
       </div>
 
       {/* Categories header and Add New Category button */}
@@ -127,7 +144,6 @@ export const StockMangerLayout: React.FC<HeaderProps> = ({
 
         <div className="w-fit">
           <PrimaryButton
-            size="sm"
             onClick={() => {
               setSidebarChildren(<InventoryCategoryCards />);
               setSidebarTitle("Add New Category");

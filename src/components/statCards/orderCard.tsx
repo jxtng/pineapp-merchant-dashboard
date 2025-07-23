@@ -13,7 +13,7 @@ import {
 import { useAtomValue, useSetAtom } from "jotai";
 import Image from "next/image";
 import React, { useState } from "react";
-import { FaPen } from "react-icons/fa";
+import { FaEdit, FaPen } from "react-icons/fa";
 import ActionsStatusModal from "../modals/ActionStatusModal";
 import DeleteModal from "../modals/DeleteModal";
 import Spinner from "../spinner";
@@ -24,7 +24,7 @@ import { usePayment } from "@/src/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "../modals/PaymentConfirmationModal";
 import { FaClipboardList } from "react-icons/fa";
-import { FaTruckMoving } from "react-icons/fa6";
+import { FaEllipsisVertical, FaTrash, FaTruckMoving } from "react-icons/fa6";
 import { TbTruckDelivery } from "react-icons/tb";
 import { FiInfo } from "react-icons/fi";
 import { Tooltip } from "@mui/material";
@@ -37,6 +37,12 @@ import { Order } from "@/src/api/types";
 import DeliveryDetailsForm from "../dashboard/order/DeliveryDetailsForm";
 import { useFormik } from "formik";
 import { NewOrderTicket, newOrderTicketSchema } from "@/src/utils/schemas";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "../ui/dropdownMenu";
 
 const OrderCard: React.FC<{
   order: Order;
@@ -350,33 +356,40 @@ export const NewCategoryCard: React.FC<{
         bg ?? "transparent"
       }`}
     >
-      {cat_id && (
-        <div className="flex flex-row top-4 left-4 absolute items-center gap-2">
-          <button type="button" title="Edit" onClick={editClick}>
-            <FaPen className="text-neutral-800 size-3.5" />
-          </button>
-
-          <button
-            type="button"
-            title="Delete"
-            onClick={() => {
-              setIsOpen(true);
-            }}
-          >
-            <HiTrash className="text-red-500 size-4" />
-          </button>
-        </div>
-      )}
-
-      {icon && (
-        <Image
-          src={icon}
-          alt="icon"
-          height={28}
-          width={28}
-          className="absolute rounded-md top-2.5 right-4"
-        />
-      )}
+      <div className="flex gap-2 justify-between">
+        {icon && (
+          <Image src={icon} alt="icon" height={28} width={28} className="" />
+        )}
+        {cat_id && (
+          // <div className="flex flex-row top-4 left-4 absolute items-center gap-2">
+          //   <button type="button" title="Edit" onClick={editClick}>
+          //     <FaPen className="text-neutral-800 size-3.5" />
+          //   </button>
+          //   <button
+          //     type="button"
+          //     title="Delete"
+          //     onClick={() => {
+          //       setIsOpen(true);
+          //     }}
+          //   >
+          //     <HiTrash className="text-red-500 size-4" />
+          //   </button>
+          // </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <FaEllipsisVertical />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem>
+                <FaEdit /> Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <FaTrash /> Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+      </div>
 
       <div className="w-full h-full justify-end flex flex-col items-start">
         <p

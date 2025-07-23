@@ -38,9 +38,9 @@ export const dashboardRoutes = [
     divider: true,
   },
   {
-    title: "Warehouse",
+    title: "Inventory",
     href: "/dashboard/inventory",
-    page: "Warehouse",
+    page: "Inventory Manager",
     icon: MdInventory,
     permission: "inventory",
     divider: true,
