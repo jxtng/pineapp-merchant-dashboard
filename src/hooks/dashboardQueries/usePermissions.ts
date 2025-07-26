@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { notify } from "@/src/utils/function";
-// import type { Permissions, UserPermission } from "@/src/types/permissions";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
+import { notify } from "@/lib/utils";
+// import type { Permissions, UserPermission } from "@/types/permissions";
 import { useAtomValue } from "jotai";
-import { authAtom } from "@/src/store/authAtoms";
-import { Permissions } from "@/src/schemas/permissions";
+import { authAtom } from "@/store/authAtoms";
+import { Permissions } from "@/schemas/permissions";
 
 interface PermissionPayload {
   permissionId: string;

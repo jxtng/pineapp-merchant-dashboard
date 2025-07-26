@@ -4,15 +4,15 @@ import Link from "next/link";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import { useState } from "react";
-import { addCommasToNumber } from "@/src/utils/function";
-import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
-import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
-import { useGetWalletFundingHistory } from "@/src/hooks/dashboardQueries/usePayments";
-import { usePayment } from "@/src/hooks/usePayment";
+import { addCommasToNumber } from "@/lib/utils";
+import { useGetMerchantDetails } from "@/hooks/dashboardQueries/useMerchant";
+import { useGetAccountByReference } from "@/hooks/dashboardQueries/useAccounts";
+import { useGetWalletFundingHistory } from "@/hooks/dashboardQueries/usePayments";
+import { usePayment } from "@/hooks/usePayment";
 import { toast } from "react-hot-toast";
-import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
+import { PaymentConfirmationModal } from "@/components/modals/PaymentConfirmationModal";
 import Empty from "../Empty";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 import FundWalletModal from "../modals/fundWalletModal";
 import PurchaseHistoryCard from "../statCards/purchaseHistoryCard";
 
@@ -23,7 +23,7 @@ function FundWallet() {
 
   const { data: merchantDetails } = useGetMerchantDetails();
   const { data } = useGetAccountByReference(
-    merchantDetails?.merchant?.account_reference
+    merchantDetails?.merchant?.account_reference,
   );
 
   const {
@@ -50,36 +50,36 @@ function FundWallet() {
   };
 
   return (
-    <article className="flex-col flex gap-10 w-full">
-      <div className="flex flex-col flex-1 gap-8">
+    <article className="flex w-full flex-col gap-10">
+      <div className="flex flex-1 flex-col gap-8">
         <div className="space-y-4">
-          <p className="text-3xl font-semibold ">Fund Wallet 👌🏼</p>
-          <p className="text-sm font-normal font-poppins text-neutral-500">
+          <p className="text-3xl font-semibold">Fund Wallet 👌🏼</p>
+          <p className="font-poppins text-sm font-normal text-neutral-500">
             Fund your Pine Business Grow Wallet and easily make your business
             purchase tax fee and also make staff salary from this wallet.
           </p>
         </div>
 
-        <div className="w-full relative flex-col gap-5 bg-linear-to-br from-primary via-primary to-primary  flex items-start  justify-between p-6 rounded-[1.25rem] border border-green">
-          <div className=" text-white">
-            <p className=" text-sm font-normal ">Wallet Balance</p>
+        <div className="border-green relative flex w-full flex-col items-start justify-between gap-5 rounded-[1.25rem] border bg-linear-to-br from-primary via-primary to-primary p-6">
+          <div className="text-white">
+            <p className="text-sm font-normal">Wallet Balance</p>
             <p className="text-3xl font-bold">
               ₦ {addCommasToNumber(data?.account?.balance)}
             </p>
           </div>
 
-          <div className="max-w-full w-105 mx-auto space-y-4">
+          <div className="mx-auto w-105 max-w-full space-y-4">
             <FundWalletModal onProceed={handlePay} />
           </div>
         </div>
       </div>
 
-      <section className="flex-col flex gap-12">
-        <div className="flex font-medium text-lg w-full  justify-between items-start">
+      <section className="flex flex-col gap-12">
+        <div className="flex w-full items-start justify-between text-lg font-medium">
           <p className="">Wallet Transaction History</p>
           <Link
             href="/dashboard/wallet-and-payment/history"
-            className="underline text-primary hover:no-underline"
+            className="text-primary underline hover:no-underline"
           >
             View All
           </Link>
@@ -88,7 +88,7 @@ function FundWallet() {
 
       {isLoading ? (
         <div className="py-6">
-          <Spinner />
+          <LegacySpinner />
         </div>
       ) : isEmpty(fundWalletHistory?.tax) ? (
         <Empty

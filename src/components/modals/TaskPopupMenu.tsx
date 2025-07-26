@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { stIcons } from "@/src/assets/icons";
+import { stIcons } from "@/assets/icons";
 import { Menu, MenuItem } from "@mui/material";
 import { BsThreeDotsVertical } from "react-icons/bs";
 
@@ -52,9 +52,7 @@ export default function TaskPopupMenu({
             }}
           >
             {option.icon}
-            <span className="block data-focus:bg-blue-100">
-              {option.label}
-            </span>
+            <span className="block data-focus:bg-blue-100">{option.label}</span>
           </MenuItem>
         ))}
       </Menu>

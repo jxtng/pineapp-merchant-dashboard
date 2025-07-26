@@ -1,14 +1,14 @@
-import { PrimaryInput } from "@/src/components/inputs/input";
-import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { PrimaryInput } from "@/components/inputs/input";
+import useStaff from "@/hooks/dashboardQueries/staffQueries";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 import ImageUploader from "../imageUpload/imageUpload";
 import { isEmpty } from "lodash";
-import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservationQueries";
-import { reservableSchema } from "@/src/utils/schemas";
+import { useReservationMutations } from "@/hooks/dashboardQueries/reservationQueries";
+import { reservableSchema } from "@/lib/schemas";
 import { PrimaryButton } from "../button/button";
 
 const EditTableDetails = ({
@@ -20,16 +20,16 @@ const EditTableDetails = ({
 }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image1, setBase64Image1] = useState<string | null>(
-    data?.images?.[0] || null
+    data?.images?.[0] || null,
   );
   const [base64Image2, setBase64Image2] = useState<string | null>(
-    data?.images?.[1] || null
+    data?.images?.[1] || null,
   );
   const [base64Image3, setBase64Image3] = useState<string | null>(
-    data?.images?.[2] || null
+    data?.images?.[2] || null,
   );
   const [base64Image4, setBase64Image4] = useState<string | null>(
-    data?.images?.[3] || null
+    data?.images?.[3] || null,
   );
 
   const { slotReservableMutation } = useReservationMutations();
@@ -51,10 +51,13 @@ const EditTableDetails = ({
   // If in edit mode, mark all fields as touched initially
   useEffect(() => {
     if (data) {
-      const touchedFields = Object.keys(formik.values).reduce((acc, field) => {
-        acc[field] = true;
-        return acc;
-      }, {} as Record<string, boolean>);
+      const touchedFields = Object.keys(formik.values).reduce(
+        (acc, field) => {
+          acc[field] = true;
+          return acc;
+        },
+        {} as Record<string, boolean>,
+      );
       formik.setTouched(touchedFields);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -186,7 +189,7 @@ const EditTableDetails = ({
           </div>
         </div> */}
 
-        <div className="w-full flex gap-4 items-end justify-end">
+        <div className="flex w-full items-end justify-end gap-4">
           <PrimaryButton
             variant="transparent"
             className="w-auto"
@@ -200,7 +203,11 @@ const EditTableDetails = ({
             type="submit"
             disabled={slotReservableMutation.isPending || !isFormValid}
           >
-            {slotReservableMutation.isPending ? <Spinner /> : "Save Changes"}
+            {slotReservableMutation.isPending ? (
+              <LegacySpinner />
+            ) : (
+              "Save Changes"
+            )}
           </PrimaryButton>
         </div>
       </Form>

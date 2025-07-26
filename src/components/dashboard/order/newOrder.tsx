@@ -1,13 +1,13 @@
 "use client";
-import { OrderLayout } from "@/src/components/layouts/orderLayout";
+import { OrderLayout } from "@/components/layouts/orderLayout";
 import {
   CustomerCategoryCard,
   OrderTicket,
-} from "@/src/components/statCards/orderCard";
+} from "@/components/statCards/orderCard";
 import {
   useProductCategories,
   useProducts,
-} from "@/src/hooks/dashboardQueries/productQueries";
+} from "@/hooks/dashboardQueries/productQueries";
 import { useState } from "react";
 import Empty from "../../Empty";
 

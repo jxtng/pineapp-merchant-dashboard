@@ -1,10 +1,10 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import EInvoice from "@/src/components/EInvoice/eInvoice";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
+import EInvoice from "@/components/EInvoice/eInvoice";
+import NotPermittedPage from "@/components/NotPermittedPage";
 
 export default function EInvoicePage() {
   const router = useRouter();

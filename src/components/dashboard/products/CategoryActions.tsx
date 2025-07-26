@@ -2,7 +2,7 @@ import { ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
 import React, { useRef, useState } from "react";
 import { FaTrash } from "react-icons/fa6";
 import DeleteConfirmationModal from "../../modals/DeleteConfirmationModal";
-import { useProductCategoryMutations } from "@/src/hooks/dashboardQueries/productQueries";
+import { useProductCategoryMutations } from "@/hooks/dashboardQueries/productQueries";
 import toast from "react-hot-toast";
 
 type Actions = {

@@ -1,8 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Select from "@/src/components/select/select";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { PrimaryInput } from "@/components/inputs/input";
+import Select from "@/components/select/select";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
 import { useSetAtom } from "jotai";
 import { PrimaryButton } from "../button/button";
@@ -10,17 +10,17 @@ import { ReservationPreview } from "./reservationCards";
 import {
   useGetReservables,
   useReservationMutations,
-} from "@/src/hooks/dashboardQueries/reservationQueries";
-import useDebounce from "@/src/hooks/useDebounce";
-import { newReservationSchema } from "@/src/utils/schemas";
+} from "@/hooks/dashboardQueries/reservationQueries";
+import useDebounce from "@/hooks/useDebounce";
+import { newReservationSchema } from "@/lib/schemas";
 import TimeInput from "../inputs/timeInput";
-import { RESERVATION_STATUS } from "@/src/utils/constants";
+import { RESERVATION_STATUS } from "@/lib/constants";
 import dayjs from "dayjs";
-import Spinner from "../spinner";
-import { usePayment } from "@/src/hooks/usePayment";
+import LegacySpinner from "../spinner";
+import { usePayment } from "@/hooks/usePayment";
 import { toast } from "react-hot-toast";
-import Modal, { useModal } from "@/src/components/modals/modal";
-import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
+import Modal, { useModal } from "@/components/modals/modal";
+import { PaymentConfirmationModal } from "@/components/modals/PaymentConfirmationModal";
 
 const AddReservation = ({
   type,
@@ -106,10 +106,10 @@ const AddReservation = ({
       values.checkout_time
     ) {
       const checkinDateTime = new Date(
-        `${values.checkin_date}T${values.checkin_time}`
+        `${values.checkin_date}T${values.checkin_time}`,
       );
       const checkoutDateTime = new Date(
-        `${values.checkout_date}T${values.checkout_time}`
+        `${values.checkout_date}T${values.checkout_time}`,
       );
 
       if (
@@ -247,7 +247,7 @@ const AddReservation = ({
         onError: (error: any) => {
           openModal();
         },
-      }
+      },
     );
   };
 
@@ -370,7 +370,7 @@ const AddReservation = ({
                 </Field>
               </div>
               {dateTimeError && (
-                <div className="text-red-500 text-sm">{dateTimeError}</div>
+                <div className="text-sm text-red-500">{dateTimeError}</div>
               )}
               <Field name="third_party_contact.name">
                 {({ field, meta }: FieldProps) => (
@@ -409,7 +409,7 @@ const AddReservation = ({
                   />
                 )}
               </Field>
-              <div className="pt-6 flex flex-col gap-5">
+              <div className="flex flex-col gap-5 pt-6">
                 <h2>Customer's Details</h2>
                 <Field name="customer_details.title">
                   {({ field, meta }: FieldProps) => (
@@ -439,7 +439,7 @@ const AddReservation = ({
                   onSelect={(option) => {
                     formik.setFieldValue(
                       `customer_details.id_type`,
-                      option.value
+                      option.value,
                     );
                   }}
                   value={formik.values.customer_details.id_type}
@@ -494,7 +494,9 @@ const AddReservation = ({
                 </div>
               </div>
               <PrimaryButton type="submit">
-                {updateReservationTableOrRoomMutation.isPending && <Spinner />}
+                {updateReservationTableOrRoomMutation.isPending && (
+                  <LegacySpinner />
+                )}
                 {reservation ? "Update" : "Preview Reservation"}
               </PrimaryButton>
             </Form>
@@ -504,12 +506,12 @@ const AddReservation = ({
 
       <Modal isOpen={isOpen} onClose={closeModal}>
         <div className="p-6 text-center">
-          <h3 className="text-2xl font-medium mb-4">Payment Failed</h3>
-          <p className="text-gray-600 mb-4">
+          <h3 className="mb-4 text-2xl font-medium">Payment Failed</h3>
+          <p className="mb-4 text-gray-600">
             The reservation has been created successfully, but the payment was
             not completed.
           </p>
-          <p className="text-gray-600 mb-4">
+          <p className="mb-4 text-gray-600">
             You can retry the payment in the reservation details page or contact
             support if the issue persists.
           </p>

@@ -4,13 +4,13 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { FaSearch, FaArrowLeft } from "react-icons/fa";
-import { PrimaryButton } from "@/src/components/button/button";
+import { PrimaryButton } from "@/components/button/button";
 import Empty from "../../Empty";
 import ServicePackageSelector from "./servicePackageSelector";
 import CustomerServiceForm from "./customerServiceForm";
-import useServiceQueries from "@/src/hooks/dashboardQueries/serviceQueries";
-import Spinner from "../../spinner";
-import { notify } from "@/src/utils/function";
+import useServiceQueries from "@/hooks/dashboardQueries/serviceQueries";
+import LegacySpinner from "../../spinner";
+import { notify } from "@/lib/utils";
 
 // Define interface for category object
 interface ServiceCategory {
@@ -29,7 +29,7 @@ function CustomerServiceRequest() {
     useState<ServiceCategory | null>(null);
   const [selectedPackage, setSelectedPackage] = useState<any | null>(null);
   const [step, setStep] = useState<"categories" | "packages" | "form">(
-    "categories"
+    "categories",
   );
 
   // Use service queries hooks
@@ -43,7 +43,7 @@ function CustomerServiceRequest() {
     if (selectedCategory && allServices.data?.services) {
       const services = allServices.data.services.filter(
         (service: any) =>
-          service.category._id === selectedCategory._id && service.availability
+          service.category._id === selectedCategory._id && service.availability,
       );
 
       setCategoryServices(services);
@@ -96,9 +96,9 @@ function CustomerServiceRequest() {
   };
 
   return (
-    <div className=" p-4">
+    <div className="p-4">
       {/* Header section */}
-      <div className="flex justify-between items-start mb-6">
+      <div className="mb-6 flex items-start justify-between">
         <div className="space-y-10">
           <h1 className="text-2xl font-bold">Request Service for Customers</h1>
           <p className="text-gray-600">
@@ -124,9 +124,9 @@ function CustomerServiceRequest() {
 
       {/* Step indicator */}
       <div className="mb-6">
-        <div className="flex items-center w-full">
+        <div className="flex w-full items-center">
           <div
-            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center ${
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
               step === "categories"
                 ? "bg-primary text-white"
                 : "bg-green-100 text-primary"
@@ -140,7 +140,7 @@ function CustomerServiceRequest() {
             }`}
           ></div>
           <div
-            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center ${
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
               step === "packages"
                 ? "bg-primary text-white"
                 : step === "form"
@@ -156,7 +156,7 @@ function CustomerServiceRequest() {
             }`}
           ></div>
           <div
-            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center ${
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
               step === "form"
                 ? "bg-primary text-white"
                 : "bg-gray-200 text-gray-600"
@@ -166,11 +166,11 @@ function CustomerServiceRequest() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between mt-2 text-sm px-1">
+        <div className="mt-2 flex items-center justify-between px-1 text-sm">
           <span
             className={
               step === "categories"
-                ? "text-primary font-medium"
+                ? "font-medium text-primary"
                 : "text-gray-600"
             }
           >
@@ -178,14 +178,14 @@ function CustomerServiceRequest() {
           </span>
           <span
             className={
-              step === "packages" ? "text-primary font-medium" : "text-gray-600"
+              step === "packages" ? "font-medium text-primary" : "text-gray-600"
             }
           >
             Select Package
           </span>
           <span
             className={
-              step === "form" ? "text-primary font-medium" : "text-gray-600"
+              step === "form" ? "font-medium text-primary" : "text-gray-600"
             }
           >
             Customer Details
@@ -199,7 +199,7 @@ function CustomerServiceRequest() {
           <button
             type="button"
             onClick={handleBack}
-            className="link flex items-center gap-2"
+            className="flex items-center gap-2 link"
           >
             <FaArrowLeft size={12} /> Back to{" "}
             {step === "packages" ? "Categories" : "Packages"}
@@ -211,31 +211,31 @@ function CustomerServiceRequest() {
       {step === "categories" && (
         <>
           {/* Search bar */}
-          <div className="mb-6 relative">
-            <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+          <div className="relative mb-6">
+            <FaSearch className="absolute top-1/2 left-4 -translate-y-1/2 transform text-gray-400" />
             <input
               type="text"
               placeholder="Search for service categories..."
               value={searchKeyword}
               onChange={(e) => setSearchKeyword(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full rounded-lg border border-gray-300 py-3 pr-4 pl-12 focus:ring-1 focus:ring-primary focus:outline-none"
             />
           </div>
 
           {allServiceCategories.isLoading ? (
-            <div className="flex justify-center items-center h-64">
-              <Spinner size="size-12" />
+            <div className="flex h-64 items-center justify-center">
+              <LegacySpinner size="size-12" />
             </div>
           ) : filteredCategories.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredCategories.map((category: ServiceCategory) => (
                 <div
                   key={category._id}
-                  className="border border-gray-200 rounded-lg p-4 bg-white hover:bg-green-50 hover:shadow-md transition-all cursor-pointer"
+                  className="cursor-pointer rounded-lg border border-gray-200 bg-white p-4 transition-all hover:bg-green-50 hover:shadow-md"
                   onClick={() => handleCategorySelect(category)}
                 >
-                  <div className="space-y-2 mb-4">
-                    <div className="w-12 h-12 rounded-md bg-gray-100 flex justify-center items-center overflow-hidden mr-3">
+                  <div className="mb-4 space-y-2">
+                    <div className="mr-3 flex h-12 w-12 items-center justify-center overflow-hidden rounded-md bg-gray-100">
                       <Image
                         src={category.icon || "/images/shopping-bag.png"}
                         width={28}
@@ -247,7 +247,7 @@ function CustomerServiceRequest() {
                         }}
                       />
                     </div>
-                    <h3 className="font-bold text-lg">{category.name}</h3>
+                    <h3 className="text-lg font-bold">{category.name}</h3>
                   </div>
                   <p className="text-sm text-gray-600">
                     {category.description}
@@ -271,8 +271,8 @@ function CustomerServiceRequest() {
       {step === "packages" &&
         selectedCategory &&
         (allServices.isLoading ? (
-          <div className="flex justify-center items-center h-64">
-            <Spinner size="size-12" />
+          <div className="flex h-64 items-center justify-center">
+            <LegacySpinner size="size-12" />
           </div>
         ) : (
           <ServicePackageSelector

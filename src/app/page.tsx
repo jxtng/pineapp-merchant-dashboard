@@ -1,18 +1,18 @@
 "use client";
 import Image from "next/image";
-import logo from "@/src/assets/logo.svg";
+import logo from "@/assets/logo.svg";
 import { useRouter } from "next/navigation";
 import { useAtom, useAtomValue } from "jotai";
-import { authAtom } from "@/src/store/authAtoms";
+import { authAtom } from "@/store/authAtoms";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FaCashRegister, FaChartPie } from "react-icons/fa6";
 import { HiUsers } from "react-icons/hi2";
 import { FaSignOutAlt } from "react-icons/fa";
 import Cookies from "js-cookie";
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
-import { CustomSpinner } from "@/src/components/loading/customSpinner";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
+import NotPermittedPage from "@/components/NotPermittedPage";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function Home() {
   const router = useRouter();
@@ -60,7 +60,7 @@ export default function Home() {
 
   // Show loading while checking permissions
   if (isLoadingCurrentUser || !auth?.isAuthenticated) {
-    return <CustomSpinner size="lg" />;
+    return <Spinner size="lg" />;
   }
 
   if (showNotPermitted) {
@@ -86,24 +86,24 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen content-center bg-gray-100 p-8 relative">
+    <div className="relative min-h-screen content-center bg-gray-100 p-8">
       {/* Logout button positioned at the top right of the screen */}
       <motion.button
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
         onClick={handleLogout}
-        className="absolute top-4 right-4 flex items-center px-4 py-2 bg-white text-red-600 rounded-md shadow-sm hover:bg-red-50 transition-colors z-50"
+        className="absolute top-4 right-4 z-50 flex items-center rounded-md bg-white px-4 py-2 text-red-600 shadow-sm transition-colors hover:bg-red-50"
       >
         <FaSignOutAlt className="mr-2" />
         <span>Sign Out</span>
       </motion.button>{" "}
-      <div className="max-w-4xl mx-auto relative">
+      <div className="relative mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex justify-center mb-8 pt-8 sm:pt-2"
+          className="mb-8 flex justify-center pt-8 sm:pt-2"
         >
           <Image
             src={logo}
@@ -117,27 +117,27 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="text-3xl font-bold text-center mb-12 text-gray-800"
+          className="mb-12 text-center text-3xl font-bold text-gray-800"
         >
           Select an application to continue
         </motion.h1>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <motion.button
             variants={cardVariants}
             initial="initial"
             animate="animate"
             transition={{ duration: 0.3 }}
             onClick={handlePosClick}
-            className="p-8 bg-white rounded-xl text-center border-2 border-primary/10 transition hover:scale-105 hover:shadow-xl group"
+            className="group rounded-xl border-2 border-primary/10 bg-white p-8 text-center transition hover:scale-105 hover:shadow-xl"
           >
-            <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-green-50/50 rounded-xl">
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-green-50/50">
               <FaCashRegister className="text-3xl text-primary" />
             </div>
-            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+            <h2 className="mb-3 text-2xl font-semibold text-gray-800">
               Point of Sales
             </h2>
-            <p className="text-gray-500 text-sm">Access your POS system</p>
+            <p className="text-sm text-gray-500">Access your POS system</p>
           </motion.button>
 
           <motion.a
@@ -147,16 +147,16 @@ export default function Home() {
             transition={{ duration: 0.3, delay: 0.1 }}
             href={hrUrl}
             rel="noopener noreferrer"
-            className="p-8 bg-white rounded-xl text-center border-2 border-orange/10 transition hover:scale-105 hover:shadow-xl group"
+            className="group rounded-xl border-2 border-orange/10 bg-white p-8 text-center transition hover:scale-105 hover:shadow-xl"
             data-slot="button"
           >
-            <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-orange/10 rounded-xl">
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-orange/10">
               <HiUsers className="text-3xl text-orange" />
             </div>
-            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+            <h2 className="mb-3 text-2xl font-semibold text-gray-800">
               HR Manager
             </h2>
-            <p className="text-gray-500 text-sm">Manage your HR operations</p>
+            <p className="text-sm text-gray-500">Manage your HR operations</p>
           </motion.a>
 
           <motion.a
@@ -166,16 +166,16 @@ export default function Home() {
             transition={{ duration: 0.3, delay: 0.2 }}
             href={accountingUrl}
             rel="noopener noreferrer"
-            className="p-8 bg-white rounded-xl text-center border-2 border-yellowOrange/10 transition hover:scale-105 hover:shadow-xl group"
+            className="group rounded-xl border-2 border-yellowOrange/10 bg-white p-8 text-center transition hover:scale-105 hover:shadow-xl"
             data-slot="button"
           >
-            <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center bg-yellowOrange/10 rounded-xl">
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-yellowOrange/10">
               <FaChartPie className="text-3xl text-yellowOrange" />
             </div>
-            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+            <h2 className="mb-3 text-2xl font-semibold text-gray-800">
               Accounting
             </h2>
-            <p className="text-gray-500 text-sm">Access accounting tools</p>
+            <p className="text-sm text-gray-500">Access accounting tools</p>
           </motion.a>
         </div>
       </div>

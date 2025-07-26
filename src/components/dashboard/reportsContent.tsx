@@ -1,6 +1,6 @@
 "use client";
-import ReportLayout from "@/src/components/layouts/reportLayout";
-import { ReservationReports } from "@/src/components/statCards/reports";
+import ReportLayout from "@/components/layouts/reportLayout";
+import { ReservationReports } from "@/components/statCards/reports";
 import { useState } from "react";
 
 function ReportContent() {

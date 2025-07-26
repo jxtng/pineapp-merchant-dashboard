@@ -1,9 +1,9 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
-import StaffContent from "@/src/components/dashboard/staff/staffContent";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
-import { CustomSpinner } from "@/src/components/loading/customSpinner";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
+import StaffContent from "@/components/dashboard/staff/staffContent";
+import NotPermittedPage from "@/components/NotPermittedPage";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function StaffPage() {
   const { hasPermission, isLoadingCurrentUser } = usePermissionRedirect();
@@ -11,7 +11,7 @@ export default function StaffPage() {
 
   // Show loading while checking permissions
   if (isLoadingCurrentUser) {
-    return <CustomSpinner size="lg" />;
+    return <Spinner size="lg" />;
   }
   if (!hasAccess) {
     return <NotPermittedPage />;

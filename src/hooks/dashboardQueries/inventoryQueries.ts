@@ -1,16 +1,104 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { InventoryQueryTypes } from "@/src/api/types";
-import { authAtom } from "@/src/store/authAtoms";
-import { notify } from "@/src/utils/function";
+import * as React from "react";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
+import { InventoryQueryTypes } from "@/api/types";
+import { authAtom } from "@/store/authAtoms";
+import { notify } from "@/lib/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
-import React from "react";
+import {
+  Inventory,
+  InventoryCategory,
+  InventoryFilters,
+  InventoryMeta,
+  NewInventory,
+  NewInventoryCategory,
+} from "@/features/inventories/schema";
 
-function useInventoryQueries() {
+export function useInventoryCategories() {
+  const auth: any = useAtomValue(authAtom);
+
+  return useQuery({
+    queryKey: ["allInventoryCategories", auth?.merchant],
+    queryFn: async () => {
+      const response = await api.get<{ categories: InventoryCategory[] }>(
+        APIEndpoints.inventory.CATEGORY(auth?.merchant),
+      );
+      return response.data.categories;
+    },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
+  });
+}
+
+export function useInventorySummary() {
+  const auth: any = useAtomValue(authAtom);
+  return useQuery({
+    queryKey: ["inventorySummary", auth?.merchant],
+    queryFn: async () => {
+      const response = await api.get(
+        APIEndpoints.inventory.GET_INVENTORY_SUMMARY(auth?.merchant),
+      );
+      return response.data;
+    },
+    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
+    retry: false,
+  });
+}
+
+export function useInventoryCategoryMutations() {
+  const auth: any = useAtomValue(authAtom);
+  const queryClient = useQueryClient();
+
+  const createInventoryCategory = useMutation({
+    mutationFn: async (credentials: NewInventoryCategory) => {
+      const response = await api.post<
+        InventoryQueryTypes["inventoryCategory"]["response"]
+      >(APIEndpoints.inventory.CREATE_CATEGORY(auth?.merchant), credentials);
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: () => {
+      notify("Category created successfully!", { type: "success" });
+      queryClient.invalidateQueries({ queryKey: ["allInventoryCategories"] });
+    },
+  });
+
+  const updateInventoryCategory = useMutation({
+    mutationFn: async ({
+      _id,
+      ...credentials
+    }: NewInventoryCategory & { _id: string }) => {
+      const response = await api.put<
+        InventoryQueryTypes["inventoryCategory"]["response"]
+      >(
+        APIEndpoints.inventory.UPDATE_CATEGORY(auth?.merchant, _id),
+        credentials,
+      );
+      return response.data;
+    },
+    onError: (error: any) => {
+      notify(error.message, { type: "error" });
+    },
+    onSuccess: (data) => {
+      notify(data.message, { type: "success" });
+      queryClient.invalidateQueries({ queryKey: ["allInventoryCategories"] });
+    },
+  });
+
+  return {
+    createInventoryCategory,
+    updateInventoryCategory,
+  };
+}
+
+export function useInventoryMutations() {
   const auth: any = useAtomValue(authAtom);
   const [inventory_id, setInventory_id] = React.useState("");
   const queryClient = useQueryClient();
+
   const singleInventory = useQuery({
     queryKey: ["singlInventory", auth?.merchant],
     queryFn: async () => {
@@ -18,7 +106,7 @@ function useInventoryQueries() {
         APIEndpoints.inventory.SINGLE_INVENTORY_ITEM({
           merchant_id: auth?.merchant,
           inventory_id,
-        })
+        }),
       );
       return response.data;
     },
@@ -27,21 +115,19 @@ function useInventoryQueries() {
   });
 
   const createNewInventory = useMutation({
-    mutationFn: async (
-      credentials: InventoryQueryTypes["inventory"]["payload"]
-    ) => {
+    mutationFn: async (credentials: NewInventory) => {
       const response = await api.post<
         InventoryQueryTypes["inventory"]["response"]
       >(
         APIEndpoints.inventory.CREATE_INVENTORY_ITEM(auth?.merchant),
-        credentials
+        credentials,
       );
       return response.data;
     },
     onError: (error: any) => {
       notify(error.message, { type: "error" });
     },
-    onSuccess: (data: InventoryQueryTypes["inventory"]["response"]) => {
+    onSuccess: (data) => {
       notify("Inventory created successfully!", { type: "success" });
       invalidateQueries();
     },
@@ -49,17 +135,14 @@ function useInventoryQueries() {
 
   const updateInventory = useMutation({
     mutationFn: async ({
-      id,
+      _id,
       ...credentials
-    }: InventoryQueryTypes["inventory"]["payload"]) => {
+    }: Partial<NewInventory> & { _id: string }) => {
       const response = await api.put<
         InventoryQueryTypes["inventory"]["response"]
       >(
-        APIEndpoints.inventory.UPDATE_INVENTORY_ITEM(
-          auth?.merchant,
-          id as string
-        ),
-        credentials
+        APIEndpoints.inventory.UPDATE_INVENTORY_ITEM(auth?.merchant, _id),
+        credentials,
       );
       return response.data;
     },
@@ -80,7 +163,7 @@ function useInventoryQueries() {
         APIEndpoints.inventory.DELETE_INVENTORY_ITEM({
           merchant_id: auth?.merchant,
           inventory_id,
-        })
+        }),
       );
       return response.data;
     },
@@ -99,7 +182,7 @@ function useInventoryQueries() {
         APIEndpoints.inventory.DELETE_CATEGORY({
           merchant_id: auth?.merchant,
           cat_id,
-        })
+        }),
       );
       return response.data;
     },
@@ -121,7 +204,7 @@ function useInventoryQueries() {
         InventoryQueryTypes["inventoryCategory"]["response"]
       >(
         APIEndpoints.inventory.UPDATE_CATEGORY(auth?.merchant, id as string),
-        credentials
+        credentials,
       );
       return response.data;
     },
@@ -132,56 +215,6 @@ function useInventoryQueries() {
       notify(data.message, { type: "success" });
       invalidateQueries();
     },
-  });
-  const allCategories = useQuery({
-    queryKey: ["allInventoryCategories", auth?.merchant],
-    queryFn: async () => {
-      const response = await api.get(
-        APIEndpoints.inventory.CATEGORY(auth?.merchant)
-      );
-      return response.data;
-    },
-    select: (data) => {
-      if (data?.categories) {
-        return data.categories.map((item: any) => ({
-          ...item,
-          label: item.name,
-        }));
-      }
-      return [];
-    },
-    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
-    retry: false,
-  });
-
-  const createCategory = useMutation({
-    mutationFn: async (
-      credentials: InventoryQueryTypes["inventoryCategory"]["payload"]
-    ) => {
-      // console.log(auth?.merchant);
-      const response = await api.post<
-        InventoryQueryTypes["inventoryCategory"]["response"]
-      >(APIEndpoints.inventory.CREATE_CATEGORY(auth?.merchant), credentials);
-      return response.data;
-    },
-    onError: (error: any) => {
-      notify(error.message, { type: "error" });
-    },
-    onSuccess: (data: InventoryQueryTypes["inventoryCategory"]["response"]) => {
-      notify("Category created successfully!", { type: "success" });
-      invalidateQueries();
-    },
-  });
-  const inventorySummary = useQuery({
-    queryKey: ["inventorySummary", auth?.merchant],
-    queryFn: async () => {
-      const response = await api.get(
-        APIEndpoints.inventory.GET_INVENTORY_SUMMARY(auth?.merchant)
-      );
-      return response.data;
-    },
-    enabled: !!auth?.isAuthenticated && !!auth?.merchant,
-    retry: false,
   });
 
   const invalidateQueries = () => {
@@ -201,35 +234,22 @@ function useInventoryQueries() {
     createNewInventory,
     deleteInventory,
     deleteCategory,
-    allCategories,
     updateInventory,
-    createCategory,
     updateCategory,
     setInventory_id,
-    inventorySummary,
   };
 }
 
-export default useInventoryQueries;
-
-export const useGetInventories = (page: number = 1, query: string = "") => {
+export const useInventories = (params?: InventoryFilters) => {
   const auth: any = useAtomValue(authAtom);
 
   return useQuery({
-    queryKey: ["allInventories", auth?.merchant, page, query],
+    queryKey: ["allInventories", auth?.merchant, params],
     queryFn: async () => {
-      const params: any = {
-        page,
-      };
-      if (query) {
-        params.query = query;
-      }
-      const response = await api.get(
-        APIEndpoints.inventory.GET_ALL_INVENTORY(auth?.merchant),
-        {
-          params,
-        }
-      );
+      const response = await api.get<{
+        inventory: Inventory[];
+        meta: InventoryMeta;
+      }>(APIEndpoints.inventory.GET_ALL_INVENTORY(auth?.merchant), { params });
       return response.data;
     },
   });

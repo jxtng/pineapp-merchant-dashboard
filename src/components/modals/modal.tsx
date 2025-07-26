@@ -1,5 +1,5 @@
-import { isModalOpenAtom } from "@/src/store/modal";
-import { classNames } from "@/src/utils/function";
+import { isModalOpenAtom } from "@/store/modal";
+import { classNames } from "@/lib/utils";
 import { useAtom } from "jotai";
 import { ReactNode } from "react";
 import { FaX } from "react-icons/fa6";

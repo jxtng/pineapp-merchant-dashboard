@@ -1,10 +1,10 @@
-import { stIcons } from "@/src/assets/icons";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Spinner from "@/src/components/spinner";
-import { useTask } from "@/src/hooks/dashboardQueries/taskQueries";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { findDifferences } from "@/src/utils/function";
-import { newTaskSchema } from "@/src/utils/schemas";
+import { stIcons } from "@/assets/icons";
+import { PrimaryInput } from "@/components/inputs/input";
+import LegacySpinner from "@/components/spinner";
+import { useTask } from "@/hooks/dashboardQueries/taskQueries";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
+import { findDifferences } from "@/lib/utils";
+import { newTaskSchema } from "@/lib/schemas";
 import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
 import { useAtom } from "jotai";
 import { isEmpty } from "lodash";
@@ -61,7 +61,7 @@ const NewTaskCard = ({ data, onCancel }: NewTaskCardProps) => {
           onSuccess: () => {
             setOpensideBar(false);
           },
-        }
+        },
       );
     } else {
       createTask.mutate(values, {
@@ -155,7 +155,7 @@ const NewTaskCard = ({ data, onCancel }: NewTaskCardProps) => {
             )}
           </Field>
 
-          <div className="flex justify-end items-center gap-4 mt-[20px]">
+          <div className="mt-[20px] flex items-center justify-end gap-4">
             <button
               type="button"
               disabled={createTask.isPending || updateTask?.isPending}
@@ -164,7 +164,7 @@ const NewTaskCard = ({ data, onCancel }: NewTaskCardProps) => {
                 formik.resetForm();
                 onCancel?.();
               }}
-              className="text-neutral-800 font-medium underline underline-offset-2 hover:no-underline"
+              className="font-medium text-neutral-800 underline underline-offset-2 hover:no-underline"
             >
               <span className="underline">Cancel</span>
             </button>
@@ -176,10 +176,10 @@ const NewTaskCard = ({ data, onCancel }: NewTaskCardProps) => {
                 updateTask?.isPending ||
                 (data && isEmpty(findDifferences(formik.values, initialValues)))
               }
-              className="bg-primary w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-primary transition-all duration-300"
+              className="w-fit rounded-[10px] bg-primary px-12 py-4 text-base font-medium text-white transition-all duration-300 hover:bg-primary"
             >
               {createTask.isPending || updateTask?.isPending ? (
-                <Spinner />
+                <LegacySpinner />
               ) : data ? (
                 "Update Task"
               ) : (

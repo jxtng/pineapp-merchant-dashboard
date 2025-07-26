@@ -1,10 +1,10 @@
 "use client";
-import { PrimaryButton } from "@/src/components/button/button";
+import { PrimaryButton } from "@/components/button/button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import successTick from "../../../public/onboardingIcons/successTick.svg";
 import { useAtomValue } from "jotai";
-import { businessNameAtom } from "@/src/store/uiAtoms";
+import { businessNameAtom } from "@/store/uiAtoms";
 type Props = {};
 
 export const OnBoardingSuccess = (data: any) => {

@@ -1,9 +1,9 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
-import SettingsContent from "@/src/components/dashboard/settings/settingsContent";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
-import { CustomSpinner } from "@/src/components/loading/customSpinner";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
+import SettingsContent from "@/components/dashboard/settings/settingsContent";
+import NotPermittedPage from "@/components/NotPermittedPage";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function SettingsPage() {
   const { hasPermission, isLoadingCurrentUser } = usePermissionRedirect();
@@ -11,7 +11,7 @@ export default function SettingsPage() {
 
   // Show loading while checking permissions
   if (isLoadingCurrentUser) {
-    return <CustomSpinner size="lg" />;
+    return <Spinner size="lg" />;
   }
 
   if (!hasAccess) {

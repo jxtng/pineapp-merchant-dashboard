@@ -1,5 +1,5 @@
-import invoiceImg from "@/src/assets/invoice.svg";
-import { classNames } from "@/src/utils/function";
+import invoiceImg from "@/assets/invoice.svg";
+import { classNames } from "@/lib/utils";
 import Image from "next/image";
 
 const InvoiceCard = ({

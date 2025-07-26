@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
 import toast from "react-hot-toast";
 
 interface PaymentPayload {

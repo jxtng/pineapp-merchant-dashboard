@@ -2,13 +2,13 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import AuthLayout from "@/src/components/layouts/authLayout";
-import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
-import Spinner from "@/src/components/spinner";
-import useStaffSetup from "@/src/hooks/auth/useStaffSetup";
-import { getDecodedJwtToken } from "@/src/hooks/auth/useDecodedJwtToken";
+import { PrimaryButton } from "@/components/button/button";
+import { PrimaryInput } from "@/components/inputs/input";
+import AuthLayout from "@/components/layouts/authLayout";
+import { PasswordRequirements } from "@/components/inputs/PasswordRequirements";
+import LegacySpinner from "@/components/spinner";
+import useStaffSetup from "@/hooks/auth/useStaffSetup";
+import { getDecodedJwtToken } from "@/hooks/auth/useDecodedJwtToken";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { BsCheckCircle } from "react-icons/bs";
@@ -23,7 +23,7 @@ const passwordValidationSchema = Yup.object({
     .matches(/\d/, "Password must contain at least one number")
     .matches(
       /[@$!%*?&_#]/,
-      "Password must contain at least one special character (@$!%*?&_#)"
+      "Password must contain at least one special character (@$!%*?&_#)",
     )
     .required("Password is required"),
   confirmPassword: Yup.string()
@@ -33,7 +33,7 @@ const passwordValidationSchema = Yup.object({
 
 export default function StaffSetupWrapper() {
   return (
-    <Suspense fallback={<Spinner />}>
+    <Suspense fallback={<LegacySpinner />}>
       <StaffSetup />
     </Suspense>
   );
@@ -86,7 +86,7 @@ function StaffSetup() {
         if (decoded.exp && decoded.exp * 1000 < Date.now())
           console.error(
             "Token expired at:",
-            decoded.exp ? new Date(decoded.exp * 1000) : "No expiration date"
+            decoded.exp ? new Date(decoded.exp * 1000) : "No expiration date",
           );
       } else {
         setIsTokenValid(true);
@@ -126,7 +126,7 @@ function StaffSetup() {
     return (
       <AuthLayout title="Setting up your account...">
         <div className="flex justify-center py-8">
-          <Spinner size="lg" />
+          <LegacySpinner size="lg" />
         </div>
       </AuthLayout>
     );
@@ -136,15 +136,15 @@ function StaffSetup() {
   if (!token || !source || !isTokenValid) {
     return (
       <AuthLayout title="Invalid Setup Link">
-        <div className="text-center py-8 bg-red-50/50 rounded-2xl p-6 shadow">
+        <div className="rounded-2xl bg-red-50/50 p-6 py-8 text-center shadow">
           <div className="mb-6">
-            <div className="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
-              <span className="text-red-500 text-2xl">⚠️</span>
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+              <span className="text-2xl text-red-500">⚠️</span>
             </div>
-            <h2 className="text-xl font-semibold text-gray-800 mb-2">
+            <h2 className="mb-2 text-xl font-semibold text-gray-800">
               Invalid or Expired Link
             </h2>
-            <p className="text-gray-600 text-sm">
+            <p className="text-sm text-gray-600">
               The setup link you clicked is either invalid or has expired.
               Please contact your administrator for a new invitation link.
             </p>
@@ -158,13 +158,13 @@ function StaffSetup() {
   if (isSuccess) {
     return (
       <AuthLayout title="Setup Complete!">
-        <div className="text-center py-8 bg-green-50/50 rounded-2xl p-6 shadow">
+        <div className="rounded-2xl bg-green-50/50 p-6 py-8 text-center shadow">
           <div className="mb-6">
-            <BsCheckCircle className="size-12 mx-auto mb-4 text-green-500" />
-            <h2 className="text-xl font-semibold text-gray-800 mb-2">
+            <BsCheckCircle className="mx-auto mb-4 size-12 text-green-500" />
+            <h2 className="mb-2 text-xl font-semibold text-gray-800">
               Account Setup Complete!
             </h2>
-            <p className="text-gray-600 mb-6 text-sm">
+            <p className="mb-6 text-sm text-gray-600">
               Your account has been successfully set up. You can now sign in
               with your credentials and the password you just created.
             </p>
@@ -188,7 +188,7 @@ function StaffSetup() {
     >
       <form onSubmit={formik.handleSubmit} className="space-y-6">
         <div>
-          <p className="text-sm text-gray-600 mb-4">
+          <p className="mb-4 text-sm text-gray-600">
             Please create a secure password for your account.
           </p>
         </div>
@@ -244,7 +244,7 @@ function StaffSetup() {
         >
           {completeStaffSetup.isPending ? (
             <div className="flex items-center justify-center">
-              <Spinner size="sm" containerClass="mr-2" />
+              <LegacySpinner size="sm" containerClass="mr-2" />
               Setting up account...
             </div>
           ) : (

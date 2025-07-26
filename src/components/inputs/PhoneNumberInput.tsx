@@ -1,5 +1,5 @@
 "use client";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import { countries, nigeria } from "./countries";
 import Select from "../select/select";
 import { getInputClassName, PrimaryInput } from "./input";

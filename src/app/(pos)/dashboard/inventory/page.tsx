@@ -1,11 +1,11 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import StockManager from "@/src/components/dashboard/stockManager";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
-import { CustomSpinner } from "@/src/components/loading/customSpinner";
+import Inventory from "@/features/inventories/components/Inventory";
+import NotPermittedPage from "@/components/NotPermittedPage";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function InventoryPage() {
   const router = useRouter();
@@ -14,12 +14,12 @@ export default function InventoryPage() {
 
   // Show loading while checking permissions
   if (isLoadingCurrentUser) {
-    return <CustomSpinner size="lg" />;
+    return <Spinner size="lg" />;
   }
 
   if (!hasAccess) {
     return <NotPermittedPage />;
   }
 
-  return <StockManager />;
+  return <Inventory />;
 }

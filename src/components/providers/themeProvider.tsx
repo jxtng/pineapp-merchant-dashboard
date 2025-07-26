@@ -2,8 +2,8 @@
 
 "use client";
 import { useEffect } from "react";
-import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
-import { setThemeHue } from "@/src/utils/theme.utils";
+import { useMerchantProfile } from "@/hooks/dashboardQueries/useSettings";
+import { setThemeHue } from "@/lib/theme.utils";
 
 const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,

@@ -1,17 +1,17 @@
 "use client";
 
-import LineChartlayout from "@/src/components/charts/lines/layout";
-import { GridLinesChart } from "@/src/components/charts/lines/lines";
-import DishLayout from "@/src/components/layouts/dishLayout";
-import { DishCard } from "@/src/components/statCards/dishCard";
-import useDashBoardQueries from "@/src/hooks/dashboardQueries/dashBoardQueries";
+import LineChartlayout from "@/components/charts/lines/layout";
+import { GridLinesChart } from "@/components/charts/lines/lines";
+import DishLayout from "@/components/layouts/dishLayout";
+import { DishCard } from "@/components/statCards/dishCard";
+import useDashBoardQueries from "@/hooks/dashboardQueries/dashBoardQueries";
 import { useState } from "react";
-import Spinner from "../spinner";
-import { CustomSpinner } from "../loading/customSpinner";
+import LegacySpinner from "../spinner";
+import { Spinner } from "../ui/spinner";
 import { DashboardCard } from "../statCards/dashboardCard";
 import { PrimaryButton } from "../button/button";
 import Link from "next/link";
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
@@ -20,13 +20,13 @@ export default function DashboardContent() {
 
   // Show loading while checking permissions
   if (isLoadingCurrentUser) {
-    return <CustomSpinner size="lg" />;
+    return <Spinner size="lg" />;
   }
 
   return (
     <>
       {" "}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-6">
+      <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center sm:gap-0">
         {hasPermission("/analytics") && (
           <PrimaryButton variant="transparent" size="sm" className="w-fit">
             <Link href="/dashboard/generate-analytics">
@@ -48,8 +48,8 @@ export default function DashboardContent() {
           )}
         </div>
       </div>
-      <article className="flex-col flex gap-3">
-        <section className="flex gap-8 flex-wrap">
+      <article className="flex flex-col gap-3">
+        <section className="flex flex-wrap gap-8">
           {/* stat card view */}
           {statsValues.map((values, i) => (
             <DashboardCard
@@ -71,10 +71,10 @@ export default function DashboardContent() {
           />
         </div> */}
 
-        <section className="grid grid-cols-1 my-6 md:grid-cols-2  gap-4">
+        <section className="my-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <DishLayout text="" title="Latest Products">
             {isLoading ? (
-              <Spinner />
+              <LegacySpinner />
             ) : data?.latest?.length <= 0 ? (
               <p>No Latest product yet</p>
             ) : (
@@ -84,8 +84,8 @@ export default function DashboardContent() {
                     values?.availability && (values?.inventory ?? 0) > 10
                       ? "Available"
                       : (values?.inventory ?? 0) > 0
-                      ? "Low Stock"
-                      : "Out of Stock"
+                        ? "Low Stock"
+                        : "Out of Stock"
                   }
                   key={i}
                   price={values?.price}
@@ -99,7 +99,7 @@ export default function DashboardContent() {
 
           <DishLayout text="" title="Trending Products">
             {isLoading ? (
-              <Spinner />
+              <LegacySpinner />
             ) : data?.trending?.length <= 0 ? (
               <p>No Trending product yet</p>
             ) : (
@@ -109,8 +109,8 @@ export default function DashboardContent() {
                     values?.availability && (values?.inventory ?? 0) > 10
                       ? "Available"
                       : (values?.inventory ?? 0) > 0
-                      ? "Low Stock"
-                      : "Out of Stock"
+                        ? "Low Stock"
+                        : "Out of Stock"
                   }
                   key={i}
                   price={values?.price}

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiCheck, FiX } from "react-icons/fi";
 import Image from "next/image";
-import successCheckImage from "@/src/assets/successCheckImage.png";
+import successCheckImage from "@/assets/successCheckImage.png";
 
 type Props = {
   isOpen: boolean;

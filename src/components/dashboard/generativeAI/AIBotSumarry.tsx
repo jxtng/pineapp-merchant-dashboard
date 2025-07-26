@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import aiBotPlaceholder from "@/src/assets/dashboardIcons/aiBotPlaceholder.png";
+import aiBotPlaceholder from "@/assets/dashboardIcons/aiBotPlaceholder.png";
 
 // Define the interface for the data structure expected from the JSON
 interface AIResponse {
@@ -48,7 +48,9 @@ const AIBotSummary: React.FC = () => {
 
       {/* Comment Section */}
       <div className="mt-6 pt-[10px] pb-[10px] pr-[48px] pl-[48px] border border-[#15512770]">
-        <p className="text-[#050404] font-medium text-[20px] md:text-sm font-poppins">{comment}</p>
+        <p className="text-[#050404] font-medium text-[20px] md:text-sm font-poppins">
+          {comment}
+        </p>
       </div>
     </div>
   );

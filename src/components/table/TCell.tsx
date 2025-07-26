@@ -1,4 +1,4 @@
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import { ReactNode } from "react";
 
 const TCell = ({

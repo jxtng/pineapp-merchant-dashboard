@@ -1,7 +1,7 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { authAtom } from "@/src/store/authAtoms";
-import { notify } from "@/src/utils/function";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
+import { authAtom } from "@/store/authAtoms";
+import { notify } from "@/lib/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import SettingsLayout from "@/src/components/layouts/settingsLayout";
+import SettingsLayout from "@/components/layouts/settingsLayout";
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Business from "./business";

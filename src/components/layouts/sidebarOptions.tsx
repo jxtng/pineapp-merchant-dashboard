@@ -1,5 +1,5 @@
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { classNames } from "@/src/utils/function";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
+import { classNames } from "@/lib/utils";
 import { Drawer } from "@mui/material";
 import { useAtom } from "jotai";
 import { ReactNode, useEffect } from "react";

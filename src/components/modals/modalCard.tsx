@@ -1,4 +1,4 @@
-import closeIcon from "@/src/assets/close-circle.svg";
+import closeIcon from "@/assets/close-circle.svg";
 import Image from "next/image";
 import { PrimaryButton } from "../button/button";
 interface ModalCardProps {

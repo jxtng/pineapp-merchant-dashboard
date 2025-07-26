@@ -7,9 +7,9 @@ import { useSetAtom } from "jotai";
 import { FaPen, FaEye, FaMoneyBillWave } from "react-icons/fa";
 import { HiTrash } from "react-icons/hi2";
 
-import { ServiceRequestsLayout } from "@/src/components/layouts/serviceRequestsLayout";
-import Table from "@/src/components/table/Table";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { ServiceRequestsLayout } from "@/components/layouts/serviceRequestsLayout";
+import Table from "@/components/table/Table";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 import ActionDropdown from "../../dropdown/actionDropdown";
 import Empty from "../../Empty";
 import { ServiceCategoryForm } from "./serviceCategoryForm";
@@ -17,11 +17,11 @@ import { NewServiceItemForm } from "./newServiceItemForm";
 import SidebarOptions from "../../layouts/sidebarOptions";
 import useServiceQueries, {
   useServiceRequests,
-} from "@/src/hooks/dashboardQueries/serviceQueries";
-import Spinner from "../../spinner";
+} from "@/hooks/dashboardQueries/serviceQueries";
+import LegacySpinner from "../../spinner";
 import ServiceRequestDetailsModal from "./serviceRequestDetailsModal";
-import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
-import { usePayment } from "@/src/hooks/usePayment";
+import { PaymentConfirmationModal } from "@/components/modals/PaymentConfirmationModal";
+import { usePayment } from "@/hooks/usePayment";
 import toast from "react-hot-toast";
 
 function ServiceRequests() {
@@ -32,17 +32,17 @@ function ServiceRequests() {
   const [selectedService, setSelectedService] = useState<any | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
   const [sidebarContent, setSidebarContent] = useState<React.ReactNode | null>(
-    null
+    null,
   );
   const [sidebarTitle, setSidebarTitle] = useState<string>("");
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [paymentServiceId, setPaymentServiceId] = useState("");
   const [selectedRequestData, setSelectedRequestData] = useState<any | null>(
-    null
+    null,
   );
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [currentView, setCurrentView] = useState<"services" | "requests">(
-    "requests"
+    "requests",
   );
   const [currentPage, setCurrentPage] = useState(1);
   const [limit] = useState(20);
@@ -80,7 +80,7 @@ function ServiceRequests() {
       Object.values(item).some(
         (val) =>
           typeof val === "string" &&
-          val.toLowerCase().includes(searchKeyword.toLowerCase())
+          val.toLowerCase().includes(searchKeyword.toLowerCase()),
       );
 
     return matchesCategory && matchesSearch;
@@ -98,7 +98,7 @@ function ServiceRequests() {
           setSidebarTitle("");
           setOpenSidebar(false);
         }}
-      />
+      />,
     );
     setSidebarTitle("Edit Service Item");
     setOpenSidebar(true);
@@ -113,7 +113,7 @@ function ServiceRequests() {
           setSidebarTitle("");
           setOpenSidebar(false);
         }}
-      />
+      />,
     );
     setSidebarTitle("Add New Service Item");
     setOpenSidebar(true);
@@ -128,7 +128,7 @@ function ServiceRequests() {
           setSidebarTitle("");
           setOpenSidebar(false);
         }}
-      />
+      />,
     );
     setSidebarTitle("Add New Service Category");
     setOpenSidebar(true);
@@ -275,7 +275,7 @@ function ServiceRequests() {
       Header: "Image",
       accessor: "image",
       Cell: (row: any) => (
-        <div className="px-4 py-2 rounded-md bg-white flex justify-center items-center w-fit">
+        <div className="flex w-fit items-center justify-center rounded-md bg-white px-4 py-2">
           <Image
             src={
               row?.services?.[0]?.service?.image || "/images/shopping-bag.png"
@@ -381,7 +381,7 @@ function ServiceRequests() {
         onSetCurrentView={setCurrentView}
       >
         <div className="mb-4 flex flex-col gap-4">
-          <div className="flex justify-between items-center">
+          <div className="flex items-center justify-between">
             <div className="flex gap-4">
               <a
                 href="/dashboard/service-categories"
@@ -407,8 +407,8 @@ function ServiceRequests() {
         </div>
 
         {isLoading ? (
-          <div className="flex justify-center items-center h-64">
-            <Spinner size="size-12" />
+          <div className="flex h-64 items-center justify-center">
+            <LegacySpinner size="size-12" />
           </div>
         ) : filteredData.length > 0 ? (
           <Table

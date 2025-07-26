@@ -1,25 +1,21 @@
-import bell from "@/src/assets/bell.svg";
-import { authAtom } from "@/src/store/authAtoms";
-import {
-  currentPageAtom,
-  routeNameAtom,
-  sidebarAtom,
-} from "@/src/store/uiAtoms";
-import { classNames } from "@/src/utils/function";
+import bell from "@/assets/bell.svg";
+import { authAtom } from "@/store/authAtoms";
+import { currentPageAtom, routeNameAtom, sidebarAtom } from "@/store/uiAtoms";
+import { classNames } from "@/lib/utils";
 import { useAtom, useAtomValue } from "jotai";
 import Image from "next/image";
 import Link from "next/link";
 import { FaAngleLeft } from "react-icons/fa6";
 import { IoIosMenu } from "react-icons/io";
-import { useGetAllNotification } from "@/src/hooks/dashboardQueries/notificationQueries";
-import useUserProfile from "@/src/hooks/dashboardQueries/useSettings";
+import { useGetAllNotification } from "@/hooks/dashboardQueries/notificationQueries";
+import useUserProfile from "@/hooks/dashboardQueries/useSettings";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaRegUser } from "react-icons/fa";
 import { HiUsers } from "react-icons/hi2";
 import { FaChartPie, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { PiGridFourFill } from "react-icons/pi";
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 
 interface Notification {
   id: string;

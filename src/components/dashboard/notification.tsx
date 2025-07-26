@@ -4,14 +4,14 @@ import { isEmpty } from "lodash";
 import { useState, useEffect } from "react";
 import Empty from "../Empty";
 import NotificationLayout from "../layouts/notificationLayout";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 import NotificationCard from "../statCards/notificationCard";
 import { useAtom } from "jotai";
-import { currentPageAtom } from "@/src/store/uiAtoms";
+import { currentPageAtom } from "@/store/uiAtoms";
 import {
   useGetAllNotification,
   useMarkAsRead,
-} from "@/src/hooks/dashboardQueries/notificationQueries";
+} from "@/hooks/dashboardQueries/notificationQueries";
 
 function Notifications() {
   const {
@@ -57,11 +57,11 @@ function Notifications() {
     >
       <div>
         {loading ? (
-          <div className="w-full relative mx-auto mt-10">
-            <Spinner />
+          <div className="relative mx-auto mt-10 w-full">
+            <LegacySpinner />
           </div>
         ) : isEmpty(filteredNotifications) ? (
-          <div className="w-full relative mx-auto mt-10">
+          <div className="relative mx-auto mt-10 w-full">
             <Empty />
           </div>
         ) : (

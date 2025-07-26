@@ -1,10 +1,10 @@
 "use client";
 
-import { StaffRole, StaffRolePermissions } from "@/src/api/types";
-import Modal from "@/src/components/modals/modal";
+import { StaffRole, StaffRolePermissions } from "@/api/types";
+import Modal from "@/components/modals/modal";
 import { useEffect } from "react";
 import PermissionTree from "./PermissionTree";
-import { PrimaryInput } from "@/src/components/inputs/input";
+import { PrimaryInput } from "@/components/inputs/input";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { BiLoaderAlt } from "react-icons/bi";

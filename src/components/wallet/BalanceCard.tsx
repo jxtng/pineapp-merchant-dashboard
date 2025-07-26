@@ -1,7 +1,7 @@
-import { addCommasToNumber, classNames } from '@/src/utils/function';
-import blob from '@/src/assets/walletblob.svg';
-import Image from 'next/image';
-import { ReactNode } from 'react';
+import { addCommasToNumber, classNames } from "@/lib/utils";
+import blob from "@/assets/walletblob.svg";
+import Image from "next/image";
+import { ReactNode } from "react";
 const BalanceCard = ({
   bgColor,
   amount,
@@ -15,7 +15,7 @@ const BalanceCard = ({
     <div
       className={classNames(
         bgColor,
-        'relative min-h-48.5 rounded-[1.25rem] flex'
+        "relative min-h-48.5 rounded-[1.25rem] flex"
       )}
     >
       <div className="absolute h-full">

@@ -1,13 +1,13 @@
-import { PrimaryInput } from "@/src/components/inputs/input";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { PrimaryInput } from "@/components/inputs/input";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
-import Spinner from "../spinner";
-import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservationQueries";
+import LegacySpinner from "../spinner";
+import { useReservationMutations } from "@/hooks/dashboardQueries/reservationQueries";
 import ImageUploader from "../imageUpload/imageUpload";
 import { isEmpty } from "lodash";
-import { reservableSchema } from "@/src/utils/schemas";
+import { reservableSchema } from "@/lib/schemas";
 import { PrimaryButton } from "../button/button";
 
 const EditRoomDetails = ({
@@ -19,16 +19,16 @@ const EditRoomDetails = ({
 }) => {
   const [opensideBar, setOpensideBar] = useAtom(sidebarOptionAtom);
   const [base64Image1, setBase64Image1] = useState<string | null>(
-    data?.image?.[0] || null
+    data?.image?.[0] || null,
   );
   const [base64Image2, setBase64Image2] = useState<string | null>(
-    data?.image?.[1] || null
+    data?.image?.[1] || null,
   );
   const [base64Image3, setBase64Image3] = useState<string | null>(
-    data?.image?.[2] || null
+    data?.image?.[2] || null,
   );
   const [base64Image4, setBase64Image4] = useState<string | null>(
-    data?.image?.[3] || null
+    data?.image?.[3] || null,
   );
 
   const { slotReservableMutation } = useReservationMutations();
@@ -54,10 +54,13 @@ const EditRoomDetails = ({
   // If in edit mode, mark all fields as touched initially
   useEffect(() => {
     if (data) {
-      const touchedFields = Object.keys(formik.values).reduce((acc, field) => {
-        acc[field] = true;
-        return acc;
-      }, {} as Record<string, boolean>);
+      const touchedFields = Object.keys(formik.values).reduce(
+        (acc, field) => {
+          acc[field] = true;
+          return acc;
+        },
+        {} as Record<string, boolean>,
+      );
       formik.setTouched(touchedFields);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -145,7 +148,7 @@ const EditRoomDetails = ({
             />
           )}
         </Field>
-        <div className="pt-6 flex flex-col gap-5">
+        <div className="flex flex-col gap-5 pt-6">
           <Field name="description">
             {({ field, meta }: FieldProps) => (
               <PrimaryInput
@@ -227,7 +230,7 @@ const EditRoomDetails = ({
           </div>
         </div> */}
 
-        <div className="w-full flex gap-4 items-end justify-end">
+        <div className="flex w-full items-end justify-end gap-4">
           <PrimaryButton
             variant="transparent"
             className="w-auto"
@@ -242,7 +245,7 @@ const EditRoomDetails = ({
             disabled={slotReservableMutation.isPending || !isFormValid}
           >
             {slotReservableMutation.isPending ? (
-              <Spinner />
+              <LegacySpinner />
             ) : (
               "Save Room Details"
             )}

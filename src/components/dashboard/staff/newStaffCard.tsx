@@ -1,15 +1,15 @@
-import { StaffQuerries } from "@/src/api/types";
-import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
-import { stIcons } from "@/src/assets/icons";
-import ImageUploader from "@/src/components/imageUpload/imageUpload";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Select from "@/src/components/select/select";
-import Spinner from "@/src/components/spinner";
-import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { findDifferences, formatData } from "@/src/utils/function";
-import { newStaffSchema } from "@/src/utils/schemas";
+import { StaffQuerries } from "@/api/types";
+import uploadImageIcon from "@/assets/dashboardIcons/uploadImageIcon.svg";
+import { stIcons } from "@/assets/icons";
+import ImageUploader from "@/components/imageUpload/imageUpload";
+import { PrimaryInput } from "@/components/inputs/input";
+import Select from "@/components/select/select";
+import LegacySpinner from "@/components/spinner";
+import useStaff from "@/hooks/dashboardQueries/staffQueries";
+import { useDataQueries } from "@/hooks/useDataQueries";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
+import { findDifferences, formatData } from "@/lib/utils";
+import { newStaffSchema } from "@/lib/schemas";
 import {
   Field,
   FieldArray,
@@ -80,7 +80,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
   ];
 
   const handleSubmit = async (
-    values: StaffQuerries["createStaff"]["payload"]
+    values: StaffQuerries["createStaff"]["payload"],
   ) => {
     if (data) {
       const updatePayload = formatData(findDifferences(values, initialValues));
@@ -133,7 +133,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
             if (data?.account?.accountName) {
               formik.setFieldValue(
                 `account_details.account_name`,
-                data.account.accountName
+                data.account.accountName,
               );
             }
           },
@@ -141,7 +141,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
             console.error("API error:", error);
             formik.setFieldError(`account_details.account_name`, error.message);
           },
-        }
+        },
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -159,7 +159,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
       <Form className="flex flex-col gap-5 px-4">
         <div className="flex flex-col gap-5 px-4 pb-8">
           <ImageUploader
-            className="mb-4 w-[239px] rounded-lg h-[273px]"
+            className="mb-4 h-[273px] w-[239px] rounded-lg"
             apiImage={data?.staff?.image ?? ""}
             defaultIcon={uploadImageIcon}
             onBase64Change={handleBase64Change}
@@ -288,7 +288,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 <div className="space-y-5">
                   {formik.values.shifts!.map((shift, index) => (
                     <div key={index} className="grid grid-cols-1 gap-5">
-                      <div className="flex gap-5 items-center">
+                      <div className="flex items-center gap-5">
                         <Field name={`shifts.${index}.day`}>
                           {({ field, meta }: FieldProps) => {
                             return (
@@ -301,7 +301,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                                 onSelect={(val) =>
                                   formik.setFieldValue(
                                     `shifts.${index}.day`,
-                                    val.value
+                                    val.value,
                                   )
                                 }
                                 error={
@@ -337,7 +337,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                         </Field> */}
                       </div>
 
-                      <div className="flex gap-5 items-center">
+                      <div className="flex items-center gap-5">
                         <div className="flex-1">
                           <Field name={`shifts.${index}.start_time`}>
                             {({ field, meta }: FieldProps) => (
@@ -375,7 +375,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                         </div>
                       </div>
 
-                      <div className="flex gap-5 items-center justify-between">
+                      <div className="flex items-center justify-between gap-5">
                         {formik.values.shifts!.length > 1 && (
                           <button
                             type="button"
@@ -397,7 +397,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                                   end_time: "",
                                 })
                               }
-                              className="bg-blue-500 text-primary py-2 px-4 rounded"
+                              className="rounded bg-blue-500 px-4 py-2 text-primary"
                             >
                               Add Another Shift
                             </button>
@@ -441,7 +441,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
             )}
           </Field>
 
-          <div className="flex justify-end items-center gap-4 mt-[20px]">
+          <div className="mt-[20px] flex items-center justify-end gap-4">
             <button
               type="button"
               disabled={createStaff.isPending || updateStaffDetails?.isPending}
@@ -449,7 +449,7 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 setOpensideBar(!opensideBar);
                 formik.resetForm();
               }}
-              className="text-neutral-800 font-medium underline underline-offset-2 hover:no-underline"
+              className="font-medium text-neutral-800 underline underline-offset-2 hover:no-underline"
             >
               <span className="underline">Cancel</span>
             </button>
@@ -461,10 +461,10 @@ const NewStaffCard = ({ data }: { data?: Record<string, any> }) => {
                 updateStaffDetails?.isPending ||
                 (data && isEmpty(findDifferences(formik.values, initialValues)))
               }
-              className="bg-primary w-fit px-12 py-4 rounded-[10px] text-white text-base font-medium hover:bg-primary transition-all duration-300"
+              className="w-fit rounded-[10px] bg-primary px-12 py-4 text-base font-medium text-white transition-all duration-300 hover:bg-primary"
             >
               {createStaff.isPending || updateStaffDetails?.isPending ? (
-                <Spinner />
+                <LegacySpinner />
               ) : data ? (
                 "Update"
               ) : (

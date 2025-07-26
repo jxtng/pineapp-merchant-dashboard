@@ -1,5 +1,5 @@
 import React from "react";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import Image from "next/image";
 import { BsShare } from "react-icons/bs";
 import { FaUser } from "react-icons/fa6";

@@ -1,14 +1,14 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 import { useRouter, usePathname } from "next/navigation";
 import { ReactNode, useEffect, useRef } from "react";
-import { authAtom } from "@/src/store/authAtoms";
+import { authAtom } from "@/store/authAtoms";
 import { useAtomValue } from "jotai";
 import toast from "react-hot-toast";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
-import DashBoardLayout from "@/src/components/layouts/DashBoardLayout";
-import { notify } from "@/src/utils/function";
+import NotPermittedPage from "@/components/NotPermittedPage";
+import DashBoardLayout from "@/components/layouts/DashBoardLayout";
+import { notify } from "@/lib/utils";
 
 export default function UnifiedDashboardLayout({
   children,

@@ -1,4 +1,4 @@
-const Spinner = ({
+const LegacySpinner = ({
   size,
   color,
   containerClass,
@@ -9,7 +9,7 @@ const Spinner = ({
 }) => {
   return (
     <div
-      className={`w-full items-center justify-center flex ${
+      className={`flex w-full items-center justify-center ${
         containerClass || ""
       }`}
     >
@@ -17,7 +17,7 @@ const Spinner = ({
         <svg
           aria-hidden="true"
           className={`${
-            size ?? "w-8 h-8"
+            size ?? "h-8 w-8"
           } animate-spin dark:text-primary-light ${color ?? "text-primary"}`}
           viewBox="0 0 100 101"
           fill="none"
@@ -38,4 +38,4 @@ const Spinner = ({
   );
 };
 
-export default Spinner;
+export default LegacySpinner;

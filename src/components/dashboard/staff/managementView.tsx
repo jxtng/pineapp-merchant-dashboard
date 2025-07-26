@@ -1,6 +1,6 @@
-import Table from "@/src/components/table/Table";
-import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
-import { formatTo12Hour } from "@/src/utils/function";
+import Table from "@/components/table/Table";
+import useStaff from "@/hooks/dashboardQueries/staffQueries";
+import { formatTo12Hour } from "@/lib/utils";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { IoMdEye } from "react-icons/io";

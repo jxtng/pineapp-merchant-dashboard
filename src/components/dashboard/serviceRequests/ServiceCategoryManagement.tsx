@@ -7,17 +7,17 @@ import { FaPen } from "react-icons/fa";
 import { HiTrash } from "react-icons/hi2";
 import { FaPlus, FaChevronRight } from "react-icons/fa6";
 
-import { ServiceCategoryType, ServiceOption } from "@/src/api/types";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { ServiceCategoryType, ServiceOption } from "@/api/types";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 import { ServiceCategoryForm } from "./serviceCategoryForm";
 import SidebarOptions from "../../layouts/sidebarOptions";
 import Empty from "../../Empty";
 import { PrimaryButton } from "../../button/button";
 import { ServiceOptionForm } from "./serviceOptionForm";
-import useServiceQueries from "@/src/hooks/dashboardQueries/serviceQueries";
-import Spinner from "../../spinner";
-import { notify } from "@/src/utils/function";
-import Modal from "@/src/components/modals/modal";
+import useServiceQueries from "@/hooks/dashboardQueries/serviceQueries";
+import LegacySpinner from "../../spinner";
+import { notify } from "@/lib/utils";
+import Modal from "@/components/modals/modal";
 
 function ServiceCategoryManagement() {
   // State management
@@ -25,10 +25,10 @@ function ServiceCategoryManagement() {
   const [selectedCategory, setSelectedCategory] =
     useState<ServiceCategoryType | null>(null);
   const [selectedOption, setSelectedOption] = useState<ServiceOption | null>(
-    null
+    null,
   );
   const [sidebarContent, setSidebarContent] = useState<React.ReactNode | null>(
-    null
+    null,
   );
   const [sidebarTitle, setSidebarTitle] = useState<string>("");
   const [confirmDelete, setConfirmDelete] = useState<{
@@ -69,7 +69,7 @@ function ServiceCategoryManagement() {
           setSidebarTitle("");
           setOpenSidebar(false);
         }}
-      />
+      />,
     );
     setSidebarTitle("Add New Service Category");
     setOpenSidebar(true);
@@ -87,7 +87,7 @@ function ServiceCategoryManagement() {
           setSidebarTitle("");
           setOpenSidebar(false);
         }}
-      />
+      />,
     );
     setSidebarTitle("Edit Service Category");
     setOpenSidebar(true);
@@ -104,7 +104,7 @@ function ServiceCategoryManagement() {
           setSidebarTitle("");
           setOpenSidebar(false);
         }}
-      />
+      />,
     );
     setSidebarTitle(`Add Option to ${category.name}`);
     setOpenSidebar(true);
@@ -113,7 +113,7 @@ function ServiceCategoryManagement() {
   // Handle editing an option
   const handleEditOption = (
     option: ServiceOption,
-    category: ServiceCategoryType
+    category: ServiceCategoryType,
   ) => {
     setSelectedOption(option);
     setSidebarContent(
@@ -127,7 +127,7 @@ function ServiceCategoryManagement() {
           setSidebarTitle("");
           setOpenSidebar(false);
         }}
-      />
+      />,
     );
     setSidebarTitle(`Edit ${option.name}`);
     setOpenSidebar(true);
@@ -162,8 +162,8 @@ function ServiceCategoryManagement() {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center h-64">
-        <Spinner />
+      <div className="flex h-64 items-center justify-center">
+        <LegacySpinner />
       </div>
     );
   }
@@ -178,7 +178,7 @@ function ServiceCategoryManagement() {
 
   return (
     <div className="p-4">
-      <div className="flex justify-between items-center mb-6">
+      <div className="mb-6 flex items-center justify-between">
         <h2 className="text-2xl font-bold text-gray-800">Service Categories</h2>
         <PrimaryButton size="sm" className="w-fit" onClick={handleAddCategory}>
           <div className="flex items-center gap-2">
@@ -198,14 +198,14 @@ function ServiceCategoryManagement() {
           categories.map((category: ServiceCategoryType) => (
             <div
               key={category._id}
-              className="border border-gray-200 rounded-lg overflow-hidden"
+              className="overflow-hidden rounded-lg border border-gray-200"
             >
               <div
-                className="bg-white p-4 flex justify-between items-center cursor-pointer"
+                className="flex cursor-pointer items-center justify-between bg-white p-4"
                 onClick={() => toggleCategory(category._id)}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-md bg-gray-100 flex justify-center items-center overflow-hidden">
+                  <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-md bg-gray-100">
                     <Image
                       src={category.icon || "/images/shopping-bag.png"}
                       width={28}
@@ -218,7 +218,7 @@ function ServiceCategoryManagement() {
                     />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">{category.name}</h3>
+                    <h3 className="text-lg font-bold">{category.name}</h3>
                     <p className="text-sm text-gray-600">
                       {category.description}
                     </p>
@@ -232,7 +232,7 @@ function ServiceCategoryManagement() {
                         e.stopPropagation();
                         handleEditCategory(category);
                       }}
-                      className="p-2 text-blue-600 hover:bg-blue-50 rounded-full"
+                      className="rounded-full p-2 text-blue-600 hover:bg-blue-50"
                       title="Edit Category"
                     >
                       <FaPen size={14} />
@@ -247,7 +247,7 @@ function ServiceCategoryManagement() {
                           type: "category",
                         });
                       }}
-                      className="p-2 text-red-500 hover:bg-red-50 rounded-full"
+                      className="rounded-full p-2 text-red-500 hover:bg-red-50"
                       title="Delete Category"
                     >
                       <HiTrash size={16} />
@@ -264,14 +264,14 @@ function ServiceCategoryManagement() {
 
               {/* Service Options List */}
               {expandedCategory === category._id && (
-                <div className="bg-gray-50 border-t border-gray-200">
-                  <div className="p-4 flex justify-between items-center">
-                    <h4 className="font-medium text-sm text-gray-600">
+                <div className="border-t border-gray-200 bg-gray-50">
+                  <div className="flex items-center justify-between p-4">
+                    <h4 className="text-sm font-medium text-gray-600">
                       Service Options
                     </h4>
                     <button
                       onClick={() => handleAddOption(category)}
-                      className="p-2 text-primary hover:bg-green-50 rounded flex items-center gap-1 text-sm"
+                      className="flex items-center gap-1 rounded p-2 text-sm text-primary hover:bg-green-50"
                     >
                       <FaPlus size={12} />
                       <span>Add Option</span>
@@ -283,7 +283,7 @@ function ServiceCategoryManagement() {
                       {category.options.map((option) => (
                         <div
                           key={option._id}
-                          className="p-4 flex justify-between items-center hover:bg-gray-100"
+                          className="flex items-center justify-between p-4 hover:bg-gray-100"
                         >
                           <div>
                             <p className="font-medium">{option.name}</p>
@@ -294,7 +294,7 @@ function ServiceCategoryManagement() {
                           <div className="flex space-x-2">
                             <button
                               onClick={() => handleEditOption(option, category)}
-                              className="p-2 text-blue-600 hover:bg-blue-50 rounded-full"
+                              className="rounded-full p-2 text-blue-600 hover:bg-blue-50"
                               title="Edit Option"
                             >
                               <FaPen size={14} />
@@ -309,7 +309,7 @@ function ServiceCategoryManagement() {
                                   categoryId: category._id,
                                 });
                               }}
-                              className="p-2 text-red-500 hover:bg-red-50 rounded-full"
+                              className="rounded-full p-2 text-red-500 hover:bg-red-50"
                               title="Delete Option"
                             >
                               <HiTrash size={16} />
@@ -351,7 +351,7 @@ function ServiceCategoryManagement() {
         onClose={() => setConfirmDelete(null)}
       >
         <div className="p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">
+          <h3 className="mb-4 text-lg font-medium text-gray-900">
             Confirm Delete
           </h3>
           <p className="mb-5">
@@ -378,7 +378,7 @@ function ServiceCategoryManagement() {
                   ) {
                     handleDeleteOption(
                       confirmDelete.categoryId,
-                      confirmDelete.id
+                      confirmDelete.id,
                     );
                   }
                 }

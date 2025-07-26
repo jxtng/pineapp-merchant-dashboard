@@ -1,13 +1,13 @@
 // @ts-nocheck
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Select from "@/src/components/select/select";
-import useAuthQueries from "@/src/hooks/auth/useAuthQueries";
+import { PrimaryInput } from "@/components/inputs/input";
+import Select from "@/components/select/select";
+import useAuthQueries from "@/hooks/auth/useAuthQueries";
 import { useFormikContext } from "formik";
 import { useEffect, useState } from "react";
 import { FaInfoCircle } from "react-icons/fa";
 import statesAndLgas from "../../../public/data/area.json";
 import PhoneNumberInput from "../inputs/PhoneNumberInput";
-import { NewMerchant } from "@/src/schemas/merchant.schema";
+import { NewMerchant } from "@/schemas/merchant.schema";
 
 type Props = { merchantCategoryOptions: { label: string; value: string }[] };
 

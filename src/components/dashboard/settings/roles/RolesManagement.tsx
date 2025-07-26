@@ -1,16 +1,16 @@
 "use client";
 
-import useStaffRoleQueries from "@/src/hooks/dashboardQueries/staffRoleQueries";
-import { useConfetti } from "@/src/hooks/useConfetti";
+import useStaffRoleQueries from "@/hooks/dashboardQueries/staffRoleQueries";
+import { useConfetti } from "@/hooks/useConfetti";
 import { useState } from "react";
-import { StaffRole } from "@/src/api/types";
-import EmptyState from "@/src/components/EmptyState";
+import { StaffRole } from "@/api/types";
+import EmptyState from "@/components/EmptyState";
 import RolesList from "./RolesList";
 import RoleModal from "./RoleModal";
-import DeleteConfirmationModal from "@/src/components/modals/DeleteConfirmationModal";
+import DeleteConfirmationModal from "@/components/modals/DeleteConfirmationModal";
 import { BiPlus } from "react-icons/bi";
-import Modal from "@/src/components/modals/modal";
-import { stIcons } from "@/src/assets/icons";
+import Modal from "@/components/modals/modal";
+import { stIcons } from "@/assets/icons";
 
 export default function RolesManagement() {
   const { getAllRoles, createRole, updateRole, deleteRole } =

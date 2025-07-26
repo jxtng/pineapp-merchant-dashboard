@@ -1,13 +1,13 @@
 import { FC } from "react";
 import { MdOutlineReceipt } from "react-icons/md";
-import { formatIsoDate } from "@/src/utils/function";
-import { PrimaryButton } from "@/src/components/button/button";
-import ActionsStatusModal from "@/src/components/modals/ActionStatusModal";
+import { formatIsoDate } from "@/lib/utils";
+import { PrimaryButton } from "@/components/button/button";
+import ActionsStatusModal from "@/components/modals/ActionStatusModal";
 import {
   mapToDisplayStatus,
   getDisplayStatusColor,
   getDisplayStatusLabel,
-} from "@/src/utils/orderStatusMapper";
+} from "@/lib/orderStatusMapper";
 
 interface Order {
   _id: string;

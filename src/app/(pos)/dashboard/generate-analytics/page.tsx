@@ -1,10 +1,10 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import GenerateAnalytics from "@/src/components/dashboard/generativeAI/generateAnalytics";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
+import GenerateAnalytics from "@/components/dashboard/generativeAI/generateAnalytics";
+import NotPermittedPage from "@/components/NotPermittedPage";
 
 export default function GenerateAnalyticsPage() {
   const router = useRouter();

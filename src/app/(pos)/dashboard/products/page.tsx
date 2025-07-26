@@ -1,21 +1,21 @@
 "use client";
 
-import { usePermissions } from "@/src/hooks/dashboardQueries/usePermissions";
+import { usePermissions } from "@/hooks/dashboardQueries/usePermissions";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react"; // Added useMemo
-import { MenuLayout } from "@/src/components/layouts/menuLayout";
-import DeleteModal from "@/src/components/modals/DeleteModal";
-import Table from "@/src/components/table/Table";
+import { MenuLayout } from "@/components/layouts/menuLayout";
+import DeleteModal from "@/components/modals/DeleteModal";
+import Table from "@/components/table/Table";
 import useProductMutations, {
   useProducts,
-} from "@/src/hooks/dashboardQueries/productQueries";
+} from "@/hooks/dashboardQueries/productQueries";
 import Image from "next/image";
 import { useState } from "react";
 import { FaPen, FaTrash } from "react-icons/fa";
-import { SidebarDrawer } from "@/src/components/layouts/sidebarDrawer";
-import { ProductForm } from "@/src/components/updateCards.tsx/ProductForm";
-import { ProductQueryParams } from "@/src/schemas/product.schema";
-import useDebounce from "@/src/hooks/useDebounce";
+import { SidebarDrawer } from "@/components/layouts/sidebarDrawer";
+import { ProductForm } from "@/components/updateCards.tsx/ProductForm";
+import { ProductQueryParams } from "@/schemas/product.schema";
+import useDebounce from "@/hooks/useDebounce";
 
 export default function UnifiedProductsPage() {
   const { currentUserPermissions } = usePermissions();

@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { PrimaryButton } from "../button/button";
 import { TbAlertTriangle } from "react-icons/tb";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 
 interface DeleteConfirmationModalProps {
   isOpen?: boolean;
@@ -45,7 +45,7 @@ export default function DeleteConfirmationModal({
     <Fragment>
       <Dialog open={isOpen} onClose={setIsOpen}>
         <DialogContent className="flex gap-2">
-          <TbAlertTriangle className="size-12 p-2 text-red-500 shrink-0 rounded-full bg-red-100" />
+          <TbAlertTriangle className="size-12 shrink-0 rounded-full bg-red-100 p-2 text-red-500" />
           <div>
             <DialogTitle className="p-0">{title}</DialogTitle>
             <DialogContentText>{description}</DialogContentText>
@@ -77,7 +77,7 @@ export default function DeleteConfirmationModal({
             disabled={isLoading}
           >
             {isLoading ? (
-              <Spinner size="size-4" color="text-red-500" />
+              <LegacySpinner size="size-4" color="text-red-500" />
             ) : (
               "Delete"
             )}

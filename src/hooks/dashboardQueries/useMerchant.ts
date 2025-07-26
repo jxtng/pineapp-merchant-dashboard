@@ -1,5 +1,5 @@
-import api from "@/src/api/axios";
-import { authAtom } from "@/src/store/authAtoms";
+import api from "@/api/axios";
+import { authAtom } from "@/store/authAtoms";
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 

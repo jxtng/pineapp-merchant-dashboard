@@ -1,5 +1,5 @@
-import { stIcons } from "@/src/assets/icons";
-import { classNames } from "@/src/utils/function";
+import { stIcons } from "@/assets/icons";
+import { classNames } from "@/lib/utils";
 import React from "react";
 
 interface RatingProp {

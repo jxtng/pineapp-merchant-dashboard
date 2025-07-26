@@ -12,15 +12,15 @@ import {
 import { FaEdit } from "react-icons/fa";
 import { PrimaryInput } from "../../inputs/input";
 import DeleteConfirmationModal from "../../modals/DeleteConfirmationModal";
-import { BulkProductsUploadInput } from "@/src/schemas/product.schema";
+import { BulkProductsUploadInput } from "@/schemas/product.schema";
 import { PrimaryButton } from "../../button/button";
 import { Fragment, useState } from "react";
-import { stringToProperty } from "@/src/utils/function";
+import { stringToProperty } from "@/lib/utils";
 import { FaPlus, FaTrash, FaTriangleExclamation } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import { UseFieldArrayReturn } from "react-hook-form";
 import { RxArrowRight } from "react-icons/rx";
-import { getProductDefaultValues } from "@/src/schemas/product.schema";
+import { getProductDefaultValues } from "@/schemas/product.schema";
 
 const getColumnDefaultValue = (field: string) => {
   const defaultValues = {

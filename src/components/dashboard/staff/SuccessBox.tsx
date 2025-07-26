@@ -1,5 +1,5 @@
-import { stIcons } from "@/src/assets/icons";
-import confetti from "@/src/assets/confetti.svg";
+import { stIcons } from "@/assets/icons";
+import confetti from "@/assets/confetti.svg";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 

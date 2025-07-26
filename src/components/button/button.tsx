@@ -1,5 +1,5 @@
-import { classNames } from "@/src/utils/function";
-import Spinner from "../spinner";
+import { classNames } from "@/lib/utils";
+import LegacySpinner from "../spinner";
 
 interface ButtonProps extends React.ComponentProps<"button"> {
   variant?:
@@ -36,13 +36,13 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
       type={props.type ?? "button"}
       className={classNames(
         variant === "green"
-          ? "bg-primary text-white not-disabled:hover:bg-primary-light border-none"
+          ? "border-none bg-primary text-white not-disabled:hover:bg-primary-light"
           : variant === "light-green"
-            ? "bg-primary-light text-white not-disabled:hover:bg-primary border-none"
+            ? "border-none bg-primary-light text-white not-disabled:hover:bg-primary"
             : variant === "mid-green"
-              ? "bg-primary text-white not-disabled:hover:bg-primary border-none"
+              ? "border-none bg-primary text-white not-disabled:hover:bg-primary"
               : variant === "transparent"
-                ? "bg-transparent text-primary-light border border-primary-light not-disabled:hover:bg-primary not-disabled:hover:text-white"
+                ? "border border-primary-light bg-transparent text-primary-light not-disabled:hover:bg-primary not-disabled:hover:text-white"
                 : variant === "violet"
                   ? "border border-primary bg-white text-[#712258]"
                   : variant === "red"
@@ -52,23 +52,23 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
                       : variant === "orange"
                         ? "bg-[#F47A36] not-disabled:hover:bg-[#904c27]"
                         : variant === "fill-red"
-                          ? "bg-red-500 text-white not-disabled:hover:bg-red-700 border-none"
-                          : "bg-primary-light text-white not-disabled:hover:bg-primary border-none",
-        "disabled:opacity-70 disabled:cursor-not-allowed",
-        "font-medium whitespace-nowrap rounded-lg flex  items-center justify-center gap-2 text-center cursor-pointer transition-all",
+                          ? "border-none bg-red-500 text-white not-disabled:hover:bg-red-700"
+                          : "border-none bg-primary-light text-white not-disabled:hover:bg-primary",
+        "disabled:cursor-not-allowed disabled:opacity-70",
+        "flex cursor-pointer items-center justify-center gap-2 rounded-lg text-center font-medium whitespace-nowrap transition-all",
 
         // sizes
         "px-4 py-2.5 text-sm md:text-base lg:text-lg",
-        size === "sm" && "text-sm px-2 py-1.5 md:text-sm lg:text-sm",
+        size === "sm" && "px-2 py-1.5 text-sm md:text-sm lg:text-sm",
         size === "lg" && "px-6 py-3",
-        className
+        className,
       )}
       disabled={disabled || isLoading}
       {...props}
     >
       {isLoading ? (
         <>
-          <Spinner
+          <LegacySpinner
             size={
               size === "sm" ? "size-4" : size === "lg" ? "size-8" : "size-6"
             }
@@ -92,8 +92,8 @@ export const AddButton: React.FC<ButtonProps> = ({
     <button
       type="button"
       className={classNames(
-        "rounded-md mb-2 flex-col flex items-end justify-end text-primary border-b-primary border-b hover:bg-primary-light/20 shadow-sm p-3 transition-colors duration-300",
-        className
+        "mb-2 flex flex-col items-end justify-end rounded-md border-b border-b-primary p-3 text-primary shadow-sm transition-colors duration-300 hover:bg-primary-light/20",
+        className,
       )}
       onClick={onClick}
       disabled={disabled}
@@ -146,9 +146,9 @@ export const PlainButton = ({
     <button
       className={` ${
         active
-          ? "bg-primary-light hover:bg-primary text-white px-[40px] "
-          : "bg-transparent text-text-neutral-800 px-[10px]"
-      }  border-none font-medium lg:h-14 h-12 text-sm md:text-base lg:text-lg rounded-[8px] flex  items-center  justify-center flex-col text-center`}
+          ? "bg-primary-light px-[40px] text-white hover:bg-primary"
+          : "text-text-neutral-800 bg-transparent px-[10px]"
+      } flex h-12 flex-col items-center justify-center rounded-[8px] border-none text-center text-sm font-medium md:text-base lg:h-14 lg:text-lg`}
       onClick={onClick}
       disabled={disabled}
     >

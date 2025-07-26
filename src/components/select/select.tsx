@@ -1,7 +1,7 @@
 "use client";
-import filterIcon from "@/src/assets/dashboardIcons/filter.svg";
-import { useOnClickOutside } from "@/src/hooks/useClickoutside";
-import { classNames } from "@/src/utils/function";
+import filterIcon from "@/assets/dashboardIcons/filter.svg";
+import { useOnClickOutside } from "@/hooks/useClickoutside";
+import { classNames } from "@/lib/utils";
 import Image from "next/image";
 import {
   Dispatch,
@@ -12,7 +12,7 @@ import {
   useState,
 } from "react";
 import { RxCaretDown } from "react-icons/rx";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 
 interface OptionBase {
   label: React.ReactNode;
@@ -82,9 +82,9 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
   const [_selectedOptions, _setSelectedOptions] = useState<TOption[]>(() =>
     options.filter((option) =>
       (Array.isArray(defaultValue) ? defaultValue : [defaultValue]).includes(
-        option.value
-      )
-    )
+        option.value,
+      ),
+    ),
   );
 
   // To prevent the dropdown content from moving off the screen
@@ -92,7 +92,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
     function adjustDropdownBoundary() {
       const dropdownElement = dropdownRef.current;
       const triggerElement = divRef.current?.querySelector<HTMLButtonElement>(
-        "button[data-select-trigger]"
+        "button[data-select-trigger]",
       );
       if (!dropdownElement || !showOptions || !triggerElement) return;
 
@@ -131,7 +131,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
         dropdownElement.style.top = `${triggerHeight + 5}px`;
       }
     },
-    [showOptions]
+    [showOptions],
   );
 
   const controlledOptions = useMemo(
@@ -140,9 +140,9 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
         (Array.isArray(controlledValue)
           ? controlledValue
           : [controlledValue]
-        ).includes(option.value)
+        ).includes(option.value),
       ),
-    [controlledValue, options]
+    [controlledValue, options],
   );
 
   // Supporting controlled values
@@ -170,7 +170,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
   // Option actions
   const handleDeselectOption = (deselectedOption: TOption) => {
     const newSelectedOptions = selectedOptions.filter(
-      (option) => option.value !== deselectedOption.value
+      (option) => option.value !== deselectedOption.value,
     );
     setSelectedOptions(newSelectedOptions);
   };
@@ -180,7 +180,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
     if (isMulti === false) {
       // This deselectes an option if already selected else it selects the option if NOT already selected
       const newSelectedOptions = selectedOptions.filter(
-        (option) => option.value !== selectedOption.value
+        (option) => option.value !== selectedOption.value,
       );
       const wasOptionRemoved =
         newSelectedOptions.length !== selectedOptions.length;
@@ -220,8 +220,10 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
       {label && (
         <small
           className={classNames(
-            "font-medium text-base whitespace-nowrap",
-            labelVariant === "coloured" ? "text-green" : "text-text-neutral-800"
+            "text-base font-medium whitespace-nowrap",
+            labelVariant === "coloured"
+              ? "text-green"
+              : "text-text-neutral-800",
           )}
         >
           {label} {props.required && <sup className="text-[#DD2E44]">*</sup>}
@@ -230,16 +232,16 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
       {/* Select button */}
       <button
         className={classNames(
-          "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light py-2.5 disabled:cursor-not-allowed disabled:opacity-50",
+          "relative flex w-full items-center gap-2 rounded-[10px] border px-4 py-2.5 font-light outline-none disabled:cursor-not-allowed disabled:opacity-50",
           variant === "coloured"
-            ? "bg-primary/5 border-primary"
+            ? "border-primary bg-primary/5"
             : "border-gray-400",
           selectedOptions.length > 0
             ? "text-neutral-800"
             : variant === "coloured"
               ? "text-primary"
               : "text-gray-400",
-          buttonClasses
+          buttonClasses,
         )}
         onClick={handleClick}
         type="button"
@@ -264,9 +266,9 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
 
         <RxCaretDown
           className={classNames(
-            "text-xl transition-transform transform ml-auto",
+            "ml-auto transform text-xl transition-transform",
             variant === "coloured" ? "text-primary" : "text-gray-400",
-            showOptions ? "rotate-180" : ""
+            showOptions ? "rotate-180" : "",
           )}
         />
       </button>
@@ -277,7 +279,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
           {selectedOptions.map((option, index) => (
             <div
               key={index}
-              className="flex items-center gap-1 px-2 py-1 rounded-md bg-primary/10 text-neutral-800"
+              className="flex items-center gap-1 rounded-md bg-primary/10 px-2 py-1 text-neutral-800"
             >
               <span>{option.label || option.value}</span>
               <button
@@ -300,7 +302,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
       {/* Options dropdown */}
       {showOptions && (
         <div
-          className="absolute mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray-400/20 no-scrollbar"
+          className="absolute z-50 mt-1 no-scrollbar max-h-80 w-full overflow-auto rounded-lg border border-gray-400/20 bg-white shadow-lg"
           data-select-content
           ref={dropdownRef}
         >
@@ -312,7 +314,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
               placeholder={searchPlaceholder ?? "Search list"}
-              className="py-2 px-2.5 border rounded-md w-[95%] block mx-auto border-gray-400 my-2 outline-none focus:border-neutral-800"
+              className="mx-auto my-2 block w-[95%] rounded-md border border-gray-400 px-2.5 py-2 outline-none focus:border-neutral-800"
             />
           )}
 
@@ -323,14 +325,14 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
               onChange={(e) => setApiSearchTerm?.(e.target.value)}
               name="searchterm"
               placeholder={`Type to at least 3 letter to search list`}
-              className="py-2 px-2.5 border rounded w-[90%] block mx-auto border-gray-400 my-2"
+              className="mx-auto my-2 block w-[90%] rounded border border-gray-400 px-2.5 py-2"
             />
           )}
 
           {/* Options list */}
           <div className="max-h-60 overflow-y-auto">
             {isLoading ? (
-              <Spinner />
+              <LegacySpinner />
             ) : filteredOptions.length === 0 ? (
               <div className="px-4 py-2.5 text-gray-500">
                 No options available
@@ -339,7 +341,7 @@ const Select = <TOption extends OptionBase, IsMulti extends boolean = false>({
               filteredOptions.map((option, index) => (
                 <div
                   key={index}
-                  className="px-4 py-2.5 cursor-pointer capitalize text-base last:border-0 text-neutral-800/80 border-b border-gray-400/20 hover:bg-gray-400/30 transition-colors truncate"
+                  className="cursor-pointer truncate border-b border-gray-400/20 px-4 py-2.5 text-base text-neutral-800/80 capitalize transition-colors last:border-0 hover:bg-gray-400/30"
                   onClick={() => handleSelectOption(option)}
                 >
                   {option.render ? option.render(option) : option.label}

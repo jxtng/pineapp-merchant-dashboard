@@ -1,8 +1,8 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { AiAnalyticsQueryTypes } from "@/src/api/types"; // Import AiAnalyticsQueryTypes
-import { authAtom } from "@/src/store/authAtoms";
-import { notify } from "@/src/utils/function";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
+import { AiAnalyticsQueryTypes } from "@/api/types"; // Import AiAnalyticsQueryTypes
+import { authAtom } from "@/store/authAtoms";
+import { notify } from "@/lib/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 import React from "react";
@@ -19,7 +19,7 @@ function useAiAnalyticsQueries() {
         const response = await api.get(
           APIEndpoints.analytics.GET_AI_ANALYTICS(analysis_id)
         );
-        
+
         return response.data;
       }
       return null;

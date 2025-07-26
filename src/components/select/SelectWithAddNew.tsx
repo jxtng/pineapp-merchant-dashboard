@@ -1,10 +1,10 @@
 "use client";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import { useRef, useState, useMemo } from "react";
 import { RxCaretDown } from "react-icons/rx";
-import { useOnClickOutside } from "@/src/hooks/useClickoutside";
+import { useOnClickOutside } from "@/hooks/useClickoutside";
 import { FaPlus } from "react-icons/fa";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 
 interface OptionBase {
   label: string;
@@ -58,7 +58,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
   // handle controlled and uncontrolled inputs
   const controlledOptions = useMemo(
     () => options.find((option) => option.value === controlledValue),
-    [controlledValue, options]
+    [controlledValue, options],
   );
   const selected = controlledOptions ?? _selectedOption;
   const setSelected = (option: TOption) => {
@@ -102,7 +102,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
 
   const filteredOptions = searchTerm
     ? options.filter((option) =>
-        option.label?.toLowerCase().includes(searchTerm.toLowerCase())
+        option.label?.toLowerCase().includes(searchTerm.toLowerCase()),
       )
     : options;
 
@@ -112,8 +112,8 @@ const SelectWithAddNew = <TOption extends OptionBase>({
       {label && (
         <small
           className={classNames(
-            "font-medium text-base whitespace-nowrap",
-            labelVariant === "coloured" ? "text-primary" : "text-neutral-800"
+            "text-base font-medium whitespace-nowrap",
+            labelVariant === "coloured" ? "text-primary" : "text-neutral-800",
           )}
         >
           {label} {required && <sup className="text-[#DD2E44]">*</sup>}
@@ -122,9 +122,9 @@ const SelectWithAddNew = <TOption extends OptionBase>({
       {/* Select button */}
       <button
         className={classNames(
-          "relative border rounded-[10px] w-full outline-none px-4 flex items-center gap-2 font-light py-2.5",
+          "relative flex w-full items-center gap-2 rounded-[10px] border px-4 py-2.5 font-light outline-none",
           variant === "coloured"
-            ? "bg-primary/5 border-primary"
+            ? "border-primary bg-primary/5"
             : "border-gray-400",
           selected
             ? "text-neutral-800"
@@ -132,7 +132,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
               ? "text-primary"
               : "text-gray-400",
           isCreating ? "bg-gray-50" : "",
-          buttonClasses
+          buttonClasses,
         )}
         onClick={handleClick}
         type="button"
@@ -141,16 +141,17 @@ const SelectWithAddNew = <TOption extends OptionBase>({
       >
         {isCreating ? (
           <span className="flex items-center text-gray-500">
-            <Spinner size="w-4 h-4" containerClass="w-auto mr-2" /> Creating...
+            <LegacySpinner size="w-4 h-4" containerClass="w-auto mr-2" />{" "}
+            Creating...
           </span>
         ) : (
           <span>{selected?.label || placeholder || `Select ${name}`}</span>
         )}
         <RxCaretDown
           className={classNames(
-            "text-xl transition-transform transform ml-auto",
+            "ml-auto transform text-xl transition-transform",
             variant === "coloured" ? "text-primary" : "text-gray-400",
-            showOptions ? "rotate-180" : ""
+            showOptions ? "rotate-180" : "",
           )}
         />
       </button>
@@ -158,11 +159,11 @@ const SelectWithAddNew = <TOption extends OptionBase>({
       {/* Options dropdown */}
       {showOptions && (
         <div
-          className="absolute top-full right-0 mt-1 w-full bg-white rounded-lg shadow-lg z-50 overflow-auto max-h-80 border border-gray-400/20 no-scrollbar animate-in fade-in"
+          className="absolute top-full right-0 z-50 mt-1 no-scrollbar max-h-80 w-full animate-in overflow-auto rounded-lg border border-gray-400/20 bg-white shadow-lg fade-in"
           ref={dropdownRef}
         >
           {/* Search input */}
-          <div className="p-2 border-b border-gray-400/20">
+          <div className="border-b border-gray-400/20 p-2">
             <input
               ref={inputRef}
               type="text"
@@ -170,14 +171,14 @@ const SelectWithAddNew = <TOption extends OptionBase>({
               onChange={(e) => setSearchTerm(e.target.value)}
               name="searchterm"
               placeholder="Add new or search subcategory..."
-              className="py-2 px-2.5 border rounded-md w-full block border-gray-400 outline-none focus:border-neutral-800"
+              className="block w-full rounded-md border border-gray-400 px-2.5 py-2 outline-none focus:border-neutral-800"
             />
           </div>
           {/* Options list */}{" "}
           <div className="max-h-60 overflow-y-auto">
             {isLoading ? (
-              <div className="p-4 flex flex-col items-center justify-center space-y-2">
-                <Spinner size="w-6 h-6" containerClass="h-auto" />
+              <div className="flex flex-col items-center justify-center space-y-2 p-4">
+                <LegacySpinner size="w-6 h-6" containerClass="h-auto" />
                 <p className="text-sm text-gray-500">
                   Loading subcategories...
                 </p>
@@ -192,11 +193,11 @@ const SelectWithAddNew = <TOption extends OptionBase>({
                     type="button"
                     onClick={handleAddNewClick}
                     disabled={isCreating}
-                    className="w-full flex items-center px-4 py-3 text-left border-t border-gray-400/20 hover:bg-primary/10 transition-colors"
+                    className="flex w-full items-center border-t border-gray-400/20 px-4 py-3 text-left transition-colors hover:bg-primary/10"
                   >
                     {isCreating ? (
                       <div className="mr-2 flex items-center justify-center">
-                        <Spinner size="w-4 h-4" color="text-primary" />
+                        <LegacySpinner size="w-4 h-4" color="text-primary" />
                       </div>
                     ) : (
                       <FaPlus className="mr-2 text-primary" />
@@ -213,7 +214,7 @@ const SelectWithAddNew = <TOption extends OptionBase>({
                 {filteredOptions?.map((option, index) => (
                   <div
                     key={index}
-                    className="px-4 py-2.5 capitalize cursor-pointer text-base last:border-0 text-neutral-800/80 border-b border-gray-400/20 hover:bg-gray-400/30 transition-colors truncate"
+                    className="cursor-pointer truncate border-b border-gray-400/20 px-4 py-2.5 text-base text-neutral-800/80 capitalize transition-colors last:border-0 hover:bg-gray-400/30"
                     onClick={() => handleOptionClick(option)}
                   >
                     {option?.render ? option.render(option) : option.label}
@@ -223,16 +224,16 @@ const SelectWithAddNew = <TOption extends OptionBase>({
                 {searchTerm.trim() &&
                   !filteredOptions.some(
                     (option) =>
-                      option.label.toLowerCase() === searchTerm.toLowerCase()
+                      option.label.toLowerCase() === searchTerm.toLowerCase(),
                   ) && (
                     <button
                       onClick={handleAddNewClick}
                       disabled={isCreating}
-                      className="w-full flex items-center px-4 py-3 text-left border-t border-gray-400/20 hover:bg-primary/10 transition-colors"
+                      className="flex w-full items-center border-t border-gray-400/20 px-4 py-3 text-left transition-colors hover:bg-primary/10"
                     >
                       {isCreating ? (
                         <div className="mr-2 flex items-center justify-center">
-                          <Spinner size="w-4 h-4" color="text-primary" />
+                          <LegacySpinner size="w-4 h-4" color="text-primary" />
                         </div>
                       ) : (
                         <FaPlus className="mr-2 text-primary" />

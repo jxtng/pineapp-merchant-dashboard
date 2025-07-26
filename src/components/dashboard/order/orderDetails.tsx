@@ -1,4 +1,4 @@
-import { formatIsoDate } from "@/src/utils/function";
+import { formatIsoDate } from "@/lib/utils";
 import { BsCheck } from "react-icons/bs";
 import { FaTruckMoving } from "react-icons/fa6";
 import { TbTruckDelivery } from "react-icons/tb";
@@ -6,7 +6,7 @@ import {
   mapToDisplayStatus,
   getDisplayStatusColor,
   getDisplayStatusLabel,
-} from "@/src/utils/orderStatusMapper";
+} from "@/lib/orderStatusMapper";
 
 interface OrderDetailsProps {
   order: {

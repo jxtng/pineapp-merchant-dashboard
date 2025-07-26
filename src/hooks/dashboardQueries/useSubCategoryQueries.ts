@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
-import { authAtom } from "@/src/store/authAtoms";
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { notify } from "@/src/utils/function";
+import { authAtom } from "@/store/authAtoms";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
+import { notify } from "@/lib/utils";
 import { useState } from "react";
 
 export type SubCategory = {

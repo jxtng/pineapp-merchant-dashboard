@@ -1,6 +1,6 @@
-import TCell from "@/src/components/table/TCell";
-import Thead from "@/src/components/table/Thead";
-import { addCommasToNumber } from "@/src/utils/function";
+import TCell from "@/components/table/TCell";
+import Thead from "@/components/table/Thead";
+import { addCommasToNumber } from "@/lib/utils";
 import { FaCheck } from "react-icons/fa6";
 
 const SelectedItemModal = ({

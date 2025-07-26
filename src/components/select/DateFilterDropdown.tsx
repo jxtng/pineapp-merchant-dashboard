@@ -1,8 +1,8 @@
 "use client";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import { useRef, useState } from "react";
 import { RxCaretDown } from "react-icons/rx";
-import { useOnClickOutside } from "@/src/hooks/useClickoutside";
+import { useOnClickOutside } from "@/hooks/useClickoutside";
 
 type DateFilterOption = {
   label: string;

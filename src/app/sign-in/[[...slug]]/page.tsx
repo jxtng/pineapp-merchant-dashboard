@@ -1,10 +1,10 @@
 "use client";
-import AuthLayout from "@/src/components/layouts/authLayout";
+import AuthLayout from "@/components/layouts/authLayout";
 import SignIn from "../SignIn";
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useAtomValue } from "jotai";
-import { authAtom } from "@/src/store/authAtoms";
+import { authAtom } from "@/store/authAtoms";
 
 export default function Page() {
   const router = useRouter();

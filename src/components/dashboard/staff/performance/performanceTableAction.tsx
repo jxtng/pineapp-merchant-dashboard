@@ -1,6 +1,6 @@
-import { stIcons } from "@/src/assets/icons";
-import DeleteModal from "@/src/components/modals/DeleteModal";
-import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
+import { stIcons } from "@/assets/icons";
+import DeleteModal from "@/components/modals/DeleteModal";
+import { useStaffPerformance } from "@/hooks/dashboardQueries/useStaffPerformance";
 import { ListItemIcon, Menu, MenuItem } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

@@ -2,8 +2,8 @@ import { CgDanger } from "react-icons/cg";
 import Modal from "./modal";
 import { PrimaryButton } from "../button/button";
 import { useAtom } from "jotai";
-import { authAtom } from "@/src/store/authAtoms";
-import { notify } from "@/src/utils/function";
+import { authAtom } from "@/store/authAtoms";
+import { notify } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 

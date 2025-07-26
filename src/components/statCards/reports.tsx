@@ -4,15 +4,15 @@ import { GridLinesChart } from "../charts/lines/lines";
 import CustomPieChart from "../charts/pies/chart";
 import { PrimaryInput } from "../inputs/input";
 import Table from "../table/Table";
-import { useGetAllReservations } from "@/src/hooks/dashboardQueries/reservationQueries";
+import { useGetAllReservations } from "@/hooks/dashboardQueries/reservationQueries";
 import {
   calculateReservationStatusCounts,
   formatCurrency,
   formatReservationDate,
   formatReservationTime,
   aggregateReservationsByMonth,
-} from "@/src/utils/reservationUtils";
-import Spinner from "../spinner";
+} from "@/lib/reservationUtils";
+import LegacySpinner from "../spinner";
 import Empty from "../Empty";
 
 export const ReservationReports = () => {
@@ -39,15 +39,15 @@ export const ReservationReports = () => {
 
   return (
     <div className="w-full">
-      <div className="w-full flex flex-col md:flex-row justify-between gap-6">
-        <div className="flex flex-col p-7 flex-1 h-[380px] rounded-[10px] border border-primary bg-primary/4">
-          <p className="text-lg md:text-2xl font-medium leading-[25.6px] text-[#6E4C31]">
+      <div className="flex w-full flex-col justify-between gap-6 md:flex-row">
+        <div className="flex h-[380px] flex-1 flex-col rounded-[10px] border border-primary bg-primary/4 p-7">
+          <p className="text-lg leading-[25.6px] font-medium text-[#6E4C31] md:text-2xl">
             Total Reservation
           </p>
           <div className="-mt-10 -ml-5">
             {isLoading ? (
-              <div className="flex items-center justify-center h-[250px]">
-                <Spinner />
+              <div className="flex h-[250px] items-center justify-center">
+                <LegacySpinner />
               </div>
             ) : (
               <CustomPieChart statusCounts={statusCounts} />
@@ -55,13 +55,13 @@ export const ReservationReports = () => {
           </div>{" "}
         </div>
 
-        <div className="flex flex-col p-4 w-full h-[380px] flex-1 rounded-[10px] border border-primary bg-primary/4">
-          <h3 className="text-lg font-medium text-[#6E4C31] mb-2">
+        <div className="flex h-[380px] w-full flex-1 flex-col rounded-[10px] border border-primary bg-primary/4 p-4">
+          <h3 className="mb-2 text-lg font-medium text-[#6E4C31]">
             Reservation Trends
           </h3>
           {isLoading ? (
-            <div className="flex items-center justify-center h-[300px]">
-              <Spinner />
+            <div className="flex h-[300px] items-center justify-center">
+              <LegacySpinner />
             </div>
           ) : (
             <GridLinesChart
@@ -90,8 +90,8 @@ export const ReservationReports = () => {
         />
 
         {isLoading ? (
-          <div className="flex items-center justify-center h-[200px]">
-            <Spinner />
+          <div className="flex h-[200px] items-center justify-center">
+            <LegacySpinner />
           </div>
         ) : (
           <ReportTable
@@ -141,15 +141,15 @@ const ReportTable = ({
 
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center py-10">
-        <Spinner />
+      <div className="flex items-center justify-center py-10">
+        <LegacySpinner />
       </div>
     );
   }
 
   if (isError) {
     return (
-      <div className="text-center py-10">
+      <div className="py-10 text-center">
         <p className="text-red-500">
           Error loading reservation data. Please try again.
         </p>
@@ -195,7 +195,7 @@ const reservation_theader = [
     accessor: "",
     Cell: (row: any) => (
       <div className="border-r border-[#5E5E5E] pr-4 lg:pr-0">
-        <p className="text-sm text-primary font-light">Reservation Id</p>
+        <p className="text-sm font-light text-primary">Reservation Id</p>
         <p className="text-base font-light">{row.reservation__id}</p>
       </div>
     ),

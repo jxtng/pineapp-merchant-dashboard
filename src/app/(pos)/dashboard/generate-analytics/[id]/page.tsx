@@ -2,8 +2,8 @@
 
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
-import ViewResultPageComponent from "@/src/components/dashboard/generativeAI/ViewResult";
-import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
+import ViewResultPageComponent from "@/components/dashboard/generativeAI/ViewResult";
+import useAiAnalyticsQueries from "@/hooks/dashboardQueries/aiAnalyticsQueries";
 
 export default function AnalyticsResultPage() {
   const params = useParams();

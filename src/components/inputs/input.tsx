@@ -1,8 +1,8 @@
 "use client";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import React, { ReactNode, useState, forwardRef, useId } from "react";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 import { replace } from "lodash";
 
 interface InputProps extends Omit<React.ComponentProps<"input">, "size"> {
@@ -22,14 +22,14 @@ export const getInputClassName = (variant: InputProps["variant"] = "plain") =>
     variant === "plain"
       ? "border-primary/30 bg-transparent"
       : variant === "white"
-        ? "border-transparent border-gray-400 bg-white"
+        ? "border-gray-400 border-transparent bg-white"
         : variant === "coloured"
           ? "bg-green/[4%] border-primary/10"
           : variant === "otpCode"
             ? "border-gray-500"
             : "border-neutral-800/30 focus-within:border-neutral-800/80",
-    "focus-within:border-primary/80 border rounded-[10px] w-full py-2.5 px-4 outline-none relative flex gap-2 transition-all",
-    "has-disabled:cursor-not-allowed has-disabled:bg-stone-200 disabled:cursor-not-allowed disabled:bg-stone-200"
+    "relative flex w-full gap-2 rounded-[10px] border px-4 py-2.5 transition-all outline-none focus-within:border-primary/80",
+    "disabled:cursor-not-allowed disabled:bg-stone-200 has-disabled:cursor-not-allowed has-disabled:bg-stone-200",
   );
 
 export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
@@ -47,7 +47,7 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
       isLoading,
       ...props
     },
-    ref
+    ref,
   ) => {
     const [showPassword, setShowPassword] = useState(false);
     const _id = useId();
@@ -61,13 +61,13 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
     };
 
     return (
-      <div className="flex flex-col gap-2 w-full">
+      <div className="flex w-full flex-col gap-2">
         {label && (
           <label
             className={classNames(
-              "font-medium text-base text-neutral-800",
+              "text-base font-medium text-neutral-800",
               labelVariant === "coloured" && "text-green",
-              labelVariant === "white" && "text-white"
+              labelVariant === "white" && "text-white",
             )}
             htmlFor={id}
           >
@@ -76,16 +76,16 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {isLoading ? (
-          <Spinner />
+          <LegacySpinner />
         ) : (
           <div
             className={classNames(
               getInputClassName(variant),
-              bg ?? "bg-transparent"
+              bg ?? "bg-transparent",
             )}
           >
             {suffix && (
-              <span className="grid place-items-center text-base font-light leading-5 text-neutral-800 mr-5.25">
+              <span className="mr-5.25 grid place-items-center text-base leading-5 font-light text-neutral-800">
                 {suffix}
               </span>
             )}
@@ -94,14 +94,14 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
               <textarea
                 id={id}
                 ref={ref as React.LegacyRef<HTMLTextAreaElement>}
-                className="bg-transparent w-full h-auto outline-none text-neutral-800"
+                className="h-auto w-full bg-transparent text-neutral-800 outline-none"
                 {...(props as React.ComponentProps<"textarea">)}
               />
             ) : type === "number" ? (
               <FormattedNumberInput
                 ref={ref}
                 id={id}
-                className="bg-transparent w-full h-auto outline-none text-neutral-800"
+                className="h-auto w-full bg-transparent text-neutral-800 outline-none"
                 {...props}
                 value={
                   Array.isArray(props.value) ? props.value[0] : props.value
@@ -112,7 +112,7 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
                 type={showPassword ? "text" : type}
                 id={id}
                 ref={ref}
-                className="bg-transparent w-full h-auto outline-none text-neutral-800"
+                className="h-auto w-full bg-transparent text-neutral-800 outline-none"
                 {...props}
               />
             )}
@@ -120,7 +120,7 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
             {type === "password" && (
               <div
                 onClick={() => setShowPassword(!showPassword)}
-                className="inline-flex items-center px-1.5 py-1 cursor-pointer text-[#333]"
+                className="inline-flex cursor-pointer items-center px-1.5 py-1 text-[#333]"
               >
                 {showPassword ? <BsEye /> : <BsEyeSlash />}
               </div>
@@ -137,7 +137,7 @@ export const PrimaryInput = forwardRef<HTMLInputElement, InputProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 PrimaryInput.displayName = "PrimaryInput";

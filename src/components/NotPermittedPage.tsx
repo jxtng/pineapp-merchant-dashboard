@@ -1,5 +1,5 @@
 import { useRouter } from "next/navigation";
-import DashBoardLayout from "@/src/components/layouts/DashBoardLayout";
+import DashBoardLayout from "@/components/layouts/DashBoardLayout";
 
 interface NotPermittedPageProps {
   standalone?: boolean;

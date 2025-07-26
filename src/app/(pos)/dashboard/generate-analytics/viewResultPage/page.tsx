@@ -1,10 +1,10 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import ViewResultPageComponent from "@/src/components/dashboard/generativeAI/ViewResult";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
+import ViewResultPageComponent from "@/components/dashboard/generativeAI/ViewResult";
+import NotPermittedPage from "@/components/NotPermittedPage";
 
 export default function ViewResultPage() {
   const router = useRouter();

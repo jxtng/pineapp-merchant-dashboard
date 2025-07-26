@@ -1,6 +1,6 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { authAtom } from "@/src/store/authAtoms";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
+import { authAtom } from "@/store/authAtoms";
 import {
   keepPreviousData,
   useMutation,
@@ -9,8 +9,8 @@ import {
 } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 import { InferType } from "yup";
-import { newTaskSchema } from "@/src/utils/schemas";
-import { notify } from "@/src/utils/function";
+import { newTaskSchema } from "@/lib/schemas";
+import { notify } from "@/lib/utils";
 
 export const useTask = () => {
   const auth: any = useAtomValue(authAtom);

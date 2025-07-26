@@ -55,7 +55,7 @@ export default function RootLayout({
     <html
       lang="en"
       id="__next"
-      className={`${manrope.variable} ${poppins.variable} bg-red-500`}
+      className={`${manrope.variable} ${poppins.variable}`}
     >
       <body>
         <Providers>

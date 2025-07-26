@@ -1,8 +1,8 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { authAtom } from "@/src/store/authAtoms";
-import { notify } from "@/src/utils/function";
-import { staffPerformanceSchema } from "@/src/utils/schemas";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
+import { authAtom } from "@/store/authAtoms";
+import { notify } from "@/lib/utils";
+import { staffPerformanceSchema } from "@/lib/schemas";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 import { InferType } from "yup";

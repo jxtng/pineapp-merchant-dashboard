@@ -1,8 +1,8 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
-import WalletContent from "@/src/components/wallet/walletContent";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
+import NotPermittedPage from "@/components/NotPermittedPage";
+import WalletContent from "@/components/wallet/walletContent";
 
 export default function WalletAndPaymentPage() {
   const { hasPermission } = usePermissionRedirect();

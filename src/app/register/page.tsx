@@ -1,16 +1,15 @@
 "use client";
 
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import AuthLayout from "@/src/components/layouts/authLayout";
-import Spinner from "@/src/components/spinner";
-import useAuth from "@/src/hooks/auth/useAuth";
-import { useDataQueries } from "@/src/hooks/useDataQueries";
+import { PrimaryInput } from "@/components/inputs/input";
+import AuthLayout from "@/components/layouts/authLayout";
+import useAuth from "@/hooks/auth/useAuth";
+import { useDataQueries } from "@/hooks/useDataQueries";
 import { useRouter } from "next/navigation";
-import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
-import PhoneNumberInput from "@/src/components/inputs/PhoneNumberInput";
+import { PasswordRequirements } from "@/components/inputs/PasswordRequirements";
+import PhoneNumberInput from "@/components/inputs/PhoneNumberInput";
 import Link from "next/link";
-import Select from "@/src/components/select/select";
+import Select from "@/components/select/select";
+import { Button } from "@/components/ui/button";
 
 export default function Register() {
   const { registerForm, registerMutation } = useAuth();
@@ -28,7 +27,7 @@ export default function Register() {
     <AuthLayout>
       <form
         onSubmit={registerForm.handleSubmit}
-        className="flex-col flex gap-3 mb-4"
+        className="mb-4 flex flex-col gap-3"
       >
         <PhoneNumberInput
           label="Phone Number"
@@ -113,21 +112,16 @@ export default function Register() {
               : ""
           }
         />
-        <PrimaryButton
-          disabled={
-            !registerForm.isValid ||
-            registerForm.isSubmitting ||
-            isMerchantCategoryListLoading
-          }
+        <Button
+          disabled={!registerForm.isValid || isMerchantCategoryListLoading}
+          isLoading={registerForm.isSubmitting || registerMutation.isPending}
           type="submit"
-          variant="green"
-          size="sm"
         >
-          {registerMutation.isPending ? <Spinner /> : "Register"}
-        </PrimaryButton>
+          Register
+        </Button>
       </form>
 
-      <div className="mt-4 text-center mb-4">
+      <div className="mt-4 mb-4 text-center">
         <span>Already have an account? </span>
         <Link href="/sign-in/business">Login</Link>
       </div>

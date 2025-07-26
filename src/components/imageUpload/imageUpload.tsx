@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { useState } from "react";
-import Spinner from "../spinner";
-import { stIcons } from "@/src/assets/icons";
+import LegacySpinner from "../spinner";
+import { stIcons } from "@/assets/icons";
 import toast from "react-hot-toast";
-import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
-import { uploadImageToCloudinary } from "@/src/utils/form.util";
+import uploadImageIcon from "@/assets/dashboardIcons/uploadImageIcon.svg";
+import { uploadImageToCloudinary } from "@/lib/form.util";
+import { cn } from "@/lib/utils";
 
 interface ImageUploaderProps {
   apiImage?: string;
@@ -35,7 +36,7 @@ const ImageUploader = ({
   const [uploading, setUploading] = useState<boolean>(false);
 
   const handleImageChange = async (
-    event: React.ChangeEvent<HTMLInputElement>
+    event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -61,9 +62,10 @@ const ImageUploader = ({
   return (
     <label
       htmlFor={id}
-      className={`relative w-max cursor-pointer block hover:opacity-90 transition-opacity ${
-        isDisabled ? "opacity-50 pointer-events-none" : ""
+      className={`relative block w-max cursor-pointer transition-opacity hover:opacity-90 ${
+        isDisabled ? "pointer-events-none opacity-50" : ""
       }`}
+      style={{ width, height }}
     >
       <input
         type="file"
@@ -74,31 +76,28 @@ const ImageUploader = ({
         disabled={isDisabled}
       />
       {uploading ? (
-        <div
-          className="flex items-center justify-center"
-          style={{ width: `${width}px`, height: `${height}px` }}
-        >
-          <Spinner />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <LegacySpinner />
         </div>
       ) : (
         <div
-          className={`relative overflow-hidden ${
-            variant === "green"
-              ? "bg-[#D6ECE352] border-[0.5px] rounded-[0.625rem] border-neutral-800/50"
-              : ""
-          } ${className}`}
-          style={{ width: `${width}px`, height: `${height}px` }}
+          className={cn(
+            "relative size-full overflow-hidden",
+            variant === "green" &&
+              "rounded-md border border-neutral-800/50 bg-gray-400",
+            className,
+          )}
         >
           {displayedImage ? (
             <Image
               src={displayedImage}
               fill={true}
               alt="Uploaded Icon"
-              className="hover:opacity-90 transition-opacity h-auto object-contain"
+              className="h-auto object-contain transition-opacity hover:opacity-90"
             />
           ) : (
             variant === "green" && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center hover:opacity-90 transition-opacity">
+              <div className="absolute inset-0 flex flex-col items-center justify-center transition-opacity hover:opacity-90">
                 {stIcons["upLoad"]()}
                 <span className="text-green">{placeholderText}</span>
               </div>

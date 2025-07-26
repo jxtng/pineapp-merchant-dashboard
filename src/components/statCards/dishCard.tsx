@@ -1,5 +1,5 @@
-import foodImage from "@/src/assets/dashboardIcons/foodImage.png";
-import bagImage from "@/src/assets/dashboardIcons/bagImage.svg";
+import foodImage from "@/assets/dashboardIcons/foodImage.png";
+import bagImage from "@/assets/dashboardIcons/bagImage.svg";
 import Image from "next/image";
 import React from "react";
 interface CardProps {

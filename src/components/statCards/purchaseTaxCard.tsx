@@ -1,4 +1,4 @@
-import { stIcons } from "@/src/assets/icons";
+import { stIcons } from "@/assets/icons";
 import { IoShieldCheckmarkSharp } from "react-icons/io5";
 import { PrimaryButton } from "../button/button";
 import { FaArrowRight } from "react-icons/fa6";

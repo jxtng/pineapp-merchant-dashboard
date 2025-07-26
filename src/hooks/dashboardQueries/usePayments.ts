@@ -1,9 +1,9 @@
-import api from "@/src/api/axios";
+import api from "@/api/axios";
 import { useQuery } from "@tanstack/react-query";
-import { APIEndpoints } from "@/src/api/endpoints";
+import { APIEndpoints } from "@/api/endpoints";
 
 import { useAtomValue } from "jotai";
-import { authAtom } from "@/src/store/authAtoms";
+import { authAtom } from "@/store/authAtoms";
 
 export const useGetWalletFundingHistory = ({
   page = 1,

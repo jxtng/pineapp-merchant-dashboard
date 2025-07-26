@@ -1,6 +1,6 @@
 "use client";
 
-import { StaffRole } from "@/src/api/types";
+import { StaffRole } from "@/api/types";
 import { FaPencilAlt } from "react-icons/fa";
 import { HiTrash } from "react-icons/hi2";
 

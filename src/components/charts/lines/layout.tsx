@@ -1,11 +1,11 @@
 import { ReactNode, useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { PlainButton, PrimaryButton } from "../../button/button";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import LegendItem from "./LegendItem";
 import toast from "react-hot-toast";
 import { useAtomValue } from "jotai";
-import { businessNameAtom } from "@/src/store/uiAtoms";
+import { businessNameAtom } from "@/store/uiAtoms";
 import { saveAs } from "file-saver";
 
 type Props = {

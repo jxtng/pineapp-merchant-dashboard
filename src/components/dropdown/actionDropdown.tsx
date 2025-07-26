@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { useOnClickOutside } from "@/src/hooks/useClickoutside";
+import { useOnClickOutside } from "@/hooks/useClickoutside";
 import { RxCaretDown } from "react-icons/rx";
 import { BsThreeDotsVertical } from "react-icons/bs";
 

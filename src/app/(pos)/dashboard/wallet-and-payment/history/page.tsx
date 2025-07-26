@@ -1,12 +1,12 @@
 "use client";
-import Empty from "@/src/components/Empty";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Spinner from "@/src/components/spinner";
-import PurchaseHistoryCard from "@/src/components/statCards/purchaseHistoryCard";
-import { useListMerchantTaxes } from "@/src/hooks/dashboardQueries/useMerchantTax";
-import useDebounce from "@/src/hooks/useDebounce";
-import { currentPageAtom } from "@/src/store/uiAtoms";
-import { addCommasToNumber } from "@/src/utils/function";
+import Empty from "@/components/Empty";
+import { PrimaryInput } from "@/components/inputs/input";
+import LegacySpinner from "@/components/spinner";
+import PurchaseHistoryCard from "@/components/statCards/purchaseHistoryCard";
+import { useListMerchantTaxes } from "@/hooks/dashboardQueries/useMerchantTax";
+import useDebounce from "@/hooks/useDebounce";
+import { currentPageAtom } from "@/store/uiAtoms";
+import { addCommasToNumber } from "@/lib/utils";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import { isEmpty } from "lodash";
@@ -19,7 +19,7 @@ function PurchaseHistory({ search = true }: { search: boolean }) {
   const { data, isLoading } = useListMerchantTaxes(
     undefined,
     page,
-    debouncedInputValue
+    debouncedInputValue,
   );
   const [, setCurrentPage] = useAtom(currentPageAtom);
 
@@ -46,7 +46,7 @@ function PurchaseHistory({ search = true }: { search: boolean }) {
 
       {isLoading ? (
         <div className="py-6">
-          <Spinner />
+          <LegacySpinner />
         </div>
       ) : isEmpty(data?.tax) ? (
         <div className="py-6">

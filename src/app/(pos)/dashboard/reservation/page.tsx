@@ -1,33 +1,33 @@
 "use client";
-import Empty from "@/src/components/Empty";
-import SchedulerComponent from "@/src/components/Reservation/ReservationCalendar";
-import AddReservation from "@/src/components/Reservation/addReservation";
-import EditTableDetails from "@/src/components/Reservation/editTableDetails";
-import EditRoomDetails from "@/src/components/Reservation/edithRoomDetails";
-import { ReservationCategoryCards } from "@/src/components/Reservation/reservationCards";
-import { PrimaryButton } from "@/src/components/button/button";
-import SuccessBox from "@/src/components/dashboard/staff/SuccessBox";
-import PrimaryDatePicker from "@/src/components/date-picker";
-import SidebarOptions from "@/src/components/layouts/sidebarOptions";
-import Modal from "@/src/components/modals/modal";
-import Spinner from "@/src/components/spinner";
+import Empty from "@/components/Empty";
+import SchedulerComponent from "@/components/Reservation/ReservationCalendar";
+import AddReservation from "@/components/Reservation/addReservation";
+import EditTableDetails from "@/components/Reservation/editTableDetails";
+import EditRoomDetails from "@/components/Reservation/edithRoomDetails";
+import { ReservationCategoryCards } from "@/components/Reservation/reservationCards";
+import { PrimaryButton } from "@/components/button/button";
+import SuccessBox from "@/components/dashboard/staff/SuccessBox";
+import SidebarOptions from "@/components/layouts/sidebarOptions";
+import Modal from "@/components/modals/modal";
+import LegacySpinner from "@/components/spinner";
 import {
   useGetReservationCategory,
   useGetReservations,
   useSearchReservations,
-} from "@/src/hooks/dashboardQueries/reservationQueries";
-import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
-import { useOnClickOutside } from "@/src/hooks/useClickoutside";
-import useDebounce from "@/src/hooks/useDebounce";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+} from "@/hooks/dashboardQueries/reservationQueries";
+import { useMerchantProfile } from "@/hooks/dashboardQueries/useSettings";
+import { useOnClickOutside } from "@/hooks/useClickoutside";
+import useDebounce from "@/hooks/useDebounce";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 import {
   classNames,
   generateTimeSlots,
   transformReservationToEvent,
-} from "@/src/utils/function";
+} from "@/lib/utils";
 import dayjs from "dayjs";
 import { useSetAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
+import { DatePicker } from "@/components/ui/input-datetime";
 
 function Reservation() {
   const [open, setOpen] = useState<boolean>(false);
@@ -47,7 +47,7 @@ function Reservation() {
 
   const { data: reservations, isLoading } = useGetReservations(
     dayjs(date).format("YYYY-MM-DD"),
-    filterOption?._id
+    filterOption?._id,
   );
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -80,7 +80,7 @@ function Reservation() {
   const handleEditReservable = (reservable: any) => {
     setSelectedReservable(reservable);
     setSideBarItems(
-      reservable.type === "table" ? "Slot /Table /Space" : "Room Details"
+      reservable.type === "table" ? "Slot /Table /Space" : "Room Details",
     );
     setOpensideBar(true);
   };
@@ -88,14 +88,14 @@ function Reservation() {
   return (
     <div className="flex flex-col items-start">
       {/* Table | Room Reservation Tab */}
-      <div className="w-full max-w-[90%] mx-auto flex sm:h-12 xl:h-[4.4063rem] rounded-[0.7831rem] overflow-hidden">
+      <div className="mx-auto flex w-full max-w-[90%] overflow-hidden rounded-[0.7831rem] sm:h-12 xl:h-[4.4063rem]">
         <button
           type="button"
           className={classNames(
             activeView === "table"
               ? "bg-primary text-white"
               : "bg-neutral-200 text-neutral-400",
-            "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
+            "flex-1 font-semibold transition-colors duration-300 ease-linear max-sm:py-2 max-sm:text-xs md:text-lg",
           )}
           onClick={() => setActiveView("table")}
         >
@@ -107,7 +107,7 @@ function Reservation() {
             activeView === "room"
               ? "bg-primary text-white"
               : "bg-neutral-200 text-neutral-400",
-            "flex-1 transition-colors duration-300 ease-linear max-sm:text-xs md:text-lg font-semibold max-sm:py-2"
+            "flex-1 font-semibold transition-colors duration-300 ease-linear max-sm:py-2 max-sm:text-xs md:text-lg",
           )}
           onClick={() => setActiveView("room")}
         >
@@ -116,20 +116,20 @@ function Reservation() {
       </div>
 
       {/* Category Selection and Search Bar */}
-      <div className="flex mt-10 lg:mb-10 w-full flex-col  items-center gap-6 justify-between ">
-        <div className="md:flex flex-row w-full  whitespace-nowrap items-center justify-between">
-          <div className="flex flex-wrap w-full gap-3 items-center max-md:my-4">
+      <div className="mt-10 flex w-full flex-col items-center justify-between gap-6 lg:mb-10">
+        <div className="w-full flex-row items-center justify-between whitespace-nowrap md:flex">
+          <div className="flex w-full flex-wrap items-center gap-3 max-md:my-4">
             {isLoadingCategories ? (
-              <Spinner />
+              <LegacySpinner />
             ) : categories?.length === 0 ? (
               <span className="text-gray-500">No categories yet</span>
             ) : (
               categories?.map((category: any) => (
                 <button
                   type="button"
-                  className={`font-medium text-base capitalize px-5 py-2.5 transition-all duration-300 border-b-2 rounded-sm ${
+                  className={`rounded-sm border-b-2 px-5 py-2.5 text-base font-medium capitalize transition-all duration-300 ${
                     filterOption?.name === category.name
-                      ? "shadow-sm border-primary text-primary"
+                      ? "border-primary text-primary shadow-sm"
                       : "border-gray-50"
                   }`}
                   key={category._id ?? category.name}
@@ -145,21 +145,23 @@ function Reservation() {
                 setOpensideBar(true);
               }}
               title="Add new category"
-              className="rounded-full items-center block bg-primary w-[35.66px] h-[35.66px] justify-center font-extrabold text-white"
+              className="block h-[35.66px] w-[35.66px] items-center justify-center rounded-full bg-primary font-extrabold text-white"
             >
               +
             </button>
           </div>
-          <div className="flex lg:flex-row flex-col md:my-4 w-full md:justify-end md:items-end gap-4">
-            <div className="flex flex-row w-auto justify-end gap-3">
-              <PrimaryDatePicker
+          <div className="flex w-full flex-col gap-4 md:my-4 md:items-end md:justify-end lg:flex-row">
+            <div className="flex w-auto flex-row justify-end gap-3">
+              <DatePicker
                 selected={date}
-                setSelected={setDate}
-                className="h-[52px] px-3 rounded-[10px] border-primary/26 border bg-green-50/50"
+                onSelect={(date) => {
+                  if (date) setDate(date);
+                }}
+                className="h-[52px] rounded-[10px] border border-primary/26 bg-green-50/50 px-3"
               />
               <PrimaryButton
                 variant="green"
-                className="h-[52px] px-5 rounded-[10px]"
+                className="h-[52px] rounded-[10px] px-5"
                 onClick={() => {
                   setSideBarItems("New Reservation");
                   setOpensideBar(true);
@@ -171,12 +173,12 @@ function Reservation() {
           </div>
         </div>
         <div className="w-full">
-          <div className="flex w-full gap-2 lg:gap-4 relative">
+          <div className="relative flex w-full gap-2 lg:gap-4">
             <input
               placeholder="Search a name or reservation..."
               type="search"
               disabled={categories?.length === 0}
-              className="h-[52px] w-full px-3  rounded-[10px] border-primary/26 border bg-green-50/50"
+              className="h-[52px] w-full rounded-[10px] border border-primary/26 bg-green-50/50 px-3"
               onChange={(e) => {
                 setInputValue(e.target.value);
               }}
@@ -184,11 +186,11 @@ function Reservation() {
             />
             {showOptions && (
               <div
-                className="px-1 absolute top-full -bottom-6 left-0 w-full z-10"
+                className="absolute top-full -bottom-6 left-0 z-10 w-full px-1"
                 ref={dropdownRef}
               >
-                <div className=" bg-white drop-shadow px-3 py-10 rounded-xl">
-                  {isLoadingSearch ? <Spinner /> : <Empty />}
+                <div className="rounded-xl bg-white px-3 py-10 drop-shadow">
+                  {isLoadingSearch ? <LegacySpinner /> : <Empty />}
                 </div>
               </div>
             )}
@@ -199,7 +201,7 @@ function Reservation() {
       {/* Reservation Calendar */}
       <div className="w-full max-lg:mt-10">
         {isLoadingCategories || isLoading ? (
-          <Spinner />
+          <LegacySpinner />
         ) : !categories || categories?.length <= 0 ? (
           <Empty />
         ) : filterOption ? (
@@ -213,7 +215,7 @@ function Reservation() {
             onClick={handleEditReservable}
           />
         ) : (
-          <div className="flex flex-col items-center justify-center w-full h-[300px]">
+          <div className="flex h-[300px] w-full flex-col items-center justify-center">
             <Empty
               title="No Reservations"
               description={

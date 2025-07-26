@@ -25,3 +25,5 @@ export const loginFormSchema = z.union([
     password: z.string().min(1, "Password is required"),
   }),
 ]);
+
+export type Login = z.infer<typeof loginFormSchema>;

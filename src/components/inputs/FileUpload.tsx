@@ -2,7 +2,7 @@
 import React from "react";
 import Image from "next/image";
 import { FaTimes, FaUpload } from "react-icons/fa";
-import uploadIcon from "@/src/assets/dashboardIcons/uploadIcon.png";
+import uploadIcon from "@/assets/dashboardIcons/uploadIcon.png";
 
 interface FileUploadProps {
   id: string;

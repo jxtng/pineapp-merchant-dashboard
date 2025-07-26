@@ -6,8 +6,8 @@ import { PrimaryButton } from "../../button/button";
 import Select from "../../select/select";
 import ImageUploader from "../../imageUpload/imageUpload";
 import Toggle from "../../toggle/toggle";
-import useServiceQueries from "@/src/hooks/dashboardQueries/serviceQueries";
-import Spinner from "../../spinner";
+import useServiceQueries from "@/hooks/dashboardQueries/serviceQueries";
+import LegacySpinner from "../../spinner";
 
 interface NewServiceItemFormProps {
   data?: any;
@@ -19,10 +19,10 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
   onClose,
 }) => {
   const [base64Image, setBase64Image] = useState<string | null>(
-    data?.image || null
+    data?.image || null,
   );
   const [selectedCategory, setSelectedCategory] = useState<string>(
-    data?.category?._id || ""
+    data?.category?._id || "",
   );
   const [availableOptions, setAvailableOptions] = useState<
     Array<{ label: string; value: string }>
@@ -40,7 +40,7 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
   useEffect(() => {
     if (selectedCategory && allServiceCategories.data) {
       const category = allServiceCategories.data.find(
-        (cat: any) => cat._id === selectedCategory
+        (cat: any) => cat._id === selectedCategory,
       );
 
       if (category && category.options) {
@@ -48,7 +48,7 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
           category.options.map((option: any) => ({
             label: option.name,
             value: option._id || "",
-          }))
+          })),
         );
       } else {
         setAvailableOptions([]);
@@ -121,7 +121,7 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
             onError: () => {
               setIsSubmitting(false);
             },
-          }
+          },
         );
       } else {
         try {
@@ -185,7 +185,7 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
 
   return (
     <form onSubmit={formik.handleSubmit} className="flex flex-col gap-5 p-3">
-      <div className="flex justify-center mb-4 relative">
+      <div className="relative mb-4 flex justify-center">
         <ImageUploader
           apiImage={base64Image || undefined}
           onBase64Change={(image) => setBase64Image(image)}
@@ -194,7 +194,7 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
           height={150}
         />
         {formik.touched.image && formik.errors.image && (
-          <div className="text-red-500 text-sm absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-6">
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-6 transform text-sm text-red-500">
             {formik.errors.image as string}
           </div>
         )}
@@ -215,8 +215,8 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
           isCategoryLoading
             ? "Loading categories..."
             : hasCategoryData
-            ? "Select service category"
-            : "No categories available"
+              ? "Select service category"
+              : "No categories available"
         }
         name="category"
         error={
@@ -234,11 +234,11 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
           formik.setFieldValue("service_option", option.value);
           // Find the selected category and option to set the price
           const currentCategory = allServiceCategories.data?.find(
-            (cat: any) => cat._id === formik.values.category
+            (cat: any) => cat._id === formik.values.category,
           );
           if (currentCategory && currentCategory.options) {
             const selectedOpt = currentCategory.options.find(
-              (opt: any) => opt._id === option.value
+              (opt: any) => opt._id === option.value,
             );
             if (selectedOpt && typeof selectedOpt.price === "number") {
               formik.setFieldValue("price", selectedOpt.price.toString());
@@ -251,8 +251,8 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
           !formik.values.category
             ? "Select a category first"
             : availableOptions.length === 0
-            ? "No options available"
-            : "Select service option"
+              ? "No options available"
+              : "Select service option"
         }
         name="service_option"
         disabled={!formik.values.category || availableOptions.length === 0}
@@ -322,14 +322,14 @@ export const NewServiceItemForm: React.FC<NewServiceItemFormProps> = ({
         />
       </div>
 
-      <div className="flex justify-end gap-4 mt-4">
+      <div className="mt-4 flex justify-end gap-4">
         <PrimaryButton type="button" variant="transparent" onClick={onClose}>
           Cancel
         </PrimaryButton>
         <PrimaryButton type="submit" disabled={isSubmitting || !formik.isValid}>
           {isSubmitting ? (
             <>
-              <Spinner size="size-4" /> Saving...
+              <LegacySpinner size="size-4" /> Saving...
             </>
           ) : data ? (
             "Update Service"

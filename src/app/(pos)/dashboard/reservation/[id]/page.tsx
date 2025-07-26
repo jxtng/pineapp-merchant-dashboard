@@ -1,20 +1,20 @@
 "use client";
-import reserverImg from "@/src/assets/dashboardIcons/reserved.jpg";
-import AddReservation from "@/src/components/Reservation/addReservation";
-import { PrimaryButton } from "@/src/components/button/button";
-import SidebarOptions from "@/src/components/layouts/sidebarOptions";
-import Modal from "@/src/components/modals/modal";
-import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
-import Spinner from "@/src/components/spinner";
-import ReservationCards from "@/src/components/statCards/reservationCards";
+import reserverImg from "@/assets/dashboardIcons/reserved.jpg";
+import AddReservation from "@/components/Reservation/addReservation";
+import { PrimaryButton } from "@/components/button/button";
+import SidebarOptions from "@/components/layouts/sidebarOptions";
+import Modal from "@/components/modals/modal";
+import { PaymentConfirmationModal } from "@/components/modals/PaymentConfirmationModal";
+import LegacySpinner from "@/components/spinner";
+import ReservationCards from "@/components/statCards/reservationCards";
 import {
   useReservationMutations,
   useSingleReservation,
-} from "@/src/hooks/dashboardQueries/reservationQueries";
-import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
-import { usePayment } from "@/src/hooks/usePayment";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
-import { RESERVATION_STATUS } from "@/src/utils/constants";
+} from "@/hooks/dashboardQueries/reservationQueries";
+import { useMerchantProfile } from "@/hooks/dashboardQueries/useSettings";
+import { usePayment } from "@/hooks/usePayment";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
+import { RESERVATION_STATUS } from "@/lib/constants";
 import dayjs from "dayjs";
 import { useSetAtom } from "jotai";
 import Image from "next/image";
@@ -68,7 +68,7 @@ function Booked() {
         reservation?.start_time && reservation?.end_time
           ? `${dayjs(reservation.end_time).diff(
               dayjs(reservation.start_time),
-              "hour"
+              "hour",
             )} hours`
           : "Not specified",
     },
@@ -251,63 +251,63 @@ function Booked() {
           //   });
           // }
         },
-      }
+      },
     );
   };
 
   return (
-    <div className="flex flex-col w-full items-start">
-      <div className="w-full flex items-center justify-center h-[20vh] xl:h-[30vh] overflow-hidden rounded-xl mb-10 relative">
+    <div className="flex w-full flex-col items-start">
+      <div className="relative mb-10 flex h-[20vh] w-full items-center justify-center overflow-hidden rounded-xl xl:h-[30vh]">
         <Image src={reserverImg} alt={"reservation"} className="w-full" />
 
-        <div className="absolute bottom-4 left-4 bg-white px-4 py-2 rounded-lg shadow-sm">
-          <p className="text-primary text-lg font-semibold capitalize">
+        <div className="absolute bottom-4 left-4 rounded-lg bg-white px-4 py-2 shadow-sm">
+          <p className="text-lg font-semibold text-primary capitalize">
             {reservation?.reservable?.name || "Loading..."}
           </p>
         </div>
       </div>
       {isLoading ? (
-        <Spinner />
+        <LegacySpinner />
       ) : (
         <>
-          <div className="w-full mb-8">
-            <p className="text-[25px] font-medium leading-[35.7px] text-neutral-800  mb-4">
+          <div className="mb-8 w-full">
+            <p className="mb-4 text-[25px] leading-[35.7px] font-medium text-neutral-800">
               Reservation Details
             </p>
             <ReservationCards
-              className="grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6"
+              className="grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
               data={reservation_det}
             />
           </div>
-          <div className="w-full mb-8">
-            <p className="text-[25px] font-medium leading-[35.7px] text-neutral-800  mb-4">
+          <div className="mb-8 w-full">
+            <p className="mb-4 text-[25px] leading-[35.7px] font-medium text-neutral-800">
               Customer Details
             </p>
             <ReservationCards
-              className="grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
+              className="grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3"
               data={customer_details}
             />
           </div>
-          <div className="w-full mb-8">
-            <p className="text-[25px] font-medium leading-[35.7px] text-neutral-800  mb-4">
+          <div className="mb-8 w-full">
+            <p className="mb-4 text-[25px] leading-[35.7px] font-medium text-neutral-800">
               Additional Information
             </p>
-            <div className="bg-primary/4 py-6 px-4 overflow-auto no-scrollbar rounded-[10px] w-full h-auto border border-primary/4">
+            <div className="no-scrollbar h-auto w-full overflow-auto rounded-[10px] border border-primary/4 bg-primary/4 px-4 py-6">
               {additional_info?.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                   {additional_info.map((info, i) => (
                     <div className="w-full" key={i}>
-                      <p className="text-[14px] leading-[21px] font-medium text-primary mb-2">
+                      <p className="mb-2 text-[14px] leading-[21px] font-medium text-primary">
                         {info.title}
                       </p>
-                      <p className="text-neutral-800 text-[14px] leading-[21px] font-light">
+                      <p className="text-[14px] leading-[21px] font-light text-neutral-800">
                         {info.text}
                       </p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-neutral-800 text-[14px] leading-[21px] font-light">
+                <p className="text-[14px] leading-[21px] font-light text-neutral-800">
                   No additional information available
                 </p>
               )}
@@ -316,7 +316,7 @@ function Booked() {
 
           {reservation?.status !== "cancelled" &&
             reservation?.status !== "completed" && (
-              <div className="flex flex-wrap gap-4 items-center w-full *:w-fit justify-end mt-8">
+              <div className="mt-8 flex w-full flex-wrap items-center justify-end gap-4 *:w-fit">
                 {reservation?.status !== "checked-in" && (
                   <PrimaryButton
                     variant="red"
@@ -349,7 +349,7 @@ function Booked() {
                       Make Payment
                     </PrimaryButton>
                   ) : (
-                    <div className="inline-block bg-green-100 text-primary px-4 py-3 border-primary/50 border rounded-md font-medium">
+                    <div className="inline-block rounded-md border border-primary/50 bg-green-100 px-4 py-3 font-medium text-primary">
                       Free Reservation
                     </div>
                   ))}
@@ -391,7 +391,7 @@ function Booked() {
       </SidebarOptions>
 
       <Modal isOpen={isOpen} onClose={handleClose} className="max-w-lg">
-        <div className="min-h-[20vh] grid place-items-center space-y-8">
+        <div className="grid min-h-[20vh] place-items-center space-y-8">
           <FaCircleQuestion className="text-6xl text-primary" />
 
           <p className="text-center text-lg">
@@ -408,7 +408,7 @@ function Booked() {
             this reservation?
           </p>
 
-          <div className="flex gap-4 max-sm:flex-col max-sm:mt-5 pb-4">
+          <div className="flex gap-4 pb-4 max-sm:mt-5 max-sm:flex-col">
             <PrimaryButton
               onClick={handleClose}
               disabled={isLoading}
@@ -424,7 +424,7 @@ function Booked() {
               }
             >
               {isLoading || checkinCheckoutCancelReservation?.isPending ? (
-                <Spinner />
+                <LegacySpinner />
               ) : (
                 "Yes"
               )}

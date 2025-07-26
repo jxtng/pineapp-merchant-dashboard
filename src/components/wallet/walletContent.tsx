@@ -2,8 +2,8 @@
 
 import { type ReactNode, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import FundWallet from "@/src/components/dashboard/fundWallet";
-import WalletOverview from "@/src/components/dashboard/walletOverview";
+import FundWallet from "@/components/dashboard/fundWallet";
+import WalletOverview from "@/components/dashboard/walletOverview";
 import { PayPayeHistory, PayPurchaseTax, PayVatHistory } from "./tax";
 
 const TabButton = ({

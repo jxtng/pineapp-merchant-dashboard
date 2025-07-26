@@ -1,8 +1,8 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
-import ServiceCategoriesContent from "@/src/components/dashboard/serviceCategories/serviceCategoriesContent";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
+import ServiceCategoriesContent from "@/components/dashboard/serviceCategories/serviceCategoriesContent";
+import NotPermittedPage from "@/components/NotPermittedPage";
 
 export default function ServiceCategoriesPage() {
   const { hasPermission } = usePermissionRedirect();

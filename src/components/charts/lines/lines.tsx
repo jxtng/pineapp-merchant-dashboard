@@ -1,7 +1,7 @@
-import { dayLabels } from "@/src/hooks/dashboardQueries/dashBoardQueries";
+import { dayLabels } from "@/hooks/dashboardQueries/dashBoardQueries";
 import { useDrawingArea } from "@mui/x-charts";
 import { LineChart } from "@mui/x-charts/LineChart";
-import Spinner from "../../spinner";
+import LegacySpinner from "../../spinner";
 
 export function GridLinesChart({
   height,
@@ -22,48 +22,48 @@ export function GridLinesChart({
     activeGraph === "daily" && data?.daily?.sales
       ? data?.daily?.sales
       : activeGraph === "weekly" && data?.weekly?.sales
-      ? data?.weekly?.sales
-      : activeGraph === "monthly" && data?.monthly?.sales
-      ? data?.monthly?.sales
-      : activeGraph === "yearly" && data?.yearly?.sales
-      ? data?.yearly?.sales
-      : defaultSales;
+        ? data?.weekly?.sales
+        : activeGraph === "monthly" && data?.monthly?.sales
+          ? data?.monthly?.sales
+          : activeGraph === "yearly" && data?.yearly?.sales
+            ? data?.yearly?.sales
+            : defaultSales;
 
   let series2 =
     activeGraph === "daily" && data?.daily?.revenue
       ? data?.daily?.revenue
       : activeGraph === "weekly" && data?.weekly?.revenue
-      ? data?.weekly?.revenue
-      : activeGraph === "monthly" && data?.monthly?.revenue
-      ? data?.monthly?.revenue
-      : activeGraph === "yearly" && data?.yearly?.revenue
-      ? data?.yearly?.revenue
-      : defaultRevenue;
+        ? data?.weekly?.revenue
+        : activeGraph === "monthly" && data?.monthly?.revenue
+          ? data?.monthly?.revenue
+          : activeGraph === "yearly" && data?.yearly?.revenue
+            ? data?.yearly?.revenue
+            : defaultRevenue;
 
   // Define xLabels
   let xLabels: string[] =
     activeGraph === "daily"
       ? dayLabels.slice(0, series1.length)
       : activeGraph === "weekly"
-      ? ["Week 1", "Week 2", "Week 3", "Week 4"]
-      : activeGraph === "monthly"
-      ? Array.from({ length: 12 }, (_, i) => `Month ${i + 1}`) // Monthly graph needs 12 xLabels
-      : activeGraph === "yearly"
-      ? [
-          "Jan",
-          "Feb",
-          "Mar",
-          "Apr",
-          "May",
-          "Jun",
-          "Jul",
-          "Aug",
-          "Sep",
-          "Oct",
-          "Nov",
-          "Dec",
-        ]
-      : [];
+        ? ["Week 1", "Week 2", "Week 3", "Week 4"]
+        : activeGraph === "monthly"
+          ? Array.from({ length: 12 }, (_, i) => `Month ${i + 1}`) // Monthly graph needs 12 xLabels
+          : activeGraph === "yearly"
+            ? [
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug",
+                "Sep",
+                "Oct",
+                "Nov",
+                "Dec",
+              ]
+            : [];
 
   // Truncate series to match xLabels
   series1 = series1.slice(0, xLabels.length);
@@ -72,17 +72,17 @@ export function GridLinesChart({
   const yLabels = [0, 1, 2, 3, 4, 5];
 
   return isLoading ? (
-    <Spinner />
+    <LegacySpinner />
   ) : (
     <LineChart
       yAxis={[
         {
           min: 0,
           data: yLabels,
-          valueFormatter: (value) => `${value}k`,
+          valueFormatter: (value: string) => `${value}k`,
         },
       ]}
-      slotProps={{ legend: { hidden: true } }}
+      slotProps={{ legend: { sx: { display: "none" } } }}
       xAxis={[
         {
           data: xLabels,

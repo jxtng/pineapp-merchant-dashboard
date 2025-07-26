@@ -1,21 +1,21 @@
 "use client";
-import Empty from "@/src/components/Empty";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Select from "@/src/components/select/select";
-import Spinner from "@/src/components/spinner";
-import PurchaseTaxCard from "@/src/components/statCards/purchaseTaxCard";
-import { useGetAccountByReference } from "@/src/hooks/dashboardQueries/useAccounts";
-import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
-import { useListMerchantTaxes } from "@/src/hooks/dashboardQueries/useMerchantTax";
-import useDebounce from "@/src/hooks/useDebounce";
-import { addCommasToNumber } from "@/src/utils/function";
+import Empty from "@/components/Empty";
+import { PrimaryInput } from "@/components/inputs/input";
+import Select from "@/components/select/select";
+import LegacySpinner from "@/components/spinner";
+import PurchaseTaxCard from "@/components/statCards/purchaseTaxCard";
+import { useGetAccountByReference } from "@/hooks/dashboardQueries/useAccounts";
+import { useGetMerchantDetails } from "@/hooks/dashboardQueries/useMerchant";
+import { useListMerchantTaxes } from "@/hooks/dashboardQueries/useMerchantTax";
+import useDebounce from "@/hooks/useDebounce";
+import { addCommasToNumber } from "@/lib/utils";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import Link from "next/link";
 import { useState } from "react";
-import { usePayment } from "@/src/hooks/usePayment";
+import { usePayment } from "@/hooks/usePayment";
 import { toast } from "react-hot-toast";
-import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
+import { PaymentConfirmationModal } from "@/components/modals/PaymentConfirmationModal";
 
 export function PayPurchaseTax() {
   const {
@@ -29,7 +29,7 @@ export function PayPurchaseTax() {
   const { data, isLoading } = useListMerchantTaxes(
     "Purchase Tax",
     page,
-    debouncedInputValue
+    debouncedInputValue,
   );
 
   const { data: accounts, isLoading: isLoadingAccounts } =
@@ -56,7 +56,7 @@ export function PayPurchaseTax() {
 
   return (
     <div>
-      <div className="flex items-center w-full flex-col sm:flex-row gap-8 mb-10">
+      <div className="mb-10 flex w-full flex-col items-center gap-8 sm:flex-row">
         <div className="grow">
           <PrimaryInput
             name="search"
@@ -84,7 +84,7 @@ export function PayPurchaseTax() {
         </div> */}
         <Link
           href="/merchant/wallet-and-payment/purchase-tax-history"
-          className="text-primary underline underline-offset-1 hover:no-underline transition-colors"
+          className="text-primary underline underline-offset-1 transition-colors hover:no-underline"
         >
           View Purchase Tax History
         </Link>
@@ -92,7 +92,7 @@ export function PayPurchaseTax() {
 
       {isLoading || isLoadingAccounts || isLoadingDetails ? (
         <div className="py-6">
-          <Spinner />
+          <LegacySpinner />
         </div>
       ) : isEmpty(data?.tax) ? (
         <div className="py-6">

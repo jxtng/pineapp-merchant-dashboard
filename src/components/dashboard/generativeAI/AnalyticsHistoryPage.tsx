@@ -3,13 +3,13 @@ import { useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
-import aiMessageIcon from "@/src/assets/dashboardIcons/aiMessageIcon.png";
-import noResult from "@/src/assets/dashboardIcons/aiNoResult.svg";
+import useAiAnalyticsQueries from "@/hooks/dashboardQueries/aiAnalyticsQueries";
+import aiMessageIcon from "@/assets/dashboardIcons/aiMessageIcon.png";
+import noResult from "@/assets/dashboardIcons/aiNoResult.svg";
 import dayjs from "dayjs";
-import Empty from "@/src/components/Empty";
-import { formatData, formatIsoDate } from "@/src/utils/function";
-import DateFilterDropdown from "@/src/components/select/DateFilterDropdown";
+import Empty from "@/components/Empty";
+import { formatData, formatIsoDate } from "@/lib/utils";
+import DateFilterDropdown from "@/components/select/DateFilterDropdown";
 import { IoArrowBack } from "react-icons/io5";
 
 interface Result {

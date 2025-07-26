@@ -1,15 +1,15 @@
 "use client";
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import AuthLayout from "@/src/components/layouts/authLayout";
-import Spinner from "@/src/components/spinner";
+import { PrimaryButton } from "@/components/button/button";
+import { PrimaryInput } from "@/components/inputs/input";
+import AuthLayout from "@/components/layouts/authLayout";
+import LegacySpinner from "@/components/spinner";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import Link from "next/link";
 import { useState } from "react";
-import { phoneNumberSchema } from "@/src/utils/schemas";
-import useAuthQueries from "@/src/hooks/auth/useAuthQueries";
-import PhoneNumberInput from "@/src/components/inputs/PhoneNumberInput";
+import { phoneNumberSchema } from "@/lib/schemas";
+import useAuthQueries from "@/hooks/auth/useAuthQueries";
+import PhoneNumberInput from "@/components/inputs/PhoneNumberInput";
 
 export default function ForgotPassword() {
   const { forgotPasswordMutation } = useAuthQueries();
@@ -23,7 +23,7 @@ export default function ForgotPassword() {
         : Yup.object({ phone_number: phoneNumberSchema }),
     async onSubmit({ email, phone_number }) {
       await forgotPasswordMutation.mutateAsync(
-        mode === "email" ? { email } : { phone_number }
+        mode === "email" ? { email } : { phone_number },
       );
     },
   });
@@ -33,7 +33,7 @@ export default function ForgotPassword() {
       title="Forgot Password?"
       subTitle="Please enter your phone number to recover your password"
     >
-      <form onSubmit={form.handleSubmit} className="flex-col flex gap-6 mb-6">
+      <form onSubmit={form.handleSubmit} className="mb-6 flex flex-col gap-6">
         {mode === "email" ? (
           <PrimaryInput
             name="email"
@@ -61,7 +61,7 @@ export default function ForgotPassword() {
           />
         )}
 
-        <div className="flex justify-between items-center">
+        <div className="flex items-center justify-between">
           <button
             type="button"
             onClick={() => setMode(mode === "phone" ? "email" : "phone")}
@@ -77,11 +77,11 @@ export default function ForgotPassword() {
           size="sm"
           type="submit"
         >
-          {form.isSubmitting ? <Spinner /> : "Request Confirmation Code"}
+          {form.isSubmitting ? <LegacySpinner /> : "Request Confirmation Code"}
         </PrimaryButton>
       </form>
 
-      <div className="text-center mt-11">
+      <div className="mt-11 text-center">
         <span>
           Don't have an account? <Link href="/register">Register Here</Link>
         </span>

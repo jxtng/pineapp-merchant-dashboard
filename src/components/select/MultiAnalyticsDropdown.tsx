@@ -1,10 +1,10 @@
 "use client";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import { useRef, useState, useEffect } from "react";
 import { RxCaretDown } from "react-icons/rx";
-import { useOnClickOutside } from "@/src/hooks/useClickoutside";
+import { useOnClickOutside } from "@/hooks/useClickoutside";
 import { FaPlus, FaTimes } from "react-icons/fa";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 
 type MultiAnalyticsDropdownProps = {
   label?: string;
@@ -98,10 +98,10 @@ const MultiAnalyticsDropdown = ({
   const getAllOptions = () => {
     // Ensure we have unique options
     const uniqueOptions = Array.from(
-      new Set([...defaultOptions, ...customOptions])
+      new Set([...defaultOptions, ...customOptions]),
     );
     return uniqueOptions.filter(
-      (option) => !values.includes(option) && option !== ""
+      (option) => !values.includes(option) && option !== "",
     );
   };
 
@@ -111,7 +111,7 @@ const MultiAnalyticsDropdown = ({
     if (!searchTerm) return allOptions;
 
     return allOptions.filter((option) =>
-      option.toLowerCase().includes(searchTerm.toLowerCase())
+      option.toLowerCase().includes(searchTerm.toLowerCase()),
     );
   };
 
@@ -168,15 +168,15 @@ const MultiAnalyticsDropdown = ({
   const showCreateOption =
     searchTerm &&
     !filteredOptions.some(
-      (option) => option.toLowerCase() === searchTerm.toLowerCase()
+      (option) => option.toLowerCase() === searchTerm.toLowerCase(),
     );
 
   return (
     <div className="w-full" ref={divRef}>
       {label && (
-        <label className="block text-sm font-medium text-gray-600 mb-2">
+        <label className="mb-2 block text-sm font-medium text-gray-600">
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
+          {required && <span className="ml-1 text-red-500">*</span>}
         </label>
       )}
 
@@ -187,17 +187,17 @@ const MultiAnalyticsDropdown = ({
             {values.map((value, index) => (
               <div
                 key={index}
-                className="inline-flex items-center bg-primary text-white font-medium text-sm px-3 py-1.5 rounded-full"
+                className="inline-flex items-center rounded-full bg-primary px-3 py-1.5 text-sm font-medium text-white"
               >
                 <span className="mr-2">{value}</span>{" "}
                 <button
                   type="button"
                   onClick={() => handleRemoveOption(value)}
-                  className="text-white hover:text-gray-100 transition-colors"
+                  className="text-white transition-colors hover:text-gray-100"
                   title={`Remove ${value}`}
                   aria-label={`Remove ${value}`}
                 >
-                  <FaTimes className="w-3 h-3" />
+                  <FaTimes className="h-3 w-3" />
                 </button>
               </div>
             ))}
@@ -208,29 +208,29 @@ const MultiAnalyticsDropdown = ({
           type="button"
           onClick={handleClick}
           className={classNames(
-            "w-full h-[65px] flex items-center justify-between px-4 py-2 border border-gray-300 rounded-[10px] bg-white text-left transition-colors",
+            "flex h-[65px] w-full items-center justify-between rounded-[10px] border border-gray-300 bg-white px-4 py-2 text-left transition-colors",
             showOptions
               ? "border-primary ring-1 ring-primary"
               : "hover:border-gray-400",
-            error ? "border-red-500" : ""
+            error ? "border-red-500" : "",
           )}
         >
           <span
             className={classNames(
               values.length === 0 ? "text-gray-400" : "text-gray-700",
-              "truncate"
+              "truncate",
             )}
           >
             {values.length === 0
               ? placeholder
               : values.length > 1
-              ? `${values.length} selected`
-              : values[0]}
+                ? `${values.length} selected`
+                : values[0]}
           </span>
           <RxCaretDown
             className={classNames(
-              "w-5 h-5 transition-transform duration-200 shrink-0 ml-2",
-              showOptions ? "rotate-180" : ""
+              "ml-2 h-5 w-5 shrink-0 transition-transform duration-200",
+              showOptions ? "rotate-180" : "",
             )}
           />
         </button>
@@ -238,17 +238,17 @@ const MultiAnalyticsDropdown = ({
         {showOptions && (
           <div
             ref={dropdownRef}
-            className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-[10px] shadow-lg z-50 max-h-60 overflow-hidden"
+            className="absolute top-full right-0 left-0 z-50 mt-1 max-h-60 overflow-hidden rounded-[10px] border border-gray-200 bg-white shadow-lg"
           >
             {/* Search input */}
-            <div className="p-3 border-b border-gray-200">
+            <div className="border-b border-gray-200 p-3">
               <input
                 ref={inputRef}
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search or type to add new..."
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-sm"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
               />
             </div>
 
@@ -263,11 +263,11 @@ const MultiAnalyticsDropdown = ({
                       key={index}
                       type="button"
                       onClick={() => handleSelectOption(option)}
-                      className="w-full px-4 py-2 text-left hover:bg-primary hover:bg-opacity-10 transition-colors flex items-center justify-between"
+                      className="hover:bg-opacity-10 flex w-full items-center justify-between px-4 py-2 text-left transition-colors hover:bg-primary"
                     >
                       <span className="text-gray-700">{option}</span>
                       {isCustom && (
-                        <span className="text-xs text-primary bg-primary bg-opacity-10 px-2 py-1 rounded">
+                        <span className="bg-opacity-10 rounded bg-primary px-2 py-1 text-xs text-primary">
                           Custom
                         </span>
                       )}
@@ -275,7 +275,7 @@ const MultiAnalyticsDropdown = ({
                   );
                 })
               ) : (
-                <div className="px-4 py-2 text-gray-500 text-sm">
+                <div className="px-4 py-2 text-sm text-gray-500">
                   No options found
                 </div>
               )}
@@ -286,18 +286,18 @@ const MultiAnalyticsDropdown = ({
                   type="button"
                   onClick={handleCreateNew}
                   disabled={isCreating}
-                  className="w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors flex items-center border-t border-gray-200"
+                  className="flex w-full items-center border-t border-gray-200 px-4 py-2 text-left transition-colors hover:bg-gray-50"
                 >
                   {" "}
                   {isCreating ? (
                     <>
-                      <Spinner size="w-4 h-4" containerClass="mr-2" />
+                      <LegacySpinner size="w-4 h-4" containerClass="mr-2" />
                       <span className="text-gray-600">Adding...</span>
                     </>
                   ) : (
                     <>
-                      <FaPlus className="w-3 h-3 mr-2 text-primary" />
-                      <span className="text-primary font-medium">
+                      <FaPlus className="mr-2 h-3 w-3 text-primary" />
+                      <span className="font-medium text-primary">
                         Add "{searchTerm}"
                       </span>
                     </>

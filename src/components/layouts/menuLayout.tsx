@@ -8,9 +8,9 @@ import { SidebarDrawer } from "./sidebarDrawer";
 import { NewCategoryForm, ProductForm } from "../updateCards.tsx/ProductForm";
 import useProductMutations, {
   useProductCategories,
-} from "@/src/hooks/dashboardQueries/productQueries";
-import { ProductQueryParams } from "@/src/schemas/product.schema";
-import { classNames } from "@/src/utils/function";
+} from "@/hooks/dashboardQueries/productQueries";
+import { ProductQueryParams } from "@/schemas/product.schema";
+import { classNames } from "@/lib/utils";
 import { BulkProductUploadDialog } from "../dashboard/products/BulkProductsUploadDialog";
 
 interface HeaderProps {

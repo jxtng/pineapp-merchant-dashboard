@@ -1,4 +1,4 @@
-import msg from "@/src/assets/dashboardIcons/notificationMsg.svg";
+import msg from "@/assets/dashboardIcons/notificationMsg.svg";
 import Image from "next/image";
 import { HiTrash } from "react-icons/hi2";
 

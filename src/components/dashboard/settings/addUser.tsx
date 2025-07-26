@@ -1,11 +1,11 @@
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
+import { PrimaryButton } from "@/components/button/button";
+import { PrimaryInput } from "@/components/inputs/input";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { useQuickAddStaff } from "@/src/hooks/dashboardQueries/useSettings";
-import { QuickAddStaffPayload } from "@/src/schemas/staff";
-import { PrimarySelection } from "@/src/components/inputs/select";
-import { PasswordRequirements } from "@/src/components/inputs/PasswordRequirements";
+import { useQuickAddStaff } from "@/hooks/dashboardQueries/useSettings";
+import { QuickAddStaffPayload } from "@/schemas/staff";
+import { PrimarySelection } from "@/components/inputs/select";
+import { PasswordRequirements } from "@/components/inputs/PasswordRequirements";
 
 const quickAddStaffSchema = Yup.object({
   name: Yup.string().required("Name is required"),

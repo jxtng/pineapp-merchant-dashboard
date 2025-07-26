@@ -1,19 +1,19 @@
 "use client";
 
-import { PrimaryButton } from "@/src/components/button/button";
+import { PrimaryButton } from "@/components/button/button";
 import useStaff, {
   useSingleStaff,
-} from "@/src/hooks/dashboardQueries/staffQueries";
-import { addCommasToNumber } from "@/src/utils/function";
+} from "@/hooks/dashboardQueries/staffQueries";
+import { addCommasToNumber } from "@/lib/utils";
 import Image from "next/image";
 import { useParams, usePathname, useRouter } from "next/navigation";
-import Spinner from "../../spinner";
+import LegacySpinner from "../../spinner";
 import Modal, { useModal } from "../../modals/modal";
 import { CgDanger } from "react-icons/cg";
 import SidebarOptions from "../../layouts/sidebarOptions";
 import NewStaffCard from "./newStaffCard";
 import { useSetAtom } from "jotai";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 
 const StaffDetails = () => {
   const params = useParams();
@@ -39,7 +39,7 @@ const StaffDetails = () => {
     <article>
       {isLoading ? (
         <>
-          <Spinner />
+          <LegacySpinner />
           <span className="sr-only">'Loading...'</span>
         </>
       ) : isError ? (
@@ -47,10 +47,10 @@ const StaffDetails = () => {
       ) : (
         <section className="grid gap-5 font-poppins">
           <div className="space-y-8">
-            <h2 className="font-medium text-[1.5625rem]">Profile image</h2>
+            <h2 className="text-[1.5625rem] font-medium">Profile image</h2>
 
-            <div className="flex flex-col gap-4 items-center w-fit">
-              <div className="aspect-square w-37.5 md:w-62.5 xl:w-83.25 relative rounded-full overflow-hidden border border-primary">
+            <div className="flex w-fit flex-col items-center gap-4">
+              <div className="relative aspect-square w-37.5 overflow-hidden rounded-full border border-primary md:w-62.5 xl:w-83.25">
                 {data?.staff?.image ? (
                   <Image
                     src={data?.staff?.image}
@@ -60,8 +60,8 @@ const StaffDetails = () => {
                     className="size-full object-cover"
                   />
                 ) : (
-                  <div className="size-full bg-white border-primary/80 grid place-items-center">
-                    <span className="text-neutral-800 text-4xl md:text-6xl">
+                  <div className="grid size-full place-items-center border-primary/80 bg-white">
+                    <span className="text-4xl text-neutral-800 md:text-6xl">
                       {data?.staff?.name
                         ?.split(" ")
                         .map((name: any[]) => name[0])
@@ -78,7 +78,7 @@ const StaffDetails = () => {
                 Change Profile Picture
               </button> */}
 
-              <div className="space-y-4 mt-4">
+              <div className="mt-4 space-y-4">
                 {/* <PrimaryButton onClick={() => setOpenSidebar(true)}>
                 Edit profile
                 </PrimaryButton> */}
@@ -105,11 +105,11 @@ const StaffDetails = () => {
 
           <div className="space-y-10">
             <div className="space-y-6.25 pt-4">
-              <h2 className="font-medium text-[1.5625rem]">
+              <h2 className="text-[1.5625rem] font-medium">
                 Employee Personal Details
               </h2>
 
-              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid sm:grid-cols-2 gap-5 p-6.25">
+              <div className="grid gap-5 rounded-[0.625rem] border border-primary bg-[#008B4D0A] p-6.25 sm:grid-cols-2">
                 <TextItem title="Full Name" content={data?.staff?.name} />
                 <TextItem title="Email" content={data?.staff?.email} />
                 <TextItem
@@ -122,10 +122,10 @@ const StaffDetails = () => {
             </div>
 
             <div className="space-y-6.25">
-              <h2 className="font-medium text-[1.5625rem]">
+              <h2 className="text-[1.5625rem] font-medium">
                 Employee Job Details
               </h2>
-              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid grid-cols-2 auto-cols-max gap-5 p-6.25">
+              <div className="grid auto-cols-max grid-cols-2 gap-5 rounded-[0.625rem] border border-primary bg-[#008B4D0A] p-6.25">
                 <TextItem
                   title="Role"
                   content={
@@ -153,8 +153,8 @@ const StaffDetails = () => {
             </div>
 
             <div className="space-y-6.25">
-              <h2 className="font-medium text-[1.5625rem]">Salary Details</h2>
-              <div className="bg-[#008B4D0A] border border-primary rounded-[0.625rem] grid grid-cols-2 auto-cols-max gap-5 p-6.25">
+              <h2 className="text-[1.5625rem] font-medium">Salary Details</h2>
+              <div className="grid auto-cols-max grid-cols-2 gap-5 rounded-[0.625rem] border border-primary bg-[#008B4D0A] p-6.25">
                 <TextItem
                   title="Account Number"
                   content={
@@ -178,7 +178,7 @@ const StaffDetails = () => {
                 <TextItem
                   title="Net Salary"
                   content={`₦${addCommasToNumber(
-                    data?.staff?.salary?.basic - data?.staff?.salary?.paye
+                    data?.staff?.salary?.basic - data?.staff?.salary?.paye,
                   )}`}
                 />
                 <TextItem
@@ -194,16 +194,16 @@ const StaffDetails = () => {
       )}
 
       <Modal isOpen={isOpen} onClose={closeModal} className="max-w-lg">
-        <CgDanger size={"2x"} className="w-12 h-12 mx-auto text-red-500" />
-        <div className="min-h-[20vh] grid place-items-center">
+        <CgDanger size={"2x"} className="mx-auto h-12 w-12 text-red-500" />
+        <div className="grid min-h-[20vh] place-items-center">
           <p>
             Are you sure you want to delete{" "}
-            <span className="text-primary font-medium">
+            <span className="font-medium text-primary">
               {data?.staff?.name}
             </span>
             ?
           </p>
-          <div className="flex gap-4 max-sm:flex-col max-sm:mt-5">
+          <div className="flex gap-4 max-sm:mt-5 max-sm:flex-col">
             <PrimaryButton
               onClick={closeModal}
               disabled={deleteStaff?.isPending}
@@ -215,7 +215,7 @@ const StaffDetails = () => {
               variant="red"
               disabled={deleteStaff?.isPending}
             >
-              {deleteStaff?.isPending ? <Spinner /> : "Yes, Delete"}
+              {deleteStaff?.isPending ? <LegacySpinner /> : "Yes, Delete"}
             </PrimaryButton>
           </div>
         </div>
@@ -232,7 +232,7 @@ export default StaffDetails;
 const TextItem = ({ title, content }: { title: string; content: string }) => {
   return (
     <div className="flex flex-col font-poppins">
-      <p className="font-medium text-primary text-sm">{title}</p>
+      <p className="text-sm font-medium text-primary">{title}</p>
       <p className="font-light text-neutral-800">{content}</p>
     </div>
   );

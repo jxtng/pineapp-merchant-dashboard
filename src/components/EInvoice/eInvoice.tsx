@@ -1,11 +1,11 @@
 import { useState, ChangeEvent, useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PrimaryInput } from "../inputs/input";
-import { formatTimestamp, classNames } from "@/src/utils/function";
+import { formatTimestamp, classNames } from "@/lib/utils";
 import Empty from "../Empty";
 import Modal, { useModal } from "../modals/modal";
 import SelectedItemModal from "../modals/SelectedItemModal";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 import InvoiceCard from "./invoiceCard";
 import InvoiceTable from "./invoiceTable";
 import { DashboardCard } from "../statCards/dashboardCard";
@@ -15,7 +15,7 @@ import {
   type InvoiceTabs,
   useGetInvoices,
   useGetInvoiceSummary,
-} from "@/src/hooks/dashboardQueries/invoiceQueries";
+} from "@/hooks/dashboardQueries/invoiceQueries";
 import { Pagination } from "@mui/material";
 
 const tabs: { id: InvoiceTabs; icon: React.ReactNode }[] = [
@@ -120,8 +120,8 @@ const EInvoice = () => {
         activeTab === "invoice"
           ? "Total Number of Invoices Generated"
           : activeTab === "receipt"
-          ? "Total Number of Receipts Generated"
-          : "Total Number of Transaction Invoices",
+            ? "Total Number of Receipts Generated"
+            : "Total Number of Transaction Invoices",
     },
     {
       amount: invoiceSummary?.data?.summary?.totalSales,
@@ -129,8 +129,8 @@ const EInvoice = () => {
         activeTab === "invoice"
           ? "Total e-Invoice Revenue"
           : activeTab === "receipt"
-          ? "Total e-Receipt Revenue"
-          : "Total Transaction Revenue",
+            ? "Total e-Receipt Revenue"
+            : "Total Transaction Revenue",
     },
     {
       amount: invoiceSummary?.data?.summary?.averageOrderValue,
@@ -138,8 +138,8 @@ const EInvoice = () => {
         activeTab === "invoice"
           ? "Average e-Invoice Value"
           : activeTab === "receipt"
-          ? "Average e-Receipt Value"
-          : "Average Transaction Value",
+            ? "Average e-Receipt Value"
+            : "Average Transaction Value",
     },
   ];
 
@@ -190,7 +190,7 @@ const EInvoice = () => {
   });
 
   const renderStats = () => (
-    <section className="flex items-center mb-4 flex-wrap gap-4">
+    <section className="mb-4 flex flex-wrap items-center gap-4">
       {stats.map((stat, i) => (
         <DashboardCard
           key={i}
@@ -205,8 +205,8 @@ const EInvoice = () => {
   );
 
   const renderSearchAndViewMode = () => (
-    <section className="flex max-md:flex-col items-center gap-4">
-      <div className="flex-1 w-full relative rounded-md bg-green-50/50">
+    <section className="flex items-center gap-4 max-md:flex-col">
+      <div className="relative w-full flex-1 rounded-md bg-green-50/50">
         <PrimaryInput
           variant="plain"
           type="search"
@@ -231,14 +231,14 @@ const EInvoice = () => {
   const renderContent = () => {
     if (isLoading) {
       return (
-        <div className="my-4 w-full grid place-items-center">
-          <Spinner />
+        <div className="my-4 grid w-full place-items-center">
+          <LegacySpinner />
         </div>
       );
     }
     if (error) {
       return (
-        <div className="my-4 w-full grid place-items-center">
+        <div className="my-4 grid w-full place-items-center">
           <p>
             Error fetching {invoiceTabMap[activeTab]}: {error.message}
           </p>
@@ -253,7 +253,7 @@ const EInvoice = () => {
     return (
       <>
         {viewMode === "card" ? (
-          <section className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <section className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {filteredInvoices.map((order: Record<string, any>) => (
               <InvoiceCard
                 onClick={() => handleOpenDetails(order)}
@@ -274,17 +274,17 @@ const EInvoice = () => {
   return (
     <>
       <article className="space-y-8">
-        <div className="w-full max-w-[90%] mx-auto bg-neutral-100 p-1.5 rounded-xl shadow-sm">
-          <div className="grid grid-cols-3 gap-2 relative">
+        <div className="mx-auto w-full max-w-[90%] rounded-xl bg-neutral-100 p-1.5 shadow-sm">
+          <div className="relative grid grid-cols-3 gap-2">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 className={classNames(
-                  "relative py-3 px-2 transition-all duration-300 rounded-lg",
+                  "relative rounded-lg px-2 py-3 transition-all duration-300",
                   activeTab === tab.id
-                    ? "bg-primary text-white font-semibold"
-                    : "bg-transparent text-neutral-600 hover:bg-neutral-200/50"
+                    ? "bg-primary font-semibold text-white"
+                    : "bg-transparent text-neutral-600 hover:bg-neutral-200/50",
                 )}
                 onClick={() => router.push(`${pathname}?tab=${tab.id}`)}
               >
@@ -303,7 +303,7 @@ const EInvoice = () => {
         {renderContent()}
         {totalPages > 1 && (filteredInvoices.length >= 20 || page > 0) && (
           <Pagination
-            className="w-fit mx-auto my-4"
+            className="mx-auto my-4 w-fit"
             page={page}
             count={totalPages}
             onChange={(_, page) => setPage(page)}

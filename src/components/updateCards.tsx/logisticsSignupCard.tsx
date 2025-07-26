@@ -1,9 +1,9 @@
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 import { useAtom } from "jotai";
 import { PrimaryInput } from "../inputs/input";
-import { useSubscribeLogistics } from "@/src/hooks/dashboardQueries/useSettings";
-import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
-import { notify } from "@/src/utils/function";
+import { useSubscribeLogistics } from "@/hooks/dashboardQueries/useSettings";
+import { useGetMerchantDetails } from "@/hooks/dashboardQueries/useMerchant";
+import { notify } from "@/lib/utils";
 
 type Props = {
   companyDetails: {

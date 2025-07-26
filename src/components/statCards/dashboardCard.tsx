@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { SmallGraph } from "../SVGAssets";
 import { type ReactNode } from "react";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import { IconType } from "react-icons/lib";
 
 interface DashboardCardProps {

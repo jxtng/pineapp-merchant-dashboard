@@ -10,21 +10,21 @@ import { HiOutlineMail, HiOutlinePhone } from "react-icons/hi";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 // Components
-import { PrimaryInput } from "@/src/components/inputs/input";
-import SidebarOptions from "@/src/components/layouts/sidebarOptions";
-import LogisticsCard from "@/src/components/statCards/logisticsCard";
-import LogisticsSignupCard from "@/src/components/updateCards.tsx/logisticsSignupCard";
-import Spinner from "../../spinner";
+import { PrimaryInput } from "@/components/inputs/input";
+import SidebarOptions from "@/components/layouts/sidebarOptions";
+import LogisticsCard from "@/components/statCards/logisticsCard";
+import LogisticsSignupCard from "@/components/updateCards.tsx/logisticsSignupCard";
+import LegacySpinner from "../../spinner";
 import Empty from "../../Empty";
 
 // State and Hooks
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 import {
   useGetLogistics,
   useFetchSubscribedLogistics,
   useUnsubscribeLogistics,
-} from "@/src/hooks/dashboardQueries/useSettings";
-import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
+} from "@/hooks/dashboardQueries/useSettings";
+import { useGetMerchantDetails } from "@/hooks/dashboardQueries/useMerchant";
 
 // Types
 interface LogisticsCompany {
@@ -53,21 +53,21 @@ const SubscribedLogisticsCard = ({
     initial={{ opacity: 0, scale: 0.95 }}
     animate={{ opacity: 1, scale: 1 }}
     transition={{ duration: 0.3 }}
-    className="bg-[#008B4D0A] border border-[#D1E7DD] rounded-[12px] p-[42px] w-full max-w-[1000px] h-[341px] shadow-lg flex flex-col gap-[39px]"
+    className="flex h-[341px] w-full max-w-[1000px] flex-col gap-[39px] rounded-[12px] border border-[#D1E7DD] bg-[#008B4D0A] p-[42px] shadow-lg"
   >
-    <div className="flex justify-between items-center mb-3">
-      <p className="font-bold text-lg text-[#333]">{company.name}</p>
+    <div className="mb-3 flex items-center justify-between">
+      <p className="text-lg font-bold text-[#333]">{company.name}</p>
       <button
         type="button"
         onClick={() => onUnsubscribe(company._id)}
         disabled={isUnsubscribing}
         className={`${
           isUnsubscribing ? "bg-gray-300" : "bg-[#D206061F] hover:bg-[#d3a8a8]"
-        } border border-[#3333331F] text-[#7A3C3C] px-4 py-2 rounded text-sm transition`}
+        } rounded border border-[#3333331F] px-4 py-2 text-sm text-[#7A3C3C] transition`}
       >
         {isUnsubscribing ? (
           <span className="flex items-center justify-center">
-            <AiOutlineLoading3Quarters className="animate-spin mr-2 h-4 w-4 text-[#7A3C3C]" />
+            <AiOutlineLoading3Quarters className="mr-2 h-4 w-4 animate-spin text-[#7A3C3C]" />
             Unsubscribing...
           </span>
         ) : (
@@ -76,13 +76,13 @@ const SubscribedLogisticsCard = ({
       </button>
     </div>
     <p className="text-sm text-gray-800">{company.address}</p>
-    <p className="text-sm text-gray-800 mb-2">
+    <p className="mb-2 text-sm text-gray-800">
       Coverage: {company.service_coverage}
     </p>
     <div className="space-y-2">
       <a
         href={`tel:${company.business_phone}`}
-        className="flex items-center text-[#333] font-semibold space-x-2 hover:text-green-600"
+        className="flex items-center space-x-2 font-semibold text-[#333] hover:text-green-600"
       >
         <span>Contact:</span>
         <span>{company.business_phone}</span>
@@ -91,7 +91,7 @@ const SubscribedLogisticsCard = ({
       </a>
       <a
         href={`mailto:${company.business_email}`}
-        className="flex items-center font-semibold text-[#333] space-x-2 hover:text-green-600"
+        className="flex items-center space-x-2 font-semibold text-[#333] hover:text-green-600"
       >
         <span>Email:</span>
         <span>{company.business_email}</span>
@@ -114,7 +114,7 @@ export default function Logistics(): JSX.Element {
   // Filter logistics companies based on search query
   const filteredLogisticsCompanies = logisticsData?.logistics?.filter(
     (company: LogisticsCompany) =>
-      company.name.toLowerCase().includes(searchQuery.toLowerCase())
+      company.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const handleLogisticsCardClick = (company: LogisticsCompany) => {
@@ -130,7 +130,7 @@ export default function Logistics(): JSX.Element {
   };
 
   const renderLogisticsGrid = () => {
-    if (isLogisticsLoading) return <Spinner />;
+    if (isLogisticsLoading) return <LegacySpinner />;
 
     if (isEmpty(filteredLogisticsCompanies)) {
       return (
@@ -146,7 +146,7 @@ export default function Logistics(): JSX.Element {
         title="Click to view logistics signup details"
         onClick={() => handleLogisticsCardClick(company)}
         key={company._id}
-        className="flex justify-center w-full gap-10"
+        className="flex w-full justify-center gap-10"
       >
         <LogisticsCard
           location={company.address}
@@ -160,11 +160,11 @@ export default function Logistics(): JSX.Element {
   return (
     <div className="w-full flex-col">
       {/* Header and Search Section */}
-      <div className="items-center space-y-3 justify-center w-full">
-        <p className="lg:text-[25px] md:text-[20px] text-base leading-[30px] font-medium  text-center text-neutral-800">
+      <div className="w-full items-center justify-center space-y-3">
+        <p className="text-center text-base leading-[30px] font-medium text-neutral-800 md:text-[20px] lg:text-[25px]">
           Verified Logistics Companies in Enugu State
         </p>
-        <p className="text-center font-normal md:text-[15px] text-sm lg:text-[18px]  leading-[24px]">
+        <p className="text-center text-sm leading-[24px] font-normal md:text-[15px] lg:text-[18px]">
           Our platform provides a curated list of top-tier logistics providers,
           empowering businesses to seamlessly deliver orders to customers.
         </p>
@@ -179,11 +179,11 @@ export default function Logistics(): JSX.Element {
       </div>
 
       {/* Available Logistics Companies Grid */}
-      <div className="flex items-center justify-center h-full w-full">
-        <div className="w-full my-5 grid md:grid-cols-2 lg:grid-cols-3 lg:gap-x-2 gap-y-4 lg:gap-y-10 justify-center items-center">
+      <div className="flex h-full w-full items-center justify-center">
+        <div className="my-5 grid w-full items-center justify-center gap-y-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-2 lg:gap-y-10">
           {isLogisticsLoading ? (
-            <div className="md:col-span-2 lg:col-span-3 flex justify-center">
-              <Spinner />
+            <div className="flex justify-center md:col-span-2 lg:col-span-3">
+              <LegacySpinner />
             </div>
           ) : (
             renderLogisticsGrid()
@@ -220,23 +220,23 @@ export function SubscribedLogistics() {
         onSettled: () => {
           setUnsubscribingId(null);
         },
-      }
+      },
     );
   };
 
   return (
-    <div className="bg-[#008B4D0A] rounded-2xl p-6 mx-auto shadow-[0px_24px_32px_0px_rgba(0,0,0,0.14)]">
-      <div className="mt-10 flex flex-col items-center w-full">
-        <p className="text-center text-2xl font-semibold text-[#333] mb-6">
+    <div className="mx-auto rounded-2xl bg-[#008B4D0A] p-6 shadow-[0px_24px_32px_0px_rgba(0,0,0,0.14)]">
+      <div className="mt-10 flex w-full flex-col items-center">
+        <p className="mb-6 text-center text-2xl font-semibold text-[#333]">
           Subscribed Logistics
         </p>
-        <div className="w-full flex flex-col items-center space-y-6">
+        <div className="flex w-full flex-col items-center space-y-6">
           {isSubscribedLogisticsLoading ? (
-            <Spinner />
+            <LegacySpinner />
           ) : isEmpty(subscribedLogisticsData?.companies) ? (
             <Empty />
           ) : (
-            <div className="w-full flex flex-col items-center space-y-6">
+            <div className="flex w-full flex-col items-center space-y-6">
               {subscribedLogisticsData?.companies.map(
                 (company: LogisticsCompany) => (
                   <SubscribedLogisticsCard
@@ -245,7 +245,7 @@ export function SubscribedLogistics() {
                     onUnsubscribe={handleUnsubscribe}
                     isUnsubscribing={unsubscribingId === company._id}
                   />
-                )
+                ),
               )}
             </div>
           )}

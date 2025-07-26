@@ -1,7 +1,7 @@
 import React from "react";
 import Modal from "../../modals/modal";
 import Image from "next/image";
-import { formatCurrency, formatIsoDate } from "@/src/utils/function";
+import { formatCurrency, formatIsoDate } from "@/lib/utils";
 
 interface ServiceRequestDetailsModalProps {
   isOpen: boolean;

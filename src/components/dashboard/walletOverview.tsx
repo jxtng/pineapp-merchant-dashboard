@@ -1,7 +1,7 @@
 "use client";
 
 import { PiHandCoinsFill } from "react-icons/pi";
-import { useGetMerchantTaxSummary } from "@/src/hooks/dashboardQueries/useMerchantTax";
+import { useGetMerchantTaxSummary } from "@/hooks/dashboardQueries/useMerchantTax";
 import Link from "next/link";
 import { TaxAction } from "../statCards/card";
 import { DashboardCard } from "../statCards/dashboardCard";

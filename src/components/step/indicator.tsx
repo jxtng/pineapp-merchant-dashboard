@@ -1,4 +1,4 @@
-import correctTick from "@/src/assets/correct.svg";
+import correctTick from "@/assets/correct.svg";
 import Image from "next/image";
 import React from "react";
 
@@ -21,9 +21,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                 ? "bg-transparent text-primary"
                 : "bg-primary text-white"
             } ${
-              index !== currentStep
-                ? "border-2 border-primary"
-                : "border-none"
+              index !== currentStep ? "border-2 border-primary" : "border-none"
             } lg:h-[40px] w-[20px] h-[20px] lg:w-[40px] lg:text-base text-xs rounded-[50%] flex items-center justify-center text-center  relative`}
           >
             {index === currentStep ? (

@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import { ServiceOption } from "@/src/api/types";
-import useServiceQueries from "@/src/hooks/dashboardQueries/serviceQueries";
-import Spinner from "../../spinner";
+import { PrimaryButton } from "@/components/button/button";
+import { PrimaryInput } from "@/components/inputs/input";
+import { ServiceOption } from "@/api/types";
+import useServiceQueries from "@/hooks/dashboardQueries/serviceQueries";
+import LegacySpinner from "../../spinner";
 
 interface ServiceOptionFormProps {
   data?: ServiceOption;
@@ -68,7 +68,7 @@ export const ServiceOptionForm = ({
   return (
     <form onSubmit={formik.handleSubmit} className="space-y-6">
       <div className="mb-6">
-        <p className="text-gray-500 text-base font-medium mb-4">
+        <p className="mb-4 text-base font-medium text-gray-500">
           {data ? "Edit" : "Add"} service option{" "}
           {categoryName && `for ${categoryName}`}
         </p>
@@ -107,7 +107,7 @@ export const ServiceOptionForm = ({
         />
       </div>
 
-      <div className="pt-4 flex justify-end gap-4">
+      <div className="flex justify-end gap-4 pt-4">
         <PrimaryButton type="button" variant="transparent" onClick={onClose}>
           Cancel
         </PrimaryButton>
@@ -115,7 +115,7 @@ export const ServiceOptionForm = ({
         <PrimaryButton type="submit" disabled={isSubmitting || !formik.isValid}>
           {isSubmitting ? (
             <>
-              <Spinner size="size-4" /> Saving...
+              <LegacySpinner size="size-4" /> Saving...
             </>
           ) : data ? (
             "Update Option"

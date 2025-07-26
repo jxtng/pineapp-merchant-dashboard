@@ -1,10 +1,10 @@
 "use client";
 
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import NewOrder from "@/src/components/dashboard/order/newOrder";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
+import NewOrder from "@/components/dashboard/order/newOrder";
+import NotPermittedPage from "@/components/NotPermittedPage";
 
 export default function NewOrderPage() {
   const router = useRouter();

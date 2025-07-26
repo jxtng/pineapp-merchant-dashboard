@@ -2,7 +2,7 @@ import { styled } from "@mui/material/styles";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { useDrawingArea } from "@mui/x-charts/hooks";
 import * as React from "react";
-import { ReservationStatusCounts } from "@/src/schemas/reservation";
+import { ReservationStatusCounts } from "@/schemas/reservation";
 
 interface ChartProps {
   statusCounts?: ReservationStatusCounts;
@@ -58,7 +58,7 @@ export default function PieChartWithCenterLabel({ statusCounts }: ChartProps) {
   // Skip rendering pie chart if all values are 0
   const hasData = chartData.some((item) => item.value > 0);
   return (
-    <div className="flex flex-col w-full md:flex-row items-start md:items-center relative justify-start md:justify-center">
+    <div className="relative flex w-full flex-col items-start justify-start md:flex-row md:items-center md:justify-center">
       {hasData ? (
         <>
           <PieChart
@@ -66,7 +66,7 @@ export default function PieChartWithCenterLabel({ statusCounts }: ChartProps) {
             {...size}
             colors={customColors}
             slotProps={{
-              legend: { hidden: true },
+              legend: { sx: { display: "none" } },
             }}
           >
             <PieCenterLabel>Total: {totalReservations}</PieCenterLabel>
@@ -78,12 +78,12 @@ export default function PieChartWithCenterLabel({ statusCounts }: ChartProps) {
                 style={{ display: "flex", alignItems: "center" }}
               >
                 <div
-                  className="w-[28.18px] rounded-[100.66px] h-[10.07px] mr-[12px]"
+                  className="mr-[12px] h-[10.07px] w-[28.18px] rounded-[100.66px]"
                   style={{
                     backgroundColor: customColors[index],
                   }}
                 />
-                <span className="text-[16px] font-normal leading-[24px] text-neutral-800">
+                <span className="text-[16px] leading-[24px] font-normal text-neutral-800">
                   {item.label}: {item.value}
                 </span>
               </div>
@@ -91,7 +91,7 @@ export default function PieChartWithCenterLabel({ statusCounts }: ChartProps) {
           </div>
         </>
       ) : (
-        <div className="h-[200px] w-full flex items-center justify-center">
+        <div className="flex h-[200px] w-full items-center justify-center">
           <p className="text-gray-500">No reservation data available</p>
         </div>
       )}

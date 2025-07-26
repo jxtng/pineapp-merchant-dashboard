@@ -30,10 +30,10 @@ export function AiLinesChart() {
           //   position: "right",
           min: 0,
           data: yLabels,
-          valueFormatter: (value) => `${value}k`,
+          valueFormatter: (value: string) => `${value}k`,
         },
       ]}
-      slotProps={{ legend: { hidden: true } }}
+      slotProps={{ legend: { sx: { display: "none" } } }}
       xAxis={[
         {
           id: "Months",

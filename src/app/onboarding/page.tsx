@@ -1,32 +1,32 @@
 "use client";
-import { OnBoardingResponse } from "@/src/api/types";
-import logo from "@/src/assets/logo.svg";
-import { PrimaryButton } from "@/src/components/button/button";
-import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
-import { OnBoardingForm1 } from "@/src/components/onboarding/onBoarding1";
-import { OnboardingForm2 } from "@/src/components/onboarding/onBoarding2";
-import { OnBoardingSuccess } from "@/src/components/onboarding/onBoarding3";
-import Spinner from "@/src/components/spinner";
-import useAuth from "@/src/hooks/auth/useAuth";
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { businessNameAtom } from "@/src/store/uiAtoms";
+import { OnBoardingResponse } from "@/api/types";
+import logo from "@/assets/logo.svg";
+import { PrimaryButton } from "@/components/button/button";
+import { OnBoardingLayout } from "@/components/layouts/onBoardingLayout";
+import { OnBoardingForm1 } from "@/components/onboarding/onBoarding1";
+import { OnboardingForm2 } from "@/components/onboarding/onBoarding2";
+import { OnBoardingSuccess } from "@/components/onboarding/onBoarding3";
+import LegacySpinner from "@/components/spinner";
+import useAuth from "@/hooks/auth/useAuth";
+import { useDataQueries } from "@/hooks/useDataQueries";
+import { businessNameAtom } from "@/store/uiAtoms";
 import { Form, Formik } from "formik";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useState, useEffect, Suspense } from "react";
-import { authAtom } from "@/src/store/authAtoms";
+import { authAtom } from "@/store/authAtoms";
 import { useRouter } from "next/navigation";
-import { getInitialValues, withZodSchema } from "@/src/utils/zod";
+import { getInitialValues, withZodSchema } from "@/lib/zod";
 import {
   NewMerchant,
   newMerchantSchema,
   newMerchantSchemaOne,
   newMerchantSchemaTwo,
-} from "@/src/schemas/merchant.schema";
+} from "@/schemas/merchant.schema";
 import { z } from "zod/v4";
 
 export default function OnboardingPageWrapper() {
   return (
-    <Suspense fallback={<Spinner />}>
+    <Suspense fallback={<LegacySpinner />}>
       <OnboardingPage />
     </Suspense>
   );
@@ -41,7 +41,7 @@ function OnboardingPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const { onBoardingMutation } = useAuth();
   const [responseData, setResponseData] = useState<OnBoardingResponse | null>(
-    null
+    null,
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -102,15 +102,15 @@ function OnboardingPage() {
       currentStep === 0
         ? newMerchantSchemaOne
         : currentStep === 1
-        ? newMerchantSchemaTwo
-        : z.object({})
+          ? newMerchantSchemaTwo
+          : z.object({}),
     );
   };
 
   const handleNextClick = async (
     validateForm: any,
     setTouched: any,
-    values: NewMerchant
+    values: NewMerchant,
   ) => {
     const errors = await validateForm(values);
 
@@ -143,12 +143,12 @@ function OnboardingPage() {
             {currentStep === 1 && <OnboardingForm2 bankOptions={bankOptions} />}
             {currentStep === 2 && <OnBoardingSuccess data={responseData} />}
 
-            <div className="flex flex-col gap-4 px-4 w-full">
+            <div className="flex w-full flex-col gap-4 px-4">
               {/* Add error message display */}
               {currentStep === 1 &&
                 typeof errors.account_details === "string" && (
-                  <div className="w-full bg-red-50 p-4 rounded-md border border-red-200">
-                    <p className="text-red-600 font-semibold flex items-center gap-2">
+                  <div className="w-full rounded-md border border-red-200 bg-red-50 p-4">
+                    <p className="flex items-center gap-2 font-semibold text-red-600">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className="h-5 w-5"
@@ -170,13 +170,13 @@ function OnboardingPage() {
                 <p className="text-red-600">Some fields have errors... </p>
               )}
               {/* Action Buttons */}
-              <div className="flex gap-2 justify-end *:grow">
+              <div className="flex justify-end gap-2 *:grow">
                 {currentStep === 1 && (
                   <PrimaryButton
                     type="button"
                     variant="transparent"
                     onClick={() => setCurrentStep((prev) => prev - 1)}
-                    className="btn btn-primary z-30 lg:h-14 h-12"
+                    className="btn btn-primary z-30 h-12 lg:h-14"
                   >
                     Back
                   </PrimaryButton>
@@ -189,10 +189,10 @@ function OnboardingPage() {
                       handleNextClick(validateForm, setTouched, values)
                     }
                     disabled={isSubmitting}
-                    className="btn btn-primary z-30 lg:h-14 h-12"
+                    className="btn btn-primary z-30 h-12 lg:h-14"
                   >
                     {isSubmitting ? (
-                      <Spinner size="size-5" />
+                      <LegacySpinner size="size-5" />
                     ) : currentStep < 1 ? (
                       "Click to Proceed"
                     ) : (

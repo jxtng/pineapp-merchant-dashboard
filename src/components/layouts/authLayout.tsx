@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { useAtomValue } from "jotai";
-import { businessNameAtom } from "@/src/store/uiAtoms";
+import { businessNameAtom } from "@/store/uiAtoms";
 
-import bgPattern1 from "@/src/assets/auth-pattern-1.svg";
-import bgPattern2 from "@/src/assets/auth-pattern-2.png";
-import logo from "@/src/assets/logo.svg";
+import bgPattern1 from "@/assets/auth-pattern-1.svg";
+import bgPattern2 from "@/assets/auth-pattern-2.png";
+import logo from "@/assets/logo.svg";
 
 const AuthLayout = ({
   children,

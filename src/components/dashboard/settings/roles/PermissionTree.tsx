@@ -1,6 +1,6 @@
 "use client";
 
-import { StaffRolePermissions } from "@/src/api/types";
+import { StaffRolePermissions } from "@/api/types";
 import { useState } from "react";
 
 interface PermissionTreeProps {

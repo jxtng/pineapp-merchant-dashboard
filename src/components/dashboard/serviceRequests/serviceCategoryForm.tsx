@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { FaPlus, FaPen, FaTrash } from "react-icons/fa";
-import { ServiceOption } from "@/src/api/types";
+import { ServiceOption } from "@/api/types";
 import { PrimaryInput } from "../../inputs/input";
 import { PrimaryButton } from "../../button/button";
 import ImageUploader from "../../imageUpload/imageUpload";
-import uploadImageIcon from "@/src/assets/dashboardIcons/uploadImageIcon.svg";
-import Spinner from "@/src/components/spinner";
-import useServiceQueries from "@/src/hooks/dashboardQueries/serviceQueries";
-import { notify } from "@/src/utils/function";
+import uploadImageIcon from "@/assets/dashboardIcons/uploadImageIcon.svg";
+import LegacySpinner from "@/components/spinner";
+import useServiceQueries from "@/hooks/dashboardQueries/serviceQueries";
+import { notify } from "@/lib/utils";
 
 interface ServiceCategoryFormProps {
   data?: any;
@@ -21,14 +21,14 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
   onClose,
 }) => {
   const [base64Image, setBase64Image] = useState<string | null>(
-    data?.icon || null
+    data?.icon || null,
   );
   const [currentOptions, setCurrentOptions] = useState<ServiceOption[]>(
-    Array.isArray(data?.options) ? data.options : []
+    Array.isArray(data?.options) ? data.options : [],
   );
   const [newOption, setNewOption] = useState({ name: "", price: "" });
   const [editingOptionIndex, setEditingOptionIndex] = useState<number | null>(
-    null
+    null,
   );
   const [optionsToAdd, setOptionsToAdd] = useState<ServiceOption[]>([]);
   const [optionsToUpdate, setOptionsToUpdate] = useState<ServiceOption[]>([]);
@@ -77,7 +77,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
               name: values.name,
               description: values.description,
               icon: base64Image,
-            })
+            }),
           );
 
           // Handle option deletions
@@ -87,7 +87,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
                 deleteServiceOption.mutateAsync({
                   categoryId: data._id,
                   optionId,
-                })
+                }),
               );
             });
           }
@@ -102,7 +102,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
                     optionId: option._id,
                     name: option.name,
                     price: option.price,
-                  })
+                  }),
                 );
               }
             });
@@ -118,7 +118,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
                     name: option.name,
                     price: option.price,
                   },
-                })
+                }),
               );
             });
           }
@@ -212,7 +212,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
 
           // Check if this option was already in the update list
           const existingUpdateIndex = optionsToUpdate.findIndex(
-            (opt) => opt._id === originalOption._id
+            (opt) => opt._id === originalOption._id,
           );
           if (existingUpdateIndex >= 0) {
             const newUpdates = [...optionsToUpdate];
@@ -241,7 +241,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
 
         // Remove from update list if it was there
         setOptionsToUpdate(
-          optionsToUpdate.filter((opt) => opt._id !== optionToDelete._id)
+          optionsToUpdate.filter((opt) => opt._id !== optionToDelete._id),
         );
       } else if (isEditMode) {
         // If it's a new option being deleted, remove from add list
@@ -251,8 +251,8 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
               !(
                 opt.name === optionToDelete.name &&
                 opt.price === optionToDelete.price
-              )
-          )
+              ),
+          ),
         );
       }
     }
@@ -266,7 +266,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
 
   return (
     <form onSubmit={formik.handleSubmit} className="flex flex-col gap-5 p-3">
-      <div className="flex justify-center mb-4 relative">
+      <div className="relative mb-4 flex justify-center">
         <ImageUploader
           apiImage={base64Image || undefined}
           onBase64Change={(image) => setBase64Image(image)}
@@ -276,7 +276,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
           defaultIcon={uploadImageIcon}
         />
         {formik.touched.icon && formik.errors.icon && (
-          <div className="text-red-500 text-sm absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-6">
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-6 transform text-sm text-red-500">
             {formik.errors.icon as string}
           </div>
         )}
@@ -313,27 +313,27 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
 
       {/* Service Options Section - Show for both new and edit mode */}
       <div className="mt-6">
-        <h3 className="text-lg font-semibold mb-3">Service Options</h3>
+        <h3 className="mb-3 text-lg font-semibold">Service Options</h3>
 
         <div className="space-y-4">
           {/* Option list */}
           {currentOptions.length > 0 ? (
-            <div className="border rounded-md overflow-hidden">
+            <div className="overflow-hidden rounded-md border">
               <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase">
                       Option Name
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase">
                       Price
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-4 py-3 text-right text-xs font-medium tracking-wider text-gray-500 uppercase">
                       Actions
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="divide-y divide-gray-200 bg-white">
                   {currentOptions.map((option, index) => (
                     <tr
                       key={option._id || index}
@@ -345,7 +345,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
                       <td className="px-4 py-3 whitespace-nowrap">
                         ₦{option.price.toLocaleString()}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-right space-x-2">
+                      <td className="space-x-2 px-4 py-3 text-right whitespace-nowrap">
                         <button
                           type="button"
                           title="Edit option"
@@ -369,16 +369,16 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
               </table>
             </div>
           ) : (
-            <div className="text-center py-4 bg-gray-50 rounded-md">
+            <div className="rounded-md bg-gray-50 py-4 text-center">
               <p className="text-gray-500">No options added yet</p>
             </div>
           )}
 
           {/* Add/Edit option form */}
-          <div className="flex items-end flex-col gap-2.5 mt-4 p-4 border rounded-md bg-gray-50">
-            <div className="flex items-center gap-2 w-full">
+          <div className="mt-4 flex flex-col items-end gap-2.5 rounded-md border bg-gray-50 p-4">
+            <div className="flex w-full items-center gap-2">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="mb-1 block text-sm font-medium text-gray-700">
                   Option Name
                 </label>
                 <input
@@ -387,12 +387,12 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
                   onChange={(e) =>
                     setNewOption({ ...newOption, name: e.target.value })
                   }
-                  className="w-full p-2 border border-gray-300 rounded-md"
+                  className="w-full rounded-md border border-gray-300 p-2"
                   placeholder="e.g. Deep Cleaning"
                 />
               </div>
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="mb-1 block text-sm font-medium text-gray-700">
                   Price (₦)
                 </label>
                 <input
@@ -401,12 +401,12 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
                   onChange={(e) =>
                     setNewOption({ ...newOption, price: e.target.value })
                   }
-                  className="w-full p-2 border border-gray-300 rounded-md"
+                  className="w-full rounded-md border border-gray-300 p-2"
                   placeholder="e.g. 15000"
                 />
               </div>
             </div>
-            <div className="flex gap-2 mt-2">
+            <div className="mt-2 flex gap-2">
               {editingOptionIndex !== null ? (
                 <>
                   <PrimaryButton
@@ -430,7 +430,7 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
                   type="button"
                   size="sm"
                   onClick={handleAddOption}
-                  className="py-2 px-4 text-sm!"
+                  className="px-4 py-2 text-sm!"
                   variant="transparent"
                 >
                   <FaPlus className="size-3" /> Save Option
@@ -441,14 +441,14 @@ export const ServiceCategoryForm: React.FC<ServiceCategoryFormProps> = ({
         </div>
       </div>
 
-      <div className="flex justify-end gap-4 mt-6">
+      <div className="mt-6 flex justify-end gap-4">
         <PrimaryButton type="button" variant="transparent" onClick={onClose}>
           Cancel
         </PrimaryButton>
         <PrimaryButton type="submit" disabled={isSubmitting || !formik.isValid}>
           {isSubmitting ? (
             <>
-              <Spinner size="size-4" /> Saving...
+              <LegacySpinner size="size-4" /> Saving...
             </>
           ) : data?._id ? (
             "Update Category"

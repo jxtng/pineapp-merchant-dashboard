@@ -1,4 +1,4 @@
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { FaPen } from "react-icons/fa6";
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { LineGraph, BarGraph, PieChart } from "./KPIsGraph";
-import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
+import useAiAnalyticsQueries from "@/hooks/dashboardQueries/aiAnalyticsQueries";
 
 interface GraphData {
   labels: string[];

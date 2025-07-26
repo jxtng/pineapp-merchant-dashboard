@@ -1,6 +1,6 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { notify } from "@/src/utils/function";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
+import { notify } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 

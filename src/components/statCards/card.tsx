@@ -1,5 +1,5 @@
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { addCommasToNumber, classNames, notify } from "@/src/utils/function";
+import { useDataQueries } from "@/hooks/useDataQueries";
+import { addCommasToNumber, classNames, notify } from "@/lib/utils";
 import { Field, FieldProps, Form, FormikProvider, useFormik } from "formik";
 import Image from "next/image";
 import React, { useEffect } from "react";
@@ -8,12 +8,12 @@ import TinyBarChart from "../charts/bars/charts";
 import { PrimaryInput } from "../inputs/input";
 import Modal, { useModal } from "../modals/modal";
 import Select from "../select/select";
-import { useGetMerchantDetails } from "@/src/hooks/dashboardQueries/useMerchant";
-import Spinner from "../spinner";
+import { useGetMerchantDetails } from "@/hooks/dashboardQueries/useMerchant";
+import LegacySpinner from "../spinner";
 import {
   useAccountsMutations,
   useGetAccountByReference,
-} from "@/src/hooks/dashboardQueries/useAccounts";
+} from "@/hooks/dashboardQueries/useAccounts";
 import { useRouter } from "next/navigation";
 
 interface CardProps {
@@ -60,22 +60,22 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`w-full relative ${
+      className={`relative w-full ${
         color ? color : "bg-transparent"
-      }  flex flex-col items-start  justify-between  p-4 ${
-        styles ? styles : "min-h-[140.03px] "
-      }   rounded-[7.4px] border-[0.81px] border-primary `}
+      } flex flex-col items-start justify-between p-4 ${
+        styles ? styles : "min-h-[140.03px]"
+      } rounded-[7.4px] border-[0.81px] border-primary`}
     >
       <div
         className={` ${
           tagColor ? tagColor : "text-neutral-800"
-        } font-light text-xs leading-[20.22px] `}
+        } text-xs leading-[20.22px] font-light`}
       >
         {tag}
       </div>
 
       <div
-        className={` font-bold text-[23.68px] leading-[32.5px] mt-4 ${
+        className={`mt-4 text-[23.68px] leading-[32.5px] font-bold ${
           amountColor ? amountColor : "text-text-neutral-800"
         }`}
       >
@@ -86,13 +86,13 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           <div
             className={` ${
               tagColor ? tagColor : "text-green"
-            } font-medium text-[14.8px] leading-[20.22px]`}
+            } text-[14.8px] leading-[20.22px] font-medium`}
           >
             {tagSecondary}
           </div>
           {amountSecondary && (
             <div
-              className={` font-bold text-[23.68px] leading-[32.5px] ${
+              className={`text-[23.68px] leading-[32.5px] font-bold ${
                 amountColor ? amountColor : "text-text-neutral-800"
               }`}
             >
@@ -101,11 +101,11 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
           )}
         </>
       )}
-      <div className="mt-auto  font-medium flex w-full items-end justify-between text-[11.84px] leading-[16.18px] ">
+      <div className="mt-auto flex w-full items-end justify-between text-[11.84px] leading-[16.18px] font-medium">
         <p
           className={classNames(
             uData && label ? "py-4 font-light" : "pt-4",
-            "text-text-neutral-800"
+            "text-text-neutral-800",
           )}
         >
           {label}
@@ -118,7 +118,7 @@ export const ChairmanStatCard: React.FC<CardProps> = ({
         <Image
           className={classNames(
             amount <= 0 ? "saturate-0" : "",
-            "flex h-auto w-auto flex-col absolute right-[10px] top-[30px]"
+            "absolute top-[30px] right-[10px] flex h-auto w-auto flex-col",
           )}
           alt="icon"
           src={icon}
@@ -134,20 +134,20 @@ export const TaxAction = () => {
   const { data: merchantDetails, isLoading: isLoadingDetails } =
     useGetMerchantDetails();
   const { data, isLoading } = useGetAccountByReference(
-    merchantDetails?.merchant?.account_reference
+    merchantDetails?.merchant?.account_reference,
   );
 
   return isLoading || isLoadingDetails ? (
-    <Spinner />
+    <LegacySpinner />
   ) : (
     <>
-      <div className="lg:flex fex-col gap-8 items-start w-full">
-        <div className="flex flex-col flex-1 gap-8">
+      <div className="fex-col w-full items-start gap-8 lg:flex">
+        <div className="flex flex-1 flex-col gap-8">
           <div className="space-y-4">
-            <p className="text-3xl font-semibold ">
+            <p className="text-3xl font-semibold">
               Welcome to Pine Business Grow Wallet
             </p>
-            <p className="text-sm font-normal font-poppins text-neutral-500">
+            <p className="font-poppins text-sm font-normal text-neutral-500">
               Today, effortlessly view your business revenue by selecting a
               specific date or month. You can also manage staff salary payments
               and handle purchase taxes directly from the Wallet and Payment
@@ -155,15 +155,15 @@ export const TaxAction = () => {
             </p>
           </div>
 
-          <div className="w-full relative flex-col gap-5 bg-transparent items-start  justify-between p-6 rounded-[1.25rem] border border-primary space-y-8">
-            <div className="text-neutral-800 space-y-2">
-              <p className=" text-sm font-normal">Total Revenue Generated</p>
+          <div className="relative w-full flex-col items-start justify-between gap-5 space-y-8 rounded-[1.25rem] border border-primary bg-transparent p-6">
+            <div className="space-y-2 text-neutral-800">
+              <p className="text-sm font-normal">Total Revenue Generated</p>
               <p className="text-3xl font-bold">
                 ₦ {addCommasToNumber(data?.account?.balance)}
               </p>
             </div>
 
-            <div className="max-w-full w-105 mx-auto">
+            <div className="mx-auto w-105 max-w-full">
               <PrimaryButton
                 onClick={() =>
                   router.push("/dashboard/wallet-and-payment/history")
@@ -273,7 +273,7 @@ const PayCard = ({
             if (data?.account?.accountName) {
               formik.setFieldValue(
                 `account_details.account_name`,
-                data.account.accountName
+                data.account.accountName,
               );
             }
           },
@@ -281,34 +281,34 @@ const PayCard = ({
             console.error("API error:", error);
             formik.setFieldError(`account_details.account_name`, error.message);
           },
-        }
+        },
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formik.values.account_details]);
 
   return (
-    <div className="bg-white h-auto w-[70%] flex-col gap-5 justify-center flex rounded-lg p-12">
-      <div className="mb-16 items-center justify-between flex relative h-auto">
+    <div className="flex h-auto w-[70%] flex-col justify-center gap-5 rounded-lg bg-white p-12">
+      <div className="relative mb-16 flex h-auto items-center justify-between">
         <button
           onClick={() => closeModal()}
-          className="w-[35.66px] hidden lg:block rounded-full items-center text-center text-md h-[35.66px] bg-neutral-800 text-white font-medium"
+          className="text-md hidden h-[35.66px] w-[35.66px] items-center rounded-full bg-neutral-800 text-center font-medium text-white lg:block"
         >
           {!isOpen ? ">" : "<"}
         </button>
         <button
           onClick={() => closeModal()}
-          className=" border-2 border-[#333] text-neutral-800 left-2 w-[35.66px] rounded-full items-center text-center h-[35.66px] bg-transparent text-md font-medium"
+          className="text-md left-2 h-[35.66px] w-[35.66px] items-center rounded-full border-2 border-[#333] bg-transparent text-center font-medium text-neutral-800"
         >
           x
         </button>
       </div>
       <div className="flex flex-row items-center justify-between">
         <div>
-          <p className="font-semibold text-xl lg:text-3xl text-[#01002E] ">
+          <p className="text-xl font-semibold text-[#01002E] lg:text-3xl">
             Pay Purchase Tax
           </p>
-          <p className="text-[#050404] font-semibold text-xs  ">
+          <p className="text-xs font-semibold text-[#050404]">
             Estimate Tax on Purchase Due
           </p>
         </div>
@@ -322,7 +322,7 @@ const PayCard = ({
         </div>
       </div>
       <FormikProvider value={formik}>
-        <Form className="flex flex-col gap-10 w-full">
+        <Form className="flex w-full flex-col gap-10">
           <div>
             <Select
               onSelect={(option: { label: string; value: string }) => {
@@ -347,7 +347,7 @@ const PayCard = ({
               />
             )}
           </Field>
-          <div className="flex w-fit border-primary rounded-lg text-primary border-2 p-4 font-normal text-sm ">
+          <div className="flex w-fit rounded-lg border-2 border-primary p-4 text-sm font-normal text-primary">
             Recipient Name: {formik.values.account_details.account_name ?? ""}
           </div>
           <Field name="amount">
@@ -370,7 +370,7 @@ const PayCard = ({
             type="submit"
             disabled={intitateTransfer?.isPending}
           >
-            {intitateTransfer?.isPending && <Spinner />}
+            {intitateTransfer?.isPending && <LegacySpinner />}
             Proceed
           </PrimaryButton>
         </Form>

@@ -1,6 +1,6 @@
-import Table from "@/src/components/table/Table";
-import { useGetTasks, useTask } from "@/src/hooks/dashboardQueries/taskQueries";
-import { classNames, formatIsoDate } from "@/src/utils/function";
+import Table from "@/components/table/Table";
+import { useGetTasks, useTask } from "@/hooks/dashboardQueries/taskQueries";
+import { classNames, formatIsoDate } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { IoMdEye } from "react-icons/io";
 import TaskPopupMenu from "../../modals/TaskPopupMenu";
@@ -8,7 +8,7 @@ import NewTaskCard from "./newTaskCard";
 import { useState } from "react";
 import { Drawer } from "@mui/material";
 import { PrimaryButton } from "../../button/button";
-import Spinner from "../../spinner";
+import LegacySpinner from "../../spinner";
 import Modal from "../../modals/modal";
 import Select from "../../select/select";
 import { CgDanger } from "react-icons/cg";
@@ -36,7 +36,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
         item?.title.toLowerCase().includes(term) ||
         item?.description.toLowerCase().includes(term) ||
         item?.inception_date.toLowerCase().includes(term) ||
-        item?.deadline.toLowerCase().includes(term)
+        item?.deadline.toLowerCase().includes(term),
     );
   });
 
@@ -81,9 +81,9 @@ const TaskTrackerView = ({ search }: { search: string }) => {
               status === "COMPLETED"
                 ? "text-green-600"
                 : status === "PENDING"
-                ? "text-yellowOrange"
-                : "text-sky-600",
-              "font-semibold capitalize"
+                  ? "text-yellowOrange"
+                  : "text-sky-600",
+              "font-semibold capitalize",
             )}
           >
             {row.status.toLocaleLowerCase()}
@@ -110,7 +110,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
             type="button"
             title="View Task Details"
             onClick={() => router.push(`staff/task/${row._id}`)}
-            className="p-1 rounded-full bg-neutral-800/70 text-sm text-white grid place-items-center hover:bg-neutral-800 transition-colors duration-300 ease-linear"
+            className="grid place-items-center rounded-full bg-neutral-800/70 p-1 text-sm text-white transition-colors duration-300 ease-linear hover:bg-neutral-800"
           >
             <IoMdEye />
           </button>
@@ -134,24 +134,24 @@ const TaskTrackerView = ({ search }: { search: string }) => {
         open={editMode === "update"}
         onClose={() => setEditMode("")}
       >
-        <aside className="relative transition-transform duration-700 w-full px-6 overflow-y-auto py-b flex flex-col gap-4">
-          <div className="flex flex-col items-center sticky top-0 left-0 w-full z-10 bg-white pt-5">
+        <aside className="py-b relative flex w-full flex-col gap-4 overflow-y-auto px-6 transition-transform duration-700">
+          <div className="sticky top-0 left-0 z-10 flex w-full flex-col items-center bg-white pt-5">
             <button
               type="button"
               onClick={() => {
                 setEditMode("");
                 setActiveRow(null);
               }}
-              className="absolute top-4 left-2 rounded-full items-center text-center size-8 bg-neutral-800 text-white"
+              className="absolute top-4 left-2 size-8 items-center rounded-full bg-neutral-800 text-center text-white"
             >
               {editMode ? ">" : "<"}
             </button>
 
-            <p className="text-neutral-800 font-semibold text-2xl whitespace-nowrap text-center">
+            <p className="text-center text-2xl font-semibold whitespace-nowrap text-neutral-800">
               Edit task
             </p>
 
-            <hr className="bg-neutral-800 mt-6 h-px w-full" />
+            <hr className="mt-6 h-px w-full bg-neutral-800" />
           </div>
 
           <div className="pt-6">
@@ -172,7 +172,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
         onClose={() => setEditMode("")}
         className="max-w-lg"
       >
-        <div className="min-h-[20vh] grid gap-4">
+        <div className="grid min-h-[20vh] gap-4">
           <p className="text-xl font-semibold">Select new status</p>
           <Select
             variant="plain"
@@ -187,7 +187,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
             onSelect={({ value }: { value: string }) => setNewStatus(value)}
           />
 
-          <div className="flex gap-4 max-sm:flex-col max-sm:mt-5">
+          <div className="flex gap-4 max-sm:mt-5 max-sm:flex-col">
             <PrimaryButton
               variant="transparent"
               onClick={() => setEditMode("")}
@@ -209,12 +209,12 @@ const TaskTrackerView = ({ search }: { search: string }) => {
                       setActiveRow(null);
                       setNewStatus("");
                     },
-                  }
+                  },
                 );
               }}
               disabled={updateTaskStatus.isPending}
             >
-              {updateTaskStatus.isPending ? <Spinner /> : "Update Status"}
+              {updateTaskStatus.isPending ? <LegacySpinner /> : "Update Status"}
             </PrimaryButton>
           </div>
         </div>
@@ -225,16 +225,16 @@ const TaskTrackerView = ({ search }: { search: string }) => {
         onClose={() => setEditMode("")}
         className="max-w-lg"
       >
-        <CgDanger size={"2x"} className="w-12 h-12 mx-auto text-red-500" />
-        <div className="min-h-[20vh] grid place-items-center">
+        <CgDanger size={"2x"} className="mx-auto h-12 w-12 text-red-500" />
+        <div className="grid min-h-[20vh] place-items-center">
           <p>
             Are you sure you want to delete{" "}
-            <span className="text-primary font-medium">
+            <span className="font-medium text-primary">
               {data?.staff?.name}
             </span>
             ?
           </p>
-          <div className="flex gap-4 max-sm:flex-col max-sm:mt-5">
+          <div className="flex gap-4 max-sm:mt-5 max-sm:flex-col">
             <PrimaryButton
               onClick={() => setEditMode("")}
               disabled={deleteTask?.isPending}
@@ -252,7 +252,7 @@ const TaskTrackerView = ({ search }: { search: string }) => {
               variant="red"
               disabled={deleteTask?.isPending}
             >
-              {deleteTask?.isPending ? <Spinner /> : "Yes, Delete"}
+              {deleteTask?.isPending ? <LegacySpinner /> : "Yes, Delete"}
             </PrimaryButton>
           </div>
         </div>

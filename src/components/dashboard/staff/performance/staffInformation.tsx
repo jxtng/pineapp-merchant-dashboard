@@ -1,15 +1,15 @@
 "use client";
 import React, { useState } from "react";
-import { stIcons } from "@/src/assets/icons";
+import { stIcons } from "@/assets/icons";
 import { useSearchParams } from "next/navigation";
 import {
   useGetStaff,
   useSingleStaff,
-} from "@/src/hooks/dashboardQueries/staffQueries";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import useDebounce from "@/src/hooks/useDebounce";
+} from "@/hooks/dashboardQueries/staffQueries";
+import { PrimaryInput } from "@/components/inputs/input";
+import useDebounce from "@/hooks/useDebounce";
 import { TbLoader2 } from "react-icons/tb";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import { IoMdClose } from "react-icons/io";
 import { CgSearch } from "react-icons/cg";
 

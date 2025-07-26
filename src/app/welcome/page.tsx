@@ -1,15 +1,15 @@
 "use client";
 
-import { PrimaryButton } from "@/src/components/button/button";
-import { OnBoardingLayout } from "@/src/components/layouts/onBoardingLayout";
-import SlideIndicator from "@/src/components/slide/slideIndicator";
-import SlideShow from "@/src/components/slide/slider";
-import { businessNameAtom } from "@/src/store/uiAtoms";
+import { PrimaryButton } from "@/components/button/button";
+import { OnBoardingLayout } from "@/components/layouts/onBoardingLayout";
+import SlideIndicator from "@/components/slide/slideIndicator";
+import SlideShow from "@/components/slide/slider";
+import { businessNameAtom } from "@/store/uiAtoms";
 import { useAtomValue } from "jotai";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { authAtom } from "@/src/store/authAtoms";
+import { authAtom } from "@/store/authAtoms";
 
 export default function Welcome() {
   const businessName = useAtomValue(businessNameAtom);

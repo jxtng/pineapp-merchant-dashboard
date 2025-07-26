@@ -1,10 +1,10 @@
-import api from '@/src/api/axios';
-import { notify } from '@/src/utils/function';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import api from "@/api/axios";
+import { notify } from "@/lib/utils";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
 export const useGetAccountByReference = (reference: string) => {
   return useQuery({
-    queryKey: ['account', reference],
+    queryKey: ["account", reference],
     queryFn: async () => {
       const response = await api.get(`/accounts/reference/${reference}`);
       return response.data;
@@ -19,9 +19,9 @@ export const useAccountsMutations = () => {
       const response = await api.post(`/accounts/transfer`, transferData);
       return response.data;
     },
-    onSuccess: () => notify('Account Transfer Successful', { type: 'success' }),
+    onSuccess: () => notify("Account Transfer Successful", { type: "success" }),
     onError: (error: any) => {
-      notify(error.message, { type: 'error' });
+      notify(error.message, { type: "error" });
     },
   });
   return { intitateTransfer };

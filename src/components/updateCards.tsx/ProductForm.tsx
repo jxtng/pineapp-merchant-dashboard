@@ -7,23 +7,23 @@ import {
   NewProductOutput,
   newProductSchema,
   Product,
-} from "@/src/schemas/product.schema";
-import { authAtom } from "@/src/store/authAtoms";
+} from "@/schemas/product.schema";
+import { authAtom } from "@/store/authAtoms";
 import { useAtomValue } from "jotai";
 import { Controller, useForm } from "react-hook-form";
 import ImageUploader from "../imageUpload/imageUpload";
 import useProductMutations, {
   useGetUniversalCategories,
   useProductCategories,
-} from "@/src/hooks/dashboardQueries/productQueries";
+} from "@/hooks/dashboardQueries/productQueries";
 import SelectWithAddNew from "../select/SelectWithAddNew";
 import toast from "react-hot-toast";
-import useSubCategoryQueries from "@/src/hooks/dashboardQueries/useSubCategoryQueries";
+import useSubCategoryQueries from "@/hooks/dashboardQueries/useSubCategoryQueries";
 import { PrimaryInput } from "../inputs/input";
 import { PrimaryButton } from "../button/button";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { findDifferences } from "@/src/utils/function";
+import { findDifferences } from "@/lib/utils";
 import { isEmpty } from "lodash";
 import {
   FormControl,
@@ -53,7 +53,7 @@ export const ProductForm = ({
     resolver: zodResolver(newProductSchema),
   });
 
-  const selectedCategoryId = form.watch("category")[0];
+  const selectedCategoryId = form.watch("category")?.[0];
   const price = Number(form.watch("price")) || 0;
   const inventory = Number(form.watch("inventory")) || 0;
 
@@ -78,10 +78,10 @@ export const ProductForm = ({
         onError: (error) => {
           toast.dismiss(loadingToastId);
           toast.error(
-            `Failed to create subcategory: ${error?.message || "Unknown error"}`
+            `Failed to create subcategory: ${error?.message || "Unknown error"}`,
           );
         },
-      }
+      },
     );
   };
 
@@ -89,13 +89,13 @@ export const ProductForm = ({
     if (data) {
       const updatePayload = findDifferences(
         values,
-        form.formState.defaultValues
+        form.formState.defaultValues,
       );
 
       if (!isEmpty(updatePayload)) {
         updateProduct.mutateAsync(
           { ...values, id: data?._id || "" },
-          { onSuccess }
+          { onSuccess },
         );
       }
     } else {
@@ -110,14 +110,14 @@ export const ProductForm = ({
       value: item._id,
       render: () => {
         return (
-          <div className="flex gap-4 justify-between">
+          <div className="flex justify-between gap-4">
             {item.name}
             <CategoryAction
               categoryId={item._id}
               render={({ openMenu }) => (
                 <button
                   type="button"
-                  className="hover:bg-gray-50 p-2 rounded-md"
+                  className="rounded-md p-2 hover:bg-gray-50"
                   onClick={(e) => {
                     e.stopPropagation();
                     openMenu();
@@ -137,7 +137,7 @@ export const ProductForm = ({
       label: item.name,
       value: item._id,
       render: () => (
-        <div className="flex gap-4 justify-between">
+        <div className="flex justify-between gap-4">
           {item.name}
           <CategoryAction
             categoryId={form.getValues("category")[0]}
@@ -145,7 +145,7 @@ export const ProductForm = ({
             render={({ openMenu }) => (
               <button
                 type="button"
-                className="hover:bg-gray-50 p-2 rounded-md"
+                className="rounded-md p-2 hover:bg-gray-50"
                 onClick={(e) => {
                   e.stopPropagation();
                   openMenu();
@@ -200,7 +200,7 @@ export const ProductForm = ({
           />
 
           {productCategories?.data?.categories?.length === 0 && (
-            <p className="text-xs text-amber-600 px-1 mt-1">
+            <p className="mt-1 px-1 text-xs text-amber-600">
               No parent categories available. Please add a parent category first
               using the "+ Add Parent Category" button above.
             </p>
@@ -327,7 +327,7 @@ export const ProductForm = ({
             <FormControl>
               <label
                 id="product-discount"
-                className="font-medium text-base text-neutral-800"
+                className="text-base font-medium text-neutral-800"
               >
                 Is this product available
               </label>
@@ -350,7 +350,7 @@ export const ProductForm = ({
           disabled={true}
         />
 
-        <div className="flex justify-end items-center gap-4 mt-[20px]">
+        <div className="mt-[20px] flex items-center justify-end gap-4">
           {/* <button
             type="button"
             onClick={handleClose}
@@ -363,7 +363,7 @@ export const ProductForm = ({
             disabled={createNewProduct?.isPending || updateProduct?.isPending}
           >
             {createNewProduct?.isPending || updateProduct?.isPending ? (
-              <Spinner />
+              <LegacySpinner />
             ) : data ? (
               "Update"
             ) : (
@@ -399,7 +399,7 @@ export const NewCategoryForm = ({
       onSubmit={form.handleSubmit(handleSubmit)}
       className="flex flex-col gap-4"
     >
-      <div className="bg-blue-50 p-3 rounded-md mb-2">
+      <div className="mb-2 rounded-md bg-blue-50 p-3">
         <p className="text-sm text-blue-700">
           <strong>Note:</strong> You need to add a parent category before you
           can create products with it. This step creates the main category in
@@ -427,16 +427,16 @@ export const NewCategoryForm = ({
           />
         )}
       />
-      <div className="flex justify-end items-center gap-4 mt-[20px]">
+      <div className="mt-[20px] flex items-center justify-end gap-4">
         <button
           type="button"
           onClick={handleDrawerClose}
-          className="text-neutral-800 text-[16px] font-medium leading-[24px]"
+          className="text-[16px] leading-[24px] font-medium text-neutral-800"
         >
           Cancel
         </button>
         <PrimaryButton type="submit" disabled={newProductCategory?.isPending}>
-          {newProductCategory?.isPending ? <Spinner /> : "Save"}
+          {newProductCategory?.isPending ? <LegacySpinner /> : "Save"}
         </PrimaryButton>
       </div>
     </form>

@@ -1,9 +1,9 @@
-import Table from "@/src/components/table/Table";
-import useStaff from "@/src/hooks/dashboardQueries/staffQueries";
-import { classNames } from "@/src/utils/function";
+import Table from "@/components/table/Table";
+import useStaff from "@/hooks/dashboardQueries/staffQueries";
+import { classNames } from "@/lib/utils";
 import Image from "next/image";
 import { FaPen, FaSave } from "react-icons/fa";
-import Spinner from "../../spinner";
+import LegacySpinner from "../../spinner";
 import { isEmpty } from "lodash";
 import { useState } from "react";
 
@@ -67,18 +67,18 @@ const AttendanceView = ({
       Header: "Name",
       accessor: "name",
       Cell: (row: any) => (
-        <div className="flex gap-2 items-center">
-          <div className="h-6.75 w-6.75 rounded-[50%] border-[1.5px] border-neutral-800 overflow-hidden">
+        <div className="flex items-center gap-2">
+          <div className="h-6.75 w-6.75 overflow-hidden rounded-[50%] border-[1.5px] border-neutral-800">
             {row.image ? (
               <Image
                 src={row.image}
                 alt="Profile"
                 width={27}
                 height={27}
-                className="object-cover h-full w-auto mx-auto"
+                className="mx-auto h-full w-auto object-cover"
               />
             ) : (
-              <div className="h-full w-full bg-gray-200 grid place-items-center text-xs font-medium">
+              <div className="grid h-full w-full place-items-center bg-gray-200 text-xs font-medium">
                 {row.name
                   .split(" ")
                   .map((n: any[]) => n[0])
@@ -108,15 +108,15 @@ const AttendanceView = ({
         const attendanceStatus = row?.is_on_Leave
           ? "on leave"
           : !isEmpty(row.attendance) &&
-            new Date(row.attendance?.date) > new Date(today)
-          ? row?.attendance?.status?.toLocaleLowerCase()
-          : "";
+              new Date(row.attendance?.date) > new Date(today)
+            ? row?.attendance?.status?.toLocaleLowerCase()
+            : "";
 
         return (
           <div className="flex justify-end gap-2.5 font-poppins font-medium">
             {selected?._id === row?._id &&
             (recordStaffAttendance.isPending || staffLeaveStatus.isPending) ? (
-              <Spinner />
+              <LegacySpinner />
             ) : attendanceStatus ? (
               editing === row._id ? (
                 <>
@@ -124,13 +124,13 @@ const AttendanceView = ({
                     title="Status"
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value)}
-                    className="text-xs py-2.5 px-5.25 rounded-[0.4675rem] capitalize cursor-pointer"
+                    className="cursor-pointer rounded-[0.4675rem] px-5.25 py-2.5 text-xs capitalize"
                   >
                     {statuses.map((status) => (
                       <option
                         key={status}
                         value={status}
-                        className="capitalize cursor-pointer"
+                        className="cursor-pointer capitalize"
                       >
                         {status}
                       </option>
@@ -140,7 +140,7 @@ const AttendanceView = ({
                     type="button"
                     title="Save"
                     onClick={() => handleSaveClick(row)}
-                    className="bg-primary text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-5.25"
+                    className="flex items-center justify-center gap-[0.5919rem] rounded-[0.4675rem] bg-primary px-5.25 py-2.5 text-xs text-white"
                   >
                     <FaSave />
                   </button>
@@ -152,11 +152,11 @@ const AttendanceView = ({
                     attendanceStatus === "present"
                       ? "bg-primary"
                       : attendanceStatus === "absent"
-                      ? "bg-red-500"
-                      : attendanceStatus === "late"
-                      ? "bg-yellowOrange"
-                      : "bg-neutral-800",
-                    "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-5.25"
+                        ? "bg-red-500"
+                        : attendanceStatus === "late"
+                          ? "bg-yellowOrange"
+                          : "bg-neutral-800",
+                    "flex items-center justify-center gap-[0.5919rem] rounded-[0.4675rem] px-5.25 py-2.5 text-xs text-white",
                   )}
                 >
                   <span className="capitalize">{attendanceStatus}</span>
@@ -173,11 +173,11 @@ const AttendanceView = ({
                       item === "present"
                         ? "bg-primary"
                         : item === "absent"
-                        ? "bg-red-500"
-                        : item === "late"
-                        ? "bg-yellowOrange"
-                        : "bg-neutral-800",
-                      "text-white rounded-[0.4675rem] flex items-center justify-center gap-[0.5919rem] text-xs py-2.5 px-5.25"
+                          ? "bg-red-500"
+                          : item === "late"
+                            ? "bg-yellowOrange"
+                            : "bg-neutral-800",
+                      "flex items-center justify-center gap-[0.5919rem] rounded-[0.4675rem] px-5.25 py-2.5 text-xs text-white",
                     )}
                   >
                     <span className="capitalize">{item}</span>
@@ -203,8 +203,8 @@ const AttendanceView = ({
         totalPages={Math.ceil(data?.meta?.total / data?.meta?.limit) ?? 0}
       />
       {(isLoading || isFetching) && (
-        <div className="w-full inset-0 absolute mx-auto mt-10">
-          <Spinner />
+        <div className="absolute inset-0 mx-auto mt-10 w-full">
+          <LegacySpinner />
         </div>
       )}
     </div>

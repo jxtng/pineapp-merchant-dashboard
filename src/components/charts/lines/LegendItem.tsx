@@ -1,4 +1,4 @@
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 
 type Props = {
   legendColor: string;

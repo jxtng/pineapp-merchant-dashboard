@@ -1,16 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
-import { PrimaryButton } from "@/src/components/button/button";
-import { classNames } from "@/src/utils/function";
-import Select from "@/src/components/select/select";
-import Table from "@/src/components/table/Table";
-import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
-import { ratings } from "@/src/components/dashboard/staff/performance/rating";
-import PerformanceTableAction from "@/src/components/dashboard/staff/performance/performanceTableAction";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
+import { PrimaryButton } from "@/components/button/button";
+import { classNames } from "@/lib/utils";
+import Select from "@/components/select/select";
+import Table from "@/components/table/Table";
+import { useStaffPerformance } from "@/hooks/dashboardQueries/useStaffPerformance";
+import { ratings } from "@/components/dashboard/staff/performance/rating";
+import PerformanceTableAction from "@/components/dashboard/staff/performance/performanceTableAction";
 import Link from "next/link";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
+import NotPermittedPage from "@/components/NotPermittedPage";
 
 const months = [
   { label: "January", value: "January" },

@@ -4,10 +4,10 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type * as React from "react";
 import { Provider as JotaiProvider } from "jotai";
 import { getQueryClient } from "../api/getQueryClient";
-import { Toaster } from "react-hot-toast";
+import { Toaster as ReactHotToast } from "react-hot-toast";
 import ThemeProvider from "../components/providers/themeProvider";
 import { PaymentProvider } from "../components/providers/paymentProvider";
-import { StyledEngineProvider } from "@mui/material";
+import { Toaster } from "sonner";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const queryClient = getQueryClient();
@@ -19,9 +19,10 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             <PaymentProvider>{children}</PaymentProvider>
           </ThemeProvider>
         </JotaiProvider>
-        <ReactQueryDevtools initialIsOpen={false} />
+        <ReactQueryDevtools />
       </QueryClientProvider>
-      <Toaster />
+      <ReactHotToast />
+      <Toaster position="top-center" richColors />
     </>
   );
 }

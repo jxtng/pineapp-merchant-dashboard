@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { FiCopy, FiX } from "react-icons/fi";
 import Image from "next/image"; // Import Next.js Image
-import successCheckImage from "@/src/assets/successCheckImage.png";
-import { notify } from "@/src/utils/function";
+import successCheckImage from "@/assets/successCheckImage.png";
+import { notify } from "@/lib/utils";
 
 type Props = {};
 

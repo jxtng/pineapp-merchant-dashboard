@@ -11,8 +11,8 @@ import {
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
-import { AiAnalyticsResponse, AiAnalyticsQueryTypes } from "@/src/api/types";
-import useAiAnalyticsQueries from "@/src/hooks/dashboardQueries/aiAnalyticsQueries";
+import { AiAnalyticsResponse, AiAnalyticsQueryTypes } from "@/api/types";
+import useAiAnalyticsQueries from "@/hooks/dashboardQueries/aiAnalyticsQueries";
 import { getSelectedId } from "./AnalyticsHistoryPage";
 import {
   AiOutlineUsergroupAdd,

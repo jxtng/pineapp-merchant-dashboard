@@ -1,5 +1,5 @@
-import outArrow from "@/src/assets/dashboardIcons/outArrow.svg";
-import { classNames } from "@/src/utils/function";
+import outArrow from "@/assets/dashboardIcons/outArrow.svg";
+import { classNames } from "@/lib/utils";
 import Image from "next/image";
 
 type Props = {

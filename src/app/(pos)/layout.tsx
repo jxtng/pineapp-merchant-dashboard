@@ -1,10 +1,10 @@
 "use client";
 
 import { ReactNode } from "react";
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 import { usePathname } from "next/navigation";
-import NotPermittedPage from "@/src/components/NotPermittedPage";
-import { CustomSpinner } from "@/src/components/loading/customSpinner";
+import NotPermittedPage from "@/components/NotPermittedPage";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function PosLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -12,7 +12,11 @@ export default function PosLayout({ children }: { children: ReactNode }) {
 
   // Show loading while checking permissions
   if (isLoadingCurrentUser) {
-    return <CustomSpinner size="lg" />;
+    return (
+      <div className="absolute inset-0 flex items-center justify-center">
+        <Spinner size="xl" className="text-primary" />
+      </div>
+    );
   }
 
   // Check if user has permission for current path

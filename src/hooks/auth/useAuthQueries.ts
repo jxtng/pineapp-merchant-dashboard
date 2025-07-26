@@ -1,13 +1,13 @@
-import api, { resetExpirationFlag } from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
+import api, { resetExpirationFlag } from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
 import {
   LoginPayload,
   LoginResponse,
   OnBoardingResponse,
   RegisterPayload,
-} from "@/src/api/types";
-import { authAtom } from "@/src/store/authAtoms";
-import { notify } from "@/src/utils/function";
+} from "@/api/types";
+import { authAtom } from "@/store/authAtoms";
+import { notify } from "@/lib/utils";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSetAtom, useAtom } from "jotai";
 import Cookies from "js-cookie";
@@ -18,10 +18,10 @@ import {
   viewAtom,
   registerEmail,
   registerNumber,
-} from "@/src/store/uiAtoms";
+} from "@/store/uiAtoms";
 import * as Yup from "yup";
-import { resetPasswordSchema } from "@/src/utils/schemas";
-import { NewMerchant } from "@/src/schemas/merchant.schema";
+import { resetPasswordSchema } from "@/lib/schemas";
+import { NewMerchant } from "@/schemas/merchant.schema";
 
 const useAuthQueries = () => {
   const queryClient = useQueryClient();

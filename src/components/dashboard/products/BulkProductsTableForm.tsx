@@ -4,7 +4,7 @@ import {
   BulkProductsUploadOutput,
   bulkProductsUploadSchema,
   NewProductInput,
-} from "@/src/schemas/product.schema";
+} from "@/schemas/product.schema";
 import { DataGrid, GridColDef, ValueOptions } from "@mui/x-data-grid";
 import {
   useFieldArray,
@@ -16,8 +16,8 @@ import { PrimaryButton } from "../../button/button";
 import { useMemo } from "react";
 import useProductMutations, {
   useProductCategories,
-} from "@/src/hooks/dashboardQueries/productQueries";
-import { classNames, propertyToString } from "@/src/utils/function";
+} from "@/hooks/dashboardQueries/productQueries";
+import { classNames, propertyToString } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { FaPlus } from "react-icons/fa6";

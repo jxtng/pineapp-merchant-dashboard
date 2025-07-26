@@ -1,4 +1,4 @@
-import { usePermissions } from "@/src/hooks/dashboardQueries/usePermissions";
+import { usePermissions } from "@/hooks/dashboardQueries/usePermissions";
 
 interface AdminPermissions {
   dashboard: boolean;

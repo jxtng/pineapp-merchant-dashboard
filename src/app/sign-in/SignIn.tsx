@@ -1,104 +1,115 @@
 "use client";
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import PhoneNumberInput from "@/src/components/inputs/PhoneNumberInput";
-import Spinner from "@/src/components/spinner";
-import useAuth from "@/src/hooks/auth/useAuth";
-import { loginFormSchema } from "@/src/schemas/auth.schema";
-import { useFormik } from "formik";
+import PhoneNumberInput from "@/components/inputs/PhoneNumberInput";
+import useAuth from "@/hooks/auth/useAuth";
+import { Login, loginFormSchema } from "@/schemas/auth.schema";
 import Link from "next/link";
 import { useState } from "react";
 
-import { withZodSchema } from "@/src/utils/zod";
+import { Button } from "@/components/ui/button";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 
 const SignIn = () => {
   const { loginMutation } = useAuth();
   const [loginMethod, setLoginMethod] = useState("phone");
-  const form = useFormik({
-    initialValues: {
+  const form = useForm({
+    defaultValues: {
       phone_number: "",
       password: "",
       email: "",
     },
-    validate: withZodSchema(loginFormSchema),
-    onSubmit: async (values) => {
-      const loginData = loginFormSchema.parse(values);
-      await loginMutation.mutateAsync(loginData);
-    },
+    resolver: zodResolver(loginFormSchema),
   });
 
+  const handleSubmit = (values: Login) => {
+    loginMutation.mutate(values);
+  };
+
   return (
-    <form onSubmit={form.handleSubmit} className="flex-col flex gap-6 mb-6">
-      {loginMethod === "phone" ? (
-        <PhoneNumberInput
-          label="Phone Number"
-          onBlur={form.handleBlur}
-          onChange={(val) => form.setFieldValue("phone_number", val)}
-          error={
-            form.touched.phone_number && !!form.errors.phone_number
-              ? form.errors.phone_number
-              : ""
-          }
-        />
-      ) : (
-        <PrimaryInput
-          name="email"
-          variant="plain"
-          size="lg"
-          type="email"
-          label="Email"
-          value={form.values.email}
-          onChange={form.handleChange}
-          onBlur={form.handleBlur}
-          error={
-            form.touched.email && !!form.errors.email ? form.errors.email : ""
-          }
-        />
-      )}
-
-      <PrimaryInput
-        name="password"
-        variant="plain"
-        size="lg"
-        type="password"
-        label="Password"
-        value={form.values.password}
-        onChange={form.handleChange}
-        onBlur={form.handleBlur}
-        error={
-          form.touched.password && !!form.errors.password
-            ? form.errors.password
-            : ""
-        }
-      />
-
-      <div className="flex justify-between items-center">
-        <button
-          type="button"
-          onClick={() => {
-            setLoginMethod(loginMethod === "phone" ? "email" : "phone");
-            form.resetForm();
-          }}
-          className="text-sm text-gray-500 hover:text-gray-700"
-        >
-          Use {loginMethod === "phone" ? "email" : "phone number"} instead
-        </button>
-        <Link href="/forgot-password">Forgot Password</Link>
-      </div>
-
-      <PrimaryButton
-        disabled={form.isSubmitting}
-        variant="green"
-        size="sm"
-        type="submit"
+    <Form {...form}>
+      <form
+        onSubmit={form.handleSubmit(handleSubmit)}
+        className="mb-6 flex flex-col gap-6"
       >
-        {form.isSubmitting ? <Spinner /> : "Login"}
-      </PrimaryButton>
+        {loginMethod === "phone" ? (
+          <FormField
+            control={form.control}
+            name="phone_number"
+            render={({ field, fieldState }) => (
+              <PhoneNumberInput
+                label="Phone Number"
+                {...field}
+                error={fieldState.error?.message}
+              />
+            )}
+          />
+        ) : (
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Email</FormLabel>
+                <Input {...field} />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
 
-      <p className="text-center mt-4">
-        Don't have an account? <Link href="/register">Register Here</Link>
-      </p>
-    </form>
+        <FormField
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Password</FormLabel>
+              <Input type="password" {...field} />
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center justify-between">
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              onClick={() => {
+                setLoginMethod(loginMethod === "phone" ? "email" : "phone");
+                form.reset((values) => ({
+                  ...values,
+                  email: "",
+                  phone_number: "",
+                }));
+              }}
+            >
+              Use {loginMethod === "phone" ? "email" : "phone number"} instead
+            </Button>
+            <Button size="xs" variant="ghost" asChild>
+              <Link href="/forgot-password">Forgot Password</Link>
+            </Button>
+          </div>
+          <Button
+            isLoading={form.formState.isSubmitting || loginMutation.isPending}
+            type="submit"
+          >
+            Login
+          </Button>
+        </div>
+        <p className="mt-4 text-center">
+          Don't have an account? <Link href="/register">Register Here</Link>
+        </p>
+      </form>
+    </Form>
   );
 };
 

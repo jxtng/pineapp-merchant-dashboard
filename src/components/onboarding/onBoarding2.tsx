@@ -1,15 +1,15 @@
 // @ts-nocheck
-import { AddButton, PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import Select from "@/src/components/select/select";
-import { useDataQueries } from "@/src/hooks/useDataQueries";
-import { notify } from "@/src/utils/function";
+import { AddButton, PrimaryButton } from "@/components/button/button";
+import { PrimaryInput } from "@/components/inputs/input";
+import Select from "@/components/select/select";
+import { useDataQueries } from "@/hooks/useDataQueries";
+import { notify } from "@/lib/utils";
 import {
   closingTime,
   openingTime,
   workingDaysFrom,
   workingDaysTo,
-} from "@/src/utils/mockdata";
+} from "@/lib/mockdata";
 import {
   Field,
   FieldArray,
@@ -21,10 +21,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { FaTrash } from "react-icons/fa";
 import plus from "../../../public/onboardingIcons/plus.svg";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 import { BiPlus } from "react-icons/bi";
 import { BsTrash } from "react-icons/bs";
-import { NewMerchant } from "@/src/schemas/merchant.schema";
+import { NewMerchant } from "@/schemas/merchant.schema";
 
 type Props = {
   bankOptions: { label: string; value: string }[];
@@ -45,7 +45,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
   const bankIndex = index ?? 0;
   const { bankDetails, bankList, isBankListError } = useDataQueries();
   const [bankFetchedArray, setBankFetchedArray] = useState(
-    Array(values.account_details.length).fill(false)
+    Array(values.account_details.length).fill(false),
   );
   const [loadingBankIndex, setLoadingBankIndex] = useState<number | null>(null);
   const resetBankFields = (index: number) => {
@@ -79,7 +79,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               if (data?.account?.accountName) {
                 setFieldValue(
                   `account_details.${index}.account_name`,
-                  data.account.accountName
+                  data.account.accountName,
                 );
                 const newBankFetchedArray = [...bankFetchedArray];
                 newBankFetchedArray[index] = true;
@@ -98,11 +98,11 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               });
               setFieldError(
                 `account_details.${index}.account_name`,
-                error.message
+                error.message,
               );
               resetBankFields(index);
             },
-          }
+          },
         );
       }
     });
@@ -110,9 +110,9 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
   }, [values.account_details, setFieldValue, setFieldError, bankFetchedArray]);
 
   return (
-    <div className="flex my-4  flex-col justify-start items-start w-full h-auto overflow-y-auto no-scrollbar">
-      <div className="flex p-3 flex-col h-full items-start justify-start w-full">
-        <p className="w-full text-start items-start my-3  font-bold text-[#050404] text-[20px] leading-[27.31px]">
+    <div className="my-4 no-scrollbar flex h-auto w-full flex-col items-start justify-start overflow-y-auto">
+      <div className="flex h-full w-full flex-col items-start justify-start p-3">
+        <p className="my-3 w-full items-start text-start text-[20px] leading-[27.31px] font-bold text-[#050404]">
           Business Account Details
         </p>
         <FieldArray name="account_details">
@@ -120,8 +120,8 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             <>
               {values.account_details.map((bank, index) => (
                 <div key={index} className="grid w-full gap-4">
-                  <div className="grid w-full lg:grid-cols-2 gap-3">
-                    <div className="w-full flex-col flex relative">
+                  <div className="grid w-full gap-3 lg:grid-cols-2">
+                    <div className="relative flex w-full flex-col">
                       <PrimaryInput
                         size="lg"
                         type="text"
@@ -136,46 +136,46 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                             (otherBank, otherIndex) =>
                               otherIndex !== index &&
                               otherBank.account_number === value &&
-                              otherBank.bank?.code === bank.bank?.code
+                              otherBank.bank?.code === bank.bank?.code,
                           );
                           if (isDuplicate) {
                             setFieldError(
                               `account_details.${index}.account_number`,
-                              "This account number and bank combination already exists"
+                              "This account number and bank combination already exists",
                             );
                           }
                           setFieldValue(
                             `account_details.${index}.account_number`,
-                            value
+                            value,
                           );
                         }}
                         onBlur={handleBlur}
                       />
                       {loadingBankIndex === index && bankDetails?.isPending && (
-                        <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                          <Spinner size="size-4" />
+                        <div className="absolute top-1/2 right-3 -translate-y-1/2 transform">
+                          <LegacySpinner size="size-4" />
                         </div>
                       )}
                       {touched.account_details?.[index]?.account_number &&
                         errors.account_details?.[index]?.account_number && (
-                          <div className="text-[#D0342C] font-normal text-[14px]">
+                          <div className="text-[14px] font-normal text-[#D0342C]">
                             {errors.account_details[index].account_number}
                           </div>
                         )}
                     </div>
-                    <div className="w-full flex-col flex">
+                    <div className="flex w-full flex-col">
                       {" "}
                       <div className="w-full flex-col">
                         <Select
                           onSelect={(option) => {
                             setFieldValue(
                               `account_details.${index}.bank.name`,
-                              option.label
+                              option.label,
                             );
 
                             setFieldValue(
                               `account_details.${index}.bank.code`,
-                              option.value
+                              option.value,
                             );
                           }}
                           value={values.account_details[index].bank.code}
@@ -190,7 +190,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                           }
                         />
                         {isBankListError && (
-                          <div className="text-[#D0342C] font-normal text-[14px] mt-1">
+                          <div className="mt-1 text-[14px] font-normal text-[#D0342C]">
                             Failed to load bank list. Please try again later.
                           </div>
                         )}
@@ -199,25 +199,25 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                   </div>
 
                   {bank.account_name ? (
-                    <div className="w-full bg-gray-50 p-3 rounded-md">
-                      <p className="text-green-600 font-semibold">
+                    <div className="w-full rounded-md bg-gray-50 p-3">
+                      <p className="font-semibold text-green-600">
                         Account Name: {bank.account_name}
                       </p>
                     </div>
                   ) : errors.account_details?.[index]?.account_name ? (
-                    <div className="w-full bg-red-50 p-3 rounded-md">
-                      <p className="text-red-600 font-semibold">
+                    <div className="w-full rounded-md bg-red-50 p-3">
+                      <p className="font-semibold text-red-600">
                         {errors.account_details[index].account_name}
                       </p>
                     </div>
                   ) : null}
 
-                  <div className="flex items-center gap-3 mt-2">
+                  <div className="mt-2 flex items-center gap-3">
                     {values.account_details.length > 1 && (
                       <button
                         type="button"
                         onClick={() => remove(index)}
-                        className="flex gap-2 items-center text-red-500 border border-red-500 lg:h-12 h-10 px-[20px] w-fit rounded-md"
+                        className="flex h-10 w-fit items-center gap-2 rounded-md border border-red-500 px-[20px] text-red-500 lg:h-12"
                       >
                         <FaTrash /> Remove
                       </button>
@@ -239,7 +239,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                     )}
                   </div>
                   {index !== values.account_details.length - 1 && (
-                    <hr className="w-full my-4 border-gray-200" />
+                    <hr className="my-4 w-full border-gray-200" />
                   )}
                 </div>
               ))}
@@ -247,12 +247,12 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
           )}
         </FieldArray>
       </div>
-      <div className="flex p-3 flex-col items-start justify-start w-full ">
-        <p className="w-full text-start items-start my-3  font-bold text-[#050404] text-[20px] leading-[27.31px]">
+      <div className="flex w-full flex-col items-start justify-start p-3">
+        <p className="my-3 w-full items-start text-start text-[20px] leading-[27.31px] font-bold text-[#050404]">
           Identification Details
         </p>
-        <div className="grid w-full lg:grid-cols-2 gap-3">
-          <div className="w-full flex-col flex">
+        <div className="grid w-full gap-3 lg:grid-cols-2">
+          <div className="flex w-full flex-col">
             <PrimaryInput
               name="nin"
               label="NIN Number"
@@ -263,12 +263,12 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onBlur={handleBlur}
             />
             {touched.nin && errors.nin && (
-              <div className="text-[#D0342C] font-normal text-[14px]">
+              <div className="text-[14px] font-normal text-[#D0342C]">
                 {errors.nin}
               </div>
             )}
           </div>
-          <div className="w-full flex-col flex">
+          <div className="flex w-full flex-col">
             <PrimaryInput
               name="bvn"
               label="BVN Number"
@@ -279,19 +279,19 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onBlur={handleBlur}
             />
             {touched.bvn && errors.bvn && (
-              <div className="text-[#D0342C] font-normal text-[14px]">
+              <div className="text-[14px] font-normal text-[#D0342C]">
                 {errors.bvn}
               </div>
             )}
           </div>
         </div>
       </div>
-      <div className="flex p-3 flex-col items-start justify-start w-full space-y-4">
-        <p className="w-full text-start items-start  font-bold text-[#050404] text-[20px] leading-[27.31px]">
+      <div className="flex w-full flex-col items-start justify-start space-y-4 p-3">
+        <p className="w-full items-start text-start text-[20px] leading-[27.31px] font-bold text-[#050404]">
           Business Working Days
         </p>
-        <div className="grid w-full lg:grid-cols-2 gap-3">
-          <div className="w-full flex-col flex">
+        <div className="grid w-full gap-3 lg:grid-cols-2">
+          <div className="flex w-full flex-col">
             <Select
               options={workingDaysFrom}
               onSelect={(option: { label: string; value: string }) => {
@@ -304,13 +304,13 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             />
 
             {touched.work_period?.day_from && errors.work_period?.day_from && (
-              <div className="text-[#D0342C] font-normal text-[14px]">
+              <div className="text-[14px] font-normal text-[#D0342C]">
                 {errors.work_period?.day_from}
               </div>
             )}
           </div>
 
-          <div className="w-full flex-col flex">
+          <div className="flex w-full flex-col">
             <Select
               options={workingDaysTo}
               onSelect={(option: { label: string; value: string }) => {
@@ -322,13 +322,13 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               name="work_period.day_to"
             />
             {touched.work_period?.day_to && errors.work_period?.day_to && (
-              <div className="text-[#D0342C] font-normal text-[14px]">
+              <div className="text-[14px] font-normal text-[#D0342C]">
                 {errors.work_period?.day_to}
               </div>
             )}
           </div>
 
-          <div className="w-full flex-col flex">
+          <div className="flex w-full flex-col">
             <Select
               onSelect={(option) => {
                 setFieldValue("work_period.open_time", option.value);
@@ -341,13 +341,13 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             />
             {touched.work_period?.open_time &&
               errors.work_period?.open_time && (
-                <div className="text-[#D0342C] font-normal text-[14px]">
+                <div className="text-[14px] font-normal text-[#D0342C]">
                   {errors.work_period?.open_time}
                 </div>
               )}
           </div>
 
-          <div className="w-full flex-col flex">
+          <div className="flex w-full flex-col">
             <Select
               onSelect={(option: { label: string; value: string }) => {
                 setFieldValue("work_period.close_time", option.value);
@@ -360,15 +360,15 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
             />
             {touched.work_period?.close_time &&
               errors.work_period?.close_time && (
-                <div className="text-[#D0342C] font-normal text-[14px]">
+                <div className="text-[14px] font-normal text-[#D0342C]">
                   {errors.work_period?.close_time}
                 </div>
               )}
           </div>
         </div>
 
-        <div className="w-full items-start flex flex-col">
-          <div className="w-full flex-col flex">
+        <div className="flex w-full flex-col items-start">
+          <div className="flex w-full flex-col">
             <PrimaryInput
               name="number_of_staff"
               label="Number of Staff"
@@ -379,7 +379,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
               onBlur={handleBlur}
             />
             {touched.number_of_staff && errors.number_of_staff && (
-              <div className="text-[#D0342C] font-normal text-[14px]">
+              <div className="text-[14px] font-normal text-[#D0342C]">
                 {errors.number_of_staff}
               </div>
             )}
@@ -404,12 +404,12 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
 
         <FieldArray name="store_locations">
           {({ push, remove }) => (
-            <fieldset className="space-y-4 border rounded-lg p-4 w-full">
+            <fieldset className="w-full space-y-4 rounded-lg border p-4">
               <legend>Store Locations</legend>
               {values.store_locations.map((location, index) => (
                 <div
                   key={index}
-                  className="grid md:grid-cols-2 gap-2 border-black not-last-of-type:border-b"
+                  className="grid gap-2 border-black not-last-of-type:border-b md:grid-cols-2"
                 >
                   <Field name={`store_locations.${index}.name`}>
                     {({ field, meta }: FieldProps) => (
@@ -456,7 +456,7 @@ export const OnboardingForm2 = ({ bankOptions, index }: Props) => {
                   </Field>
 
                   <AddButton
-                    className="w-fit text-red-500 border-red-500 hover:bg-red-100"
+                    className="w-fit border-red-500 text-red-500 hover:bg-red-100"
                     variant="red"
                     onClick={() => remove(index)}
                   >

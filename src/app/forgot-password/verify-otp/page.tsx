@@ -1,9 +1,8 @@
 "use client";
-import { PrimaryButton } from "@/src/components/button/button";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import AuthLayout from "@/src/components/layouts/authLayout";
-import Spinner from "@/src/components/spinner";
-import useAuth from "@/src/hooks/auth/useAuth";
+import { PrimaryButton } from "@/components/button/button";
+import AuthLayout from "@/components/layouts/authLayout";
+import LegacySpinner from "@/components/spinner";
+import useAuth from "@/hooks/auth/useAuth";
 import Link from "next/link";
 import { useState } from "react";
 import OTPInput from "react-otp-input";
@@ -16,7 +15,7 @@ export default function VerifyOtp() {
       title="Forgot Password"
       subTitle="Please enter the OTP sent to your phone number"
     >
-      <div className="flex-col flex gap-6 mb-6">
+      <div className="mb-6 flex flex-col gap-6">
         <label className="text-green">Input Reset Code</label>
 
         <div className="flex gap-2">
@@ -25,7 +24,7 @@ export default function VerifyOtp() {
             value={OTP}
             inputStyle="w-10.75! h-12 border border-gray-500 rounded text-2xl"
             numInputs={6}
-            renderSeparator={<span className="w-2 inline-block"></span>}
+            renderSeparator={<span className="inline-block w-2"></span>}
             renderInput={(props) => <input {...props} />}
           />
         </div>
@@ -36,11 +35,11 @@ export default function VerifyOtp() {
           size="sm"
           onClick={handleVerify}
         >
-          {verifyMutation.isPending ? <Spinner /> : "Submit"}
+          {verifyMutation.isPending ? <LegacySpinner /> : "Submit"}
         </PrimaryButton>
       </div>
 
-      <div className="flex flex-col items-center mt-12 gap-4">
+      <div className="mt-12 flex flex-col items-center gap-4">
         <span>Haven't Received Code? </span>
         <Link href="#">Resend</Link>
       </div>

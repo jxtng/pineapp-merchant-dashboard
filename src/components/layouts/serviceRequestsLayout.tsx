@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { classNames } from "@/src/utils/function";
+import { classNames } from "@/lib/utils";
 import { PrimaryButton } from "../button/button";
 
 type ServiceRequestsLayoutProps = {

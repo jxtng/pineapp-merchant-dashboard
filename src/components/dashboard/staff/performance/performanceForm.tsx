@@ -9,17 +9,17 @@ import {
   FormikProvider,
   useFormik,
 } from "formik";
-import { stIcons } from "@/src/assets/icons";
-import { PrimaryInput } from "@/src/components/inputs/input";
-import { AddButton, PrimaryButton } from "@/src/components/button/button";
-import { classNames } from "@/src/utils/function";
+import { stIcons } from "@/assets/icons";
+import { PrimaryInput } from "@/components/inputs/input";
+import { AddButton, PrimaryButton } from "@/components/button/button";
+import { classNames } from "@/lib/utils";
 import { MdEdit, MdSave } from "react-icons/md";
-import { staffPerformanceSchema } from "@/src/utils/schemas";
+import { staffPerformanceSchema } from "@/lib/schemas";
 import { FaPlus } from "react-icons/fa6";
 import * as Yup from "yup";
 import { TbLoader2 } from "react-icons/tb";
 import StarRating, { ratings } from "./rating";
-import { useStaffPerformance } from "@/src/hooks/dashboardQueries/useStaffPerformance";
+import { useStaffPerformance } from "@/hooks/dashboardQueries/useStaffPerformance";
 import StaffInformation from "./staffInformation";
 import { isEmpty } from "lodash";
 import {

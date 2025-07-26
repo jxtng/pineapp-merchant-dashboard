@@ -1,4 +1,4 @@
-import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
+import useOrderQueries from "@/hooks/dashboardQueries/orderQueries";
 import { FaPen } from "react-icons/fa6";
 import { FaCheck } from "react-icons/fa";
 import { useState } from "react";
@@ -7,7 +7,7 @@ import {
   mapToBackendStatus,
   getDisplayStatusLabel,
   type DisplayStatus,
-} from "@/src/utils/orderStatusMapper";
+} from "@/lib/orderStatusMapper";
 import { Menu, MenuItem } from "@mui/material";
 
 export default function ActionsStatusModal({

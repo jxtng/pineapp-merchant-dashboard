@@ -1,6 +1,6 @@
 import React from "react";
 import Select from "../select/select";
-import { convertTo24Hour } from "@/src/utils/function";
+import { convertTo24Hour } from "@/lib/utils";
 
 interface TimeInputProps {
   minTime: string;

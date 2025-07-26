@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import api from "../api/axios";
 import { APIEndpoints } from "../api/endpoints";
-import { notify } from "../utils/function";
+import { notify } from "../lib/utils";
 
 export const useDataQueries = () => {
   const fetchBankDetails = async ({

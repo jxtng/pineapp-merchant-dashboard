@@ -1,8 +1,8 @@
-import { registerFormSchema } from "@/src/utils/schemas";
+import { registerFormSchema } from "@/lib/schemas";
 import {
   formValidationSchema1,
   formValidationSchema2,
-} from "@/src/utils/validations";
+} from "@/lib/validations";
 import { useFormik } from "formik";
 import { useAtom } from "jotai";
 import { useRouter } from "next/navigation";
@@ -18,7 +18,6 @@ const useAuth = () => {
   const [phoneNumber, setPhoneNumber] = useAtom(registerNumber);
   const [email, setEmail] = useAtom(registerEmail);
   const [OTP, setOTP] = useAtom(registerToken);
-  const [view, setView] = useState("main");
   const [businessName, setBusinessName] = useState("");
 
   const [onboardingStep, setOnboardingStep] = useState(1);
@@ -29,8 +28,6 @@ const useAuth = () => {
     onBoardingMutation,
     requestOTPMutation,
   } = useAuthQueries();
-
-  const router = useRouter();
 
   /**
    * Registeration functions
@@ -132,8 +129,6 @@ const useAuth = () => {
     loginMutation,
     phoneNumber,
     email,
-    view,
-    router,
     OTP,
     handleOtpChange,
     handleVerify,

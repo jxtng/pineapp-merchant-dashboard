@@ -2,7 +2,7 @@
 "use client";
 import { useAtom } from "jotai";
 import { ReactNode } from "react";
-import { sidebarAtom } from "@/src/store/uiAtoms"; // Make sure this atom is defined properly
+import { sidebarAtom } from "@/store/uiAtoms"; // Make sure this atom is defined properly
 
 import Header from "./header";
 import SideBar from "./sideBar";

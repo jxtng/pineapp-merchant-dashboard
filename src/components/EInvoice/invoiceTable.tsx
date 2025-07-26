@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { MdOutlineReceipt } from "react-icons/md";
-import { formatTimestamp } from "@/src/utils/function";
+import { formatTimestamp } from "@/lib/utils";
 
 interface Invoice {
   customerName: string;

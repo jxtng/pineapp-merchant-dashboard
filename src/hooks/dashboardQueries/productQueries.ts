@@ -1,14 +1,14 @@
-import api from "@/src/api/axios";
-import { APIEndpoints } from "@/src/api/endpoints";
-import { MerchantProductQueries } from "@/src/api/types";
+import api from "@/api/axios";
+import { APIEndpoints } from "@/api/endpoints";
+import { MerchantProductQueries } from "@/api/types";
 import {
   NewProductOutput,
   ProductCategory,
   ProductQueryParams,
   ProductUpdate,
-} from "@/src/schemas/product.schema";
-import { authAtom } from "@/src/store/authAtoms";
-import { notify } from "@/src/utils/function";
+} from "@/schemas/product.schema";
+import { authAtom } from "@/store/authAtoms";
+import { notify } from "@/lib/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 

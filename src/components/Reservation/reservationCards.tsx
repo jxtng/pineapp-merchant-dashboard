@@ -1,11 +1,11 @@
-import { reservationCategorySchema } from "@/src/utils/schemas";
+import { reservationCategorySchema } from "@/lib/schemas";
 import { Field, FieldProps, Form, Formik } from "formik";
 import { PrimaryInput } from "../inputs/input";
-import { useReservationMutations } from "@/src/hooks/dashboardQueries/reservationQueries";
-import Spinner from "../spinner";
+import { useReservationMutations } from "@/hooks/dashboardQueries/reservationQueries";
+import LegacySpinner from "../spinner";
 import { PrimaryButton } from "../button/button";
 import { FaPen } from "react-icons/fa";
-import { addCommasToNumber } from "@/src/utils/function";
+import { addCommasToNumber } from "@/lib/utils";
 import { format } from "date-fns";
 import { FiInfo } from "react-icons/fi";
 import { Tooltip } from "@mui/material";
@@ -68,20 +68,20 @@ export const ReservationCategoryCards = ({
                 )}
               </Field>
 
-              <div className="flex justify-end items-center gap-4 mt-[20px]">
+              <div className="mt-[20px] flex items-center justify-end gap-4">
                 <button
                   onClick={handleClose}
-                  className="text-neutral-800 text-[16px] font-medium leading-[24px]"
+                  className="text-[16px] leading-[24px] font-medium text-neutral-800"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={createCategoryMutation.isPending}
-                  className="bg-primary w-fit px-[50px] py-[20px] rounded-[10px] text-white text-[16px] font-medium leading-[24px]"
+                  className="w-fit rounded-[10px] bg-primary px-[50px] py-[20px] text-[16px] leading-[24px] font-medium text-white"
                 >
                   {createCategoryMutation.isPending ? (
-                    <Spinner />
+                    <LegacySpinner />
                   ) : data ? (
                     "Update"
                   ) : (
@@ -113,7 +113,7 @@ export const ReservationPreview = ({
   handlePay: (x: string, y: number) => void;
 }) => {
   const tableOrRoomDetails = filterOption.reservables?.find(
-    (item: any) => item.name === values.reserved_for_name
+    (item: any) => item.name === values.reserved_for_name,
   );
 
   // Parse check-in and check-out date/times  // Ensure time values are in HH:mm format
@@ -138,8 +138,8 @@ export const ReservationPreview = ({
           1,
           Math.round(
             (checkoutDateTime.getTime() - checkinDateTime.getTime()) /
-              (1000 * 60 * 60)
-          )
+              (1000 * 60 * 60),
+          ),
         )
       : 1;
 
@@ -148,24 +148,24 @@ export const ReservationPreview = ({
     : 1000;
 
   return (
-    <div className="flex flex-col gap-5 px-4 divide-y">
+    <div className="flex flex-col gap-5 divide-y px-4">
       <div className="space-y-3">
-        <h3 className="text-xl inline-flex gap-2 items-center capitalize">
+        <h3 className="inline-flex items-center gap-2 text-xl capitalize">
           {`${type.charAt(0).toUpperCase() + type.slice(1)}, ${
             values.reserved_for_name
           }`}
           : {values.customer_details.full_name}
         </h3>
 
-        <div className="flex justify-between items-center gap-4">
+        <div className="flex items-center justify-between gap-4">
           <span
             className={`${
               values.status === "checked-in" || values.status === "checked-out"
                 ? "bg-green-100 text-green-800"
                 : values.status === "cancelled"
-                ? "bg-red-100 text-red-800"
-                : "bg-[#FFEDBE] text-yellow-800"
-            } px-2 py-1 rounded flex items-center gap-2 font-light text-sm capitalize`}
+                  ? "bg-red-100 text-red-800"
+                  : "bg-[#FFEDBE] text-yellow-800"
+            } flex items-center gap-2 rounded px-2 py-1 text-sm font-light capitalize`}
           >
             {values.status}
           </span>
@@ -230,11 +230,11 @@ export const ReservationPreview = ({
       </div>
 
       <div className="space-y-4 pt-5">
-        <div className="flex justify-between items-center">
+        <div className="flex items-center justify-between">
           <span className="text-gray-600">Subtotal</span>
           <span>₦{addCommasToNumber(subTotal)}</span>
         </div>
-        <div className="flex justify-between items-center pt-2 border-t">
+        <div className="flex items-center justify-between border-t pt-2">
           <div className="flex items-center gap-2">
             <span className="font-semibold">Total</span>
             <Tooltip
@@ -251,10 +251,10 @@ export const ReservationPreview = ({
         </div>
       </div>
 
-      <div className="flex justify-between items-center gap-4 mt-4">
+      <div className="mt-4 flex items-center justify-between gap-4">
         <button
           onClick={() => setShowPreview(false)}
-          className="text-neutral-800 text-[16px] font-medium leading-[24px]"
+          className="text-[16px] leading-[24px] font-medium text-neutral-800"
         >
           Back
         </button>
@@ -262,7 +262,7 @@ export const ReservationPreview = ({
           disabled={isLoading}
           onClick={() => handlePay("CARD", subTotal)}
         >
-          {isLoading ? <Spinner /> : "Proceed to Payment"}
+          {isLoading ? <LegacySpinner /> : "Proceed to Payment"}
         </PrimaryButton>
       </div>
     </div>

@@ -4,12 +4,12 @@ import * as Yup from "yup";
 import { PrimaryInput } from "../../inputs/input";
 import { PrimaryButton } from "../../button/button";
 import Select from "../../select/select";
-import useServiceQueries from "@/src/hooks/dashboardQueries/serviceQueries";
+import useServiceQueries from "@/hooks/dashboardQueries/serviceQueries";
 import Image from "next/image";
 import { HiTrash } from "react-icons/hi2";
 import { FaPlus } from "react-icons/fa";
-import Spinner from "../../spinner";
-import { notify } from "@/src/utils/function";
+import LegacySpinner from "../../spinner";
+import { notify } from "@/lib/utils";
 import { FiInfo } from "react-icons/fi";
 import { Tooltip } from "@mui/material";
 
@@ -140,7 +140,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
       const availableServicesList = allServices.data.services.filter(
         (service: any) =>
           !alreadySelectedIds.includes(service._id) &&
-          service.availability === true
+          service.availability === true,
       );
 
       setAvailableServices(availableServicesList);
@@ -149,7 +149,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
 
   // Find service option name
   const serviceOption = category.options?.find(
-    (opt: any) => opt._id === packageOption.service_option
+    (opt: any) => opt._id === packageOption.service_option,
   );
 
   // Handle adding additional service
@@ -160,7 +160,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
     }
 
     const selectedService = availableServices.find(
-      (service: any) => service._id === selectedServiceId
+      (service: any) => service._id === selectedServiceId,
     );
 
     if (selectedService) {
@@ -185,7 +185,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
   // Handle removing additional service
   const handleRemoveService = (serviceId: string) => {
     setAdditionalServices(
-      additionalServices.filter((service) => service.id !== serviceId)
+      additionalServices.filter((service) => service.id !== serviceId),
     );
   };
 
@@ -196,12 +196,12 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
   ];
 
   return (
-    <form onSubmit={formik.handleSubmit} className="max-w-4xl mx-auto">
-      <div className="bg-white p-6 rounded-lg shadow-sm mb-6">
-        <h2 className="text-xl font-bold mb-4">Selected Service</h2>
+    <form onSubmit={formik.handleSubmit} className="mx-auto max-w-4xl">
+      <div className="mb-6 rounded-lg bg-white p-6 shadow-sm">
+        <h2 className="mb-4 text-xl font-bold">Selected Service</h2>
 
-        <div className="flex items-start mb-4 bg-gray-50 p-4 rounded-md">
-          <div className="w-16 h-16 shrink-0 rounded-md bg-gray-100 flex justify-center items-center overflow-hidden mr-4">
+        <div className="mb-4 flex items-start rounded-md bg-gray-50 p-4">
+          <div className="mr-4 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-gray-100">
             <Image
               src={packageOption.image || "/images/shopping-bag.png"}
               width={48}
@@ -218,10 +218,10 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
             <span className="text-sm text-gray-500">
               Category: {category.name}
             </span>
-            <h3 className="font-bold text-lg">
+            <h3 className="text-lg font-bold">
               {serviceOption?.name || "Service Option"}
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="mb-4 text-sm text-gray-600">
               {packageOption.description}
             </p>
 
@@ -251,7 +251,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
 
           <div className="ml-4">
             <div className="flex flex-col">
-              <label className="text-xs text-gray-500 mb-1" htmlFor="quantity">
+              <label className="mb-1 text-xs text-gray-500" htmlFor="quantity">
                 Quantity
               </label>
               <input
@@ -264,10 +264,10 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
                 value={formik.values.quantity}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                className="w-16 border border-gray-300 rounded p-1 text-center"
+                className="w-16 rounded border border-gray-300 p-1 text-center"
               />
               {formik.touched.quantity && formik.errors.quantity ? (
-                <div className="text-red-500 text-xs mt-1">
+                <div className="mt-1 text-xs text-red-500">
                   {formik.errors.quantity}
                 </div>
               ) : null}
@@ -277,25 +277,25 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
       </div>
 
       {/* Additional Services Section */}
-      <div className="bg-white p-6 rounded-lg shadow-sm mb-6">
-        <div className="flex items-center mb-4">
+      <div className="mb-6 rounded-lg bg-white p-6 shadow-sm">
+        <div className="mb-4 flex items-center">
           <h2 className="text-xl font-bold">Additional Services</h2>
           <PrimaryButton
             size="sm"
             onClick={() => setShowAddForm(!showAddForm)}
             disabled={availableServices.length === 0}
-            className="w-fit! ml-auto"
+            className="ml-auto w-fit!"
           >
             <FaPlus /> {showAddForm ? "Cancel" : "Add Service"}
           </PrimaryButton>
         </div>
 
         {showAddForm && (
-          <div className="bg-gray-50 p-4 rounded-md mb-4">
-            <div className="flex flex-wrap gap-4 items-end">
-              <div className="grow min-w-[200px]">
+          <div className="mb-4 rounded-md bg-gray-50 p-4">
+            <div className="flex flex-wrap items-end gap-4">
+              <div className="min-w-[200px] grow">
                 <label
-                  className="text-sm text-gray-700 mb-1 block"
+                  className="mb-1 block text-sm text-gray-700"
                   htmlFor="service-select"
                 >
                   Select Service
@@ -321,7 +321,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
 
               <div className="w-24">
                 <label
-                  className="text-sm text-gray-700 mb-1 block"
+                  className="mb-1 block text-sm text-gray-700"
                   htmlFor="service-quantity"
                 >
                   Quantity
@@ -336,7 +336,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
                   onChange={(e) =>
                     setSelectedQuantity(parseInt(e.target.value) || 1)
                   }
-                  className="w-full border border-gray-300 py-3.5 px-2 text-center rounded-[10px]"
+                  className="w-full rounded-[10px] border border-gray-300 px-2 py-3.5 text-center"
                 />
               </div>
 
@@ -358,10 +358,10 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
             {additionalServices.map((service) => (
               <div
                 key={service.id}
-                className="flex items-center justify-between bg-gray-50 p-3 rounded-md"
+                className="flex items-center justify-between rounded-md bg-gray-50 p-3"
               >
                 <div className="flex items-center">
-                  <div className="w-12 h-12 rounded-md bg-gray-100 flex justify-center items-center overflow-hidden mr-3">
+                  <div className="mr-3 flex h-12 w-12 items-center justify-center overflow-hidden rounded-md bg-gray-100">
                     <Image
                       src={service.image || "/images/shopping-bag.png"}
                       width={32}
@@ -400,7 +400,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
             ))}
           </div>
         ) : (
-          <p className="text-gray-500 italic text-sm">
+          <p className="text-sm text-gray-500 italic">
             No additional services selected. You can add more services if
             needed.
           </p>
@@ -408,8 +408,8 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
       </div>
 
       {/* Customer Details Section */}
-      <div className="bg-white p-6 rounded-lg shadow-sm mb-6">
-        <h2 className="text-xl font-bold mb-4">Customer Details</h2>
+      <div className="mb-6 rounded-lg bg-white p-6 shadow-sm">
+        <h2 className="mb-4 text-xl font-bold">Customer Details</h2>
 
         <div className="space-y-4">
           <Select
@@ -465,11 +465,11 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
       </div>
 
       {/* Summary Section */}
-      <div className="bg-white p-6 rounded-lg shadow-sm mb-6">
-        <h2 className="text-xl font-bold mb-4">Order Summary</h2>
+      <div className="mb-6 rounded-lg bg-white p-6 shadow-sm">
+        <h2 className="mb-4 text-xl font-bold">Order Summary</h2>
 
         <div className="space-y-2">
-          <div className="flex justify-between py-2 border-b">
+          <div className="flex justify-between border-b py-2">
             <span>Main Service</span>
             <span>
               ₦
@@ -484,7 +484,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
               {additionalServices.map((service) => (
                 <div
                   key={service.id}
-                  className="flex justify-between py-2 border-b"
+                  className="flex justify-between border-b py-2"
                 >
                   <span>
                     {service.name} (x{service.quantity})
@@ -497,7 +497,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
             </>
           )}
 
-          <div className="flex justify-between py-2 font-bold text-lg">
+          <div className="flex justify-between py-2 text-lg font-bold">
             <div className="flex items-center gap-2">
               <span>Total</span>
               <Tooltip
@@ -515,7 +515,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
         </div>
       </div>
 
-      <div className="flex justify-between mt-6 gap-6">
+      <div className="mt-6 flex justify-between gap-6">
         <PrimaryButton type="button" variant="transparent" onClick={onReset}>
           Cancel
         </PrimaryButton>
@@ -523,7 +523,7 @@ const CustomerServiceForm: React.FC<CustomerServiceFormProps> = ({
         <PrimaryButton type="submit" disabled={isSubmitting || !formik.isValid}>
           {isSubmitting ? (
             <div className="flex items-center gap-4">
-              <Spinner size="size-4" /> Creating Request...
+              <LegacySpinner size="size-4" /> Creating Request...
             </div>
           ) : (
             "Submit Service Request"

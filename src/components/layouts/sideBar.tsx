@@ -1,7 +1,7 @@
 "use client";
-import { businessNameAtom, currentPageAtom } from "@/src/store/uiAtoms";
-import { sidebarAtom } from "@/src/store/uiAtoms";
-import { classNames } from "@/src/utils/function";
+import { businessNameAtom, currentPageAtom } from "@/store/uiAtoms";
+import { sidebarAtom } from "@/store/uiAtoms";
+import { classNames } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
 import { useAtom, useSetAtom } from "jotai";
@@ -10,9 +10,9 @@ import { MdLogout } from "react-icons/md";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import LogoutModal from "../modals/logoutModal";
-import { useMerchantProfile } from "@/src/hooks/dashboardQueries/useSettings";
-import { usePermissionRedirect } from "@/src/hooks/usePermissionRedirect";
-import { dashboardRoutes } from "@/src/utils/posRoutes";
+import { useMerchantProfile } from "@/hooks/dashboardQueries/useSettings";
+import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
+import { dashboardRoutes } from "@/lib/posRoutes";
 
 interface SidebarProps {
   rangeNumber?: number;

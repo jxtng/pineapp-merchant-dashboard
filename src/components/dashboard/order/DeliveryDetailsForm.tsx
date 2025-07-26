@@ -3,7 +3,7 @@ import { useFormik } from "formik";
 import Select from "../../select/select";
 import statesAndLgas from "../../../../public/data/area.json";
 import { PrimaryInput } from "../../inputs/input";
-import { type NewOrderTicket } from "@/src/utils/schemas";
+import { type NewOrderTicket } from "@/lib/schemas";
 import { PrimaryButton } from "../../button/button";
 import {
   Button,
@@ -12,7 +12,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@mui/material";
-import Spinner from "../../spinner";
+import LegacySpinner from "../../spinner";
 
 const DeliveryDetailsForm: React.FC<{
   form: ReturnType<typeof useFormik<NewOrderTicket>>;
@@ -25,24 +25,24 @@ const DeliveryDetailsForm: React.FC<{
   }));
 
   return (
-    <div className="mx-auto bg-white rounded-lg shadow-sm overflow-hidden">
+    <div className="mx-auto overflow-hidden rounded-lg bg-white shadow-sm">
       {/* Header */}
       <div className="bg-green-50 p-4">
         <h2 className="text-lg font-medium text-gray-800">Delivery Details</h2>
       </div>
 
       {/* Info Text */}
-      <div className="p-4 border-b border-gray-100">
+      <div className="border-b border-gray-100 p-4">
         <ul className="space-y-2 text-sm text-gray-600">
           <li className="flex items-start">
-            <span className="inline-block w-1.5 h-1.5 bg-gray-400 rounded-full mt-1.5 mr-2 shrink-0"></span>
+            <span className="mt-1.5 mr-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-gray-400"></span>
             <span>
               For third-party delivery, the fee will vary based on the delivery
               location. Please enter your location below.
             </span>
           </li>
           <li className="flex items-start">
-            <span className="inline-flex items-center justify-center w-4 h-4 bg-green-100 text-green-600 text-xs font-medium rounded-full mr-2 shrink-0">
+            <span className="mr-2 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-medium text-green-600">
               ✓
             </span>
             <span className="text-gray-600">
@@ -54,7 +54,7 @@ const DeliveryDetailsForm: React.FC<{
       </div>
 
       {/* Form */}
-      <div className="p-4 space-y-4">
+      <div className="space-y-4 p-4">
         {/* State of Delivery */}
         <div>
           <Select
@@ -69,14 +69,14 @@ const DeliveryDetailsForm: React.FC<{
             name="state"
           />
           {form.touched.state && form.errors.state && (
-            <div className="text-[#D0342C] font-normal text-[14px]">
+            <div className="text-[14px] font-normal text-[#D0342C]">
               {form.errors.state}
             </div>
           )}
         </div>
 
         {/* Select LGA */}
-        <div className="w-full h-full flex-col flex">
+        <div className="flex h-full w-full flex-col">
           <Select
             onSelect={(option: { label: string; value: string }) => {
               form.setFieldValue("lga", option.value);
@@ -94,7 +94,7 @@ const DeliveryDetailsForm: React.FC<{
             name="lga"
           />
           {form.touched.lga && form.errors.lga && (
-            <div className="text-[#D0342C] font-normal text-[14px]">
+            <div className="text-[14px] font-normal text-[#D0342C]">
               {form.errors.lga}
             </div>
           )}
@@ -139,7 +139,7 @@ const DeliveryDetailsForm: React.FC<{
         >
           <DialogTitle>Select a delivery provider</DialogTitle>
           <DialogContent>
-            <Spinner />
+            <LegacySpinner />
           </DialogContent>
           <DialogActions>
             <PrimaryButton

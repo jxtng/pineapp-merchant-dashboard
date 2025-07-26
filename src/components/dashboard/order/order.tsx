@@ -1,25 +1,25 @@
 "use client";
-import { OrderLayout } from "@/src/components/layouts/orderLayout";
-import OrderCard from "@/src/components/statCards/orderCard";
-import useOrderQueries from "@/src/hooks/dashboardQueries/orderQueries";
-import { sidebarOptionAtom } from "@/src/store/uiAtoms";
+import { OrderLayout } from "@/components/layouts/orderLayout";
+import OrderCard from "@/components/statCards/orderCard";
+import useOrderQueries from "@/hooks/dashboardQueries/orderQueries";
+import { sidebarOptionAtom } from "@/store/uiAtoms";
 import { useSetAtom } from "jotai";
 import { isEmpty } from "lodash";
 import { ReactNode, useMemo, useState } from "react";
 import Empty from "../../Empty";
 import SidebarOptions from "../../layouts/sidebarOptions";
-import Spinner from "../../spinner";
+import LegacySpinner from "../../spinner";
 import Modal, { useModal } from "../../modals/modal";
 import OrderTable from "./orderTable";
 import OrderDetails from "./orderDetails";
-import { PaymentConfirmationModal } from "@/src/components/modals/PaymentConfirmationModal";
+import { PaymentConfirmationModal } from "@/components/modals/PaymentConfirmationModal";
 import ViewModeSwitch from "../../table/ViewModeSwitch";
-import { usePayment } from "@/src/hooks/usePayment";
+import { usePayment } from "@/hooks/usePayment";
 import { toast } from "react-hot-toast";
 import {
   mapToDisplayStatus,
   getDisplayStatuses,
-} from "@/src/utils/orderStatusMapper";
+} from "@/lib/orderStatusMapper";
 
 function Order() {
   const [filterOption, setFilterOption] = useState("ALL");
@@ -61,7 +61,7 @@ function Order() {
       list?._id?.toLowerCase?.().includes(searchKeyword.toLowerCase()) ||
       (Array.isArray(list?.items) &&
         list.items.some((item: any) =>
-          item?.name?.toLowerCase?.().includes(searchKeyword.toLowerCase())
+          item?.name?.toLowerCase?.().includes(searchKeyword.toLowerCase()),
         ));
     const matchesDeliveryType =
       deliveryTypeFilter === "ALL" ||
@@ -126,7 +126,7 @@ function Order() {
         onError: (error) => {
           toast.error(error?.message || "Payment failed");
         },
-      }
+      },
     );
   };
   const getEmptyStateMessage = () => {
@@ -177,7 +177,7 @@ function Order() {
         deliveryTypeFilter={deliveryTypeFilter}
         setDeliveryTypeFilter={setDeliveryTypeFilter}
       >
-        <div className="flex justify-end mb-4">
+        <div className="mb-4 flex justify-end">
           <ViewModeSwitch
             viewMode={viewMode}
             onViewModeChange={setViewMode}
@@ -186,15 +186,15 @@ function Order() {
         </div>
 
         {allOrders.isLoading ? (
-          <div className="my-4 w-full grid place-items-center">
-            <Spinner />
+          <div className="my-4 grid w-full place-items-center">
+            <LegacySpinner />
           </div>
         ) : isEmpty(orders) || !filteredOrderCards?.length ? (
-          <div className="w-full relative mx-auto mt-10">
+          <div className="relative mx-auto mt-10 w-full">
             <Empty {...getEmptyStateMessage()} />
           </div>
         ) : viewMode === "card" ? (
-          <div className="flex flex-wrap w-full gap-8">
+          <div className="flex w-full flex-wrap gap-8">
             {filteredOrderCards?.map((order, index: number) => (
               <OrderCard
                 key={index}

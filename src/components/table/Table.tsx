@@ -2,7 +2,7 @@ import type React from "react";
 import { useState } from "react";
 import TCell from "./TCell";
 import Thead from "./Thead";
-import Spinner from "../spinner";
+import LegacySpinner from "../spinner";
 import Empty from "../Empty";
 import { isEmpty } from "lodash";
 import { Pagination } from "@mui/material";
@@ -65,10 +65,10 @@ const Table: React.FC<TableProps> = ({
 
   return (
     <>
-      <div className={`${table_topMargin ?? "mt-8 "} w-full flow-root`}>
-        <div className="overflow-auto no-scrollbar sm:rounded-t-lg">
+      <div className={`${table_topMargin ?? "mt-8"} flow-root w-full`}>
+        <div className="no-scrollbar overflow-auto sm:rounded-t-lg">
           <table
-            className={`min-w-full border rounded-xl ${tableClasses ?? ""}`}
+            className={`min-w-full rounded-xl border ${tableClasses ?? ""}`}
           >
             <thead className={`${headerClasses} border-b`}>
               <tr>
@@ -101,8 +101,8 @@ const Table: React.FC<TableProps> = ({
               <tbody>
                 <tr>
                   <td colSpan={columns?.length}>
-                    <div className="w-full relative mx-auto py-20">
-                      <Spinner />
+                    <div className="relative mx-auto w-full py-20">
+                      <LegacySpinner />
                     </div>
                   </td>
                 </tr>
@@ -122,10 +122,10 @@ const Table: React.FC<TableProps> = ({
                     key={rowIndex}
                     className={`border-b ${
                       rowIndex === 0
-                        ? "bg-green-50/50 border-primary/10"
+                        ? "border-primary/10 bg-green-50/50"
                         : rowIndex % 2 === 0
-                        ? "bg-green-50/50 border-white/40"
-                        : "mt-10 bg-white/5 border-primary/10"
+                          ? "border-white/40 bg-green-50/50"
+                          : "mt-10 border-primary/10 bg-white/5"
                     }`}
                   >
                     {selectableRows && (
@@ -155,7 +155,7 @@ const Table: React.FC<TableProps> = ({
       </div>
       {data?.length > 0 && totalPages > 1 && (
         <Pagination
-          className="w-fit mx-auto my-4"
+          className="mx-auto my-4 w-fit"
           page={page ?? 1}
           count={totalPages}
           onChange={(_, page) => setPage?.(page)}
