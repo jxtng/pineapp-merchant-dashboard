@@ -1,5 +1,5 @@
 import { DashboardCard } from "@/components/statCards/dashboardCard";
-import { useInventorySummary } from "@/hooks/dashboardQueries/inventoryQueries";
+import { useInventorySummary } from "@/features/inventories/inventory.api";
 import React from "react";
 import { FaMoneyBill1Wave } from "react-icons/fa6";
 import { LuPackage, LuPackageMinus, LuPackageX } from "react-icons/lu";

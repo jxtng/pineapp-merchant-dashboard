@@ -1,4 +1,4 @@
-import DeleteModal from "@/components/modals/DeleteModal";
+"use client";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,17 +8,17 @@ import {
 import {
   useInventoryMutations,
   useInventoryCategories,
-} from "@/hooks/dashboardQueries/inventoryQueries";
+} from "@/features/inventories/inventory.api";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { useState } from "react";
 import { FaEdit } from "react-icons/fa";
 import { FaEllipsisVertical } from "react-icons/fa6";
 import { CiGrid41 } from "react-icons/ci";
 import { HiTrash } from "react-icons/hi2";
-import { InventoryCategory } from "../schema";
+import { InventoryCategory } from "../inventory.schema";
 import { authAtom } from "@/store/authAtoms";
 import { useAtomValue } from "jotai";
+import { ConfirmationDialog } from "@/components/modals/DeleteConfirmationModal";
 
 type InventoryCategoryFiltersProps = {
   value: string;
@@ -72,11 +72,12 @@ export const InventoryCategoryFilterCard = ({
   ...category
 }: InventoryCategoryFilterCardProps) => {
   const { deleteCategory } = useInventoryMutations();
-  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <button
+    <div
       onClick={onClick}
+      role="button"
+      tabIndex={0}
       className={cn(
         "relative flex h-32 w-36 cursor-pointer flex-col rounded-md border border-primary p-2.5",
         isActive ? "bg-primary text-white" : "bg-white text-neutral-800",
@@ -106,9 +107,19 @@ export const InventoryCategoryFilterCard = ({
               <DropdownMenuItem>
                 <FaEdit /> Edit
               </DropdownMenuItem>
-              <DropdownMenuItem data-variant="destructive">
-                <HiTrash /> Delete
-              </DropdownMenuItem>
+              <ConfirmationDialog
+                title="Are you sure you want to delete this category"
+                description={`Category name: ${category.name}`}
+                onConfirm={async () => {
+                  await new Promise((res) => {
+                    deleteCategory.mutate(category._id, { onSuccess: res });
+                  });
+                }}
+              >
+                <DropdownMenuItem data-variant="destructive">
+                  <HiTrash /> Delete
+                </DropdownMenuItem>
+              </ConfirmationDialog>
             </DropdownMenuContent>
           </DropdownMenu>
         )}
@@ -117,15 +128,6 @@ export const InventoryCategoryFilterCard = ({
       <p className="mt-auto text-left text-base font-medium capitalize">
         {category.name}
       </p>
-
-      <DeleteModal
-        isOpen={isOpen}
-        setIsOpen={setIsOpen}
-        selected={{ name: category.name }}
-        handleClose={() => setIsOpen(false)}
-        handleDelete={() => deleteCategory.mutate(category._id)}
-        isLoading={deleteCategory?.isPending}
-      />
-    </button>
+    </div>
   );
 };

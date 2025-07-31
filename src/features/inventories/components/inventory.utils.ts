@@ -1,4 +1,4 @@
-import { Inventory, NewInventoryInput } from "../schema";
+import { Inventory, NewInventoryInput } from "../inventory.schema";
 
 export const getInventoryDefaultValues = (
   data?: Inventory,
@@ -10,9 +10,10 @@ export const getInventoryDefaultValues = (
     availability: data?.availability ?? false,
     image: data?.image ?? "",
     inventory: data?.inventory ?? "",
-    price: data?.price ?? "",
+    cost_price: data?.cost_price ?? "",
     perishable: data?.perishable ?? false,
     unit_of_measure: data?.unit_of_measure ?? "",
     expected_revenue: data?.expected_revenue ?? "",
+    restock_threshold: data?.restock_threshold ?? "",
   };
 };

@@ -1,30 +1,19 @@
 "use client";
 import { PrimaryInput } from "../inputs/input";
 import useOrderQueries from "@/hooks/dashboardQueries/orderQueries";
-import { authAtom } from "@/store/authAtoms";
 import { sidebarOptionAtom } from "@/store/uiAtoms";
-import {
-  classNames,
-  cn,
-  formatIsoDate,
-  formattedDate,
-  notify,
-} from "@/lib/utils";
-import { useAtomValue, useSetAtom } from "jotai";
+import { cn, formatIsoDate, formattedDate } from "@/lib/utils";
+import { useSetAtom } from "jotai";
 import Image from "next/image";
 import React, { useState } from "react";
-import { FaEdit, FaPen } from "react-icons/fa";
 import ActionsStatusModal from "../modals/ActionStatusModal";
-import DeleteModal from "../modals/DeleteModal";
-import LegacySpinner from "../spinner";
 import { HiTrash } from "react-icons/hi2";
 import { PrimaryButton } from "../button/button";
 import Modal, { useModal } from "../modals/modal";
 import { usePayment } from "@/hooks/usePayment";
-import { toast } from "react-hot-toast";
 import { PaymentConfirmationModal } from "../modals/PaymentConfirmationModal";
 import { FaClipboardList } from "react-icons/fa";
-import { FaEllipsisVertical, FaTrash, FaTruckMoving } from "react-icons/fa6";
+import { FaTruckMoving } from "react-icons/fa6";
 import { TbTruckDelivery } from "react-icons/tb";
 import { FiInfo } from "react-icons/fi";
 import { Tooltip } from "@mui/material";
@@ -36,13 +25,9 @@ import {
 import { Order } from "@/api/types";
 import DeliveryDetailsForm from "../dashboard/order/DeliveryDetailsForm";
 import { useFormik } from "formik";
-import { NewOrderTicket, newOrderTicketSchema } from "@/lib/schemas";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
+import { NewOrderTicket } from "@/lib/schemas";
+import { ConfirmationDialog } from "../modals/DeleteConfirmationModal";
+import { Button } from "../ui/button";
 
 const OrderCard: React.FC<{
   order: Order;
@@ -50,7 +35,6 @@ const OrderCard: React.FC<{
   number: number;
 }> = ({ number, order, onSidebarOpen }) => {
   const { deleteOrder } = useOrderQueries();
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
   const [showPaymentConfirm, setShowPaymentConfirm] = useState(false);
   const payment = usePayment();
@@ -94,24 +78,33 @@ const OrderCard: React.FC<{
       )}
 
       <div className="flex items-center gap-3">
-        <button
-          title="Delete Order"
-          onClick={() => setIsDeleteModalOpen(true)}
-          type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-md border border-red-500 transition-colors hover:bg-red-50"
+        <ConfirmationDialog
+          onConfirm={async () => {
+            await new Promise((res) => {
+              deleteOrder.mutate(order._id, { onSuccess: res });
+            });
+          }}
         >
-          <HiTrash className="size-5 text-red-500" />
-        </button>
-        <PrimaryButton
+          <Button
+            title="Delete Order"
+            type="button"
+            variant="destructive-outline"
+            size="icon"
+          >
+            <HiTrash />
+          </Button>
+        </ConfirmationDialog>
+        <Button
           disabled={
             order.payment_status === "COMPLETED" || order.status === "CANCELED"
           }
           onClick={handlePayment}
           type="button"
+          size="sm"
           variant={
             order.payment_status === "COMPLETED" || order.status === "CANCELED"
-              ? "transparent"
-              : "mid-green"
+              ? "primary-outline"
+              : "primary"
           }
         >
           {order.payment_status === "COMPLETED"
@@ -119,23 +112,8 @@ const OrderCard: React.FC<{
             : order.status === "CANCELED"
               ? "Order Cancelled"
               : "Make Payment"}
-        </PrimaryButton>
+        </Button>
       </div>
-
-      <Modal
-        isOpen={isDeleteModalOpen}
-        onClose={() => setIsDeleteModalOpen(false)}
-        className="max-w-lg"
-      >
-        <DeleteModal
-          isOpen={isDeleteModalOpen}
-          setIsOpen={setIsDeleteModalOpen}
-          selected={{ name: `Order #${order._id}` }}
-          handleClose={() => setIsDeleteModalOpen(false)}
-          handleDelete={() => deleteOrder.mutate(order._id)}
-          isLoading={deleteOrder.isPending}
-        />
-      </Modal>
 
       <Modal
         isOpen={showInstructions}
@@ -361,7 +339,7 @@ export const CustomerCategoryCard: React.FC<{
 
   return (
     <div
-      className={classNames(
+      className={cn(
         "relative flex min-h-[200px] w-full max-w-[225px] flex-col justify-between gap-4 rounded-[10px] border bg-primary/4 p-2",
         isOutOfStock ? "border-red-500 opacity-50" : "border-primary",
       )}
@@ -589,16 +567,13 @@ export const OrderTicket: React.FC<{ selectedItems: List[] }> = ({
               <DeliveryDetailsForm form={form} />
             )}
 
-            <PrimaryButton
+            <Button
               type="submit"
               disabled={createOrder.isPending || selectedItems?.length < 1}
+              isLoading={createOrder.isPending}
             >
-              {createOrder.isPending ? (
-                <LegacySpinner />
-              ) : (
-                "Start Processing Order"
-              )}
-            </PrimaryButton>
+              Start Processing Order
+            </Button>
           </div>
         </form>
       </div>

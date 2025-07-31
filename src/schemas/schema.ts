@@ -15,11 +15,17 @@ export const coerceField = <T>(schema: z.ZodType<T>) => {
 
 export const optionalField = <T, K>(
   schema: z.ZodType<T, K>,
-  defaultValues: Array<unknown> = [""]
+  defaultValues: Array<unknown> = [""],
 ) => {
   return z.optional(
     z.transform((val) =>
-      defaultValues.includes(val) ? undefined : val
-    ) as unknown as typeof schema
+      defaultValues.includes(val) ? undefined : val,
+    ) as unknown as typeof schema,
   );
+};
+
+export type MetaPagination = {
+  page: number;
+  limit: number;
+  total: number;
 };

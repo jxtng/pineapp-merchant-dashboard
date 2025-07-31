@@ -2,7 +2,7 @@ import { ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
 import React, { useRef, useState } from "react";
 import { FaTrash } from "react-icons/fa6";
 import DeleteConfirmationModal from "../../modals/DeleteConfirmationModal";
-import { useProductCategoryMutations } from "@/hooks/dashboardQueries/productQueries";
+import { useProductCategoryMutations } from "@/features/products/product.api";
 import toast from "react-hot-toast";
 
 type Actions = {
@@ -47,7 +47,7 @@ export const CategoryAction = ({
         }}
       >
         <MenuItem
-          className="hover:text-red-500 [&_svg]:hover:fill-red-500 hover:bg-red-100"
+          className="hover:bg-red-100 hover:text-red-500 [&_svg]:hover:fill-red-500"
           onClick={(e) => {
             e.stopPropagation();
             setIsDeleteModalOpen(true);

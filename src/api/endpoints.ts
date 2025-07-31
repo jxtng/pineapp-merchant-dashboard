@@ -118,7 +118,7 @@ export const APIEndpoints = {
     UPDATE_STAFF_ATTENDANCE: (
       staffId: string,
       merchant_id: string,
-      attendance_id: number
+      attendance_id: number,
     ) =>
       `/merchants/${merchant_id}/staff/${staffId}/attendance/status/${attendance_id}`,
     UPDATE_STAFF_LEAVE_STATUS: (staffId: string, merchant_id: string) =>
@@ -193,6 +193,8 @@ export const APIEndpoints = {
       merchant_id: string;
       cat_id: string;
     }) => `/merchants/${merchant_id}/inventory/category/${cat_id}`,
+    TRANSFER_INVENTORY_ITEM: (merchant_id: string) =>
+      `merchants/${merchant_id}/warehouse/transfer`,
   },
 
   order: {
@@ -282,7 +284,7 @@ export const APIEndpoints = {
     SINGLE_OPTION: (
       merchant_id: string,
       category_id: string,
-      option_id: string
+      option_id: string,
     ) =>
       `/merchants/${merchant_id}/services/category/${category_id}/options/${option_id}`,
     GENERATE_SERVICE_ID: (merchant_id: string) =>

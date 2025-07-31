@@ -3,10 +3,12 @@ import { APIEndpoints } from "@/api/endpoints";
 import { MerchantProductQueries } from "@/api/types";
 import {
   NewProductOutput,
+  Product,
   ProductCategory,
   ProductQueryParams,
   ProductUpdate,
-} from "@/schemas/product.schema";
+  UniversalProductCategory,
+} from "@/features/products/product.schema";
 import { authAtom } from "@/store/authAtoms";
 import { notify } from "@/lib/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -14,6 +16,7 @@ import { useAtomValue } from "jotai";
 
 import React from "react";
 import toast from "react-hot-toast";
+import { MetaPagination } from "@/schemas/schema";
 
 export const useProducts = (queryParams: ProductQueryParams = {}) => {
   const auth: any = useAtomValue(authAtom);
@@ -21,11 +24,14 @@ export const useProducts = (queryParams: ProductQueryParams = {}) => {
   return useQuery({
     queryKey: ["allProducts", queryParams],
     queryFn: async () => {
-      const response = await api.get(
+      const response = await api.get<{
+        products: Product[];
+        meta: MetaPagination;
+      }>(
         APIEndpoints.products.GET_ALL_PRODUCTS_OF_SINGLE_MERCHANT(
-          auth?.merchant
+          auth?.merchant,
         ),
-        { params: queryParams }
+        { params: queryParams },
       );
       return response.data;
     },
@@ -44,17 +50,17 @@ export const useProductCategoryMutations = () => {
         APIEndpoints.products.DELETE_CATEGORY({
           merchant_id: auth?.merchant,
           cat_id,
-        })
+        }),
       );
       return response.data;
     },
-    // onError: (error) => {
-    //   notify(error.message, { type: "error" });
-    // },
-    // onSuccess: () => {
-    //   queryClient.invalidateQueries({ queryKey: ["allProductCategories"] });
-    //   notify("Product category deleted successfully", { type: "success" });
-    // },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["allProductCategories"] });
+      toast.success("Product category deleted successfully");
+    },
   });
 
   const deleteProductSubCategory = useMutation({
@@ -63,7 +69,7 @@ export const useProductCategoryMutations = () => {
         APIEndpoints.products.DELETE_SUB_CATEGORY({
           merchant_id: auth?.merchant,
           ...payload,
-        })
+        }),
       );
       return response.data;
     },
@@ -91,7 +97,7 @@ export const useProductCategories = () => {
     queryKey: ["allProductCategories", auth?.merchant],
     queryFn: async () => {
       const response = await api.get(
-        APIEndpoints.products.CATEGORY(auth?.merchant)
+        APIEndpoints.products.CATEGORY(auth?.merchant),
       );
       return response.data;
     },
@@ -107,7 +113,7 @@ export const useProductSubCategories = (categoryId: string) => {
     queryKey: ["subCategories", categoryId],
     queryFn: async () => {
       const response = await api.get(
-        APIEndpoints.products.GET_SUB_CATEGORIES(auth?.merchant, categoryId)
+        APIEndpoints.products.GET_SUB_CATEGORIES(auth?.merchant, categoryId),
       );
       return response.data;
     },
@@ -117,7 +123,6 @@ export const useProductSubCategories = (categoryId: string) => {
 };
 
 function useProductMutations() {
-  const [product_id, setProduct_id] = React.useState("");
   const queryClient = useQueryClient();
   const auth: any = useAtomValue(authAtom);
 
@@ -127,7 +132,7 @@ function useProductMutations() {
         APIEndpoints.products.GET_SINGLE_MERCHANT_PRODUCT({
           merchant_id: auth?.merchant,
           product_id: _id,
-        })
+        }),
       );
       return response.data;
     },
@@ -156,7 +161,7 @@ function useProductMutations() {
       const response = await api.post(
         APIEndpoints.products.CREATE_BULK_PRODUCTS(auth?.merchant),
         formData,
-        { headers: { "Content-Type": "multipart/form-data" } }
+        { headers: { "Content-Type": "multipart/form-data" } },
       );
       return response.data;
     },
@@ -187,9 +192,9 @@ function useProductMutations() {
       >(
         APIEndpoints.products.UPDATE_PRODUCT_OF_A_MERCHANT(
           auth?.merchant,
-          id as string
+          id as string,
         ),
-        credentials
+        credentials,
       );
       return response.data;
     },
@@ -208,7 +213,7 @@ function useProductMutations() {
         APIEndpoints.products.DELETE_SINGLE_MERCHANT_PRODUCT({
           merchant_id: auth?.merchant,
           product_id,
-        })
+        }),
       );
       return response.data;
     },
@@ -223,7 +228,7 @@ function useProductMutations() {
 
   const newProductCategory = useMutation({
     mutationFn: async (
-      credentials: MerchantProductQueries["category"]["payload"]
+      credentials: MerchantProductQueries["category"]["payload"],
     ) => {
       const response = await api.post<
         MerchantProductQueries["category"]["response"]
@@ -244,7 +249,7 @@ function useProductMutations() {
         APIEndpoints.products.DELETE_CATEGORY({
           merchant_id: auth?.merchant,
           cat_id,
-        })
+        }),
       );
       return response.data;
     },
@@ -275,7 +280,6 @@ function useProductMutations() {
     deleteProduct,
     deleteCategory,
     newProductCategory,
-    setProduct_id,
     uploadBulkProducts,
   };
 }
@@ -286,8 +290,8 @@ export const useGetUniversalCategories = () => {
   return useQuery({
     queryKey: ["universalCategories"],
     queryFn: async () => {
-      const response = await api.get(
-        APIEndpoints.products.UNIVERSAL_CATEGORIES
+      const response = await api.get<{ categories: UniversalProductCategory }>(
+        APIEndpoints.products.UNIVERSAL_CATEGORIES,
       );
       return response.data;
     },

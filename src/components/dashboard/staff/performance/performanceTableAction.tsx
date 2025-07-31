@@ -1,5 +1,5 @@
 import { stIcons } from "@/assets/icons";
-import DeleteModal from "@/components/modals/DeleteModal";
+import { ConfirmationDialog } from "@/components/modals/DeleteConfirmationModal";
 import { useStaffPerformance } from "@/hooks/dashboardQueries/useStaffPerformance";
 import { ListItemIcon, Menu, MenuItem } from "@mui/material";
 import { useRouter } from "next/navigation";
@@ -85,19 +85,14 @@ export default function PerformanceTableAction({ row }: { row: any }) {
         </Menu>
       </div>
 
-      <DeleteModal
-        isOpen={!!rowToDelete}
-        setIsOpen={() => setRowToDelete(null)}
-        selected={rowToDelete}
-        handleClose={() => setRowToDelete(null)}
-        handleDelete={() => {
-          deleteReview.mutate(rowToDelete._id, {
-            onSuccess() {
-              setRowToDelete(false);
-            },
+      <ConfirmationDialog
+        open={!!rowToDelete}
+        onOpenChange={() => setRowToDelete(null)}
+        onConfirm={async () => {
+          await new Promise((res) => {
+            deleteReview.mutate(rowToDelete._id, { onSuccess: res });
           });
         }}
-        isLoading={deleteReview.isPending}
       />
     </>
   );

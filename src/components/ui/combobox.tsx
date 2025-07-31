@@ -2,7 +2,6 @@
 
 import * as React from "react";
 
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -21,144 +20,233 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { FormControl } from "./form";
 import { cn } from "@/lib/utils";
 import { getInputClassName } from "./input";
-import { LuChevronsUpDown } from "react-icons/lu";
+import { FaChevronDown } from "react-icons/fa6";
 
-type Option = {
+type ComboboxContextProps = {
   value: string;
-  label:
-    | string
-    | ((option: Option, selectedOption: Option | null) => React.ReactNode);
+  setValue: (value: string) => void;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  selectedLabel: React.ReactNode;
+  setSelectedLabel: (label: React.ReactNode) => void;
+  triggerWidth?: number;
+  setTriggerWidth: (width: number) => void;
+};
+const ComboboxContext = React.createContext<ComboboxContextProps | null>(null);
+
+const useCombobox = () => {
+  const context = React.useContext(ComboboxContext);
+  if (!context)
+    throw new Error("Combobox context must be used within Combobox component");
+
+  return context;
 };
 
-type ComboboxProps<TOption extends Option> = {
-  options: TOption[];
-  value?: string;
-  formControl?: boolean;
-  placeholder?: React.ReactNode;
-  onValueChange?: (selectedOption: TOption, allOptions: TOption[]) => void;
-  classNames?: Partial<Record<"root" | "trigger" | "content" | "list", string>>;
-  disabled?: boolean;
-  renderLabel?: (
-    selectedOption: TOption | null,
-    options: TOption[]
-  ) => React.ReactNode;
-  searchable?: boolean;
-};
-
-export function ComboBox<TOption extends Option>({
-  options,
-  value,
+export function Combobox({
+  children,
+  open: controlledOpen,
+  onOpenChange,
+  value: controlledValue,
   onValueChange,
-  formControl,
-  placeholder = "Select an option",
-  renderLabel,
-  classNames,
-  disabled,
-  searchable = true,
-}: ComboboxProps<TOption>) {
-  const [open, setOpen] = React.useState(false);
+  ...props
+}: React.ComponentProps<typeof Popover> &
+  React.ComponentProps<typeof Drawer> & {
+    value?: string;
+    onValueChange?: (value: string) => void;
+  }) {
+  const [_open, _setOpen] = React.useState(false);
   const isMobile = useIsMobile();
-  const [_selectedOption, _setSelectedOption] = React.useState<TOption | null>(
-    null
-  );
+  const [_value, _setValue] = React.useState("");
+  const [selectedLabel, setSelectedLabel] =
+    React.useState<React.ReactNode>(null);
 
-  const selectedOption = value
-    ? options.find((option) => option.value === value)
-    : _selectedOption;
-
-  const setSelectedOption = (option: TOption) => {
-    onValueChange?.(option, options);
-    _setSelectedOption(option);
-    setOpen(false);
+  const open = controlledOpen ?? _open;
+  const setOpen = (open: boolean) => {
+    onOpenChange?.(open);
+    _setOpen(open);
   };
 
-  let trigger = (
-    <Button
-      variant="outline"
-      disabled={disabled}
-      className={cn(
-        "w-[200px] justify-start",
-        getInputClassName({ placeholder: !selectedOption }),
-        classNames?.trigger
-      )}
-    >
-      {selectedOption ? (
-        <>{renderLabel?.(selectedOption, options) ?? selectedOption.label}</>
-      ) : (
-        placeholder
-      )}
-      <LuChevronsUpDown className="ml-auto" />
-    </Button>
-  );
+  const value = controlledValue ?? _value;
+  const setValue = (value: string) => {
+    onValueChange?.(value);
+    _setValue(value);
+  };
 
-  trigger = formControl ? <FormControl>{trigger}</FormControl> : trigger;
+  const [triggerWidth, setTriggerWidth] = React.useState<number>();
+
+  const comboboxContextProps = {
+    open,
+    setOpen,
+    value,
+    setValue,
+    selectedLabel,
+    setSelectedLabel,
+    triggerWidth,
+    setTriggerWidth,
+  };
 
   if (isMobile) {
     return (
-      <Drawer open={open} onOpenChange={setOpen}>
-        <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-        <DrawerContent>
-          <div className="mt-4 border-t">
-            <StatusList
-              options={options}
-              onValueChange={setSelectedOption}
-              searchable={searchable}
-            />
-          </div>
-        </DrawerContent>
-      </Drawer>
+      <ComboboxContext.Provider value={comboboxContextProps}>
+        <Drawer open={open} onOpenChange={setOpen} {...props}>
+          {children}
+        </Drawer>
+      </ComboboxContext.Provider>
     );
   }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-      <PopoverContent
-        align="start"
-        className={cn("w-fit p-0", classNames?.content)}
-      >
-        <StatusList
-          options={options}
-          onValueChange={setSelectedOption}
-          searchable={searchable}
-        />
-      </PopoverContent>
-    </Popover>
+    <ComboboxContext.Provider value={comboboxContextProps}>
+      <Popover open={open} onOpenChange={setOpen} {...props}>
+        {children}
+      </Popover>
+    </ComboboxContext.Provider>
   );
 }
 
-function StatusList<TOption extends Option>({
-  options,
-  onValueChange,
-  searchable,
-}: Pick<ComboboxProps<TOption>, "options" | "onValueChange"> & {
-  searchable?: boolean;
+export function ComboboxTrigger({
+  children,
+  formControl,
+  className,
+  ...props
+}: React.ComponentProps<typeof PopoverTrigger> &
+  React.ComponentProps<typeof PopoverTrigger> & { formControl?: boolean }) {
+  const isMobile = useIsMobile();
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const { setTriggerWidth, value } = useCombobox();
+
+  React.useEffect(() => {
+    if (!triggerRef.current) return;
+    setTriggerWidth(triggerRef.current.clientWidth);
+
+    const triggerWidthObserver = new ResizeObserver(([entry]) => {
+      if (!entry || !(entry.target instanceof HTMLElement)) return;
+
+      setTriggerWidth(entry.target.offsetWidth);
+    });
+
+    triggerWidthObserver.observe(triggerRef.current);
+    return () => triggerWidthObserver.disconnect();
+  });
+
+  const trigger = isMobile ? (
+    <DrawerTrigger
+      ref={triggerRef}
+      {...props}
+      className={cn(getInputClassName({ placeholder: !value }), className)}
+    >
+      {children}
+      <FaChevronDown className="ml-auto transition-transform data-[state='open']:rotate-180" />
+    </DrawerTrigger>
+  ) : (
+    <PopoverTrigger
+      ref={triggerRef}
+      {...props}
+      className={cn(getInputClassName({ placeholder: !value }), className)}
+    >
+      {children}
+      <FaChevronDown className="ml-auto transition-transform data-[state='open']:rotate-180" />
+    </PopoverTrigger>
+  );
+
+  return formControl ? <FormControl>{trigger}</FormControl> : trigger;
+}
+
+export function ComboboxValue({
+  placeholder,
+  className,
+}: {
+  placeholder?: string;
+  className?: string;
 }) {
+  const { selectedLabel, value } = useCombobox();
+
   return (
-    <Command>
-      {searchable && <CommandInput placeholder="Search..." />}
-      <CommandList className="min-w-30">
-        <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup>
-          {options.map((option) => (
-            <CommandItem
-              key={option.value}
-              value={option.value}
-              onSelect={(value) => {
-                const selectedOption = options.find(
-                  (option) => option.value === value
-                );
-                if (!selectedOption) return;
-                onValueChange?.(selectedOption, options);
-              }}
-            >
-              {typeof option.label === "function"
-                ? option.label(option, null)
-                : option.label}
-            </CommandItem>
-          ))}
-        </CommandGroup>
-      </CommandList>
-    </Command>
+    <span className={cn(className)}>{value ? selectedLabel : placeholder}</span>
+  );
+}
+
+export function ComboboxContent({
+  children,
+  className,
+  style,
+  ...props
+}: React.ComponentProps<typeof PopoverContent> &
+  React.ComponentProps<typeof DrawerContent>) {
+  const isMobile = useIsMobile();
+  const { triggerWidth } = useCombobox();
+
+  if (isMobile) {
+    return (
+      <DrawerContent
+        className={className}
+        style={{ width: triggerWidth, ...style }}
+        {...props}
+      >
+        <div className="mt-4 border-t">
+          <Command>
+            <CommandInput placeholder="Search..." />
+            <CommandList>{children}</CommandList>
+          </Command>
+        </div>
+      </DrawerContent>
+    );
+  }
+
+  return (
+    <PopoverContent
+      align="start"
+      className={cn("w-full p-0", className)}
+      style={{ width: triggerWidth, ...style }}
+      {...props}
+    >
+      <Command className="flex flex-col gap-2 p-2">
+        <CommandInput placeholder="Search..." />
+        <CommandList>{children}</CommandList>
+      </Command>
+    </PopoverContent>
+  );
+}
+
+export function ComboboxItem({
+  value,
+  children,
+  className,
+  ...props
+}: React.ComponentProps<typeof CommandItem>) {
+  const { setValue, setSelectedLabel, setOpen } = useCombobox();
+
+  return (
+    <CommandItem
+      value={value}
+      onSelect={(value) => {
+        setValue(value);
+        setSelectedLabel(children);
+        setOpen(false);
+      }}
+      className={cn(getInputClassName(), "not-last:mb-2", className)}
+      {...props}
+    >
+      {children}
+    </CommandItem>
+  );
+}
+
+export function ComboboxEmpty({
+  children = "No results found.",
+  ...props
+}: React.ComponentProps<typeof CommandEmpty>) {
+  return <CommandEmpty {...props}>{children}</CommandEmpty>;
+}
+
+export function ComboboxList({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<typeof CommandList>) {
+  return (
+    <CommandList className={cn("min-w-30", className)} {...props}>
+      {children}
+    </CommandList>
   );
 }

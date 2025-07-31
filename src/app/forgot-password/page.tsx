@@ -1,8 +1,6 @@
 "use client";
-import { PrimaryButton } from "@/components/button/button";
 import { PrimaryInput } from "@/components/inputs/input";
 import AuthLayout from "@/components/layouts/authLayout";
-import LegacySpinner from "@/components/spinner";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import Link from "next/link";
@@ -10,6 +8,7 @@ import { useState } from "react";
 import { phoneNumberSchema } from "@/lib/schemas";
 import useAuthQueries from "@/hooks/auth/useAuthQueries";
 import PhoneNumberInput from "@/components/inputs/PhoneNumberInput";
+import { Button } from "@/components/ui/button";
 
 export default function ForgotPassword() {
   const { forgotPasswordMutation } = useAuthQueries();
@@ -62,23 +61,22 @@ export default function ForgotPassword() {
         )}
 
         <div className="flex items-center justify-between">
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="xs"
             onClick={() => setMode(mode === "phone" ? "email" : "phone")}
-            className="text-sm text-gray-500 hover:text-gray-700"
           >
             Use {mode === "phone" ? "email" : "phone number"} instead
-          </button>
+          </Button>
         </div>
 
-        <PrimaryButton
-          disabled={form.isSubmitting}
-          variant="green"
-          size="sm"
+        <Button
+          isLoading={form.isSubmitting || forgotPasswordMutation.isPending}
           type="submit"
         >
-          {form.isSubmitting ? <LegacySpinner /> : "Request Confirmation Code"}
-        </PrimaryButton>
+          Request Confirmation Code
+        </Button>
       </form>
 
       <div className="mt-11 text-center">

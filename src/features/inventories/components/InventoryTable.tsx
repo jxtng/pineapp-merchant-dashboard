@@ -1,26 +1,21 @@
 "use client";
-import Table from "@/components/table/Table";
 import toast from "react-hot-toast";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../../../components/ui/dropdown-menu";
-import {
-  FaCopy,
-  FaEllipsisVertical,
-  FaHouseCircleCheck,
-  FaHouseCircleXmark,
-  FaTrash,
-} from "react-icons/fa6";
-import Image from "next/image";
-import { useInventories } from "@/hooks/dashboardQueries/inventoryQueries";
-import { FaEdit } from "react-icons/fa";
-import { Inventory, InventoryFilters } from "../schema";
+  useInventories,
+  useInventoryMutations,
+} from "@/features/inventories/inventory.api";
+import { Inventory, InventoryFilters } from "../inventory.schema";
 import { DataTable, useDataTable } from "@/components/table/data-table";
 import { ColumnDef } from "@tanstack/react-table";
 import { useState } from "react";
+import { InventoryTableActions } from "./InventoryTableActions";
+import { FaCopy } from "react-icons/fa6";
+import { TransferInventoryForm } from "./TransferInventoryForm";
+import { RestockInventoryForm } from "./RestockInventoryForm";
+import { InventoryForm } from "./InventoryForm";
+import DeleteConfirmationModal, {
+  ConfirmationDialog,
+} from "@/components/modals/DeleteConfirmationModal";
 
 type InventoryTableProps = {
   inventoryFilters: InventoryFilters;
@@ -31,12 +26,12 @@ export const InventoryTable = ({
   inventoryFilters,
   setInventoryFilters,
 }: InventoryTableProps) => {
-  console.log(inventoryFilters);
   const inventories = useInventories(inventoryFilters);
-  const [inventoryEdit, setInventoryEdit] = useState<Inventory | null>(null);
-  const [inventoryDelete, setInventoryDelete] = useState<Inventory | null>(
-    null,
-  );
+  const [selectedAction, setSelectedAction] = useState<InventoryTableActions>({
+    inventory: null,
+    action: null,
+  });
+  const { deleteInventory } = useInventoryMutations();
 
   const columns: ColumnDef<Inventory>[] = [
     {
@@ -54,42 +49,11 @@ export const InventoryTable = ({
 
       id: "actions",
       cell: ({ row }) => (
-        <div className="flex gap-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger className="shrink-0">
-              <FaEllipsisVertical />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem onClick={() => setInventoryEdit(row.original)}>
-                <FaEdit /> Edit product item
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => ""}>
-                {row.original.availability ? (
-                  <FaHouseCircleXmark className="text-red-500" />
-                ) : (
-                  <FaHouseCircleCheck className="text-primary" />
-                )}
-                {row.original.availability ? "Deactivate" : "Activate"}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                data-variant="destructive"
-                onClick={() => setInventoryDelete(row.original)}
-              >
-                <FaTrash className="text-red-500" />
-                Delete product item
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <div className="relative size-16 rounded-md border bg-white">
-            <Image
-              src={row.original.image || "/images/shopping-bag.png"}
-              alt={row.original.name}
-              className="size-12 rounded-md object-cover"
-              fill
-            />
-          </div>
-        </div>
+        <InventoryTableActions
+          selectedAction={selectedAction}
+          setSelectedAction={setSelectedAction}
+          inventory={row.original}
+        />
       ),
     },
     {
@@ -142,7 +106,7 @@ export const InventoryTable = ({
     {
       header: "Unit Price",
       accessorKey: "price",
-      cell: ({ row }) => <p>₦{row.original.price.toLocaleString()}</p>,
+      cell: ({ row }) => <p>₦{row.original.cost_price.toLocaleString()}</p>,
     },
     {
       header: "Expected Revenue",
@@ -182,25 +146,58 @@ export const InventoryTable = ({
   });
 
   return (
-    <DataTable
-      table={table}
-      isLoading={inventories.isPending}
-      error={inventories.error?.message}
-    />
-  );
+    <>
+      <DataTable
+        table={table}
+        isLoading={inventories.isPending}
+        error={inventories.error?.message}
+      />
 
-  // return (
-  // <Table
-  //   headerClasses={"bg-transparent text-neutral-800"}
-  //   columns={columnDefs}
-  //   data={filteredInventories}
-  //   page={page}
-  //   setPage={setPage}
-  //   totalPages={
-  //     Math.ceil(
-  //       inventories?.data?.meta?.total / inventories?.data?.meta?.limit,
-  //     ) ?? 0
-  //   }
-  // />
-  // );
+      {selectedAction.action === "transfer" && (
+        <TransferInventoryForm
+          open={selectedAction.action === "transfer"}
+          onOpenChange={() => {
+            setSelectedAction({ action: null, inventory: null });
+          }}
+          data={selectedAction.inventory}
+        />
+      )}
+
+      {selectedAction.action === "restock" && (
+        <RestockInventoryForm
+          open={selectedAction.action === "restock"}
+          onOpenChange={() => {
+            setSelectedAction({ action: null, inventory: null });
+          }}
+          data={selectedAction.inventory}
+        />
+      )}
+
+      {selectedAction.action === "edit" && (
+        <InventoryForm
+          open={selectedAction.action === "edit"}
+          onOpenChange={() => {
+            setSelectedAction({ action: null, inventory: null });
+          }}
+          data={selectedAction.inventory}
+        />
+      )}
+
+      {selectedAction.action === "delete" && (
+        <ConfirmationDialog
+          open={selectedAction.action === "delete"}
+          onOpenChange={() => {
+            setSelectedAction({ action: null, inventory: null });
+          }}
+          onConfirm={async () => {
+            await new Promise((res) => {
+              deleteInventory.mutate(selectedAction.inventory._id, {
+                onSuccess: res,
+              });
+            });
+          }}
+        />
+      )}
+    </>
+  );
 };

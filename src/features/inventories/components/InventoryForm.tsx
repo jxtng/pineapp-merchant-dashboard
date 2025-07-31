@@ -1,19 +1,20 @@
+"use client";
 import uploadImageIcon from "@/assets/dashboardIcons/uploadImageIcon.svg";
 import {
   useInventoryMutations,
   useInventoryCategories,
-} from "@/hooks/dashboardQueries/inventoryQueries";
+} from "@/features/inventories/inventory.api";
 import { cn } from "@/lib/utils";
 import ImageUploader from "../../../components/imageUpload/imageUpload";
 import { useForm } from "react-hook-form";
-import { getInventoryDefaultValues } from "./utils";
+import { getInventoryDefaultValues } from "./inventory.utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Inventory,
   NewInventory,
   NewInventoryInput,
   newInventorySchema,
-} from "../schema";
+} from "../inventory.schema";
 import {
   Form,
   FormDescription,
@@ -26,13 +27,6 @@ import { Radio, RadioGroup } from "@/components/ui/radio-group";
 import { Input, inputSizeClassName } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { FaNairaSign, FaRotate } from "react-icons/fa6";
 import { Switch } from "@/components/ui/switch";
@@ -45,6 +39,15 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import {
+  Combobox,
+  ComboboxTrigger,
+  ComboboxValue,
+  ComboboxContent,
+  ComboboxItem,
+} from "@/components/ui/combobox";
+import { Label } from "@/components/ui/label";
+import { useState } from "react";
 
 type InventoryFormProps = React.ComponentProps<typeof Sheet> & {
   data?: Inventory;
@@ -53,30 +56,47 @@ type InventoryFormProps = React.ComponentProps<typeof Sheet> & {
 export const InventoryForm = ({
   data,
   children,
+  open: controlledOpen,
   ...props
 }: InventoryFormProps) => {
   const form = useForm<NewInventoryInput, unknown, NewInventory>({
     defaultValues: getInventoryDefaultValues(data),
     resolver: zodResolver(newInventorySchema),
   });
+  const [_open, _setOpen] = useState(false);
 
   const inventoryCategories = useInventoryCategories();
   const { createNewInventory, updateInventory } = useInventoryMutations();
 
+  const open = controlledOpen || _open;
+  const onOpenChange = (open: boolean) => {
+    _setOpen(open);
+    props.onOpenChange?.(open);
+  };
+
   const handleSubmit = (values: NewInventory) => {
+    // Close form when submission is successful
+    const onSuccess = () => onOpenChange(false);
+
     if (data) {
-      updateInventory.mutate({ ...values, _id: data._id });
+      updateInventory.mutate({ ...values, _id: data._id }, { onSuccess });
     } else {
-      createNewInventory.mutate(values);
+      createNewInventory.mutate(values, { onSuccess });
     }
   };
 
+  const estimatedRevenue =
+    Number(form.watch("inventory")) * Number(form.watch("cost_price")) || 0;
+
   return (
-    <Sheet {...props}>
+    <Sheet {...props} open={open} onOpenChange={onOpenChange}>
       <SheetTrigger asChild>{children}</SheetTrigger>
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(handleSubmit)}>
-          <SheetContent>
+      <SheetContent>
+        <Form {...form}>
+          <form
+            onSubmit={form.handleSubmit(handleSubmit)}
+            className="flex flex-col overflow-y-auto"
+          >
             <SheetHeader>
               <SheetTitle>Add new item to inventory</SheetTitle>
             </SheetHeader>
@@ -108,10 +128,11 @@ export const InventoryForm = ({
                   </FormItem>
                 )}
               />
+
               <div className="flex *:grow">
                 <FormField
-                  control={form.control}
                   name="image"
+                  control={form.control}
                   render={({ field }) => (
                     <ImageUploader
                       apiImage={field.value}
@@ -125,12 +146,13 @@ export const InventoryForm = ({
                   )}
                 />
               </div>
+
               <FormField
                 control={form.control}
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Product Name</FormLabel>
+                    <FormLabel data-required>Product Name</FormLabel>
                     <Input {...field} formControl />
                     <FormMessage />
                   </FormItem>
@@ -141,7 +163,7 @@ export const InventoryForm = ({
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Product Description</FormLabel>
+                    <FormLabel data-required>Product Description</FormLabel>
                     <Textarea {...field} formControl />
                     <FormMessage />
                   </FormItem>
@@ -163,6 +185,7 @@ export const InventoryForm = ({
                   </FormItem>
                 )}
               />
+
               <FormField
                 control={form.control}
                 disabled
@@ -170,14 +193,14 @@ export const InventoryForm = ({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Category</FormLabel>
-                    <Select
+                    <Combobox
                       value={field.value?.[0] ?? ""}
-                      onValueChange={field.onChange}
+                      onValueChange={(value) => field.onChange([value])}
                     >
-                      <SelectTrigger formControl>
-                        <SelectValue placeholder="Select a category" />
-                      </SelectTrigger>
-                      <SelectContent>
+                      <ComboboxTrigger formControl>
+                        <ComboboxValue placeholder="Select a category" />
+                      </ComboboxTrigger>
+                      <ComboboxContent>
                         {inventoryCategories.isPending ? (
                           <div
                             className={cn(
@@ -196,40 +219,46 @@ export const InventoryForm = ({
                           </div>
                         ) : (
                           inventoryCategories.data?.map((category) => (
-                            <SelectItem key={category._id} value={category._id}>
+                            <ComboboxItem
+                              key={category._id}
+                              value={category._id}
+                            >
                               {category.name}
-                            </SelectItem>
+                            </ComboboxItem>
                           ))
                         )}
-                      </SelectContent>
-                    </Select>
+                      </ComboboxContent>
+                    </Combobox>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+
               {/* Shelf Quantity */}
               <FormField
-                // control={form.control}
-                name="shelfQuantity"
+                control={form.control}
+                name="inventory"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>
+                    <FormLabel data-required>
                       Shelf Quantity (units currently on display)
                     </FormLabel>
                     <Input
                       type="number"
                       placeholder="Enter how many units are currently on display for sale"
                       {...field}
+                      value={String(field.value)}
                       formControl
                     />
                     <FormMessage />
                   </FormItem>
                 )}
               />
+
               {/* Shelf Restock Threshold */}
               <FormField
-                // control={form.control}
-                name="shelfRestockThreshold"
+                control={form.control}
+                name="restock_threshold"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Shelf Restock Threshold</FormLabel>
@@ -237,15 +266,17 @@ export const InventoryForm = ({
                       type="number"
                       placeholder="Minimum shelf quantity before triggering restock alert"
                       {...field}
+                      value={String(field.value)}
                       formControl
                     />
                     <FormMessage />
                   </FormItem>
                 )}
               />
+
               {/* Allow Automatic Restocking */}
-              <FormField
-                // control={form.control}
+              {/* <FormField
+                control={form.control}
                 name="allowAutoRestock"
                 render={({ field }) => (
                   <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
@@ -263,10 +294,11 @@ export const InventoryForm = ({
                     />
                   </FormItem>
                 )}
-              />
+              /> */}
+
               {/* Auto-transfer Quantity */}
-              <FormField
-                // control={form.control}
+              {/* <FormField
+                control={form.control}
                 name="autoTransferQuantity"
                 render={({ field }) => (
                   <FormItem>
@@ -280,47 +312,12 @@ export const InventoryForm = ({
                     <FormMessage />
                   </FormItem>
                 )}
-              />
-              {/* Storage Quantity */}
-              <FormField
-                // control={form.control}
-                name="storageQuantity"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      Storage Quantity (units currently in storehouse)
-                    </FormLabel>
-                    <Input
-                      type="number"
-                      placeholder="Enter how many units are currently in storage"
-                      {...field}
-                      formControl
-                    />
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              {/* Storage Restock Threshold */}
-              <FormField
-                // control={form.control}
-                name="storageRestockThreshold"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Storage Restock Threshold</FormLabel>
-                    <Input
-                      type="number"
-                      placeholder="Minimum warehouse quantity before triggering restock alert"
-                      {...field}
-                      formControl
-                    />
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              /> */}
+
               {/* Unit of Measurement */}
               <FormField
-                // control={form.control}
-                name="unitOfMeasurement"
+                name="unit_of_measure"
+                control={form.control}
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Unit of Measurement</FormLabel>
@@ -333,9 +330,10 @@ export const InventoryForm = ({
                   </FormItem>
                 )}
               />
+
               {/* Selling Price */}
-              <FormField
-                // control={form.control}
+              {/* <FormField
+                control={form.control}
                 name="sellingPrice"
                 render={({ field }) => (
                   <FormItem>
@@ -351,19 +349,20 @@ export const InventoryForm = ({
                     <FormMessage />
                   </FormItem>
                 )}
-              />
+              /> */}
+
               {/* Cost Price */}
               <FormField
-                // control={form.control}
-                name="costPrice"
+                name="cost_price"
+                control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Cost Price (per unit)</FormLabel>
+                    <FormLabel data-required>Cost Price (per unit)</FormLabel>
                     <Input
                       type="number"
-                      step="0.01"
                       placeholder="0.00"
                       {...field}
+                      value={String(field.value)}
                       formControl
                       icon={FaNairaSign}
                     />
@@ -371,22 +370,17 @@ export const InventoryForm = ({
                   </FormItem>
                 )}
               />
+
               {/* Estimated Revenue */}
               <div className="space-y-2">
-                <FormLabel>
-                  Estimated Revenue (Selling Price * Quantity)
-                </FormLabel>
+                <Label>Estimated Revenue (Selling Price * Quantity)</Label>
                 <div className="text-sm text-gray-500">
-                  {/* ₦{estimatedRevenue.toFixed(2)} - Automatically Calculated */}
-                </div>
-              </div>
-              {/* Total Inventory Cost */}
-              <div className="space-y-2">
-                <FormLabel>
-                  Total Inventory Cost (Cost price × Quantity)
-                </FormLabel>
-                <div className="text-sm text-gray-500">
-                  {/* ₦{totalInventoryCost.toFixed(2)} - Automatically Calculated */}
+                  ₦
+                  {estimatedRevenue.toLocaleString("en-US", {
+                    currencySign: "accounting",
+                    currencyDisplay: "name",
+                  })}{" "}
+                  - Automatically Calculated
                 </div>
               </div>
             </div>
@@ -397,13 +391,20 @@ export const InventoryForm = ({
                   Cancel
                 </Button>
               </SheetClose>
-              <SheetClose asChild>
-                <Button type="submit">Save</Button>
-              </SheetClose>
+              <Button
+                type="submit"
+                isLoading={
+                  form.formState.isSubmitting ||
+                  createNewInventory.isPending ||
+                  updateInventory.isPending
+                }
+              >
+                Save
+              </Button>
             </SheetFooter>
-          </SheetContent>
-        </form>
-      </Form>
+          </form>
+        </Form>
+      </SheetContent>
     </Sheet>
   );
 };

@@ -7,7 +7,7 @@ import {
 import {
   useProductCategories,
   useProducts,
-} from "@/hooks/dashboardQueries/productQueries";
+} from "@/features/products/product.api";
 import { useState } from "react";
 import Empty from "../../Empty";
 
@@ -32,7 +32,7 @@ function NewOrder({}: Props) {
         product.name.toLowerCase().includes(searchKeyword.toLowerCase());
 
       return matchesCategory && matchesSearch;
-    }
+    },
   );
 
   const categoryChoices = [
@@ -76,7 +76,7 @@ function NewOrder({}: Props) {
                 quantity: i.quantity + 1,
                 price: item.price * (i.quantity + 1),
               }
-            : i
+            : i,
         );
       } else {
         return [
@@ -104,7 +104,7 @@ function NewOrder({}: Props) {
                 quantity: i.quantity - 1,
                 price: item.price * (i.quantity - 1),
               }
-            : i
+            : i,
         );
       } else if (existingItem && existingItem.quantity === 1) {
         return prevItems.filter((i) => i.name !== item.name);
@@ -123,18 +123,18 @@ function NewOrder({}: Props) {
         setSearchKeyword={setSearchKeyword}
         headerLink={categoryChoices}
       >
-        <div className="flex w-full lg:flex-row gap-4 flex-col">
+        <div className="flex w-full flex-col gap-4 lg:flex-row">
           <div className="w-full">
-            <p className="font-medium mb-4 text-[25px] leading-[37.5px] text-neutral-800">
+            <p className="mb-4 text-[25px] leading-[37.5px] font-medium text-neutral-800">
               Place Order for Customer
             </p>
             {!filteredProducts || filteredProducts.length === 0 ? (
               <Empty {...getEmptyStateMessage()} />
             ) : (
-              <div className="flex flex-wrap gap-3 items-start">
+              <div className="flex flex-wrap items-start gap-3">
                 {filteredProducts?.map((items: any, i: number) => {
                   const selectedItem = selectedItems.find(
-                    (si) => si.name === items.name
+                    (si) => si.name === items.name,
                   );
                   return (
                     <CustomerCategoryCard

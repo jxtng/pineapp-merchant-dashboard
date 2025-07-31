@@ -6,14 +6,14 @@ import dynamic from "next/dynamic";
 
 const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--variable_1b340f",
+  variable: "--font-manrope",
   display: "swap",
 });
 
 const poppins = Poppins({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   subsets: ["latin"],
-  variable: "--variable_e16692",
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -37,12 +37,12 @@ export const metadata: Metadata = {
 };
 
 const Providers = dynamic(
-  () => import("./providers").then((ctx) => ctx.default)
+  () => import("./providers").then((ctx) => ctx.default),
   // { ssr: false }
 );
 
 const TokenCheck = dynamic(
-  () => import("../components/auth/TokenCheck").then((mod) => mod.default)
+  () => import("../components/auth/TokenCheck").then((mod) => mod.default),
   // { ssr: false }
 );
 

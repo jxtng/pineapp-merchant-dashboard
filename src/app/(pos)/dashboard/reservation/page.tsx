@@ -5,7 +5,6 @@ import AddReservation from "@/components/Reservation/addReservation";
 import EditTableDetails from "@/components/Reservation/editTableDetails";
 import EditRoomDetails from "@/components/Reservation/edithRoomDetails";
 import { ReservationCategoryCards } from "@/components/Reservation/reservationCards";
-import { PrimaryButton } from "@/components/button/button";
 import SuccessBox from "@/components/dashboard/staff/SuccessBox";
 import SidebarOptions from "@/components/layouts/sidebarOptions";
 import Modal from "@/components/modals/modal";
@@ -28,6 +27,7 @@ import dayjs from "dayjs";
 import { useSetAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import { DatePicker } from "@/components/ui/input-datetime";
+import { Button } from "@/components/ui/button";
 
 function Reservation() {
   const [open, setOpen] = useState<boolean>(false);
@@ -159,16 +159,14 @@ function Reservation() {
                 }}
                 className="h-[52px] rounded-[10px] border border-primary/26 bg-green-50/50 px-3"
               />
-              <PrimaryButton
-                variant="green"
-                className="h-[52px] rounded-[10px] px-5"
+              <Button
                 onClick={() => {
                   setSideBarItems("New Reservation");
                   setOpensideBar(true);
                 }}
               >
                 New Reservation
-              </PrimaryButton>
+              </Button>
             </div>
           </div>
         </div>

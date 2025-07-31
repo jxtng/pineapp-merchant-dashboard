@@ -171,6 +171,9 @@ body::-webkit-scrollbar {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-poppins text-foreground;
+  }
+  button {
+    @apply cursor-pointer;
   }
 }

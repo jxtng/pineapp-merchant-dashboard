@@ -1,4 +1,3 @@
-"use client";
 import { cn } from "@/lib/utils";
 import { IconType } from "react-icons/lib";
 import { LuLoaderCircle } from "react-icons/lu";
@@ -26,13 +25,17 @@ export const Spinner = ({
   ...props
 }: SpinnerProps) => {
   return (
-    <LuLoaderCircle
-      className={cn(
-        "*:origin-center *:animate-spin",
-        sizeClasses[size],
-        className,
-      )}
-      {...props}
-    />
+    <>
+      <LuLoaderCircle
+        className={cn(
+          "text-primary *:origin-center *:animate-spin",
+          sizeClasses[size],
+          className,
+        )}
+        data-slot="spinner"
+        {...props}
+      />
+      <span className="sr-only">Loading...</span>
+    </>
   );
 };

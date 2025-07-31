@@ -46,12 +46,12 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn(getInputClassName({ className }))}
+      className={cn(getInputClassName(), "truncate", className)}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <FaChevronDown className="size-4 opacity-50" />
+        <FaChevronDown className="ml-auto size-4 opacity-50" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );

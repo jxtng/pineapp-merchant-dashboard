@@ -1,12 +1,12 @@
 import ImageUploader from "@/components/imageUpload/imageUpload";
-import { useInventoryCategoryMutations } from "@/hooks/dashboardQueries/inventoryQueries";
+import { useInventoryCategoryMutations } from "@/features/inventories/inventory.api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import {
   InventoryCategory,
   NewInventoryCategory,
   newInventoryCategorySchema,
-} from "../schema";
+} from "../inventory.schema";
 import {
   Sheet,
   SheetClose,

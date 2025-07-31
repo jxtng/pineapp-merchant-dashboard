@@ -8,7 +8,7 @@ import {
   BulkProductsUploadInput,
   BulkProductsUploadOutput,
   bulkProductsUploadSchema,
-} from "@/schemas/product.schema";
+} from "@/features/products/product.schema";
 import { BulkProductsTableForm } from "./BulkProductsTableForm";
 import LegacySpinner from "../../spinner";
 import { classNames, stringToProperty } from "@/lib/utils";
@@ -19,7 +19,7 @@ import { openFileDialog } from "@/lib/form.util";
 import toast from "react-hot-toast";
 import { PrimaryButton } from "../../button/button";
 import { MdCancel } from "react-icons/md";
-import useProductMutations from "@/hooks/dashboardQueries/productQueries";
+import useProductMutations from "@/features/products/product.api";
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {

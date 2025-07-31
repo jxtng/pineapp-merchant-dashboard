@@ -60,7 +60,11 @@ export default function Home() {
 
   // Show loading while checking permissions
   if (isLoadingCurrentUser || !auth?.isAuthenticated) {
-    return <Spinner size="lg" />;
+    return (
+      <div className="absolute inset-0 flex items-center justify-center">
+        <Spinner size="xl" className="text-primary" />
+      </div>
+    );
   }
 
   if (showNotPermitted) {

@@ -4,7 +4,7 @@ import {
   BulkProductsUploadOutput,
   bulkProductsUploadSchema,
   NewProductInput,
-} from "@/schemas/product.schema";
+} from "@/features/products/product.schema";
 import { DataGrid, GridColDef, ValueOptions } from "@mui/x-data-grid";
 import {
   useFieldArray,
@@ -16,7 +16,7 @@ import { PrimaryButton } from "../../button/button";
 import { useMemo } from "react";
 import useProductMutations, {
   useProductCategories,
-} from "@/hooks/dashboardQueries/productQueries";
+} from "@/features/products/product.api";
 import { classNames, propertyToString } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
@@ -91,11 +91,11 @@ export const BulkProductsTableForm = ({
 
         return columnDef;
       }) ?? [],
-    [columnFieldArray.fields, form]
+    [columnFieldArray.fields, form],
   );
 
   const handleBatchProductsUpload = async (
-    values: BulkProductsUploadOutput
+    values: BulkProductsUploadOutput,
   ) => {
     const { products } = values;
     const csvString = papaparse.unparse(products, {
@@ -110,7 +110,7 @@ export const BulkProductsTableForm = ({
   };
 
   return (
-    <div className="flex flex-col gap-4 h-full">
+    <div className="flex h-full flex-col gap-4">
       <DataGrid
         rows={productFieldArray.fields}
         columns={columns}
@@ -122,7 +122,7 @@ export const BulkProductsTableForm = ({
         className="min-h-[50vh]"
       />
 
-      <div className="mt-auto flex gap-4 justify-end">
+      <div className="mt-auto flex justify-end gap-4">
         <AddColumnButton
           columnFieldArray={columnFieldArray}
           productFieldArray={productFieldArray}
@@ -146,7 +146,7 @@ export const BulkProductsTableForm = ({
               "error validating bulk product: ",
               error,
               "products",
-              form.getValues("products")
+              form.getValues("products"),
             );
           })}
           size="sm"
@@ -158,7 +158,7 @@ export const BulkProductsTableForm = ({
       </div>
       {prettifiedFormErrors && (
         <>
-          <pre className="mt-4 text-red-500 text-xs">
+          <pre className="mt-4 text-xs text-red-500">
             {prettifiedFormErrors}
           </pre>
           <PrimaryButton

@@ -13,8 +13,8 @@ import {
 import { InventoryForm } from "./InventoryForm";
 import { TransferLogsDialog } from "./TransferLogs";
 import { InventoryCategoryForm } from "./InventoryCategoryForm";
-import { InventoryCategoryFilters } from "./CategoryFilters";
-import { InventoryFilters } from "../schema";
+import { InventoryCategoryFilters } from "./InventoryCategoryFilters";
+import { InventoryFilters } from "../inventory.schema";
 import { Input } from "@/components/ui/input";
 import { FaSearch } from "react-icons/fa";
 import {
@@ -44,20 +44,20 @@ function Inventory() {
       <div className="flex gap-2 *:h-16 *:grow">
         <TransferLogsDialog>
           <Button variant="primary-outline">
-            <FaList /> Transfer logs
+            <FaList /> Transfer Logs
           </Button>
         </TransferLogsDialog>
         <Button variant="primary-outline">
           <FaUpload />
-          Export products
+          Export Products
         </Button>
         <Button variant="primary-outline">
           <FaDownload />
-          Import products
+          Import Products
         </Button>
         <InventoryForm>
           <Button>
-            <FaPlus /> Add product
+            <FaPlus /> Add Inventory Item
           </Button>
         </InventoryForm>
       </div>

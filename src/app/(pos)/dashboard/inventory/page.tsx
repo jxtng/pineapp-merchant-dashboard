@@ -2,8 +2,7 @@
 
 import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import Inventory from "@/features/inventories/components/Inventory";
+import Inventory from "@/features/inventories/components/InventoryPage";
 import NotPermittedPage from "@/components/NotPermittedPage";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -14,7 +13,11 @@ export default function InventoryPage() {
 
   // Show loading while checking permissions
   if (isLoadingCurrentUser) {
-    return <Spinner size="lg" />;
+    return (
+      <div className="absolute inset-0 flex items-center justify-center">
+        <Spinner size="xl" className="text-primary" />
+      </div>
+    );
   }
 
   if (!hasAccess) {

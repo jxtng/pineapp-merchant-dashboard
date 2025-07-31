@@ -7,44 +7,37 @@ import { DishCard } from "@/components/statCards/dishCard";
 import useDashBoardQueries from "@/hooks/dashboardQueries/dashBoardQueries";
 import { useState } from "react";
 import LegacySpinner from "../spinner";
-import { Spinner } from "../ui/spinner";
 import { DashboardCard } from "../statCards/dashboardCard";
-import { PrimaryButton } from "../button/button";
 import Link from "next/link";
 import { usePermissionRedirect } from "@/hooks/usePermissionRedirect";
+import { Button } from "../ui/button";
 
 export default function DashboardContent() {
   const [activeGraph, setActiveGraph] = useState("yearly");
-  const { hasPermission, isLoadingCurrentUser } = usePermissionRedirect();
+  const { hasPermission } = usePermissionRedirect();
   const { statsValues, data, isLoading } = useDashBoardQueries();
-
-  // Show loading while checking permissions
-  if (isLoadingCurrentUser) {
-    return <Spinner size="lg" />;
-  }
 
   return (
     <>
-      {" "}
       <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center sm:gap-0">
         {hasPermission("/analytics") && (
-          <PrimaryButton variant="transparent" size="sm" className="w-fit">
+          <Button variant="primary-outline" size="sm" asChild>
             <Link href="/dashboard/generate-analytics">
               Generate AI Analytics
             </Link>
-          </PrimaryButton>
+          </Button>
         )}
 
         <div className="flex flex-wrap gap-2">
           {hasPermission("/products") && (
-            <PrimaryButton size="sm" className="w-fit" variant="transparent">
+            <Button size="sm" variant="primary-outline" asChild>
               <Link href="/dashboard/products">Add Products</Link>
-            </PrimaryButton>
+            </Button>
           )}
           {hasPermission("/order") && (
-            <PrimaryButton size="sm" className="w-fit">
+            <Button size="sm" asChild>
               <Link href="/dashboard/order/new">Take New Order</Link>
-            </PrimaryButton>
+            </Button>
           )}
         </div>
       </div>
