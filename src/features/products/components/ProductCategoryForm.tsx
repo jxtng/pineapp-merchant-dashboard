@@ -6,7 +6,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
 import {
   Sheet,
   SheetTrigger,
@@ -16,6 +15,7 @@ import {
   SheetTitle,
   SheetFooter,
 } from "@/components/ui/sheet";
+import Select from "@/components/select/select";
 import useProductMutations, {
   useGetUniversalCategories,
 } from "@/features/products/product.api";
@@ -25,6 +25,7 @@ import {
 } from "@/features/products/product.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useEffect, useState } from "react";
 
 export const ProductCategoryForm = ({
   data,
@@ -35,6 +36,7 @@ export const ProductCategoryForm = ({
 } & React.ComponentProps<typeof Sheet>) => {
   const { newProductCategory } = useProductMutations();
   const productCategories = useGetUniversalCategories();
+  const [open, setOpen] = useState(false);
 
   const form = useForm<NewCategory>({
     defaultValues: { tax_category_id: "" },
@@ -42,18 +44,42 @@ export const ProductCategoryForm = ({
   });
 
   const handleSubmit = (values: NewCategory) => {
-    newProductCategory.mutate(values);
+    newProductCategory.mutate(values, {
+      onSuccess: () => {
+        setOpen(false);
+        form.reset();
+      },
+    });
   };
 
+  useEffect(() => {
+    if (!open) {
+      form.reset();
+    }
+  }, [open, form]);
+
+  const categoriesArray = Array.isArray(productCategories?.data?.categories)
+    ? productCategories.data.categories
+    : [];
+  const categoryOptions = categoriesArray.map((category: any) => ({
+    label: category.name,
+    value: category._id,
+    render: () => (
+      <div className="flex items-center">
+        <span>{category.name}</span>
+      </div>
+    ),
+  }));
+
   return (
-    <Sheet {...props}>
+    <Sheet {...props} open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>{children}</SheetTrigger>
-      <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col gap-4"
-        >
-          <SheetContent>
+      <SheetContent>
+        <Form {...form}>
+          <form
+            onSubmit={form.handleSubmit(handleSubmit)}
+            className="flex h-full flex-col gap-4"
+          >
             <SheetHeader>
               <SheetTitle>Add New Parent Category</SheetTitle>
             </SheetHeader>
@@ -71,24 +97,58 @@ export const ProductCategoryForm = ({
               render={({ field }) => (
                 <FormItem className="mb-auto">
                   <FormLabel>Parent Category Name</FormLabel>
-                  <Input {...field} formControl />
+                  <Select
+                    variant="coloured"
+                    placeholder={
+                      productCategories.isLoading
+                        ? "Loading categories..."
+                        : "Select a category..."
+                    }
+                    options={categoryOptions}
+                    name="tax_category_id"
+                    buttonClasses="w-full"
+                    searchable={true}
+                    searchPlaceholder="Search categories..."
+                    disabled={productCategories.isLoading}
+                    onSelect={(option) => {
+                      field.onChange(option.value);
+                    }}
+                    value={field.value}
+                  />
                   <FormMessage />
+                  {productCategories.isError && (
+                    <p className="text-sm text-red-500">
+                      Failed to load categories. Please try again.
+                    </p>
+                  )}
                 </FormItem>
               )}
             />
-            <SheetFooter className="flex-row items-center justify-end gap-4">
+            <SheetFooter className="mt-auto flex-row items-center justify-end gap-4">
               <SheetClose asChild>
-                <Button type="button" variant="outline">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    form.reset();
+                  }}
+                >
                   Cancel
                 </Button>
               </SheetClose>
-              <Button type="submit" isLoading={newProductCategory?.isPending}>
+              <Button
+                type="submit"
+                isLoading={newProductCategory?.isPending}
+                disabled={
+                  !form.watch("tax_category_id") || productCategories.isLoading
+                }
+              >
                 Save
               </Button>
             </SheetFooter>
-          </SheetContent>
-        </form>
-      </Form>
+          </form>
+        </Form>
+      </SheetContent>
     </Sheet>
   );
 };

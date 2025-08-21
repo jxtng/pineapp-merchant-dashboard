@@ -40,16 +40,18 @@ const SignIn = () => {
         className="mb-6 flex flex-col gap-6"
       >
         {loginMethod === "phone" ? (
-          <FormField
-            control={form.control}
-            name="phone_number"
-            render={({ field, fieldState }) => (
-              <PhoneNumberInput
-                label="Phone Number"
-                {...field}
-                error={fieldState.error?.message}
-              />
-            )}
+          <PhoneNumberInput
+            label="Phone Number"
+            {...form.register("phone_number")}
+            onChange={(val) => form.setValue("phone_number", val)}
+            onBlur={() => form.trigger("phone_number")}
+            error={
+              (form.formState.touchedFields as { phone_number?: boolean })
+                .phone_number && !!(form.formState.errors as any)?.phone_number
+                ? ((form.formState.errors as any)?.phone_number
+                    ?.message as string)
+                : ""
+            }
           />
         ) : (
           <FormField

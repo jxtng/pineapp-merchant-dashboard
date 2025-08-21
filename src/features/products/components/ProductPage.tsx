@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { BulkProductUploadDialog } from "@/components/dashboard/products/BulkProductsUploadDialog";
 import { Button } from "@/components/ui/button";
 import { FaPlus, FaUpload } from "react-icons/fa6";
 import { ProductCategoryForm } from "./ProductCategoryForm";
@@ -12,6 +11,7 @@ import Select from "@/components/select/select";
 import useDebounce from "@/hooks/useDebounce";
 import { ProductTable } from "./ProductTable";
 import { Input } from "@/components/ui/input";
+import { BulkProductsUploadDialog } from "../../../components/dashboard/products/BulkProductsUploadDialog";
 
 export const ProductPage = () => {
   const [filterOption, setFilterOption] = useState<ProductQueryParams>({});
@@ -24,7 +24,7 @@ export const ProductPage = () => {
   return (
     <div>
       <div className="flex items-start justify-end gap-4">
-        <BulkProductUploadDialog
+        <BulkProductsUploadDialog
           render={(openDialog) => (
             <Button
               size="sm"

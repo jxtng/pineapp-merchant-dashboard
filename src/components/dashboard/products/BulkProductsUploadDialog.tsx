@@ -1,205 +1,270 @@
-import * as React from "react";
-import Dialog from "@mui/material/Dialog";
-import Slide from "@mui/material/Slide";
-import { TransitionProps } from "@mui/material/transitions";
-import Papa from "papaparse";
+"use client";
+
+import { useState, useRef } from "react";
 import {
-  bulkProductFields,
-  BulkProductsUploadInput,
-  BulkProductsUploadOutput,
-  bulkProductsUploadSchema,
-} from "@/features/products/product.schema";
-import { BulkProductsTableForm } from "./BulkProductsTableForm";
-import LegacySpinner from "../../spinner";
-import { classNames, stringToProperty } from "@/lib/utils";
-import { FaUpload } from "react-icons/fa6";
-import { useFieldArray, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { openFileDialog } from "@/lib/form.util";
-import toast from "react-hot-toast";
-import { PrimaryButton } from "../../button/button";
-import { MdCancel } from "react-icons/md";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import {
+  FaUpload,
+  FaFileExcel,
+  FaFileCsv,
+  FaCircleCheck,
+  FaXmark,
+} from "react-icons/fa6";
+import { cn } from "@/lib/utils";
 import useProductMutations from "@/features/products/product.api";
+import toast from "react-hot-toast";
 
-const Transition = React.forwardRef(function Transition(
-  props: TransitionProps & {
-    children: React.ReactElement<unknown>;
-  },
-  ref: React.Ref<unknown>,
-) {
-  return <Slide direction="up" ref={ref} {...props} />;
-});
+interface BulkProductsUploadDialogProps {
+  render: (openDialog: () => void) => React.ReactNode;
+}
 
-export const BulkProductUploadDialog = ({
+export const BulkProductsUploadDialog = ({
   render,
-}: {
-  render: (openDialog: React.MouseEventHandler) => React.ReactNode;
-}) => {
-  const [open, setOpen] = React.useState(false);
-  const [isLoadingCsv, setIsLoadingCsv] = React.useState(false);
+}: BulkProductsUploadDialogProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const { uploadBulkProducts } = useProductMutations();
 
-  const form = useForm<
-    BulkProductsUploadInput,
-    unknown,
-    BulkProductsUploadOutput
-  >({
-    defaultValues: { products: [], fields: [] },
-    resolver: zodResolver(bulkProductsUploadSchema),
-  });
-
-  const columnFieldArray = useFieldArray({
-    control: form.control,
-    name: "fields",
-  });
-
-  const productFieldArray = useFieldArray({
-    control: form.control,
-    name: "products",
-  });
-
-  const bulkProductsFile = form.watch("file");
-
-  const parseProduct = (product: unknown, index: number) => {
-    const rawProduct = product as BulkProductsUploadInput["products"][number];
-    const parsedProduct: BulkProductsUploadInput["products"][number] = {
-      __index: index,
-    };
-    for (const field in rawProduct) parsedProduct[field] = rawProduct[field];
-    return parsedProduct;
+  const openDialog = () => setIsOpen(true);
+  const closeDialog = () => {
+    setIsOpen(false);
+    setSelectedFile(null);
+    setIsDragOver(false);
+    setIsUploading(false);
   };
 
-  const handleCSVLoad = async () => {
-    const files = await openFileDialog();
-    if (!files || files.length <= 0) return toast.error("No file selected");
+  const downloadTemplate = (format: "csv" | "excel") => {
+    const templateUrl =
+      format === "csv"
+        ? "/data/bulk-products-template.csv"
+        : "/data/bulk-products-template.xlsx";
 
-    setIsLoadingCsv(true);
+    const a = document.createElement("a");
+    a.href = templateUrl;
+    a.download = `bulk-products-template.${format === "csv" ? "csv" : "xlsx"}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
 
-    Papa.parse(files[0], {
-      complete: (result) => {
-        if (result.errors.length > 0) {
-          form.setValue("file", files[0]);
-          return;
-        }
-
-        form.setValue("products", result.data.map(parseProduct));
-        form.setValue(
-          "fields",
-          result.meta.fields?.map((field) => ({
-            value: stringToProperty(field),
-          })) ?? [],
-        );
-      },
-      header: true,
-      dynamicTyping: true,
-      skipEmptyLines: true,
-    });
-
-    setIsLoadingCsv(false);
+    toast.success(`${format.toUpperCase()} template downloaded successfully!`);
   };
 
-  console.log("pcsv", productFieldArray.fields);
+  const handleFileSelect = (file: File) => {
+    const allowedTypes = [
+      "text/csv",
+      "application/vnd.ms-excel",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ];
+
+    if (
+      !allowedTypes.includes(file.type) &&
+      !file.name.endsWith(".csv") &&
+      !file.name.endsWith(".xlsx") &&
+      !file.name.endsWith(".xls")
+    ) {
+      toast.error("Please select a valid CSV or Excel file");
+      return;
+    }
+
+    setSelectedFile(file);
+  };
+
+  const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(true);
+  };
+
+  const handleDragLeave = () => {
+    setIsDragOver(false);
+  };
+
+  const handleUpload = async () => {
+    if (!selectedFile) {
+      toast.error("Please select a file first");
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      await uploadBulkProducts.mutateWithToast(selectedFile);
+      closeDialog();
+    } catch (error) {
+      console.error("Upload failed:", error);
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const removeSelectedFile = () => {
+    setSelectedFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   return (
-    <React.Fragment>
-      {render(() => setOpen(true))}
-      <Dialog
-        open={open}
-        slots={{ transition: Transition }}
-        sx={{
-          ".MuiDialog-paper": {
-            maxWidth: "calc(100vw - 1rem)",
-            maxHeight: "calc(100vh - 1rem)",
-            height: "100%",
-            borderRadius: 1,
-            p: "1rem",
-          },
-        }}
-        fullScreen
-        fullWidth
-      >
-        <div className="flex h-full flex-col gap-4">
-          <div>
-            <h2 className="text-2xl font-bold">Bulk Product Upload</h2>
-            <p className="w-fit rounded-md border-amber-500 bg-amber-100 p-4 text-sm">
-              Make sure the table below satisfies/includes the following fields.
-              Only the fields listed below will be considered. <br />
-              Fields highlighed <span className="text-red-500">red</span> are
-              required
-            </p>
-            <ul className="mt-2 flex flex-wrap gap-1 text-sm">
-              {bulkProductFields.map(({ field, required }) => {
-                const isInTable = columnFieldArray.fields.find(
-                  (tableField) => tableField.value === field,
-                );
-                return (
-                  <li
-                    key={field}
-                    className={classNames(
-                      "rounded-md border p-1",
-                      isInTable
-                        ? "border-green-700 bg-green-100 text-green-700"
-                        : required
-                          ? "border-red-700 bg-red-500 text-white"
-                          : "border-amber-500 bg-yellow-100 text-amber-700",
-                    )}
-                    title={isInTable ? "Already in table" : "Not in table"}
-                  >
-                    {field}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          {isLoadingCsv ? (
-            <div className="flex size-full items-center justify-center">
-              <LegacySpinner size="md:size-16 size-12" />
+    <>
+      {render(openDialog)}
+
+      <Dialog open={isOpen} onOpenChange={closeDialog}>
+        <DialogContent className="!max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-semibold">
+              Upload Bulk Products
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
+              <h3 className="mb-3 font-medium text-blue-900">Instructions:</h3>
+              <ol className="list-inside list-decimal space-y-2 text-sm text-blue-800">
+                <li>Download our template using the buttons below</li>
+                <li>
+                  Fill in your product information following the template format
+                </li>
+                <li>Make sure all required fields are completed</li>
+                <li>Save your file and upload it using the upload section</li>
+                <li>Supported formats: CSV, Excel (.xlsx, .xls)</li>
+              </ol>
             </div>
-          ) : productFieldArray.fields.length > 0 ? (
-            <BulkProductsTableForm
-              productFieldArray={productFieldArray}
-              columnFieldArray={columnFieldArray}
-              form={form}
-              onCancel={() => {
-                setOpen(false);
-                form.setValue("products", []);
-                form.setValue("fields", []);
-              }}
-            />
-          ) : bulkProductsFile instanceof File ? (
-            <div className="flex size-full flex-col items-center justify-center gap-4 rounded-md border border-dashed p-4">
-              <div>
-                <MdCancel className="size-20 text-green-700" />
-                {bulkProductsFile.name}
+
+            <div className="space-y-3">
+              <h3 className="font-medium text-gray-900">Download Template:</h3>
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => downloadTemplate("csv")}
+                  className="flex items-center gap-2"
+                >
+                  <FaFileCsv className="text-green-600" />
+                  Download CSV Template
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => downloadTemplate("excel")}
+                  className="flex items-center gap-2"
+                >
+                  <FaFileExcel className="text-green-600" />
+                  Download Excel Template
+                </Button>
               </div>
-              File cannot be previewed but can still be uploaded. Only CSV files
-              can be previewed and edited.
-              <PrimaryButton
-                onClick={() => {
-                  uploadBulkProducts.mutateWithToast(bulkProductsFile);
-                }}
-                disabled={uploadBulkProducts.isPending}
-              >
-                Upload File Anyhow
-              </PrimaryButton>
-              <PrimaryButton
-                variant="transparent"
-                onClick={handleCSVLoad}
-                disabled={uploadBulkProducts.isPending}
-              >
-                Change File
-              </PrimaryButton>
             </div>
-          ) : (
-            <button
-              className="flex size-full flex-col items-center justify-center gap-4 rounded-md border border-dashed p-4 hover:bg-primary/10"
-              onClick={handleCSVLoad}
-            >
-              <FaUpload />
-              Click to upload file
-            </button>
-          )}
-        </div>
+
+            <div className="space-y-3">
+              <h3 className="font-medium text-gray-900">Upload Your File:</h3>
+
+              {!selectedFile ? (
+                <div
+                  className={cn(
+                    "cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition-colors",
+                    isDragOver
+                      ? "border-blue-400 bg-blue-50"
+                      : "border-gray-300 hover:border-gray-400",
+                  )}
+                  onDrop={handleDrop}
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <FaUpload className="mx-auto mb-3 text-2xl text-gray-400" />
+                  <p className="mb-2 text-gray-600">
+                    Drag and drop your file here, or click to browse
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    Supports CSV, Excel (.xlsx, .xls) files
+                  </p>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".csv,.xlsx,.xls"
+                    onChange={handleFileInputChange}
+                    className="hidden"
+                  />
+                </div>
+              ) : (
+                <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <FaCircleCheck className="text-green-500" />
+                      <div>
+                        <p className="font-medium text-gray-900">
+                          {selectedFile.name}
+                        </p>
+                        <p className="text-sm text-gray-500">
+                          {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
+                        </p>
+                      </div>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={removeSelectedFile}
+                      className="text-red-500 hover:text-red-700"
+                    >
+                      <FaXmark />
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="flex justify-end gap-3 border-t pt-4">
+              <Button
+                variant="outline"
+                onClick={closeDialog}
+                disabled={isUploading}
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={handleUpload}
+                disabled={!selectedFile || isUploading}
+                className="flex items-center gap-2"
+              >
+                {isUploading ? (
+                  <>
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    Uploading...
+                  </>
+                ) : (
+                  <>
+                    <FaUpload />
+                    Upload Products
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
       </Dialog>
-    </React.Fragment>
+    </>
   );
 };
