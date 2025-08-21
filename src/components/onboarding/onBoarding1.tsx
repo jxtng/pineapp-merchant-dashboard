@@ -14,7 +14,7 @@ type Props = { merchantCategoryOptions: { label: string; value: string }[] };
 const InfoTooltip = ({
   message,
   children = (
-    <FaInfoCircle className="text-gray-500 hover:text-gray-700 cursor-pointer" />
+    <FaInfoCircle className="cursor-pointer text-gray-500 hover:text-gray-700" />
   ),
 }: {
   message: string;
@@ -22,7 +22,7 @@ const InfoTooltip = ({
 }) => (
   <div className="group relative inline-block">
     {children}
-    <div className="absolute z-10 invisible group-hover:visible bg-gray-800 text-white text-sm rounded p-2 bottom-full mb-1 w-64">
+    <div className="invisible absolute bottom-full z-10 mb-1 w-64 rounded bg-gray-800 p-2 text-sm text-white group-hover:visible">
       {message}
     </div>
   </div>
@@ -122,7 +122,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   // }, [values.tin, isPopulated]);
 
   const nameOfBusiness = (
-    <div className="w-full h-full flex-col flex">
+    <div className="flex h-full w-full flex-col">
       <PrimaryInput
         size="lg"
         type="text"
@@ -134,7 +134,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.name && errors.name && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.name}
         </div>
       )}
@@ -142,7 +142,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const businessCategory = (
-    <div className="w-full h-full flex-col flex">
+    <div className="flex h-full w-full flex-col">
       <Select
         onSelect={(option: { label: string; value: string }) => {
           setFieldValue("category", option.value);
@@ -156,7 +156,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.category && errors.category && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.category}
         </div>
       )}
@@ -164,7 +164,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const cac = (
-    <div className="w-full h-full flex-col flex">
+    <div className="flex h-full w-full flex-col">
       <PrimaryInput
         size="lg"
         type="text"
@@ -173,7 +173,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <InfoTooltip message="Business registration number from CAC. Required but can be provided later if unavailable.">
             <div className="flex items-center gap-1">
               CAC Number
-              <FaInfoCircle className="text-gray-500 hover:text-gray-700 cursor-pointer" />
+              <FaInfoCircle className="cursor-pointer text-gray-500 hover:text-gray-700" />
             </div>
           </InfoTooltip>
         }
@@ -183,7 +183,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.cac && errors.cac && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.cac}
         </div>
       )}
@@ -191,7 +191,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const tin = (
-    <div className="w-full h-full flex-col flex">
+    <div className="flex h-full w-full flex-col">
       <PrimaryInput
         size="lg"
         type="text/number"
@@ -200,7 +200,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <InfoTooltip message="Tax Identification Number - required for tax compliance. Can be provided later if unavailable.">
             <div className="flex items-center gap-1">
               Tax Identification Number (TIN)
-              <FaInfoCircle className="text-gray-500 hover:text-gray-700 cursor-pointer" />
+              <FaInfoCircle className="cursor-pointer text-gray-500 hover:text-gray-700" />
             </div>
           </InfoTooltip>
         }
@@ -210,7 +210,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.tin && errors.tin && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.tin}
         </div>
       )}
@@ -218,7 +218,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const esbn = (
-    <div className="w-full h-full flex-col flex">
+    <div className="flex h-full w-full flex-col">
       <PrimaryInput
         size="lg"
         type="text"
@@ -227,7 +227,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
           <InfoTooltip message="Electronic Serial Batch Number - optional identifier for batch tracking.">
             <div className="flex items-center gap-1">
               ESBN
-              <FaInfoCircle className="text-gray-500 hover:text-gray-700 cursor-pointer" />
+              <FaInfoCircle className="cursor-pointer text-gray-500 hover:text-gray-700" />
             </div>
           </InfoTooltip>
         }
@@ -237,7 +237,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.esbn && errors.esbn && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.esbn}
         </div>
       )}
@@ -245,7 +245,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const businessOwnerName = (
-    <div className="w-full flex-col flex">
+    <div className="flex w-full flex-col">
       <PrimaryInput
         size="lg"
         value={values.business_owner_name}
@@ -256,7 +256,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.business_owner_name && errors.business_owner_name && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.business_owner_name}
         </div>
       )}
@@ -264,7 +264,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const businessLocation = (
-    <div className="w-full h-full flex-col flex">
+    <div className="flex h-full w-full flex-col">
       <PrimaryInput
         size="lg"
         type="text/number"
@@ -276,7 +276,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.location && errors.location && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.location}
         </div>
       )}
@@ -284,7 +284,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const phoneNumber = (
-    <div className="w-full flex-col flex">
+    <div className="flex w-full flex-col">
       <PhoneNumberInput
         label="Personal Phone Number"
         placeholder="Enter Phone Number"
@@ -297,10 +297,9 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const businessEmail = (
-    <div className="w-full flex-col flex">
+    <div className="flex w-full flex-col">
       <PrimaryInput
         size="lg"
-        type="text/number"
         value={values.business_email}
         label="Business Email Address"
         placeholder="Enter Business Email Address"
@@ -309,7 +308,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.business_email && errors.business_email && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.business_email}
         </div>
       )}
@@ -317,27 +316,20 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const businessPhoneNumber = (
-    <div className="w-full flex-col flex">
-      <PrimaryInput
-        size="lg"
-        type="number"
-        value={values.business_phone}
+    <div className="flex w-full flex-col">
+      <PhoneNumberInput
         label="Business Phone Number"
         placeholder="Enter Business Phone Number"
         name="business_phone"
-        onChange={handleChange}
+        onChange={(value) => setFieldValue("business_phone", value)}
         onBlur={handleBlur}
+        error={errors.business_phone}
       />
-      {touched.business_phone && errors.business_phone && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
-          {errors.business_phone}
-        </div>
-      )}
     </div>
   );
 
   const tinCategory = (
-    <div className="w-full h-full flex-col flex">
+    <div className="flex h-full w-full flex-col">
       <Select
         onSelect={(option: { label: string; value: string }) => {
           setFieldValue("tin_category", option.value);
@@ -354,7 +346,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.tin_category && errors.tin_category && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.tin_category}
         </div>
       )}
@@ -362,10 +354,9 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
   );
 
   const address = (
-    <div className="w-full h-full flex-col flex">
+    <div className="flex h-full w-full flex-col">
       <PrimaryInput
         size="lg"
-        type="number"
         value={values.address}
         label="Business Address"
         placeholder="Enter Business Address"
@@ -374,7 +365,7 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
         onBlur={handleBlur}
       />
       {touched.address && errors.address && (
-        <div className="text-[#D0342C] font-normal text-[14px]">
+        <div className="text-[14px] font-normal text-[#D0342C]">
           {errors.address}
         </div>
       )}
@@ -383,11 +374,11 @@ export const OnBoardingForm1 = ({ merchantCategoryOptions }: Props) => {
 
   return (
     <div className="my-8">
-      <p className="text-center mb-10 text-[12px] lg:text-[20px] leading-[16px] lg:leading-[27px] font-medium max-w-3xl mx-auto">
+      <p className="mx-auto mb-10 max-w-3xl text-center text-[12px] leading-[16px] font-medium lg:text-[20px] lg:leading-[27px]">
         To ensure a smooth onboarding experience, please complete the entire
         onboarding process once you start.
       </p>
-      <div className="grid lg:grid-cols-2 gap-4">
+      <div className="grid gap-4 lg:grid-cols-2">
         {nameOfBusiness}
         {businessCategory}
 
